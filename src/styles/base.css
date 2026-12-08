@@ -1,0 +1,630 @@
+
+#hengduan-atlas{--ink:#172e2a;--paper:#f5f3e9;--water:#1b756d;--seal:#a34531;--rule:#bbc5b8;--muted:#506058;color:var(--ink);font:14px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--paper);border:1px solid var(--rule);isolation:isolate}
+#hengduan-atlas *{box-sizing:border-box}
+#hengduan-atlas [hidden]{display:none!important}
+#hengduan-atlas h1,#hengduan-atlas h2,#hengduan-atlas p{margin:0}
+#hengduan-atlas button,#hengduan-atlas select,#hengduan-atlas input{font:inherit;color:inherit}
+#hengduan-atlas button{cursor:inherit}
+#hengduan-atlas .head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px clamp(10px,3vw,30px);border-bottom:1px solid var(--rule)}
+#hengduan-atlas .mast{display:flex;align-items:center;gap:8px;white-space:nowrap;font:700 clamp(17px,2.4vw,23px)/1 "Songti SC","Noto Serif CJK SC","SimSun",serif}
+#hengduan-atlas .mast b{font-size:clamp(15px,2.2vw,21px);color:var(--seal)}
+#hengduan-atlas .modes{display:flex;align-items:center;gap:4px}
+#hengduan-atlas .modes button,#hengduan-atlas .rail button{background:transparent;border:0;border-bottom:2px solid transparent}
+#hengduan-atlas .modes button{min-height:44px;padding:7px 10px;white-space:nowrap}
+#hengduan-atlas .modes [aria-pressed=true],#hengduan-atlas .rail [aria-pressed=true]{color:var(--seal);border-bottom-color:var(--seal);font-weight:700}
+#hengduan-atlas .atlas{position:relative;display:grid;grid-template-columns:minmax(230px,28%) minmax(0,1fr);align-items:center;min-height:470px;background:radial-gradient(ellipse at 67% 45%,#cbd8c8,#e3e9dc 56%,#eff0e6)}
+#hengduan-atlas .scene{position:absolute;inset:0 0 0 clamp(140px,21%,230px);overflow:hidden;touch-action:pan-y;min-width:0}
+#hengduan-atlas canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#hengduan-atlas .panel{position:relative;grid-column:1;margin:20px 0 20px clamp(10px,3vw,30px);z-index:2;background:var(--paper);border:1px solid #c0cabc;padding:clamp(14px,2.5vw,25px);box-shadow:0 8px 30px #233b2920}
+#hengduan-atlas .tag{margin:0 0 8px;color:var(--seal);font-size:12px;font-weight:700}
+#hengduan-atlas h1{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;font-weight:760;font-size:clamp(24px,3.8vw,45px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:anywhere}
+#hengduan-atlas .description{color:var(--muted);margin-top:10px;min-height:44px}
+#hengduan-atlas .primary{display:block;border:1px solid var(--seal);background:var(--seal);color:#fff8ee;padding:8px 12px;margin-top:16px;min-height:40px}
+#hengduan-atlas .example{margin-top:13px;border-top:1px solid var(--rule);padding-top:9px;color:var(--muted);font-size:12px}
+#hengduan-atlas .filter{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px}
+#hengduan-atlas .filter select{background:#faf9f1;border:1px solid var(--rule);min-height:40px;max-width:68%;padding:4px}
+#hengduan-atlas .stop-list{display:grid;gap:3px;margin-top:9px}
+#hengduan-atlas .stop-list button{background:transparent;text-align:left;border:1px solid transparent;border-bottom-color:#d6dbd0;padding:5px 4px;min-height:34px}
+#hengduan-atlas .stop-list button[aria-pressed=true]{font-weight:700;color:var(--seal);border-bottom-color:var(--seal)}
+#hengduan-atlas .map-tools{position:absolute;z-index:3;top:13px;right:12px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:calc(100% - 22px)}
+#hengduan-atlas .map-tools button{background:#f5f3e9;border:1px solid #abb8aa;min-height:34px;padding:4px 8px}
+#hengduan-atlas .map-tools [aria-pressed=true]{background:#294842;color:#f7f6ed;border-color:#294842}
+#hengduan-atlas .stamp{position:absolute;right:12px;bottom:10px;background:#f5f3e9ee;border:1px solid #bbc5b86e;padding:2px 6px;color:#3e5349;font-size:11px;z-index:1}
+#hengduan-atlas .pins{position:absolute;inset:0;pointer-events:none}
+#hengduan-atlas .pin{position:absolute;transform:translate(-12px,-50%);display:flex;align-items:center;gap:5px;pointer-events:auto;white-space:nowrap;padding:3px 7px 3px 5px;background:#f8f6edea;border:1px solid #99ac9c;color:#233f36;font-size:12px;min-height:27px;box-shadow:0 2px 8px #172e2a24}
+#hengduan-atlas .pin i{font-style:normal;color:var(--water)}
+#hengduan-atlas .pin[aria-pressed=true]{background:#fffaf0;border-color:var(--seal);font-weight:700;z-index:2}
+#hengduan-atlas .pin[aria-pressed=true] i{color:var(--seal)}
+#hengduan-atlas .rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 clamp(8px,2vw,20px);border-top:1px solid var(--rule);gap:2px}
+#hengduan-atlas .rail button{padding:6px 2px;min-height:46px}
+@media(max-width:630px){
+#hengduan-atlas .atlas{display:block;min-height:0}
+#hengduan-atlas .scene{position:relative;inset:auto;width:100%;height:clamp(245px,58vw,350px)}
+#hengduan-atlas .panel{margin:-1px 0 0;border-inline:0;border-bottom:0;box-shadow:none;padding:14px 16px 16px}
+#hengduan-atlas .description{min-height:0}
+#hengduan-atlas .stop-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hengduan-atlas .rail{grid-template-columns:repeat(4,minmax(0,1fr))}
+#hengduan-atlas .pin{font-size:11px}
+}
+@media(max-width:370px){
+#hengduan-atlas .map-tools{top:7px;right:7px}
+#hengduan-atlas .map-tools button{padding-inline:5px}
+#hengduan-atlas .modes button{padding-inline:5px}
+}
+@media(pointer:coarse){
+#hengduan-atlas .map-tools button,#hengduan-atlas .stop-list button,#hengduan-atlas .primary{min-height:44px}
+}
+html,body{min-height:100%;margin:0;background:#f5f3e9}
+#hengduan-atlas{border:0;min-height:100svh;display:flex;flex-direction:column}
+#hengduan-atlas .head{min-height:64px}
+#hengduan-atlas .atlas{min-height:max(540px,calc(100svh - 112px));grid-template-columns:minmax(255px,28%) minmax(0,1fr)}
+#hengduan-atlas .panel{max-height:calc(100svh - 155px);min-height:300px;overflow:auto}
+#hengduan-atlas .rail{flex:1}
+#hengduan-atlas .pin{transform:none}
+#hengduan-atlas .pin.occluded{visibility:hidden}
+#hengduan-atlas .source{display:inline-block;color:#23594c;font-size:13px;margin-top:5px;text-underline-offset:2px}
+#hengduan-atlas .level-control,#hengduan-atlas .river-control{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:11px}
+#hengduan-atlas .river-control select{background:#faf9ef;border:1px solid #aebcae;padding:4px;min-height:36px}
+#hengduan-atlas .stop-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hengduan-atlas .stop-list button{overflow-wrap:anywhere}
+@media(min-width:1000px){
+#hengduan-atlas .head{padding-inline:38px}
+#hengduan-atlas .atlas{grid-template-columns:minmax(285px,26%) minmax(0,1fr)}
+#hengduan-atlas .map-tools{right:24px;top:19px}
+}
+@media(max-width:630px){
+#hengduan-atlas .head{min-height:58px}
+#hengduan-atlas .atlas{min-height:0}
+#hengduan-atlas .scene{height:clamp(275px,55vh,410px)}
+#hengduan-atlas .panel{min-height:0;max-height:none;overflow:visible}
+#hengduan-atlas .stamp{right:8px}
+}
+#hengduan-atlas .atlas{background:radial-gradient(ellipse at 63% 34%,#c6d9d3,#9cb7ab 72%,#829d90)}
+#hengduan-atlas .scene{inset-inline-start:0}
+#hengduan-atlas .scene canvas:not(#ha-profile){cursor:grab}
+#hengduan-atlas .scene canvas:active{cursor:grabbing}
+#hengduan-atlas .scene[data-pan=true] canvas{touch-action:none;cursor:move}
+#hengduan-atlas h1{text-wrap:balance}
+#hengduan-atlas .stamp a{color:inherit}
+#hengduan-atlas .stamp{max-width:85%;text-align:right;background:#ebf2e7ed}
+#hengduan-atlas .map-status{position:absolute;left:7%;bottom:37px;padding:5px 8px;color:#223a31;background:#eef3e9ee;font-size:12px;pointer-events:none}
+#hengduan-atlas #ha-profile{display:block;width:100%;height:55px;margin-top:6px;background:#eef1e5}
+@media(min-width:1000px){
+#hengduan-atlas .map-status{left:27%}
+}
+@media(max-width:630px){
+#hengduan-atlas .scene{inset-inline-start:auto;height:clamp(305px,56vh,435px)}
+#hengduan-atlas .map-status{left:7px;bottom:43px;font-size:11px}
+#hengduan-atlas .stamp{bottom:6px;font-size:10px}
+#hengduan-atlas .map-tools{gap:3px}
+#hengduan-atlas .map-tools button{padding-inline:5px}
+}
+html,body{margin:0;background:#080f16;color-scheme:dark}
+#hengduan-atlas{
+  --ink:#edf6f4;--paper:#111f2a;--rule:#263947;--seal:#edb884;--muted:#afc4ca;
+  color:var(--ink);background:#0a131c;border:0;min-height:100svh;
+  font:15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+#hengduan-atlas a{color:#9ad1d1;text-underline-offset:3px}
+#hengduan-atlas button{cursor:pointer}
+#hengduan-atlas button:focus-visible,#hengduan-atlas a:focus-visible,#hengduan-atlas input:focus-visible,#hengduan-atlas select:focus-visible{
+  outline:2px solid #91e5e3;outline-offset:3px
+}
+#hengduan-atlas .head{background:#0e1924;border-color:#263948;min-height:66px;padding-inline:clamp(12px,3.4vw,50px)}
+#hengduan-atlas .mast{font:740 clamp(18px,2vw,23px)/1.1 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.075em}
+#hengduan-atlas .mast b{display:grid;place-content:center;width:30px;height:30px;border:1px solid #73c9c6;color:#8adbd6;border-radius:6px;font-size:14px;box-shadow:inset 0 0 12px #70d7d625}
+#hengduan-atlas .modes{gap:10px}
+#hengduan-atlas .modes button{border-radius:5px;border:1px solid transparent;padding:6px 13px}
+#hengduan-atlas .modes [aria-pressed=true]{background:#182d38;border-color:#375963;color:#bdf4eb}
+#hengduan-atlas .rail{background:#101c26;padding:0 clamp(12px,3vw,42px);border-block:1px solid #263948;display:flex;gap:clamp(11px,3.6vw,56px);flex:none;overflow:auto;scrollbar-width:thin}
+#hengduan-atlas .rail button{white-space:nowrap;padding:8px 2px;min-height:47px;color:#aac1ca;letter-spacing:.015em}
+#hengduan-atlas .rail [aria-pressed=true]{color:#f4d1aa;border-bottom-color:#f3b981}
+#hengduan-atlas .atlas{height:calc(100svh - 115px);min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,28%);align-items:stretch;background:#0c1721}
+#hengduan-atlas .scene{position:relative;inset:auto;z-index:0;grid-column:1;grid-row:1;min-height:0;width:auto;height:auto;
+  background:radial-gradient(ellipse at 54% 39%,#294751 1%,#162a38 57%,#0b1723 100%);
+}
+#hengduan-atlas .scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 0 56px #0915228a}
+#hengduan-atlas .scene canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#hengduan-atlas .scene canvas:active{cursor:grabbing}
+#hengduan-atlas .scene[data-pan=true] canvas{touch-action:none;cursor:move}
+#hengduan-atlas .panel{margin:0;padding:clamp(17px,2.25vw,35px);min-height:0;max-height:none;grid-column:2;grid-row:1;
+  border:0;border-left:1px solid #2a4654;box-shadow:none;overflow:auto;scrollbar-width:thin;
+  background:linear-gradient(180deg,#13232e 0%,#0f1c27 70%);
+}
+#hengduan-atlas .tag{color:#8de0d8;font-size:12px;letter-spacing:.085em;margin:0 0 9px}
+#hengduan-atlas h1{font:760 clamp(28px,3.2vw,47px)/1.13 "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:-.025em;text-wrap:balance}
+#hengduan-atlas h1:focus{outline:none}
+#hengduan-atlas .description{color:#c2d3d7;margin:11px 0 13px;min-height:0;line-height:1.65}
+#hengduan-atlas .primary{background:#ecc49b;color:#17232b;border:0;border-radius:5px;font-weight:750;margin:0 0 9px;padding:8px 13px;min-height:40px}
+#hengduan-atlas .primary:hover{background:#ffe0bd}
+#hengduan-atlas .level-control,#hengduan-atlas .river-control{border-top:1px solid #344955;padding-top:10px;margin-top:10px;color:#d4e3e5}
+#hengduan-atlas .filter select,#hengduan-atlas .river-control select{color:#e5f1ee;background:#142833;border:1px solid #3a5b67;border-radius:5px}
+#hengduan-atlas .level-control input{accent-color:#80e1d9}
+#hengduan-atlas #ha-profile{background:#163138;border-radius:4px}
+#hengduan-atlas .example{border-color:#344955;color:#abc3ca;margin:8px 0 0;padding-top:8px;font-size:13px}
+#hengduan-atlas .source{font-size:13px;margin:8px 0 0}
+#hengduan-atlas .map-tools{right:15px;top:15px;gap:4px;max-width:min(67%,590px);z-index:4}
+#hengduan-atlas .map-tools button{background:#112532ef;border:1px solid #446672;border-radius:5px;color:#e0edec;min-height:37px;padding:5px 8px;white-space:nowrap}
+#hengduan-atlas .map-tools [aria-pressed=true]{background:#28545c;color:#d8fff5;border-color:#78c0b9}
+#hengduan-atlas .map-brand{position:absolute;top:18px;left:18px;z-index:2;pointer-events:none}
+#hengduan-atlas .map-brand small{color:#93d6d1;display:block;font-size:11px;font-weight:740;letter-spacing:.095em}
+#hengduan-atlas #ha-grid{color:#f4faf6;font-size:14px;font-weight:690;text-shadow:0 1px 10px #000}
+#hengduan-atlas .compass{position:absolute;top:104px;right:17px;z-index:2;display:grid;place-content:center;width:42px;height:42px;border:1px solid #7fa7ad91;border-radius:50%;color:#f0e5cd;background:#102431a4;font:14px/1 monospace;pointer-events:none}
+#hengduan-atlas .compass::before{content:"";position:absolute;left:16px;top:4px;border:4px solid transparent;border-bottom:8px solid #edb884;border-top:0}
+#hengduan-atlas .compass span{position:relative;top:5px}
+#hengduan-atlas .map-status{bottom:37px;left:15px;background:#102734ee;color:#a9dbd8;border:1px solid #41606f;border-radius:4px;padding:6px 9px;z-index:2;font:12px/1.5 monospace}
+#hengduan-atlas .stamp{z-index:2;background:#102734cf;color:#9ec2c8;border-color:#41606f;border-radius:4px;font-size:11px}
+#hengduan-atlas .stamp a{color:#b1d8d8}
+#hengduan-atlas .legend{position:absolute;bottom:70px;left:15px;z-index:2;background:#102734d9;border:1px solid #41606f;border-radius:4px;padding:6px 9px;color:#b9d9db;font-size:11px;width:117px;pointer-events:none}
+#hengduan-atlas .legend i{display:block;height:6px;margin:4px 0 2px;border-radius:3px;background:linear-gradient(90deg,#1f6758,#748a72,#9e9f91,#e9f4eb)}
+#hengduan-atlas .legend.scan i{background:linear-gradient(90deg,#142b41,#276776,#56b7b6,#c9ffed)}
+#hengduan-atlas .legend div{display:flex;justify-content:space-between}
+#hengduan-atlas .pins{z-index:2}
+#hengduan-atlas .pin,#hengduan-atlas .pin[aria-pressed=true]{border-radius:4px;border-color:#86bdb5;color:#e1f8f5;background:#102a36eb;box-shadow:0 3px 12px #060f18af}
+#hengduan-atlas .pin i{color:#7cded4}
+#hengduan-atlas .pin[aria-pressed=true]{background:#213e45;border-color:#edb884;color:#ffdaaf}
+#hengduan-atlas .pin[aria-pressed=true] i{color:#edb884}
+#hengduan-atlas .knowledge{border-top:1px solid #344955;margin-top:15px;padding-top:15px}
+#hengduan-atlas .knowledge h2{font-size:19px;font-weight:760;margin:0 0 8px}
+#hengduan-atlas .knowledge h3{font-size:15px;font-weight:730;color:#e4f3f2;margin:0 0 4px}
+#hengduan-atlas .explain{border-top:1px solid #293e4b;padding:13px 0 0;margin-top:13px}
+#hengduan-atlas .explain p,#hengduan-atlas .watch{color:#becfd3;line-height:1.72}
+#hengduan-atlas .watch{padding:10px 11px;margin-top:15px;background:#17333e;border-left:2px solid #77d2cb}
+#hengduan-atlas .watch strong{color:#d4f6ec;margin-right:7px}
+#hengduan-atlas .photo{margin:0 0 14px}
+#hengduan-atlas .photo button{display:block;position:relative;padding:0;border:1px solid #3c5764;border-radius:6px;overflow:hidden;width:100%;background:#0e1b25}
+#hengduan-atlas .photo img{display:block;width:100%;height:auto;aspect-ratio:1.88;object-fit:cover}
+#hengduan-atlas .photo button:after{content:"查看大图";position:absolute;right:7px;bottom:7px;color:#f4faf7;background:#122734e5;border:1px solid #53767f;padding:4px 6px;border-radius:3px;font-size:11px}
+#hengduan-atlas .photo figcaption{color:#c0d4d6;font-size:12px;line-height:1.55;margin:6px 0 0}
+#hengduan-atlas .photo figcaption a{font-size:11px}
+#hengduan-atlas .filter{margin-top:15px!important}
+#hengduan-atlas .stop-list button{color:#c3d9da;border-bottom-color:#344955}
+#hengduan-atlas .stop-list button[aria-pressed=true]{color:#f5cfaa;border-bottom-color:#efbd89}
+#hengduan-atlas dialog{background:#142531;color:#edf7f5;border:1px solid #4c7681;border-radius:8px;width:min(930px,94vw);max-height:90svh;padding:13px}
+#hengduan-atlas dialog::backdrop{background:#050910d6}
+#hengduan-atlas dialog .dialog-head{display:flex;justify-content:flex-end;margin-bottom:8px}
+#hengduan-atlas dialog button{background:#213e48;border:1px solid #60858a;color:#eafff7;padding:6px 11px;border-radius:5px;min-height:40px}
+#hengduan-atlas dialog img{display:block;width:100%;max-height:70svh;object-fit:contain;background:#0a1723}
+#hengduan-atlas dialog p{padding:8px 3px 0;color:#c7dcde}
+@media(max-width:760px){
+  #hengduan-atlas .head{min-height:56px}
+  #hengduan-atlas .rail{gap:17px;padding-inline:13px}
+  #hengduan-atlas .rail button{min-height:42px}
+  #hengduan-atlas .atlas{display:flex;flex-direction:column;height:auto;min-height:0}
+  #hengduan-atlas .scene{position:sticky;top:0;align-self:stretch;height:clamp(290px,46svh,450px);flex-shrink:0;z-index:3;border-bottom:1px solid #527681}
+  #hengduan-atlas .panel{padding:17px 17px 27px;border:0;overflow:visible}
+  #hengduan-atlas .map-tools{top:8px;right:8px;max-width:calc(100% - 16px);gap:3px}
+  #hengduan-atlas .map-tools button{min-height:34px;padding:3px 5px;font-size:13px}
+  #hengduan-atlas .map-brand{top:55px;left:9px}
+  #hengduan-atlas .map-brand small{font-size:10px}
+  #hengduan-atlas #ha-grid{font-size:12px}
+  #hengduan-atlas .compass{width:33px;height:33px;right:8px;top:58px;font-size:12px}
+  #hengduan-atlas .compass::before{left:11px;top:3px}
+  #hengduan-atlas .stamp{bottom:5px;font-size:10px}
+  #hengduan-atlas .map-status{left:8px;bottom:34px;font-size:11px}
+  #hengduan-atlas .legend{display:none}
+}
+@media(max-width:370px){
+  #hengduan-atlas .map-tools button{padding-inline:4px;font-size:12px}
+  #hengduan-atlas .modes{gap:3px}
+  #hengduan-atlas .modes button{padding-inline:7px}
+}
+#hengduan-atlas .diagram{margin:0 0 17px}
+#hengduan-atlas .diagram canvas{width:100%;height:auto;display:block;border:1px solid #355765;border-radius:6px}
+#hengduan-atlas .diagram figcaption{color:#b4cbd0;font-size:12px;margin-top:6px}
+#hengduan-atlas .scan-pass{display:none;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#hengduan-atlas .scene[data-scan=true] .scan-pass{display:block}
+#hengduan-atlas .scan-pass:before{
+  content:"";position:absolute;inset:-20% 0 auto;height:16%;
+  background:linear-gradient(180deg,transparent,#5cf4db13 82%,#b2f8e46b 97%,transparent);
+  animation:ha-scan 7s linear infinite;
+}
+@keyframes ha-scan{from{transform:translateY(0)}to{transform:translateY(800%)}}
+@media(prefers-reduced-motion:reduce){#hengduan-atlas .scan-pass:before{animation:none;display:none}}
+#hengduan-atlas .source{color:#a3dcda}
+#hengduan-atlas .river-keys{display:grid;gap:5px;margin:0 0 15px}
+#hengduan-atlas .river-keys button{display:grid;grid-template-columns:12px 4em 1fr;align-items:center;gap:7px;text-align:left;color:#d5e7e6;
+  border:1px solid #365764;background:#142d39;border-radius:5px;padding:6px 8px;min-height:41px}
+#hengduan-atlas .river-keys button[aria-pressed=true]{border-color:#b1ebe6;background:#244551}
+#hengduan-atlas .river-keys i{display:block;width:8px;height:8px;background:var(--river-color);border-radius:50%}
+#hengduan-atlas .river-keys span{color:#b1cbd0;font-size:12px}
+@media(max-width:760px){
+  #hengduan-atlas .map-tools{left:8px;right:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}
+  #hengduan-atlas .map-tools button{min-height:36px}
+  #hengduan-atlas .map-brand{top:89px}
+  #hengduan-atlas .compass{top:89px}
+}
+
+#hengduan-atlas .scene{
+  background:radial-gradient(ellipse at 45% 47%,#f2eee1,#e7dfcd 70%,#d7cbb6);
+}
+#hengduan-atlas .scene:after{box-shadow:inset 0 0 55px #68482824}
+#hengduan-atlas .scene[data-scan=true]{background:radial-gradient(ellipse at 53% 39%,#294751,#162a38 57%,#0b1723)}
+#hengduan-atlas .scene:not([data-scan=true]) .map-brand small{color:#5a5649}
+#hengduan-atlas .scene:not([data-scan=true]) #ha-grid{color:#252f2a;text-shadow:0 1px 8px #fff8e2}
+#hengduan-atlas .scene:not([data-scan=true]) :is(.map-tools button,.compass,.map-status,.stamp,.legend){
+  background:#f5f0e1eb;border-color:#a69b83;color:#313f38;
+}
+#hengduan-atlas .scene:not([data-scan=true]) .stamp a{color:#385754}
+#hengduan-atlas .scene:not([data-scan=true]) .map-tools [aria-pressed=true]{
+  background:#385b52;border-color:#36544b;color:#f7f4dc;
+}
+#hengduan-atlas .scene:not([data-scan=true]) .compass::before{border-bottom-color:#975738}
+#hengduan-atlas .scene:not([data-scan=true]) .legend i{background:linear-gradient(90deg,#4a864a,#8e9d5c,#bd985f,#806852,#edece4)}
+#hengduan-atlas .scene:not([data-scan=true]) .pin{
+  color:#22352c;background:#f7f3e3ee;border-color:#8b9b7f;box-shadow:0 2px 8px #4834264a;
+}
+#hengduan-atlas .scene:not([data-scan=true]) .pin i{color:#39766b}
+#hengduan-atlas .scene:not([data-scan=true]) .pin[aria-pressed=true]{border-color:#a34d29;color:#803921}
+#hengduan-atlas .scene:not([data-scan=true]) .pin[aria-pressed=true] i{color:#a34d29}
+#hengduan-atlas .atlas-labels{position:absolute;inset:0;pointer-events:none;z-index:2}
+#hengduan-atlas .atlas-labels span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#273c34;
+  font:700 clamp(12px,1.55vw,22px)/1 "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:.15em;
+  text-shadow:0 0 2px #fffaf0,0 0 4px #fffaf0,0 1px 8px #fffaf0}
+#hengduan-atlas .scene[data-scan=true] .atlas-labels span{color:#c2eee5;text-shadow:0 0 5px #0c3036,0 0 8px #0c3036}
+@media(max-width:760px){
+  #hengduan-atlas .map-tools{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+#hengduan-atlas .column-view {
+  --col-ink:#233a34;--col-muted:#53665e;--col-line:#cbd2c3;--col-accent:#995037;
+  color:var(--col-ink);background:#f5f1e6;min-height:calc(100svh - 66px)
+}
+#hengduan-atlas .column-width{width:min(1110px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,56px)}
+#hengduan-atlas .column-nav{border-bottom:1px solid var(--col-line);background:#ebece0}
+#hengduan-atlas .column-nav-inner{display:flex;align-items:center;gap:clamp(12px,3vw,34px);flex-wrap:wrap}
+#hengduan-atlas .column-nav button{border:0;border-bottom:2px solid transparent;background:transparent;padding:10px 0;min-height:45px}
+#hengduan-atlas .column-nav [aria-pressed=true]{border-bottom-color:var(--col-accent);color:#833c26;font-weight:750}
+#hengduan-atlas .column-hero{border-bottom:1px solid var(--col-line);background:radial-gradient(ellipse at 75% 47%,#dce6d8,#f5f1e6 66%)}
+#hengduan-atlas .column-hero-inner{display:grid;grid-template-columns:minmax(240px,1fr) minmax(290px,1.25fr);align-items:center;gap:clamp(15px,5vw,65px);padding-block:clamp(25px,5vw,66px)}
+#hengduan-atlas .column-topic{color:#84452f;font-size:13px;letter-spacing:.10em;font-weight:730;margin:0 0 10px}
+#hengduan-atlas .column-hero h1{font-size:clamp(32px,5.8vw,70px);color:#203932}
+#hengduan-atlas .column-deck{color:var(--col-muted);margin-top:16px;font-size:clamp(16px,1.9vw,20px);line-height:1.75}
+#hengduan-atlas .column-cover .diagram,#hengduan-atlas .column-cover .photo{margin:0}
+#hengduan-atlas .column-cover figcaption{color:#405850;font-size:13px;line-height:1.55}
+#hengduan-atlas .column-cover .diagram canvas{border-color:#41636a;border-radius:8px}
+#hengduan-atlas .column-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.41fr);gap:clamp(23px,7vw,90px);padding-block:clamp(24px,5vw,58px)}
+#hengduan-atlas .column-article{min-width:0}
+#hengduan-atlas .column-section{border-top:1px solid var(--col-line);padding:20px 0 27px;scroll-margin-top:24px}
+#hengduan-atlas .column-section h2{color:#243c34;font:740 clamp(23px,3vw,34px)/1.24 "Songti SC","Noto Serif CJK SC","SimSun",serif;margin:0 0 9px}
+#hengduan-atlas .column-section p{font-size:16px;line-height:1.9;color:#344e43;margin:0;max-width:64ch}
+#hengduan-atlas .column-support{align-self:start;border-left:1px solid var(--col-line);padding-left:clamp(14px,2.5vw,28px)}
+#hengduan-atlas .column-support h2{font-size:16px;margin:0 0 9px}
+#hengduan-atlas .column-support p{color:var(--col-muted);line-height:1.7;margin:0 0 16px}
+#hengduan-atlas .column-aside{border-top:1px solid var(--col-line);padding-top:14px;margin-top:18px}
+#hengduan-atlas .column-view a{color:#285b4f}
+#hengduan-atlas .column-outline{display:grid;gap:6px}
+#hengduan-atlas .column-outline a{display:block;padding-block:3px}
+#hengduan-atlas .column-sources{display:grid;gap:5px;font-size:14px}
+#hengduan-atlas .column-actions{border-top:1px solid var(--col-line);padding:19px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+#hengduan-atlas .column-actions button{border:1px solid #76968a;background:transparent;padding:7px 13px;color:#28564a;border-radius:5px;min-height:44px}
+#hengduan-atlas .column-actions button:last-child{background:#2d5549;color:#f7f3e8}
+#hengduan-atlas .column-view a:focus-visible,#hengduan-atlas .column-view button:focus-visible{outline:2px solid #356e5e}
+@media(max-width:700px){
+  #hengduan-atlas .column-hero-inner,#hengduan-atlas .column-content{grid-template-columns:1fr}
+  #hengduan-atlas .column-support{border-left:0;border-top:1px solid var(--col-line);padding:17px 0 0}
+  #hengduan-atlas .column-outline{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 7px}
+  #hengduan-atlas .column-section{padding-block:15px 19px}
+}
+@media(max-width:430px){
+  #hengduan-atlas .head{display:grid;grid-template-columns:1fr;gap:3px;padding-block:8px}
+  #hengduan-atlas .modes{justify-content:space-between;gap:3px}
+  #hengduan-atlas .modes button{min-height:40px;padding-inline:7px}
+  #hengduan-atlas .column-nav-inner{gap:2px 14px}
+  #hengduan-atlas .column-nav button{font-size:13px;min-height:42px}
+}
+
+#hengduan-atlas .scene[data-satellite=true]{
+  background:radial-gradient(ellipse at 49% 43%,#405455,#24363d 68%,#12222c 100%);
+}
+#hengduan-atlas .scene[data-satellite=true]:after{box-shadow:inset 0 0 60px #0b192760}
+#hengduan-atlas .scene[data-satellite=true] .map-brand small{color:#aed9ce}
+#hengduan-atlas .scene[data-satellite=true] #ha-grid{color:#f1f5e8;text-shadow:0 1px 8px #09171a}
+#hengduan-atlas .scene[data-satellite=true] :is(.map-tools button,.compass,.map-status,.stamp,.legend){
+  background:#112831ed;border-color:#657e7c;color:#e0ebe6;
+}
+#hengduan-atlas .scene[data-satellite=true] .map-tools [aria-pressed=true]{background:#345651;color:#f4f7ea;border-color:#88a996}
+#hengduan-atlas .scene[data-satellite=true] .stamp a{color:#b6ded4}
+#hengduan-atlas .scene[data-satellite=true] .atlas-labels span{
+  color:#f1eedd;text-shadow:0 0 3px #142c2d,0 0 5px #0a2221,0 1px 8px #122724;
+}
+#hengduan-atlas .scene[data-satellite=true] .pin{
+  background:#132b32e8;color:#e6f3eb;border-color:#76a09d;box-shadow:0 3px 11px #071419b8;
+}
+#hengduan-atlas .scene[data-satellite=true] .pin i{color:#96d4c7}
+#hengduan-atlas .scene[data-satellite=true] .pin[aria-pressed=true]{border-color:#edbd8b;color:#ffe0ba}
+#hengduan-atlas .scene[data-satellite=true] .pin[aria-pressed=true] i{color:#edbd8b}
+#hengduan-atlas .basemap-chooser{
+  position:absolute;left:18px;top:67px;display:flex;align-items:center;gap:2px;z-index:3;
+  background:#283b3ee0;border:1px solid #758781;border-radius:6px;padding:2px;
+}
+#hengduan-atlas .basemap-chooser button{
+  border:1px solid transparent;border-radius:4px;padding:4px 7px;min-height:32px;
+  font-size:12px;white-space:nowrap;color:#ebf4e9;background:transparent;
+}
+#hengduan-atlas .basemap-chooser [aria-pressed=true]{background:#eae9d9;color:#22312a;font-weight:740;border-color:#d0d6c4}
+#hengduan-atlas .scene[data-satellite=true] .legend{display:none}
+#hengduan-atlas .stamp .sat-credit{display:block;font-size:10px;line-height:1.35}
+#hengduan-atlas .stamp .sat-credit[hidden]{display:none!important}
+#hengduan-atlas .scene[data-satellite=true] .map-status{bottom:55px}
+@media(max-width:760px){
+  #hengduan-atlas .basemap-chooser{left:8px;top:129px}
+  #hengduan-atlas .basemap-chooser button{min-height:34px;font-size:11px;padding-inline:6px}
+  #hengduan-atlas .scene[data-satellite=true] .map-status{bottom:56px}
+}
+@media(max-width:760px){
+  #hengduan-atlas .scene[data-satellite=true] .map-status{bottom:87px}
+}
+
+#hengduan-atlas .terrain-fullscreen{
+  position:absolute;right:15px;bottom:59px;z-index:4;padding:5px 9px;min-height:38px;
+  border:1px solid #708784;border-radius:5px;background:#122831ed;color:#e5f0e8;font-size:13px
+}
+#hengduan-atlas .terrain-fullscreen[aria-pressed=true]{background:#647e70;color:#f5faee}
+#hengduan-atlas .scene:fullscreen,#hengduan-atlas .scene.terrain-expanded{
+  position:fixed;display:block;inset:0;width:100%;height:100%;max-width:none;max-height:none;z-index:999;
+}
+#hengduan-atlas .scene canvas:focus-visible{outline:2px solid #8ce5d5;outline-offset:-3px}
+@media(max-width:760px){
+  #hengduan-atlas .terrain-fullscreen{right:8px;bottom:88px;padding-inline:6px;min-height:35px;font-size:11px}
+}
+
+#hengduan-atlas .atlas{grid-template-columns:minmax(0,1fr) minmax(350px,33%)}
+#hengduan-atlas .scene[data-model=true]{
+  background:#233a43;
+}
+#hengduan-atlas .scene[data-model=true]::after{
+  box-shadow:inset 0 0 86px #0a1a3445;
+}
+#hengduan-atlas .scene[data-model=true] .legend{display:none}
+#hengduan-atlas .scene[data-model=true] .map-brand small{color:#b1cbc8}
+#hengduan-atlas .scene[data-model=true] #ha-grid{color:#f9efe0;text-shadow:0 0 12px #14262d}
+#hengduan-atlas .scene[data-model=true]:not([data-scan=true]) :is(.compass,.stamp,.map-status,.pin){
+  background:#132935ed;border-color:#648484;color:#ebeee1
+}
+#hengduan-atlas .scene[data-model=true] .pin i{color:#9ee3d3}
+#hengduan-atlas .scene[data-model=true] .atlas-labels span{color:#e9efe3;text-shadow:0 0 3px #0b222d,0 0 7px #12323f}
+#hengduan-atlas .scene[data-model=true]:not([data-scan=true]) .stamp a{color:#b1d8d1}
+#hengduan-atlas .atlas .panel{
+  color:#243931;background:#f3f0e6;border-left-color:#bac6b9;
+  padding:clamp(20px,3vw,48px)
+}
+#hengduan-atlas .panel .tag{color:#3f695f;font-size:12px;letter-spacing:.055em}
+#hengduan-atlas .panel h1{color:#233b33;font-size:clamp(29px,4.25vw,59px);text-wrap:balance}
+#hengduan-atlas .panel .description{color:#415e51;font-size:clamp(16px,1.22vw,18px);line-height:1.8;margin:13px 0 23px;font-weight:550}
+#hengduan-atlas .knowledge{border:0;margin:0;padding:0}
+#hengduan-atlas .article-passage{margin:0 0 19px}
+#hengduan-atlas .article-passage h2{font-size:clamp(18px,1.55vw,23px);font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;color:#243f35;margin:0 0 6px}
+#hengduan-atlas .article-passage p,#hengduan-atlas .article-place-note{font-size:15px;line-height:1.88;color:#354d42}
+#hengduan-atlas .article-place-note{margin:0 0 15px}
+#hengduan-atlas .panel .photo{margin:3px 0 20px}
+#hengduan-atlas .panel .photo button{border-color:#acb9a8}
+#hengduan-atlas .panel .photo figcaption{color:#52695d}
+#hengduan-atlas .panel .photo a,#hengduan-atlas .article-references a{color:#376e61}
+#hengduan-atlas .article-references{border-top:1px solid #c7d1c3;padding:11px 0 0;margin-top:21px;display:grid;gap:5px}
+#hengduan-atlas .article-references h2{font:700 13px/1.3 system-ui;color:#34574a;margin:0}
+#hengduan-atlas .article-references a{font-size:12px;justify-self:start}
+#hengduan-atlas .panel .primary{margin:21px 0 0;background:#264c42;color:#fff7e8;font-size:14px}
+#hengduan-atlas .panel .primary:hover{background:#39675a}
+#hengduan-atlas .map-presets{
+  position:absolute;z-index:4;bottom:62px;right:14px;
+  display:flex;gap:3px;align-items:center;padding:5px;
+  border:1px solid #7aa1a085;border-radius:99px;background:#132832ed;box-shadow:0 8px 25px #08141c40;
+}
+#hengduan-atlas .map-presets button,#hengduan-atlas .map-help summary{
+  white-space:nowrap;border:1px solid transparent;border-radius:30px;background:transparent;color:#dcece5;
+  min-height:40px;padding:6px 11px;font-size:13px;font-weight:620
+}
+#hengduan-atlas .map-presets [aria-pressed=true]{background:#dcece0;color:#173931}
+#hengduan-atlas .map-presets .terrain-fullscreen{position:static;border-color:#72918d77;padding:5px 10px;font-size:12px}
+#hengduan-atlas .map-presets .terrain-fullscreen[aria-pressed=true]{background:#36554e;color:#eef8f1}
+#hengduan-atlas .map-help{position:absolute;top:15px;right:17px;z-index:4;color:#e7f2ed}
+#hengduan-atlas .map-help summary{
+  display:grid;place-items:center;list-style:none;min-width:40px;min-height:40px;
+  padding:0;border:1px solid #728e88;background:#122832ed;font-weight:800;cursor:pointer
+}
+#hengduan-atlas .map-help summary::-webkit-details-marker{display:none}
+#hengduan-atlas .closeup-loading{position:absolute;z-index:6;top:64px;left:50%;transform:translateX(-50%);padding:.48rem .8rem;border-radius:2rem;border:1px solid #6d969a;background:#112934;color:#edf9f5;font-size:.76rem;white-space:nowrap;pointer-events:none}
+#hengduan-atlas .map-help p{
+  position:absolute;right:0;top:48px;width:min(243px,73vw);background:#122832f5;border:1px solid #688680;
+  border-radius:9px;padding:11px;color:#e4f0eb;font-size:13px;line-height:1.55
+}
+#hengduan-atlas .compass{top:70px}
+#hengduan-atlas .map-facts{
+  position:absolute;z-index:3;bottom:102px;left:14px;width:min(258px,64%);
+  background:#112831ef;border:1px solid #597f7d;border-radius:10px;padding:8px 10px;color:#e0f0ed
+}
+#hengduan-atlas .map-facts :is(.river-control,.level-control){margin:0;padding:0;border:0;font-size:13px}
+#hengduan-atlas .map-facts .example{font-size:12px;margin:5px 0 0;padding:0;border:0}
+#hengduan-atlas #ha-profile{height:48px}
+#hengduan-atlas .scene[data-model=true] .map-status{bottom:26px}
+#hengduan-atlas .scene:not([data-model=true]) .map-status{bottom:48px}
+#hengduan-atlas .panel .filter select{background:#fcf9ef;color:#233d34;border-color:#9bb0a1}
+#hengduan-atlas .panel .stop-list button{color:#2e5347;border-color:#c4d2c3}
+#hengduan-atlas .panel .stop-list button[aria-pressed=true]{color:#8a462b;border-bottom-color:#9d5635}
+@media(max-width:760px){
+  #hengduan-atlas .atlas .panel{padding:18px 19px 26px;border:0}
+  #hengduan-atlas .atlas .scene{height:clamp(330px,49svh,465px)}
+  #hengduan-atlas .map-brand{top:12px;left:10px}
+  #hengduan-atlas .map-help{right:9px;top:9px}
+  #hengduan-atlas .compass{top:58px}
+  #hengduan-atlas .map-presets{right:8px;bottom:70px;padding:3px;gap:0}
+  #hengduan-atlas .scene[data-satellite=true] .map-presets{bottom:max(70px,var(--map-credit-space,88px))}
+  #hengduan-atlas .scene[data-satellite=true] .stamp{font-size:9px;line-height:1.28}
+  #hengduan-atlas .scene[data-satellite=true] .stamp .sat-credit{font-size:inherit}
+  #hengduan-atlas .map-presets button{padding-inline:7px;min-height:43px;font-size:12px}
+  #hengduan-atlas .map-facts{bottom:128px;left:8px;width:min(240px,70%)}
+  #hengduan-atlas .scene[data-model=true] .map-status{display:none}
+  #hengduan-atlas .scene:not([data-model=true]) .map-status{bottom:42px;display:none}
+  #hengduan-atlas .scene .legend{display:none}
+}
+
+#hengduan-atlas .panel #ha-description:empty{display:none}
+#hengduan-atlas .article-place-note{margin-top:12px}
+
+#hengduan-atlas .atlas-labels span,#hengduan-atlas .pin{left:0;top:0}
+#hengduan-atlas .range-labels{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+}
+#hengduan-atlas .range-marker,#hengduan-atlas .range-context{
+  position:absolute;left:0;top:0;white-space:nowrap;min-width:0;
+}
+#hengduan-atlas .range-marker{
+  border:1px solid var(--range-tone);border-radius:6px;background:#10252bef;color:#fff5e8;
+  padding:5px 7px;min-height:32px;font-size:13px;font-weight:720;pointer-events:auto;
+  box-shadow:0 3px 12px #101f22c0;
+}
+#hengduan-atlas .range-marker::before{
+  content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--range-tone);
+}
+#hengduan-atlas .range-marker:hover{color:#142a30;background:var(--range-tone)}
+#hengduan-atlas .range-context{
+  padding:2px 5px;color:#fff7e5;text-shadow:0 1px 4px #07151c,0 0 4px #12231e;
+  font-size:13px;font-weight:700;
+}
+#hengduan-atlas .range-context.map-river{color:#a7ece7}
+#hengduan-atlas .range-context.map-anchor::before{content:"▲";font-size:8px;margin-right:4px;color:#ffe0a7}
+#hengduan-atlas .range-key{
+  position:absolute;z-index:2;left:15px;top:69px;background:#12282fe8;color:#efe9d8;border:1px solid #5a7e7d;
+  border-radius:5px;padding:4px 7px;font-size:11px;pointer-events:none;
+}
+#hengduan-atlas .range-key::before{
+  content:"";width:14px;height:5px;display:inline-block;background:linear-gradient(90deg,#9bbfea,#8adbbd,#f1ca79,#f29a7f);border-radius:2px;vertical-align:2px;margin-right:5px;
+}
+#hengduan-atlas .range-inline{
+  border:0;border-bottom:1px solid #568375;border-radius:0;color:#255647;background:transparent;
+  padding:0 1px;white-space:nowrap;font-weight:715;line-height:1.3
+}
+#hengduan-atlas .range-inline:hover{background:#d9e9dd}
+#hengduan-atlas .range-comparison{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 19px}
+#hengduan-atlas .range-comparison button{
+  border:1px solid #a3b8a9;background:#f4f6ec;color:#2b5347;font-size:12px;
+  border-radius:5px;padding:5px 8px;min-height:36px;
+}
+#hengduan-atlas .range-comparison [aria-pressed=true]{background:#2d594b;color:#fff4de;border-color:#2d594b}
+#hengduan-atlas .range-back{
+  margin:0 0 12px;padding:0 0 2px;background:none;border:0;border-bottom:1px solid #779d8b;color:#2b5c4e;font-size:13px
+}
+@media(max-width:760px){
+  #hengduan-atlas .range-marker{font-size:11px;padding:4px 5px;min-height:35px}
+  #hengduan-atlas .range-key{left:9px;top:52px;padding:3px 5px;font-size:10px}
+  #hengduan-atlas .range-context{font-size:11px}
+}
+@media(pointer:coarse){
+  #hengduan-atlas .range-comparison button,#hengduan-atlas .range-marker{min-height:44px}
+}
+
+#hengduan-atlas .section-launch{
+  position:absolute;z-index:4;left:15px;top:101px;min-height:34px;
+  padding:4px 10px;border:1px solid #749994;border-radius:20px;
+  background:#142c38ef;color:#edf6ef;font-size:12px;font-weight:700
+}
+#hengduan-atlas .section-launch[aria-expanded=true]{background:#e8c691;color:#233939;border-color:#e8c691}
+#hengduan-atlas .section-profile{
+  position:absolute;z-index:5;left:15px;right:15px;bottom:115px;
+  max-width:760px;margin-inline:auto;padding:10px 13px;
+  background:#122831fa;border:1px solid #668a86;border-radius:12px;color:#e7ede2;
+  box-shadow:0 10px 26px #07121b9c;font-size:12px
+}
+#hengduan-atlas .section-mobile-slot:empty{display:none}
+#hengduan-atlas .section-profile header{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#hengduan-atlas .section-profile h2{font:700 15px/1.25 system-ui;margin:0;color:inherit}
+#hengduan-atlas .section-tools{display:flex;align-items:center;gap:5px}
+#hengduan-atlas .section-tools button{
+  min-width:35px;min-height:33px;padding:3px 7px;border:1px solid #678c84;border-radius:6px;
+  background:#1b3944;color:#e8efe2;font:inherit;white-space:nowrap
+}
+#hengduan-atlas .section-tools button[aria-pressed=true]{background:#edc78d;color:#203631;border-color:#edc78d}
+#hengduan-atlas .section-plot{display:block;width:100%;height:136px;overflow:visible;touch-action:pan-y}
+#hengduan-atlas .section-profile input{width:100%;display:block;margin:0;accent-color:#efc385}
+#hengduan-atlas .section-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 7px;margin-top:5px}
+#hengduan-atlas .section-footer output{color:#ffe1a8;font-variant-numeric:tabular-nums}
+#hengduan-atlas .section-scale{color:#b8d0c6}
+#hengduan-atlas .section-route{
+  position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none
+}
+#hengduan-atlas .section-route[hidden]{display:none}
+#hengduan-atlas .section-marker{
+  width:12px;height:12px;position:absolute;z-index:4;top:0;left:0;
+  border-radius:50%;border:2px solid #fff0cc;background:#efb46b;box-shadow:0 0 0 2px #152e3e;pointer-events:none
+}
+#hengduan-atlas button.map-river.overview-river{pointer-events:auto;cursor:pointer;border:1px solid #5a8a93}
+#hengduan-atlas .map-river.overview-river{font-size:12px;color:#adf3f4;background:#132b37d6;border-radius:5px}
+#hengduan-atlas .section-article-action{
+  min-height:35px;padding:4px 10px;border:1px solid #84a495;border-radius:5px;
+  color:#285447;background:#e6eee3;font-weight:700;margin-top:8px
+}
+@media(max-width:760px){
+  #hengduan-atlas .section-launch{left:9px;top:74px;min-height:32px}
+  #hengduan-atlas .section-mobile-slot{padding:0 7px 8px}
+  #hengduan-atlas .section-mobile-slot .section-profile{position:relative;inset:auto;margin:0;z-index:auto;box-shadow:none}
+  #hengduan-atlas .section-profile{left:7px;right:7px;bottom:89px;padding:7px 8px}
+  #hengduan-atlas .section-profile h2{font-size:13px}
+  #hengduan-atlas .section-plot{height:92px}
+  #hengduan-atlas .section-tools button{min-height:31px}
+  #hengduan-atlas .map-river.overview-river{font-size:10px}
+}
+#hengduan-atlas .scene[data-satellite=true]{background:#243842}
+#hengduan-atlas .scene[data-satellite=true]::after{box-shadow:inset 0 0 70px #0b20274d}
+#hengduan-atlas .range-context.map-anchor{
+  padding:5px 8px;min-height:30px;cursor:pointer;pointer-events:auto;
+  border:1px solid var(--range-tone);border-radius:6px;background:#142f3beF;color:#fff0d3;
+  box-shadow:0 3px 12px #0a192bb3
+}
+#hengduan-atlas .range-context.map-anchor[data-primary=true],
+#hengduan-atlas .scene[data-satellite=true] .pin[aria-pressed=true]{
+  background:#f2d39d;color:#243438;border-color:#fff2ce;box-shadow:0 3px 15px #0a192bc0
+}
+#hengduan-atlas .range-context.map-anchor:is([data-primary=true],:hover)::before,
+#hengduan-atlas .scene[data-satellite=true] .pin[aria-pressed=true] i{color:#554927}
+#hengduan-atlas .range-context.map-anchor:hover{background:#ffeece;color:#243438}
+#hengduan-atlas .range-context.focus-river{background:#132b37da;border-radius:5px}
+@media(pointer:coarse){
+  #hengduan-atlas .range-context.map-anchor{min-height:37px}
+}
+#hengduan-atlas .compass{padding:0;cursor:pointer;pointer-events:auto;z-index:4}
+#hengduan-atlas .compass:hover{border-color:#ffda9d}
+#hengduan-atlas .range-context.map-anchor{
+  text-shadow:none;font-size:14px;font-weight:740;line-height:1.25;-webkit-font-smoothing:antialiased;
+}
+#hengduan-atlas .range-context.map-anchor[data-primary=true]{background:#ffe1a7;color:#1c2b31}
+#hengduan-atlas .river-traces{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#hengduan-atlas .river-traces[hidden]{display:none}
+#hengduan-atlas .river-traces path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hengduan-atlas .river-key{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 0;font-size:11px}
+#hengduan-atlas .river-key span::before{content:"";display:inline-block;width:10px;height:3px;border-radius:4px;margin:0 4px 2px 0;background:var(--river-color)}
+#hengduan-atlas #ha-place-count{margin:5px 0 0;color:#426057;font-size:12px;font-weight:650}
+#hengduan-atlas .panel .stop-list{max-height:245px;overflow:auto;overscroll-behavior:contain;padding:1px 3px 4px 1px;scrollbar-width:thin}
+#hengduan-atlas .panel .stop-list button{overflow-wrap:anywhere}
+@media(max-width:760px){
+  #hengduan-atlas .range-context.map-anchor{font-size:12px}
+  #hengduan-atlas .panel .stop-list{max-height:190px}
+}
+#hengduan-atlas .extent-button{
+  position:absolute;z-index:4;left:109px;top:101px;min-height:34px;
+  padding:4px 10px;border:1px solid #749994;border-radius:20px;background:#142c38ef;color:#edf6ef;font-size:12px;font-weight:700
+}
+#hengduan-atlas .extent-button[aria-pressed=true]{background:#e8c691;color:#233939}
+#hengduan-atlas .extent-label{border:1px dashed #e1c995;border-radius:5px;background:#233a3fe8;color:#ffe1a9}
+#hengduan-atlas .extent-notes{margin:6px 0;display:grid;grid-template-columns:auto 1fr;gap:3px 9px;color:#435f55;font-size:12px}
+#hengduan-atlas .extent-notes dt{font-weight:730}
+#hengduan-atlas .extent-notes dd{margin:0}
+#hengduan-atlas .extent-source{color:#316959;font-size:12px}
+#hengduan-atlas .geography-guide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;margin-top:9px}
+#hengduan-atlas .geography-guide button{min-height:34px;border:1px solid #a8bdb1;border-radius:5px;text-align:left;padding:4px 7px;color:#264f42;background:#edf1e7;font-size:12px}
+#hengduan-atlas .geography-guide .range-index-link{border-inline-start:3px solid var(--range-tone)}
+#hengduan-atlas .geography-guide .range-river-toggle{color:#285e69;background:#e7eeeb}
+#hengduan-atlas .geography-guide .range-river-toggle[aria-pressed=true]{background:#205b62;color:#fff}
+#hengduan-atlas .place-geography{margin:10px 0;padding:7px 10px;border-inline-start:3px solid #729b89;background:#e6ece1;color:#30584b;font-size:13px}
+#hengduan-atlas .place-geography p{margin:3px 0 0}
+@media(max-width:760px){
+  #hengduan-atlas .extent-button{left:98px;top:74px;min-height:32px}
+}
+#hengduan-atlas .geography-guide .range-river-toggle{border-inline-start:3px solid var(--river-tone)}
+#hengduan-atlas .geography-guide .range-index-link[aria-pressed=true]{background:#284b42;color:#fff8e0}
+#hengduan-atlas #ha-place-facts{margin:12px 0}
+#hengduan-atlas .summit-elevation{display:grid;gap:4px;padding:9px 11px;border-radius:6px;background:#dde9df;color:#26483c}
+#hengduan-atlas .summit-elevation strong{font-size:16px;font-variant-numeric:tabular-nums}
+#hengduan-atlas .summit-elevation a{color:#2b6658;justify-self:start;font-size:12px}
+#hengduan-atlas #ha-place-facts .place-geography{margin-bottom:0}
+#hengduan-atlas #ha-place-facts:not([hidden])+.description{margin:12px 0 16px}

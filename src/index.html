@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉 · B 3D 全景地图</title></head><body>
+<div id="hengduan-atlas" lang="zh-CN">
+<style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
+/* @include src/styles/art.css */
+</style>
+<header class="head">
+  <div class="mast">横断山脉 <span>地理图集</span></div>
+  <nav class="modes" aria-label="浏览方式">
+    <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
+    <button type="button" data-mode="places" aria-pressed="false">地标探索</button>
+    <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
+  </nav>
+  <button type="button" class="header-attribution" data-open-attribution>地图数据与署名</button>
+</header>
+<main id="ha-map-view">
+<div class="atlas">
+<nav class="rail" aria-label="地图导览章节">
+  <button type="button" data-story="overview" aria-pressed="true">山系总览</button>
+  <button type="button" data-story="relief" aria-pressed="false">岭谷地貌</button>
+  <button type="button" data-story="rivers" aria-pressed="false">三江并流</button>
+  <button type="button" class="mobile-topic" data-mode="columns" aria-pressed="false">专题专栏</button>
+</nav>
+<nav class="mobile-place-rail" aria-label="地标导航">
+  <button type="button" data-place-directory>‹ 地标目录</button>
+  <span id="ha-mobile-place-type"></span>
+  <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
+</nav>
+<figure class="map-figure" aria-label="横断山脉互动地图">
+  <div class="scene" id="ha-scene" data-model="true" data-satellite="false">
+    <canvas role="img" tabindex="0" aria-label="横断山脉三维地形。拖动环绕，滚轮或双指缩放，右键或方向键平移。"></canvas>
+    <div class="pins" aria-label="地图上的地标"></div>
+    <div class="range-labels" aria-label="山脉与河谷"></div>
+    <div class="map-discovery">
+      <div class="range-key"><span>代表岭带</span><span>主要河道</span></div>
+      <button type="button" class="section-launch" aria-expanded="false" aria-controls="ridge-section">东西向剖面</button>
+    </div>
+    <svg class="section-route" aria-hidden="true" hidden><path fill="none" stroke="#f7cf94" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/></svg>
+    <span class="section-marker" hidden aria-hidden="true"></span>
+    <section id="ridge-section" class="section-profile" aria-labelledby="ridge-section-title" hidden>
+      <header>
+        <h2 id="ridge-section-title">金沙江至大渡河</h2>
+        <div class="section-tools" aria-label="剖面显示">
+          <button type="button" data-section-scale="1" aria-label="水平和垂直等比例" aria-pressed="true">等比</button>
+          <button type="button" data-section-scale="5" aria-label="剖面垂直夸张五倍" aria-pressed="false">5×</button>
+          <button type="button" data-close-section aria-label="关闭剖面">关闭</button>
+        </div>
+      </header>
+      <svg class="section-plot" role="img" aria-label="北纬 29.60 度的东西向地形剖面，依次跨过金沙江、沙鲁里山、雅砻江、大雪山和大渡河"></svg>
+      <input type="range" id="ridge-offset" class="section-offset" min="0" max="1000" value="640" aria-label="剖面上的东西位置">
+      <div class="section-footer"><span class="section-scale"></span><output for="ridge-offset"></output></div>
+    </section>
+    <div class="scan-pass" aria-hidden="true"></div><div class="atlas-labels" aria-hidden="true"></div>
+    <div class="map-brand"><small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div></div>
+    <button class="compass" type="button" aria-label="恢复正北" title="恢复正北"><span aria-hidden="true">北 <i>↑</i></span></button>
+    <svg class="river-traces" aria-hidden="true" hidden></svg>
+    <div class="map-presets" aria-label="预设视角">
+      <button type="button" data-preset="home" aria-pressed="true">斜视</button>
+      <button type="button" data-preset="above" aria-pressed="false">俯瞰</button>
+      <button type="button" data-preset="across" aria-pressed="false">侧览</button>
+      <button type="button" class="terrain-fullscreen" aria-controls="ha-scene" aria-pressed="false">全屏</button>
+    </div>
+    <details class="map-help">
+      <summary aria-label="地图操作帮助">?</summary>
+      <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。总览主要讲解的区域宽约 720 公里、长约 890 公里，周边以较粗的高程网格延展。垂直倍率表示高差在模型中的放大程度。总览的「东西向剖面」沿北纬 29.60° 依次穿过金沙江谷、沙鲁里山、雅砻江谷、大雪山和大渡河谷。</p>
+    </details>
+    <div class="map-facts" hidden>
+    <label class="level-control" hidden><span id="ha-level-name"></span><input id="ha-level" type="range" min="0" max="100" value="50"></label>
+    <label class="river-control" hidden>河流<select id="ha-river"><option value="all">三江</option><option value="2">金沙江</option><option value="1">澜沧江</option><option value="0">怒江</option></select></label>
+    <div class="river-key" hidden></div>
+    <canvas id="ha-profile" role="img" aria-label="剖面高程图" hidden></canvas>
+    <p class="example" id="ha-example"></p>
+    </div>
+    <div class="closeup-loading" hidden role="status">正在载入地标近景</div>
+    <div class="map-status"><div id="ha-reading"></div></div><button type="button" class="fullscreen-attribution" data-open-attribution>地图署名</button>
+  </div>
+  <figcaption class="map-credit"><button type="button" data-open-attribution id="ha-map-credit">高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap</button></figcaption>
+</figure>
+  <section class="panel" aria-label="当前讲解">
+    <div class="reading-grip" aria-hidden="true"></div>
+    <button type="button" class="range-back" hidden>‹ 返回山系总览</button>
+    <header class="reading-header">
+      <div class="reading-cover" hidden></div>
+      <div class="reading-titles">
+        <p class="tag" id="ha-tag">山系总览</p>
+        <h1 id="ha-title">认识横断山脉</h1>
+      </div>
+    </header>
+    <div id="ha-place-facts" aria-label="地标资料" hidden></div>
+    <p id="ha-description" class="description" aria-live="polite">在同一张地图上认识横断山脉。沿江进入峡谷，再顺着山坡看气候、植被和冰雪怎样变化。</p>
+    <div class="mobile-reading-actions" hidden>
+      <button type="button" data-read-guide>读七脉六江</button>
+      <button type="button" data-show-section aria-controls="ridge-section" aria-expanded="false">东西向剖面</button>
+    </div>
+    <button type="button" id="ha-reading-credit" class="reading-credit" data-open-attribution>高程 · Mapzen Terrain Tiles</button>
+    <div class="section-mobile-slot"></div>
+    <section class="place-directory" aria-label="地标目录" hidden>
+    <div class="filter" hidden><label for="ha-category">地图筛选</label>
+      <select id="ha-category"><option value="all">全部地标</option><option value="site">景点</option><option value="peak">山峰</option><option value="lake">湖泊海子</option><option value="ice">冰川</option></select>
+    </div>
+    <p id="ha-place-count" role="status" hidden></p>
+    <div class="stop-list" aria-label="可选地标" hidden></div>
+    </section>
+    <div class="knowledge" id="ha-knowledge"></div>
+    <button type="button" class="extent-button" aria-pressed="false" hidden>地图范围定位</button>
+    <button type="button" id="ha-action" class="primary">了解三江并流</button>
+    <section class="related-places" aria-labelledby="ha-related-title" hidden>
+      <h2 id="ha-related-title">探索其他地标</h2>
+      <div class="place-types">
+        <button type="button" data-place-directory="site">景点</button>
+        <button type="button" data-place-directory="peak">山峰</button>
+        <button type="button" data-place-directory="lake">湖泊</button>
+        <button type="button" data-place-directory="ice">冰川</button>
+      </div>
+    </section>
+  </section>
+</div>
+
+</main>
+<dialog class="atlas-attribution" id="ha-attribution" aria-labelledby="ha-attribution-title">
+  <form method="dialog"><button type="submit" aria-label="关闭地图署名">关闭</button></form>
+  <h2 id="ha-attribution-title">地图数据与署名</h2>
+  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+</dialog>
+<main class="column-view" id="ha-column-view" aria-label="专题专栏" hidden>
+  <nav class="column-nav" aria-label="专题目录">
+    <div class="column-width column-nav-inner">
+      <button type="button" data-column="climate" aria-pressed="true">气候雪线</button>
+      <button type="button" data-column="life" aria-pressed="false">生物多样性</button>
+      <button type="button" data-column="people" aria-pressed="false">山地生活</button>
+      <button type="button" data-column="ice" aria-pressed="false">冰川保护</button>
+    </div>
+  </nav>
+  <div class="column-hero">
+    <div class="column-width column-hero-inner">
+      <div>
+        <p id="ha-column-topic" class="column-topic"></p>
+        <h1 id="ha-column-title" tabindex="-1"></h1>
+        <p id="ha-column-deck" class="column-deck"></p>
+      </div>
+      <div id="ha-column-cover" class="column-cover"></div>
+    </div>
+  </div>
+  <div class="column-width column-content">
+    <article class="column-article" aria-labelledby="ha-column-title">
+      <div id="ha-column-body"></div>
+      <div class="column-actions">
+        <button type="button" id="ha-column-return">返回地图</button>
+        <button type="button" id="ha-column-next" data-next-topic=""></button>
+      </div>
+    </article>
+    <aside class="column-support">
+      <h2>本文目录</h2>
+      <nav id="ha-column-outline" class="column-outline" aria-label="本文目录"></nav>
+      <div class="column-aside">
+        <h2>读图提示</h2>
+        <p id="ha-column-observation"></p>
+      </div>
+      <div class="column-aside">
+        <h2>资料来源</h2>
+        <div class="column-sources"><a id="ha-column-source"></a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="ha-media" aria-label="地貌实拍大图">
+  <div class="dialog-head"><form method="dialog"><button type="submit">关闭大图</button></form></div>
+  <img alt="">
+  <p class="media-caption"></p>
+  <p><a class="media-link" href="https://commons.wikimedia.org/">查看原图与授权</a></p>
+</dialog>
+<script>/* @include vendor/three-runtime.js */</script>
+<script>/* @include src/atlas.js */</script></div>
+</body></html>
