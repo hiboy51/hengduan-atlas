@@ -15,10 +15,12 @@
   fullscreenPanel.before(fullscreenHome);
   const fullscreenRescue=root.querySelector('.map-fullscreen-rescue');
   const fullscreenButton=fullscreenPanel.querySelector('button');
-  const fullscreenStatus=scene.querySelector('.map-fullscreen-status');
+  const fullscreenStatus=fullscreenPanel.querySelector('.map-fullscreen-status');
   let fullscreenPending=false;
   function syncFullscreen(){
     const active=document.fullscreenElement===root;
+    const returningFocus=!active&&fullscreenPanel.parentNode===fullscreenRescue&&document.activeElement===fullscreenButton;
+    // The atlas is fullscreen, not the scene. Keep the same exit control reachable off the map.
     if(active&&(mapView.hidden||scene.inert)){
       if(fullscreenPanel.parentNode!==fullscreenRescue) fullscreenRescue.append(fullscreenPanel);
     }else if(fullscreenPanel.parentNode!==fullscreenHome.parentNode) fullscreenHome.after(fullscreenPanel);
@@ -27,19 +29,19 @@
     fullscreenButton.setAttribute('aria-label',name);
     fullscreenButton.title=name;
     fullscreenButton.dataset.active=String(active);
+    if(returningFocus){
+      const nextFocus=mapView.hidden?(columnArticle?columnHeading:columnDirectoryHeading):mobileReadingButton;
+      nextFocus.focus({preventScroll:true});
+    }
     labelLayoutReady=false;
     queueRender();
   }
-  async function leaveMapFullscreen(){
-    if(document.fullscreenElement===root) await document.exitFullscreen();
+  function atlasScrollTop(){
+    return document.fullscreenElement===root?root.scrollTop:window.scrollY;
   }
-  function exitFullscreenForNavigation(){
-    if(document.fullscreenElement!==root) return;
-    syncFullscreen();
-    leaveMapFullscreen().catch(()=>{
-      fullscreenStatus.textContent='请点「退出全屏」返回普通浏览。';
-      syncFullscreen();
-    });
+  function scrollAtlasTo(top){
+    if(document.fullscreenElement===root) root.scrollTop=top;
+    else window.scrollTo(0,top);
   }
   fullscreenButton.hidden=false;
   fullscreenButton.addEventListener('click',async()=>{
@@ -53,11 +55,11 @@
     }
     fullscreenPending=true;
     try{
-      if(document.fullscreenElement===root) await leaveMapFullscreen();
-      else {
-        await root.requestFullscreen({navigationUI:'hide'});
-        if(mapView.hidden||scene.inert) exitFullscreenForNavigation();
-      }
+      if(document.fullscreenElement===root){
+        const articleScroll=mapView.hidden?atlasScrollTop():null;
+        await document.exitFullscreen();
+        if(articleScroll!==null&&mapView.hidden) scrollAtlasTo(articleScroll);
+      }else await root.requestFullscreen({navigationUI:'hide'});
     }catch{
       fullscreenStatus.textContent='浏览器未能切换全屏，请重试。';
     }finally{
@@ -754,11 +756,11 @@ function setMobileView(view){
   mapView.dataset.mobileView=view;
   const reading=compactSection.matches&&view==='reading';
   scene.inert=reading;
-  if(reading) exitFullscreenForNavigation();
   readingPanel.inert=compactSection.matches&&!reading;
   for(const button of mobileViewButtons){
     button.setAttribute('aria-pressed',String(button.dataset.mobileView===view));
   }
+  syncFullscreen();
 }
 for(const button of mobileViewButtons){
   button.addEventListener('click',()=>{
@@ -768,7 +770,7 @@ for(const button of mobileViewButtons){
 }
 function scrollToMapOnMobile(){
   setMobileView('map');
-  if(compactSection.matches&&window.scrollY) window.scrollTo(0,0);
+  if(compactSection.matches&&atlasScrollTop()) scrollAtlasTo(0);
 }
 function showMountainRange(id){
   if(!Object.hasOwn(mountainRanges,id)) return;
@@ -1013,6 +1015,8 @@ function openMap(){
   mapView.hidden=false;
   columnView.hidden=true;
   highlightBrowseMode();
+  scrollAtlasTo(0);
+  syncFullscreen();
   queueRender();
   return true;
 }
@@ -1040,9 +1044,9 @@ function openColumn(key,articleId,sectionId){
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
   flight=null;
   mapView.hidden=true;
-  exitFullscreenForNavigation();
   columnView.hidden=false;
   highlightBrowseMode();
+  syncFullscreen();
   for(const link of columnNav.querySelectorAll('[data-column]')){
     if(link.dataset.column===topicKey) link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
@@ -1059,7 +1063,7 @@ function openColumn(key,articleId,sectionId){
   if(!article){
     columnDirectoryHeading.textContent=topic.title;
     columnArticleList.replaceChildren(...topic.articles.map(item=>columnEntry(topicKey,item)));
-    window.scrollTo(0,0);
+    scrollAtlasTo(0);
     columnDirectoryHeading.focus({preventScroll:true});
     return;
   }
@@ -1123,7 +1127,7 @@ function openColumn(key,articleId,sectionId){
 
   if(columnSection) focusColumnSection(columnSection,false);
   else {
-    window.scrollTo(0,0);
+    scrollAtlasTo(0);
     columnHeading.focus({preventScroll:true});
   }
 }
@@ -1509,7 +1513,7 @@ function renderLookupPreview(){
     state.river='all';
     if(id && category.value!=='all' && !landmarkCategories[id].includes(category.value)) category.value='all';
     renderDetails();
-    if(compactSection.matches&&window.scrollY) window.scrollTo(0,0);
+    if(compactSection.matches&&atlasScrollTop()) scrollAtlasTo(0);
     if(id) setPlaceScope(false,previous,departure);
     else frameMap(chapters.overview[7]);
   }
@@ -1818,6 +1822,11 @@ function renderLookupPreview(){
     locatorAction.textContent=regional?'飞回卫星近景':'查看全局位置';
     placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+places[place][0]);
   }
+  function finishAtlasStartup(){
+    if(!root.hasAttribute('data-atlas-loading')) return;
+    for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
+    root.removeAttribute('data-atlas-loading');
+  }
   let labelSettleTimer;
   function holdMapLabels(){
     clearTimeout(labelSettleTimer);
@@ -1856,6 +1865,7 @@ function renderLookupPreview(){
       nextPose=false;
       if(flight||controlsMoved) holdMapLabels();
       draw(moveCamera,labelSettleTimer!==undefined);
+      finishAtlasStartup();
       frame=undefined;
       if(flight||controlsMoved) queueRender();
       if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
@@ -1869,5 +1879,6 @@ function renderLookupPreview(){
   initializePlaceLocator();
   syncMobileControls();
   initializeAtlasNavigation();
+  if(mapView.hidden) finishAtlasStartup();
   queueRender();
 })();

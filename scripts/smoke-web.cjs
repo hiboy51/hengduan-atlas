@@ -65,22 +65,21 @@ async function checkLargeMobileText(browser) {
       await fs.click();
       await page.waitForFunction(() => !!document.fullscreenElement);
       await page.locator('[data-mobile-view=reading]').click();
-      await page.waitForFunction(() => !document.fullscreenElement);
-      await page.locator('[data-mobile-view=map]').click();
+      await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').waitFor({state: 'visible', timeout});
+      assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
       if (viewport.width === 390) {
-        await fs.click();
-        await page.waitForFunction(() => !!document.fullscreenElement);
         await page.evaluate(() => Object.defineProperty(document, 'exitFullscreen', {
           configurable: true, value: () => Promise.reject(new Error('Test: browser denied exit'))
         }));
-        await page.locator('[data-mobile-view=reading]').click();
-        await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').waitFor({state: 'visible', timeout});
-        await page.evaluate(() => { delete document.exitFullscreen; });
         await fs.click();
-        await page.waitForFunction(() => !document.fullscreenElement);
-        assert.equal(await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').count(), 0);
-        await page.locator('[data-mobile-view=map]').click();
+        await page.getByText('浏览器未能切换全屏，请重试。').waitFor({state: 'visible', timeout});
+        assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
+        await page.evaluate(() => { delete document.exitFullscreen; });
       }
+      await fs.click();
+      await page.waitForFunction(() => !document.fullscreenElement);
+      assert.equal(await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').count(), 0);
+      await page.locator('[data-mobile-view=map]').click();
       if (await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open)) await help.click();
       await page.locator('.mobile-camera-tools .map-help summary').click();
       assert.equal(await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open), true);
@@ -100,6 +99,106 @@ async function checkLargeMobileText(browser) {
         await page.waitForFunction(() => !document.fullscreenElement);
       }
       console.log('Verified large-text mobile navigation and fullscreen at ' + viewport.width + ' × ' + viewport.height + '.');
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+async function checkFullscreenNavigation(page, mobile) {
+  const fs = page.getByRole('button', {name: '退出全屏', exact: true});
+  const rescue = page.locator('.map-fullscreen-rescue button');
+  const canvas = page.locator('#ha-scene > canvas');
+  const assertActive = async (step, parked = false) => {
+    assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas', step);
+    await fs.waitFor({state: 'visible', timeout});
+    assert.equal(await rescue.count(), Number(parked), step + ': exit position');
+  };
+  await page.getByRole('button', {name: '全屏地图', exact: true}).click();
+  await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas');
+  for (const story of ['relief', 'rivers', 'overview']) {
+    await page.locator('[data-story=' + story + ']').click();
+    assert.equal(new URL(page.url()).hash, '#story=' + story);
+    await assertActive(story);
+  }
+  if (mobile) {
+    await page.locator('[data-mobile-view=reading]').click();
+    await assertActive('Chapter reading', true);
+    await page.locator('#ha-reading-credit').click();
+    await page.locator('#ha-attribution[open]').waitFor();
+    await page.getByRole('button', {name: '关闭地图署名'}).click();
+    await assertActive('Closing attribution', true);
+    await page.locator('[data-mobile-view=map]').click();
+    await assertActive('Back to the map');
+  }
+  await page.locator('.modes [data-mode=places]').click();
+  await assertActive('Landmark directory', mobile);
+  await page.locator('#ha-place-query').fill('雅拉雪山');
+  await page.locator('.stop-list').getByText('雅拉雪山', {exact: true}).first().click();
+  await assertActive('Landmark selected');
+  await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+  await page.locator('.place-locator').click();
+  await assertActive('Regional view');
+  await page.locator(mobile ? '.mobile-place-rail [data-mode=columns]' : '.modes [data-mode=columns]').click();
+  await assertActive('Column directory', true);
+  await page.locator('#ha-column-articles .column-entry').first().click();
+  await assertActive('Column article', true);
+  await page.locator('#ha-column-outline a').first().click();
+  await page.waitForFunction(() => location.hash.includes('section=1') &&
+    document.querySelector('#hengduan-atlas').scrollTop > 0);
+  await assertActive('Article table of contents', true);
+  await page.goBack();
+  await page.waitForFunction(() => !location.hash.includes('section='));
+  await assertActive('Same-document history', true);
+  await page.locator('.modes [data-mode=story]').click();
+  await canvas.waitFor({state: 'visible', timeout});
+  await assertActive('Return to overview');
+  await page.locator(mobile ? '.rail [data-mode=columns]' : '.modes [data-mode=columns]').click();
+  await assertActive('Open columns again', true);
+  await page.locator('#ha-column-articles .column-entry').first().click();
+  await page.locator('#ha-column-outline a').first().click();
+  const sectionUrl = page.url();
+  await fs.click();
+  await page.waitForFunction(() => !document.fullscreenElement && window.scrollY > 0);
+  assert.equal(page.url(), sectionUrl, 'Exit should keep the current section');
+}
+
+async function checkStartup(browser) {
+  for (const viewport of [{width: 320, height: 700}, {width: 1378, height: 950}]) {
+    const mobile = viewport.width < 760;
+    const page = await browser.newPage({viewport, hasTouch: mobile, isMobile: mobile, reducedMotion: 'reduce'});
+    try {
+      // Load the real HTML and CSS first, but hold back application initialization.
+      await page.route(base.href, async route => {
+        const response = await route.fetch();
+        const body = await response.text();
+        assert.ok(body.includes('<script>\n(() => {'));
+        await route.fulfill({response, body: body.replace('<script>\n(() => {', '<script id="deferred-atlas" type="text/plain">\n(() => {')});
+      });
+      await page.goto(new URL(mobile ? '#place=yala' : '#story=overview', base).href);
+      if (mobile) await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
+      await page.getByRole('status').filter({hasText: '正在准备地图'}).waitFor();
+      assert.deepEqual(await page.evaluate(() => {
+        const root = document.querySelector('#hengduan-atlas'), atlas = root.querySelector('.atlas');
+        return [root.dataset.view, atlas.inert, getComputedStyle(atlas).opacity,
+          root.querySelector('.modes').inert, document.documentElement.scrollWidth === innerWidth];
+      }), ['story', true, '0', true, true]);
+      const before = await page.locator('#hengduan-atlas').boundingBox();
+      await page.evaluate(() => {
+        const script = document.createElement('script');
+        script.textContent = document.querySelector('#deferred-atlas').textContent;
+        document.body.append(script);
+      });
+      await page.waitForFunction(() => !document.querySelector('#hengduan-atlas').hasAttribute('data-atlas-loading'));
+      assert.equal(await page.locator('.atlas').evaluate(node => node.inert), false);
+      assert.equal(await page.locator('.atlas-startup').isVisible(), false);
+      const after = await page.locator('#hengduan-atlas').boundingBox();
+      assert.ok(Math.abs(before.height - after.height) <= 1, 'Startup should reserve the atlas height');
+      if (mobile) {
+        await page.locator('.mobile-camera-tools .map-fullscreen-toggle').waitFor();
+        await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+      }
+      console.log('Verified delayed startup at ' + viewport.width + ' × ' + viewport.height + '.');
     } finally {
       await page.close();
     }
@@ -163,11 +262,15 @@ async function smoke() {
         const scene = document.querySelector('#ha-scene');
         return scene.dataset.placeScope === 'region' && scene.dataset.model === 'true';
       }, {}, {timeout});
+      if (mobile) await page.evaluate(() => { delete document.fullscreenEnabled; });
+      await page.locator('.modes [data-mode=story]').click();
+      await checkFullscreenNavigation(page, mobile);
       assert.deepEqual(errors, []);
-      console.log(`Verified atlas navigation and satellite imagery at ${viewport.width} × ${viewport.height}.`);
+      console.log(`Verified atlas navigation, fullscreen and satellite imagery at ${viewport.width} × ${viewport.height}.`);
       await page.close();
     }
     await checkLargeMobileText(browser);
+    await checkStartup(browser);
   } finally {
     await browser.close();
   }

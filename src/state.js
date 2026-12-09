@@ -37,7 +37,7 @@ function navigationSnapshot(){
     query:placeQuery.value,category:category.value,
     lookupQuery:lookupQuery.value,lookupOpened:lookupSection.open,lookupSearched:Boolean(lookupStatus.textContent),
     topic:columnTopic,article:columnArticle,
-    scroll:{window:window.scrollY,panel:root.querySelector('.panel').scrollTop,list:stopList.scrollTop}
+    scroll:{window:atlasScrollTop(),panel:root.querySelector('.panel').scrollTop,list:stopList.scrollTop}
   };
 }
 
@@ -132,7 +132,7 @@ function restoreAtlasLocation(snapshot){
       }
       requestAnimationFrame(()=>{
         const {window:y,panel,list}=snapshot.scroll;
-        window.scrollTo(0,y);
+        scrollAtlasTo(y);
         root.querySelector('.panel').scrollTop=panel;
         stopList.scrollTop=list;
         if(columnView.hidden&&!state.place&&!state.preview&&state.mode==='places') placeQuery.focus({preventScroll:true});
@@ -150,6 +150,7 @@ function initializeAtlasNavigation(){
   history.scrollRestoration='manual';
   addEventListener('popstate',event=>restoreAtlasLocation(event.state?.atlas));
   addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
+  root.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   root.querySelector('.panel').addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   stopList.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   if(location.hash||history.state?.atlas) restoreAtlasLocation(history.state?.atlas);

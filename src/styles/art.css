@@ -380,5 +380,23 @@
 #hengduan-atlas .map-fullscreen-rescue .map-fullscreen-status{top:auto;bottom:calc(100% + 6px)}
 #hengduan-atlas .map-fullscreen-rescue .map-fullscreen{
   position:fixed;top:auto;right:max(8px,env(safe-area-inset-right));
-  bottom:max(56px,env(safe-area-inset-bottom));z-index:20;max-width:48%;
+  bottom:max(8px,env(safe-area-inset-bottom));z-index:20;max-width:48%;
+}
+#hengduan-atlas:not([data-view=columns]) .map-fullscreen-rescue .map-fullscreen{
+  bottom:calc(54px + env(safe-area-inset-bottom));
+}
+#hengduan-atlas[data-view=columns]:fullscreen .column-view{
+  padding-bottom:calc(58px + env(safe-area-inset-bottom));
+}
+
+/* Reserve the map layout while startup runs, without exposing undocked controls. */
+#hengduan-atlas #ha-map-view{position:relative}
+#hengduan-atlas .atlas-startup{display:none}
+#hengduan-atlas[data-atlas-loading] :is(.atlas,.modes,.header-attribution){
+  opacity:0;pointer-events:none;
+}
+#hengduan-atlas[data-atlas-loading] .atlas-startup{
+  position:absolute;inset:0;display:grid;place-items:center;padding:16px;
+  background:radial-gradient(ellipse at 40% 30%,#304437,#14251f 85%);
+  color:var(--map-text);text-align:center;font-size:1rem;
 }

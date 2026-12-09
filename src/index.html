@@ -1,21 +1,25 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉 · B 3D 全景地图</title></head><body>
-<div id="hengduan-atlas" lang="zh-CN">
+<div id="hengduan-atlas" lang="zh-CN" data-view="story" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css */
 </style>
 <header class="head">
   <div class="mast">横断山脉 <span>地理图集</span></div>
-  <nav class="modes" aria-label="浏览方式">
+  <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
     <button type="button" data-mode="places" aria-pressed="false">地标探索</button>
     <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
   </nav>
-  <button type="button" class="header-attribution" data-open-attribution>地图数据与署名</button>
+  <button type="button" class="header-attribution" data-open-attribution inert>地图数据与署名</button>
 </header>
 <div class="map-fullscreen-rescue"></div>
-<main id="ha-map-view">
-<div class="atlas">
+<main id="ha-map-view" data-mobile-view="map">
+<div class="atlas-startup">
+  <p class="atlas-loading-status" role="status">正在准备地图…</p>
+  <noscript><style>#hengduan-atlas .atlas-loading-status{display:none}</style><p>此地图需要启用 JavaScript。</p></noscript>
+</div>
+<div class="atlas" inert>
 <nav class="rail" aria-label="地图导览章节">
   <button type="button" data-story="overview" aria-pressed="true">山系总览</button>
   <button type="button" data-story="relief" aria-pressed="false">岭谷地貌</button>
@@ -68,7 +72,7 @@
     <div class="camera-actions">
       <button class="compass" type="button" aria-label="恢复正北" title="恢复正北"><span aria-hidden="true">北 <i>↑</i></span></button>
       <div class="map-fullscreen">
-        <button type="button" class="map-fullscreen-toggle" aria-controls="ha-map-view" aria-label="全屏地图" title="全屏地图" hidden><svg class="fullscreen-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-enter d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path data-exit d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg><span class="map-fullscreen-label">全屏地图</span></button>
+        <button type="button" class="map-fullscreen-toggle" aria-controls="hengduan-atlas" aria-label="全屏地图" title="全屏地图" hidden><svg class="fullscreen-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-enter d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path data-exit d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg><span class="map-fullscreen-label">全屏地图</span></button>
         <p class="map-fullscreen-status" role="status" aria-live="polite"></p>
       </div>
       <details class="map-help">
