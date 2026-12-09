@@ -12,8 +12,8 @@ async function checkLargeMobileText(browser) {
       // Simulate enlarged default text without zooming or enlarging the viewport.
       await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
       await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.mode === 'webgl');
-      const issues = await page.evaluate(() => {
-        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary';
+      const readLayoutIssues = () => page.evaluate(() => {
+        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary,.map-brand small,.map-fullscreen-toggle';
         const controls = [...document.querySelectorAll(selectors)].filter(node => node.getClientRects().length);
         const rects = controls.map(node => ({node, name: node.textContent.trim(), box: node.getBoundingClientRect()}));
         const issues = [];
@@ -29,7 +29,50 @@ async function checkLargeMobileText(browser) {
         }
         return issues;
       });
-      assert.deepEqual(issues, [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
+      assert.deepEqual(await readLayoutIssues(), [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
+      const fs = page.locator('.map-fullscreen-toggle');
+      const route = await page.evaluate(() => location.hash);
+      assert.equal(await fs.textContent(), '全屏地图');
+      await fs.click();
+      await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas');
+      assert.equal(await fs.textContent(), '退出全屏');
+      assert.deepEqual(await readLayoutIssues(), [], 'Fullscreen controls at ' + viewport.width + ' × ' + viewport.height);
+      const hit = await fs.evaluate(node => {
+        const r = node.getBoundingClientRect();
+        return r.width >= 44 && r.height >= 44 && node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      });
+      assert.ok(hit, 'Exit fullscreen must remain tappable');
+      const help = page.locator('.mobile-camera-tools .map-help summary');
+      await help.click();
+      assert.equal(await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open), true);
+      await fs.click();
+      await page.waitForFunction(() => !document.fullscreenElement);
+      assert.equal(await fs.textContent(), '全屏地图');
+      assert.equal(await page.evaluate(() => location.hash), route);
+      await fs.click();
+      await page.waitForFunction(() => !!document.fullscreenElement);
+      await page.evaluate(() => document.exitFullscreen());
+      await page.waitForFunction(() => !document.fullscreenElement && document.querySelector('.map-fullscreen-toggle').textContent === '全屏地图');
+      await fs.click();
+      await page.waitForFunction(() => !!document.fullscreenElement);
+      await page.locator('[data-mobile-view=reading]').click();
+      await page.waitForFunction(() => !document.fullscreenElement);
+      await page.locator('[data-mobile-view=map]').click();
+      if (viewport.width === 390) {
+        await fs.click();
+        await page.waitForFunction(() => !!document.fullscreenElement);
+        await page.evaluate(() => Object.defineProperty(document, 'exitFullscreen', {
+          configurable: true, value: () => Promise.reject(new Error('Test: browser denied exit'))
+        }));
+        await page.locator('[data-mobile-view=reading]').click();
+        await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').waitFor({state: 'visible', timeout});
+        await page.evaluate(() => { delete document.exitFullscreen; });
+        await fs.click();
+        await page.waitForFunction(() => !document.fullscreenElement);
+        assert.equal(await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').count(), 0);
+        await page.locator('[data-mobile-view=map]').click();
+      }
+      if (await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open)) await help.click();
       await page.locator('.mobile-camera-tools .map-help summary').click();
       assert.equal(await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open), true);
       await page.locator('.mobile-camera-tools .map-help summary').click();
@@ -37,7 +80,7 @@ async function checkLargeMobileText(browser) {
       await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
       await page.locator('[data-mobile-view=map]').click();
       await page.locator('#ha-scene > canvas').waitFor({state: 'visible', timeout});
-      console.log('Verified large-text mobile navigation at ' + viewport.width + ' × ' + viewport.height + '.');
+      console.log('Verified large-text mobile navigation and fullscreen at ' + viewport.width + ' × ' + viewport.height + '.');
     } finally {
       await page.close();
     }
@@ -68,6 +111,32 @@ async function smoke() {
         await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
         await page.locator('[data-mobile-view=map]').click();
         await canvas.waitFor({state: 'visible', timeout});
+      }
+      if (mobile) {
+        const fullscreen = page.locator('.map-fullscreen-toggle');
+        const compassArrow = page.locator('.compass i');
+        const heading = () => compassArrow.evaluate(node => node.style.transform);
+        const previousHeading = await heading();
+        const mapBox = await canvas.boundingBox();
+        const x = mapBox.x + mapBox.width * .50, y = mapBox.y + mapBox.height * .45;
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 36, y + 8, {steps: 4});
+        await page.mouse.up();
+        await page.waitForFunction(previous => document.querySelector('.compass i').style.transform !== previous, previousHeading);
+        const rotatedHeading = await heading();
+        await fullscreen.click();
+        await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas');
+        assert.equal(await canvas.getAttribute('data-imagery'), 'close-yala');
+        await fullscreen.click();
+        await page.waitForFunction(() => !document.fullscreenElement);
+        assert.equal(await canvas.getAttribute('data-imagery'), 'close-yala');
+        assert.equal(await page.evaluate(() => location.hash), '#place=yala');
+        assert.equal(await heading(), rotatedHeading);
+        await page.evaluate(() => Object.defineProperty(document, 'fullscreenEnabled', {configurable: true, value: false}));
+        await fullscreen.click();
+        await page.getByText('当前浏览器不支持网页全屏。').waitFor({state: 'visible', timeout});
+        assert.equal(await page.evaluate(() => document.fullscreenElement), null);
       }
       await page.locator('.place-locator').click();
       await page.waitForFunction(() => {

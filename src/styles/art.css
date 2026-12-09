@@ -340,3 +340,31 @@
   #hengduan-atlas #ha-map-view .atlas .panel{grid-area:2/1/3/3}
   #hengduan-atlas .mobile-map-switch{grid-area:3/2;align-content:end}
 }
+
+/* Fullscreen lives above the map, not in the crowded place/camera dock. */
+#hengduan-atlas .map-fullscreen{
+  position:absolute;top:20px;right:145px;z-index:9;
+  display:grid;justify-items:end;max-width:calc(100% - 12rem);
+}
+#hengduan-atlas .map-fullscreen-toggle{
+  min-height:44px;min-width:44px;padding:5px 10px;
+  border:1px solid #718e7b;border-radius:7px;background:#192e26;color:#f7ead1;
+  font-family:inherit;font-size:.8125rem;font-weight:700;line-height:1.25;
+  overflow-wrap:anywhere;
+}
+#hengduan-atlas .map-fullscreen-toggle:focus-visible{outline:2px solid #eccc91;outline-offset:2px}
+#hengduan-atlas .map-fullscreen-status{
+  margin:4px 0 0;padding:6px 8px;border-radius:5px;max-width:17em;
+  background:#192e26;color:#f7ead1;font-size:.75rem;line-height:1.35;
+}
+#hengduan-atlas .map-fullscreen-status:empty{display:none}
+#hengduan-atlas:fullscreen{overflow:auto;background:var(--atlas-paper)}
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas .map-fullscreen{
+    top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));max-width:46%;
+  }
+}
+#hengduan-atlas .map-fullscreen-rescue .map-fullscreen{
+  position:fixed;top:auto;right:max(8px,env(safe-area-inset-right));
+  bottom:max(56px,env(safe-area-inset-bottom));z-index:20;max-width:48%;
+}

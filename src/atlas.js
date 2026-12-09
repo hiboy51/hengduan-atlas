@@ -10,7 +10,59 @@
   const closeupAnchor=document.createElement('span');
   closeupAnchor.className='closeup-anchor';
   closeupAnchor.setAttribute('aria-hidden','true');
-  const labelControls=scene.querySelectorAll('.map-brand,.map-discovery,.map-status,.map-help,.compass,.place-locator,.map-facts,.section-marker');
+  const fullscreenPanel=scene.querySelector('.map-fullscreen');
+  const fullscreenHome=document.createComment('Map fullscreen control');
+  fullscreenPanel.before(fullscreenHome);
+  const fullscreenRescue=root.querySelector('.map-fullscreen-rescue');
+  const fullscreenButton=fullscreenPanel.querySelector('button');
+  const fullscreenStatus=scene.querySelector('.map-fullscreen-status');
+  let fullscreenPending=false;
+  function syncFullscreen(){
+    const active=document.fullscreenElement===root;
+    if(active&&(mapView.hidden||scene.inert)){
+      if(fullscreenPanel.parentNode!==fullscreenRescue) fullscreenRescue.append(fullscreenPanel);
+    }else if(fullscreenPanel.parentNode!==scene) fullscreenHome.after(fullscreenPanel);
+    fullscreenButton.textContent=active?'退出全屏':'全屏地图';
+    labelLayoutReady=false;
+    queueRender();
+  }
+  async function leaveMapFullscreen(){
+    if(document.fullscreenElement===root) await document.exitFullscreen();
+  }
+  function exitFullscreenForNavigation(){
+    if(document.fullscreenElement!==root) return;
+    syncFullscreen();
+    leaveMapFullscreen().catch(()=>{
+      fullscreenStatus.textContent='请点「退出全屏」返回普通浏览。';
+      syncFullscreen();
+    });
+  }
+  fullscreenButton.hidden=false;
+  fullscreenButton.addEventListener('click',async()=>{
+    if(fullscreenPending) return;
+    fullscreenStatus.textContent='';
+    if(document.fullscreenElement!==root&&(!document.fullscreenEnabled||!root.requestFullscreen)){
+      fullscreenStatus.textContent='当前浏览器不支持网页全屏。';
+      labelLayoutReady=false;
+      queueRender();
+      return;
+    }
+    fullscreenPending=true;
+    try{
+      if(document.fullscreenElement===root) await leaveMapFullscreen();
+      else {
+        await root.requestFullscreen({navigationUI:'hide'});
+        if(mapView.hidden||scene.inert) exitFullscreenForNavigation();
+      }
+    }catch{
+      fullscreenStatus.textContent='浏览器未能切换全屏，请重试。';
+    }finally{
+      fullscreenPending=false;
+      syncFullscreen();
+    }
+  });
+  document.addEventListener('fullscreenchange',syncFullscreen);
+  const labelControls=scene.querySelectorAll('.map-brand,.map-discovery,.map-status,.map-help,.map-fullscreen,.compass,.place-locator,.map-facts,.section-marker');
   const mapLabelPlacements=new WeakMap();
   let labelLayoutReady=false;
   const regionLabels=[
@@ -698,6 +750,7 @@ function setMobileView(view){
   mapView.dataset.mobileView=view;
   const reading=compactSection.matches&&view==='reading';
   scene.inert=reading;
+  if(reading) exitFullscreenForNavigation();
   readingPanel.inert=compactSection.matches&&!reading;
   for(const button of mobileViewButtons){
     button.setAttribute('aria-pressed',String(button.dataset.mobileView===view));
@@ -983,6 +1036,7 @@ function openColumn(key,articleId,sectionId){
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
   flight=null;
   mapView.hidden=true;
+  exitFullscreenForNavigation();
   columnView.hidden=false;
   highlightBrowseMode();
   for(const link of columnNav.querySelectorAll('[data-column]')){

@@ -13,6 +13,7 @@
   </nav>
   <button type="button" class="header-attribution" data-open-attribution>地图数据与署名</button>
 </header>
+<div class="map-fullscreen-rescue"></div>
 <main id="ha-map-view">
 <div class="atlas">
 <nav class="rail" aria-label="地图导览章节">
@@ -53,6 +54,10 @@
     <div class="scan-pass" aria-hidden="true"></div><div class="atlas-labels" aria-hidden="true"></div>
     <div class="map-brand">
       <small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div>
+    </div>
+    <div class="map-fullscreen">
+      <button type="button" class="map-fullscreen-toggle" aria-controls="ha-map-view" hidden>全屏地图</button>
+      <p class="map-fullscreen-status" role="status" aria-live="polite"></p>
     </div>
     <button type="button" class="place-locator" hidden>
       <svg viewBox="0 0 120 106" aria-hidden="true">
