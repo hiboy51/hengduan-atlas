@@ -70,10 +70,7 @@ function activeArea(options,zoom,pose,previous){
   if(options.focusRange&&zoom>=2.37&&demSource['range-'+options.focusRange]) return getArea('range-'+options.focusRange);
   const x=region.x0+(region.x1-region.x0)*pose.u,z=region.z0+(region.z1-region.z0)*pose.v;
   if(options.area?.startsWith('close-')){
-    const closeup=getArea(options.area);
-    // Keep one mesh throughout the flight and while exploring adjacent terrain.
-    // Its outer grid blends into the wider scene.
-    return closeup;
+    return zoom>=18&&terrainLayerReady(options.area)?getArea(options.area):region;
   }
   if(previous&&previous!==region&&!previous.id.startsWith('range-')&&zoom>=9.25){
     const padding=1.9;
@@ -86,7 +83,7 @@ function activeArea(options,zoom,pose,previous){
   }
   const [longitude,latitude]=coords(x,z);
   for(const name of Object.keys(demSource)){
-    if(name==='regional'||name.startsWith('range-')||name.startsWith('close-')) continue;
+    if(name==='regional'||name.startsWith('range-')||isLocalTile(name)) continue;
     const [lo,so,hi,no]=demSource[name].bounds;
     if(longitude>=lo&&longitude<=hi&&latitude>=so&&latitude<=no) return getArea(name);
   }
@@ -97,6 +94,25 @@ function backgroundElevation(x,z){
 }
 function currentElevation(area,x,z){
   return inArea(area,x,z)?meshHeight(area,x,z):backgroundElevation(x,z);
+}
+function triangleHeight(area,x,z){
+  const u=clamp((x-area.x0)/area.dx,0,area.w-1),v=clamp((z-area.z0)/area.dz,0,area.h-1);
+  const column=Math.min(area.w-2,Math.floor(u)),row=Math.min(area.h-2,Math.floor(v));
+  const x0=area.x0+column*area.dx,z0=area.z0+row*area.dz;
+  const fx=u-column,fz=v-row;
+  const upperRight=meshHeight(area,x0+area.dx,z0),lowerLeft=meshHeight(area,x0,z0+area.dz);
+  if(fx+fz<=1) return meshHeight(area,x0,z0)*(1-fx-fz)+upperRight*fx+lowerLeft*fz;
+  return meshHeight(area,x0+area.dx,z0+area.dz)*(fx+fz-1)+upperRight*(1-fz)+lowerLeft*(1-fx);
+}
+function coreHeightDelta(area,parent,x,z){
+  const margin=Math.min(x-area.x0,area.x1-x,z-area.z0,area.z1-z);
+  const t=clamp(margin/1.15,0,1);
+  if(!t) return 0;
+  return (metres(area,x,z)-triangleHeight(parent,x,z))*t*t*(3-2*t);
+}
+function sceneElevation(detail,core,weight,x,z){
+  if(!core||!inArea(core,x,z)) return currentElevation(detail,x,z);
+  return triangleHeight(detail,x,z)+coreHeightDelta(core,detail,x,z)*weight;
 }
 function profileFor(area,amount){
   const margin=area===region?.08:.07;
@@ -174,11 +190,12 @@ function terrainMaterial(config={}){
   const values={
     exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
-    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
+    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
   };
   return new T.RawShaderMaterial({
     glslVersion:T.GLSL3,vertexShader:terrainVertex,fragmentShader:terrainFragment,side:T.DoubleSide,
     uniforms:Object.fromEntries(Object.entries(values).map(([name,value])=>[name,{value}])),
+    defaultAttributeValues:{coreDelta:[0,0,0]},
     ...config
   });
 }
@@ -212,8 +229,10 @@ function createRenderer(canvas){
   });
   orbit.addEventListener('change',()=>{
     if(mapView.hidden||flight||!orbit.enabled) return;
-    const minX=region.x0+(region.x1-region.x0)*.012,maxX=region.x1-(region.x1-region.x0)*.012;
-    const minZ=region.z0+(region.z1-region.z0)*.012,maxZ=region.z1-(region.z1-region.z0)*.012;
+    const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
+    const local=satelliteScene()&&view.detail.id.startsWith('close-')?view.detail:region;
+    const minX=Math.min(region.x0,local.x0)+paddingX,maxX=Math.max(region.x1,local.x1)-paddingX;
+    const minZ=Math.min(region.z0,local.z0)+paddingZ,maxZ=Math.max(region.z1,local.z1)-paddingZ;
     const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
     viewCamera.position.x+=x-orbit.target.x;
     viewCamera.position.z+=z-orbit.target.z;
@@ -224,9 +243,9 @@ function createRenderer(canvas){
     const rawYaw=Math.atan2(delta.x,delta.z);
     const yaw=camera.yaw+Math.atan2(Math.sin(rawYaw-camera.yaw),Math.cos(rawYaw-camera.yaw));
     const pose={
-      u:clamp((orbit.target.x-region.x0)/(region.x1-region.x0),.012,.988),
-      v:clamp((orbit.target.z-region.z0)/(region.z1-region.z0),.012,.988),
-      zoom:clamp(view.scale/Math.max(.1,delta.length()),.61,108),
+      u:(x-region.x0)/(region.x1-region.x0),
+      v:(z-region.z0)/(region.z1-region.z0),
+      zoom:clamp(view.scale/Math.max(.1,delta.length()),.61,view.maxZoom),
       yaw,angle:clamp(pitch,12,85)
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
@@ -241,6 +260,9 @@ function createRenderer(canvas){
 function getMesh(view,area){
   if(view.terrain.has(area.id)) return view.terrain.get(area.id);
   const {w,h,axisX,axisZ,sample}=area;
+  const parent=area.parent?getArea(area.parent):null;
+  const coreDeltas=parent?new Float32Array(w*h*3):null;
+  const surface=(x,z)=>parent?triangleHeight(parent,x,z):meshHeight(area,x,z);
   const vertices=new Float32Array(w*h*5);
   for(let row=0;row<h;row++) for(let col=0;col<w;col++){
     const offset=row*w+col;
@@ -252,10 +274,16 @@ function getMesh(view,area){
       vertices.set([axisX[col],sample[offset],axisZ[row],gx,gz],offset*5);
     }else{
       const x=area.x0+col*area.dx,z=area.z0+row*area.dz;
-      const y=meshHeight(area,x,z)*.001;
-      const dx=(meshHeight(area,x+area.dx,z)-meshHeight(area,x-area.dx,z))*.0005/area.dx;
-      const dz=(meshHeight(area,x,z+area.dz)-meshHeight(area,x,z-area.dz))*.0005/area.dz;
+      const y=surface(x,z)*.001;
+      const dx=(surface(x+area.dx,z)-surface(x-area.dx,z))*.0005/area.dx;
+      const dz=(surface(x,z+area.dz)-surface(x,z-area.dz))*.0005/area.dz;
       vertices.set([x,y,z,dx,dz],offset*5);
+      if(parent){
+        const delta=coreHeightDelta(area,parent,x,z)*.001;
+        const deltaX=(coreHeightDelta(area,parent,x+area.dx,z)-coreHeightDelta(area,parent,x-area.dx,z))*.0005/area.dx;
+        const deltaZ=(coreHeightDelta(area,parent,x,z+area.dz)-coreHeightDelta(area,parent,x,z-area.dz))*.0005/area.dz;
+        coreDeltas.set([delta,deltaX,deltaZ],offset*3);
+      }
     }
   }
   const indices=new Uint32Array((w-1)*(h-1)*6);
@@ -268,6 +296,7 @@ function getMesh(view,area){
   geometry.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));
   geometry.setAttribute('gradient',new T.InterleavedBufferAttribute(buffer,2,3));
   geometry.setIndex(new T.BufferAttribute(indices,1));
+  if(coreDeltas) geometry.setAttribute('coreDelta',new T.BufferAttribute(coreDeltas,3));
   let light=null;
   if(reliefLight[area.id]){
     const shadowBytes=atob(reliefLight[area.id]);
@@ -299,8 +328,8 @@ function getMesh(view,area){
   }
   const tile={mesh,material,light,overviewRelief};
   view.terrain.set(area.id,tile);
-  if(area.id.startsWith('close-')){
-    const localIds=[...view.terrain.keys()].filter(id=>id.startsWith('close-'));
+  if(isLocalTile(area.id)){
+    const localIds=[...view.terrain.keys()].filter(isLocalTile);
     if(localIds.length>4){
       const id=localIds[0];
       const old=view.terrain.get(id);
@@ -312,15 +341,23 @@ function getMesh(view,area){
   }
   return tile;
 }
+function isLocalTile(id){return id.startsWith('close-')||id.startsWith('core-');}
 function getOptical(view,area){
-  if(!satelliteData[area.id]) return null;
+  const imagery=satelliteData[area.id];
+  if(!imagery?.image){
+    if(imagery?.bundle) requestSceneLayer(imagery.bundle,({image})=>{
+      if(typeof image!=='string') throw new Error('Incomplete satellite layer');
+      imagery.image=image;
+    });
+    return null;
+  }
   if(!view.images.has(area.id)){
     const image=new Image();
     const entry={texture:null,settled:false};
     view.images.set(area.id,entry);
     const finish=()=>{
       entry.settled=true;
-      const local=[...view.images.entries()].filter(([id,item])=>id.startsWith('close-')&&id!==area.id&&id!==state.area&&item.settled);
+      const local=[...view.images.entries()].filter(([id,item])=>isLocalTile(id)&&id!==area.id&&id!==state.area&&item.settled);
       if(local.length>=4){
         const [id,old]=local[0];
         old.texture?.dispose();
@@ -347,15 +384,39 @@ function getOptical(view,area){
   }
   return view.images.get(area.id).texture;
 }
-function satelliteScene(){return state.mode==='places'&&Boolean(state.place);}
+function satelliteScene(){return state.mode==='places'&&Boolean(state.place)&&camera.zoom>=5;}
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
-function satelliteTexturesReady(view,areaId){
-  const context=getOverviewContext();
-  getOptical(view,context);
-  getOptical(view,region);
-  if(areaId&&satelliteData[areaId]) getOptical(view,getArea(areaId));
-  return view.images.get(context.id).settled&&view.images.get(region.id).settled&&
-    (!areaId||!satelliteData[areaId]||view.images.get(areaId).settled);
+const pendingSceneLayers=new Map();
+function requestSceneLayer(bundle,install){
+  if(pendingSceneLayers.has(bundle)) return;
+  pendingSceneLayers.set(bundle,'loading');
+  fetch(bundle).then(response=>{
+    if(!response.ok) throw new Error('Map layer '+response.status);
+    return response.json();
+  }).then(payload=>{
+    install(payload);
+    pendingSceneLayers.delete(bundle);
+    queueRender();
+  }).catch(()=>{
+    pendingSceneLayers.set(bundle,'failed');
+    queueRender();
+  });
+}
+window.addEventListener('online',()=>{
+  for(const [bundle,status] of pendingSceneLayers){
+    if(status==='failed') pendingSceneLayers.delete(bundle);
+  }
+  queueRender();
+});
+function terrainLayerReady(id){
+  const asset=demSource[id];
+  if(asset?.height) return true;
+  if(asset?.bundle) requestSceneLayer(asset.bundle,({height,image})=>{
+    if(typeof height!=='string'||typeof image!=='string') throw new Error('Incomplete terrain bundle');
+    asset.height=height;
+    satelliteData[id].image=image;
+  });
+  return false;
 }
 function overviewScene(){return ridgeMapScene()&&!state.ridge;}
 
@@ -387,16 +448,15 @@ function overviewVectorHeight(area,x,z){
   return d*(u+v-1)+b*(1-v)+c*(1-u);
 }
 
-function renderTerrainSurfaces(view,detail,options,exaggeration,distance){
+function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance){
   const rootTile=getMesh(view,region);
   const showPhoto=options.satellite&&!options.scan;
   const context=getOverviewContext();
-  const widePhoto=showPhoto?getOptical(view,context):null;
-  const regionalPhoto=showPhoto?getOptical(view,region):null;
   const closeAsset=satelliteData[detail.id];
   const closePhoto=showPhoto&&detail!==region&&closeAsset?getOptical(view,detail):null;
   view.renderer.domElement.dataset.imagery=closePhoto?detail.id:widePhoto?(regionalPhoto?region.id:context.id):'';
   view.renderer.domElement.dataset.terrain=detail.id;
+  view.renderer.domElement.dataset.core=core?.id||'';
   for(const item of view.terrain.values()) item.mesh.visible=false;
   const range=mountainRanges[options.focusRange];
   const focusAxis=range?[...world(...range.trace[0]),...world(...range.trace.at(-1))]:noClip;
@@ -410,16 +470,20 @@ function renderTerrainSurfaces(view,detail,options,exaggeration,distance){
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
       contour:options.lines?(detail===region?.5:.2):0,
       localBlend:options.model||backdrop?0:tile.light?1:-1,
-      surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:Number(options.model),
+      surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:Number(options.model||(!widePhoto&&showPhoto)),
       contextSurface:Number(backdrop),focusAxis,focusTone,
       lighting:tile.light||rootTile.light,baseLighting:rootTile.light,overviewRelief:rootTile.overviewRelief,ridgeColorBounds,
       baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds,baseOpticalBounds,
       closeOptical:closePhoto,closeOpticalBounds:closePhoto?areaBounds(detail):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
+      coreOptical:area===core?getOptical(view,core):null,
+      coreOpticalBounds:area===core?areaBounds(core):noClip,
+      coreMix:area===core?coreWeight:0,
       photoMode:widePhoto?(regionalPhoto?2:1):0
     });
   }
   display(context,detail===region?noClip:[detail.x0+.22,detail.z0+.22,detail.x1-.22,detail.z1-.22]);
-  if(detail!==region) display(detail,noClip);
+  if(detail!==region) display(detail,core?areaBounds(core):noClip);
+  if(core) display(core,noClip);
 }
 function fitTerrainViewport(camera3d,orbit,aspect){
   const bounds=getOverviewContext(),target=orbit.target;
@@ -456,7 +520,7 @@ function fitTerrainViewport(camera3d,orbit,aspect){
 function updateCameraProjection(view,pose,width,height,detail,options,exaggeration){
   const camera3d=view.camera,orbit=view.orbit;
   const aspect=width/height;
-  view.scale=(options.model?1380:1240)*Math.max(1,height/width*1.025);
+  view.scale=(options.model&&!options.focus?1380:1240)*Math.max(1,height/width*1.025);
   if(options.moveCamera||!view.projection){
     const x=region.x0+(region.x1-region.x0)*pose.u,z=region.z0+(region.z1-region.z0)*pose.v;
     const elevation=currentElevation(detail,x,z)*.001*exaggeration;
@@ -486,7 +550,7 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     view.projection={aspect,model:options.model,clipBand};
   }
   camera3d.updateMatrixWorld();
-  orbit.minDistance=view.scale/108;
+  orbit.minDistance=view.scale/view.maxZoom;
   orbit.maxDistance=view.scale/(options.model?1.00:.91);
   orbit.maxPolarAngle=(90-(options.model?47:distance>430?44:29))*Math.PI/180;
   orbit.enableDamping=!motion.matches;
@@ -495,9 +559,13 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
 function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
-  const zoom=clamp(camera.zoom,.61,108);
+  const maxZoom=options.coreId?340:108;
+  const zoom=clamp(camera.zoom,.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);
+  const satellite=view&&options.satellite&&!options.scan;
+  const widePhoto=satellite?getOptical(view,getOverviewContext()):null;
+  const regionalPhoto=satellite&&zoom>=8?getOptical(view,region):null;
   const detail=options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
   if(view) view.detail=detail;
   if(!view){
@@ -506,7 +574,9 @@ function drawTerrain(canvas,camera,options={}){
     return mapFallback(canvas,detail);
   }
   canvas.dataset.mode='webgl';
-  const ratio=Math.min(devicePixelRatio||1,window.innerWidth<=760?1.55:1.85);
+  view.maxZoom=maxZoom;
+  const limitedDevice=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
+  const ratio=Math.min(devicePixelRatio||1,limitedDevice?1.25:window.innerWidth<=760?1.55:1.85);
   if(view.size[0]!==w||view.size[1]!==h||view.size[2]!==ratio){
     view.renderer.setPixelRatio(ratio);
     view.renderer.setSize(w,h,false);
@@ -514,15 +584,20 @@ function drawTerrain(canvas,camera,options={}){
   }
   const exaggeration=options.exaggeration;
   const distance=updateCameraProjection(view,camera,w,h,detail,options,exaggeration);
-  renderTerrainSurfaces(view,detail,options,exaggeration,distance);
-  renderTerrainVectors(view,detail,zoom,options);
+  const progress=clamp((zoom-106)/38,0,1);
+  const candidate=options.coreId&&detail.id===demSource[options.coreId].parent&&progress>0&&terrainLayerReady(options.coreId)?getArea(options.coreId):null;
+  const core=candidate&&getOptical(view,candidate)?candidate:null;
+  const coreWeight=core?progress*progress*(3-2*progress):0;
+  view.core=core;
+  renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance);
+  renderTerrainVectors(view,detail,zoom,options,core,coreWeight);
   view.vectors.scale.y=exaggeration;
   view.renderer.render(view.graph,view.camera);
   const point=new T.Vector3();
   const cameraSpace=new T.Vector3();
   return (u,v)=>{
     const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
-    const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):currentElevation(detail,x,z);
+    const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
     const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
     point.set(x,y,z);
     if(cameraSpace.copy(point).applyMatrix4(view.camera.matrixWorldInverse).z>=0) return [-10000,-10000];
@@ -531,10 +606,11 @@ function drawTerrain(canvas,camera,options={}){
   };
 }
 
-function renderTerrainVectors(view,detail,zoom,options){
+function renderTerrainVectors(view,detail,zoom,options,core,coreWeight){
   const vectorTerrain=options.model?getOverviewContext():detail;
   const hasLakes=detail!==region||zoom>=3.5;
-  const key=[detail.id,hasLakes,options.overlay,options.selectedRiver,options.model,options.focusRange,options.indexRiver,options.overlay==='cut'?options.amount:''].join('|');
+  const vectorWeight=Math.round(coreWeight*12)/12;
+  const key=[detail.id,core?.id,vectorWeight,hasLakes,options.overlay,options.selectedRiver,options.model,options.focusRange,options.indexRiver,options.overlay==='cut'?options.amount:''].join('|');
   if(view.overlayKey===key) return;
   for(const item of [...view.vectors.children]){
     item.geometry.dispose();
@@ -567,7 +643,7 @@ function renderTerrainVectors(view,detail,zoom,options){
         line(segment,color);segment=[];
         continue;
       }
-      segment.push([px,currentElevation(detail,px,pz)*.001+offset,pz]);
+      segment.push([px,sceneElevation(detail,core,vectorWeight,px,pz)*.001+offset,pz]);
     }
     line(segment,color);
   }
@@ -597,7 +673,7 @@ function renderTerrainVectors(view,detail,zoom,options){
       for(const side of [-1,1]){
         const x=px+normal[0]*side,z=pz+normal[1]*side;
         const highDetail=detail!==region&&inArea(detail,x,z);
-        const elev=options.model&&!highDetail?overviewVectorHeight(vectorTerrain,x,z)+height:currentElevation(detail,x,z)*.001+height;
+        const elev=options.model&&!highDetail?overviewVectorHeight(vectorTerrain,x,z)+height:sceneElevation(detail,core,vectorWeight,x,z)*.001+height;
         strip.push(x,elev,z);
       }
     }

@@ -1,0 +1,97 @@
+name: Build and publish atlas
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Build and check the atlas
+        run: |
+          python scripts/build.py
+          python scripts/check.py
+          python scripts/build.py --streaming
+      - name: Package the Pages site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/web
+      - name: Package the Drop mirror
+        if: github.ref == 'refs/heads/main'
+        run: (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
+      - name: Store the Drop mirror bundle
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: drop-site
+          path: dist/hengduan-atlas.zip
+          if-no-files-found: error
+
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy the atlas
+        id: deploy
+        uses: actions/deploy-pages@v4
+
+  drop:
+    if: github.ref == 'refs/heads/main' && vars.DROP_RESOURCE_ID != ''
+    needs: build
+    runs-on: ubuntu-latest
+    environment: drop
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: drop-site
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install the Drop CLI
+        run: npm install --global @aweray/hsk-cli@0.11.24
+      - name: Update the existing mirror
+        env:
+          DROP_API_KEY: ${{ secrets.DROP_API_KEY }}
+          DROP_RESOURCE_ID: ${{ vars.DROP_RESOURCE_ID }}
+          HSK_NO_UPDATE_CHECK: '1'
+        run: |
+          if [[ -z "$DROP_API_KEY" ]]; then
+            echo "::error::Configure the DROP_API_KEY secret before enabling the Drop mirror."
+            exit 1
+          fi
+          mkdir -p "$HOME/.hsk"
+          umask 077
+          trap 'rm -f "$HOME/.hsk/api_key.json"' EXIT
+          jq -n '{file_hosting: env.DROP_API_KEY}' > "$HOME/.hsk/api_key.json"
+          unset DROP_API_KEY
+          hsk-cli context wizard --format json > "$RUNNER_TEMP/drop-context.json"
+          hsk-cli file-hosting update ./hengduan-atlas.zip --resource-id "$DROP_RESOURCE_ID" --entry-file index.html --yes --format json > "$RUNNER_TEMP/drop-result.json"
+          jq -e 'first(.[]) | .success == true' -s "$RUNNER_TEMP/drop-result.json" > /dev/null

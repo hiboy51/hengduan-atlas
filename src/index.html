@@ -51,7 +51,18 @@
       <div class="section-footer"><span class="section-scale"></span><output for="ridge-offset"></output></div>
     </section>
     <div class="scan-pass" aria-hidden="true"></div><div class="atlas-labels" aria-hidden="true"></div>
-    <div class="map-brand"><small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div></div>
+    <div class="map-brand">
+      <small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div>
+    </div>
+    <button type="button" class="place-locator" hidden>
+      <svg viewBox="0 0 120 106" aria-hidden="true">
+        <g class="locator-ranges"></g>
+        <g class="locator-rivers"></g>
+        <text x="105" y="14">北</text>
+        <circle class="locator-dot" r="4"></circle>
+      </svg>
+      <span class="locator-action">查看全局位置</span>
+    </button>
     <button class="compass" type="button" aria-label="恢复正北" title="恢复正北"><span aria-hidden="true">北 <i>↑</i></span></button>
     <svg class="river-traces" aria-hidden="true" hidden></svg>
     <div class="map-presets" aria-label="预设视角">
@@ -71,14 +82,13 @@
     <canvas id="ha-profile" role="img" aria-label="剖面高程图" hidden></canvas>
     <p class="example" id="ha-example"></p>
     </div>
-    <div class="closeup-loading" hidden role="status">正在载入地标近景</div>
     <div class="map-status"><div id="ha-reading"></div></div><button type="button" class="fullscreen-attribution" data-open-attribution>地图署名</button>
   </div>
   <figcaption class="map-credit"><button type="button" data-open-attribution id="ha-map-credit">高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap</button></figcaption>
 </figure>
   <section class="panel" aria-label="当前讲解">
     <div class="reading-grip" aria-hidden="true"></div>
-    <button type="button" class="range-back" hidden>‹ 返回山系总览</button>
+    <div class="context-navigation"><button type="button" class="range-back atlas-back" data-place-return hidden>‹ 返回</button><button type="button" data-nav-overview hidden>山系总览</button></div>
     <header class="reading-header">
       <div class="reading-cover" hidden></div>
       <div class="reading-titles">
@@ -95,23 +105,49 @@
     <button type="button" id="ha-reading-credit" class="reading-credit" data-open-attribution>高程 · Mapzen Terrain Tiles</button>
     <div class="section-mobile-slot"></div>
     <section class="place-directory" aria-label="地标目录" hidden>
-    <div class="filter" hidden><label for="ha-category">地图筛选</label>
-      <select id="ha-category"><option value="all">全部地标</option><option value="site">景点</option><option value="peak">山峰</option><option value="lake">湖泊海子</option><option value="ice">冰川</option></select>
-    </div>
+    <form class="atlas-search" role="search" aria-label="搜索本地图集">
+      <label for="ha-place-query">搜索地标</label>
+      <div class="atlas-search-fields">
+        <input type="search" id="ha-place-query" placeholder="例如：新路海、折多山" autocomplete="off" maxlength="100">
+        <button type="button" class="atlas-search-clear" hidden>清除</button>
+      </div>
+      <div class="filter" hidden><label for="ha-category">地标类别</label>
+        <select id="ha-category"><option value="all">全部地标</option></select>
+      </div>
+    </form>
     <p id="ha-place-count" role="status" hidden></p>
-    <div class="stop-list" aria-label="可选地标" hidden></div>
+    <div class="stop-list atlas-search-results" aria-label="搜索结果" hidden></div>
+    <p class="atlas-empty" hidden>没有找到符合条件的地标。可以换个名称，或清除筛选。</p>
+    <details class="atlas-lookup">
+      <summary>按地名查找地图对象</summary>
+      <p>在离线地名数据中查找山脉、河流与地标。选中候选可查看位置。</p>
+      <form id="ha-lookup-form" role="search" aria-label="查找地图对象">
+        <label for="ha-lookup-query">山河或地点名称</label>
+        <input type="search" id="ha-lookup-query" placeholder="例如：大雪山、雅砻江" autocomplete="off" maxlength="100" required>
+        <button type="submit">查找</button>
+      </form>
+      <p class="atlas-lookup-status" role="status"></p>
+      <ul id="ha-lookup-results" class="atlas-lookup-results"></ul>
+    </details>
     </section>
     <div class="knowledge" id="ha-knowledge"></div>
     <button type="button" class="extent-button" aria-pressed="false" hidden>地图范围定位</button>
     <button type="button" id="ha-action" class="primary">了解三江并流</button>
     <section class="related-places" aria-labelledby="ha-related-title" hidden>
-      <h2 id="ha-related-title">探索其他地标</h2>
-      <div class="place-types">
-        <button type="button" data-place-directory="site">景点</button>
-        <button type="button" data-place-directory="peak">山峰</button>
-        <button type="button" data-place-directory="lake">湖泊</button>
-        <button type="button" data-place-directory="ice">冰川</button>
-      </div>
+      <h2 id="ha-related-title">距离最近的同类地标</h2>
+      <p class="nearby-note">按直线距离排序</p>
+      <ul class="nearby-landmarks"></ul>
+      <details class="nearby-directory">
+        <summary>按类别浏览全部地标</summary>
+        <div class="place-types">
+          <button type="button" data-place-directory="site">景点</button>
+          <button type="button" data-place-directory="peak">山峰</button>
+          <button type="button" data-place-directory="lake">湖泊</button>
+          <button type="button" data-place-directory="ice">冰川</button>
+          <button type="button" data-place-directory="pass">垭口</button>
+          <button type="button" data-place-directory="viewpoint">观景台</button>
+        </div>
+      </details>
     </section>
   </section>
 </div>
@@ -120,45 +156,47 @@
 <dialog class="atlas-attribution" id="ha-attribution" aria-labelledby="ha-attribution-title">
   <form method="dialog"><button type="submit" aria-label="关闭地图署名">关闭</button></form>
   <h2 id="ha-attribution-title">地图数据与署名</h2>
-  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span><span class="sat-credit" id="ha-core-scene-credit" hidden>核心区影像 <a id="ha-core-sentinel-link">Sentinel-2 L2A</a> · <time id="ha-core-date"></time>（Contains modified Copernicus Sentinel data，已裁切与重采样）</span><span class="sat-credit" id="ha-core-credit" hidden>高清核心区 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓及部分地标定位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
 </dialog>
 <main class="column-view" id="ha-column-view" aria-label="专题专栏" hidden>
   <nav class="column-nav" aria-label="专题目录">
-    <div class="column-width column-nav-inner">
-      <button type="button" data-column="climate" aria-pressed="true">气候雪线</button>
-      <button type="button" data-column="life" aria-pressed="false">生物多样性</button>
-      <button type="button" data-column="people" aria-pressed="false">山地生活</button>
-      <button type="button" data-column="ice" aria-pressed="false">冰川保护</button>
-    </div>
+    <div class="column-width column-nav-inner column-library-topics"></div>
   </nav>
-  <div class="column-hero">
+  <section class="column-width column-library" aria-labelledby="ha-column-library-title" hidden>
+    <h1 id="ha-column-library-title" tabindex="-1"></h1>
+    <ul id="ha-column-articles" class="column-directory-list"></ul>
+  </section>
+  <div class="column-hero" hidden>
     <div class="column-width column-hero-inner">
       <div>
+        <nav class="column-reading-nav" aria-label="文章导航">
+          <a id="ha-column-directory-link">‹ 专题文章</a>
+        </nav>
         <p id="ha-column-topic" class="column-topic"></p>
         <h1 id="ha-column-title" tabindex="-1"></h1>
         <p id="ha-column-deck" class="column-deck"></p>
       </div>
-      <div id="ha-column-cover" class="column-cover"></div>
+      <div id="ha-column-cover" class="column-cover" hidden></div>
     </div>
   </div>
-  <div class="column-width column-content">
-    <article class="column-article" aria-labelledby="ha-column-title">
+  <div class="column-width column-content" hidden>
+    <article class="column-article column-library-article" aria-labelledby="ha-column-title">
       <div id="ha-column-body"></div>
       <div class="column-actions">
-        <button type="button" id="ha-column-return">返回地图</button>
-        <button type="button" id="ha-column-next" data-next-topic=""></button>
+        <button type="button" id="ha-column-return" class="atlas-back">‹ 返回</button>
+        <a id="ha-column-map-example" hidden>在地图上看</a>
       </div>
+      <section class="column-related" aria-labelledby="ha-column-related-title" hidden>
+        <h2 id="ha-column-related-title">同专题阅读</h2>
+        <ul id="ha-column-related-articles" class="column-directory-list"></ul>
+      </section>
     </article>
     <aside class="column-support">
       <h2>本文目录</h2>
       <nav id="ha-column-outline" class="column-outline" aria-label="本文目录"></nav>
       <div class="column-aside">
-        <h2>读图提示</h2>
-        <p id="ha-column-observation"></p>
-      </div>
-      <div class="column-aside">
         <h2>资料来源</h2>
-        <div class="column-sources"><a id="ha-column-source"></a></div>
+        <div class="column-sources" id="ha-column-source"></div>
       </div>
     </aside>
   </div>

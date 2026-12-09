@@ -186,3 +186,32 @@
   #hengduan-atlas .mast{font-size:17px;letter-spacing:.02em}
   #hengduan-atlas .atlas .rail button,#hengduan-atlas .mobile-place-rail button{padding-inline:5px;font-size:12px}
 }
+
+/* Geography strokes sit below the complete label layer, independent of DOM order. */
+#hengduan-atlas .scene .river-traces{z-index:1}
+#hengduan-atlas .scene .section-route{z-index:2}
+#hengduan-atlas .scene .atlas-labels{z-index:3}
+#hengduan-atlas .scene .section-marker{z-index:4}
+#hengduan-atlas .scene :is(.range-labels,.pins){z-index:5}
+#hengduan-atlas .scene :is(.map-brand,.map-discovery,.map-status,.map-presets,.map-facts,.compass,.place-locator,.fullscreen-attribution){z-index:6}
+#hengduan-atlas .scene .section-profile{z-index:7}
+#hengduan-atlas .scene .map-help{z-index:8}
+#hengduan-atlas .scene .overview-river{
+  color:var(--river-label-tone,#a7ece7);
+  padding:3px 5px;
+  border:0;
+  background:#192e30;
+  font-size:11px;
+  line-height:1.25;
+  font-weight:650;
+}
+#hengduan-atlas .scene .range-marker{
+  min-height:25px;
+  padding:4px 6px;
+  font-size:11px;
+  line-height:1.2;
+}
+@media(max-width:760px){
+  #hengduan-atlas .scene .range-marker{font-size:10px}
+  #hengduan-atlas .scene .overview-river{font-size:10px}
+}

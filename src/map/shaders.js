@@ -2,6 +2,8 @@ const terrainVertex=`
     precision highp float;
     layout(location=0) in vec3 position;
     layout(location=1) in vec2 gradient;
+    layout(location=2) in vec3 coreDelta;
+    uniform float coreMix;
     uniform mat4 projectionMatrix;
     uniform mat4 modelViewMatrix;
     uniform float exaggeration;
@@ -9,8 +11,9 @@ const terrainVertex=`
     out vec2 grad;
     out float depth;
     void main(){
-      model=position; grad=gradient;
-      gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,position.y*exaggeration,position.z,1.0);
+      model=position+vec3(0.0,coreDelta.x*coreMix,0.0);
+      grad=gradient+coreDelta.yz*coreMix;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(model.x,model.y*exaggeration,model.z,1.0);
       depth=gl_Position.w;
     }`;
 const terrainFragment=`
@@ -38,6 +41,9 @@ const terrainFragment=`
     uniform vec4 closeOpticalBounds;
     uniform sampler2D closeOptical;
     uniform float hasCloseOptical;
+    uniform sampler2D coreOptical;
+    uniform vec4 coreOpticalBounds;
+    uniform float coreMix;
     uniform float modelScene;
     uniform vec4 focusAxis;
     uniform vec4 focusTone;
@@ -77,7 +83,7 @@ const terrainFragment=`
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
           rangeWeight*=mix(1.0,.39,smoothstep(.10,.25,distance(hue,rangeColor)));
         }
-        vec3 normal=normalize(vec3(-grad.x*3.15,1.0,-grad.y*3.15));
+        vec3 normal=normalize(vec3(-grad.x*exaggeration,1.0,-grad.y*exaggeration));
         vec3 keyLight=normalize(vec3(-.83,.48,-.28));
         vec3 fillLight=normalize(vec3(.35,.80,.48));
         float sun=max(0.0,dot(normal,keyLight));
@@ -140,6 +146,13 @@ const terrainFragment=`
           float weight=smoothstep(.1,feather,min(edgeKm.x,edgeKm.y));
           vec3 localColor=texture(closeOptical,clamp(closeUV,0.0,1.0)).rgb;
           natural=mix(natural,localColor,weight);
+        }
+        if(coreMix>0.0){
+          vec2 span=coreOpticalBounds.zw-coreOpticalBounds.xy;
+          vec2 coreUV=(model.xz-coreOpticalBounds.xy)/span;
+          vec2 edge=min(coreUV,1.0-coreUV)*span;
+          float weight=smoothstep(0.0,1.15,min(edge.x,edge.y))*coreMix;
+          natural=mix(natural,texture(coreOptical,clamp(coreUV,0.0,1.0)).rgb,weight);
         }
         vec3 normal=normalize(vec3(-grad.x*min(exaggeration,3.3),1.0,-grad.y*min(exaggeration,3.3)));
         float sun=max(0.0,dot(normal,normalize(vec3(-.77,.49,-.36))));

@@ -424,7 +424,6 @@ html,body{margin:0;background:#080f16;color-scheme:dark}
   padding:0;border:1px solid #728e88;background:#122832ed;font-weight:800;cursor:pointer
 }
 #hengduan-atlas .map-help summary::-webkit-details-marker{display:none}
-#hengduan-atlas .closeup-loading{position:absolute;z-index:6;top:64px;left:50%;transform:translateX(-50%);padding:.48rem .8rem;border-radius:2rem;border:1px solid #6d969a;background:#112934;color:#edf9f5;font-size:.76rem;white-space:nowrap;pointer-events:none}
 #hengduan-atlas .map-help p{
   position:absolute;right:0;top:48px;width:min(243px,73vw);background:#122832f5;border:1px solid #688680;
   border-radius:9px;padding:11px;color:#e4f0eb;font-size:13px;line-height:1.55

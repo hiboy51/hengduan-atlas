@@ -1,6 +1,6 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊与冰川在卫星近景中探索。当前收录 39 处地标和 18 个近景地形区。
+可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 92 处地标，分布在 45 个近景地形区。专题专栏收录 8 个主题、16 篇文章。
 
 ## 运行
 
@@ -11,7 +11,15 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。
+用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。离线页面约 67 MiB，比三处高清样板版本增加约 20 MiB。页面内嵌全部地形和影像，打开后按当前地标解码近景。
+
+部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版首屏约 10.6 MiB，卫星底图、地标近景和高清核心区按视距分开加载。单文件离线版不需要额外的瓦片目录。
+
+## 自动发布
+
+推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据和 JavaScript，再将按需加载的网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。拉取请求只运行构建和检查。工作流也可手动运行。
+
+花生壳 Drop 使用同一次构建的 ZIP。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时，工作流仍构建 ZIP 并发布 GitHub Pages。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
 ## 项目结构
 
@@ -29,7 +37,19 @@ python3 scripts/check.py
 
 ## 数据来源
 
-- 地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。近景网格约 48–67 米，区域模型会夸张垂直比例，当前场景在页面内显示比例。
+- 地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。近景网格约 48–106 米，区域模型标注展示倍率，详细剖面提供等比视图。
 - 近景使用 [EOxCloudless](https://s2maps.eu/) 的 Sentinel-2 合成影像，区域影像使用 [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)。页面的「地图数据与署名」展示各图层的详细来源。
 - 河网和地物使用 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) 与 [OpenStreetMap](https://www.openstreetmap.org/copyright)。山脉高亮表示代表岭带。
 - 实拍来源和许可随图片显示。Three.js 的 MIT 许可保留在 `vendor/three-runtime.js` 的文件头。
+
+## 高清核心区
+
+92 处地标均可在左下角定位小图上查看全局位置并飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
+
+如需重制三处核心区，安装 Pillow、NumPy 和 Rasterio，再运行 `python3 scripts/build_detail_tiles.py --cache /path/to/tile-cache`。其余地标用 `python3 scripts/extend_detail_tiles.py --cache /path/to/tile-cache` 生成。两个命令下载公开源数据，离线 HTML 构建直接使用仓库内素材。
+
+## 复核记录
+
+- [地形比例与数据精度](docs/terrain-audit.md)
+- [地图、地标与专题的导航](docs/ui-navigation.md)
+- [动态地名定位的实现路径](docs/dynamic-place-review.md)

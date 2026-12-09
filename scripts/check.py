@@ -1,6 +1,8 @@
 """Validate the offline build and the landmark data contracts."""
 
+from base64 import b64decode
 import json
+from urllib.parse import urlsplit
 import re
 import shutil
 import subprocess
@@ -17,7 +19,8 @@ def read_literal(relative_path):
 
 def check_data():
     catalog = (PROJECT / "content/catalog.js").read_text(encoding="utf-8")
-    base_places = set(re.findall(r"^\s*(\w+):\['[^']+','(?:site|peak|lake|ice)'", catalog, re.M))
+    base_types = dict(re.findall(r"^\s*(\w+):\['[^']+','(site|peak|lake|ice|pass|viewpoint)'", catalog, re.M))
+    base_places = set(base_types)
     extra = read_literal("content/extra-landmarks.js")
     assert not base_places.intersection(extra), "A landmark ID occurs in both catalogs."
     places = base_places | set(extra)
@@ -26,15 +29,60 @@ def check_data():
     assert places == set(geography), "Every landmark must have geographic context."
 
     index = read_literal("data/terrain/closeup-index.js")
-    assert places == set(index), "Every landmark must have a closeup scene."
+    assert set(index) <= places, "A closeup points to an unknown landmark."
+    terrain_asset = PROJECT / "data/terrain/expanded-elevation.js"
     elevations = read_literal("data/terrain/elevation.js")
     imagery = read_literal("data/imagery/satellite.js")
+    if terrain_asset.exists():
+        elevations.update(read_literal("data/terrain/expanded-elevation.js"))
+        imagery.update(read_literal("data/imagery/expanded-satellite.js"))
+    assert base_places <= set(index), "An original landmark lost its closeup."
+    allowed_types = {"site", "peak", "lake", "ice", "pass", "viewpoint"}
+    primary_types = {**base_types, **{key: entry["type"] for key, entry in extra.items()}}
+    extra_categories = read_literal("content/landmark-categories.js")
+    assert set(extra_categories) <= places, "Extra categories refer to an unknown landmark."
+    for place, categories in extra_categories.items():
+        assert isinstance(categories, list) and categories, f"Invalid extra categories: {place}"
+        assert set(categories) <= allowed_types, f"Unknown extra category: {place}"
+        assert len(categories) == len(set(categories)) and primary_types[place] not in categories, f"Repeated category: {place}"
+    for name, entry in extra.items():
+        lon, lat = entry["point"]
+        assert 94 <= lon <= 107 and 22 <= lat <= 36, f"Point outside the regional imagery: {name}"
+        assert entry["type"] in allowed_types, f"Unknown landmark type: {name}"
+        assert urlsplit(entry["source"]).scheme == "https", f"Missing source URL: {name}"
+        if name in index:
+            west, south, east, north = elevations[index[name]]["bounds"]
+            assert west <= lon <= east and south <= lat <= north, f"Landmark outside its closeup: {name}"
     for area in set(index.values()):
         terrain, photo = elevations[area], imagery[area]
         assert terrain["bounds"] == photo["bounds"], f"Mismatched terrain and imagery extent: {area}"
         assert terrain["w"] > 1 and terrain["h"] > 1 and terrain["height"], f"Empty terrain: {area}"
         assert photo["image"].startswith("data:image/"), f"Missing inline imagery: {area}"
-    print(f"Validated {len(places)} landmarks and {len(set(index.values()))} closeup scenes.")
+    core_elevations = read_literal("data/terrain/detail-elevation.js")
+    core_imagery = read_literal("data/imagery/detail-satellite.js")
+    assert set(core_elevations) == set(core_imagery) == {"core-" + name for name in places}, (
+        "Every landmark needs matching high-resolution terrain and imagery."
+    )
+    for core, terrain in core_elevations.items():
+        place = core.removeprefix("core-")
+        parent = terrain["parent"]
+        photo = core_imagery[core]
+        assert index[place] == parent, f"Detail tile linked to the wrong parent: {place}"
+        assert terrain["bounds"] == photo["bounds"], f"Misaligned detail layers: {place}"
+        west, south, east, north = terrain["bounds"]
+        pw, ps, pe, pn = elevations[parent]["bounds"]
+        assert pw < west < east < pe and ps < south < north < pn, f"Detail tile outside its parent: {place}"
+        assert terrain["step"] == 30 and photo["step"] == 10, f"Incorrect core resolution: {place}"
+        if place in extra:
+            lon, lat = extra[place]["point"]
+            assert west <= lon <= east and south <= lat <= north, f"Landmark outside its HD core: {place}"
+        assert len(b64decode(terrain["height"], validate=True)) == 2 * terrain["w"] * terrain["h"]
+        assert photo["image"].startswith("data:image/webp;base64,")
+        assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", photo.get("acquired", "")) or photo.get("mosaic") == "eox-2016", f"Missing imagery provenance: {place}"
+        assert urlsplit(photo["source"]).scheme == "https", f"Missing source URL: {place}"
+    print(f"Validated {len(core_elevations)} high-resolution core areas.")
+    print(f"Validated {len(places)} landmarks: {len(index)} with standalone closeups in "
+          f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")
 
 
 def check_build():
