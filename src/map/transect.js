@@ -25,7 +25,7 @@ const sectionCrossings=sectionRivers.map(id=>{
 const sectionLaunch=root.querySelector('.section-launch');
 const sectionPanel=root.querySelector('.section-profile');
 const sectionMobileSlot=root.querySelector('.section-mobile-slot');
-const compactSection=window.matchMedia('(max-width:760px)');
+const compactSection=window.matchMedia('(max-width:760px), (pointer:coarse) and (max-height:530px)');
 const sectionPlot=sectionPanel.querySelector('.section-plot');
 const sectionSlider=sectionPanel.querySelector('.section-offset');
 const sectionPointer=root.querySelector('.section-marker');
@@ -143,13 +143,13 @@ root.querySelectorAll('[data-open-attribution]').forEach(button=>{
 });
 sectionPanel.querySelector('[data-close-section]').addEventListener('click',()=>{
   setRidgeSection(false);
-  (compactSection.matches&&!isExpanded()?root.querySelector('[data-show-section]'):sectionLaunch).focus();
+  (compactSection.matches?root.querySelector('[data-show-section]'):sectionLaunch).focus();
 });
 sectionPanel.addEventListener('keydown',event=>{
   if(event.key!=='Escape') return;
   event.stopPropagation();
   setRidgeSection(false);
-  (compactSection.matches&&!isExpanded()?root.querySelector('[data-show-section]'):sectionLaunch).focus();
+  (compactSection.matches?root.querySelector('[data-show-section]'):sectionLaunch).focus();
 });
 for(const button of sectionScales){
   button.addEventListener('click',()=>{
@@ -165,12 +165,12 @@ sectionPlot.addEventListener('click',event=>{
   sectionSlider.value=Math.round(fraction*1000);
   updateSectionCursor();
 });
-function syncRidgeSectionPlacement(expanded){
-  const target=compactSection.matches&&!expanded?sectionMobileSlot:scene;
+function syncRidgeSectionPlacement(){
+  const target=compactSection.matches?sectionMobileSlot:scene;
   if(sectionPanel.parentNode===target) return;
   target.append(sectionPanel);
   if(!sectionPanel.hidden) renderRidgeSection();
 }
-compactSection.addEventListener('change',()=>syncRidgeSectionPlacement(isExpanded()));
-syncRidgeSectionPlacement(false);
+compactSection.addEventListener('change',syncRidgeSectionPlacement);
+syncRidgeSectionPlacement();
 new ResizeObserver(renderRidgeSection).observe(sectionPlot);

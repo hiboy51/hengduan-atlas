@@ -33,7 +33,7 @@ function navigationSnapshot(){
   return {
     route:atlasRoute(),depth:navigationDepth,
     map:{...state},camera:{...camera},vertical,
-    sketch:overviewScene()&&!sectionPanel.hidden,
+    sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
     lookupQuery:lookupQuery.value,lookupOpened:lookupSection.open,lookupSearched:Boolean(lookupStatus.textContent),
     topic:columnTopic,article:columnArticle,
@@ -125,9 +125,9 @@ function restoreAtlasLocation(snapshot){
       vertical=snapshot.vertical;
       flight=null;
       nextPose=true;
-      markPreset(state.preset);
       if(!mapView.hidden){
         renderDetails();
+        if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
       }
       requestAnimationFrame(()=>{

@@ -3,7 +3,6 @@
   const root = document.getElementById('hengduan-atlas');
   const canvas = root.querySelector('canvas');
   const scene = root.querySelector('.scene');
-  const presets=root.querySelectorAll('[data-preset]');
   const category = root.querySelector('#ha-category');
   const filter = root.querySelector('.filter');
   const stopList = root.querySelector('.stop-list');
@@ -11,7 +10,9 @@
   const closeupAnchor=document.createElement('span');
   closeupAnchor.className='closeup-anchor';
   closeupAnchor.setAttribute('aria-hidden','true');
-  const labelControls=scene.querySelectorAll('.map-brand,.map-discovery,.map-status,.map-presets,.map-help,.compass,.place-locator,.map-facts,.section-marker,.fullscreen-attribution');
+  const labelControls=scene.querySelectorAll('.map-brand,.map-discovery,.map-status,.map-help,.compass,.place-locator,.map-facts,.section-marker');
+  const mapLabelPlacements=new WeakMap();
+  let labelLayoutReady=false;
   const regionLabels=[
     ['青藏高原东缘',98.86,31.97],
     ['川西',102.78,30.48],
@@ -163,7 +164,7 @@ function amountText(story,amount,selectedRiver,areaId){
   return chapters[story][3];
 }
 
-  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,amount:.5,river:'all',area:'regional',preset:'home',extent:false,indexRiver:null,placeContext:false};
+  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false};
   const [startU,startV,startZoom,startYaw]=chapters.overview[7];
   const overviewAngle=72;
   const camera={u:startU,v:startV,zoom:startZoom,yaw:startYaw,angle:overviewAngle};
@@ -415,10 +416,9 @@ function toggleResearchExtent(){
   extentButton.setAttribute('aria-pressed',String(state.extent));
   prepareRangeMarkers();
   if(state.extent){
-    clearPreset();
     fly([...uv(100.5,29.34),compactSection.matches?.77:.93,0],true,82);
     scrollToMapOnMobile();
-  }else setPreset('home');
+  }else frameMap(chapters.overview[7]);
 }
 extentButton.addEventListener('click',toggleResearchExtent);
 function highlightNamedRiver(id,point){
@@ -434,7 +434,6 @@ function highlightNamedRiver(id,point){
   for(const label of root.querySelectorAll('.range-river-toggle')){
     label.setAttribute('aria-pressed',String(label.dataset.river===id));
   }
-  clearPreset();
   fly([...uv(...point),2.31,0],true,72);
   scrollToMapOnMobile();
 }
@@ -551,6 +550,7 @@ function appendRangeReading(host,id){
   host.append(reference);
 }
 function prepareRangeMarkers(){
+  labelLayoutReady=false;
   rangeLabels.replaceChildren();
   if(overviewScene()&&state.extent){
     for(const [direction,,point,location] of researchAreaAnchors){
@@ -573,6 +573,7 @@ function prepareRangeMarkers(){
       if(river) label.style.setProperty('--river-label-tone',ridgeRiverPalette[principalRivers.indexOf(river)]);
       if(river){
         label.type='button';
+        label.dataset.inlandTributary=String(['岷江','大渡河','雅砻江'].includes(name));
         label.setAttribute('aria-label','聚焦'+name);
         label.addEventListener('click',()=>highlightNamedRiver(river[0],river[3]));
       }
@@ -614,6 +615,7 @@ function mapLabelObstacles(){
   const controls=sectionPanel.parentElement===scene?[...labelControls,sectionPanel]:labelControls;
   const occupied=[];
   for(const control of controls){
+    if(!scene.contains(control)) continue;
     const rect=control.getBoundingClientRect();
     if(rect.width&&rect.height) occupied.push({
       left:rect.left-bounds.left,right:rect.right-bounds.left,
@@ -622,11 +624,26 @@ function mapLabelObstacles(){
   }
   return occupied;
 }
+function placeMapLabel(node,coords,x,y,left,top){
+  node.style.transform='translate3d('+left+'px,'+top+'px,0)';
+  mapLabelPlacements.set(node,{coords,dx:left-x,dy:top-y});
+}
+function moveMapLabels(projected){
+  const labels=[...regionLabels.map(({node})=>node),...rangeLabels.children,...pinHost.children];
+  for(const node of labels){
+    const placement=mapLabelPlacements.get(node);
+    if(!placement||node.hidden||node.classList.contains('occluded')) continue;
+    const [x,y]=projected(...placement.coords);
+    const left=Math.round(x+placement.dx),top=Math.round(y+placement.dy);
+    node.style.transform='translate3d('+left+'px,'+top+'px,0)';
+  }
+}
 function positionRegionLabels(projected,w,h,visible,occupied){
   for(const {node,position} of regionLabels){
     node.hidden=!visible;
     if(node.hidden) continue;
-    const [x,y]=projected(...uv(...position));
+    const coords=uv(...position);
+    const [x,y]=projected(...coords);
     if(x<0||x>w||y<0||y>h){node.hidden=true;continue;}
     const width=node.offsetWidth,height=node.offsetHeight;
     const offsets=[[0,0],[0,-24],[0,24],[22,0],[-22,0],[0,-48],[0,48],[30,-26],[-30,-26],[42,0],[-42,0]];
@@ -638,17 +655,18 @@ function positionRegionLabels(projected,w,h,visible,occupied){
     }).find(candidate=>candidate.top>=72&&candidate.bottom<=h-59&&labelFits(candidate,occupied,8));
     node.hidden=!box;
     if(!box) continue;
-    node.style.transform='translate3d('+box.left+'px,'+box.top+'px,0)';
+    placeMapLabel(node,coords,x,y,box.left,box.top);
     occupied.push(box);
   }
 }
-function positionRangeMarkers(projected,w,h,occupied){
+function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
-    const coords=entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude];
-    const [x,y]=projected(...uv(...coords));
-    node.hidden=x<3||x>w-3||y<63||y>h-65;
+    const coords=uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
+    const [x,y]=projected(...coords);
+    const secondaryRiver=reduceRiverLabels&&node.dataset.inlandTributary==='true';
+    node.hidden=secondaryRiver||x<3||x>w-3||y<63||y>h-65;
     if(node.hidden) continue;
     const width=node.offsetWidth,height=node.offsetHeight;
     const overviewRiver=node.classList.contains('overview-river');
@@ -662,12 +680,31 @@ function positionRangeMarkers(projected,w,h,occupied){
       .find(([left,top])=>labelFits({left,right:left+width,top,bottom:top+height},occupied));
     if(!position){node.hidden=true;continue;}
     const [left,top]=position.map(Math.round);
-    node.style.transform='translate3d('+left+'px,'+top+'px,0)';
+    placeMapLabel(node,coords,x,y,left,top);
     occupied.push({left,right:left+width,top,bottom:top+height});
   }
 }
+const mobileViewButtons=[...root.querySelectorAll('[data-mobile-view]')];
+const mobileReadingButton=mobileViewButtons.find(button=>button.dataset.mobileView==='reading');
+const readingPanel=root.querySelector('#ha-reading-panel');
+function setMobileView(view){
+  mapView.dataset.mobileView=view;
+  const reading=compactSection.matches&&view==='reading';
+  scene.inert=reading;
+  readingPanel.inert=compactSection.matches&&!reading;
+  for(const button of mobileViewButtons){
+    button.setAttribute('aria-pressed',String(button.dataset.mobileView===view));
+  }
+}
+for(const button of mobileViewButtons){
+  button.addEventListener('click',()=>{
+    setMobileView(button.dataset.mobileView);
+    scheduleNavigationSnapshot();
+  });
+}
 function scrollToMapOnMobile(){
-  if(compactSection.matches&&scene.getBoundingClientRect().top<-24) window.scrollTo(0,0);
+  setMobileView('map');
+  if(compactSection.matches&&window.scrollY) window.scrollTo(0,0);
 }
 function showMountainRange(id){
   if(!Object.hasOwn(mountainRanges,id)) return;
@@ -683,7 +720,7 @@ function showMountainRange(id){
   state.place=null;
   state.river='all';
   renderDetails();
-  setPreset('home',rangePosition(id));
+  frameMap(rangePosition(id));
   scrollToMapOnMobile();
 }
 function rangeKeySpot(entry){
@@ -703,7 +740,6 @@ function focusRangeSpot(id,anchor=rangeKeySpot(mountainRanges[id])){
     showPlace(rangeLandmarks[name]);
     return;
   }
-  markPreset(null);
   fly([...uv(lon,lat),4.8,mountainRanges[id].center[3]-.18],true,52);
 }
 
@@ -1172,7 +1208,6 @@ function showLookupPreview(candidate){
   state.area='regional';
   state.river='all';
   renderDetails();
-  markPreset(null);
   fly([...uv(...candidate.point),3.8,0],true,67);
   scrollToMapOnMobile();
 }
@@ -1247,6 +1282,8 @@ function renderLookupPreview(){
   root.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(state.mode==='story' && button.dataset.story===state.story)));
     const browsing=state.mode==='places'&&!state.place&&!state.preview;
     const showingPlace=state.mode==='places'&&Boolean(state.place);
+    mobileReadingButton.textContent=browsing?'地标目录':showingPlace||state.preview?'地标详情':'章节讲解';
+    setMobileView(browsing?'reading':'map');
     root.querySelector('.place-directory').hidden=!browsing;
     root.querySelector('.related-places').hidden=!showingPlace;
     renderNearbyLandmarks(showingPlace?state.place:null);
@@ -1349,7 +1386,7 @@ function renderLookupPreview(){
     state.river='all';
     state.place=null;
     renderDetails();
-    setPreset('home',chapters[key][7]);
+    frameMap(chapters[key][7]);
     scrollToMapOnMobile();
   }
   function placeRegionCamera(id){
@@ -1360,12 +1397,10 @@ function renderLookupPreview(){
     state.placeContext=regional;
     const id=state.place;
     if(regional){
-      markPreset(null);
       fly(placeRegionCamera(id),true,82,1050,true);
     }else{
       const values=placeCamera(id);
       if(state.area==='regional') values[2]=Math.min(values[2],7.5);
-      markPreset('home');
       const angle=id==='five-flower-lake'?76:defaultViewingAngle();
       if(previous&&previous!==id&&!motion.matches&&camera.zoom>14){
         const [u,v]=values;
@@ -1409,9 +1444,9 @@ function renderLookupPreview(){
     state.river='all';
     if(id && category.value!=='all' && !landmarkCategories[id].includes(category.value)) category.value='all';
     renderDetails();
-    scrollToMapOnMobile();
+    if(compactSection.matches&&window.scrollY) window.scrollTo(0,0);
     if(id) setPlaceScope(false,previous,departure);
-    else setPreset('home',chapters.overview[7]);
+    else frameMap(chapters.overview[7]);
   }
   mapReturn.addEventListener('click',atlasBack);
   columnReturn.addEventListener('click',atlasBack);
@@ -1450,33 +1485,11 @@ function renderLookupPreview(){
   function defaultViewingAngle(){
     return state.ridge?Math.max(47,mountainRanges[state.ridge].viewAngle):overviewScene()?overviewAngle:state.place||state.area!=='regional'?45:56;
   }
-  function markPreset(name){
-    state.preset=name;
-    presets.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.preset===name)));
+  function frameMap(pose){
+    fly(pose,true,defaultViewingAngle());
   }
-  function clearPreset(){
-    if(state.preset) markPreset(null);
-  }
-  function setPreset(name,values){
-    const standard=()=>state.ridge?rangePosition(state.ridge):state.place?(state.placeContext?placeRegionCamera(state.place):placeCamera(state.place)):chapters[state.mode==='places'?'overview':state.story][7];
-    const base=values||standard();
-    let pose=base;
-    let angle=state.placeContext&&state.place?82:state.place==='five-flower-lake'?76:defaultViewingAngle();
-    if(name==='above'){
-      pose=[base[0],base[1],base[2]*.93,0];
-      angle=84;
-    }
-    if(name==='across'){
-      pose=[base[0],base[1],base[2]*1.05,base[3]+1.10];
-      angle=overviewScene()?49:base[2]<3?48:35;
-    }
-    markPreset(name);
-    fly(pose,true,angle);
-  }
-  presets.forEach(button=>button.addEventListener('click',()=>setPreset(button.dataset.preset)));
   const compass=root.querySelector('.compass');
   compass.addEventListener('click',()=>{
-    clearPreset();
     const north=camera.yaw-Math.atan2(Math.sin(camera.yaw),Math.cos(camera.yaw));
     fly([camera.u,camera.v,camera.zoom,north],true,camera.angle);
   });
@@ -1542,44 +1555,35 @@ function renderLookupPreview(){
       }
     });
   }
-  const fullscreenButton=root.querySelector('.terrain-fullscreen');
-  const isExpanded=()=>document.fullscreenElement===scene||scene.classList.contains('terrain-expanded');
-  function reflectFullscreen(){
-    const expanded=isExpanded();
-    syncRidgeSectionPlacement(expanded);
-    fullscreenButton.setAttribute('aria-pressed',String(expanded));
-    fullscreenButton.textContent=expanded?'退出全屏':'全屏';
+  const mobileControlSlots=[
+    ['.place-locator','.mobile-camera-tools'],
+    ['.compass','.mobile-camera-tools'],
+    ['.map-help','.mobile-camera-tools'],
+    ['.map-facts','.mobile-context-tools']
+  ].map(([control,slot])=>{
+    const node=scene.querySelector(control);
+    const marker=document.createComment('Desktop '+control);
+    node.before(marker);
+    return {node,marker,slot:root.querySelector(slot)};
+  });
+  function syncMobileControls(){
+    const docked=compactSection.matches;
+    for(const {node,marker,slot} of mobileControlSlots){
+      if(docked&&node.parentNode!==slot) slot.append(node);
+      if(!docked&&node.parentNode!==scene) marker.after(node);
+    }
+  }
+  compactSection.addEventListener('change',()=>{
+    setMobileView(mapView.dataset.mobileView);
+    syncMobileControls();
     queueRender();
-  }
-  async function closeFullscreen(){
-    scene.classList.remove('terrain-expanded');
-    if(document.fullscreenElement===scene) await document.exitFullscreen();
-    reflectFullscreen();
-  }
-  fullscreenButton.addEventListener('click',async()=>{
-    if(isExpanded()){
-      await closeFullscreen();
-      return;
-    }
-    try{
-      if(!document.fullscreenEnabled||!scene.requestFullscreen) throw new Error('Fullscreen API unavailable');
-      await scene.requestFullscreen();
-    }catch{
-      scene.classList.add('terrain-expanded');
-    }
-    reflectFullscreen();
   });
-  document.addEventListener('fullscreenchange',reflectFullscreen);
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&scene.classList.contains('terrain-expanded')) closeFullscreen();
-  });
-
   let lastProfile='';
   function setReadout(id,value){
     const node=root.querySelector(id);
     if(node.textContent!==value) node.textContent=value;
   }
-  function draw(moveCamera){
+  function draw(moveCamera,cameraInMotion){
     const story=state.mode==='story'?state.story:state.place?places[state.place][5]:null;
     const place=state.place && places[state.place];
     const model=!satelliteScene();
@@ -1651,21 +1655,30 @@ function renderLookupPreview(){
         previewPin.style.transform='translate3d('+Math.round(left)+'px,'+Math.round(y-previewPin.offsetHeight/2)+'px,0)';
       }
     }
-    const occupied=mapLabelObstacles();
+    let closeupBox;
     if(state.place){
       const [,,u,v]=places[state.place];
       const [x,y]=projected(u,v);
       closeupAnchor.hidden=x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
       if(!closeupAnchor.hidden){
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
-        occupied.push({left:x-8,right:x+8,top:y-8,bottom:y+8});
+        closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
       }
     }
+    if(cameraInMotion&&labelLayoutReady){
+      // During camera motion, keep the existing visibility and move each label with its anchor.
+      moveMapLabels(projected);
+      return;
+    }
+    const regionalOverview=overviewScene()&&!state.extent&&!state.indexRiver;
+    const occupied=mapLabelObstacles();
+    if(closeupBox) occupied.push(closeupBox);
     const pins=Array.from(pinHost.querySelectorAll('button.pin')).sort((a,b)=>pinPriority(b)-pinPriority(a));
     const regionOrientation=model&&((overviewScene()&&!state.extent&&!state.indexRiver&&camera.zoom<=2.9)||
       (place&&state.placeContext&&camera.zoom<=2.9));
     positionRegionLabels(projected,canvas.clientWidth,canvas.clientHeight,regionOrientation,occupied);
-    positionRangeMarkers(projected,canvas.clientWidth,canvas.clientHeight,occupied);
+    const reduceRiverLabels=regionalOverview&&compactSection.matches&&camera.zoom<1.65;
+    positionRangeMarkers(projected,canvas.clientWidth,canvas.clientHeight,occupied,reduceRiverLabels);
     const zoomTier=camera.zoom<1.65?0:camera.zoom<2.8?1:camera.zoom<4.6?2:3;
     const labelBudget=compactSection.matches?5:10;
     let overviewPins=0;
@@ -1687,9 +1700,10 @@ function renderLookupPreview(){
       if(!button.classList.contains('occluded')){
         if(tier) overviewPins++;
         occupied.push(box);
-        button.style.transform='translate3d('+left+'px,'+top+'px,0)';
+        placeMapLabel(button,[u,v],x,y,left,top);
       }
     }
+    labelLayoutReady=true;
   }
   function advanceOrbit(now){
     const view=rendererCache.get(canvas);
@@ -1740,6 +1754,14 @@ function renderLookupPreview(){
     locatorAction.textContent=regional?'飞回卫星近景':'查看全局位置';
     placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+places[place][0]);
   }
+  let labelSettleTimer;
+  function holdMapLabels(){
+    clearTimeout(labelSettleTimer);
+    labelSettleTimer=setTimeout(()=>{
+      labelSettleTimer=undefined;
+      queueRender();
+    },180);
+  }
   function queueRender(){
     if(mapView.hidden||frame!==undefined) return;
     frame=requestAnimationFrame(now=>{
@@ -1768,15 +1790,20 @@ function renderLookupPreview(){
         controlsMoved=advanceOrbit(now);
       }
       nextPose=false;
-      draw(moveCamera);
+      if(flight||controlsMoved) holdMapLabels();
+      draw(moveCamera,labelSettleTimer!==undefined);
       frame=undefined;
       if(flight||controlsMoved) queueRender();
       if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });
   }
-  scene.querySelector('.map-help').addEventListener('toggle',queueRender);
-  new ResizeObserver(queueRender).observe(scene);
+  root.querySelector('.map-help').addEventListener('toggle',queueRender);
+  new ResizeObserver(()=>{
+    labelLayoutReady=false;
+    queueRender();
+  }).observe(scene);
   initializePlaceLocator();
+  syncMobileControls();
   initializeAtlasNavigation();
   queueRender();
 })();

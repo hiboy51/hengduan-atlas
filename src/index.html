@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉 · B 3D 全景地图</title></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>横断山脉 · B 3D 全景地图</title></head><body>
 <div id="hengduan-atlas" lang="zh-CN">
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css */
@@ -65,12 +65,6 @@
     </button>
     <button class="compass" type="button" aria-label="恢复正北" title="恢复正北"><span aria-hidden="true">北 <i>↑</i></span></button>
     <svg class="river-traces" aria-hidden="true" hidden></svg>
-    <div class="map-presets" aria-label="预设视角">
-      <button type="button" data-preset="home" aria-pressed="true">斜视</button>
-      <button type="button" data-preset="above" aria-pressed="false">俯瞰</button>
-      <button type="button" data-preset="across" aria-pressed="false">侧览</button>
-      <button type="button" class="terrain-fullscreen" aria-controls="ha-scene" aria-pressed="false">全屏</button>
-    </div>
     <details class="map-help">
       <summary aria-label="地图操作帮助">?</summary>
       <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。总览主要讲解的区域宽约 720 公里、长约 890 公里，周边以较粗的高程网格延展。垂直倍率表示高差在模型中的放大程度。总览的「东西向剖面」沿北纬 29.60° 依次穿过金沙江谷、沙鲁里山、雅砻江谷、大雪山和大渡河谷。</p>
@@ -82,12 +76,11 @@
     <canvas id="ha-profile" role="img" aria-label="剖面高程图" hidden></canvas>
     <p class="example" id="ha-example"></p>
     </div>
-    <div class="map-status"><div id="ha-reading"></div></div><button type="button" class="fullscreen-attribution" data-open-attribution>地图署名</button>
+    <div class="map-status"><div id="ha-reading"></div></div>
   </div>
   <figcaption class="map-credit"><button type="button" data-open-attribution id="ha-map-credit">高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap</button></figcaption>
 </figure>
-  <section class="panel" aria-label="当前讲解">
-    <div class="reading-grip" aria-hidden="true"></div>
+  <section class="panel" id="ha-reading-panel" aria-label="当前讲解">
     <div class="context-navigation"><button type="button" class="range-back atlas-back" data-place-return hidden>‹ 返回</button><button type="button" data-nav-overview hidden>山系总览</button></div>
     <header class="reading-header">
       <div class="reading-cover" hidden></div>
@@ -150,6 +143,14 @@
       </details>
     </section>
   </section>
+  <div class="mobile-map-tools">
+    <div class="mobile-context-tools"></div>
+    <div class="mobile-camera-tools" role="group" aria-label="地图操作"></div>
+  </div>
+  <nav class="mobile-map-switch" aria-label="地图与阅读">
+    <button type="button" data-mobile-view="map" aria-controls="ha-scene" aria-pressed="true">地图</button>
+    <button type="button" data-mobile-view="reading" aria-controls="ha-reading-panel" aria-pressed="false">章节讲解</button>
+  </nav>
 </div>
 
 </main>

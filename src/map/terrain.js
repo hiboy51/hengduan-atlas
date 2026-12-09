@@ -250,8 +250,9 @@ function createRenderer(canvas){
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
     if(!moved) return;
-    clearPreset();
     Object.assign(camera,pose);
+    holdMapLabels();
+    scheduleNavigationSnapshot();
     queueRender();
   });
   canvas.dataset.engine='three.js r'+T.REVISION;
