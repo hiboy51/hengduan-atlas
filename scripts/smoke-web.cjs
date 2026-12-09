@@ -4,6 +4,46 @@ const {chromium} = require('playwright');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
 
+async function checkLargeMobileText(browser) {
+  for (const viewport of [{width: 320, height: 700}, {width: 390, height: 844}, {width: 844, height: 390}]) {
+    const page = await browser.newPage({viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce'});
+    try {
+      await page.goto(new URL('#story=overview', base).href);
+      // Simulate enlarged default text without zooming or enlarging the viewport.
+      await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
+      await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.mode === 'webgl');
+      const issues = await page.evaluate(() => {
+        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary';
+        const controls = [...document.querySelectorAll(selectors)].filter(node => node.getClientRects().length);
+        const rects = controls.map(node => ({node, name: node.textContent.trim(), box: node.getBoundingClientRect()}));
+        const issues = [];
+        for (const [i, {node, name, box}] of rects.entries()) {
+          if (box.left < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1 ||
+              node.scrollWidth > node.clientWidth + 1) issues.push(name + ' is clipped');
+          for (const {name: other, box: b} of rects.slice(i + 1)) {
+            if (Math.min(box.right, b.right) - Math.max(box.left, b.left) > 1 &&
+                Math.min(box.bottom, b.bottom) - Math.max(box.top, b.top) > 1) {
+              issues.push(name + ' overlaps ' + other);
+            }
+          }
+        }
+        return issues;
+      });
+      assert.deepEqual(issues, [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
+      await page.locator('.mobile-camera-tools .map-help summary').click();
+      assert.equal(await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open), true);
+      await page.locator('.mobile-camera-tools .map-help summary').click();
+      await page.locator('[data-mobile-view=reading]').click();
+      await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
+      await page.locator('[data-mobile-view=map]').click();
+      await page.locator('#ha-scene > canvas').waitFor({state: 'visible', timeout});
+      console.log('Verified large-text mobile navigation at ' + viewport.width + ' × ' + viewport.height + '.');
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 async function smoke() {
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
@@ -38,6 +78,7 @@ async function smoke() {
       console.log(`Verified atlas navigation and satellite imagery at ${viewport.width} × ${viewport.height}.`);
       await page.close();
     }
+    await checkLargeMobileText(browser);
   } finally {
     await browser.close();
   }

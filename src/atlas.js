@@ -500,7 +500,14 @@ function makeRangeButton(id,kind){
   node.dataset.mountain=id;
   node.style.setProperty('--range-tone',entry.color);
   node.textContent=entry.name;
-  if(kind==='map'){node.className='range-marker';node.hidden=true;}
+  if(kind==='map'){
+    node.className='range-marker';
+    node.hidden=true;
+    const divider=entry.name.indexOf('—');
+    if(divider>=0){
+      node.replaceChildren(entry.name.slice(0,divider+1),document.createElement('wbr'),entry.name.slice(divider+1));
+    }
+  }
   if(kind==='inline') node.className='range-inline';
   if(kind==='list') node.setAttribute('aria-pressed',String(state.ridge===id));
   node.addEventListener('click',()=>{
@@ -677,7 +684,7 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
       [15,-22],[-15,-22],[25,38],[-25,38],[25,-38],[-25,-38],[0,60],[0,-60]
     ]:[[0,0],[0,-24],[0,24],[-18,0],[18,0],[0,-49],[0,49],[-22,-28],[22,28],[0,-76],[0,76]];
     const position=shifts.map(([ox,oy])=>[clamp(px+ox,7,w-width-7),clamp(py+oy,64,h-height-73)])
-      .find(([left,top])=>labelFits({left,right:left+width,top,bottom:top+height},occupied));
+      .find(([left,top])=>labelFits({left,right:left+width,top,bottom:top+height},occupied,compactSection.matches?8:5));
     if(!position){node.hidden=true;continue;}
     const [left,top]=position.map(Math.round);
     placeMapLabel(node,coords,x,y,left,top);
