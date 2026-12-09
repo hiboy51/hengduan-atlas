@@ -1,6 +1,8 @@
 """Validate the offline build and the landmark data contracts."""
 
+import argparse
 from base64 import b64decode
+import hashlib
 import json
 from urllib.parse import urlsplit
 import re
@@ -85,8 +87,7 @@ def check_data():
           f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")
 
 
-def check_build():
-    page = expand(ENTRY)
+def check_page(page):
     assert re.search(r'<script\b[^>]*\bsrc\s*=', page, re.I) is None, "The atlas must open offline."
     assert 'globalThis.Hengduan3D' in page and 'id="ha-scene"' in page
     assert not re.search(r"/\* @include(?:-line)? ", page), "An include marker was not expanded."
@@ -100,9 +101,32 @@ def check_build():
         print("JavaScript syntax validated with Node.js.")
     else:
         print("Skipped JavaScript syntax validation because Node.js is unavailable.")
-    print("Offline HTML build validated.")
+
+
+
+def check_streaming_build(index):
+    page = index.read_text(encoding="utf-8")
+    check_page(page)
+    bundles = set(re.findall(r'"bundle"\s*:\s*"([^"]+)"', page))
+    assert bundles, "The web build must reference on-demand tiles."
+    for bundle in sorted(bundles):
+        name = re.fullmatch(r"tiles/([a-z0-9-]+)-([0-9a-f]{12})\.json", bundle)
+        assert name, f"Invalid or non-relative tile path: {bundle}"
+        payload = (index.parent / bundle).read_bytes()
+        assert hashlib.sha256(payload).hexdigest().startswith(name[2]), f"Tile digest mismatch: {bundle}"
+        layers = json.loads(payload)
+        expected = {"image", "height"} if name[1].startswith(("core-", "close-")) else {"image"}
+        assert set(layers) == expected, f"Wrong layer fields: {bundle}"
+        assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
+    print(f"Web HTML and {len(bundles)} referenced tiles validated.")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--web", type=Path, help="Also validate the generated web entry page and its referenced tiles.")
+    args = parser.parse_args()
     check_data()
-    check_build()
+    check_page(expand(ENTRY))
+    print("Offline HTML build validated.")
+    if args.web:
+        check_streaming_build(args.web)
