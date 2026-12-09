@@ -13,10 +13,19 @@ async function checkLargeMobileText(browser) {
       await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
       await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.mode === 'webgl');
       const readLayoutIssues = () => page.evaluate(() => {
-        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary,.map-brand small,.map-fullscreen-toggle';
+        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary,.mobile-camera-tools .place-locator,.map-brand small,.map-fullscreen-toggle';
         const controls = [...document.querySelectorAll(selectors)].filter(node => node.getClientRects().length);
         const rects = controls.map(node => ({node, name: node.textContent.trim(), box: node.getBoundingClientRect()}));
         const issues = [];
+        const compass = document.querySelector('.mobile-camera-tools .compass');
+        const fullscreen = document.querySelector('.mobile-camera-tools .map-fullscreen-toggle');
+        if (!compass || !fullscreen || compass.nextElementSibling !== fullscreen.parentElement) {
+          issues.push('Fullscreen is not next to north');
+        } else {
+          const left = compass.getBoundingClientRect(), right = fullscreen.getBoundingClientRect();
+          const gap = right.left - left.right;
+          if (gap < 0 || gap > 8 || Math.abs(left.top - right.top) > 2) issues.push('Camera buttons are not aligned');
+        }
         for (const [i, {node, name, box}] of rects.entries()) {
           if (box.left < -1 || box.right > innerWidth + 1 || box.bottom > innerHeight + 1 ||
               node.scrollWidth > node.clientWidth + 1) issues.push(name + ' is clipped');
@@ -80,6 +89,16 @@ async function checkLargeMobileText(browser) {
       await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
       await page.locator('[data-mobile-view=map]').click();
       await page.locator('#ha-scene > canvas').waitFor({state: 'visible', timeout});
+      if (viewport.width === 320) {
+        await page.goto(new URL('#place=yala',base).href);
+        await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+        assert.deepEqual(await readLayoutIssues(), [], 'Large-text closeup map with locator');
+        await fs.click();
+        await page.waitForFunction(() => !!document.fullscreenElement);
+        assert.deepEqual(await readLayoutIssues(), [], 'Large-text fullscreen closeup with locator');
+        await fs.click();
+        await page.waitForFunction(() => !document.fullscreenElement);
+      }
       console.log('Verified large-text mobile navigation and fullscreen at ' + viewport.width + ' × ' + viewport.height + '.');
     } finally {
       await page.close();
@@ -98,6 +117,7 @@ async function smoke() {
       await page.goto(new URL('#story=overview', base).href);
       const canvas = page.locator('#ha-scene > canvas');
       await canvas.waitFor({state: 'visible', timeout});
+      if (!mobile) assert.ok(await page.locator('#ha-scene .camera-actions > .compass + .map-fullscreen').count());
       const closeup = page.waitForResponse(response =>
         new URL(response.url()).pathname.includes('/tiles/close-yala-') && response.ok(), {timeout});
       await page.goto(new URL('#place=yala', base).href);

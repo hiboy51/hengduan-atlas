@@ -21,8 +21,12 @@
     const active=document.fullscreenElement===root;
     if(active&&(mapView.hidden||scene.inert)){
       if(fullscreenPanel.parentNode!==fullscreenRescue) fullscreenRescue.append(fullscreenPanel);
-    }else if(fullscreenPanel.parentNode!==scene) fullscreenHome.after(fullscreenPanel);
-    fullscreenButton.textContent=active?'退出全屏':'全屏地图';
+    }else if(fullscreenPanel.parentNode!==fullscreenHome.parentNode) fullscreenHome.after(fullscreenPanel);
+    const name=active?'退出全屏':'全屏地图';
+    fullscreenButton.querySelector('.map-fullscreen-label').textContent=name;
+    fullscreenButton.setAttribute('aria-label',name);
+    fullscreenButton.title=name;
+    fullscreenButton.dataset.active=String(active);
     labelLayoutReady=false;
     queueRender();
   }
@@ -1618,8 +1622,7 @@ function renderLookupPreview(){
   }
   const mobileControlSlots=[
     ['.place-locator','.mobile-camera-tools'],
-    ['.compass','.mobile-camera-tools'],
-    ['.map-help','.mobile-camera-tools'],
+    ['.camera-actions','.mobile-camera-tools'],
     ['.map-facts','.mobile-context-tools']
   ].map(([control,slot])=>{
     const node=scene.querySelector(control);
