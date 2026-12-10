@@ -338,7 +338,8 @@ async function checkExpandedYading(page) {
 }
 
 async function checkZesangla(page) {
-  await page.goto(new URL('?zesangla-check=1#view=places&category=viewpoint',base).href,{waitUntil:'commit',timeout});
+  await page.evaluate(()=>{location.hash='view=places&category=viewpoint';});
+  await page.waitForURL('**#view=places&category=viewpoint',{timeout});
   const result=page.locator('#hengduan-atlas:not([data-atlas-loading]) [data-directory-member=zesangla]');
   await result.waitFor({timeout});
   assert.match(await result.textContent(),/泽桑拉空中花园.*观景台/);
