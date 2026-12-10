@@ -11,7 +11,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build import ENTRY, PROJECT, expand
+from build import ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, expand
+from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
+from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
 
 def read_literal(relative_path):
@@ -29,6 +31,20 @@ def check_data():
     assert places, "The atlas catalog is empty."
     geography = read_literal("content/landmark-geography.js")
     assert places == set(geography), "Every landmark must have geographic context."
+    sampled = sample_grids()
+    assert ELEVATION_SAMPLES.read_text(encoding="utf-8") == render_samples(sampled), (
+        "Elevation samples do not match the current coordinates and grids; run scripts/build_landmark_elevations.py."
+    )
+    assert places <= sampled.keys(), "A directory landmark has no elevation sample."
+    published = read_literal("content/published-landmark-elevations.js")
+    peaks = read_literal("content/peak-elevations.js")
+    assert published.keys() <= places and not published.keys() & peaks.keys()
+    for key, item in published.items():
+        assert isinstance(item["metres"], (int, float)) and 300 <= item["metres"] <= 9000, key
+        assert item["label"] and item["source"] and urlsplit(item["url"]).scheme == "https", key
+        assert isinstance(item["approximate"], bool), key
+    print(f"Validated {len(sampled)} elevation samples and {len(published) + len(peaks)} separately sourced directory elevations.")
+
 
     index = read_literal("data/terrain/closeup-index.js")
     assert set(index) <= places, "A closeup points to an unknown landmark."
@@ -40,6 +56,13 @@ def check_data():
         imagery.update(read_literal("data/imagery/expanded-satellite.js"))
     group_dem = read_literal("data/terrain/gongga-group-elevation.js")
     group_photo = read_literal("data/imagery/gongga-group-satellite.js")
+    group_dem.update(read_literal("data/terrain/travel-group-elevation.js"))
+    group_photo.update(read_literal("data/imagery/travel-group-satellite.js"))
+    group_dem.update(read_literal("data/terrain/genie-south.js"))
+    group_photo.update(read_literal("data/imagery/genie-south.js"))
+    for scene in EXTRA_SPATIAL_LAYERS:
+        group_dem.update(read_literal("data/terrain/" + scene))
+        group_photo.update(read_literal("data/imagery/" + scene))
     assert set(group_dem) == set(group_photo)
     elevations.update({key: value for key, value in group_dem.items() if key.startswith("close-")})
     imagery.update({key: value for key, value in group_photo.items() if key.startswith("close-")})
@@ -65,42 +88,92 @@ def check_data():
         assert terrain["bounds"] == photo["bounds"], f"Mismatched terrain and imagery extent: {area}"
         assert terrain["w"] > 1 and terrain["h"] > 1 and terrain["height"], f"Empty terrain: {area}"
         assert photo["image"].startswith("data:image/"), f"Missing inline imagery: {area}"
-    # A paired viewpoint must fit both endpoints in the same satellite/terrain scene.
     relations = read_literal("content/viewpoint-relations.js")
+    station_ids = {name for name in places if primary_types[name] == "viewpoint" or
+                   "viewpoint" in extra_categories.get(name, [])}
+    assert station_ids <= relations.keys(), f"Missing observation view: {station_ids - relations.keys()}"
+    atlas = (PROJECT / "src/atlas.js").read_text(encoding="utf-8")
+    base_block = atlas.split("const geographicPlaces={", 1)[1].split("};", 1)[0]
+    points = {key: [float(lon), float(lat)] for key, lon, lat in
+              re.findall(r"(\w+):\[(-?[\d.]+),(-?[\d.]+)\]", base_block)}
+    points.update({key: entry["point"] for key, entry in extra.items()})
+
+    def contains(bounds, point):
+        west, south, east, north = bounds
+        lon, lat = point
+        return west <= lon <= east and south <= lat <= north
+
     for name, relation in relations.items():
-        target = relation["target"]
-        assert name in extra and primary_types[name] == "viewpoint", f"Unknown viewpoint: {name}"
-        assert target in extra and primary_types[target] == "peak", f"Unknown viewpoint subject: {target}"
-        west, south, east, north = elevations[index[name]]["bounds"]
-        lon, lat = extra[target]["point"]
-        assert west < lon < east and south < lat < north, f"Viewpoint subject outside the shared scene: {name}"
+        assert name in places, f"Unknown observation point: {name}"
+        assert ("target" in relation) != ("point" in relation), f"Expected one subject for {name}"
+        point = relation["point"] if "point" in relation else points[relation["target"]]
+        assert contains([94, 22, 107, 36], point) and point != points[name], f"Invalid observation subject: {name}"
+        area = relation["area"]
+        assert area in imagery and elevations[area]["bounds"] == imagery[area]["bounds"], f"Invalid observation imagery: {name}"
+        assert contains(elevations[area]["bounds"], point), f"Subject outside its detailed terrain: {name}"
+        if station_area := relation.get("stationArea"):
+            assert station_area != area and station_area in imagery, f"Invalid station imagery: {name}"
+            assert elevations[station_area]["bounds"] == imagery[station_area]["bounds"]
+            assert contains(imagery[station_area]["bounds"], points[name]), f"Station outside its imagery: {name}"
+        if not relation.get("regional"):
+            assert contains(elevations[area]["bounds"], points[name]), f"Station outside detailed terrain: {name}"
+        assert 25 <= relation.get("angle", 27) <= 55, f"Invalid observation pitch: {name}"
         assert relation["label"] and relation["explanation"] and urlsplit(relation["source"]).scheme == "https"
+    print(f"Validated {len(relations)} observation views ({len(station_ids)} catalog viewpoints).")
+    saddles = generate_saddles()
+    assert SADDLE_DATA.read_text() == render_saddles(saddles), "Run scripts/build_saddles.py to update the pass cross-sections."
+    print(f"Validated {sum(data is not None for data in saddles.values())} saddle profiles across {len(saddles)} pass entries.")
+    group_entries = {"gongga": read_literal("content/gongga-group.js"),
+                     **read_literal("content/other-peak-groups.js"),
+                     **read_literal("content/travel-groups.js")}
+    group_points = {m["id"]: (m["point"], group["area"]) for group in group_entries.values()
+                    for m in group["members"] if not m.get("place")}
+    jiuzhai_cores = read_literal("data/terrain/jiuzhai-detail.js")
+    jiuzhai_photos = read_literal("data/imagery/jiuzhai-detail.js")
+    expected_jiuzhai = {"core-" + m["id"] for m in group_entries["jiuzhai"]["members"] if not m.get("place")}
+    assert set(jiuzhai_cores) == set(jiuzhai_photos) == expected_jiuzhai
     core_elevations = read_literal("data/terrain/detail-elevation.js")
     core_imagery = read_literal("data/imagery/detail-satellite.js")
     core_elevations.update({key: value for key, value in group_dem.items() if key.startswith("core-")})
     core_imagery.update({key: value for key, value in group_photo.items() if key.startswith("core-")})
-    assert set(core_elevations) == set(core_imagery) == {"core-" + name for name in places}, (
+    expected_group_cores = {"core-" + m["id"] for group in group_entries.values() for m in group["members"]
+                            if m.get("detailCore") and not m.get("place")}
+    assert expected_group_cores <= group_dem.keys(), "Missing declared group-only close-ups."
+    core_elevations.update(jiuzhai_cores)
+    core_imagery.update(jiuzhai_photos)
+    assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places} | expected_jiuzhai | expected_group_cores), (
         "Every landmark needs matching high-resolution terrain and imagery."
     )
+    for name, relation in relations.items():
+        if "core" in relation:
+            terrain = core_elevations[relation["core"]]
+            point = relation["point"] if "point" in relation else points[relation["target"]]
+            assert terrain["parent"] == relation["area"]
+            assert contains(terrain["bounds"], point) and contains(terrain["bounds"], points[name])
     for core, terrain in core_elevations.items():
         place = core.removeprefix("core-")
         parent = terrain["parent"]
         photo = core_imagery[core]
-        assert index[place] == parent, f"Detail tile linked to the wrong parent: {place}"
+        expected_parent = index[place] if place in index else group_points[place][1]
+        assert expected_parent == parent, f"Detail tile linked to the wrong parent: {place}"
         assert terrain["bounds"] == photo["bounds"], f"Misaligned detail layers: {place}"
         west, south, east, north = terrain["bounds"]
         pw, ps, pe, pn = elevations[parent]["bounds"]
         assert pw < west < east < pe and ps < south < north < pn, f"Detail tile outside its parent: {place}"
         assert terrain["step"] == 30 and photo["step"] == 10, f"Incorrect core resolution: {place}"
-        if place in extra:
-            lon, lat = extra[place]["point"]
+        position = extra[place]["point"] if place in extra else group_points.get(place, (None,))[0]
+        if position:
+            lon, lat = position
             assert west <= lon <= east and south <= lat <= north, f"Landmark outside its HD core: {place}"
         assert len(b64decode(terrain["height"], validate=True)) == 2 * terrain["w"] * terrain["h"]
         assert photo["image"].startswith("data:image/webp;base64,")
         assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", photo.get("acquired", "")) or photo.get("mosaic") == "eox-2016", f"Missing imagery provenance: {place}"
         assert urlsplit(photo["source"]).scheme == "https", f"Missing source URL: {place}"
-    group_entries = {"gongga": read_literal("content/gongga-group.js"),
-                     **read_literal("content/other-peak-groups.js")}
+    atlas = (PROJECT / "src/atlas.js").read_text(encoding="utf-8")
+    base_coords = re.search(r"const geographicPlaces=\{(.*?)\n\};", atlas, re.S).group(1)
+    coordinates = {key: [float(lon), float(lat)] for key, lon, lat
+                   in re.findall(r"(\w+):\[([\d.]+),([\d.]+)\]", base_coords)}
+    coordinates.update({key: entry["point"] for key, entry in extra.items()})
     for key, group in group_entries.items():
         terrain = elevations[group["area"]]
         photo = imagery[group["area"]]
@@ -109,15 +182,95 @@ def check_data():
         members = group["members"]
         ids = {member["id"] for member in members}
         assert len(ids) == len(members) >= 2, f"Duplicate or missing group members: {key}"
+        if "entryPlace" in group:
+            assert any(member.get("place") == group["entryPlace"] for member in members)
+        if any("section" in member for member in members):
+            assert all(member.get("section") for member in members)
         for member in members:
-            lo, la = member["point"]
+            point = coordinates.get(member.get("place"), member.get("point"))
+            assert point, f"Missing coordinate for {member}"
+            lo, la = point
             assert west < lo < east and south < la < north, f"Group member outside scene: {member}"
-            assert member["kind"] in {"peak", "viewpoint"} and urlsplit(member["source"]).scheme == "https"
+            assert member["kind"] in allowed_types
+            if "source" in member or "place" not in member:
+                assert urlsplit(member["source"]).scheme == "https"
+            if "positionSource" in member:
+                assert member.get("positionLabel") and urlsplit(member["positionSource"]).scheme == "https"
+            if "elevation" in member:
+                assert isinstance(member["elevation"], (int, float)) and 300 <= member["elevation"] <= 9000
+                assert urlsplit(member["elevationSource"]).scheme == "https", f"Missing elevation citation: {member}"
             if "place" in member:
                 assert member["place"] in places, f"Group has invalid detail entry: {member}"
             if "target" in member:
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
+        assert all(label and name in places for label, name in group.get("itinerary", []))
+    photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
+    photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"
+    assert {key.removesuffix("-view") for key in photos} <= places | group_points.keys()
+    assert photos.keys() == {file.stem for file in photo_dir.glob("*.webp")}
+    for id, photo in photos.items():
+        assert all(photo[key] for key in ("author", "title", "caption", "alt", "license", "licenseUrl", "url")), id
+        origin = urlsplit(photo["url"])
+        assert origin.scheme == "https", id
+        if photo.get("sourceType") == "publication":
+            assert origin.hostname == "www.mdpi.com" and origin.fragment.startswith("fig_body_display_"), id
+            assert photo["license"] == "CC BY 4.0", id
+        else:
+            assert origin.hostname == "commons.wikimedia.org" and "/wiki/File:" in origin.path, id
+        assert photo["licenseUrl"].startswith("https://creativecommons.org/"), id
+        assert photo["license"] in {"公有领域", "CC0 1.0"} or re.fullmatch(r"CC BY(?:-SA)? [1-4]\.\d(?: [^\n]+)?", photo["license"]), id
+        if id.endswith("-view") or photo.get("alsoObservation"):
+            point = id.removesuffix("-view")
+            assert point in relations or any(m["id"] == point and m.get("target")
+                                          for group in group_entries.values() for m in group["members"]), id
+        if "crop" in photo:
+            crop = photo["crop"]
+            assert isinstance(crop, list) and len(crop) == 4 and all(type(n) is int and n >= 0 for n in crop), id
+            assert min(crop[2:]) >= 100, id
+        assert 100 <= photo["width"] <= 900 and 100 <= photo["height"] <= 760, id
+        payload = (photo_dir / (id + ".webp")).read_bytes()
+        assert payload[:4] == b"RIFF" and payload[8:12] == b"WEBP" and len(payload) <= 320 * 1024, id
+    external_photos = read_literal("content/external-landmark-photos.js")
+    assert external_photos.keys() <= places | group_points.keys()
+    sightings = set(relations) | {m.get("place", m["id"]) for group in group_entries.values()
+                                 for m in group["members"] if m.get("target") or m.get("kind") == "viewpoint"}
+    for id, entries in external_photos.items():
+        assert entries and len({(x["role"], x["url"]) for x in entries}) == len(entries), id
+        for entry in entries:
+            link = urlsplit(entry["url"])
+            assert link.scheme == "https" and link.hostname and not link.username and not link.password, id
+            assert not re.search(r"(?:^|[&;])(?:xsec_token|access_token|password)=", link.query, re.I), id
+            assert entry["role"] in {"place", "observation"} and entry["title"] and entry["source"], id
+            assert entry["role"] != "observation" or id in sightings, id
+    print(f"Validated {sum(map(len, external_photos.values()))} external photo references for {len(external_photos)} landmarks.")
+    print(f"Validated {len(photos)} attributed landmark photographs.")
+    dual = {place for place, kind in primary_types.items()
+            if {"site", "viewpoint"} <= {kind, *extra_categories.get(place, [])}}
+    complete, only_place, only_view, none = 0, [], [], []
+    for id in sorted(dual):
+        place = photos.get(id)
+        view = photos.get(id + "-view") or (place and place.get("alsoObservation"))
+        if place and view:
+            complete += 1
+        elif place:
+            only_place.append(id)
+        elif view:
+            only_view.append(id)
+        else:
+            none.append(id)
+    print(f"Photo coverage across {len(dual)} dual-role landmarks: {complete} complete, "
+          f"{len(only_place)} place only, {len(only_view)} view only, {len(none)} without photos.")
+
+    boundaries = read_literal("data/vectors/provincial-boundaries.js")
+    assert urlsplit(boundaries["source"]).scheme == "https" and boundaries["license"]
+    assert boundaries["bounds"] == elevations["regional"]["bounds"]
+    west, south, east, north = boundaries["bounds"]
+    assert boundaries["paths"] and sum(map(len, boundaries["paths"])) < 6000
+    for path in boundaries["paths"]:
+        assert len(path) >= 2 and all(a != b for a, b in zip(path, path[1:]))
+        assert all(west <= lon <= east and south <= lat <= north for lon, lat in path)
+    print(f"Validated {len(boundaries['paths'])} provincial boundary lines.")
     print(f"Validated {len(core_elevations)} high-resolution core areas.")
     print(f"Validated {len(places)} landmarks: {len(index)} with standalone closeups in "
           f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")
@@ -171,7 +324,12 @@ def check_streaming_build(index):
             expected = {"height", "light"}
         assert set(layers) == expected, f"Wrong layer fields: {bundle}"
         assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
-    print(f"Web HTML and {len(bundles)} referenced tiles validated.")
+    photo_paths = set(re.findall(r'"src":"(tiles/photo-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
+    assert len(photo_paths) == len(json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8")))
+    for name in photo_paths:
+        payload = (index.parent / name).read_bytes()
+        assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
+    print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")
 
 
 if __name__ == "__main__":

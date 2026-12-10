@@ -273,11 +273,14 @@ async function checkViewpointScenes(browser) {
       for (const [id, name] of [['yunrao-yala', '云绕雅拉'], ['balang-shengdu', '八郎生都']]) {
         await page.goto(new URL('#place=' + id, base).href);
         if (mobile) await page.addStyleTag({content: 'html { font-size: 150% !important; }'});
-        const together = page.getByRole('button', {name:'同框看雪山', exact:true});
-        const detail = page.getByRole('button', {name:'观景点细节', exact:true});
+        const together = page.getByRole('button', {name:'观景视角', exact:true});
+        const detail = page.getByRole('button', {name:'查看观景点', exact:true});
         const graphic = page.locator('.viewpoint-graphic');
         await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
         assert.equal(await together.getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('#ha-scene').getAttribute('data-scenic'),'true');
+        assert.ok(await page.evaluate(()=>history.state.atlas.camera.angle<=30),'The initial view should not look down from above');
+
         for (const [role, label] of [['站位', name], ['主峰', '雅拉雪山']]) {
           const marker = graphic.locator('[data-kind=' + role + ']');
           await marker.locator('b').waitFor({state:'visible', timeout});
@@ -301,7 +304,7 @@ async function checkViewpointScenes(browser) {
         await graphic.waitFor({state:'visible', timeout});
         assert.equal(new URL(page.url()).hash, '#place=' + id);
         if (mobile) await page.locator('[data-mobile-view=reading]').click();
-        await page.getByText('图线说明方位，不是路线；卫星图不代表现场能见度。').waitFor({state:'visible',timeout});
+        await page.getByText('沿观景方向的地形示意，不是现场实景。').waitFor({state:'visible',timeout});
         await page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}).click();
         assert.equal(new URL(page.url()).hash,'#place=yala');
       }
@@ -310,6 +313,105 @@ async function checkViewpointScenes(browser) {
     }
   }
   console.log('Verified Yala viewpoints and scene transitions on mobile and desktop.');
+}
+
+async function checkObservationCoverage(browser) {
+  const places = {
+    'yunrao-yala':'雅拉雪山','balang-shengdu':'雅拉雪山','yaha-pass':'贡嘎主峰','zimei-pass':'贡嘎主峰',
+    'feilai':'卡瓦格博','maobiliang':'幺妹峰','nuorilang-lookout':'诺日朗瀑布','bing':'怒江第一湾',
+    'yangtze-first-bend':'金沙江大弯','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
+    'zheduo-lookout':'北侧山肩','lijiang-black-dragon':'玉龙雪山'
+  };
+  for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
+    const mobile=viewport.width<760;
+    const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    try{
+      for(const [place,subject] of Object.entries(places)){
+        await page.goto(new URL('?scenic='+place+'#place='+place,base).href,{waitUntil:'commit',timeout});
+        await page.waitForFunction(()=>document.querySelector('#ha-scene')?.dataset.scenic==='true'&&
+          document.querySelector('#ha-scene canvas')?.dataset.imagery?.startsWith('close-'),null,{timeout});
+        const label=page.locator('.viewpoint-marker[data-kind="主峰"] b');
+        await label.waitFor({state:'visible',timeout});
+        assert.ok((await label.textContent()).includes(subject),place+' did not frame its subject');
+        const pose=await page.evaluate(()=>history.state.atlas.camera);
+        assert.ok(pose.angle<=32||['bing','yangtze-first-bend','nuorilang-lookout'].includes(place),place+' opened from overhead');
+      }
+      console.log('Verified 14 observation subjects at '+viewport.width+' px.');
+    }finally{await page.close();}
+  }
+}
+
+async function checkSatelliteDirectoryShortcuts(browser) {
+  const fixtures=[
+    ['#place=gongga','lake'],['#place=yunrao-yala','peak'],['#group=gongga','site'],
+    ['#group=gongga&member=zhongshan','viewpoint'],['#group=gongga&member=zhongshan&detail=1','pass']
+  ];
+  for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
+    const mobile=viewport.width<760;
+    const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    try{
+      const openReading=async()=>{if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});};
+      const shortcuts=page.getByRole('navigation',{name:'按类别浏览全部地标'});
+      for(const [hash,category] of fixtures){
+        await page.goto(new URL('?browse-tags='+category+hash,base).href,{waitUntil:'commit',timeout});
+        await page.locator('#hengduan-atlas:not([data-atlas-loading])').waitFor({timeout});
+        await openReading();
+        await shortcuts.waitFor({timeout});
+        assert.equal(await shortcuts.locator('button:visible').count(),6);
+        if(hash.startsWith('#place=')){
+          const nearby=page.locator('.related-places');
+          await nearby.waitFor({timeout});
+          assert.ok(await nearby.evaluate(node=>Boolean(node.compareDocumentPosition(
+            document.querySelector('.satellite-directory'))&Node.DOCUMENT_POSITION_FOLLOWING)),
+            'Nearby points must appear before the global category shortcuts');
+        }
+        await shortcuts.locator('[data-place-directory='+category+']').click({timeout});
+        assert.equal(new URL(page.url()).hash,'#view=places&category='+category);
+        assert.equal(await page.locator('#ha-category').inputValue(),category);
+        assert.ok(await page.locator('.stop-list').locator('a,button').count(),category+' should have results');
+        await page.goBack({waitUntil:'commit',timeout});
+        await page.waitForURL('**'+hash,{timeout});
+        await shortcuts.waitFor({timeout});
+      }
+      await page.goto(new URL('?browse-tags=clear#view=places&q='+encodeURIComponent('中山峰'),base).href,{waitUntil:'commit',timeout});
+      const result=page.locator('[data-directory-member=zhongshan]');
+      await result.click({timeout});
+      await openReading();
+      await shortcuts.getByRole('button',{name:'冰川',exact:true}).click({timeout});
+      assert.equal(await page.locator('#ha-place-query').inputValue(),'','A category shortcut must clear the old landmark search');
+      assert.equal(new URL(page.url()).hash,'#view=places&category=ice');
+      assert.equal(await page.locator('.satellite-directory').isVisible(),false,'The results page must not repeat shortcut tags');
+      await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
+      if(mobile) await openReading();
+      assert.equal(await page.locator('.satellite-directory').isVisible(),false,'No satellite shortcuts on the regional overview');
+      console.log('Verified category shortcuts, back and stale-search reset at '+viewport.width+' px.');
+    }finally{await page.close();}
+  }
+}
+
+async function checkFullGeographyGuide(browser) {
+  for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
+    const mobile=viewport.width<760;
+    const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    try{
+      await page.goto(new URL('?overview-guide=full#story=overview',base).href,{waitUntil:'commit',timeout});
+      await page.locator('#hengduan-atlas:not([data-atlas-loading])').waitFor({timeout});
+      if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});
+      const guide=page.locator('#ha-river-guide .geography-guide');
+      await guide.waitFor({timeout});
+      assert.equal(await page.locator('#ha-river-guide .geography-guide').count(),1);
+      assert.equal(await guide.locator('.range-index-link:visible').count(),7);
+      assert.equal(await guide.locator('.range-river-toggle:visible').count(),6);
+      assert.equal(await page.locator('#ha-river-guide details').count(),0);
+      assert.ok(await guide.evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Full guide must fit the viewport');
+      await guide.getByRole('button',{name:'怒江',exact:true}).click({timeout});
+      await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('river')==='146',null,{timeout});
+      if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});
+      await guide.locator('.range-index-link').last().click({timeout});
+      await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('range')==='gaoligong',null,{timeout});
+      console.log('Verified all 7 ranges and 6 rivers directly visible and usable at '+viewport.width+' px.');
+    }finally{await page.close();}
+  }
 }
 
 async function smoke() {
@@ -382,6 +484,9 @@ async function smoke() {
     await checkLargeMobileText(browser);
     await checkStartup(browser);
     await checkViewpointScenes(browser);
+    await checkObservationCoverage(browser);
+    await checkSatelliteDirectoryShortcuts(browser);
+    await checkFullGeographyGuide(browser);
   } finally {
     await browser.close();
   }

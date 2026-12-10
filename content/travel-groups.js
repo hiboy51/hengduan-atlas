@@ -1,0 +1,841 @@
+const travelGroups = {
+  "zoige": {
+    "title": "若尔盖草原与湿地",
+    "area": "close-zoige-group",
+    "lead": "在若尔盖高原，花湖的浅水与沼泽连成一片；西南侧的白河在唐克附近汇入黄河，河道在开阔的草地上转出大弯。",
+    "aliases": [
+      "若尔盖",
+      "热尔大坝",
+      "花湖",
+      "达扎寺镇",
+      "达扎寺",
+      "唐克",
+      "九曲黄河第一湾",
+      "黄河九曲第一湾",
+      "法螺观景台"
+    ],
+    "members": [
+      {
+        "id": "zoige-county",
+        "label": "若尔盖县城",
+        "kind": "site",
+        "point": [
+          102.961726,
+          33.5767761
+        ],
+        "source": "https://www.openstreetmap.org/node/628592482",
+        "note": "达扎寺镇是若尔盖县城所在地。镇区所在的高原盆地开阔，北面往花湖仍是一片缓起伏地带。",
+        "detailCore": true,
+        "overviewPriority": true,
+        "positionLabel": "镇区图钉"
+      },
+      {
+        "id": "zoige-flower-lake",
+        "label": "花湖",
+        "kind": "lake",
+        "point": [
+          102.82502,
+          33.92161
+        ],
+        "source": "https://www.openstreetmap.org/way/1092139491",
+        "note": "花湖是热尔大草原上的天然湖泊。卫星图上，深色水面和边缘较浅的湿草甸相接。",
+        "detailCore": true,
+        "overviewPriority": true,
+        "positionLabel": "花湖图钉"
+      },
+      {
+        "id": "zoige-yellow-river-bend",
+        "label": "九曲黄河第一湾",
+        "kind": "site",
+        "point": [
+          102.4605346,
+          33.4785429
+        ],
+        "source": "https://www.openstreetmap.org/node/471136350",
+        "note": "图钉落在白河汇入黄河的地方。附近地势平缓，黄河转过宽弯，河曲内侧留出草滩。",
+        "detailCore": true,
+        "overviewPriority": true,
+        "positionLabel": "汇流点"
+      },
+      {
+        "id": "zoige-observation",
+        "label": "法螺观景台",
+        "kind": "viewpoint",
+        "point": [
+          102.4754223,
+          33.4832128
+        ],
+        "source": "https://www.openstreetmap.org/way/1092139509",
+        "note": "观景台在汇流点东北侧的高处；向西南看，可对照白河的入河口和黄河的回弯。",
+        "detailCore": true,
+        "target": "zoige-yellow-river-bend",
+        "positionLabel": "观景台图钉"
+      },
+      {
+        "id": "zoige-dazha-monastery",
+        "label": "达扎寺",
+        "kind": "site",
+        "point": [
+          102.9664335,
+          33.5840928
+        ],
+        "source": "https://www.openstreetmap.org/node/4191833410",
+        "note": "达扎寺位于若尔盖县城东北部，镇名取自这座寺院。地图把寺院与县城中心分开标注。",
+        "detailCore": true,
+        "positionLabel": "寺院图钉"
+      }
+    ],
+    "sources": [
+      [
+        "若尔盖县人民政府 · 花湖",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/4457b56cbb704de4a4293daa1c393bbf.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 九曲黄河第一湾",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/7510580af3b2488e821c29f6bdc61e0e.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 法螺观景台",
+        "https://www.ruoergai.gov.cn/regxrmzf/c102317/202412/6b3c5c6b18a74efa9bf2d225c0a954a4.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 达扎寺镇",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100131/201904/0830d8e248784e628ce6a9aa149406c8.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 达扎寺院",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/331b2b51c5a54be1b92c99d476b9d8ef.shtml"
+      ],
+      [
+        "OpenStreetMap 地物定位",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    ]
+  },
+  "sanjiangyuan": {
+    "title": "三江源 · 东部源区",
+    "lead": "把三条大河分开看：北面是黄河源区两座湖和玛多；中间是长江水系的通天河；西南是澜沧江上游的扎曲河谷。地图只展示三江源东部，不把这些点称为三条江的唯一源头。",
+    "area": "close-sanjiangyuan-group",
+    "regionalScale": true,
+    "aliases": [
+      "三江源",
+      "三江源国家公园",
+      "黄河源",
+      "长江源",
+      "澜沧江源",
+      "青海三江源"
+    ],
+    "members": [
+      {
+        "id": "sanjiang-maduo",
+        "label": "玛多县城",
+        "kind": "site",
+        "point": [
+          98.3343125,
+          34.781552
+        ],
+        "overviewPriority": true,
+        "section": "黄河源区",
+        "source": "https://www.openstreetmap.org/node/244081292",
+        "note": "县城在扎陵湖、鄂陵湖以东，是这张东部源区地图上的黄河水系聚落。",
+        "detailCore": true
+      },
+      {
+        "id": "zhaling",
+        "label": "扎陵湖",
+        "kind": "lake",
+        "point": [
+          97.2006311,
+          34.8773889
+        ],
+        "overviewPriority": true,
+        "section": "黄河源区",
+        "source": "https://www.openstreetmap.org/relation/207711",
+        "note": "黄河源区的两座大湖中，扎陵湖在西。源流汇合后先进入扎陵湖，再向东流入鄂陵湖。",
+        "elevation": 4293,
+        "elevationApproximate": true,
+        "elevationSource": "https://www.itpcas.cas.cn/kxcb/kpwz/200811/t20081108_2034938.html",
+        "elevationSourceLabel": "中国科学院青藏高原研究所",
+        "elevationCaption": "湖面海拔",
+        "detailCore": true,
+        "positionLabel": "近西南岸湖面",
+        "detailZoom": 167
+      },
+      {
+        "id": "eling",
+        "label": "鄂陵湖",
+        "kind": "lake",
+        "point": [
+          97.6732711,
+          34.9430694
+        ],
+        "section": "黄河源区",
+        "source": "https://www.openstreetmap.org/relation/207688",
+        "note": "位于扎陵湖以东。两湖被短河段串联，黄河从鄂陵湖继续向东流。",
+        "elevation": 4269,
+        "elevationApproximate": true,
+        "elevationSource": "https://www.itpcas.cas.cn/kxcb/kpwz/200811/t20081108_2034938.html",
+        "elevationSourceLabel": "中国科学院青藏高原研究所",
+        "elevationCaption": "湖面海拔",
+        "detailCore": true,
+        "positionLabel": "近西岸湖面",
+        "detailZoom": 167
+      },
+      {
+        "id": "tongtian-bridge",
+        "label": "曲麻莱通天河大桥",
+        "mapLabel": "通天河大桥",
+        "kind": "site",
+        "point": [
+          95.8249381,
+          34.0363338
+        ],
+        "overviewPriority": true,
+        "section": "长江源区",
+        "source": "https://www.openstreetmap.org/way/67334553",
+        "note": "这座 G215 公路桥横跨曲麻莱境内的通天河。图钉在桥身，不是直门达监测断面。",
+        "detailCore": true
+      },
+      {
+        "id": "zhimenda",
+        "label": "通天河 · 直门达河段",
+        "mapLabel": "直门达河段",
+        "kind": "site",
+        "point": [
+          97.2481,
+          33.0219
+        ],
+        "section": "长江源区",
+        "source": "https://www.cqsses.org.cn/upload/20250708/86371af5918b1a.pdf#page=20",
+        "note": "位于通天河东南方向的下游河段。图钉采用公开监测断面坐标，不标作同名大桥。",
+        "detailCore": true
+      },
+      {
+        "id": "sanjiang-zaduo",
+        "label": "杂多县城",
+        "kind": "site",
+        "point": [
+          95.2998759,
+          32.8957993
+        ],
+        "overviewPriority": true,
+        "section": "澜沧江源区",
+        "source": "https://www.openstreetmap.org/node/3318129396",
+        "note": "杂多县城在扎曲河谷内。扎曲是澜沧江的上游河流之一，这里不是已认定的单一源头。",
+        "detailCore": true
+      },
+      {
+        "id": "sanjiang-angsai",
+        "label": "昂赛乡 · 扎曲河谷",
+        "mapLabel": "昂赛乡",
+        "kind": "site",
+        "point": [
+          95.614794,
+          32.785524
+        ],
+        "section": "澜沧江源区",
+        "source": "https://www.openstreetmap.org/relation/8245824",
+        "positionSource": "https://stxb.ijournals.cn/stxb/article/html/stxb202405121071",
+        "positionLabel": "乡域代表点",
+        "note": "昂赛乡分布在澜沧江上游扎曲流域的峡谷地带。图钉是乡域代表点，不是峡谷入口。",
+        "detailCore": true
+      }
+    ],
+    "sources": [
+      [
+        "国家林草局 · 三江源国家公园总体规划",
+        "https://www.forestry.gov.cn/u/cms/www/202404/121759143wjc.pdf#page=7"
+      ],
+      [
+        "国家林草局 · 黄河源区扎陵湖与鄂陵湖",
+        "https://www.forestry.gov.cn/c/www/kpgjgy/126262.jhtml"
+      ],
+      [
+        "新华网 · 通天河直门达河段",
+        "https://www.news.cn/politics/20260417/6d0478ead5004baf8cf0ae11722162b2/c.html"
+      ],
+      [
+        "《生态学报》 · 昂赛乡与扎曲河谷",
+        "https://stxb.ijournals.cn/stxb/article/html/stxb202405121071"
+      ]
+    ]
+  },
+  "xindu": {
+    "title": "新都桥",
+    "lead": "新都桥、瓦泽和甲根坝沿谷地分布。从谷底抬头，居里寺垭口、鱼子西和格底拉姆在周边高地上，能从不同方向看雪山。",
+    "area": "close-xindu-group",
+    "entryPlace": "xinduqiao",
+    "aliases": [
+      "新都桥",
+      "新都桥镇",
+      "新都桥周边",
+      "瓦泽村",
+      "甲根坝",
+      "鱼子西",
+      "格底拉姆",
+      "居里寺垭口"
+    ],
+    "members": [
+      {
+        "id": "xinduqiao",
+        "label": "新都桥镇",
+        "kind": "site",
+        "place": "xinduqiao",
+        "section": "河谷里的村镇",
+        "overviewPriority": true,
+        "note": "沿开阔的谷底分布，房屋、耕地和河道在同一条谷地里。新都桥的开阔感来自地势，并非草原上孤立的一座镇。"
+      },
+      {
+        "id": "waze",
+        "label": "瓦泽村",
+        "kind": "site",
+        "section": "河谷里的村镇",
+        "detailCore": true,
+        "point": [
+          101.5491252,
+          30.0409573
+        ],
+        "source": "https://www.openstreetmap.org/node/11338683583",
+        "note": "在新都桥集镇东侧的谷地里。沿谷地看过去，可以看到村屋与成片的耕地相邻。"
+      },
+      {
+        "id": "jiagenba",
+        "label": "甲根坝镇",
+        "kind": "site",
+        "section": "河谷里的村镇",
+        "overviewPriority": true,
+        "detailCore": true,
+        "point": [
+          101.5570287,
+          29.8465066
+        ],
+        "source": "https://www.openstreetmap.org/node/817321618",
+        "note": "在新都桥以南的宽谷里，木雅藏式民居和耕地沿谷底分布。镇点不等于雅哈垭口的观景机位。"
+      },
+      {
+        "id": "juli-platform",
+        "label": "居里寺垭口观景平台",
+        "mapLabel": "居里寺垭口",
+        "aliases": [
+          "居里寺垭口",
+          "居里寺观景平台"
+        ],
+        "kind": "viewpoint",
+        "section": "高地上的观景点",
+        "overviewPriority": true,
+        "source": "https://www.openstreetmap.org/node/12643780440",
+        "note": "图钉标的是观景平台，不是居里寺或鞍部。向东南可望贡嘎主峰，另一方向可望雅拉雪山。",
+        "place": "juli-platform"
+      },
+      {
+        "id": "yuzixi",
+        "label": "鱼子西",
+        "kind": "viewpoint",
+        "place": "yuzixi",
+        "section": "高地上的观景点",
+        "overviewPriority": true,
+        "note": "从营地高地向北偏东望雅拉雪山；贡嘎在南侧，是另一方向的视野。"
+      },
+      {
+        "id": "ge-di-la-mu",
+        "label": "格底拉姆观景台",
+        "mapLabel": "格底拉姆",
+        "kind": "viewpoint",
+        "place": "ge-di-la-mu",
+        "section": "高地上的观景点",
+        "note": "在鱼子西东北侧。从这里向北偏东望，雅拉雪山和旁边的雅姆雪山都曾入镜。"
+      }
+    ],
+    "sources": [
+      [
+        "康定市 · 新都桥镇",
+        "https://www.kangding.gov.cn/kdsjgzngxzzf/article/452330"
+      ],
+      [
+        "康定市 · 瓦泽乡区划调整",
+        "https://www.kangding.gov.cn/gsgg/article/106596"
+      ],
+      [
+        "四川在线 · 新都桥周边雪山机位",
+        "https://sichuan.scol.com.cn/ggxw/202411/82842512.html"
+      ],
+      [
+        "四川在线 · 从格底拉姆望雅拉与雅姆",
+        "https://sichuan.scol.com.cn/ggxw/202507/83086779.html"
+      ]
+    ]
+  },
+  "genie-south": {
+    "title": "格聂南线",
+    "lead": "格聂峰东侧的山谷里，老冷古寺与新冷古寺分处两段谷地。再往东，草甸上的格聂之眼、川藏村落和伊拉卡垭口连着山口与谷地。这里标的是地标关系，不是行车路线。",
+    "area": "close-genie-south",
+    "entryPlace": "genie",
+    "aliases": [
+      "格聂",
+      "格聂南线",
+      "格聂之眼",
+      "格聂神山",
+      "冷古寺",
+      "下则通",
+      "然日卡",
+      "伊拉卡",
+      "乃干多"
+    ],
+    "members": [
+      {
+        "id": "genie",
+        "label": "格聂峰",
+        "kind": "peak",
+        "place": "genie",
+        "section": "雪峰与冷古寺",
+        "overviewPriority": true,
+        "note": "格聂峰是这片山地的最高点。沿东侧山沟往下，可以读到老冷古寺所在的深谷，再往外就是较开阔的谷地。"
+      },
+      {
+        "id": "lenggu",
+        "label": "老冷古寺",
+        "kind": "site",
+        "place": "lenggu",
+        "section": "雪峰与冷古寺",
+        "overviewPriority": true,
+        "source": "https://www.openstreetmap.org/relation/19717738",
+        "note": "老寺位于格聂峰与肖扎峰之间的高山谷地。新冷古寺在它的东南面，两座寺院不是同一处。"
+      },
+      {
+        "id": "lenggu-new",
+        "label": "新冷古寺",
+        "kind": "site",
+        "section": "雪峰与冷古寺",
+        "detailCore": true,
+        "point": [
+          99.6613484,
+          29.7954337
+        ],
+        "source": "https://www.openstreetmap.org/relation/19681674",
+        "note": "在老冷古寺东南约 3.2 公里，位于更开阔的谷段。图钉标在新寺主殿。"
+      },
+      {
+        "id": "genie-eye",
+        "label": "格聂之眼",
+        "kind": "lake",
+        "section": "草甸、村落与垭口",
+        "overviewPriority": true,
+        "detailCore": true,
+        "point": [
+          99.7593317,
+          29.7983587
+        ],
+        "source": "https://www.openstreetmap.org/way/759957643",
+        "note": "格聂峰以东草甸上的小水体。从上方看，近圆的岸线把它和周围的草地分开。图钉在水面内，不是观景台。"
+      },
+      {
+        "id": "naiganduo",
+        "label": "乃干多村",
+        "kind": "site",
+        "section": "草甸、村落与垭口",
+        "detailCore": true,
+        "point": [
+          99.7474149,
+          29.7916578
+        ],
+        "source": "https://www.openstreetmap.org/node/5074091518",
+        "note": "格聂之眼西南侧的村落，列入首批四川传统村落名录。"
+      },
+      {
+        "id": "xiazetong",
+        "label": "下则通（然日卡村）",
+        "mapLabel": "下则通",
+        "aliases": [
+          "然日卡",
+          "然日卡村",
+          "下则通村"
+        ],
+        "kind": "site",
+        "section": "草甸、村落与垭口",
+        "overviewPriority": true,
+        "detailCore": true,
+        "point": [
+          99.7714203,
+          29.8249287
+        ],
+        "source": "https://www.openstreetmap.org/node/5074091482",
+        "note": "在格聂之眼东北侧，是如今然日卡村一带的山谷聚落。民居顺着谷地分布。"
+      },
+      {
+        "id": "yilaka-pass",
+        "label": "伊拉卡垭口",
+        "kind": "pass",
+        "aliases": [
+          "伊拉卡观景台"
+        ],
+        "section": "草甸、村落与垭口",
+        "overviewPriority": true,
+        "detailCore": true,
+        "point": [
+          99.7966579,
+          29.8499303
+        ],
+        "source": "https://www.openstreetmap.org/node/3071404696",
+        "note": "公路从格聂镇一侧翻过这处垭口，地势转向然日卡村所在的山谷。当地资料记载这里可望喀麦隆山。"
+      }
+    ],
+    "sources": [
+      [
+        "理塘县政府 · 伊拉卡垭口与村落",
+        "https://www.gzlt.gov.cn/fmxw/article/590297"
+      ],
+      [
+        "格聂镇 · 格聂之眼",
+        "https://www.gzlt.gov.cn/xzdt/article/550489"
+      ],
+      [
+        "理塘县政府 · 村落行政记录",
+        "https://www.gzlt.gov.cn/ltxrmzf/c102669/202009/9ab6a694f96945d7a0a55c982c72bc4b.shtml"
+      ],
+      [
+        "四川省政府 · 首批传统村落名录",
+        "https://www.sc.gov.cn/10462/zfwjts/2023/4/19/c13403fe19a74f578e48d872240968eb/files/%E5%B7%9D%E5%BA%9C%E5%87%BD85%E5%8F%B7%E5%85%AC%E5%BC%80%E7%89%88.pdf#page=55"
+      ]
+    ]
+  },
+  "meili": {
+    "title": "梅里雪山与周边",
+    "lead": "澜沧江西侧是梅里雪山：卡瓦格博、明永冰川与雨崩谷地相邻。飞来寺和雾浓顶位于江谷东侧，隔谷望见雪山。",
+    "area": "close-meili",
+    "aliases": [
+      "梅里雪山",
+      "卡瓦格博",
+      "飞来寺",
+      "雾浓顶",
+      "明永冰川",
+      "雨崩"
+    ],
+    "members": [
+      {
+        "id": "kawagebo",
+        "label": "卡瓦格博",
+        "kind": "peak",
+        "place": "kawagebo",
+        "note": "梅里雪山主峰。明永冰川从主峰东坡向澜沧江方向延伸。"
+      },
+      {
+        "id": "feilai",
+        "label": "飞来寺",
+        "kind": "viewpoint",
+        "place": "feilai",
+        "target": "kawagebo",
+        "note": "在澜沧江东岸一侧，隔谷正对梅里雪山。"
+      },
+      {
+        "id": "wunongding",
+        "label": "雾浓顶",
+        "kind": "viewpoint",
+        "point": [
+          98.911,
+          28.45011
+        ],
+        "target": "kawagebo",
+        "source": "https://www.openstreetmap.org/node/551208116",
+        "note": "在飞来寺以东，从这里可越过澜沧江谷远眺梅里群峰。"
+      },
+      {
+        "id": "mingyong",
+        "label": "明永冰川",
+        "kind": "ice",
+        "place": "mingyong",
+        "note": "冰川由卡瓦格博高处沿谷向东延伸。"
+      },
+      {
+        "id": "yubeng",
+        "label": "雨崩村",
+        "kind": "site",
+        "place": "yubeng",
+        "note": "村落位于梅里山脊东侧的高山谷地。"
+      }
+    ],
+    "itinerary": [
+      [
+        "丽江 · 大研古城",
+        "old-lijiang"
+      ],
+      [
+        "香格里拉 · 独克宗古城",
+        "dukzong"
+      ],
+      [
+        "奔子栏",
+        "benzilan"
+      ],
+      [
+        "白马雪山垭口",
+        "baima-pass"
+      ]
+    ],
+    "sources": [
+      [
+        "德钦文旅局 · 梅里雪山观山点",
+        "https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202306/20230621_201720.html"
+      ],
+      [
+        "云南宣传 · 雾浓顶观景视野",
+        "https://www.ynxc.gov.cn/html/2026/whxdfocus_0930/3037912.html"
+      ],
+      [
+        "德钦县 · 雨崩、明永冰川与奔子栏",
+        "https://deqin.gov.cn/lyzj.html"
+      ]
+    ]
+  },
+  "yulong": {
+    "title": "玉龙雪山与虎跳峡",
+    "lead": "金沙江从玉龙雪山和哈巴雪山之间切过，形成虎跳峡。沿玉龙雪山一侧从峰顶降到谷地，依次经过冰川和山脚的白水河。",
+    "area": "close-yulong-group",
+    "aliases": [
+      "玉龙雪山",
+      "扇子陡",
+      "虎跳峡",
+      "哈巴雪山",
+      "白水河",
+      "蓝月谷"
+    ],
+    "members": [
+      {
+        "id": "yulong",
+        "label": "扇子陡",
+        "kind": "peak",
+        "place": "yulong",
+        "note": "玉龙雪山主峰。西北侧是金沙江切出的虎跳峡。"
+      },
+      {
+        "id": "baishui",
+        "label": "白水一号冰川",
+        "kind": "ice",
+        "place": "baishui",
+        "note": "位于玉龙雪山东坡，冰舌沿山体向谷地延伸。"
+      },
+      {
+        "id": "blue-moon-valley",
+        "label": "蓝月谷",
+        "kind": "site",
+        "point": [
+          100.24192,
+          27.12939
+        ],
+        "source": "https://www.openstreetmap.org/way/1000077392",
+        "note": "白水河从玉龙雪山东麓流过，在谷中形成多个相连的水面。"
+      },
+      {
+        "id": "tiger",
+        "label": "虎跳峡",
+        "kind": "site",
+        "place": "tiger",
+        "note": "金沙江在这里穿过玉龙雪山和哈巴雪山之间的深谷。"
+      },
+      {
+        "id": "haba",
+        "label": "哈巴雪山",
+        "kind": "peak",
+        "place": "haba",
+        "note": "位于金沙江北侧，与南岸的玉龙雪山隔峡相望。"
+      }
+    ],
+    "itinerary": [
+      [
+        "丽江 · 黑龙潭",
+        "lijiang-black-dragon"
+      ],
+      [
+        "丽江 · 大研古城",
+        "old-lijiang"
+      ]
+    ],
+    "sources": [
+      [
+        "中国科学院地理资源所 · 虎跳峡",
+        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692350.html"
+      ],
+      [
+        "文化和旅游部 · 玉龙雪山与蓝月谷",
+        "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html"
+      ],
+      [
+        "云南宣传 · 从丽江黑龙潭看玉龙",
+        "https://www.ynxc.gov.cn/html/2026/jjlb_1015/3038305.html"
+      ]
+    ]
+  },
+  "jiuzhai": {
+    "title": "九寨沟 · 三沟水景",
+    "lead": "三条沟在诺日朗一带汇合成 Y 形：北面是树正沟，西南是日则沟，东南是则查洼沟。树正沟看层层相接的湖群，日则沟看海子和瀑布交替，则查洼沟上游则是长海与小得多的五彩池。",
+    "area": "close-jiuzhai",
+    "entryPlace": "jiuzhai",
+    "aliases": [
+      "九寨沟",
+      "九寨沟风景名胜区",
+      "树正沟",
+      "日则沟",
+      "则查洼沟"
+    ],
+    "members": [
+      {
+        "id": "jiuzhai",
+        "overviewPriority": true,
+        "label": "沟口一带",
+        "kind": "site",
+        "section": "树正沟",
+        "note": "树正沟向北通出景区。从这里沿主沟往南，先经过一串湖泊，再到两条支沟汇合的诺日朗。",
+        "place": "jiuzhai"
+      },
+      {
+        "id": "jiuzhai-shuzheng",
+        "overviewPriority": true,
+        "label": "树正群海",
+        "kind": "lake",
+        "section": "树正沟",
+        "note": "小湖顺着沟谷一级一级排列，同一条水流在湖面与小跌水间交替。",
+        "positionLabel": "群海代表图钉",
+        "point": [
+          103.897436,
+          33.200632
+        ],
+        "source": "https://www.openstreetmap.org/relation/20045806"
+      },
+      {
+        "id": "jiuzhai-rhinoceros",
+        "label": "犀牛海",
+        "kind": "lake",
+        "section": "树正沟",
+        "note": "在树正群海上游。与下游一串小湖不同，犀牛海在狭谷里铺成一片较长的连续水面。",
+        "point": [
+          103.893028,
+          33.184889
+        ],
+        "source": "https://www.openstreetmap.org/relation/20045804",
+        "elevation": 2301,
+        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6108-2017-11-28-11",
+        "elevationCaption": "湖区海拔",
+        "elevationApproximate": true,
+        "elevationSourceLabel": "九寨沟景区"
+      },
+      {
+        "id": "nuorilang",
+        "overviewPriority": true,
+        "label": "诺日朗瀑布",
+        "kind": "site",
+        "section": "诺日朗交汇处",
+        "note": "瀑布位于汇流处附近，宽阔的瀑顶与上游成串的诺日朗群海相接。",
+        "place": "nuorilang"
+      },
+      {
+        "id": "nuorilang-lookout",
+        "label": "诺日朗瀑布观景台",
+        "kind": "viewpoint",
+        "section": "诺日朗交汇处",
+        "note": "从谷地另一侧看瀑面的横向铺展。",
+        "place": "nuorilang-lookout",
+        "target": "nuorilang",
+        "mapLabel": "瀑布观景台"
+      },
+      {
+        "id": "jiuzhai-mirror",
+        "label": "镜海",
+        "kind": "lake",
+        "section": "日则沟",
+        "note": "在珍珠滩瀑布下游。沿谷底可以看到水流由落差较大的瀑布转入长而平缓的湖面。",
+        "point": [
+          103.898946,
+          33.163408
+        ],
+        "source": "https://www.openstreetmap.org/relation/20046455",
+        "elevation": 2367,
+        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6116-2017-11-28-03",
+        "elevationCaption": "湖面海拔",
+        "elevationApproximate": true,
+        "elevationSourceLabel": "九寨沟景区"
+      },
+      {
+        "id": "jiuzhai-pearl-shoal",
+        "label": "珍珠滩瀑布",
+        "kind": "site",
+        "section": "日则沟",
+        "note": "钙华浅滩到了边缘突然跌下去，水流沿弧形崖缘铺开。瀑布与上方的珍珠滩不是同一个点。",
+        "point": [
+          103.884978,
+          33.168487
+        ],
+        "source": "https://www.openstreetmap.org/node/2551454333",
+        "elevation": 2433,
+        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6101-2017-11-28-17",
+        "elevationCaption": "瀑布所在海拔",
+        "elevationApproximate": true,
+        "elevationSourceLabel": "九寨沟景区"
+      },
+      {
+        "id": "five-flower",
+        "overviewPriority": true,
+        "label": "五花海",
+        "kind": "lake",
+        "section": "日则沟",
+        "note": "从湖面轮廓看它只占沟底一小段。水深不同，浅处的钙华和倒木更容易透过湖水看到。",
+        "place": "five-flower-lake"
+      },
+      {
+        "id": "jiuzhai-panda",
+        "label": "熊猫海",
+        "kind": "lake",
+        "section": "日则沟",
+        "note": "位于五花海上游。水位随季节升降，丰水时溢出湖堤，形成熊猫海瀑布。",
+        "point": [
+          103.872747,
+          33.148113
+        ],
+        "source": "https://www.openstreetmap.org/relation/20046449",
+        "elevation": 2574,
+        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6096-2017-11-28-21",
+        "elevationCaption": "湖面海拔",
+        "elevationApproximate": true,
+        "elevationSourceLabel": "九寨沟景区"
+      },
+      {
+        "id": "jiuzhai-five-color",
+        "label": "五彩池",
+        "kind": "lake",
+        "section": "则查洼沟",
+        "note": "在长海北侧，是小得多的独立水池，不是长海的湖湾。景区资料记载其来水以地下水为主。",
+        "point": [
+          103.930391,
+          33.04856
+        ],
+        "source": "https://www.openstreetmap.org/way/193668233",
+        "elevation": 3010,
+        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot",
+        "elevationCaption": "池区海拔",
+        "elevationApproximate": true,
+        "elevationSourceLabel": "九寨沟景区"
+      },
+      {
+        "id": "long-lake",
+        "overviewPriority": true,
+        "label": "长海",
+        "kind": "lake",
+        "section": "则查洼沟",
+        "note": "九寨沟面积最大的湖泊。它沿高山谷地弯成狭长的 S 形，与附近的五彩池大小悬殊。",
+        "place": "long-lake"
+      }
+    ],
+    "sources": [
+      [
+        "九寨沟景区 · 三沟景观",
+        "https://www.jiuzhai.com/intelligent-service/faq/6146-self-help"
+      ],
+      [
+        "九寨沟景区 · 标志景点",
+        "https://www.jiuzhai.com/about/scenic-spot"
+      ],
+      [
+        "中国科学院空天信息创新研究院 · 九寨沟水体遥感监测",
+        "https://aircas.cas.cn/dtxw/tpxw/202008/t20200807_5650835.html"
+      ]
+    ]
+  }
+};

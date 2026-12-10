@@ -50,6 +50,17 @@ jobs:
           curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
           node scripts/smoke-web.cjs
           node scripts/smoke-groups.cjs
+          node scripts/smoke-map-transitions.cjs
+          node scripts/smoke-map-labels.cjs
+          node scripts/smoke-map-framing.cjs
+          node scripts/smoke-satellite-seams.cjs
+          node scripts/smoke-saddles.cjs
+          node scripts/smoke-typography.cjs
+          node scripts/smoke-landmark-elevations.cjs
+          node scripts/smoke-landmark-photos.cjs
+          node scripts/smoke-added-atlas-landmarks.cjs http://127.0.0.1:8765/web/
+          node scripts/smoke-geography-index.cjs http://127.0.0.1:8765/web/
+          node scripts/smoke-genie-south.cjs http://127.0.0.1:8765/web/
       - name: Record release checksums
         if: github.ref == 'refs/heads/main'
         id: release

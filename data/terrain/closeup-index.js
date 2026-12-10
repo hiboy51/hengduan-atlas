@@ -1,4 +1,7 @@
 const closeupForPlace={
+  "juli-platform":"close-xindu-group",
+  "dangling":"close-dangling",
+  "seda":"close-seda",
   "gongga":"close-gongga",
   "hailuo":"close-gongga",
   "yanzi":"close-gongga",

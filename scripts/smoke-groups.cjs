@@ -8,6 +8,8 @@ const timeout = 20000;
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
   siguniang: ['siguniang-yaomei', 'siguniang'], yading: ['yading-xian', 'xian'],
+  meili: ['feilai', 'feilai'], yulong: ['tiger', 'tiger'], jiuzhai: ['five-flower', 'five-flower-lake'],
+  'genie-south': ['genie', 'genie'], xindu: ['xinduqiao','xinduqiao'],
 };
 
 async function expectRoute(page, group, member = null) {
@@ -20,7 +22,7 @@ async function expectRoute(page, group, member = null) {
 }
 
 function memberControl(page, id) {
-  return page.locator('.group-controls button[data-group-member=' + JSON.stringify(id) + ']').filter({visible: true});
+  return page.locator('.group-overlay button[data-group-marker=' + JSON.stringify(id) + ']').filter({visible: true});
 }
 
 async function ensureReady(page) {
@@ -29,8 +31,8 @@ async function ensureReady(page) {
 
 async function expectSelected(page, member) {
   await page.waitForFunction(id =>
-    [...document.querySelectorAll('button[data-group-member]')].some(button =>
-      button.dataset.groupMember === id && button.getAttribute('aria-pressed') === 'true' && button.getClientRects().length),
+    [...document.querySelectorAll('button[data-group-marker]')].some(button =>
+      button.dataset.groupMarker === id && button.getAttribute('aria-pressed') === 'true' && button.getClientRects().length),
   member, {timeout});
 }
 
@@ -46,12 +48,18 @@ async function checkGroup(page, group, member, place, full = false) {
   await page.goto(new URL('#group=' + group, base).href, {waitUntil: 'commit', timeout});
   await ensureReady(page);
   await expectRoute(page, group);
-  const terrain = group === 'gongga' ? 'close-gongga-group' : 'close-' + group;
+  const terrain = 'close-' + group + (['gongga','yulong','xindu'].includes(group) ? '-group' : '');
   await page.waitForFunction(id => document.querySelector('#ha-scene > canvas').dataset.imagery === id, terrain, {timeout});
-  const whole = page.locator('.group-controls').getByRole('button', {name: '看整组', exact: true});
-  await whole.waitFor({timeout});
-  const buttons = page.locator('.group-controls button[data-group-member]:not([data-group-member=""])').filter({visible: true});
-  const members = await buttons.evaluateAll(elements => [...new Set(elements.map(button => button.dataset.groupMember).filter(Boolean))]);
+  assert.equal(await page.locator('.group-controls,.group-strip').count(), 0, 'Duplicate toolbar should be removed');
+  const overviewPose = await page.evaluate(() => history.state.atlas.camera);
+  const expectedSides = {gongga:275, yala:253, siguniang:162, yading:19, meili:75, yulong:245, jiuzhai:180, 'genie-south':128,xindu:155};
+  assert.ok(overviewPose.angle >= 35 && overviewPose.angle <= 50, group + ' should open in oblique view');
+  const yawDistance = (a,b) => Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+  assert.ok(yawDistance(overviewPose.yaw, (180-expectedSides[group])*Math.PI/180)<.001, group+' has the wrong establishing side');
+
+  const whole = page.locator('[data-group-reset]');
+  const buttons = page.locator('.group-overlay button[data-group-marker]').filter({visible: true});
+  const members = await buttons.evaluateAll(elements => [...new Set(elements.map(button => button.dataset.groupMarker).filter(Boolean))]);
   assert.ok(members.length >= 2, group + ' should offer at least two members');
   assert.ok(members.includes(member), group + ' lacks the linked member under test');
   const first = members.find(id => id !== member);
@@ -65,12 +73,18 @@ async function checkGroup(page, group, member, place, full = false) {
   await memberControl(page, first).click({timeout});
   await expectRoute(page, group, first);
   await expectSelected(page, first);
+  const focusPose = await page.evaluate(() => history.state.atlas.camera);
+  const scenic=await page.locator('#ha-scene').getAttribute('data-scenic')==='true';
+  if(!scenic) assert.ok(yawDistance(focusPose.yaw, overviewPose.yaw)<.001, group+' spun while focusing');
+  assert.ok(focusPose.zoom>overviewPose.zoom, group+' did not move closer');
+  assert.ok(focusPose.angle<=50, group+' focus should remain oblique');
   assert.ok(await canvas.evaluate(node => document.querySelector('#ha-scene > canvas') === node), 'Member switch did not retain the same canvas');
   assert.equal(await canvas.getAttribute('data-terrain'), terrain, 'Member switch changed the shared terrain');
 
+  await tapReadingIfNeeded(page, whole);
   await whole.click({timeout});
   await expectRoute(page, group);
-  assert.equal(await whole.getAttribute('aria-pressed'), 'true', group + ' overview is not selected');
+  assert.equal(await whole.getAttribute('hidden') !== null, true, group + ' overview should not show its reset');
   assert.equal(await buttons.and(page.locator('[aria-pressed=true]')).count(), 0, group + ' retained a selected member');
 
   // Test browser history, not only the in-app back shortcut.
@@ -79,13 +93,13 @@ async function checkGroup(page, group, member, place, full = false) {
   await expectSelected(page, first);
   await page.goForward({waitUntil: 'commit', timeout});
   await expectRoute(page, group);
-  assert.equal(await whole.getAttribute('aria-pressed'), 'true');
+  assert.equal(await whole.getAttribute('hidden') !== null, true);
   if (full) assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
 
   // A linked member has its own standalone landmark and a route back.
   await memberControl(page, member).click({timeout});
   await expectRoute(page, group, member);
-  const detail = page.locator('.group-controls [data-group-detail]');
+  const detail = page.locator('#ha-action');
   await tapReadingIfNeeded(page, detail);
   await detail.click({timeout});
   await page.waitForFunction(id => new URLSearchParams(location.hash.slice(1)).get('place') === id, place, {timeout});
@@ -103,25 +117,39 @@ async function checkGroup(page, group, member, place, full = false) {
     await page.waitForFunction(() => !document.fullscreenElement, null, {timeout});
   }
   if (group === 'gongga') {
+    await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
+    await memberControl(page, 'lengga').click({timeout});
+    await expectRoute(page, group, 'lengga');
     // A group-only peak gets an in-scene zoom instead of a broken standalone link.
+    await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
     await memberControl(page, 'xiaogongga').click({timeout});
+    await tapReadingIfNeeded(page, detail);
     await detail.click({timeout});
     await expectRoute(page, group, 'xiaogongga');
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), '1');
     assert.ok(await canvas.evaluate(node => document.querySelector('#ha-scene > canvas') === node));
+    const localBack = page.getByRole('button', {name:'‹ 返回原视角', exact:true});
+    await localBack.click({timeout});
+    await expectRoute(page, group, 'xiaogongga');
+    assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), null);
     for (const viewpoint of ['yaha', 'zimei']) {
+      await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
       await memberControl(page, viewpoint).click({timeout});
       await expectRoute(page, group, viewpoint);
-      const direction = page.locator('.group-controls [data-group-direction]');
-      assert.equal(await direction.textContent(), '沿观景方向');
-      await direction.click({timeout});
-      await page.waitForFunction(() => new URLSearchParams(location.hash.slice(1)).get('view') === 'direction', null, {timeout});
-      await expectRoute(page, group, viewpoint);
-      assert.equal(await direction.textContent(), '回到同框');
+      const direction = page.locator('[data-group-direction]');
+      assert.equal(await direction.textContent(), '看周边地形');
       assert.equal(await direction.getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#ha-scene').getAttribute('data-scenic'),'true');
+      await tapReadingIfNeeded(page, direction);
+      await direction.click({timeout});
+      await page.waitForFunction(() => new URLSearchParams(location.hash.slice(1)).get('view') === 'terrain', null, {timeout});
+      await expectRoute(page, group, viewpoint);
+      assert.equal(await direction.textContent(), '观景视角');
+      assert.equal(await direction.getAttribute('aria-pressed'), 'false');
+      await tapReadingIfNeeded(page, direction);
       await direction.click({timeout});
       await page.waitForFunction(() => !new URLSearchParams(location.hash.slice(1)).has('view'), null, {timeout});
-      assert.equal(await direction.getAttribute('aria-pressed'), 'false');
+      assert.equal(await direction.getAttribute('aria-pressed'), 'true');
     }
   }
 }
@@ -129,27 +157,272 @@ async function checkGroup(page, group, member, place, full = false) {
 async function checkGroupSearch(page) {
   await page.goto(new URL('#view=places', base).href, {waitUntil: 'commit', timeout});
   const search = page.locator('#ha-place-query');
+  await search.waitFor({timeout});
+  assert.equal(await page.locator('.group-directory').count(), 0, 'Separate group directory should be removed');
+  assert.equal(await page.locator('.stop-list a[data-directory-group]').count(), Object.keys(linkedMembers).length+2);
+  assert.equal(await page.locator('.stop-list button[data-place="yaha-pass"]').count(), 0, 'Do not duplicate a group member while browsing');
   await search.fill('雅哈', {timeout});
-  const groupHit = page.locator('.group-directory a[href="#group=gongga"]');
+  assert.equal(await page.locator('.stop-list button[data-place="yaha-pass"]').count(), 1, 'Direct search still finds the actual landmark');
+  const groupHit = page.locator('.stop-list a[data-directory-group="gongga"]');
   await groupHit.click({timeout});
   await expectRoute(page, 'gongga');
+}
+
+async function checkSingleDirectorySearch(page) {
+  await page.goto(new URL('?directory-layout=1#view=places',base).href,{waitUntil:'commit',timeout});
+  const layout=page.locator('#hengduan-atlas:not([data-atlas-loading]) .place-directory');
+  await layout.waitFor({timeout});
+  const search=layout.locator('#ha-place-query');
+  assert.equal(await layout.getByRole('searchbox').count(),1);
+  assert.equal(await layout.getByText('按地名查找地图对象',{exact:true}).count(),0);
+  await search.fill('孙中山峰');
+  const result=layout.locator('[data-directory-member=zhongshan]');
+  await result.waitFor({timeout});
+  const clear=layout.getByRole('button',{name:'清除',exact:true});
+  assert.equal(await clear.evaluate(node=>getComputedStyle(node).whiteSpace),'nowrap');
+  const bounds=await layout.evaluate(node=>{
+    const form=node.querySelector('.atlas-search').getBoundingClientRect();
+    const list=node.querySelector('.stop-list').getBoundingClientRect();
+    return {topGap:list.top-form.bottom,bottomGap:node.getBoundingClientRect().bottom-list.bottom,
+      overflow:node.scrollWidth>node.clientWidth+1};
+  });
+  assert.ok(bounds.topGap>=0&&bounds.topGap<=65&&bounds.bottomGap<=12&&!bounds.overflow,
+    'The one-result layout should stay compact, without a leftover card or overflow.');
+  await search.fill('不存在的测试地名');
+  await layout.locator('.atlas-empty').waitFor({timeout});
+  assert.equal(await layout.locator('.stop-list').isVisible(),false);
+  await layout.getByRole('button',{name:'清除',exact:true}).click({timeout});
+  assert.equal(await search.inputValue(),'');
+  assert.ok(await layout.locator('.stop-list :is(a,button)').count()>1);
+  await search.fill('孙中山峰');
+  await result.click({timeout});
+  await expectRoute(page,'gongga','zhongshan');
+  await page.goBack({waitUntil:'commit',timeout});
+  await result.waitFor({timeout});
+  assert.equal(await search.inputValue(),'孙中山峰');
+
+  // This previously shareable reference does not reintroduce a search panel.
+  await page.goto(new URL('?directory-layout=2#preview=preview-extent-%E5%8C%97%E7%BC%98',base).href,{waitUntil:'commit',timeout});
+  await ensureReady(page);
+  const directory=page.getByRole('button',{name:'打开地标目录',exact:true});
+  await tapReadingIfNeeded(page,directory);
+  assert.equal(await page.locator('#ha-title').textContent(),'若尔盖');
+  await directory.click({timeout});
+  await layout.waitFor({timeout});
+}
+
+async function checkDirectoryRowLayout(page) {
+  await page.goto(new URL('#view=places&category=peak',base).href,{waitUntil:'commit',timeout});
+  await page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query').waitFor({timeout});
+  const rows=page.locator('.stop-list');
+  for(const zoom of ['100%','150%']){
+    const textSize=await page.addStyleTag({content:'html { font-size: '+zoom+' !important; }'});
+    const layout=await rows.evaluate(list=>{
+      const member=list.querySelector('a[data-directory-member=zhongshan]');
+      const other=list.querySelector('button[data-place=gongga]');
+      const stats=node=>{
+        const css=getComputedStyle(node), box=node.getBoundingClientRect();
+        const name=node.firstElementChild.getBoundingClientRect(),type=node.lastElementChild.getBoundingClientRect();
+        return {display:css.display,font:css.fontSize,color:css.color,decoration:css.textDecorationLine,
+          height:box.height,width:box.width, gap:type.left-name.right, overflowing:node.scrollWidth>node.clientWidth+1};
+      };
+      return [stats(member),stats(other)];
+    });
+    const [member,other]=layout;
+    for(const row of layout){
+      assert.equal(row.display,'flex');
+      assert.equal(row.decoration,'none');
+      assert.ok(row.height>=46 && row.gap>=8 && !row.overflowing,'Rows, label and category must fit at '+zoom);
+    }
+    assert.equal(member.width,other.width);
+    assert.equal(member.color,other.color);
+    assert.equal(member.font,other.font);
+    await textSize.evaluate(node=>node.remove());
+  }
+  await rows.locator('a[data-directory-member=zhongshan]').click({timeout});
+  await expectRoute(page,'gongga','zhongshan');
+}
+
+async function checkExpandedGongga(page) {
+  const authored={
+    zhongshan:['中山峰','6886 米'], edgar:['爱德嘉峰','6618 米'], riwuqie:['日乌且峰','6376 米'],
+    reddomain:['勒多曼因','6112 米'], daddomain:['达多曼因','6380 米']
+  };
+  await page.goto(new URL('?new-peaks=1#group=gongga',base).href,{waitUntil:'commit',timeout});
+  await ensureReady(page);
+  const elevationList=page.locator('.group-elevations');
+  await tapReadingIfNeeded(page,elevationList);
+  assert.equal(await elevationList.locator('dt').count(),13);
+  for(const [name,height] of Object.values(authored)){
+    const row=elevationList.locator('div',{has:page.getByRole('link',{name,exact:true})});
+    assert.equal(await row.locator('dd').textContent(),height);
+  }
+  await elevationList.getByRole('link',{name:'中山峰',exact:true}).click({timeout});
+  await expectRoute(page,'gongga','zhongshan');
+  await expectSelected(page,'zhongshan');
+  const detail=page.locator('#ha-action');
+  await tapReadingIfNeeded(page,detail);
+  assert.equal(await page.locator('#ha-title').textContent(),'中山峰');
+  assert.equal(await page.locator('.summit-elevation strong').textContent(),'6886 米');
+  assert.match(await page.locator('.summit-elevation a').getAttribute('href'),/americanalpineclub/);
+  assert.equal(await detail.textContent(),'局部近看');
+  await detail.click({timeout});
+  await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
+  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).click({timeout});
+  await expectRoute(page,'gongga','zhongshan');
+  await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
+
+  // The existing directory finds a group-only peak by alias, without adding it to the default list.
+  await page.goto(new URL('?new-peaks=2#view=places',base).href,{waitUntil:'commit',timeout});
+  const search=page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query');
+  await search.waitFor({timeout});
+  assert.equal(await page.locator('[data-directory-member=zhongshan]').count(),0);
+  await search.fill('孙中山峰');
+  const result=page.locator('[data-directory-member=zhongshan]');
+  await result.click({timeout});
+  await expectRoute(page,'gongga','zhongshan');
+  await expectSelected(page,'zhongshan');
+}
+
+async function checkExpandedYading(page) {
+  const extras=['牛奶海','五色海','珍珠海','洛绒牛场','冲古草甸','冲古寺'];
+  await page.goto(new URL('?yading-expansion=1#group=yading',base).href,{waitUntil:'commit',timeout});
+  await ensureReady(page);
+  const list=page.locator('.group-elevations');
+  await tapReadingIfNeeded(page,list);
+  assert.equal(await list.locator('dt').count(),9);
+  for(const name of extras){
+    const row=list.locator('div',{has:page.getByRole('link',{name,exact:true})});
+    assert.match(await row.locator('dd').textContent(),/米$/);
+  }
+  await list.getByRole('link',{name:'牛奶海',exact:true}).click({timeout});
+  await expectRoute(page,'yading','milk');
+  await expectSelected(page,'milk');
+  const milk=memberControl(page,'milk');
+  await page.waitForFunction(()=>document.querySelector('[data-group-marker=milk]')?.title.includes('进入高清近景'),null,{timeout});
+  await milk.click({timeout});
+  await page.waitForFunction(()=>location.hash==='#place=milk'&&document.querySelector('#ha-scene > canvas').dataset.core==='core-milk',null,{timeout});
+  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await expectRoute(page,'yading','milk');
+  await expectSelected(page,'milk');
+  // On narrow screens the two adjacent lake labels are allowed to collide;
+  // the full altitude list must still offer a direct path to each lake.
+  const reset=page.locator('[data-group-reset]');
+  await tapReadingIfNeeded(page,reset);
+  await reset.click({timeout});
+  await expectRoute(page,'yading');
+  await tapReadingIfNeeded(page,list);
+  await list.getByRole('link',{name:'五色海',exact:true}).click({timeout});
+  await expectRoute(page,'yading','yading-five-color');
+  await expectSelected(page,'yading-five-color');
+  const fifthLakeElevation=page.locator('.summit-elevation');
+  await tapReadingIfNeeded(page,fifthLakeElevation);
+  assert.match(await fifthLakeElevation.locator('strong').textContent(),/约 4530 米/);
+
+  // The monastery does not require a new map mode or a duplicate catalogue entry.
+  await page.goto(new URL('?yading-expansion=2#view=places',base).href,{waitUntil:'commit',timeout});
+  const query=page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query');
+  await query.fill('冲古寺',{timeout});
+  await page.locator('[data-directory-member=chonggu-temple]').click({timeout});
+  await expectRoute(page,'yading','chonggu-temple');
+  await expectSelected(page,'chonggu-temple');
+  const detail=page.locator('#ha-action');
+  await tapReadingIfNeeded(page,detail);
+  assert.equal(await page.locator('#ha-title').textContent(),'冲古寺');
+  assert.equal(await detail.textContent(),'局部近看');
+  await detail.click({timeout});
+  await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
+  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).click({timeout});
+  await expectRoute(page,'yading','chonggu-temple');
+  await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
+}
+
+async function checkZesangla(page) {
+  await page.goto(new URL('?zesangla-check=1#view=places&category=viewpoint',base).href,{waitUntil:'commit',timeout});
+  const result=page.locator('#hengduan-atlas:not([data-atlas-loading]) [data-directory-member=zesangla]');
+  await result.waitFor({timeout});
+  assert.match(await result.textContent(),/泽桑拉空中花园.*观景台/);
+  await result.click({timeout});
+  await expectRoute(page,'gongga','zesangla');
+  await page.waitForFunction(()=>document.querySelector('#ha-scene').dataset.scenic==='true',null,{timeout});
+  // The named site is a representative location; the target is still the real summit.
+  await memberControl(page,'gongga').waitFor({timeout});
+  const elevation=page.locator('.summit-elevation');
+  await tapReadingIfNeeded(page,elevation);
+  assert.equal(await page.locator('#ha-title').textContent(),'泽桑拉空中花园');
+  assert.match(await elevation.locator('span').textContent(),/观景区参考点海拔/);
+  assert.match(await elevation.locator('strong').textContent(),/约 4190 米/);
+  const sources=page.locator('.group-references');
+  await sources.locator('summary').click({timeout});
+  assert.match(await sources.getByRole('link',{name:'观景区参考位置',exact:true}).getAttribute('href'),/trip\.com/);
+  await page.goBack({waitUntil:'commit',timeout});
+  await page.waitForURL('**#view=places&category=viewpoint',{timeout});
+  await result.waitFor({timeout});
+}
+
+async function checkSiguniangValleys(page){
+  await page.goto(new URL('#group=siguniang',base).href,{waitUntil:'commit',timeout});
+  await ensureReady(page);
+  await expectRoute(page,'siguniang');
+  const all=page.locator('.group-elevation-section h2');
+  await tapReadingIfNeeded(page,all.first());
+  assert.deepEqual(await all.allTextContents(),['四座山峰','三条沟谷']);
+  const valleys=page.locator('.group-elevations[aria-label="三条沟谷地标与海拔"] dt a');
+  assert.deepEqual(await valleys.allTextContents(),['双桥沟','长坪沟','海子沟']);
+  await valleys.filter({hasText:'海子沟'}).click({timeout});
+  await expectRoute(page,'siguniang','siguniang-haizi');
+  const elevation=page.locator('.summit-elevation');
+  await tapReadingIfNeeded(page,elevation);
+  assert.match(await elevation.textContent(),/花海子湿地海拔/);
+  await page.locator('#ha-action').click({timeout});
+  await page.waitForURL('**#group=siguniang&member=siguniang-haizi&detail=1',{timeout});
+  await page.waitForFunction(()=>document.querySelector('#ha-map-kind').textContent==='聚落局部',null,{timeout});
+  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await expectRoute(page,'siguniang','siguniang-haizi');
+}
+
+async function checkJiuzhai(page){
+  await page.goto(new URL('#view=places&category=site&q='+encodeURIComponent('九寨沟'),base).href,{waitUntil:'commit',timeout});
+  const directory=page.locator('.stop-list');
+  const group=directory.locator('[data-directory-group=jiuzhai]');
+  await group.waitFor({timeout});
+  assert.equal(await directory.locator('button[data-place=jiuzhai]').count(),0,'Do not duplicate the park and its entrance');
+  await group.click({timeout});
+  await expectRoute(page,'jiuzhai');
+  const reading=page.locator('.group-elevation-section').first();
+  await tapReadingIfNeeded(page,reading);
+  assert.deepEqual(await page.locator('.group-elevation-section h2').allTextContents(),['树正沟','诺日朗交汇处','日则沟','则查洼沟']);
+  const labels=page.locator('.group-elevation-section dt a');
+  assert.equal(await labels.count(),11);
+  await labels.filter({hasText:'五彩池'}).click({timeout});
+  await expectRoute(page,'jiuzhai','jiuzhai-five-color');
+  const elevation=page.locator('.summit-elevation');
+  await tapReadingIfNeeded(page,elevation);
+  assert.match(await elevation.textContent(),/池区海拔约 3010 米/);
+  const drill=page.locator('#ha-action');
+  assert.equal(await drill.textContent(),'进入高清近景');
+  await drill.click({timeout});
+  await page.waitForURL('**#group=jiuzhai&member=jiuzhai-five-color&detail=1',{timeout});
+  await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas').dataset.core==='core-jiuzhai-five-color',null,{timeout});
+  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await page.waitForURL('**#group=jiuzhai&member=jiuzhai-five-color',{timeout});
 }
 
 async function checkSaddle(page) {
   await page.goto(new URL('#place=zheduo-pass', base).href, {waitUntil: 'commit', timeout});
   await ensureReady(page);
-  const controls = page.getByRole('group', {name: '折多山鞍部读图'});
+  const controls = page.getByRole('group', {name: '垭口地图视图'});
   const annotate = controls.getByRole('button', {name: '鞍部读图', exact: true});
   const satellite = controls.getByRole('button', {name: '仅看卫星', exact: true});
   const graphic = page.locator('.saddle-graphic');
   await annotate.waitFor({timeout});
   await graphic.waitFor({timeout});
   assert.equal(await annotate.getAttribute('aria-pressed'), 'true');
-  for (const kind of ['north', 'pass', 'south', 'road']) {
+  for (const kind of ['a', 'pass', 'b']) {
     assert.equal(await graphic.locator('.saddle-marker[data-kind=' + kind + ']').count(), 1);
   }
   await graphic.locator('.saddle-marker[data-kind=pass] b').waitFor({timeout});
-  for (const feature of ['.saddle-road', '.saddle-ridge']) {
+  for (const feature of ['.saddle-cross', '.saddle-ridge']) {
     assert.match(await graphic.locator(feature).getAttribute('d'), /^M.+L/, feature + ' was not drawn');
   }
   await satellite.click({timeout});
@@ -160,6 +433,173 @@ async function checkSaddle(page) {
   assert.equal(await annotate.getAttribute('aria-pressed'), 'true');
   assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('place'), 'zheduo-pass');
 
+}
+
+async function checkCompass(page) {
+  const bearing = () => page.locator('.compass i').evaluate(element=>parseFloat(element.style.transform.slice(7)));
+  const horizontalBearing=()=>page.evaluate(()=>{
+    const yaw=history.state.atlas.camera.yaw;
+    return Math.atan2(Math.sin(yaw),Math.cos(yaw))*180/Math.PI;
+  });
+  const turnDistance=(a,b)=>Math.abs(Math.atan2(Math.sin((a-b)*Math.PI/180),Math.cos((a-b)*Math.PI/180))*180/Math.PI);
+  for(const [hash,side] of [['#group=gongga&member=yaha',-1],['#group=siguniang',1],['#place=kawagebo',1]]){
+    await page.goto(new URL('?compass-check='+side+'-'+encodeURIComponent(hash)+hash,base).href,{waitUntil:'commit',timeout});
+    await ensureReady(page);
+    const prior=await bearing();
+    assert.equal(Math.sign(prior),side,hash+' placed north on the wrong side');
+    assert.ok(turnDistance(prior,await horizontalBearing())<.02,hash+' north arrow disagrees with the horizontal meridian');
+    const position=await page.evaluate(()=>history.state.atlas.camera);
+    await page.getByRole('button',{name:'恢复正北',exact:true}).click({timeout});
+    await page.waitForFunction(()=>document.querySelector('.compass i').style.transform==='rotate(0deg)',null,{timeout});
+    await page.waitForFunction(()=>Math.abs(Math.sin(history.state.atlas.camera.yaw))<1e-6,null,{timeout});
+    const reset=await page.evaluate(()=>history.state.atlas.camera);
+    assert.ok(Math.cos(reset.yaw)>.99999,'Reset should look north, not south');
+    for(const key of ['u','v','zoom']) assert.ok(Math.abs(position[key]-reset[key])<1e-5,'Reset changed '+key);
+  }
+  if(page.viewportSize().width>=760){
+    await page.goto(new URL('?compass-check=drag#group=siguniang',base).href,{waitUntil:'commit',timeout});
+    await ensureReady(page);
+    const rect=await page.locator('#ha-scene > canvas').boundingBox();
+    const x=rect.x+rect.width*.49,y=rect.y+rect.height*.37;
+    const drag=async(dx,dy)=>{
+      await page.mouse.move(x,y);
+      await page.mouse.down();
+      await page.mouse.move(x+dx,y+dy,{steps:6});
+      await page.mouse.up();
+    };
+    const before=await bearing();
+    const beforeTilt=await page.evaluate(()=>history.state.atlas.camera.angle);
+    await drag(0,45);
+    await page.waitForFunction(start=>Math.abs(history.state.atlas.camera.angle-start)>2,beforeTilt,{timeout});
+    assert.ok(turnDistance(await bearing(),before)<.02,'A vertical drag must not rotate the compass');
+    await drag(65,0);
+    const turned=await bearing();
+    assert.ok(turned<before-4,'Dragging the terrain right should turn north counterclockwise');
+    await drag(-65,0);
+    assert.ok(turnDistance(await bearing(),before)<.05,'Undoing the drag should restore the original bearing');
+  }
+}
+
+async function checkFlatCompass(browser) {
+  const page=await browser.newPage({viewport:{width:800,height:720},reducedMotion:'reduce'});
+  try{
+    await page.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type==='webgl2'?null:get.call(this,type,...args);
+      };
+    });
+    await page.goto(new URL('#group=gongga',base).href,{waitUntil:'commit',timeout});
+    await ensureReady(page);
+    assert.equal(await page.locator('#ha-scene > canvas').getAttribute('data-mode'),'relief');
+    assert.equal(await page.locator('.compass i').evaluate(element=>element.style.transform),'rotate(0deg)');
+  }finally{await page.close();}
+}
+
+async function checkPeakReading(page) {
+  await page.goto(new URL('?copy=peaks#group=siguniang&member=siguniang-san', base).href, {waitUntil:'commit',timeout});
+  await ensureReady(page);
+  await expectRoute(page,'siguniang','siguniang-san');
+  for (const id of ['siguniang-er','siguniang-san','siguniang-yaomei']) {
+    await memberControl(page,id).waitFor({timeout});
+  }
+  const elevation=page.locator('#ha-place-facts .summit-elevation');
+  await tapReadingIfNeeded(page,elevation);
+  assert.equal(await page.locator('#ha-title').textContent(),'三峰');
+  assert.equal(await elevation.locator('strong').textContent(),'5355 米');
+  assert.match(await elevation.locator('a').getAttribute('href'),/sgnsgeopark/);
+  assert.match(await page.locator('#ha-description').textContent(),/花岗岩/);
+  assert.ok(await elevation.evaluate(node=>Boolean(node.compareDocumentPosition(document.querySelector('#ha-description'))&Node.DOCUMENT_POSITION_FOLLOWING)),
+    'A landmark’s elevation must come before the explanation');
+  assert.doesNotMatch(await page.locator('#ha-reading-panel').innerText(),/暂不在地图|未核对|本站不提供/);
+
+  const sources=page.locator('#ha-knowledge .group-references');
+  assert.equal(await sources.count(),1,'Consolidate group and member sources');
+  assert.equal(await sources.locator('a').first().isVisible(),false,'Sources should not compete with the reading');
+  await sources.locator('summary').click({timeout});
+  assert.ok(await sources.getByRole('link',{name:'三峰资料'}).isVisible(),'Sources should remain accessible');
+  await page.goto(new URL('?copy=group#group=siguniang',base).href,{waitUntil:'commit',timeout});
+  await ensureReady(page);
+  const summary=page.locator('.group-elevations[aria-label="四座山峰地标与海拔"]');
+  await tapReadingIfNeeded(page,summary);
+  assert.deepEqual(await summary.locator('dd').allTextContents(),['5025 米','5276 米','5355 米','6247.8 米']);
+
+}
+
+async function checkMarkerReturn(browser, viewport) {
+  const mobile = viewport.width < 760;
+  const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
+  try {
+    await page.goto(new URL('#group=gongga', base).href, {waitUntil: 'commit', timeout});
+    await ensureReady(page);
+    const marker = page.locator('[data-group-marker=yaha]');
+    const activate = control => mobile ? control.tap({timeout}) : control.click({timeout});
+    const waitFocused = () => page.waitForFunction(() =>
+      document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
+    await activate(marker);
+    await expectRoute(page, 'gongga', 'yaha'); // The first tap only focuses.
+    // Use the map's rendered readout to verify the final pose, not history alone.
+    const readPose = () => page.evaluate(() => [
+      document.querySelector('#ha-reading').textContent,
+      document.querySelector('.compass i').style.transform,
+    ]);
+    await waitFocused();
+    const expected = await readPose();
+    const pitch=await page.evaluate(()=>history.state.atlas.camera.angle);
+    assert.ok(pitch<=30,'Yaha should first open along the view towards Gongga');
+    // Yaha has already been focused; the next marker tap should open its detail.
+    await activate(marker);
+    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo' &&
+      document.querySelector('#ha-scene > canvas').dataset.core === 'core-yaha-pass', null, {timeout});
+    const initial = await readPose();
+    assert.equal(initial[1], expected[1], 'A close-up opened from the group must keep the current heading');
+    assert.notDeepEqual(initial, expected, 'Landmark detail must have a distinct camera');
+    await page.evaluate(() => {
+      const scene = document.querySelector('#ha-scene');
+      const canvas = scene.querySelector('canvas');
+      const readout = scene.querySelector('#ha-reading');
+      const compass = document.querySelector('.compass i');
+      window.returnSamples = [];
+      const observer = new MutationObserver(() => {
+        if (scene.dataset.group !== 'gongga') return;
+        const pose = [readout.textContent, compass.style.transform];
+        const last = window.returnSamples.at(-1);
+        if (last?.[0] === pose[0] && last?.[1] === pose[1]) return;
+        window.returnSamples.push([...pose, canvas.dataset.core]);
+      });
+      observer.observe(scene, {attributes: true, attributeFilter: ['data-group']});
+      observer.observe(canvas, {attributes: true, attributeFilter: ['data-core']});
+      observer.observe(readout, {childList: true});
+      observer.observe(compass, {attributes: true, attributeFilter: ['style']});
+    });
+    await activate(page.locator('[data-place-group]').filter({visible: true}).first());
+    await expectRoute(page, 'gongga', 'yaha');
+    await page.waitForFunction(expected => {
+      const scene = document.querySelector('#ha-scene');
+      return scene.querySelector('canvas').dataset.core === '' &&
+        scene.querySelector('#ha-reading').textContent === expected[0] &&
+        document.querySelector('.compass i').style.transform === expected[1];
+    }, expected, {timeout});
+    assert.equal(new URL(page.url()).hash, '#group=gongga&member=yaha');
+    const samples = await page.evaluate(() => window.returnSamples);
+    assert.ok(samples.some(([readout, bearing, core]) =>
+      core === 'core-yaha-pass' && (readout !== expected[0] || bearing !== expected[1])),
+      'Early pullback should retain the outgoing HD tile');
+    assert.ok(samples.length >= 3, 'No intermediate camera poses during return');
+
+    // A fresh focused URL should drill in immediately with a single marker tap.
+    const fresh = new URL(base);
+    fresh.searchParams.set('fresh-focus', '1');
+    fresh.hash='group=gongga&member=yaha';
+    await page.goto(fresh.href,{waitUntil:'commit',timeout});
+    await ensureReady(page);
+    await expectRoute(page, 'gongga', 'yaha');
+    await waitFocused();
+    await activate(marker);
+    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo', null, {timeout});
+  } finally {
+    await page.close();
+  }
 }
 
 async function main() {
@@ -175,14 +615,27 @@ async function main() {
           await checkGroup(page, id, member, place, mobile && id === 'yala');
           console.log('Verified group ' + id + ' at ' + viewport.width + ' px');
         }
+        await checkCompass(page);
+        await checkPeakReading(page);
         await checkGroupSearch(page);
+        await checkDirectoryRowLayout(page);
+        await checkSingleDirectorySearch(page);
+        await checkExpandedGongga(page);
+        await checkExpandedYading(page);
+        await checkSiguniangValleys(page);
+        await checkJiuzhai(page);
+        await checkZesangla(page);
         await checkSaddle(page);
         console.log('Verified group search and saddle annotation at ' + viewport.width + ' px');
         assert.deepEqual(errors, [], 'Unexpected application errors');
       } finally {
         await page.close();
       }
+      const markerViewport = mobile ? {width: 390, height: 844} : viewport;
+      await checkMarkerReturn(browser, markerViewport);
+      console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
     }
+    await checkFlatCompass(browser);
   } finally {
     await browser.close();
   }

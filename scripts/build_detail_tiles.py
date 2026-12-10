@@ -77,10 +77,10 @@ def crop_elevation(bounds, point, cache):
     }
 
 
-def crop_imagery(bounds, latitude, place, cache, *, verified_footprint=False):
+def crop_imagery(bounds, latitude, place, cache, *, verified_footprint=False, resolution_m=10):
     west, south, east, north = bounds
-    width = round((east - west) * 111320 * math.cos(math.radians(latitude)) / 10)
-    height = round((north - south) * 111320 / 10)
+    width = round((east - west) * 111320 * math.cos(math.radians(latitude)) / resolution_m)
+    height = round((north - south) * 111320 / resolution_m)
     scene = SENTINEL_SCENES[place]
     url = f"{SENTINEL_ITEMS}/{scene}"
     metadata = json.loads(get(url, cache / f"{scene}.json").read_text())
@@ -121,7 +121,7 @@ def crop_imagery(bounds, latitude, place, cache, *, verified_footprint=False):
     encoded = BytesIO()
     Image.fromarray(pixels).save(encoded, "WEBP", quality=92, method=4)
     return {
-        "bounds": bounds, "w": width, "h": height, "step": 10,
+        "bounds": bounds, "w": width, "h": height, "step": resolution_m,
         "image": "data:image/webp;base64," + b64encode(encoded.getvalue()).decode(),
         "source": url, "acquired": metadata["properties"]["datetime"][:10],
         **({"footprint": "scl"} if verified_footprint else {}),

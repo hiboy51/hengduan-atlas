@@ -14,7 +14,7 @@ const landmarkExtraCategories={
   "long-lake":["site"],
   "yading-five-color":["site"],
   "diexi":["site"],
-  "lijiang-black-dragon":["site"],
+  "lijiang-black-dragon":["site","viewpoint"],
   "lashihai":["site"],
   "hailuo":["site"],
   "mingyong":["site"],

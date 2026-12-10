@@ -52,10 +52,10 @@ def crop_grid(bounds):
     }
 
 
-def crop_photo(bounds, point, place, cache):
+def crop_photo(bounds, point, place, cache, *, resolution_m=10):
     west, south, east, north = bounds
-    width = round((east-west)*11132*math.cos(math.radians(point[1])))
-    height = round((north-south)*11132)
+    width = round((east-west)*111320*math.cos(math.radians(point[1]))/resolution_m)
+    height = round((north-south)*111320/resolution_m)
     params = {"service": "WMS", "request": "GetMap", "version": "1.1.1", "layers": "s2cloudless",
               "styles": "", "format": "image/jpeg", "srs": "EPSG:4326",
               "bbox": ",".join(map(str, bounds)), "width": width, "height": height}
@@ -66,7 +66,7 @@ def crop_photo(bounds, point, place, cache):
         raise ValueError("Incomplete satellite image")
     encoded = BytesIO()
     rgb.save(encoded, "WEBP", quality=90, method=4)
-    return {"bounds": bounds, "w": width, "h": height, "step": 10, "source": MOSAIC_SOURCE,
+    return {"bounds": bounds, "w": width, "h": height, "step": resolution_m, "source": MOSAIC_SOURCE,
             "mosaic": "eox-2016", "image": "data:image/webp;base64," + b64encode(encoded.getvalue()).decode()}
 
 

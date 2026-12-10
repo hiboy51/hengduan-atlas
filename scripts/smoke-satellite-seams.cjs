@@ -1,0 +1,76 @@
+// Exercise real satellite tiers on a built web route. Pass an optional capture
+// directory for atlas-sized snapshots (run on both builds for visual review).
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
+const captures = process.argv[3];
+const timeout = 30000;
+const scenarios = [
+  ['siguniang','#group=siguniang','close-siguniang'],
+  ['jiuzhai-core','#group=jiuzhai&member=jiuzhai-five-color&detail=1','close-jiuzhai','core-jiuzhai-five-color'],
+  ['lijiang','#place=old-lijiang','close-lijiang'],
+  ['black-dragon','#place=lijiang-black-dragon','close-yulong-group',null,'close-lijiang'],
+  ['gongga','#group=gongga','close-gongga-group'],
+  ['meili','#place=kawagebo','close-meili']
+];
+const waitForLayers=(page,imagery,core,station)=>page.waitForFunction(({imagery,core,station})=>{
+  const canvas=document.querySelector('#ha-scene > canvas');
+  return canvas?.dataset.mode==='webgl'&&canvas.dataset.imagery===imagery&&canvas.dataset.modelBlend==='0.000'&&
+    (!core||canvas.dataset.core===core)&&(!station||canvas.dataset.stationImagery===station);
+},{imagery,core,station},{timeout});
+
+async function main(){
+  if(captures) fs.mkdirSync(captures,{recursive:true});
+  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  try{
+    for(const viewport of [{width:1378,height:930},{width:320,height:750}]){
+      const mobile=viewport.width<=760;
+      const page=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+      const errors=[];
+      page.on('pageerror',e=>errors.push(e.message));
+      page.on('console',m=>{if(m.type()==='error'&&/shader|webgl/i.test(m.text())) errors.push(m.text());});
+      try{
+        const scene=page.locator('#ha-scene');
+        for(const [name,hash,imagery,core,station] of scenarios){
+          const url=new URL(base);
+          url.searchParams.set('satellite-seam-check',name);
+          url.hash=hash;
+          await page.goto(url.href,{waitUntil:'commit',timeout});
+          await waitForLayers(page,imagery,core,station);
+          assert.deepEqual(errors,[],name+' failed to render all satellite layers');
+          const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
+          await shot('');
+          if(name==='siguniang'){
+            const canvas=scene.locator(':scope > canvas');
+            const {x,y,width,height}=await canvas.boundingBox();
+            const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);
+            const sx=x+width*.31,sy=y+height*.50,ex=sx+width*.24,ey=sy-height*.06;
+            if(mobile){
+              const cdp=await page.context().newCDPSession(page);
+              const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+              await touch('touchStart',[{x:sx,y:sy}]);
+              for(let i=1;i<=8;i++) await touch('touchMove',[{x:sx+(ex-sx)*i/8,y:sy+(ey-sy)*i/8}]);
+              await touch('touchEnd',[]);
+              await cdp.detach();
+            }else{
+              await page.mouse.move(sx,sy);await page.mouse.down();
+              await page.mouse.move(ex,ey,{steps:8});await page.mouse.up();
+            }
+            await page.waitForFunction(yaw=>{
+              const now=history.state?.atlas?.camera?.yaw;
+              return Number.isFinite(now)&&Number.isFinite(yaw)&&Math.abs(now-yaw)>.15;
+            },heading,{timeout});
+            await waitForLayers(page,imagery,core,station);
+            assert.deepEqual(errors,[],name+' failed under rotation');
+            await shot('-rotated');
+          }
+          console.log(viewport.width,name,'satellite layers verified');
+        }
+      }finally{await page.close();}
+    }
+  }finally{await browser.close();}
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉 · B 3D 全景地图</title></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉地理图集</title></head><body>
 <div id="hengduan-atlas" lang="zh-CN" data-view="story" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css *//* @include src/styles/saddle.css *//* @include src/styles/groups.css */
@@ -39,7 +39,7 @@
     <div class="pins" aria-label="地图上的地标"></div>
     <div class="range-labels" aria-label="山脉与河谷"></div>
     <div class="map-discovery">
-      <div class="range-key"><span>代表岭带</span><span>主要河道</span></div>
+      <div class="range-key"><span>代表岭带</span><span>主要河道</span><span class="province-legend">省界示意</span></div>
       <button type="button" class="section-launch" aria-expanded="false" aria-controls="ridge-section">东西向剖面</button>
     </div>
     <svg class="section-route" aria-hidden="true" hidden><path fill="none" stroke="#f7cf94" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/></svg>
@@ -72,14 +72,14 @@
     </button>
     <svg class="river-traces" aria-hidden="true" hidden></svg>
     <div class="camera-actions">
-      <button class="compass" type="button" aria-label="恢复正北" title="恢复正北"><span aria-hidden="true">北 <i>↑</i></span></button>
+      <button class="compass" type="button" aria-label="恢复正北" title="指针表示水平北向，点击使北方朝上"><span aria-hidden="true">北 <i>↑</i></span></button>
       <div class="map-fullscreen">
         <button type="button" class="map-fullscreen-toggle" aria-controls="hengduan-atlas" aria-label="全屏地图" title="全屏地图" hidden><svg class="fullscreen-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-enter d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path data-exit d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg><span class="map-fullscreen-label">全屏地图</span></button>
         <p class="map-fullscreen-status" role="status" aria-live="polite"></p>
       </div>
       <details class="map-help">
         <summary aria-label="地图操作帮助">?</summary>
-        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。总览主要讲解的区域宽约 720 公里、长约 890 公里，周边以较粗的高程网格延展。垂直倍率表示高差在模型中的放大程度。总览的「东西向剖面」沿北纬 29.60° 依次穿过金沙江谷、沙鲁里山、雅砻江谷、大雪山和大渡河谷。</p>
+        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点聚落中的地标可拉近，再点一次看近景。浅虚线标示省界。垂直倍率表示地图把高差放大了多少。</p>
       </details>
     </div>
     <div class="map-facts" hidden>
@@ -103,7 +103,7 @@
       </div>
     </header>
     <div id="ha-place-facts" aria-label="地标资料" hidden></div>
-    <p id="ha-description" class="description" aria-live="polite">在同一张地图上认识横断山脉。沿江进入峡谷，再顺着山坡看气候、植被和冰雪怎样变化。</p>
+    <p id="ha-description" class="description" aria-live="polite">从高山与深谷之间，认识横断山脉。</p>
     <div class="mobile-reading-actions" hidden>
       <button type="button" data-read-guide>读七脉六江</button>
       <button type="button" data-show-section aria-controls="ridge-section" aria-expanded="false">东西向剖面</button>
@@ -124,17 +124,6 @@
     <p id="ha-place-count" role="status" hidden></p>
     <div class="stop-list atlas-search-results" aria-label="搜索结果" hidden></div>
     <p class="atlas-empty" hidden>没有找到符合条件的地标。可以换个名称，或清除筛选。</p>
-    <details class="atlas-lookup">
-      <summary>按地名查找地图对象</summary>
-      <p>在离线地名数据中查找山脉、河流与地标。选中候选可查看位置。</p>
-      <form id="ha-lookup-form" role="search" aria-label="查找地图对象">
-        <label for="ha-lookup-query">山河或地点名称</label>
-        <input type="search" id="ha-lookup-query" placeholder="例如：大雪山、雅砻江" autocomplete="off" maxlength="100" required>
-        <button type="submit">查找</button>
-      </form>
-      <p class="atlas-lookup-status" role="status"></p>
-      <ul id="ha-lookup-results" class="atlas-lookup-results"></ul>
-    </details>
     </section>
     <div class="knowledge" id="ha-knowledge"></div>
     <button type="button" class="extent-button" aria-pressed="false" hidden>地图范围定位</button>
@@ -143,18 +132,18 @@
       <h2 id="ha-related-title">距离最近的同类地标</h2>
       <p class="nearby-note">按直线距离排序</p>
       <ul class="nearby-landmarks"></ul>
-      <details class="nearby-directory">
-        <summary>按类别浏览全部地标</summary>
-        <div class="place-types">
-          <button type="button" data-place-directory="site">景点</button>
-          <button type="button" data-place-directory="peak">山峰</button>
-          <button type="button" data-place-directory="lake">湖泊</button>
-          <button type="button" data-place-directory="ice">冰川</button>
-          <button type="button" data-place-directory="pass">垭口</button>
-          <button type="button" data-place-directory="viewpoint">观景台</button>
-        </div>
-      </details>
     </section>
+    <nav class="satellite-directory" aria-labelledby="ha-satellite-directory-title" hidden>
+      <h2 id="ha-satellite-directory-title">按类别浏览全部地标</h2>
+      <div class="place-types">
+        <button type="button" data-place-directory="site">景点</button>
+        <button type="button" data-place-directory="peak">山峰</button>
+        <button type="button" data-place-directory="lake">湖泊</button>
+        <button type="button" data-place-directory="ice">冰川</button>
+        <button type="button" data-place-directory="pass">垭口</button>
+        <button type="button" data-place-directory="viewpoint">观景台</button>
+      </div>
+    </nav>
   </section>
   <div class="mobile-map-tools">
     <div class="mobile-context-tools"></div>
@@ -170,7 +159,7 @@
 <dialog class="atlas-attribution" id="ha-attribution" aria-labelledby="ha-attribution-title">
   <form method="dialog"><button type="submit" aria-label="关闭地图署名">关闭</button></form>
   <h2 id="ha-attribution-title">地图数据与署名</h2>
-  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span><span class="sat-credit" id="ha-core-scene-credit" hidden>卫星影像 <a id="ha-core-sentinel-link">Sentinel-2 L2A</a> · <time id="ha-core-date"></time>（Contains modified Copernicus Sentinel data，已裁切与重采样）</span><span class="sat-credit" id="ha-core-credit" hidden>高程 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓及部分地标定位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span><span class="sat-credit" id="ha-core-scene-credit" hidden>卫星影像 <a id="ha-core-sentinel-link">Sentinel-2 L2A</a> · <time id="ha-core-date"></time>（Contains modified Copernicus Sentinel data，已裁切与重采样）</span><span class="sat-credit" id="ha-core-credit" hidden>高程 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 省级行政区界 <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">Natural Earth</a>（裁切、简化，仅作区域示意） · 岷江、湖岸、冰川轮廓及部分地标定位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
 </dialog>
 <main class="column-view" id="ha-column-view" aria-label="专题专栏" hidden>
   <nav class="column-nav" aria-label="专题目录">
@@ -219,7 +208,7 @@
   <div class="dialog-head"><form method="dialog"><button type="submit">关闭大图</button></form></div>
   <img alt="">
   <p class="media-caption"></p>
-  <p><a class="media-link" href="https://commons.wikimedia.org/">查看原图与授权</a></p>
+  <p><a class="media-link" href="https://commons.wikimedia.org/">查看原图与出处</a> · <a class="media-license" href="https://commons.wikimedia.org/wiki/Commons:Licensing">图片许可</a></p>
 </dialog>
 <script>/* @include vendor/three-runtime.js */</script>
 <script>/* @include src/atlas.js */</script></div>

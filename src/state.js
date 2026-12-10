@@ -16,7 +16,10 @@ function atlasRoute(){
   if(state.group) return groupHash(state.group,state.groupMember,state.groupDetail,state.groupDirection);
   if(state.mode==='places'){
     if(state.preview) route.set('preview',state.preview.id);
-    else if(state.place) route.set('place',state.place);
+    else if(state.place){
+      route.set('place',state.place);
+      if(state.passView&&state.passView!==passViewFor(state.place)) route.set('view',state.passView);
+    }
     else {
       route.set('view','places');
       if(category.value!=='all') route.set('category',category.value);
@@ -30,13 +33,21 @@ function atlasRoute(){
   return '#'+route.toString();
 }
 
-function navigationSnapshot(){
+function mapSceneKey(map){
+  if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.indexRiver,Boolean(map.extent)]);
+  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection)]);
+  if(map.place) return JSON.stringify(['place',map.place,Boolean(map.placeContext),Boolean(map.placeRelation),map.passView]);
+  if(map.preview) return JSON.stringify(['preview',map.preview.id]);
+  return 'directory';
+}
+
+function navigationSnapshot(destination=false){
+  const arrival=destination&&flight;
   return {
     route:atlasRoute(),depth:navigationDepth,
-    map:{...state},camera:{...camera},vertical,
+    map:{...state},camera:{...(arrival?.savedPose||arrival?.to||camera)},vertical:arrival?.toVertical??vertical,
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
-    lookupQuery:lookupQuery.value,lookupOpened:lookupSection.open,lookupSearched:Boolean(lookupStatus.textContent),
     topic:columnTopic,article:columnArticle,
     scroll:{window:atlasScrollTop(),panel:root.querySelector('.panel').scrollTop,list:stopList.scrollTop}
   };
@@ -58,6 +69,7 @@ function scheduleNavigationSnapshot(){
 function navigateAtlas(apply){
   if(navigationInProgress) return apply();
   saveNavigationSnapshot();
+  const source=visibleMapDeparture();
   const previous=atlasRoute();
   navigationInProgress=true;
   try{
@@ -66,10 +78,11 @@ function navigateAtlas(apply){
     navigationInProgress=false;
   }
   const route=atlasRoute();
+  if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
   if(previous!==route){
     navigationDepth++;
     labelReturnButtons();
-    history.pushState({atlas:navigationSnapshot()},'',route);
+    history.pushState({atlas:navigationSnapshot(true)},'',route);
   }else{
     saveNavigationSnapshot();
   }
@@ -89,6 +102,7 @@ function restoreAtlasLocation(snapshot){
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
   const validSnapshot=snapshot?.route===location.hash;
+  const source=visibleMapDeparture();
   navigationDepth=validSnapshot?snapshot.depth:0;
   navigationInProgress=true;
   try{
@@ -97,21 +111,18 @@ function restoreAtlasLocation(snapshot){
     placeQuery.value=validSnapshot?snapshot.query:(route.get('q')||'').slice(0,100);
     const requestedCategory=validSnapshot?snapshot.category:route.get('category');
     category.value=Object.hasOwn(types,requestedCategory)?requestedCategory:'all';
-    lookupQuery.value=validSnapshot?(snapshot.lookupQuery||''):'';
-    lookupSection.open=Boolean(validSnapshot&&snapshot.lookupOpened);
-    renderLookupCandidates(validSnapshot&&snapshot.lookupSearched?lookupQuery.value:'');
     const topic=route.get('topic'),place=route.get('place'),mountain=route.get('range'),river=route.get('river');
     const group=route.get('group');
     const preview=route.get('preview');
-    const previewCandidate=preview&&(validSnapshot?snapshot.map.preview:lookupCandidateById(preview));
+    const previewCandidate=preview&&(validSnapshot?snapshot.map.preview:referencePreviewById(preview));
     if(topic&&compatibleTopic(topic)){
       openColumn(topic,route.get('article'),route.get('section'));
     }else if(group&&Object.hasOwn(landmarkGroups,group)){
-      openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')==='direction');
+      openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')!=='terrain');
     }else if(previewCandidate){
-      showLookupPreview(previewCandidate);
+      showReferencePreview(previewCandidate);
     }else if(place&&Object.hasOwn(places,place)){
-      showPlace(place);
+      showPlace(place,null,route.get('view'));
     }else if(route.get('view')==='places'){
       showPlace(null);
     }else if(mountain&&Object.hasOwn(mountainRanges,mountain)){
@@ -125,7 +136,11 @@ function restoreAtlasLocation(snapshot){
 
     if(validSnapshot){
       Object.assign(state,snapshot.map);
-      if(!Object.hasOwn(snapshot.map,'placeRelation')) state.placeRelation=Boolean(currentViewpoint());
+      if(!Object.hasOwn(snapshot.map,'passView')&&state.place){
+        state.passView=passViewFor(state.place,route.get('view'));
+        if(state.passView) state.placeRelation=state.passView==='viewpoint';
+      }
+      if(!Object.hasOwn(snapshot.map,'placeRelation')&&!state.passView) state.placeRelation=Boolean(currentViewpoint());
       Object.assign(camera,snapshot.camera);
       vertical=snapshot.vertical;
       flight=null;
@@ -135,6 +150,7 @@ function restoreAtlasLocation(snapshot){
         if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
       }
+      if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) restoreMapFlight(snapshot.camera,snapshot.vertical,source);
       requestAnimationFrame(()=>{
         const {window:y,panel,list}=snapshot.scroll;
         scrollAtlasTo(y);
@@ -143,7 +159,7 @@ function restoreAtlasLocation(snapshot){
         if(columnView.hidden&&!state.place&&!state.preview&&!state.group&&state.mode==='places') placeQuery.focus({preventScroll:true});
       });
       queueRender();
-    }
+    }else if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
   }finally{
     navigationInProgress=false;
   }

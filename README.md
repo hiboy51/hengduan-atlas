@@ -11,13 +11,13 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。离线页面约 67 MiB，比三处高清样板版本增加约 20 MiB。页面内嵌全部地形和影像，打开后按当前地标解码近景。
+用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。离线页面内嵌地形、影像与实拍缩图，打开后按当前地标解码；文件大小会随素材增加。
 
-部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版先显示来自真实高程数据的轻量总览预览，地图运行时单独下载。非首屏地形和光照、卫星底图、地标近景和高清核心区按需加载；直接打开地标链接会优先请求对应近景。单文件离线版不需要额外的瓦片目录。
+部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版先显示来自真实高程数据的轻量总览预览，地图运行时单独下载。非首屏地形和光照、卫星底图、地标近景、高清核心区和实拍图片均按需加载；直接打开地标链接会优先请求对应近景。单文件离线版不需要额外的瓦片目录。
 
 ## 自动发布
 
-推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
+推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景、地图过渡和持续缩放时的标签。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
 
 花生壳 Drop 使用同一次构建的 ZIP。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
@@ -48,9 +48,42 @@ python3 scripts/check.py
 - 河网和地物使用 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) 与 [OpenStreetMap](https://www.openstreetmap.org/copyright)。山脉高亮表示代表岭带。
 - 实拍来源和许可随图片显示。Three.js 的 MIT 许可保留在 `vendor/three-runtime.js` 的文件头。
 
+## 格聂南线图层
+
+聚落的 20 米卫星中景与 5 处 10 米局部影像均取自 2025-06-12 的 Sentinel-2 影像；边缘可见少量云，已核对各地标针位未被云遮。格聂峰与老冷古寺沿用已有近景。新增高程以 30 米 Copernicus DEM 量级标注约值；格聂之眼的地标是水体，针位不是观景台。图集不是行车导航。
+
+如需重建聚落图层，使用安装了 NumPy、Pillow 和 Rasterio 的 Python 运行：
+
+```sh
+python3 scripts/build_genie_south_tiles.py --cache /tmp/genie-south --scene S2A_47RNP_20250612_0_L2A
+python3 scripts/build_landmark_elevations.py
+```
+
+## 新都桥、若尔盖、三江源与党岭、色达
+
+- 新都桥用真实卫星中景串起六处村镇与观景高地，甲根坝、瓦泽村、居里寺垭口观景平台另有局部高清影像。其余三个地点复用现有近景。
+- 若尔盖中景使用同日 Sentinel-2 图幅，五处地标可下探至 10 米影像。
+- 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。它使用区域级卫星影像与约 900 米采样的真实 DEM，不称为高清近景。
+- 党岭村和色达喇荣五明佛学院各有 Sentinel-2 10 米核心影像。党岭不是葫芦海，喇荣沟点位不等于色达县城。
+- 对应图层的生成脚本位于 `scripts/build_xindu_group.py`、`scripts/build_zoige_group_tiles.py`、`scripts/build_sanjiangyuan_group.py` 和 `scripts/build_dangling_seda_tiles.py`。更新图层或坐标后，运行 `python3 scripts/build_landmark_elevations.py` 重新采样。
+
+## 地标实拍
+
+检视栏直接展示可核对主体与再分发权利的照片。优先公有领域和 CC0，其余使用 CC BY 或 CC BY-SA；论文配图需逐个确认照片本身适用开放许可，再注明论文、图号和处理方式。缩图随站托管，离线版内嵌，点击图注可找作者、原图文件页与具体许可；缩小和转码后的图片仍适用各自许可，不属于站点代码许可。没有可靠照片的地标不使用其他地点的照片填空。没有可嵌入实拍但能核对地点或机位时，检视栏可提供打开新标签页的原帖文字链接，不复制图片、不发出第三方图片请求。不用从别处拍的同一山峰补位。景点实拍拍地点，观景实拍拍从那里看到的景。兼属两类的地标展示两种照片；同一照片同时满足两种用途时不重复。单峰主图只用能辨认目标峰的照片；高分辨率原片如有必要可裁切，并标注「裁切缩图」。观景照片只标明可核对的站位；在观景台附近而非台上拍摄时，图注注明。
+
+维护时以 `data/imagery/landmark-photos.json` 为授权台账，先核对 Wikimedia Commons 文件页主体、作者、版本及再分发许可，再用 `python3 scripts/import_landmark_photos.py reviewed.json` 制作 WebP 缩图。日常离线版与网页版构建不访问 Wikimedia。
+
+## 地标海拔
+
+优先采用能与地标本身对应的公布海拔。没有公布值时，取图钉坐标所在的高程网格，标为约值，并显示资料来源。冰川显示图钉处的海拔，不把一个值当作整条冰川的高度；网格采样也不替代峰顶测量。坐标或地形数据变化后，运行 `python3 scripts/build_landmark_elevations.py` 重新生成约值。
+
 ## 地标聚落
 
-在「探索」里搜索雅拉、贡嘎、四姑娘山或亚丁，可先打开一组地标的卫星中景。选中主峰、邻峰或观景台仍留在同一场景；已有独立高清资料的地标可以继续下探，返回时恢复原聚落和视角。未配独立图层的峰只做中景局部放大。云绕雅拉、八郎生都、子梅和雅哈的观景方向是模拟斜视，不是地面实景或通行线路。
+在「探索 → 景点」里打开雅拉、贡嘎、四姑娘山、亚丁、玉龙雪山与虎跳峡、梅里雪山或九寨沟等地标组，先看按山脊、谷地或观景侧构图的卫星斜视中景。点地图上的地标，镜头保持当前朝向靠近；到位后再点同一地标进入细节；已经在聚焦视角则点一次即可。地图不重复列出地标按钮；「看整组」和观景方向在聚落详情里。返回时镜头拉回原聚落视角；未配独立图层的地点只做中景局部放大。观景点默认从观景点所在一侧看向所观景物；可切换回观景点近景或周边地形。跨图幅的远景标为「区域观景示意」；这些构图不是地面实景，也不表示可见度或通行情况。丽江、香格里拉等行程节点单独链接，不混入梅里的同画幅观山点。
+
+## 地图切换
+
+地图之间的跳转和浏览器前进、后退会衔接镜头，模拟地形和卫星图以渐变交接；启用系统“减少动态效果”时直接切换。模拟地形上的标签在缩放过程中跟随地形，显示和隐藏使用不同的阈值，避免在边界附近来回闪烁。模拟地形中的浅虚线为 Natural Earth 省级区界局部示意，不显示在卫星近景中。
 
 ## 观景关系
 

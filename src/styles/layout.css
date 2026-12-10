@@ -97,14 +97,10 @@
 #hengduan-atlas .overview-guide .geography-guide button[aria-pressed=true]{
   background:var(--atlas-ink);color:var(--map-text);border-color:var(--atlas-ink);
 }
-#hengduan-atlas :is(.full-geography summary,.range-back,.extent-button,.mobile-reading-actions button,.place-types button){
+#hengduan-atlas :is(.range-back,.extent-button,.mobile-reading-actions button,.place-types button){
   background:var(--atlas-light);color:var(--atlas-ink);border:1px solid var(--atlas-line);
   border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;
 }
-#hengduan-atlas .full-geography{margin:11px 0 0}
-#hengduan-atlas .full-geography summary{display:inline-block;cursor:pointer;list-style:none}
-#hengduan-atlas .full-geography summary::-webkit-details-marker{display:none}
-#hengduan-atlas .full-geography[open] summary{background:var(--atlas-inset)}
 #hengduan-atlas .featured-landmark{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;
   margin:24px 0;border-block:1px solid var(--atlas-line);padding:17px 0;
@@ -162,7 +158,7 @@
 }
 #hengduan-atlas .nearby-landmark:hover{background:var(--atlas-inset);border-color:#a68d71}
 #hengduan-atlas .nearby-landmark:focus-visible,
-#hengduan-atlas .nearby-directory summary:focus-visible{
+#hengduan-atlas .satellite-directory button:focus-visible{
   outline:2px solid var(--atlas-action);
   outline-offset:2px;
 }
@@ -173,20 +169,15 @@
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
-#hengduan-atlas .nearby-directory summary{
-  min-height:44px;
-  padding:10px 2px;
-  color:var(--atlas-ink);
-  font-weight:700;
-  cursor:pointer;
-}
-#hengduan-atlas .nearby-directory[open] .place-types{margin-top:5px}
+#hengduan-atlas .satellite-directory{margin-top:20px;padding-top:14px;border-top:1px solid var(--atlas-line)}
+#hengduan-atlas .satellite-directory h2{margin:0 0 9px;font-size:15px;color:var(--atlas-ink)}
+#hengduan-atlas .satellite-directory button{min-block-size:36px}
 @media(max-width:400px){
   #hengduan-atlas .nearby-landmark{column-gap:8px;padding-inline:9px}
 }
 #hengduan-atlas .place-types{display:flex;flex-wrap:wrap;gap:8px}
 #hengduan-atlas .place-directory .stop-list{max-height:none;gap:5px}
-#hengduan-atlas .place-directory .stop-list button{
+#hengduan-atlas .place-directory .stop-list > :is(button,a){
   min-height:42px;border:1px solid var(--atlas-line);border-radius:6px;background:var(--atlas-light);
   color:var(--atlas-ink);padding:6px 8px;
 }
@@ -225,6 +216,8 @@
 #hengduan-atlas .range-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #hengduan-atlas .range-key span::before{content:"";width:9px;height:9px;border-radius:2px;background:#e5bd81}
 #hengduan-atlas .range-key span+span::before{width:13px;height:2px;background:#8bcbc5}
+#hengduan-atlas .range-key span.province-legend{color:#c7c6b8}
+#hengduan-atlas .range-key span.province-legend::before{height:0;border-top:2px dashed #ded5bf;background:none;border-radius:0}
 #hengduan-atlas .range-key.extent-active span{display:none}
 #hengduan-atlas .range-key.extent-active::after{content:"研究区边缘参照点"}
 #hengduan-atlas .scene .section-launch{position:static;min-height:37px;padding:5px 10px;white-space:nowrap}
@@ -351,7 +344,7 @@
   grid-column:1/-1;
 }
 #hengduan-atlas .atlas-search-fields input{min-width:0}
-#hengduan-atlas :is(#ha-place-query,#ha-lookup-query,#ha-category){
+#hengduan-atlas :is(#ha-place-query,#ha-category){
   width:100%;
   min-height:44px;
   padding:8px 10px;
@@ -362,11 +355,11 @@
   font:inherit;
   font-size:16px;
 }
-#hengduan-atlas :is(.atlas-search,.atlas-lookup) input:focus-visible{
+#hengduan-atlas .atlas-search input:focus-visible{
   outline:2px solid var(--atlas-action);
   outline-offset:2px;
 }
-#hengduan-atlas :is(.atlas-search,.atlas-lookup) input::placeholder{color:var(--atlas-caption)}
+#hengduan-atlas .atlas-search input::placeholder{color:var(--atlas-caption)}
 #hengduan-atlas .atlas-search .filter{
   grid-column:1/-1;
   justify-content:flex-start;
@@ -380,7 +373,7 @@
   font-size:13px;
 }
 #hengduan-atlas .atlas-search .filter select{width:auto;min-width:8em}
-#hengduan-atlas :is(.atlas-search-clear,.atlas-lookup button[type=submit],.context-back,.atlas-back){
+#hengduan-atlas :is(.atlas-search-clear,.context-back,.atlas-back){
   min-height:44px;
   padding:7px 12px;
   border:1px solid #a68d71;
@@ -390,13 +383,15 @@
   font-weight:700;
 }
 #hengduan-atlas :is(.atlas-search-clear,.context-back,.atlas-back):hover{background:var(--atlas-inset)}
+#hengduan-atlas .atlas-search-clear{flex:none;white-space:nowrap}
+
 #hengduan-atlas .atlas-search-clear:disabled{color:var(--atlas-muted);cursor:default}
 #hengduan-atlas .atlas-search #ha-place-count{
   grid-column:1/-1;
   color:var(--atlas-caption);
   font-variant-numeric:tabular-nums;
 }
-#hengduan-atlas :is(.atlas-empty,.atlas-lookup-status){
+#hengduan-atlas .atlas-empty{
   margin:10px 0;
   color:var(--atlas-muted);
   font-size:14px;
@@ -411,7 +406,7 @@
   background:var(--atlas-light);
 }
 #hengduan-atlas .place-directory .stop-list:empty{display:none}
-#hengduan-atlas .place-directory .stop-list button{
+#hengduan-atlas .place-directory .stop-list > :is(button,a){
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -422,71 +417,22 @@
   border-radius:0;
   background:transparent;
   text-align:start;
+  text-decoration:none;
+  color:var(--atlas-ink);
+  font:inherit;
+  line-height:1.35;
+  overflow-wrap:anywhere;
 }
-#hengduan-atlas .place-directory .stop-list button+button{border-top:1px solid var(--atlas-line)}
-#hengduan-atlas .place-directory .stop-list button:hover{background:var(--atlas-inset)}
-#hengduan-atlas .place-directory .stop-list button:focus-visible{
+#hengduan-atlas .place-directory .stop-list > :is(button,a)+:is(button,a){border-top:1px solid var(--atlas-line)}
+#hengduan-atlas .place-directory .stop-list > :is(button,a):hover{background:var(--atlas-inset)}
+#hengduan-atlas .place-directory .stop-list > :is(button,a):focus-visible{
   outline:2px solid var(--atlas-action);
   outline-offset:-3px;
 }
-#hengduan-atlas .place-directory .stop-list button .place-result-type{
+#hengduan-atlas .place-directory .stop-list > :is(button,a) .place-result-type{
   flex:0 1 auto;
+  max-inline-size:49%;
   text-align:end;
-  color:var(--atlas-caption);
-  font-size:12px;
-}
-#hengduan-atlas .atlas-lookup{
-  margin:18px 0;
-  padding:0 12px;
-  border:1px solid var(--atlas-line);
-  border-radius:8px;
-  background:var(--atlas-paper);
-}
-#hengduan-atlas .atlas-lookup summary{
-  display:list-item;
-  padding:11px 0;
-  color:var(--atlas-ink);
-  cursor:pointer;
-  font-weight:700;
-}
-#hengduan-atlas .atlas-lookup[open]{padding-bottom:12px}
-#hengduan-atlas .atlas-lookup > p:not(.atlas-lookup-status){
-  color:var(--atlas-muted);
-  line-height:1.55;
-}
-#hengduan-atlas #ha-lookup-form{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:end;
-  gap:7px;
-  margin-top:8px;
-}
-#hengduan-atlas #ha-lookup-form > label{grid-column:1/-1;font-weight:700}
-#hengduan-atlas .atlas-lookup button[type=submit]{
-  border-color:var(--atlas-night-raised);
-  background:var(--atlas-night-raised);
-  color:var(--map-text);
-}
-#hengduan-atlas .atlas-lookup button[type=submit]:hover{background:#314b3d}
-#hengduan-atlas #ha-lookup-results{display:grid;gap:5px;margin:0;padding:0;list-style:none}
-#hengduan-atlas #ha-lookup-results li{min-width:0}
-#hengduan-atlas #ha-lookup-results button{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:3px 9px;
-  justify-content:space-between;
-  width:100%;
-  min-height:44px;
-  padding:8px 10px;
-  border:1px solid var(--atlas-line);
-  border-radius:6px;
-  background:var(--atlas-light);
-  color:var(--atlas-ink);
-  text-align:start;
-}
-#hengduan-atlas #ha-lookup-results button:hover{background:var(--atlas-inset)}
-#hengduan-atlas #ha-lookup-results :is(small,.lookup-kind,.lookup-region){
   color:var(--atlas-caption);
   font-size:12px;
 }

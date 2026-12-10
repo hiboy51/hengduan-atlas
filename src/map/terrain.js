@@ -3,6 +3,7 @@ const rendererCache=new WeakMap();
 const areaForStory={climate:'gongga',ice:'gongga',life:'yading'};
 const areaForPlace={tiger:'tiger',bing:'bing',gongga:'gongga',hailuo:'gongga',siguniang:'siguniang',kawagebo:'meili',mingyong:'meili',milk:'yading',yulong:'tiger',baishui:'tiger'};
 /* @include-line data/terrain/closeup-index.js */
+const terrainFov=.7;
 const latitudeScale=111.32;
 const longitudeScale=111.32*Math.cos(29.1*Math.PI/180);
 const world=(lon,lat)=>[(lon-100.5)*longitudeScale,(29.1-lat)*latitudeScale];
@@ -58,14 +59,22 @@ function metres(area,x,z){
   return (h[index]*(1-tx)+h[index+1]*tx)*(1-tz)+(h[index+area.w]*(1-tx)+h[index+area.w+1]*tx)*tz;
 }
 function inArea(area,x,z){return x>=area.x0&&x<=area.x1&&z>=area.z0&&z<=area.z1;}
+function terrainEdgeWeight(area,x,z,width){
+  const t=clamp(Math.min(x-area.x0,area.x1-x,z-area.z0,area.z1-z)/width,0,1);
+  return t*t*(3-2*t);
+}
+function patchFeather(area){
+  return clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.19,2.6,10);
+}
+function coreFeather(area){
+  return clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.28,.65,2.1);
+}
 function meshHeight(area,x,z){
   const value=metres(area,x,z);
   if(area===region) return value;
-  const margin=Math.min(x-area.x0,area.x1-x,z-area.z0,area.z1-z);
-  const blendWidth=clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.15,3.2,21);
-  const t=clamp(margin/blendWidth,0,1);
-  const blend=t*t*(3-2*t);
-  return blend===1?value:value*blend+backgroundElevation(x,z)*(1-blend);
+  const blend=terrainEdgeWeight(area,x,z,patchFeather(area));
+  // Attach to the exact rendered parent triangles, not a separate bilinear DEM.
+  return blend===1?value:value*blend+overviewVectorHeight(getOverviewContext(),x,z)*1000*(1-blend);
 }
 /* @include src/map/shaders.js */const channels=[
   {name:'怒江',color:[.39,.79,.98,1]},
@@ -73,7 +82,7 @@ function meshHeight(area,x,z){
   {name:'金沙江',color:[.98,.77,.43,1]}
 ];
 function activeArea(options,zoom,pose,previous){
-  if(options.group) return getArea(options.area);
+  if(options.group||options.scenic) return getArea(options.area);
   if(options.focusRange&&zoom>=2.37&&demSource['range-'+options.focusRange]) return getArea('range-'+options.focusRange);
   const x=region.x0+(region.x1-region.x0)*pose.u,z=region.z0+(region.z1-region.z0)*pose.v;
   if(options.area?.startsWith('close-')){
@@ -113,13 +122,12 @@ function triangleHeight(area,x,z){
   return meshHeight(area,x0+area.dx,z0+area.dz)*(fx+fz-1)+upperRight*(1-fz)+lowerLeft*(1-fx);
 }
 function coreHeightDelta(area,parent,x,z){
-  const margin=Math.min(x-area.x0,area.x1-x,z-area.z0,area.z1-z);
-  const t=clamp(margin/1.15,0,1);
-  if(!t) return 0;
-  return (metres(area,x,z)-triangleHeight(parent,x,z))*t*t*(3-2*t);
+  const weight=terrainEdgeWeight(area,x,z,coreFeather(area));
+  return weight?(metres(area,x,z)-triangleHeight(parent,x,z))*weight:0;
 }
 function sceneElevation(detail,core,weight,x,z){
-  if(!core||!inArea(core,x,z)) return currentElevation(detail,x,z);
+  if(!core||!inArea(core,x,z)) return detail!==region&&!inArea(detail,x,z)
+    ?overviewVectorHeight(getOverviewContext(),x,z)*1000:currentElevation(detail,x,z);
   return triangleHeight(detail,x,z)+coreHeightDelta(core,detail,x,z)*weight;
 }
 function profileFor(area,amount){
@@ -155,7 +163,7 @@ function drawProfile(canvas,area,amount){
   }
   return [min,max];
 }
-function mapFallback(canvas,area){
+function mapFallback(canvas,area,model){
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
   let image=area.relief;
@@ -177,6 +185,8 @@ function mapFallback(canvas,area){
   const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(canvas.height-h)/2;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(image,x,y,w,h);
+  if(model) drawFlatProvinceLayer(ctx,area,x,y,w,h,canvas.width/canvas.clientWidth);
+  canvas.dataset.provinceLines=String(model?provincialBoundaries.paths.length:0);
   canvas.dataset.mode='relief';
   return (u,v)=>{
     const gx=region.x0+(region.x1-region.x0)*u,gz=region.z0+(region.z1-region.z0)*v;
@@ -184,6 +194,7 @@ function mapFallback(canvas,area){
   };
 }
 const T=globalThis.Hengduan3D;
+/* @include src/map/province-boundaries.js */
 const areaBounds=area=>[area.x0,area.z0,area.x1,area.z1];
 const noClip=[0,0,0,0];
 function opticalBounds(asset){
@@ -197,8 +208,8 @@ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
     exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
-    lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
-    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
+    stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
+    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
   };
   return new T.RawShaderMaterial({
     glslVersion:T.GLSL3,vertexShader:terrainVertex,fragmentShader:terrainFragment,side:T.DoubleSide,
@@ -218,7 +229,7 @@ function createRenderer(canvas){
   const graph=new T.Scene();
   const ground=new T.Group(),vectors=new T.Group();
   graph.add(ground,vectors);
-  const viewCamera=new T.PerspectiveCamera(.7*180/Math.PI,1,.03,3400);
+  const viewCamera=new T.PerspectiveCamera(terrainFov*180/Math.PI,1,.03,3400);
   viewCamera.position.set(0,790,580);
   const orbit=new T.OrbitControls(viewCamera,canvas);
   // Keep native OrbitControls mappings. Stop right-drag start and compatibility
@@ -248,9 +259,13 @@ function createRenderer(canvas){
   orbit.addEventListener('change',()=>{
     if(mapView.hidden||flight||!orbit.enabled) return;
     const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
-    const local=satelliteScene()&&view.detail.id.startsWith('close-')?view.detail:region;
-    const minX=Math.min(region.x0,local.x0)+paddingX,maxX=Math.max(region.x1,local.x1)-paddingX;
-    const minZ=Math.min(region.z0,local.z0)+paddingZ,maxZ=Math.max(region.z1,local.z1)-paddingZ;
+    // Use the destination's declared coverage while its tile is still loading.
+    // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
+    const bounds=satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
+    const [west,south,east,north]=bounds||demSource.regional.bounds;
+    const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
+    const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
+    const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
     const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
     viewCamera.position.x+=x-orbit.target.x;
     viewCamera.position.z+=z-orbit.target.z;
@@ -263,7 +278,7 @@ function createRenderer(canvas){
     const pose={
       u:(x-region.x0)/(region.x1-region.x0),
       v:(z-region.z0)/(region.z1-region.z0),
-      zoom:clamp(view.scale/Math.max(.1,delta.length()),.61,view.maxZoom),
+      zoom:clamp(view.scale/Math.max(.1,delta.length()),state.extent?.24:.61,view.maxZoom),
       yaw,angle:clamp(pitch,12,85)
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
@@ -303,13 +318,78 @@ function getBaseTerrainTextures(view){
   overviewRelief.needsUpdate=true;
   return view.baseTerrainTextures={light:makeReliefLight(region),overviewRelief};
 }
+function gridAxis(area,horizontal){
+  if(horizontal) return area.axisX||Array.from({length:area.w},(_,i)=>area.x0+i*area.dx);
+  return area.axisZ||Array.from({length:area.h},(_,i)=>area.z0+i*area.dz);
+}
+function gridInterval(axis,value){
+  let low=0,high=axis.length-1;
+  while(high-low>1){
+    const middle=(low+high)>>1;
+    if(axis[middle]<=value) low=middle;
+    else high=middle;
+  }
+  return low;
+}
+function meshValues(area,axes,positions,x,z,result){
+  const [xs,zs]=axes;
+  const a=gridInterval(xs,x),b=gridInterval(zs,z);
+  const u=clamp((x-xs[a])/(xs[a+1]-xs[a]),0,1),v=clamp((z-zs[b])/(zs[b+1]-zs[b]),0,1);
+  const start=(b*area.w+a)*5,next=start+area.w*5;
+  for(let i=0;i<3;i++){
+    const n=i===0?1:i+2;
+    result[i]=u+v<=1
+      ?positions[start+n]*(1-u-v)+positions[start+n+5]*u+positions[next+n]*v
+      :positions[next+n+5]*(u+v-1)+positions[start+n+5]*(1-v)+positions[next+n]*(1-u);
+  }
+}
+// Every parent grid/diagonal crossing on a child boundary becomes a vertex.
+// Thus both sides interpolate the same piecewise planar edge even in a tilted view.
+function terrainRim(area,axes){
+  const edges=new Map();
+  function side(horizontal,fixed,min,max,index,n){
+    const along=axes[horizontal?0:1],across=axes[horizontal?1:0];
+    const cell=gridInterval(across,fixed),fraction=(fixed-across[cell])/(across[cell+1]-across[cell]);
+    const step=(max-min)/(n-1),seen=new Set();
+    function push(value){
+      const keyValue=Math.round(value*1e7);
+      if(value<=min+1e-6||value>=max-1e-6||seen.has(keyValue)) return;
+      seen.add(keyValue);
+      const normalized=(value-min)/step;
+      if(Math.abs(normalized-Math.round(normalized))*step<1e-6) return;
+      const i=Math.floor(normalized),key=index(i)+'/'+index(i+1);
+      if(!edges.has(key)) edges.set(key,[]);
+      edges.get(key).push(horizontal?[value,fixed]:[fixed,value]);
+    }
+    for(let i=gridInterval(along,min);i<along.length-1&&along[i]<max;i++){
+      push(along[i]);
+      push(along[i]+(along[i+1]-along[i])*(1-fraction));
+    }
+  }
+  const {x0,x1,z0,z1,w,h}=area;
+  side(true,z0,x0,x1,i=>i,w);
+  side(true,z1,x0,x1,i=>(h-1)*w+i,w);
+  side(false,x0,z0,z1,i=>i*w,h);
+  side(false,x1,z0,z1,i=>i*w+w-1,h);
+  return edges;
+}
 function getMesh(view,area){
   if(view.terrain.has(area.id)) return view.terrain.get(area.id);
   const {w,h,axisX,axisZ,sample}=area;
   const parent=area.parent?getArea(area.parent):null;
-  const coreDeltas=parent?new Float32Array(w*h*3):null;
+  const base=axisX||area===region?null:parent||getOverviewContext();
+  const baseTile=base?getMesh(view,base):null;
+  const baseAxes=baseTile?.axes;
+  const baseVertices=baseTile?.vertices;
+  const rim=base?terrainRim(area,baseAxes):new Map();
+  const added=[...rim.values()].reduce((total,points)=>total+points.length,0);
+  // Up to two corner triangles can have two split edges; reserve one fan vertex each.
+  const size=w*h+added+(added?2:0);
+  const coreDeltas=parent?new Float32Array(size*3):null;
   const surface=(x,z)=>parent?triangleHeight(parent,x,z):meshHeight(area,x,z);
-  const vertices=new Float32Array(w*h*5);
+  const vertices=new Float32Array(size*5);
+  const sampled=[0,0,0];
+  const baseAt=(x,z)=>meshValues(base,baseAxes,baseVertices,x,z,sampled);
   for(let row=0;row<h;row++) for(let col=0;col<w;col++){
     const offset=row*w+col,v=offset*5;
     if(axisX){
@@ -321,9 +401,16 @@ function getMesh(view,area){
       vertices[v+3]=gx; vertices[v+4]=gz;
     }else{
       const x=area.x0+col*area.dx,z=area.z0+row*area.dz;
-      const y=surface(x,z)*.001;
-      const dx=(surface(x+area.dx,z)-surface(x-area.dx,z))*.0005/area.dx;
-      const dz=(surface(x,z+area.dz)-surface(x,z-area.dz))*.0005/area.dz;
+      const edge=base?(parent?0:terrainEdgeWeight(area,x,z,patchFeather(area))):1;
+      const outer=row===0||row===h-1||col===0||col===w-1;
+      if(edge<1) baseAt(x,z);
+      const y=base&&outer?sampled[0]:surface(x,z)*.001;
+      let dx=edge?(surface(x+area.dx,z)-surface(x-area.dx,z))*.0005/area.dx:0;
+      let dz=edge?(surface(x,z+area.dz)-surface(x,z-area.dz))*.0005/area.dz:0;
+      if(edge<1){
+        dx=dx*edge+sampled[1]*(1-edge);
+        dz=dz*edge+sampled[2]*(1-edge);
+      }
       vertices[v]=x; vertices[v+1]=y; vertices[v+2]=z;
       vertices[v+3]=dx; vertices[v+4]=dz;
       if(parent){
@@ -335,34 +422,69 @@ function getMesh(view,area){
       }
     }
   }
-  const indices=new Uint32Array((w-1)*(h-1)*6);
-  for(let row=0,i=0;row<h-1;row++) for(let col=0;col<w-1;col++){
+  const indices=new Uint32Array((w-1)*(h-1)*6+added*3+(added?12:0));
+  let i=0,vertex=w*h;
+  function tri(a,b,c){
+    indices[i++]=a;indices[i++]=b;indices[i++]=c;
+  }
+  function extra(a,b){
+    const [lo,hi]=a<b?[a,b]:[b,a];
+    const points=rim.get(lo+'/'+hi);
+    if(!points) return [];
+    return (a<b?points:[...points].reverse()).map(([x,z])=>{
+      const index=vertex++;
+      baseAt(x,z);
+      vertices.set([x,sampled[0],z,sampled[1],sampled[2]],index*5);
+      return index;
+    });
+  }
+  function edgeTriangle(a,b,c){
+    const ab=extra(a,b),bc=extra(b,c),ca=extra(c,a);
+    if(!ab.length&&!bc.length&&!ca.length){tri(a,b,c);return;}
+    if((!!ab.length+!!bc.length+!!ca.length)===1){
+      const [anchor,edge]=ab.length?[c,[a,...ab,b]]:bc.length?[a,[b,...bc,c]]:[b,[c,...ca,a]];
+      for(let n=1;n<edge.length;n++) tri(anchor,edge[n-1],edge[n]);
+      return;
+    }
+    const center=vertex++,ring=[a,...ab,b,...bc,c,...ca];
+    for(let component=0;component<5;component++){
+      vertices[center*5+component]=(vertices[a*5+component]+vertices[b*5+component]+vertices[c*5+component])/3;
+    }
+    if(coreDeltas) for(let component=0;component<3;component++){
+      coreDeltas[center*3+component]=(coreDeltas[a*3+component]+coreDeltas[b*3+component]+coreDeltas[c*3+component])/3;
+    }
+    for(let n=0;n<ring.length;n++) tri(center,ring[n],ring[(n+1)%ring.length]);
+  }
+  for(let row=0;row<h-1;row++) for(let col=0;col<w-1;col++){
     const a=row*w+col,b=a+1,c=a+w,d=c+1;
-    indices[i++]=a; indices[i++]=c; indices[i++]=b;
-    indices[i++]=b; indices[i++]=c; indices[i++]=d;
+    if(added&&(row===0||row===h-2||col===0||col===w-2)){
+      edgeTriangle(a,c,b);edgeTriangle(b,c,d);
+    }else{tri(a,c,b);tri(b,c,d);}
   }
   const buffer=new T.InterleavedBuffer(vertices,5);
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));
   geometry.setAttribute('gradient',new T.InterleavedBufferAttribute(buffer,2,3));
-  geometry.setIndex(new T.BufferAttribute(indices,1));
+  geometry.setIndex(new T.BufferAttribute(indices.subarray(0,i),1));
   if(coreDeltas) geometry.setAttribute('coreDelta',new T.BufferAttribute(coreDeltas,3));
   const material=terrainMaterial({polygonOffset:area!==region,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const mesh=new T.Mesh(geometry,material);
   mesh.frustumCulled=false;
   mesh.visible=false;
   view.ground.add(mesh);
-  const tile={mesh,material,light:makeReliefLight(area)};
+  const tile={mesh,material,light:makeReliefLight(area),vertices,axes:[gridAxis(area,true),gridAxis(area,false)]};
   view.terrain.set(area.id,tile);
   if(isLocalTile(area.id)){
     const localIds=[...view.terrain.keys()].filter(isLocalTile);
     if(localIds.length>4){
-      const id=localIds[0];
+      const id=localIds.find(id=>id!==area.id&&id!==base?.id&&id!==view.detail?.id&&id!==view.core?.id);
       const old=view.terrain.get(id);
-      view.ground.remove(old.mesh);
-      old.mesh.geometry.dispose();
-      old.material.dispose();
-      view.terrain.delete(id);
+      if(old){
+        view.ground.remove(old.mesh);
+        old.mesh.geometry.dispose();
+        old.material.dispose();
+        view.terrain.delete(id);
+      }
     }
   }
   return tile;
@@ -481,17 +603,22 @@ function overviewVectorHeight(area,x,z){
 
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
-  const showPhoto=options.satellite&&!options.scan;
+  const showPhoto=(options.satellite||options.modelBlend<1)&&!options.scan;
   const context=getOverviewContext();
   const closeAsset=satelliteData[detail.id];
+  const stationAsset=satelliteData[options.stationArea];
+  const stationPhoto=showPhoto&&stationAsset&&options.stationArea!==detail.id&&terrainLayerReady(options.stationArea)
+    ?getOptical(view,{id:options.stationArea}):null;
+  view.renderer.domElement.dataset.stationImagery=stationPhoto?options.stationArea:'';
   const closePhoto=showPhoto&&detail!==region&&closeAsset?getOptical(view,detail):null;
-  view.renderer.domElement.dataset.imagery=closePhoto?detail.id:widePhoto?(regionalPhoto?region.id:context.id):'';
+  view.renderer.domElement.dataset.imagery=showPhoto?(closePhoto?detail.id:widePhoto?(regionalPhoto?region.id:context.id):''):'';
   view.renderer.domElement.dataset.terrain=detail.id;
   view.renderer.domElement.dataset.core=core?.id||'';
   for(const item of view.terrain.values()) item.mesh.visible=false;
   const range=mountainRanges[options.focusRange];
   const focusAxis=range?[...world(...range.trace[0]),...world(...range.trace.at(-1))]:noClip;
   const focusTone=range?[...range.rgb,1]:noClip;
+  const corePhoto=core?getOptical(view,core):null;
   function display(area,clipArea){
     const tile=getMesh(view,area);
     const backdrop=area===context;
@@ -501,19 +628,25 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
       contour:options.lines?(detail===region?.5:.2):0,
       localBlend:options.model||backdrop?0:tile.light?1:-1,
-      surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:Number(options.model||(!widePhoto&&showPhoto)),
+      surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:options.modelBlend,
       contextSurface:Number(backdrop),focusAxis,focusTone,
       lighting:tile.light||rootTile.light,baseLighting:rootTile.light,overviewRelief:rootTile.overviewRelief,ridgeColorBounds,
       baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds,baseOpticalBounds,
-      closeOptical:closePhoto,closeOpticalBounds:closePhoto?areaBounds(detail):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
-      coreOptical:area===core?getOptical(view,core):null,
-      coreOpticalBounds:area===core?areaBounds(core):noClip,
-      coreMix:area===core?coreWeight:0,
+      closeOptical:closePhoto,closeOpticalBounds:closePhoto?opticalBounds(closeAsset):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
+      stationOptical:stationPhoto,stationOpticalBounds:stationPhoto?opticalBounds(stationAsset):noClip,hasStationOptical:Number(Boolean(stationPhoto)),
+      coreOptical:corePhoto,
+      coreOpticalBounds:corePhoto?opticalBounds(satelliteData[core.id]):noClip,
+      coreMix:corePhoto?coreWeight:0,
+      geometryMix:area===core?coreWeight:0,
       photoMode:widePhoto?(regionalPhoto?2:1):0
     });
   }
-  display(context,detail===region?noClip:[detail.x0+.22,detail.z0+.22,detail.x1-.22,detail.z1-.22]);
-  if(detail!==region) display(detail,core?areaBounds(core):noClip);
+  // Let the matched surfaces overlap a few metres. Shader discard and
+  // rasterization otherwise quantize the shared edge differently and can
+  // leave a dotted one-pixel gap at oblique angles.
+  const clipBounds=(tile,guard)=>[tile.x0+guard,tile.z0+guard,tile.x1-guard,tile.z1-guard];
+  display(context,detail===region?noClip:clipBounds(detail,.065));
+  if(detail!==region) display(detail,core?clipBounds(core,.018):noClip);
   if(core) display(core,noClip);
 }
 function fitTerrainViewport(camera3d,orbit,aspect){
@@ -548,20 +681,83 @@ function fitTerrainViewport(camera3d,orbit,aspect){
   camera3d.lookAt(target);
   return {angle:angle*180/Math.PI,distance};
 }
+const terrainCameraScale=(w,h,modelScale)=>(1240+140*modelScale)*Math.max(1,h/w*1.025);
+// Project each endpoint into a padded, centered rectangle at the requested tilt and heading.
+function fitMapPoints(points,center,yaw,pitch,preferredZoom,{model=false,area='regional',vertical=1.1,padX=45,padY=68}={}){
+  const w=canvas.clientWidth||390,h=canvas.clientHeight||480;
+  const usableX=Math.max(w*.46,w-2*padX),usableY=Math.max(h*.48,h-2*padY);
+  const tangent=Math.tan(terrainFov/2);
+  const horizontal=tangent*usableX/h,verticalFov=tangent*usableY/h;
+  const tilt=pitch*Math.PI/180,cos=Math.cos(tilt),sin=Math.sin(tilt);
+  const sinYaw=Math.sin(yaw),cosYaw=Math.cos(yaw);
+  const detail=getArea(area);
+  const [cx,cz]=world(...center),cy=currentElevation(detail,cx,cz)*.001*vertical;
+  const scale=terrainCameraScale(w,h,Number(model));
+  let distance=scale/preferredZoom;
+  for(const point of points){
+    const [x,z]=world(...point);
+    const ground=model&&inArea(region,x,z)?modelSurfaceHeight(x,z):currentElevation(detail,x,z);
+    const y=(ground*.001+(model?.18:.034))*vertical-cy;
+    const depth=(x-cx)*sinYaw+(z-cz)*cosYaw;
+    const right=(x-cx)*cosYaw-(z-cz)*sinYaw;
+    const up=y*cos-depth*sin;
+    distance=Math.max(distance,sin*y+cos*depth+Math.max(Math.abs(right)/horizontal,Math.abs(up)/verticalFov)+.15);
+  }
+  return scale/distance;
+}
+function researchExtentRelief(){
+  const id='research-extent';
+  if(areaCache.has(id)) return areaCache.get(id);
+  const points=researchAreaAnchors.map(([, ,point])=>world(...point));
+  const xs=points.map(([x])=>x),zs=points.map(([,z])=>z);
+  const x0=Math.min(...xs)-98,x1=Math.max(...xs)+98,z0=Math.min(...zs)-120,z1=Math.max(...zs)+120;
+  const step=4,w=Math.ceil((x1-x0)/step),h=Math.ceil((z1-z0)/step);
+  const sample=Float32Array.from({length:w*h},(_,i)=>backgroundElevation(x0+i%w*(x1-x0)/(w-1),z0+Math.floor(i/w)*(z1-z0)/(h-1)));
+  const area={id,w,h,step,sample,x0,x1,z0,z1};
+  areaCache.set(id,area);
+  return area;
+}
 function updateCameraProjection(view,pose,width,height,detail,options,exaggeration){
   const camera3d=view.camera,orbit=view.orbit;
   const aspect=width/height;
-  view.scale=(options.model&&!options.focus?1380:1240)*Math.max(1,height/width*1.025);
-  if(options.moveCamera||!view.projection){
-    const x=region.x0+(region.x1-region.x0)*pose.u,z=region.z0+(region.z1-region.z0)*pose.v;
-    const elevation=currentElevation(detail,x,z)*.001*exaggeration;
+  view.scale=terrainCameraScale(width,height,options.modelScale);
+  const move=options.moveCamera||!view.projection;
+  const x=move?region.x0+(region.x1-region.x0)*pose.u:orbit.target.x;
+  const z=move?region.z0+(region.z1-region.z0)*pose.v:orbit.target.z;
+  const oldDetail=view.projectedDetail;
+  const switched=Boolean(oldDetail&&oldDetail!==detail);
+  const previous=view.elevationHandoff?.value||0;
+  const meshJump=switched?(currentElevation(detail,x,z)-currentElevation(oldDetail,x,z))*.001:0;
+  if(switched){
+    const from=previous-meshJump;
+    view.elevationHandoff=motion.matches||Math.abs(from)<.0002?null:{from,value:from,last:performance.now(),elapsed:0};
+  }
+  if(view.elevationHandoff){
+    const handoff=view.elevationHandoff,now=performance.now();
+    handoff.elapsed+=Math.min(80,now-handoff.last);
+    handoff.last=now;
+    const t=clamp(handoff.elapsed/420,0,1);
+    handoff.value=handoff.from*(1-t*t*(3-2*t));
+    if(t===1) view.elevationHandoff=null;
+  }
+  const correction=view.elevationHandoff?.value||0;
+  if(move){
+    const elevation=(currentElevation(detail,x,z)*.001+correction)*exaggeration;
     const tilt=pose.angle*Math.PI/180;
     const distance=view.scale/pose.zoom;
     orbit.target.set(x,elevation,z);
     camera3d.position.set(x+Math.sin(pose.yaw)*Math.cos(tilt)*distance,
       elevation+Math.sin(tilt)*distance,z+Math.cos(pose.yaw)*Math.cos(tilt)*distance);
     camera3d.lookAt(orbit.target);
+  }else if(switched||correction!==previous){
+    // Only carry the difference between the two DEMs; orbit and pan maintain
+    // their live target and are not eased or reset on each frame.
+    const delta=(meshJump+correction-previous)*exaggeration;
+    camera3d.position.y+=delta;
+    orbit.target.y+=delta;
+    camera3d.lookAt(orbit.target);
   }
+  view.projectedDetail=detail;
   // OrbitControls owns both the position and the focus point during a gesture.
   // Rendering may update the lens, but must not snap the focus to the terrain.
   const fitted=fitTerrainViewport(camera3d,orbit,aspect);
@@ -582,29 +778,68 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   }
   camera3d.updateMatrixWorld();
   orbit.minDistance=view.scale/view.maxZoom;
-  orbit.maxDistance=view.scale/(options.model?1.00:.91);
-  orbit.maxPolarAngle=(90-(options.model?47:distance>430?44:29))*Math.PI/180;
+  // Let the extent camera stay at the scale computed for the viewport. Otherwise
+  // OrbitControls zooms it back in automatically on its first post-flight frame.
+  orbit.maxDistance=view.scale/(options.extent?.24:options.model?1.00:.91);
+  orbit.maxPolarAngle=(90-(options.model?47:distance>430?44:options.scenic?25:29))*Math.PI/180;
   orbit.enableDamping=!motion.matches;
   return distance;
 }
+function updateTerrainMix(view,key,target){
+  const now=performance.now(),slot=key+'Flight';
+  if(view[key]===undefined||motion.matches||root.hasAttribute('data-atlas-loading')){
+    view[key]=target;
+    view[slot]=null;
+  }else if(target!==(view[slot]?.to??view[key])){
+    view[slot]={from:view[key],to:target,last:now,elapsed:0};
+  }
+  if(view[slot]){
+    const tween=view[slot],{from,to}=tween;
+    // A slow frame must not erase the entire transition on a low-power GPU.
+    tween.elapsed+=Math.min(96,now-tween.last);
+    tween.last=now;
+    const t=clamp(tween.elapsed/320,0,1);
+    view[key]=from+(to-from)*t*t*(3-2*t);
+    if(t===1){
+      view[key]=to;
+      view[slot]=null;
+    }
+  }
+  return view[key];
+}
+
+function northCompassBearing(view){
+  if(!view) return 0; // The flat relief fallback is always north-up.
+  const position=view.camera.position,target=view.orbit.target;
+  // A compass is an overhead reference: use the camera's horizontal heading.
+  // A change in tilt, zoom or focus must not rotate the needle by itself.
+  return Math.atan2(position.x-target.x,position.z-target.z)*180/Math.PI;
+}
+
 function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
-  const maxZoom=options.coreId?340:108;
-  const zoom=clamp(camera.zoom,.61,maxZoom);
+  const maxZoom=options.coreId?340:options.scenic?175:108;
+  const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);
-  const satellite=view&&options.satellite&&!options.scan;
-  const widePhoto=satellite?getOptical(view,getOverviewContext()):null;
-  const regionalPhoto=satellite&&zoom>=8?getOptical(view,region):null;
-  const detail=options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
+  // Keep the outgoing texture alive through the blend and start the incoming wide tile during the flight.
+  const needsPhoto=view&&!options.scan&&(options.satellite||options.warmSatellite||(view.modelBlend??1)<1);
+  const widePhoto=needsPhoto?getOptical(view,getOverviewContext()):null;
+  const regionalPhoto=needsPhoto&&zoom>=8?getOptical(view,region):null;
+  if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
+  const detail=options.departureArea?getArea(options.departureArea):
+    options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
   if(view) view.detail=detail;
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    return mapFallback(canvas,detail);
+    return mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model);
   }
   canvas.dataset.mode='webgl';
+  options.modelBlend=updateTerrainMix(view,'modelBlend',options.model||(!widePhoto&&options.satellite)?1:0);
+  options.modelScale=updateTerrainMix(view,'modelScale',options.model&&!options.focus?1:0);
+  canvas.dataset.modelBlend=options.modelBlend.toFixed(3);
   view.maxZoom=maxZoom;
   const limitedDevice=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
   const ratio=Math.min(devicePixelRatio||1,limitedDevice?1.25:window.innerWidth<=760?1.55:1.85);
@@ -623,6 +858,8 @@ function drawTerrain(canvas,camera,options={}){
   renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance);
   renderTerrainVectors(view,detail,zoom,options,core,coreWeight);
   view.vectors.scale.y=exaggeration;
+  const count=updateProvinceLayer(view,detail,options.modelBlend,exaggeration,distance);
+  if(canvas.dataset.provinceLines!==String(count)) canvas.dataset.provinceLines=String(count);
   view.renderer.render(view.graph,view.camera);
   const point=new T.Vector3();
   const cameraSpace=new T.Vector3();

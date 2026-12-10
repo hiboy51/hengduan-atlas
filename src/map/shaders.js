@@ -3,7 +3,7 @@ const terrainVertex=`
     layout(location=0) in vec3 position;
     layout(location=1) in vec2 gradient;
     layout(location=2) in vec3 coreDelta;
-    uniform float coreMix;
+    uniform float geometryMix;
     uniform mat4 projectionMatrix;
     uniform mat4 modelViewMatrix;
     uniform float exaggeration;
@@ -11,8 +11,8 @@ const terrainVertex=`
     out vec2 grad;
     out float depth;
     void main(){
-      model=position+vec3(0.0,coreDelta.x*coreMix,0.0);
-      grad=gradient+coreDelta.yz*coreMix;
+      model=position+vec3(0.0,coreDelta.x*geometryMix,0.0);
+      grad=gradient+coreDelta.yz*geometryMix;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(model.x,model.y*exaggeration,model.z,1.0);
       depth=gl_Position.w;
     }`;
@@ -40,6 +40,9 @@ const terrainFragment=`
     uniform vec4 surfaceBounds;
     uniform vec4 closeOpticalBounds;
     uniform sampler2D closeOptical;
+    uniform sampler2D stationOptical;
+    uniform vec4 stationOpticalBounds;
+    uniform float hasStationOptical;
     uniform float hasCloseOptical;
     uniform sampler2D coreOptical;
     uniform vec4 coreOpticalBounds;
@@ -66,11 +69,56 @@ const terrainFragment=`
       c=mix(c,face,smoothstep(3.02,5.15,h)*smoothstep(.115,.7,slope)*.76);
       return mix(c,frost,smoothstep(4.80+slope*.30,5.70+slope*.36,h));
     }
+    // Use world-space footprints for every image tier. We never stretch the
+    // edge texels, and we leave the interior of each lens at native detail.
+    float opticalPatchWeight(vec2 point,vec4 bounds,float feather){
+      vec2 halfSize=(bounds.zw-bounds.xy)*.5;
+      vec2 offset=point-(bounds.xy+halfSize);
+      vec2 margin=halfSize-abs(offset);
+      float edge=min(margin.x,margin.y);
+      if(edge<=0.0) return 0.0;
+      float radius=min(halfSize.x,halfSize.y)*.67;
+      vec2 corner=abs(offset)-(halfSize-vec2(radius));
+      float rounded=radius-length(max(corner,0.0))-min(max(corner.x,corner.y),0.0);
+      float n=sin(dot(offset,vec2(.73,.51))/feather*4.7)
+        +.49*sin(dot(offset,vec2(-.43,.89))/feather*8.6);
+      return smoothstep(0.0,feather,rounded+n*feather*.17)*smoothstep(0.0,feather*.38,edge);
+    }
+    float luma(vec3 color){return dot(color,vec3(.2126,.7152,.0722));}
+    float imageryFeather(vec4 bounds,float proportion,float minimum,float maximum){
+      vec2 span=bounds.zw-bounds.xy;
+      return clamp(min(span.x,span.y)*proportion,minimum,maximum);
+    }
+    vec3 opticalLowPass(sampler2D imagery,vec2 uv,vec4 bounds,float span){
+      vec2 resolution=vec2(textureSize(imagery,0))/(bounds.zw-bounds.xy);
+      return textureLod(imagery,uv,max(0.0,log2(span*max(resolution.x,resolution.y)))).rgb;
+    }
+    vec3 blendOpticalPatch(vec3 underlay,inout vec3 coarse,sampler2D imagery,
+                           vec2 point,vec4 bounds,float feather,float amount,inout float coverage){
+      vec2 uv=(point-bounds.xy)/(bounds.zw-bounds.xy);
+      vec2 dx=dFdx(uv),dy=dFdy(uv);
+      float weight=opticalPatchWeight(point,bounds,feather);
+      if(weight==0.0||amount<=0.0) return underlay;
+      float edge=1.0-weight;
+      vec3 detail=textureGrad(imagery,uv,dx*exp2(.85*edge),dy*exp2(.85*edge)).rgb;
+      // In the overlap, match the coarse colour of both co-registered views.
+      // Low-pass correction is gradually removed before the full-detail centre.
+      vec3 low=opticalLowPass(imagery,uv,bounds,clamp(feather*.13,.24,2.8));
+      float correction=(1.0-smoothstep(.43,.98,weight))*.84*coverage;
+      float difference=abs(luma(low)-luma(coarse));
+      vec3 adjusted=detail+clamp(coarse-low,vec3(-.53),vec3(.53))*correction;
+      // Suppress cloud/exposure contours at the patch edge, not at the centre.
+      float splice=mix(weight,pow(weight,1.9),smoothstep(.10,.57,difference)*coverage)*amount;
+      coarse=mix(coarse,low,splice);
+      coverage=mix(coverage,1.0,splice);
+      return mix(underlay,clamp(adjusted,0.0,1.0),splice);
+    }
     void main(){
       if(tint.a>0.0){result=tint;return;}
       if(model.x>clipArea.x&&model.x<clipArea.z&&model.z>clipArea.y&&model.z<clipArea.w) discard;
       vec2 uv=clamp((model.xz-surfaceBounds.xy)/(surfaceBounds.zw-surfaceBounds.xy),.001,.999);
-      if(modelScene>.5){
+      vec3 modelColor=vec3(0.0);
+      if(modelScene>0.0){
         vec2 local=(model.xz-ridgeColorBounds.xy)/(ridgeColorBounds.zw-ridgeColorBounds.xy);
         vec2 edge=min(local,1.0-local);
         float regionalMask=smoothstep(0.0,.057,min(edge.x,edge.y));
@@ -99,8 +147,8 @@ const terrainFragment=`
         float ridgeTint=rangeWeight*(focusTone.a>0.0?.81:.71);
         vec3 color=mix(base,rangeColor,ridgeTint)*(.54+.55*sun+.10*fill);
         color+=sun*vec3(.046,.026,.010)+(1.0-sun)*vec3(.008,.019,.024);
-        result=vec4(color,1.0);
-        return;
+        modelColor=color;
+        if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);
       vec2 coverage=min(model.xz-regionalBounds.xy,regionalBounds.zw-model.xz);
@@ -128,37 +176,34 @@ const terrainFragment=`
       vec3 peripheral=mix(vec3(.13,.23,.28),vec3(.37,.43,.45),smoothstep(.25,5.4,model.y))*(.67+.47*sun);
       if(contextSurface>.5) color=mix(peripheral,color,regionalCoverage);
       if(photoMode>.5&&scanMode<.5){
-        vec2 wideUV=(model.xz-wideOpticalBounds.xy)/(wideOpticalBounds.zw-wideOpticalBounds.xy);
-        vec3 natural=texture(wideOptical,clamp(wideUV,0.0,1.0)).rgb;
-        if(photoMode>1.5){
-          vec2 fineUV=(model.xz-baseOpticalBounds.xy)/(baseOpticalBounds.zw-baseOpticalBounds.xy);
-          vec2 fineEdge=min(model.xz-baseOpticalBounds.xy,baseOpticalBounds.zw-model.xz);
-          float detailWeight=smoothstep(5.0,110.0,min(fineEdge.x,fineEdge.y));
-          vec3 detailPhoto=texture(baseOptical,clamp(fineUV,0.0,1.0)).rgb;
-          natural=mix(natural,detailPhoto,detailWeight);
-        }
-        if(hasCloseOptical>.5){
-          vec2 closeUV=(model.xz-closeOpticalBounds.xy)/(closeOpticalBounds.zw-closeOpticalBounds.xy);
-          vec2 edge=min(closeUV,1.0-closeUV);
-          vec2 span=closeOpticalBounds.zw-closeOpticalBounds.xy;
-          vec2 edgeKm=edge*span;
-          float feather=clamp(min(span.x,span.y)*.18,2.7,6.0);
-          float weight=smoothstep(.1,feather,min(edgeKm.x,edgeKm.y));
-          vec3 localColor=texture(closeOptical,clamp(closeUV,0.0,1.0)).rgb;
-          natural=mix(natural,localColor,weight);
-        }
-        if(coreMix>0.0){
-          vec2 span=coreOpticalBounds.zw-coreOpticalBounds.xy;
-          vec2 coreUV=(model.xz-coreOpticalBounds.xy)/span;
-          vec2 edge=min(coreUV,1.0-coreUV)*span;
-          float weight=smoothstep(0.0,1.15,min(edge.x,edge.y))*coreMix;
-          natural=mix(natural,texture(coreOptical,clamp(coreUV,0.0,1.0)).rgb,weight);
-        }
         vec3 normal=normalize(vec3(-grad.x*min(exaggeration,3.3),1.0,-grad.y*min(exaggeration,3.3)));
         float sun=max(0.0,dot(normal,normalize(vec3(-.77,.49,-.36))));
         float reliefLight=.66+.48*sun;
-        vec3 graded=mix(natural,vec3(dot(natural,vec3(.2126,.7152,.0722))),.09);
-        color=graded*reliefLight+mix(vec3(.013,.025,.032),vec3(.033,.025,.014),sun);
+        vec3 reliefTint=mix(vec3(.013,.025,.032),vec3(.033,.025,.014),sun);
+        // Uncovered geography is still opaque relief, never an extended edge texel.
+        vec3 natural=clamp((color-reliefTint)/reliefLight,0.0,1.0);
+        vec3 coarse=natural;
+        float coverage=0.0;
+        natural=blendOpticalPatch(natural,coarse,wideOptical,model.xz,wideOpticalBounds,
+          imageryFeather(wideOpticalBounds,.08,40.0,150.0),1.0,coverage);
+        if(photoMode>1.5){
+          natural=blendOpticalPatch(natural,coarse,baseOptical,model.xz,baseOpticalBounds,
+            imageryFeather(baseOpticalBounds,.16,55.0,135.0),1.0,coverage);
+        }
+        if(hasStationOptical>0.0){
+          natural=blendOpticalPatch(natural,coarse,stationOptical,model.xz,stationOpticalBounds,
+            imageryFeather(stationOpticalBounds,.29,3.1,12.0),hasStationOptical,coverage);
+        }
+        if(hasCloseOptical>0.0){
+          natural=blendOpticalPatch(natural,coarse,closeOptical,model.xz,closeOpticalBounds,
+            imageryFeather(closeOpticalBounds,.29,3.1,12.0),hasCloseOptical,coverage);
+        }
+        if(coreMix>0.0){
+          natural=blendOpticalPatch(natural,coarse,coreOptical,model.xz,coreOpticalBounds,
+            imageryFeather(coreOpticalBounds,.31,.78,2.55),coreMix,coverage);
+        }
+        vec3 graded=mix(natural,vec3(luma(natural)),.09*coverage);
+        color=graded*reliefLight+reliefTint;
       }
       if(paperEdge>.5&&scanMode<.5&&photoMode<.5){
         float border=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y));
@@ -196,5 +241,5 @@ const terrainFragment=`
       float haze=clamp((depth/distanceHint-.65)*.28,0.0,.38);
       vec3 mist=scanMode>.5?vec3(.29,.46,.49):(photoMode>.5?vec3(.42,.51,.55):vec3(.71,.67,.575));
       color=mix(color,mist,haze*(photoMode>.5?.45:.61));
-      result=vec4(color,1.0);
+      result=vec4(mix(color,modelColor,modelScene),1.0);
     }`;

@@ -437,6 +437,10 @@
   border-radius:50%;background:#f5eedb;box-shadow:0 0 0 2px #142821aa;
 }
 #hengduan-atlas .viewpoint-marker[data-kind="站位"] :is(b,i){background:#f0ce90}
+#hengduan-atlas .viewpoint-graphic.short-sightline line{stroke-width:1.5;stroke-dasharray:2 1}
+#hengduan-atlas .viewpoint-graphic.short-sightline .viewpoint-marker i{
+  width:4px;height:4px;left:-2px;top:-2px;box-shadow:none;border:0;
+}
 #hengduan-atlas .viewpoint-reading{margin:1rem 0;padding:.8rem;border-left:3px solid #8c6b36;background:#faf0da;color:#253027}
 #hengduan-atlas .viewpoint-reading h2{font-size:1rem;margin-bottom:.35em}
 #hengduan-atlas .viewpoint-reading small,#hengduan-atlas .viewpoint-reading a{display:block;margin-top:.45em}
@@ -446,3 +450,66 @@
     position:static;max-width:none;width:100%;padding:0;border:0;background:none;
   }
 }
+
+
+/* Chinese names may wrap between meaningful phrases, not inside an ordinary-sized name. */
+#hengduan-atlas .geographic-token{
+  display:inline-block;max-inline-size:100%;vertical-align:top;
+  word-break:normal;overflow-wrap:anywhere;text-wrap:wrap;text-wrap-style:stable;
+}
+#hengduan-atlas #ha-title:has(.geographic-token){text-wrap:wrap}
+#hengduan-atlas #ha-description{text-wrap:pretty}
+#hengduan-atlas :is(.viewpoint-controls,.saddle-controls){flex-wrap:wrap}
+#hengduan-atlas :is(.viewpoint-controls,.saddle-controls) button{
+  flex:1 0 auto;max-inline-size:100%;white-space:nowrap;
+}
+
+
+/* Distance annotations are secondary to the viewing point and its subject. */
+#hengduan-atlas .sight-distance{
+  position:absolute;inset:0 auto auto 0;pointer-events:none;padding:3px 7px;
+  color:#fff3d7;background:#172b24ee;border:1px solid #b0ad88;border-radius:5px;
+  font-size:clamp(11px,.75rem,15px);font-weight:650;line-height:1.25;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+#hengduan-atlas .viewpoint-reading .sight-distance-reading{margin-top:.45em}
+
+/* Show the whole geographic subject, rather than cropping it to a cover ratio. */
+#hengduan-atlas .panel .landmark-photo{margin:12px 0 15px}
+#hengduan-atlas .panel .landmark-photo img{
+  width:100%;height:auto;max-height:260px;aspect-ratio:auto;object-fit:contain;
+}
+#hengduan-atlas .panel .landmark-photo figcaption{line-height:1.45;overflow-wrap:anywhere}
+#hengduan-atlas .photo-role{color:var(--atlas-action);font-weight:720}
+#hengduan-atlas #ha-media .media-license{color:inherit}
+
+/* Prioritized destinations when one of the Seven Ranges or Six Rivers is active. */
+#hengduan-atlas .scene .geography-index-map-label{
+  display:inline-flex;align-items:center;min-height:26px;padding:4px 7px;
+  background:#1c302bee;border:1px solid var(--context-label-tone,#d6bd86);
+  border-radius:5px;color:#f8edcf;font-size:12px;line-height:1.15;
+  text-decoration:none;pointer-events:auto;text-shadow:none;box-shadow:0 1px 5px #071813b0;
+}
+#hengduan-atlas .scene .geography-index-map-label::before{
+  content:"";width:5px;height:5px;margin-inline-end:5px;
+  border-radius:50%;background:var(--context-label-tone,#d6bd86);
+}
+#hengduan-atlas .scene .geography-index-map-label:is(:hover,:focus-visible){
+  background:#f3e2b7;color:#23352c;outline:2px solid var(--context-label-tone,#d6bd86);outline-offset:1px;
+}
+
+
+/* Public photo references are plain links, never thumbnails or remote frames. */
+#hengduan-atlas .panel .external-photo-references{margin:12px 0 15px;padding-block:9px;border-block:1px solid var(--atlas-line)}
+#hengduan-atlas .panel .external-photo-references h2{margin:0 0 6px;font-size:.9rem}
+#hengduan-atlas .panel .external-photo-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+#hengduan-atlas .panel .external-photo-list a{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;
+  padding:7px 8px;border:1px solid var(--atlas-line);border-radius:6px;color:var(--atlas-action);
+  font-size:.83rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere;
+}
+#hengduan-atlas .panel .external-photo-list a:is(:hover,:focus-visible) span:first-child{
+  text-decoration:underline;text-underline-offset:.16rem;
+}
+#hengduan-atlas .panel .external-photo-list small{grid-column:1;font-size:.72rem;color:var(--atlas-muted)}
+#hengduan-atlas .panel .external-photo-arrow{grid-area:1/2/3/3;padding-inline:1px}

@@ -25,16 +25,41 @@ def expand(path, stack=(), overrides=None):
         result = expand(included, (*stack, path), overrides)
         return result.removesuffix("\n") if match[1] else result
 
+    if path == PHOTO_SCRIPT and not (overrides and path in overrides):
+        return landmark_photo_runtime()
     if overrides and path in overrides:
         return overrides[path]
     return INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
 
 
+PHOTO_MANIFEST = PROJECT / "data/imagery/landmark-photos.json"
+PHOTO_SCRIPT = PROJECT / "data/imagery/landmark-photo-runtime.js"
+
+
+def landmark_photo_runtime(destination=None):
+    photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
+    if destination is not None:
+        (destination / "tiles").mkdir(parents=True, exist_ok=True)
+    for key, info in photos.items():
+        payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
+        if destination is None:
+            info["src"] = "data:image/webp;base64," + b64encode(payload).decode("ascii")
+        else:
+            digest = hashlib.sha256(payload).hexdigest()[:12]
+            filename = f"tiles/photo-{key}-{digest}.webp"
+            (destination / filename).write_bytes(payload)
+            info["src"] = filename
+    return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
+
+
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "dangling-seda.js")
+
+
 def streaming_assets(destination):
     """Keep overview rasters inline and package local layers for on-demand delivery."""
     specifications = (
-        ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js"), "height"),
-        ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js"), "image"),
+        ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js", "travel-group-elevation.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "height"),
+        ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js", "travel-group-satellite.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "image"),
     )
     files, bundles = {}, {}
     light_file = PROJECT / "data/terrain/relief-light.js"
@@ -84,6 +109,7 @@ def streaming_assets(destination):
 
 def streaming_page(destination):
     overrides, locations = streaming_assets(destination)
+    overrides[PHOTO_SCRIPT] = landmark_photo_runtime(destination)
     vendor = PROJECT / "vendor/three-runtime.js"
     app = PROJECT / "src/atlas.js"
     executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
@@ -93,8 +119,13 @@ def streaming_page(destination):
 
     place_index = json.loads((PROJECT / "data/terrain/closeup-index.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
     targets = {place: locations[tile] for place, tile in place_index.items()}
-    group_tiles = {"yala": locations["close-yala"], "gongga": locations["close-gongga-group"],
-                   "siguniang": locations["close-siguniang"], "yading": locations["close-yading"]}
+    observations = json.loads((PROJECT / "content/viewpoint-relations.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
+    targets.update({place: locations[view["area"]] for place, view in observations.items()})
+    group_areas = {"yala": "close-yala", "gongga": "close-gongga-group",
+                  "siguniang": "close-siguniang", "yading": "close-yading"}
+    travel_groups = json.loads((PROJECT / "content/travel-groups.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
+    group_areas.update({key: group["area"] for key, group in travel_groups.items()})
+    group_tiles = {key: locations[area] for key, area in group_areas.items()}
     startup = ((PROJECT / "src/startup-network.js").read_text()
                .replace("ATLAS_CLOSEUP_LINKS", json.dumps(targets, separators=(",", ":")))
                .replace("ATLAS_GROUP_LINKS", json.dumps(group_tiles, separators=(",", ":"))))
@@ -127,7 +158,7 @@ def main():
     args = parser.parse_args()
     output = args.output or (PROJECT / "dist/web/index.html" if args.streaming else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
-    result = streaming_page(output.parent) if args.streaming else expand(ENTRY)
+    result = streaming_page(output.parent) if args.streaming else expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()})
     output.write_bytes(result.encode("utf-8"))
     print(output)
 

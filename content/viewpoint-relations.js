@@ -1,12 +1,157 @@
 const viewpointRelations={
-  "yunrao-yala":{
-    "label":"云绕雅拉","target":"yala",
-    "explanation":"从雅拉雪山西侧看主峰。先辨认观景位置与山峰，再切回观景点看附近山脊。",
-    "source":"https://cbgc.scol.com.cn/news/6524208"
+  "juli-platform":{"label":"居里寺垭口观景平台","target":"gongga","subject":"贡嘎主峰","explanation":"从平台沿东南方向望向贡嘎主峰。站位附近的河谷和远处贡嘎属于不同卫星图幅，这里只显示方向和实地位置。","source":"https://sichuan.scol.com.cn/ggxw/202411/82842512.html","area":"close-gongga-group","stationArea":"close-xindu-group","angle":27,"center":0.62,"regional":true},
+  "yunrao-yala": {
+    "label": "云绕雅拉",
+    "target": "yala",
+    "explanation": "观景台在雅拉主峰西侧。向东望，主峰从山前支脊之后升起。",
+    "source": "https://cbgc.scol.com.cn/news/6524208",
+    "area": "close-yala",
+    "angle": 26,
+    "center": 0.7,
+    "maxZoom": 166
   },
-  "balang-shengdu":{
-    "label":"八郎生都","target":"yala",
-    "explanation":"从较远的山梁看同一座雅拉雪山。对比云绕雅拉，可以看到草坡如何过渡到雪山山体。",
-    "source":"https://m.12371.gov.cn/content/2025-10/22/content_500927.html"
+  "balang-shengdu": {
+    "label": "八郎生都",
+    "target": "yala",
+    "explanation": "观景台在雅拉雪山西南，隔着起伏的草甸和河谷望向同一座主峰。",
+    "source": "https://m.12371.gov.cn/content/2025-10/22/content_500927.html",
+    "area": "close-yala",
+    "angle": 26,
+    "center": 0.73
+  },
+  "yaha-pass": {
+    "label": "雅哈垭口",
+    "area": "close-gongga-group",
+    "explanation": "从贡嘎主峰的西北面望过去，主峰与相邻雪峰在同一条高山脊上。",
+    "source": "https://cbgc.scol.com.cn/news/5431645",
+    "target": "gongga",
+    "subject": "贡嘎主峰",
+    "angle": 27
+  },
+  "zimei-pass": {
+    "label": "子梅垭口",
+    "area": "close-gongga-group",
+    "explanation": "从垭口往东北是贡嘎主峰，雪山与垭口之间隔着一段深谷。",
+    "source": "https://cbgc.scol.com.cn/news/5431645",
+    "target": "gongga",
+    "subject": "贡嘎主峰",
+    "angle": 27
+  },
+  "feilai": {
+    "label": "飞来寺",
+    "area": "close-meili",
+    "explanation": "从澜沧江谷东侧往西看，卡瓦格博和梅里雪山的山脊在江谷对面。",
+    "source": "https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202306/20230621_201720.html",
+    "target": "kawagebo",
+    "angle": 26
+  },
+  "maobiliang": {
+    "label": "猫鼻梁",
+    "area": "close-siguniang",
+    "explanation": "从猫鼻梁隔谷往北偏东望四姑娘山，四个峰顶沿着山脊排开。",
+    "source": "https://www.amosa.com.cn/m/article?id=57972&mid=63882",
+    "target": "siguniang",
+    "subject": "幺妹峰",
+    "center": 0.78,
+    "angle": 26,
+    "regional": true
+  },
+  "nuorilang-lookout": {
+    "label": "瀑布观景台",
+    "area": "close-jiuzhai",
+    "explanation": "观景台与诺日朗瀑布在谷地两侧，隔谷可见瀑布横跨谷坡。",
+    "source": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6117-2017-11-28-02",
+    "target": "nuorilang",
+    "zoom": 220,
+    "core": "core-nuorilang",
+    "angle": 40,
+    "sideOffset": 48
+  },
+  "bing": {
+    "label": "怒江第一湾观景台",
+    "area": "close-bing",
+    "explanation": "从高处看怒江绕过山脚。这里用稍高的角度，让河湾的两段水道都能入画。",
+    "source": "https://www.ynxc.gov.cn/html/2026/ggzslm_0805/3036451.html",
+    "point": [
+      98.63527,
+      28.00445
+    ],
+    "subject": "怒江第一湾",
+    "angle": 55,
+    "sideOffset": 25,
+    "zoom": 174,
+    "core": "core-bing",
+    "center": 0.8
+  },
+  "yangtze-first-bend": {
+    "label": "石鼓观景台",
+    "area": "close-shigu",
+    "explanation": "金沙江在石鼓绕着山体转向，河岸较平缓的阶地上分布着村镇。",
+    "source": "https://www.xgllhtx.cn/",
+    "point": [
+      99.97402,
+      26.8863
+    ],
+    "subject": "金沙江大弯",
+    "angle": 43,
+    "zoom": 55
+  },
+  "yuzixi": {
+    "label": "鱼子西",
+    "area": "close-yala",
+    "explanation": "从鱼子西向北望雅拉雪山，近处是新都桥北面的草地与山脊。",
+    "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
+    "target": "yala",
+    "subject": "雅拉雪山",
+    "angle": 26,
+    "center": 0.78,
+    "regional": true
+  },
+  "ge-di-la-mu": {
+    "label": "格底拉姆",
+    "area": "close-yala",
+    "explanation": "格底拉姆和鱼子西相邻，从这处高地往东北可望雅拉雪山。",
+    "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
+    "target": "yala",
+    "subject": "雅拉雪山",
+    "angle": 26,
+    "center": 0.77,
+    "regional": true
+  },
+  "minor-rock": {
+    "label": "黑石城",
+    "area": "close-gongga-group",
+    "explanation": "黑石城与贡嘎隔着一片起伏山地。从观景台往东南，远处的高峰是贡嘎主峰。",
+    "source": "https://www.sina.cn/news/detail/4525213976561792.html",
+    "target": "gongga",
+    "subject": "贡嘎主峰",
+    "angle": 26,
+    "center": 0.78,
+    "regional": true
+  },
+  "zheduo-lookout": {
+    "label": "折多山观雪台",
+    "area": "close-zheduo",
+    "explanation": "沿着垭口往北看，山脊从公路越岭的低处抬向北侧山肩。",
+    "source": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+    "point": [
+      101.806215,
+      30.081283
+    ],
+    "subject": "北侧山肩",
+    "angle": 30,
+    "zoom": 155
+  },
+  "lijiang-black-dragon": {
+    "label": "丽江黑龙潭",
+    "area": "close-yulong-group",
+    "stationArea": "close-lijiang",
+    "explanation": "黑龙潭在丽江古城以北，从潭边向北望，玉龙雪山在远处。",
+    "source": "https://www.ynxc.gov.cn/html/2026/jjlb_1015/3038305.html",
+    "target": "yulong",
+    "subject": "玉龙雪山",
+    "angle": 26,
+    "center": 0.78,
+    "regional": true
   }
 };
