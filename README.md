@@ -13,13 +13,19 @@ python3 scripts/check.py
 
 用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。离线页面约 67 MiB，比三处高清样板版本增加约 20 MiB。页面内嵌全部地形和影像，打开后按当前地标解码近景。
 
-部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版首屏约 10.6 MiB，卫星底图、地标近景和高清核心区按视距分开加载。单文件离线版不需要额外的瓦片目录。
+部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版先显示来自真实高程数据的轻量总览预览，地图运行时单独下载。非首屏地形和光照、卫星底图、地标近景和高清核心区按需加载；直接打开地标链接会优先请求对应近景。单文件离线版不需要额外的瓦片目录。
 
 ## 自动发布
 
-推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
+推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
 
 花生壳 Drop 使用同一次构建的 ZIP。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
+
+## 首屏测量
+
+启用 Playwright 和 Chromium 后，运行 `node scripts/measure-startup.cjs <网页版地址> 3`。脚本以无缓存移动视口重复测量地图首次可见、可拖动以及雅拉卫星近景到位时间，并验证触摸拖动能旋转。默认模拟 8 Mb/s、80 ms，适合在同一台主机上做前后对照，不代表真实手机或运营商测速。
+
+桌面端保留左键旋转、右键平移。从地图画布发起的右键按下和鼠标事件不会冒泡到页面外层，以减少与手势扩展的冲突。使用捕获阶段或浏览器级监听的扩展仍可能收到手势；如扩展支持站点排除规则，可把图集站点加入排除列表。
 
 ## 项目结构
 

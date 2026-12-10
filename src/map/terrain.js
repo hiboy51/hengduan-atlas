@@ -7,11 +7,17 @@ const latitudeScale=111.32;
 const longitudeScale=111.32*Math.cos(29.1*Math.PI/180);
 const world=(lon,lat)=>[(lon-100.5)*longitudeScale,(29.1-lat)*latitudeScale];
 const coords=(x,z)=>[100.5+x/longitudeScale,29.1-z/latitudeScale];
+function decodeLayerBytes(encoded){
+  if(Uint8Array.fromBase64) return Uint8Array.fromBase64(encoded);
+  const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<bytes.length;i++) bytes[i]=binary.charCodeAt(i);
+  return bytes;
+}
 function getArea(id){
   if(!areaCache.has(id)){
     const spec=demSource[id];
-    if(!spec) return getArea('regional');
-    const bytes=Uint8Array.from(atob(spec.height),byte=>byte.charCodeAt(0));
+    if(!spec||!terrainLayerReady(id)) return getArea('regional');
+    const bytes=decodeLayerBytes(spec.height);
     const sample=new Int16Array(spec.w*spec.h);
     const view=new DataView(bytes.buffer);
     for(let index=0;index<sample.length;index++) sample[index]=view.getInt16(index*2,true);
@@ -34,7 +40,7 @@ function getOverviewContext(){
   const north=axisZ.findIndex(z=>z>=region.z0-.00003);
   for(let col=0;col<region.w;col++) axisX[west+col]=region.x0+col*region.dx;
   for(let row=0;row<region.h;row++) axisZ[north+row]=region.z0+row*region.dz;
-  const bytes=Uint8Array.from(atob(overviewContextData.height),byte=>byte.charCodeAt(0));
+  const bytes=decodeLayerBytes(overviewContextData.height);
   const data=new DataView(bytes.buffer);
   const sample=Float32Array.from({length:axisX.length*axisZ.length},
     (_,i)=>Math.max(0,data.getInt16(i*2,true))*.001);
@@ -78,8 +84,9 @@ function activeArea(options,zoom,pose,previous){
   }
   if(zoom<10.25) return region;
   if(options.area&&options.area!=='regional'){
-    const preferred=getArea(options.area);
-    if(inArea(preferred,x,z)) return preferred;
+    const bounds=demSource[options.area]?.bounds;
+    const [lon,lat]=coords(x,z);
+    if(bounds&&lon>=bounds[0]&&lon<=bounds[2]&&lat>=bounds[1]&&lat<=bounds[3]) return getArea(options.area);
   }
   const [longitude,latitude]=coords(x,z);
   for(const name of Object.keys(demSource)){
@@ -213,6 +220,16 @@ function createRenderer(canvas){
   const viewCamera=new T.PerspectiveCamera(.7*180/Math.PI,1,.03,3400);
   viewCamera.position.set(0,790,580);
   const orbit=new T.OrbitControls(viewCamera,canvas);
+  // Keep native OrbitControls mappings. Stop right-drag start and compatibility
+  // mouse events at the canvas, not globally. Leave pointermove/up alone:
+  // OrbitControls handles them on document after capturing the pointer.
+  const keepRightGestureOnMap=event=>{
+    const right=event.type==='mousemove'?Boolean(event.buttons&2):event.button===2;
+    if(right&&(!event.pointerType||event.pointerType==='mouse')) event.stopPropagation();
+  };
+  for(const type of ['pointerdown','mousedown','mousemove','mouseup','contextmenu','auxclick']){
+    canvas.addEventListener(type,keepRightGestureOnMap);
+  }
   orbit.minPolarAngle=Math.PI/2-85*Math.PI/180;
   orbit.maxPolarAngle=Math.PI/2-12*Math.PI/180;
   orbit.rotateSpeed=.64;
@@ -258,6 +275,33 @@ function createRenderer(canvas){
   canvas.dataset.engine='three.js r'+T.REVISION;
   return view;
 }
+function makeReliefLight(area){
+  let light=null;
+  if(reliefLight[area.id]){
+    const shadowBytes=decodeLayerBytes(reliefLight[area.id]);
+    const lightData=new Uint8Array(area.w*area.h*4);
+    for(let i=0,j=0;i<lightData.length;i+=4,j+=3){
+      lightData[i]=shadowBytes[j];
+      lightData[i+1]=shadowBytes[j+1];
+      lightData[i+2]=shadowBytes[j+2];
+      lightData[i+3]=255;
+    }
+    light=new T.DataTexture(lightData,area.w,area.h,T.RGBAFormat);
+    light.minFilter=T.LinearFilter;
+    light.magFilter=T.LinearFilter;
+    light.needsUpdate=true;
+  }
+  return light;
+}
+function getBaseTerrainTextures(view){
+  if(view.baseTerrainTextures) return view.baseTerrainTextures;
+  const {height:encoded,w:width,h:height}=overviewReliefData;
+  const overviewRelief=new T.DataTexture(decodeLayerBytes(encoded),width,height,T.RGBAFormat);
+  overviewRelief.minFilter=T.LinearFilter;
+  overviewRelief.magFilter=T.LinearFilter;
+  overviewRelief.needsUpdate=true;
+  return view.baseTerrainTextures={light:makeReliefLight(region),overviewRelief};
+}
 function getMesh(view,area){
   if(view.terrain.has(area.id)) return view.terrain.get(area.id);
   const {w,h,axisX,axisZ,sample}=area;
@@ -266,31 +310,35 @@ function getMesh(view,area){
   const surface=(x,z)=>parent?triangleHeight(parent,x,z):meshHeight(area,x,z);
   const vertices=new Float32Array(w*h*5);
   for(let row=0;row<h;row++) for(let col=0;col<w;col++){
-    const offset=row*w+col;
+    const offset=row*w+col,v=offset*5;
     if(axisX){
       const left=Math.max(0,col-1),right=Math.min(w-1,col+1);
       const north=Math.max(0,row-1),south=Math.min(h-1,row+1);
       const gx=(sample[row*w+right]-sample[row*w+left])/(axisX[right]-axisX[left]);
       const gz=(sample[south*w+col]-sample[north*w+col])/(axisZ[south]-axisZ[north]);
-      vertices.set([axisX[col],sample[offset],axisZ[row],gx,gz],offset*5);
+      vertices[v]=axisX[col]; vertices[v+1]=sample[offset]; vertices[v+2]=axisZ[row];
+      vertices[v+3]=gx; vertices[v+4]=gz;
     }else{
       const x=area.x0+col*area.dx,z=area.z0+row*area.dz;
       const y=surface(x,z)*.001;
       const dx=(surface(x+area.dx,z)-surface(x-area.dx,z))*.0005/area.dx;
       const dz=(surface(x,z+area.dz)-surface(x,z-area.dz))*.0005/area.dz;
-      vertices.set([x,y,z,dx,dz],offset*5);
+      vertices[v]=x; vertices[v+1]=y; vertices[v+2]=z;
+      vertices[v+3]=dx; vertices[v+4]=dz;
       if(parent){
         const delta=coreHeightDelta(area,parent,x,z)*.001;
         const deltaX=(coreHeightDelta(area,parent,x+area.dx,z)-coreHeightDelta(area,parent,x-area.dx,z))*.0005/area.dx;
         const deltaZ=(coreHeightDelta(area,parent,x,z+area.dz)-coreHeightDelta(area,parent,x,z-area.dz))*.0005/area.dz;
-        coreDeltas.set([delta,deltaX,deltaZ],offset*3);
+        const d=offset*3;
+        coreDeltas[d]=delta; coreDeltas[d+1]=deltaX; coreDeltas[d+2]=deltaZ;
       }
     }
   }
   const indices=new Uint32Array((w-1)*(h-1)*6);
   for(let row=0,i=0;row<h-1;row++) for(let col=0;col<w-1;col++){
     const a=row*w+col,b=a+1,c=a+w,d=c+1;
-    indices.set([a,c,b,b,c,d],i);i+=6;
+    indices[i++]=a; indices[i++]=c; indices[i++]=b;
+    indices[i++]=b; indices[i++]=c; indices[i++]=d;
   }
   const buffer=new T.InterleavedBuffer(vertices,5);
   const geometry=new T.BufferGeometry();
@@ -298,36 +346,12 @@ function getMesh(view,area){
   geometry.setAttribute('gradient',new T.InterleavedBufferAttribute(buffer,2,3));
   geometry.setIndex(new T.BufferAttribute(indices,1));
   if(coreDeltas) geometry.setAttribute('coreDelta',new T.BufferAttribute(coreDeltas,3));
-  let light=null;
-  if(reliefLight[area.id]){
-    const shadowBytes=atob(reliefLight[area.id]);
-    const lightData=new Uint8Array(w*h*4);
-    for(let i=0,j=0;i<lightData.length;i+=4,j+=3){
-      lightData[i]=shadowBytes.charCodeAt(j);
-      lightData[i+1]=shadowBytes.charCodeAt(j+1);
-      lightData[i+2]=shadowBytes.charCodeAt(j+2);
-      lightData[i+3]=255;
-    }
-    light=new T.DataTexture(lightData,w,h,T.RGBAFormat);
-    light.minFilter=T.LinearFilter;
-    light.magFilter=T.LinearFilter;
-    light.needsUpdate=true;
-  }
   const material=terrainMaterial({polygonOffset:area!==region,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
   const mesh=new T.Mesh(geometry,material);
   mesh.frustumCulled=false;
   mesh.visible=false;
   view.ground.add(mesh);
-  let overviewRelief=null;
-  if(area===region){
-    const {height:encoded,w:width,h:height}=overviewReliefData;
-    const bytes=Uint8Array.from(atob(encoded),byte=>byte.charCodeAt(0));
-    overviewRelief=new T.DataTexture(bytes,width,height,T.RGBAFormat);
-    overviewRelief.minFilter=T.LinearFilter;
-    overviewRelief.magFilter=T.LinearFilter;
-    overviewRelief.needsUpdate=true;
-  }
-  const tile={mesh,material,light,overviewRelief};
+  const tile={mesh,material,light:makeReliefLight(area)};
   view.terrain.set(area.id,tile);
   if(isLocalTile(area.id)){
     const localIds=[...view.terrain.keys()].filter(isLocalTile);
@@ -391,10 +415,14 @@ const pendingSceneLayers=new Map();
 function requestSceneLayer(bundle,install){
   if(pendingSceneLayers.has(bundle)) return;
   pendingSceneLayers.set(bundle,'loading');
-  fetch(bundle).then(response=>{
+  const download=()=>fetch(bundle).then(response=>{
     if(!response.ok) throw new Error('Map layer '+response.status);
     return response.json();
-  }).then(payload=>{
+  });
+  const early=window.atlasInitialLayer;
+  if(early?.bundle===bundle) delete window.atlasInitialLayer;
+  const response=early?.bundle===bundle?early.response.then(payload=>payload??download()):download();
+  response.then(payload=>{
     install(payload);
     pendingSceneLayers.delete(bundle);
     queueRender();
@@ -412,10 +440,11 @@ window.addEventListener('online',()=>{
 function terrainLayerReady(id){
   const asset=demSource[id];
   if(asset?.height) return true;
-  if(asset?.bundle) requestSceneLayer(asset.bundle,({height,image})=>{
-    if(typeof height!=='string'||typeof image!=='string') throw new Error('Incomplete terrain bundle');
+  if(asset?.bundle) requestSceneLayer(asset.bundle,({height,image,light})=>{
+    if(typeof height!=='string'||typeof (isLocalTile(id)?image:light)!=='string') throw new Error('Incomplete terrain bundle');
     asset.height=height;
-    satelliteData[id].image=image;
+    if(isLocalTile(id)) satelliteData[id].image=image;
+    else reliefLight[id]=light;
   });
   return false;
 }
@@ -450,7 +479,7 @@ function overviewVectorHeight(area,x,z){
 }
 
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance){
-  const rootTile=getMesh(view,region);
+  const rootTile=getBaseTerrainTextures(view);
   const showPhoto=options.satellite&&!options.scan;
   const context=getOverviewContext();
   const closeAsset=satelliteData[detail.id];

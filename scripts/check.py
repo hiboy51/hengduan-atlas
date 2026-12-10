@@ -87,14 +87,19 @@ def check_data():
           f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")
 
 
-def check_page(page):
-    assert re.search(r'<script\b[^>]*\bsrc\s*=', page, re.I) is None, "The atlas must open offline."
-    assert 'globalThis.Hengduan3D' in page and 'id="ha-scene"' in page
-    assert not re.search(r"/\* @include(?:-line)? ", page), "An include marker was not expanded."
+def check_page(page, runtime=None):
+    scripts = re.findall(r'<script\b[^>]*\bsrc\s*=\s*"([^"]+)"', page, re.I)
+    assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
+    assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
+    assert 'id="ha-scene"' in page
+    assert not re.search(r"/\* @include(?:-line)? ", page + (runtime or "")), "An include marker was not expanded."
     node = shutil.which("node")
     if node:
+        sources = re.findall(r"<script>(.*?)</script>", page, re.S)
+        if runtime is not None:
+            sources.append(runtime)
         with tempfile.TemporaryDirectory() as directory:
-            for i, script in enumerate(re.findall(r"<script>(.*?)</script>", page, re.S)):
+            for i, script in enumerate(sources):
                 target = Path(directory) / f"atlas-{i}.js"
                 target.write_text(script, encoding="utf-8")
                 subprocess.run([node, "--check", target], check=True)
@@ -103,10 +108,17 @@ def check_page(page):
         print("Skipped JavaScript syntax validation because Node.js is unavailable.")
 
 
-
 def check_streaming_build(index):
     page = index.read_text(encoding="utf-8")
-    check_page(page)
+    assert index.stat().st_size <= 200 * 1024, "The initial HTML shell exceeds 200 KiB."
+    assert 'class="atlas-startup-image"' in page, "Missing inline startup map preview."
+    entry = re.search(r'<script defer src="(tiles/atlas-([0-9a-f]{12})\.js)"></script>', page)
+    assert entry, "Missing hashed, relative runtime URL."
+    runtime = (index.parent / entry[1]).read_bytes()
+    assert hashlib.sha256(runtime).hexdigest().startswith(entry[2]), "Runtime digest mismatch."
+    assert runtime and len(runtime) + index.stat().st_size <= 5 * 1024 * 1024, "Overview startup exceeds 5 MiB."
+    check_page(page, runtime.decode("utf-8"))
+    page += runtime.decode("utf-8")
     bundles = set(re.findall(r'"bundle"\s*:\s*"([^"]+)"', page))
     assert bundles, "The web build must reference on-demand tiles."
     for bundle in sorted(bundles):
@@ -115,7 +127,12 @@ def check_streaming_build(index):
         payload = (index.parent / bundle).read_bytes()
         assert hashlib.sha256(payload).hexdigest().startswith(name[2]), f"Tile digest mismatch: {bundle}"
         layers = json.loads(payload)
-        expected = {"image", "height"} if name[1].startswith(("core-", "close-")) else {"image"}
+        if name[1].startswith(("core-", "close-")):
+            expected = {"image", "height"}
+        elif name[1] in {"overview-context", "regional"}:
+            expected = {"image"}
+        else:
+            expected = {"height", "light"}
         assert set(layers) == expected, f"Wrong layer fields: {bundle}"
         assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
     print(f"Web HTML and {len(bundles)} referenced tiles validated.")

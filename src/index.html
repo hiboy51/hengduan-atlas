@@ -16,9 +16,11 @@
 <div class="map-fullscreen-rescue"></div>
 <main id="ha-map-view" data-mobile-view="map">
 <div class="atlas-startup">
+  <!-- @web-atlas-preview -->
   <p class="atlas-loading-status" role="status">正在准备地图…</p>
   <noscript><style>#hengduan-atlas .atlas-loading-status{display:none}</style><p>此地图需要启用 JavaScript。</p></noscript>
 </div>
+<script>/* @include-line src/preview-startup.js */</script>
 <div class="atlas" inert>
 <nav class="rail" aria-label="地图导览章节">
   <button type="button" data-story="overview" aria-pressed="true">山系总览</button>

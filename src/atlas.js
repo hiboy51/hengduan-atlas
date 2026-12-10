@@ -1482,7 +1482,7 @@ function renderLookupPreview(){
           flight.departure=departure;
           flight.onArrival=()=>fly(values,true,angle,local?650:1060,true);
         }
-      }else fly(values,true,angle,1100,true);
+      }else fly(values,!root.hasAttribute('data-atlas-loading'),angle,1100,true);
     }
     updatePlaceLocator();
     scheduleNavigationSnapshot();
@@ -1827,6 +1827,15 @@ function renderLookupPreview(){
     for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
   }
+  let mapStartupMeasured=false;
+  function markMapStartup(){
+    if(mapStartupMeasured||!canvas.dataset.mode) return;
+    mapStartupMeasured=true;
+    if(canvas.dataset.mode==='webgl') performance.mark('atlas-map-interactive');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!performance.getEntriesByName('atlas-map-visible','mark').length) performance.mark('atlas-map-visible');
+    }));
+  }
   let labelSettleTimer;
   function holdMapLabels(){
     clearTimeout(labelSettleTimer);
@@ -1866,6 +1875,7 @@ function renderLookupPreview(){
       if(flight||controlsMoved) holdMapLabels();
       draw(moveCamera,labelSettleTimer!==undefined);
       finishAtlasStartup();
+      if(!scene.inert) markMapStartup();
       frame=undefined;
       if(flight||controlsMoved) queueRender();
       if(moveCamera||controlsMoved) scheduleNavigationSnapshot();

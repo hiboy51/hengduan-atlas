@@ -1,6 +1,7 @@
 """Build the offline atlas from the HTML, data, CSS, and JavaScript sources."""
 
 import argparse
+from base64 import b64encode
 import hashlib
 import json
 import re
@@ -36,6 +37,9 @@ def streaming_assets(destination):
         ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js"), "image"),
     )
     files, bundles = {}, {}
+    light_file = PROJECT / "data/terrain/relief-light.js"
+    light_declaration, light_source = light_file.read_text(encoding="utf-8").split("=", maxsplit=1)
+    light = json.loads(light_source.strip().removesuffix(";"))
     for directory, filenames, field in specifications:
         for filename in filenames:
             path = PROJECT / directory / filename
@@ -45,12 +49,19 @@ def streaming_assets(destination):
             for name, entry in entries.items():
                 if name.startswith(("close-", "core-")) or (field == "image" and name in {"overview-context", "regional"}):
                     bundles.setdefault(name, {})[field] = entry.pop(field)
+                elif field == "height" and name in light and name != "regional":
+                    bundles[name] = {"height": entry.pop("height"), "light": light.pop(name)}
 
     assets = destination / "tiles"
     assets.mkdir(parents=True, exist_ok=True)
     locations = {}
     for name, fields in bundles.items():
-        required = {"image"} if name in {"overview-context", "regional"} else {"height", "image"}
+        if name in {"overview-context", "regional"}:
+            required = {"image"}
+        elif name.startswith(("close-", "core-")):
+            required = {"height", "image"}
+        else:
+            required = {"height", "light"}
         if set(fields) != required:
             raise ValueError(f"Incomplete streaming bundle: {name}")
         payload = json.dumps(fields, separators=(",", ":")).encode()
@@ -59,14 +70,50 @@ def streaming_assets(destination):
         (assets / filename).write_bytes(payload)
         locations[name] = "tiles/" + filename
 
-    overrides = {}
+    overrides = {
+        light_file: light_declaration + "=" + json.dumps(light, separators=(",", ":")) + ";\n"
+    }
     for path, (declaration, entries) in files.items():
         for name, entry in entries.items():
             photo_basemap = name in {"overview-context", "regional"}
             if name in locations and (path.parent.name == "imagery") == photo_basemap:
                 entry["bundle"] = locations[name]
         overrides[path] = declaration + "=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";\n"
-    return overrides
+    return overrides, locations
+
+
+def streaming_page(destination):
+    overrides, locations = streaming_assets(destination)
+    vendor = PROJECT / "vendor/three-runtime.js"
+    app = PROJECT / "src/atlas.js"
+    executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
+    digest = hashlib.sha256(executable).hexdigest()[:12]
+    filename = f"atlas-{digest}.js"
+    (destination / "tiles" / filename).write_bytes(executable)
+
+    place_index = json.loads((PROJECT / "data/terrain/closeup-index.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
+    targets = {place: locations[tile] for place, tile in place_index.items()}
+    startup = (PROJECT / "src/startup-network.js").read_text().replace("ATLAS_CLOSEUP_LINKS", json.dumps(targets, separators=(",", ":")))
+    startup = "<script>" + startup + "</script>"
+    # This first request is independent of the parser and starts only on valid close-up links.
+    overrides[vendor] = "__ATLAS_WEB_VENDOR__"
+    overrides[app] = "__ATLAS_WEB_APP__"
+    page = expand(ENTRY, overrides=overrides)
+    pair = r"<script>__ATLAS_WEB_VENDOR__</script>\s*<script>__ATLAS_WEB_APP__</script>"
+    page, substitutions = re.subn(pair, f'<script defer src="tiles/{filename}"></script>', page)
+    if substitutions != 1:
+        raise ValueError("Cannot locate the atlas entry scripts")
+    # The HTML shell and interactive runtime start downloading in parallel.
+    preload = f'<link rel="preload" as="script" href="tiles/{filename}">'
+    page = page.replace("</title></head>", "</title>" + preload + startup + "</head>", 1)
+    preview = PROJECT / "src/preview-overview.webp"
+    marker = "<!-- @web-atlas-preview -->"
+    if marker not in page:
+        raise ValueError("Cannot locate the atlas startup preview")
+    encoded = b64encode(preview.read_bytes()).decode("ascii")
+    page = page.replace(marker, '<img class="atlas-startup-image" alt="横断山脉地形总览预览" '
+                        f'width="440" height="440" src="data:image/webp;base64,{encoded}">')
+    return page
 
 
 def main():
@@ -76,8 +123,7 @@ def main():
     args = parser.parse_args()
     output = args.output or (PROJECT / "dist/web/index.html" if args.streaming else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
-    overrides = streaming_assets(output.parent) if args.streaming else None
-    result = expand(ENTRY, overrides=overrides)
+    result = streaming_page(output.parent) if args.streaming else expand(ENTRY)
     output.write_bytes(result.encode("utf-8"))
     print(output)
 

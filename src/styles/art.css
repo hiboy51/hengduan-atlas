@@ -400,3 +400,13 @@
   background:radial-gradient(ellipse at 40% 30%,#304437,#14251f 85%);
   color:var(--map-text);text-align:center;font-size:1rem;
 }
+#hengduan-atlas .atlas-startup-image{
+  position:absolute;inset:0;margin:auto;width:min(96%,75svh,780px);height:auto;
+  aspect-ratio:1;object-fit:contain;opacity:.92;pointer-events:none;
+  mask-image:radial-gradient(ellipse closest-side,#000 72%,transparent 100%);
+}
+#hengduan-atlas .atlas-startup:has(.atlas-startup-image) .atlas-loading-status{
+  position:relative;align-self:end;padding:7px 11px;border:1px solid #709183;
+  border-radius:8px;background:#142821;color:#f7ead1;
+  inset-block-end:max(10px,env(safe-area-inset-bottom));
+}

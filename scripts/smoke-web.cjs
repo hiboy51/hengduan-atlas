@@ -168,27 +168,36 @@ async function checkStartup(browser) {
     const mobile = viewport.width < 760;
     const page = await browser.newPage({viewport, hasTouch: mobile, isMobile: mobile, reducedMotion: 'reduce'});
     try {
-      // Load the real HTML and CSS first, but hold back application initialization.
-      await page.route(base.href, async route => {
-        const response = await route.fetch();
-        const body = await response.text();
-        assert.ok(body.includes('<script>\n(() => {'));
-        await route.fulfill({response, body: body.replace('<script>\n(() => {', '<script id="deferred-atlas" type="text/plain">\n(() => {')});
+      // Hold the deferred runtime while the real HTML, preview, and direct-link preload run.
+      let releaseRuntime;
+      const runtimeGate = new Promise(resolve => { releaseRuntime = resolve; });
+      const requests = [];
+      page.on('request', request => requests.push(new URL(request.url()).pathname));
+      await page.route(/\/tiles\/atlas-[0-9a-f]{12}\.js$/, async route => {
+        await runtimeGate;
+        await route.continue();
       });
-      await page.goto(new URL(mobile ? '#place=yala' : '#story=overview', base).href);
-      if (mobile) await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
-      await page.getByRole('status').filter({hasText: '正在准备地图'}).waitFor();
-      assert.deepEqual(await page.evaluate(() => {
-        const root = document.querySelector('#hengduan-atlas'), atlas = root.querySelector('.atlas');
-        return [root.dataset.view, atlas.inert, getComputedStyle(atlas).opacity,
-          root.querySelector('.modes').inert, document.documentElement.scrollWidth === innerWidth];
-      }), ['story', true, '0', true, true]);
-      const before = await page.locator('#hengduan-atlas').boundingBox();
-      await page.evaluate(() => {
-        const script = document.createElement('script');
-        script.textContent = document.querySelector('#deferred-atlas').textContent;
-        document.body.append(script);
-      });
+      const yalaRequests = () => requests.filter(path => path.includes('/tiles/close-yala-')).length;
+      let before;
+      try {
+        await page.goto(new URL(mobile ? '#place=yala' : '#story=overview', base).href, {waitUntil: 'commit'});
+        if (mobile) await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
+        await page.locator('.atlas-startup-image').waitFor();
+        await page.waitForFunction(() => performance.getEntriesByName('atlas-map-visible', 'mark').length);
+        if (mobile) {
+          await page.waitForFunction(() => performance.getEntriesByType('resource').some(
+            entry => new URL(entry.name).pathname.includes('/tiles/close-yala-')));
+          assert.equal(yalaRequests(), 1, 'Landmark request should start before the deferred runtime');
+        }
+        assert.deepEqual(await page.evaluate(() => {
+          const root = document.querySelector('#hengduan-atlas'), atlas = root.querySelector('.atlas');
+          return [root.dataset.view, atlas.inert, getComputedStyle(atlas).opacity,
+            root.querySelector('.modes').inert, document.documentElement.scrollWidth === innerWidth];
+        }), ['story', true, '0', true, true]);
+        before = await page.locator('#hengduan-atlas').boundingBox();
+      } finally {
+        releaseRuntime();
+      }
       await page.waitForFunction(() => !document.querySelector('#hengduan-atlas').hasAttribute('data-atlas-loading'));
       assert.equal(await page.locator('.atlas').evaluate(node => node.inert), false);
       assert.equal(await page.locator('.atlas-startup').isVisible(), false);
@@ -197,12 +206,63 @@ async function checkStartup(browser) {
       if (mobile) {
         await page.locator('.mobile-camera-tools .map-fullscreen-toggle').waitFor();
         await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+        assert.equal(yalaRequests(), 1, 'Direct landmark requests must be reused, not repeated');
+      } else {
+        assert.ok(!requests.some(path => /\/tiles\/(close-|core-|range-)/.test(path)), 'Overview must not download other areas');
+        const detail = page.waitForResponse(response => /\/tiles\/range-shaluli-/.test(new URL(response.url()).pathname) && response.ok(), {timeout});
+        await page.goto(new URL('#story=overview&range=shaluli', base).href);
+        await detail;
+        await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.terrain === 'range-shaluli');
       }
       console.log('Verified delayed startup at ' + viewport.width + ' × ' + viewport.height + '.');
     } finally {
       await page.close();
     }
   }
+}
+
+async function checkDesktopGestures(page) {
+  const scene = page.locator('#ha-scene > canvas');
+  const heading = page.locator('.compass i');
+  const previousHeading = await heading.evaluate(node => node.style.transform);
+  const rect = await scene.boundingBox();
+  const x = rect.x + rect.width * .5, y = rect.y + rect.height * .47;
+  async function drag(button) {
+    await page.mouse.move(x, y);
+    await page.mouse.down({button});
+    await page.mouse.move(x + 44, y + 14, {steps: 5});
+    await page.mouse.up({button});
+  }
+  await page.evaluate(() => {
+    const capture = [], bubbled = [];
+    window.atlasGestureProbe = {capture, bubbled};
+    const record = list => event => {
+      if (event.button === 2 || (event.type === 'mousemove' && event.buttons & 2)) list.push(event.type);
+    };
+    for (const type of ['pointerdown', 'mousedown', 'mousemove', 'mouseup', 'contextmenu', 'auxclick']) {
+      document.addEventListener(type, record(capture), true);
+      document.addEventListener(type, record(bubbled));
+    }
+  });
+  const before = await page.evaluate(() => history.state.atlas.camera);
+  await drag('right');
+  await page.waitForFunction(({u, v}) => {
+    const next = history.state?.atlas?.camera;
+    return next && Math.hypot(next.u - u, next.v - v) > .00005;
+  }, before, {timeout});
+  assert.equal(await heading.evaluate(node => node.style.transform), previousHeading, 'Right drag should still pan without rotating');
+  assert.equal(await scene.evaluate(node => node.dispatchEvent(
+    new MouseEvent('contextmenu', {bubbles: true, cancelable: true, button: 2}))),
+    false, 'Original map context menu suppression should remain');
+  const {capture, bubbled} = await page.evaluate(() => window.atlasGestureProbe);
+  assert.ok(capture.includes('pointerdown') && capture.includes('mousedown'), 'Early ancestor listeners can still observe right drag');
+  assert.deepEqual(bubbled, [], 'Right mouse gesture should not bubble out of the map');
+  await page.locator('.head').evaluate(node => node.dispatchEvent(
+    new MouseEvent('mousedown', {button: 2, bubbles: true})));
+  assert.deepEqual(await page.evaluate(() => window.atlasGestureProbe.bubbled), ['mousedown'],
+    'Right mouse gestures outside the canvas must keep bubbling normally');
+  await drag('left');
+  await page.waitForFunction(previous => document.querySelector('.compass i').style.transform !== previous, previousHeading);
 }
 
 async function smoke() {
@@ -216,7 +276,10 @@ async function smoke() {
       await page.goto(new URL('#story=overview', base).href);
       const canvas = page.locator('#ha-scene > canvas');
       await canvas.waitFor({state: 'visible', timeout});
-      if (!mobile) assert.ok(await page.locator('#ha-scene .camera-actions > .compass + .map-fullscreen').count());
+      if (!mobile) {
+        assert.ok(await page.locator('#ha-scene .camera-actions > .compass + .map-fullscreen').count());
+        await checkDesktopGestures(page);
+      }
       const closeup = page.waitForResponse(response =>
         new URL(response.url()).pathname.includes('/tiles/close-yala-') && response.ok(), {timeout});
       await page.goto(new URL('#place=yala', base).href);
