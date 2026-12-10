@@ -587,17 +587,30 @@ async function checkMarkerReturn(browser, viewport) {
       core === 'core-yaha-pass' && (readout !== expected[0] || bearing !== expected[1])),
       'Early pullback should retain the outgoing HD tile');
     assert.ok(samples.length >= 3, 'No intermediate camera poses during return');
+  } finally {
+    await page.close();
+  }
+}
 
-    // A fresh focused URL should drill in immediately with a single marker tap.
-    const fresh = new URL(base);
-    fresh.searchParams.set('fresh-focus', '1');
-    fresh.hash='group=gongga&member=yaha';
-    await page.goto(fresh.href,{waitUntil:'commit',timeout});
+async function checkFreshMarkerLink(browser, viewport) {
+  const mobile = viewport.width < 760;
+  const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
+  // A cold document load gets its own deadline; interaction timeouts stay unchanged.
+  const coldNavigationTimeout = 60000;
+  try {
+    await page.goto(new URL('#group=gongga&member=yaha', base).href, {
+      waitUntil: 'commit',
+      timeout: coldNavigationTimeout,
+    });
     await ensureReady(page);
     await expectRoute(page, 'gongga', 'yaha');
-    await waitFocused();
-    await activate(marker);
-    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo', null, {timeout});
+    const marker = page.locator('[data-group-marker=yaha]');
+    await page.waitForFunction(() =>
+      document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
+    if (mobile) await marker.tap({timeout});
+    else await marker.click({timeout});
+    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo' &&
+      document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass', null, {timeout});
   } finally {
     await page.close();
   }
@@ -635,6 +648,8 @@ async function main() {
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
       await checkMarkerReturn(browser, markerViewport);
       console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
+      await checkFreshMarkerLink(browser, markerViewport);
+      console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
     }
     await checkFlatCompass(browser);
   } finally {
