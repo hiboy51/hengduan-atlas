@@ -265,6 +265,53 @@ async function checkDesktopGestures(page) {
   await page.waitForFunction(previous => document.querySelector('.compass i').style.transform !== previous, previousHeading);
 }
 
+async function checkViewpointScenes(browser) {
+  for (const viewport of [{width: 1378, height: 950}, {width: 320, height: 700}]) {
+    const mobile = viewport.width < 760;
+    const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce'});
+    try {
+      for (const [id, name] of [['yunrao-yala', '云绕雅拉'], ['balang-shengdu', '八郎生都']]) {
+        await page.goto(new URL('#place=' + id, base).href);
+        if (mobile) await page.addStyleTag({content: 'html { font-size: 150% !important; }'});
+        const together = page.getByRole('button', {name:'同框看雪山', exact:true});
+        const detail = page.getByRole('button', {name:'观景点细节', exact:true});
+        const graphic = page.locator('.viewpoint-graphic');
+        await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+        assert.equal(await together.getAttribute('aria-pressed'), 'true');
+        for (const [role, label] of [['站位', name], ['主峰', '雅拉雪山']]) {
+          const marker = graphic.locator('[data-kind=' + role + ']');
+          await marker.locator('b').waitFor({state:'visible', timeout});
+          assert.match(await marker.textContent(), new RegExp(label));
+          const outside = await marker.locator('b').evaluate(node=>{
+            const rect=node.getBoundingClientRect(), map=node.closest('.scene').getBoundingClientRect();
+            return rect.left < map.left || rect.top < map.top || rect.right > map.right || rect.bottom > map.bottom;
+          });
+          assert.equal(outside, false, 'Both endpoint labels must fit the viewport: '+id);
+        }
+        const overlap = await graphic.evaluate(node=>{
+          const [a,b]=Array.from(node.querySelectorAll('b'),label=>label.getBoundingClientRect());
+          return Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
+        });
+        assert.equal(overlap,false,'Labels should not overlap: '+id);
+        await detail.click();
+        await graphic.waitFor({state:'hidden', timeout});
+        assert.equal(await detail.getAttribute('aria-pressed'), 'true');
+        await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.core==='core-'+id,id,{timeout});
+        await together.click();
+        await graphic.waitFor({state:'visible', timeout});
+        assert.equal(new URL(page.url()).hash, '#place=' + id);
+        if (mobile) await page.locator('[data-mobile-view=reading]').click();
+        await page.getByText('图线说明方位，不是路线；卫星图不代表现场能见度。').waitFor({state:'visible',timeout});
+        await page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}).click();
+        assert.equal(new URL(page.url()).hash,'#place=yala');
+      }
+    } finally {
+      await page.close();
+    }
+  }
+  console.log('Verified Yala viewpoints and scene transitions on mobile and desktop.');
+}
+
 async function smoke() {
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
@@ -334,6 +381,7 @@ async function smoke() {
     }
     await checkLargeMobileText(browser);
     await checkStartup(browser);
+    await checkViewpointScenes(browser);
   } finally {
     await browser.close();
   }

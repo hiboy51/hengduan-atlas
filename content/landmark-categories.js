@@ -28,5 +28,6 @@ const landmarkExtraCategories={
   "ge-di-la-mu":["site"],
   "minor-rock":["site"],
   "yangtze-first-bend":["site"],
-  "nuorilang-lookout":["site"]
+  "nuorilang-lookout":["site"],
+  "yaha-pass":["pass"]
 };

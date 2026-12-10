@@ -49,6 +49,7 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
           node scripts/smoke-web.cjs
+          node scripts/smoke-groups.cjs
       - name: Record release checksums
         if: github.ref == 'refs/heads/main'
         id: release

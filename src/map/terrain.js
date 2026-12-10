@@ -73,6 +73,7 @@ function meshHeight(area,x,z){
   {name:'金沙江',color:[.98,.77,.43,1]}
 ];
 function activeArea(options,zoom,pose,previous){
+  if(options.group) return getArea(options.area);
   if(options.focusRange&&zoom>=2.37&&demSource['range-'+options.focusRange]) return getArea('range-'+options.focusRange);
   const x=region.x0+(region.x1-region.x0)*pose.u,z=region.z0+(region.z1-region.z0)*pose.v;
   if(options.area?.startsWith('close-')){
@@ -409,7 +410,7 @@ function getOptical(view,area){
   }
   return view.images.get(area.id).texture;
 }
-function satelliteScene(){return state.mode==='places'&&Boolean(state.place)&&camera.zoom>=5;}
+function satelliteScene(){return state.mode==='places'&&Boolean(state.group||state.place&&camera.zoom>=5);}
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
 const pendingSceneLayers=new Map();
 function requestSceneLayer(bundle,install){

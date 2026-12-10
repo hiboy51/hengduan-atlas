@@ -2,13 +2,13 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉 · B 3D 全景地图</title></head><body>
 <div id="hengduan-atlas" lang="zh-CN" data-view="story" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
-/* @include src/styles/art.css */
+/* @include src/styles/art.css *//* @include src/styles/saddle.css *//* @include src/styles/groups.css */
 </style>
 <header class="head">
   <div class="mast">横断山脉 <span>地理图集</span></div>
   <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
-    <button type="button" data-mode="places" aria-pressed="false">地标探索</button>
+    <button type="button" data-mode="places" aria-pressed="false">探索</button>
     <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
   </nav>
   <button type="button" class="header-attribution" data-open-attribution inert>地图数据与署名</button>
@@ -170,7 +170,7 @@
 <dialog class="atlas-attribution" id="ha-attribution" aria-labelledby="ha-attribution-title">
   <form method="dialog"><button type="submit" aria-label="关闭地图署名">关闭</button></form>
   <h2 id="ha-attribution-title">地图数据与署名</h2>
-  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span><span class="sat-credit" id="ha-core-scene-credit" hidden>核心区影像 <a id="ha-core-sentinel-link">Sentinel-2 L2A</a> · <time id="ha-core-date"></time>（Contains modified Copernicus Sentinel data，已裁切与重采样）</span><span class="sat-credit" id="ha-core-credit" hidden>高清核心区 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓及部分地标定位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
+  <div class="attribution-sources"><span class="sat-credit" id="ha-closeup-credit" hidden>近景 <a href="https://s2maps.eu/">EOxCloudless · EOX IT Services GmbH</a>（含经修改的 Copernicus Sentinel 2016 年数据，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已裁切与重采样）</span><span class="sat-credit" id="ha-satellite-credit">卫星底图 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Earth Observatory · Blue Marble</a> · 2004 年 7 月</span><span class="sat-credit" id="ha-core-scene-credit" hidden>卫星影像 <a id="ha-core-sentinel-link">Sentinel-2 L2A</a> · <time id="ha-core-date"></time>（Contains modified Copernicus Sentinel data，已裁切与重采样）</span><span class="sat-credit" id="ha-core-credit" hidden>高程 <a href="https://registry.opendata.aws/copernicus-dem/">Copernicus DEM GLO-30</a>（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）</span>高程 © <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · 河流 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/">Natural Earth</a> · 岷江、湖岸、冰川轮廓及部分地标定位 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></div>
 </dialog>
 <main class="column-view" id="ha-column-view" aria-label="专题专栏" hidden>
   <nav class="column-nav" aria-label="专题目录">

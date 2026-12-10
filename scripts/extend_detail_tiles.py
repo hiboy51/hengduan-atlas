@@ -102,7 +102,9 @@ def main():
     names, points = landmarks()
     parents = read_literal("data/terrain/closeup-index.js")
     elevation = read_literal("data/terrain/elevation.js") | read_literal("data/terrain/expanded-elevation.js")
-    tasks = [key for key in parents if key not in CORE_SIZES_KM][:args.limit]
+    group_layers = read_literal("data/terrain/gongga-group-elevation.js")
+    elevation.update(group_layers)
+    tasks = [key for key in parents if key not in CORE_SIZES_KM and f"core-{key}" not in group_layers][:args.limit]
     # Reuse the verified acquisition IDs distributed with the current atlas.
     verified_footprints = set()
     for identifier, photo in read_literal("data/imagery/detail-satellite.js").items():

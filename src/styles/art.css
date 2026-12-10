@@ -410,3 +410,39 @@
   border-radius:8px;background:#142821;color:#f7ead1;
   inset-block-end:max(10px,env(safe-area-inset-bottom));
 }
+
+/* Observation points and their subject share the same terrain and camera. */
+#hengduan-atlas .viewpoint-controls{
+  position:absolute;z-index:8;right:20px;bottom:20px;display:flex;gap:4px;
+  max-width:calc(100% - 28px);padding:4px;border:1px solid #527164;
+  border-radius:8px;background:#142821;color:#f7ead1;
+}
+#hengduan-atlas .viewpoint-controls button{
+  flex:1;min-height:44px;min-width:0;padding:4px 9px;border:1px solid #557466;
+  border-radius:6px;background:#1d332a;color:inherit;font-size:.8125rem;line-height:1.2;
+}
+#hengduan-atlas .viewpoint-controls button[aria-pressed=true]{border-color:#c8ad79;background:#3b4d37;color:#fff0ce}
+#hengduan-atlas .viewpoint-controls button:focus-visible{outline:2px solid #f0ce90}
+#hengduan-atlas .viewpoint-graphic{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+#hengduan-atlas .viewpoint-graphic svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#hengduan-atlas .viewpoint-graphic line{stroke:#fff4d7;stroke-width:2.5;stroke-dasharray:4 5;filter:drop-shadow(0 1px 2px #10231a)}
+#hengduan-atlas .viewpoint-marker{position:absolute;inset:0 auto auto 0;width:0;height:0;color:#173027}
+#hengduan-atlas .viewpoint-marker b{
+  position:absolute;display:block;white-space:nowrap;padding:3px 7px;border-radius:4px;
+  font-size:clamp(12px,.8rem,18px);line-height:1.25;background:#f5eedb;
+  box-shadow:0 1px 5px #0a1d15b8;
+}
+#hengduan-atlas .viewpoint-marker i{
+  position:absolute;left:-4px;top:-4px;width:8px;height:8px;border:1px solid #142821;
+  border-radius:50%;background:#f5eedb;box-shadow:0 0 0 2px #142821aa;
+}
+#hengduan-atlas .viewpoint-marker[data-kind="站位"] :is(b,i){background:#f0ce90}
+#hengduan-atlas .viewpoint-reading{margin:1rem 0;padding:.8rem;border-left:3px solid #8c6b36;background:#faf0da;color:#253027}
+#hengduan-atlas .viewpoint-reading h2{font-size:1rem;margin-bottom:.35em}
+#hengduan-atlas .viewpoint-reading small,#hengduan-atlas .viewpoint-reading a{display:block;margin-top:.45em}
+#hengduan-atlas .viewpoint-reading a{color:#704126}
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas .mobile-context-tools .viewpoint-controls{
+    position:static;max-width:none;width:100%;padding:0;border:0;background:none;
+  }
+}

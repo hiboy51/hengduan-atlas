@@ -33,8 +33,8 @@ def expand(path, stack=(), overrides=None):
 def streaming_assets(destination):
     """Keep overview rasters inline and package local layers for on-demand delivery."""
     specifications = (
-        ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js"), "height"),
-        ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js"), "image"),
+        ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js"), "height"),
+        ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js"), "image"),
     )
     files, bundles = {}, {}
     light_file = PROJECT / "data/terrain/relief-light.js"
@@ -93,7 +93,11 @@ def streaming_page(destination):
 
     place_index = json.loads((PROJECT / "data/terrain/closeup-index.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
     targets = {place: locations[tile] for place, tile in place_index.items()}
-    startup = (PROJECT / "src/startup-network.js").read_text().replace("ATLAS_CLOSEUP_LINKS", json.dumps(targets, separators=(",", ":")))
+    group_tiles = {"yala": locations["close-yala"], "gongga": locations["close-gongga-group"],
+                   "siguniang": locations["close-siguniang"], "yading": locations["close-yading"]}
+    startup = ((PROJECT / "src/startup-network.js").read_text()
+               .replace("ATLAS_CLOSEUP_LINKS", json.dumps(targets, separators=(",", ":")))
+               .replace("ATLAS_GROUP_LINKS", json.dumps(group_tiles, separators=(",", ":"))))
     startup = "<script>" + startup + "</script>"
     # This first request is independent of the parser and starts only on valid close-up links.
     overrides[vendor] = "__ATLAS_WEB_VENDOR__"

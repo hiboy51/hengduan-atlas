@@ -1,0 +1,63 @@
+/* Fold the saddle lesson into the atlas camera and mobile tool dock. */
+#hengduan-atlas .saddle-controls{
+  position:absolute;right:20px;bottom:20px;z-index:8;display:flex;gap:4px;
+  max-width:calc(100% - 28px);padding:4px;border:1px solid #527164;
+  border-radius:8px;background:#142821;color:#f7ead1;
+}
+#hengduan-atlas .saddle-controls button{
+  flex:1;min-height:44px;min-width:0;padding:4px 9px;border:1px solid #557466;
+  border-radius:6px;background:#1d332a;color:inherit;font-size:.8125rem;line-height:1.2;
+}
+#hengduan-atlas .saddle-controls button[aria-pressed=true]{border-color:#c9bd7c;background:#3c5238;color:#fff5d9}
+#hengduan-atlas .saddle-controls button:focus-visible{outline:2px solid #f0ce90}
+#hengduan-atlas .saddle-graphic{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#hengduan-atlas .saddle-graphic svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#hengduan-atlas .saddle-graphic path{
+  fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
+}
+#hengduan-atlas .saddle-graphic .saddle-line-under{stroke:#172420;stroke-width:5.4;opacity:.9}
+#hengduan-atlas .saddle-graphic .saddle-ridge{stroke:#c8f4bf}
+#hengduan-atlas .saddle-graphic .saddle-road{stroke:#ffd77f}
+#hengduan-atlas .saddle-graphic :is(.saddle-road,.saddle-road-under){stroke-dasharray:6 5}
+#hengduan-atlas .saddle-marker{
+  --saddle-color:#e4f0d9;position:absolute;inset:0 auto auto 0;width:0;height:0;color:#152f24;
+}
+#hengduan-atlas .saddle-marker[data-kind=pass]{--saddle-color:#fff0aa}
+#hengduan-atlas .saddle-marker[data-kind=road]{--saddle-color:#ffda89}
+#hengduan-atlas .saddle-marker i{
+  position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;
+  border:1px solid #172420;border-radius:50%;background:var(--saddle-color);box-shadow:0 0 0 2px #172420aa;
+}
+#hengduan-atlas .saddle-marker[data-kind=pass] i{left:-6px;top:-6px;width:12px;height:12px;border-radius:2px;transform:rotate(45deg)}
+#hengduan-atlas .saddle-marker[data-kind=road] i{display:none}
+#hengduan-atlas .saddle-marker b{
+  position:absolute;display:block;white-space:nowrap;padding:3px 6px;border-radius:4px;
+  font-size:clamp(12px,.78rem,16px);line-height:1.25;background:var(--saddle-color);
+  box-shadow:0 1px 5px #0a1d15b8;
+}
+#hengduan-atlas .saddle-reading{
+  margin:1rem 0;padding:.85rem;border-left:3px solid #637049;background:#f5efd9;color:#253027;
+}
+#hengduan-atlas .saddle-reading h2{margin:0 0 .4em;font-size:1rem}
+#hengduan-atlas .saddle-reading p{margin:.5em 0;color:inherit;font-size:.875rem;line-height:1.6}
+#hengduan-atlas .saddle-legend{display:grid;gap:.15rem}
+#hengduan-atlas .saddle-legend span::before{
+  content:'';display:inline-block;width:1.2em;margin-inline-end:.55em;vertical-align:.2em;
+  border-top:3px solid #47704c;
+}
+#hengduan-atlas .saddle-legend .saddle-key-road::before{border-top:3px dashed #997138}
+#hengduan-atlas .saddle-profile{margin:.75rem 0}
+#hengduan-atlas .saddle-profile svg{display:block;width:min(100%,320px);height:auto}
+#hengduan-atlas .saddle-profile-fill{fill:#9db38655}
+#hengduan-atlas .saddle-profile-trace{stroke:#47704c;stroke-width:2.3;fill:none}
+#hengduan-atlas .saddle-profile circle{fill:#47704c}
+#hengduan-atlas .saddle-profile circle.saddle-profile-pass{fill:#b28543}
+#hengduan-atlas .saddle-profile figcaption,
+#hengduan-atlas .saddle-reading .saddle-foot{font-size:.8125rem}
+#hengduan-atlas .saddle-links{display:flex;flex-wrap:wrap;gap:0 .75em}
+#hengduan-atlas .saddle-links a{color:#704126;text-underline-offset:.2em}
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas .mobile-context-tools .saddle-controls{
+    position:static;max-width:none;width:100%;padding:0;border:0;background:none;
+  }
+}

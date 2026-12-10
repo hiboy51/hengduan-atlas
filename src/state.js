@@ -13,6 +13,7 @@ function labelReturnButtons(){
 function atlasRoute(){
   const route=new URLSearchParams();
   if(mapView.hidden) return columnRoute(columnTopic,columnArticle,columnSection);
+  if(state.group) return groupHash(state.group,state.groupMember,state.groupDetail,state.groupDirection);
   if(state.mode==='places'){
     if(state.preview) route.set('preview',state.preview.id);
     else if(state.place) route.set('place',state.place);
@@ -77,7 +78,7 @@ function navigateAtlas(apply){
 function atlasBack(){
   if(navigationDepth>0){
     history.back();
-  }else if(!mapView.hidden&&(state.preview||state.place)){
+  }else if(!mapView.hidden&&(state.preview||state.place||state.group)){
     showPlace(null);
   }else{
     showStory('overview');
@@ -100,10 +101,13 @@ function restoreAtlasLocation(snapshot){
     lookupSection.open=Boolean(validSnapshot&&snapshot.lookupOpened);
     renderLookupCandidates(validSnapshot&&snapshot.lookupSearched?lookupQuery.value:'');
     const topic=route.get('topic'),place=route.get('place'),mountain=route.get('range'),river=route.get('river');
+    const group=route.get('group');
     const preview=route.get('preview');
     const previewCandidate=preview&&(validSnapshot?snapshot.map.preview:lookupCandidateById(preview));
     if(topic&&compatibleTopic(topic)){
       openColumn(topic,route.get('article'),route.get('section'));
+    }else if(group&&Object.hasOwn(landmarkGroups,group)){
+      openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')==='direction');
     }else if(previewCandidate){
       showLookupPreview(previewCandidate);
     }else if(place&&Object.hasOwn(places,place)){
@@ -121,6 +125,7 @@ function restoreAtlasLocation(snapshot){
 
     if(validSnapshot){
       Object.assign(state,snapshot.map);
+      if(!Object.hasOwn(snapshot.map,'placeRelation')) state.placeRelation=Boolean(currentViewpoint());
       Object.assign(camera,snapshot.camera);
       vertical=snapshot.vertical;
       flight=null;
@@ -135,7 +140,7 @@ function restoreAtlasLocation(snapshot){
         scrollAtlasTo(y);
         root.querySelector('.panel').scrollTop=panel;
         stopList.scrollTop=list;
-        if(columnView.hidden&&!state.place&&!state.preview&&state.mode==='places') placeQuery.focus({preventScroll:true});
+        if(columnView.hidden&&!state.place&&!state.preview&&!state.group&&state.mode==='places') placeQuery.focus({preventScroll:true});
       });
       queueRender();
     }

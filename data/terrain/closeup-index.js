@@ -28,6 +28,8 @@ const closeupForPlace={
   "chola":"close-chola",
   "yulongcuo":"close-chola",
   "yala":"close-yala",
+  "yunrao-yala":"close-yala",
+  "balang-shengdu":"close-yala",
   "tagong":"close-yala",
   "huanglong":"close-minshan",
   "xuebaoding":"close-minshan",
@@ -90,5 +92,6 @@ const closeupForPlace={
   "zhiziluo":"close-fugong",
   "fugong":"close-fugong",
   "baishuitai":"close-baishuitai",
-  "baima-pass":"close-baima-pass"
+  "baima-pass":"close-baima-pass",
+  "yaha-pass":"close-gongga-group"
 };

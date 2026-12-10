@@ -38,6 +38,11 @@ def check_data():
     if terrain_asset.exists():
         elevations.update(read_literal("data/terrain/expanded-elevation.js"))
         imagery.update(read_literal("data/imagery/expanded-satellite.js"))
+    group_dem = read_literal("data/terrain/gongga-group-elevation.js")
+    group_photo = read_literal("data/imagery/gongga-group-satellite.js")
+    assert set(group_dem) == set(group_photo)
+    elevations.update({key: value for key, value in group_dem.items() if key.startswith("close-")})
+    imagery.update({key: value for key, value in group_photo.items() if key.startswith("close-")})
     assert base_places <= set(index), "An original landmark lost its closeup."
     allowed_types = {"site", "peak", "lake", "ice", "pass", "viewpoint"}
     primary_types = {**base_types, **{key: entry["type"] for key, entry in extra.items()}}
@@ -60,8 +65,20 @@ def check_data():
         assert terrain["bounds"] == photo["bounds"], f"Mismatched terrain and imagery extent: {area}"
         assert terrain["w"] > 1 and terrain["h"] > 1 and terrain["height"], f"Empty terrain: {area}"
         assert photo["image"].startswith("data:image/"), f"Missing inline imagery: {area}"
+    # A paired viewpoint must fit both endpoints in the same satellite/terrain scene.
+    relations = read_literal("content/viewpoint-relations.js")
+    for name, relation in relations.items():
+        target = relation["target"]
+        assert name in extra and primary_types[name] == "viewpoint", f"Unknown viewpoint: {name}"
+        assert target in extra and primary_types[target] == "peak", f"Unknown viewpoint subject: {target}"
+        west, south, east, north = elevations[index[name]]["bounds"]
+        lon, lat = extra[target]["point"]
+        assert west < lon < east and south < lat < north, f"Viewpoint subject outside the shared scene: {name}"
+        assert relation["label"] and relation["explanation"] and urlsplit(relation["source"]).scheme == "https"
     core_elevations = read_literal("data/terrain/detail-elevation.js")
     core_imagery = read_literal("data/imagery/detail-satellite.js")
+    core_elevations.update({key: value for key, value in group_dem.items() if key.startswith("core-")})
+    core_imagery.update({key: value for key, value in group_photo.items() if key.startswith("core-")})
     assert set(core_elevations) == set(core_imagery) == {"core-" + name for name in places}, (
         "Every landmark needs matching high-resolution terrain and imagery."
     )
@@ -82,6 +99,25 @@ def check_data():
         assert photo["image"].startswith("data:image/webp;base64,")
         assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", photo.get("acquired", "")) or photo.get("mosaic") == "eox-2016", f"Missing imagery provenance: {place}"
         assert urlsplit(photo["source"]).scheme == "https", f"Missing source URL: {place}"
+    group_entries = {"gongga": read_literal("content/gongga-group.js"),
+                     **read_literal("content/other-peak-groups.js")}
+    for key, group in group_entries.items():
+        terrain = elevations[group["area"]]
+        photo = imagery[group["area"]]
+        assert terrain["bounds"] == photo["bounds"], f"Mismatched group extent: {key}"
+        west, south, east, north = terrain["bounds"]
+        members = group["members"]
+        ids = {member["id"] for member in members}
+        assert len(ids) == len(members) >= 2, f"Duplicate or missing group members: {key}"
+        for member in members:
+            lo, la = member["point"]
+            assert west < lo < east and south < la < north, f"Group member outside scene: {member}"
+            assert member["kind"] in {"peak", "viewpoint"} and urlsplit(member["source"]).scheme == "https"
+            if "place" in member:
+                assert member["place"] in places, f"Group has invalid detail entry: {member}"
+            if "target" in member:
+                assert member["target"] in ids and member["id"] != member["target"]
+        assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
     print(f"Validated {len(core_elevations)} high-resolution core areas.")
     print(f"Validated {len(places)} landmarks: {len(index)} with standalone closeups in "
           f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")

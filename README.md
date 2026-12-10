@@ -1,6 +1,6 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 92 处地标，分布在 45 个近景地形区。专题专栏收录 8 个主题、16 篇文章。
+可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 95 处地标，分布在 46 个近景地形区。专题专栏收录 8 个主题、16 篇文章。
 
 ## 运行
 
@@ -48,9 +48,17 @@ python3 scripts/check.py
 - 河网和地物使用 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) 与 [OpenStreetMap](https://www.openstreetmap.org/copyright)。山脉高亮表示代表岭带。
 - 实拍来源和许可随图片显示。Three.js 的 MIT 许可保留在 `vendor/three-runtime.js` 的文件头。
 
+## 地标聚落
+
+在「探索」里搜索雅拉、贡嘎、四姑娘山或亚丁，可先打开一组地标的卫星中景。选中主峰、邻峰或观景台仍留在同一场景；已有独立高清资料的地标可以继续下探，返回时恢复原聚落和视角。未配独立图层的峰只做中景局部放大。云绕雅拉、八郎生都、子梅和雅哈的观景方向是模拟斜视，不是地面实景或通行线路。
+
+## 观景关系
+
+云绕雅拉和八郎生都默认打开「同框看雪山」，在同一片雅拉地形中标出观景站位和主峰；选「观景点细节」可回到单点高清近景。站位到主峰的图线只说明方位，不是通行路线，也不预测现场能见度。关系文字与来源放在 `content/viewpoint-relations.js`。
+
 ## 高清核心区
 
-92 处地标均可在左下角定位小图上查看全局位置并飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
+95 处地标均可在左下角定位小图上查看全局位置并飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
 
 如需重制三处核心区，安装 Pillow、NumPy 和 Rasterio，再运行 `python3 scripts/build_detail_tiles.py --cache /path/to/tile-cache`。其余地标用 `python3 scripts/extend_detail_tiles.py --cache /path/to/tile-cache` 生成。两个命令下载公开源数据，离线 HTML 构建直接使用仓库内素材。
 

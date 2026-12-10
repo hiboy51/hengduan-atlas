@@ -1,0 +1,51 @@
+/* One map scene, with a browseable list of viewpoints and peaks. */
+#hengduan-atlas .group-controls{
+  position:absolute;z-index:8;right:20px;bottom:20px;display:grid;gap:5px;
+  width:min(440px,calc(100% - 40px));padding:6px;border:1px solid #628175;
+  border-radius:8px;background:#172c24f5;color:#f7ead1;
+}
+#hengduan-atlas .group-strip{
+  display:flex;gap:4px;min-width:0;overflow-x:auto;padding:0 1px 3px;
+  scrollbar-width:thin;scrollbar-color:#68876f #182d27;overscroll-behavior-inline:contain;
+}
+#hengduan-atlas .group-actions{display:flex;flex-wrap:wrap;gap:4px}
+#hengduan-atlas .group-controls button,#hengduan-atlas .group-return,#hengduan-atlas .group-reading-return{
+  min-height:44px;padding:4px 8px;border:1px solid #587569;border-radius:6px;
+  background:#21382c;color:#fff1d5;font-family:inherit;line-height:1.25;font-size:.78rem;font-weight:700;
+}
+#hengduan-atlas .group-strip button{flex:0 0 auto;white-space:nowrap}
+#hengduan-atlas .group-actions button{flex:1 1 auto}
+#hengduan-atlas button[data-kind=viewpoint]::before{content:'◇ ';color:#eecc8e}
+#hengduan-atlas .group-controls button[aria-pressed=true],#hengduan-atlas .group-marker[aria-pressed=true]{
+  border-color:#dbb978;background:#4a583a;color:#fff5d7;
+}
+#hengduan-atlas .group-controls button:focus-visible,#hengduan-atlas .group-marker:focus-visible{outline:2px solid #f4d79b;outline-offset:-2px}
+#hengduan-atlas .group-return{position:absolute;z-index:8;right:20px;bottom:77px}
+#hengduan-atlas .group-reading-return{margin:0 0 .65rem;background:#e3d4b4;color:#342c20;border-color:#9a835e}
+#hengduan-atlas .group-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+#hengduan-atlas .group-overlay svg{position:absolute;inset:0;width:100%;height:100%}
+#hengduan-atlas .group-overlay line{stroke:#ffeac2;stroke-width:2.5;stroke-dasharray:4 5;filter:drop-shadow(0 1px 2px #0c1b15)}
+#hengduan-atlas .group-marker{
+  position:absolute;inset:0 auto auto 0;pointer-events:auto;white-space:nowrap;min-height:24px;
+  padding:3px 7px;border:1px solid #8e9c81;border-radius:4px;background:#1d342aed;color:#fff3cd;
+  font:700 12px/1.25 system-ui,sans-serif;box-shadow:0 1px 4px #10251d8c;
+}
+#hengduan-atlas .group-directory{
+  display:flex;flex-wrap:wrap;gap:5px;margin:.45rem 0 .65rem;padding:.55rem;
+  border:1px solid #a28d65;border-radius:6px;background:#f4e7ca;
+}
+#hengduan-atlas .group-directory h2{width:100%;font-size:.9rem;margin:0 0 2px;color:#493921}
+#hengduan-atlas .group-directory a{
+  display:flex;align-items:center;min-height:44px;padding:5px 8px;border:1px solid #a58d61;
+  border-radius:5px;color:#35295a;font-size:.83rem;line-height:1.25;text-decoration:none;
+}
+#hengduan-atlas .group-directory a:hover,#hengduan-atlas .group-directory a:focus-visible{background:#eddbb6;text-decoration:underline}
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas .mobile-context-tools:has(.group-controls:not([hidden]),.group-return:not([hidden])){
+    flex-wrap:wrap;gap:4px;
+  }
+  #hengduan-atlas .mobile-context-tools :is(.group-controls,.group-return){
+    position:static;max-width:none;width:100%;margin:0;
+  }
+  #hengduan-atlas .mobile-context-tools .group-controls{padding:0;border:0;background:none}
+}
