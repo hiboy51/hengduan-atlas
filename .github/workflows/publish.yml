@@ -91,7 +91,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [navigation, groups-mobile, groups-desktop, terrain, layout, content, saddles-mobile, saddles-desktop]
+        suite:
+          - navigation
+          - groups-mobile
+          - groups-desktop
+          - terrain
+          - map-labels
+          - extent-desktop
+          - extent-mobile
+          - extent-short
+          - extent-flat
+          - scenic-desktop
+          - scenic-mobile
+          - satellite-seams
+          - layout
+          - content
+          - saddles-mobile
+          - saddles-desktop
     steps:
       - uses: actions/checkout@v6
         with:

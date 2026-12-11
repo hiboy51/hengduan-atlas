@@ -30,7 +30,16 @@ async function checkExtent(browser, viewport, flat=false) {
       const snapshot=history.state?.atlas;
       return snapshot?.map.extent && snapshot.camera.angle>=83.5 &&
         document.querySelectorAll('.extent-label:not([hidden])').length===4;
-    },null,{timeout});
+    },null,{timeout}).catch(async error=>{
+      const rendered=await page.evaluate(()=>{
+        const scene=document.querySelector('#ha-scene');
+        return {snapshot:history.state?.atlas, pitch:scene.querySelector('canvas').dataset.cameraPitch,
+          size:[scene.clientWidth,scene.clientHeight],
+          labels:[...scene.querySelectorAll('.extent-label')].map(label=>[label.textContent,label.hidden])};
+      }).catch(()=>null);
+      console.error('The overview did not settle',{viewport,flat,rendered});
+      throw error;
+    });
     const boxes=await page.evaluate(async()=>{
       const scene=document.querySelector('#ha-scene');
       const full=()=>{
@@ -144,11 +153,16 @@ async function checkScenic(browser,viewport){
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try {
-    await checkExtent(browser,{width:1378,height:900});
-    await checkExtent(browser,{width:320,height:640});
-    await checkExtent(browser,{width:1440,height:560});
-    await checkExtent(browser,{width:320,height:640},true);
-    await checkScenic(browser,{width:1378,height:900});
-    await checkScenic(browser,{width:320,height:640});
+    const cases={
+      'extent-desktop':()=>checkExtent(browser,{width:1378,height:900}),
+      'extent-mobile':()=>checkExtent(browser,{width:320,height:640}),
+      'extent-short':()=>checkExtent(browser,{width:1440,height:560}),
+      'extent-flat':()=>checkExtent(browser,{width:320,height:640},true),
+      'scenic-desktop':()=>checkScenic(browser,{width:1378,height:900}),
+      'scenic-mobile':()=>checkScenic(browser,{width:320,height:640}),
+    };
+    const selected=process.argv[3];
+    if(selected&&!Object.hasOwn(cases,selected)) throw new Error('Unknown framing case: '+selected);
+    for(const name of selected?[selected]:Object.keys(cases)) await cases[name]();
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

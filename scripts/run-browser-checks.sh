@@ -19,10 +19,11 @@ case "$suite" in
   terrain)
     node scripts/check-map-motion-clock.cjs
     run map-transitions
-    run map-labels
-    run map-framing
-    run satellite-seams
     ;;
+  map-labels) run map-labels ;;
+  extent-*) run map-framing "$suite" ;;
+  scenic-*) run map-framing "$suite" ;;
+  satellite-seams) run satellite-seams ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
   layout)
