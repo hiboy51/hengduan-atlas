@@ -1773,6 +1773,10 @@ function renderReferencePreview(){
       const link=root.querySelector('#ha-core-sentinel-link');
       if(link.getAttribute('href')!==currentImagery.source) link.href=currentImagery.source;
     }
+    if(rendered){
+      const {position}=rendered.camera,{target}=rendered.orbit;
+      canvas.dataset.cameraPitch=(Math.atan2(position.y-target.y,Math.hypot(position.x-target.x,position.z-target.z))*180/Math.PI).toFixed(3);
+    }
     compass.querySelector('i').style.transform='rotate('+Number(northCompassBearing(rendered).toFixed(3))+'deg)';
     drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||(place&&model),projected,canvas.clientWidth,canvas.clientHeight);
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
@@ -1942,7 +1946,8 @@ function renderReferencePreview(){
         frame=undefined;
         return;
       }
-      const moveCamera=Boolean(flight)||nextPose;
+      const flying=Boolean(flight);
+      const moveCamera=flying||nextPose;
       let controlsMoved=false;
       if(flight){
         const t=advanceMapTween(flight,now,flight.duration,82);
@@ -1972,7 +1977,8 @@ function renderReferencePreview(){
       frame=undefined;
       const view=rendererCache.get(canvas);
       if(flight||controlsMoved||view?.modelBlendFlight||view?.modelScaleFlight||view?.elevationHandoff) queueRender();
-      if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
+      if(flying&&!flight) saveNavigationSnapshot();
+      else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });
   }
   root.querySelector('.map-help').addEventListener('toggle',queueRender);

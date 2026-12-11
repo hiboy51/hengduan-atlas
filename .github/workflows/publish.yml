@@ -91,7 +91,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [navigation, groups-mobile, groups-desktop, terrain, layout, content]
+        suite: [navigation, groups-mobile, groups-desktop, terrain, layout, content, saddles-mobile, saddles-desktop]
     steps:
       - uses: actions/checkout@v6
         with:

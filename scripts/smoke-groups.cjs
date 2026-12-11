@@ -562,8 +562,10 @@ async function checkMarkerReturn(browser, viewport) {
     ]);
     await waitFocused();
     const expected = await readPose();
-    const pitch=await page.evaluate(()=>history.state.atlas.camera.angle);
-    assert.ok(pitch<=30,'Yaha should first open along the view towards Gongga');
+    const pitch=Number(await page.locator('#ha-scene > canvas').getAttribute('data-camera-pitch') ?? NaN);
+    assert.ok(Number.isFinite(pitch)&&pitch<=30,'Yaha should first open along the view towards Gongga: '+pitch);
+    const savedPitch=await page.evaluate(()=>history.state.atlas.camera.angle);
+    assert.ok(Math.abs(savedPitch-pitch)<.01,'Yaha settled camera and history differ: '+pitch+' vs '+savedPitch);
     // Yaha has already been focused; the next marker tap should open its detail.
     await activate(marker);
     await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo' &&

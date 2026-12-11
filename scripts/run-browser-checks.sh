@@ -23,8 +23,9 @@ case "$suite" in
     run map-framing
     run satellite-seams
     ;;
+  saddles-mobile) run saddles mobile ;;
+  saddles-desktop) run saddles desktop ;;
   layout)
-    run saddles
     run typography
     run geography-index
     ;;

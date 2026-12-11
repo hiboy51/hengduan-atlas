@@ -6,6 +6,8 @@ const input=fs.readFileSync(path.join(__dirname,'../content/saddle-data.js'),'ut
 const saddles=JSON.parse(input.slice(input.indexOf('=')+1).trim().replace(/;$/,''));
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
 const timeout=24000;
+const device=process.argv[3]||'all';
+assert.ok(['all','mobile','desktop'].includes(device),'Expected all, mobile or desktop');
 const dual=['zimei-pass','yaha-pass'];
 const canvas='#ha-scene > canvas';
 
@@ -18,8 +20,15 @@ async function testSaddles(browser,viewport){
     for(const [id,data] of Object.entries(saddles)){
       const hash='#place='+id+(dual.includes(id)?'&view=saddle':'');
       await page.goto(new URL(hash,base).href,{waitUntil:'commit',timeout});
-      await page.waitForFunction(({id,canvas})=>document.querySelector(canvas)?.dataset.core==='core-'+id&&
-        document.querySelector('#hengduan-atlas:not([data-atlas-loading])'),{id,canvas},{timeout});
+      await page.waitForFunction(({id,hash,canvas})=>location.hash===hash&&
+        document.querySelector(canvas)?.dataset.core==='core-'+id&&
+        document.querySelector('#hengduan-atlas:not([data-atlas-loading])'),{id,hash,canvas},{timeout,polling:100}).catch(async error=>{
+        const state=await page.evaluate(canvas=>({hash:location.hash,core:document.querySelector(canvas)?.dataset.core,
+          imagery:document.querySelector(canvas)?.dataset.imagery,
+          active:document.visibilityState,loading:document.querySelector('#hengduan-atlas')?.hasAttribute('data-atlas-loading')}),canvas).catch(()=>null);
+        console.error('Saddle core did not render', {id,viewport,state,errors});
+        throw error;
+      });
       const result=await page.evaluate(()=>{
         const scene=document.querySelector('#ha-scene');
         const frame=scene.getBoundingClientRect();
@@ -85,6 +94,9 @@ async function testSaddles(browser,viewport){
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
-    await Promise.all([{width:1378,height:900},{width:320,height:640}].map(vp=>testSaddles(browser,vp)));
+    // Only one active page per software renderer. Competing WebGL pages can
+    // stall animation callbacks and hide a valid page behind another viewport.
+    if(device!=='mobile') await testSaddles(browser,{width:1378,height:900});
+    if(device!=='desktop') await testSaddles(browser,{width:320,height:640});
   }finally{await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
