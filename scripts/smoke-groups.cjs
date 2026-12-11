@@ -5,12 +5,27 @@ const {chromium} = require('playwright');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
+const coldNavigationTimeout = 60000;
+const device = process.argv[3] || 'all';
+assert.ok(['all', 'mobile', 'desktop'].includes(device), 'Expected all, mobile or desktop');
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
   siguniang: ['siguniang-yaomei', 'siguniang'], yading: ['yading-xian', 'xian'],
   meili: ['feilai', 'feilai'], yulong: ['tiger', 'tiger'], jiuzhai: ['five-flower', 'five-flower-lake'],
   'genie-south': ['genie', 'genie'], xindu: ['xinduqiao','xinduqiao'],
 };
+
+async function openRoute(page, hash) {
+  const target = new URL(hash, base);
+  if (page.url() === 'about:blank') {
+    await page.goto(target.href, {waitUntil: 'commit', timeout: coldNavigationTimeout});
+    return;
+  }
+  if (new URL(page.url()).hash === target.hash) return;
+  // Only genuine cold starts need a new document.
+  await page.evaluate(hash => { location.hash = hash; }, target.hash);
+  await page.waitForFunction(hash => location.hash === hash && history.state?.atlas?.route === hash, target.hash, {timeout});
+}
 
 async function expectRoute(page, group, member = null) {
   await page.waitForFunction(({group, member}) => {
@@ -45,7 +60,7 @@ async function tapReadingIfNeeded(page, target) {
 }
 
 async function checkGroup(page, group, member, place, full = false) {
-  await page.goto(new URL('#group=' + group, base).href, {waitUntil: 'commit', timeout});
+  await openRoute(page, '#group=' + group);
   await ensureReady(page);
   await expectRoute(page, group);
   const terrain = 'close-' + group + (['gongga','yulong','xindu'].includes(group) ? '-group' : '');
@@ -117,11 +132,11 @@ async function checkGroup(page, group, member, place, full = false) {
     await page.waitForFunction(() => !document.fullscreenElement, null, {timeout});
   }
   if (group === 'gongga') {
-    await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
+    await openRoute(page, '#group=gongga');
     await memberControl(page, 'lengga').click({timeout});
     await expectRoute(page, group, 'lengga');
     // A group-only peak gets an in-scene zoom instead of a broken standalone link.
-    await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
+    await openRoute(page, '#group=gongga');
     await memberControl(page, 'xiaogongga').click({timeout});
     await tapReadingIfNeeded(page, detail);
     await detail.click({timeout});
@@ -133,7 +148,7 @@ async function checkGroup(page, group, member, place, full = false) {
     await expectRoute(page, group, 'xiaogongga');
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), null);
     for (const viewpoint of ['yaha', 'zimei']) {
-      await page.goto(new URL('#group=gongga', base).href, {waitUntil:'commit',timeout});
+      await openRoute(page, '#group=gongga');
       await memberControl(page, viewpoint).click({timeout});
       await expectRoute(page, group, viewpoint);
       const direction = page.locator('[data-group-direction]');
@@ -155,7 +170,7 @@ async function checkGroup(page, group, member, place, full = false) {
 }
 
 async function checkGroupSearch(page) {
-  await page.goto(new URL('#view=places', base).href, {waitUntil: 'commit', timeout});
+  await openRoute(page, '#view=places');
   const search = page.locator('#ha-place-query');
   await search.waitFor({timeout});
   assert.equal(await page.locator('.group-directory').count(), 0, 'Separate group directory should be removed');
@@ -169,7 +184,7 @@ async function checkGroupSearch(page) {
 }
 
 async function checkSingleDirectorySearch(page) {
-  await page.goto(new URL('?directory-layout=1#view=places',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#view=places');
   const layout=page.locator('#hengduan-atlas:not([data-atlas-loading]) .place-directory');
   await layout.waitFor({timeout});
   const search=layout.locator('#ha-place-query');
@@ -202,7 +217,7 @@ async function checkSingleDirectorySearch(page) {
   assert.equal(await search.inputValue(),'孙中山峰');
 
   // This previously shareable reference does not reintroduce a search panel.
-  await page.goto(new URL('?directory-layout=2#preview=preview-extent-%E5%8C%97%E7%BC%98',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#preview=preview-extent-%E5%8C%97%E7%BC%98');
   await ensureReady(page);
   const directory=page.getByRole('button',{name:'打开地标目录',exact:true});
   await tapReadingIfNeeded(page,directory);
@@ -212,7 +227,7 @@ async function checkSingleDirectorySearch(page) {
 }
 
 async function checkDirectoryRowLayout(page) {
-  await page.goto(new URL('#view=places&category=peak',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#view=places&category=peak');
   await page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query').waitFor({timeout});
   const rows=page.locator('.stop-list');
   for(const zoom of ['100%','150%']){
@@ -248,7 +263,7 @@ async function checkExpandedGongga(page) {
     zhongshan:['中山峰','6886 米'], edgar:['爱德嘉峰','6618 米'], riwuqie:['日乌且峰','6376 米'],
     reddomain:['勒多曼因','6112 米'], daddomain:['达多曼因','6380 米']
   };
-  await page.goto(new URL('?new-peaks=1#group=gongga',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#group=gongga');
   await ensureReady(page);
   const elevationList=page.locator('.group-elevations');
   await tapReadingIfNeeded(page,elevationList);
@@ -273,7 +288,7 @@ async function checkExpandedGongga(page) {
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
 
   // The existing directory finds a group-only peak by alias, without adding it to the default list.
-  await page.goto(new URL('?new-peaks=2#view=places',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#view=places');
   const search=page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query');
   await search.waitFor({timeout});
   assert.equal(await page.locator('[data-directory-member=zhongshan]').count(),0);
@@ -286,7 +301,7 @@ async function checkExpandedGongga(page) {
 
 async function checkExpandedYading(page) {
   const extras=['牛奶海','五色海','珍珠海','洛绒牛场','冲古草甸','冲古寺'];
-  await page.goto(new URL('?yading-expansion=1#group=yading',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#group=yading');
   await ensureReady(page);
   const list=page.locator('.group-elevations');
   await tapReadingIfNeeded(page,list);
@@ -320,7 +335,7 @@ async function checkExpandedYading(page) {
   assert.match(await fifthLakeElevation.locator('strong').textContent(),/约 4530 米/);
 
   // The monastery does not require a new map mode or a duplicate catalogue entry.
-  await page.goto(new URL('?yading-expansion=2#view=places',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#view=places');
   const query=page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-place-query');
   await query.fill('冲古寺',{timeout});
   await page.locator('[data-directory-member=chonggu-temple]').click({timeout});
@@ -338,8 +353,7 @@ async function checkExpandedYading(page) {
 }
 
 async function checkZesangla(page) {
-  await page.evaluate(()=>{location.hash='view=places&category=viewpoint';});
-  await page.waitForURL('**#view=places&category=viewpoint',{timeout});
+  await openRoute(page, '#view=places&category=viewpoint');
   const result=page.locator('#hengduan-atlas:not([data-atlas-loading]) [data-directory-member=zesangla]');
   await result.waitFor({timeout});
   assert.match(await result.textContent(),/泽桑拉空中花园.*观景台/);
@@ -362,7 +376,7 @@ async function checkZesangla(page) {
 }
 
 async function checkSiguniangValleys(page){
-  await page.goto(new URL('#group=siguniang',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#group=siguniang');
   await ensureReady(page);
   await expectRoute(page,'siguniang');
   const all=page.locator('.group-elevation-section h2');
@@ -383,7 +397,7 @@ async function checkSiguniangValleys(page){
 }
 
 async function checkJiuzhai(page){
-  await page.goto(new URL('#view=places&category=site&q='+encodeURIComponent('九寨沟'),base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#view=places&category=site&q='+encodeURIComponent('九寨沟'));
   const directory=page.locator('.stop-list');
   const group=directory.locator('[data-directory-group=jiuzhai]');
   await group.waitFor({timeout});
@@ -410,7 +424,7 @@ async function checkJiuzhai(page){
 }
 
 async function checkSaddle(page) {
-  await page.goto(new URL('#place=zheduo-pass', base).href, {waitUntil: 'commit', timeout});
+  await openRoute(page, '#place=zheduo-pass');
   await ensureReady(page);
   const controls = page.getByRole('group', {name: '垭口地图视图'});
   const annotate = controls.getByRole('button', {name: '鞍部读图', exact: true});
@@ -436,29 +450,31 @@ async function checkSaddle(page) {
 
 }
 
-async function checkCompass(page) {
-  const bearing = () => page.locator('.compass i').evaluate(element=>parseFloat(element.style.transform.slice(7)));
-  const horizontalBearing=()=>page.evaluate(()=>{
+async function checkCompass(browser, viewport) {
+  const bearing = page => page.locator('.compass i').evaluate(element=>parseFloat(element.style.transform.slice(7)));
+  const horizontalBearing=page=>page.evaluate(()=>{
     const yaw=history.state.atlas.camera.yaw;
     return Math.atan2(Math.sin(yaw),Math.cos(yaw))*180/Math.PI;
   });
   const turnDistance=(a,b)=>Math.abs(Math.atan2(Math.sin((a-b)*Math.PI/180),Math.cos((a-b)*Math.PI/180))*180/Math.PI);
   for(const [hash,side] of [['#group=gongga&member=yaha',-1],['#group=siguniang',1],['#place=kawagebo',1]]){
-    await page.goto(new URL('?compass-check='+side+'-'+encodeURIComponent(hash)+hash,base).href,{waitUntil:'commit',timeout});
-    await ensureReady(page);
-    const prior=await bearing();
-    assert.equal(Math.sign(prior),side,hash+' placed north on the wrong side');
-    assert.ok(turnDistance(prior,await horizontalBearing())<.02,hash+' north arrow disagrees with the horizontal meridian');
-    const position=await page.evaluate(()=>history.state.atlas.camera);
-    await page.getByRole('button',{name:'恢复正北',exact:true}).click({timeout});
-    await page.waitForFunction(()=>document.querySelector('.compass i').style.transform==='rotate(0deg)',null,{timeout});
-    await page.waitForFunction(()=>Math.abs(Math.sin(history.state.atlas.camera.yaw))<1e-6,null,{timeout});
-    const reset=await page.evaluate(()=>history.state.atlas.camera);
-    assert.ok(Math.cos(reset.yaw)>.99999,'Reset should look north, not south');
-    for(const key of ['u','v','zoom']) assert.ok(Math.abs(position[key]-reset[key])<1e-5,'Reset changed '+key);
+    await withPage(browser, viewport, 'compass '+hash, async page => {
+      await openRoute(page, hash);
+      await ensureReady(page);
+      const prior=await bearing(page);
+      assert.equal(Math.sign(prior),side,hash+' placed north on the wrong side');
+      assert.ok(turnDistance(prior,await horizontalBearing(page))<.02,hash+' north arrow disagrees with the horizontal meridian');
+      const position=await page.evaluate(()=>history.state.atlas.camera);
+      await page.getByRole('button',{name:'恢复正北',exact:true}).click({timeout});
+      await page.waitForFunction(()=>document.querySelector('.compass i').style.transform==='rotate(0deg)',null,{timeout});
+      await page.waitForFunction(()=>Math.abs(Math.sin(history.state.atlas.camera.yaw))<1e-6,null,{timeout});
+      const reset=await page.evaluate(()=>history.state.atlas.camera);
+      assert.ok(Math.cos(reset.yaw)>.99999,'Reset should look north, not south');
+      for(const key of ['u','v','zoom']) assert.ok(Math.abs(position[key]-reset[key])<1e-5,'Reset changed '+key);
+    });
   }
-  if(page.viewportSize().width>=760){
-    await page.goto(new URL('?compass-check=drag#group=siguniang',base).href,{waitUntil:'commit',timeout});
+  if(viewport.width>=760) await withPage(browser, viewport, 'compass drag', async page => {
+    await openRoute(page, '#group=siguniang');
     await ensureReady(page);
     const rect=await page.locator('#ha-scene > canvas').boundingBox();
     const x=rect.x+rect.width*.49,y=rect.y+rect.height*.37;
@@ -468,17 +484,17 @@ async function checkCompass(page) {
       await page.mouse.move(x+dx,y+dy,{steps:6});
       await page.mouse.up();
     };
-    const before=await bearing();
+    const before=await bearing(page);
     const beforeTilt=await page.evaluate(()=>history.state.atlas.camera.angle);
     await drag(0,45);
     await page.waitForFunction(start=>Math.abs(history.state.atlas.camera.angle-start)>2,beforeTilt,{timeout});
-    assert.ok(turnDistance(await bearing(),before)<.02,'A vertical drag must not rotate the compass');
+    assert.ok(turnDistance(await bearing(page),before)<.02,'A vertical drag must not rotate the compass');
     await drag(65,0);
-    const turned=await bearing();
+    const turned=await bearing(page);
     assert.ok(turned<before-4,'Dragging the terrain right should turn north counterclockwise');
     await drag(-65,0);
-    assert.ok(turnDistance(await bearing(),before)<.05,'Undoing the drag should restore the original bearing');
-  }
+    assert.ok(turnDistance(await bearing(page),before)<.05,'Undoing the drag should restore the original bearing');
+  });
 }
 
 async function checkFlatCompass(browser) {
@@ -490,7 +506,7 @@ async function checkFlatCompass(browser) {
         return type==='webgl2'?null:get.call(this,type,...args);
       };
     });
-    await page.goto(new URL('#group=gongga',base).href,{waitUntil:'commit',timeout});
+    await openRoute(page, '#group=gongga');
     await ensureReady(page);
     assert.equal(await page.locator('#ha-scene > canvas').getAttribute('data-mode'),'relief');
     assert.equal(await page.locator('.compass i').evaluate(element=>element.style.transform),'rotate(0deg)');
@@ -498,7 +514,7 @@ async function checkFlatCompass(browser) {
 }
 
 async function checkPeakReading(page) {
-  await page.goto(new URL('?copy=peaks#group=siguniang&member=siguniang-san', base).href, {waitUntil:'commit',timeout});
+  await openRoute(page, '#group=siguniang&member=siguniang-san');
   await ensureReady(page);
   await expectRoute(page,'siguniang','siguniang-san');
   for (const id of ['siguniang-er','siguniang-san','siguniang-yaomei']) {
@@ -519,7 +535,7 @@ async function checkPeakReading(page) {
   assert.equal(await sources.locator('a').first().isVisible(),false,'Sources should not compete with the reading');
   await sources.locator('summary').click({timeout});
   assert.ok(await sources.getByRole('link',{name:'三峰资料'}).isVisible(),'Sources should remain accessible');
-  await page.goto(new URL('?copy=group#group=siguniang',base).href,{waitUntil:'commit',timeout});
+  await openRoute(page, '#group=siguniang');
   await ensureReady(page);
   const summary=page.locator('.group-elevations[aria-label="四座山峰地标与海拔"]');
   await tapReadingIfNeeded(page,summary);
@@ -531,7 +547,7 @@ async function checkMarkerReturn(browser, viewport) {
   const mobile = viewport.width < 760;
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   try {
-    await page.goto(new URL('#group=gongga', base).href, {waitUntil: 'commit', timeout});
+    await openRoute(page, '#group=gongga');
     await ensureReady(page);
     const marker = page.locator('[data-group-marker=yaha]');
     const activate = control => mobile ? control.tap({timeout}) : control.click({timeout});
@@ -596,7 +612,6 @@ async function checkFreshMarkerLink(browser, viewport) {
   const mobile = viewport.width < 760;
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   // A cold document load gets its own deadline; interaction timeouts stay unchanged.
-  const coldNavigationTimeout = 60000;
   try {
     await page.goto(new URL('#group=gongga&member=yaha', base).href, {
       waitUntil: 'commit',
@@ -616,34 +631,44 @@ async function checkFreshMarkerLink(browser, viewport) {
   }
 }
 
+async function withPage(browser, viewport, label, run) {
+  const mobile = viewport.width < 760;
+  const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce'});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('requestfailed', request => {
+    if (!page.isClosed() && request.failure()?.errorText !== 'net::ERR_ABORTED') {
+      console.error('Request failed', new URL(request.url()).pathname, request.failure()?.errorText);
+    }
+  });
+  try {
+    console.log('Checking ' + label + ' at ' + viewport.width + ' px');
+    await run(page);
+    assert.deepEqual(errors, [], 'Unexpected application errors in ' + label);
+  } catch (error) {
+    console.error('Browser failure in ' + label, page.url(), errors);
+    throw error;
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
-    for (const viewport of [{width: 320, height: 700}, {width: 1378, height: 950}]) {
+    const viewports = [];
+    if (device !== 'desktop') viewports.push({width: 320, height: 700});
+    if (device !== 'mobile') viewports.push({width: 1378, height: 950});
+    for (const viewport of viewports) {
       const mobile = viewport.width < 760;
-      const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce'});
-      const errors = [];
-      page.on('pageerror', error => errors.push(error.message));
-      try {
-        for (const [id, [member, place]] of Object.entries(linkedMembers)) {
-          await checkGroup(page, id, member, place, mobile && id === 'yala');
-          console.log('Verified group ' + id + ' at ' + viewport.width + ' px');
-        }
-        await checkCompass(page);
-        await checkPeakReading(page);
-        await checkGroupSearch(page);
-        await checkDirectoryRowLayout(page);
-        await checkSingleDirectorySearch(page);
-        await checkExpandedGongga(page);
-        await checkExpandedYading(page);
-        await checkSiguniangValleys(page);
-        await checkJiuzhai(page);
-        await checkZesangla(page);
-        await checkSaddle(page);
-        console.log('Verified group search and saddle annotation at ' + viewport.width + ' px');
-        assert.deepEqual(errors, [], 'Unexpected application errors');
-      } finally {
-        await page.close();
+      for (const [id, [member, place]] of Object.entries(linkedMembers)) {
+        await withPage(browser, viewport, 'group ' + id, page => checkGroup(page, id, member, place, mobile && id === 'yala'));
+      }
+      await checkCompass(browser, viewport);
+      for (const check of [checkPeakReading, checkGroupSearch, checkDirectoryRowLayout,
+        checkSingleDirectorySearch, checkExpandedGongga, checkExpandedYading, checkSiguniangValleys,
+        checkJiuzhai, checkZesangla, checkSaddle]) {
+        await withPage(browser, viewport, check.name, check);
       }
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
       await checkMarkerReturn(browser, markerViewport);
@@ -651,7 +676,7 @@ async function main() {
       await checkFreshMarkerLink(browser, markerViewport);
       console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
     }
-    await checkFlatCompass(browser);
+    if (device !== 'mobile') await checkFlatCompass(browser);
   } finally {
     await browser.close();
   }

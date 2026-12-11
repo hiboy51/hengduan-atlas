@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+suite=${1:?Expected browser suite name}
+base=${2:-http://127.0.0.1:8765/web/}
+cd "$(dirname "$0")/.."
+
+run() {
+  printf '\n== %s ==\n' "$1"
+  local name=$1
+  shift
+  node "scripts/smoke-$name.cjs" "$base" "$@"
+}
+
+case "$suite" in
+  navigation) run web ;;
+  groups-mobile) run groups mobile ;;
+  groups-desktop) run groups desktop ;;
+  terrain)
+    run map-transitions
+    run map-labels
+    run map-framing
+    run satellite-seams
+    ;;
+  layout)
+    run saddles
+    run typography
+    run geography-index
+    ;;
+  content)
+    run landmark-elevations
+    run landmark-photos
+    run added-atlas-landmarks
+    run genie-south
+    ;;
+  *) printf 'Unknown browser suite: %s\n' "$suite" >&2; exit 2 ;;
+esac
