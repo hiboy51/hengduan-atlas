@@ -95,6 +95,7 @@ jobs:
           - navigation
           - groups-mobile
           - groups-desktop
+          - groups-mobile-slow-return
           - terrain
           - map-labels
           - extent-desktop

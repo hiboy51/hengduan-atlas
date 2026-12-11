@@ -312,6 +312,12 @@ function amountText(story,amount,selectedRiver,areaId){
     // Keep the detailed outgoing surface while the camera leaves it; the HD patch fades as zoom falls.
     flight.departureCutoff=flight.zoomArc?108:Math.max(108,flight.to.zoom*1.04);
     flight.departureLatest=.74;
+    if(terrain.core){
+      // A slow first frame can already be outside the outgoing HD zoom band.
+      // Draw the start of the pullback before allowing the normal handoff.
+      flight.checkpoints=[.0625,...(flight.checkpoints||[.25])];
+      flight.departureFirstFrame=true;
+    }
   }
   function shapeLandmarkFlight(distance){
     if(!flight||distance<.8) return;
@@ -1776,6 +1782,7 @@ function renderReferencePreview(){
     }
     if(rendered){
       const {position}=rendered.camera,{target}=rendered.orbit;
+      canvas.dataset.cameraZoom=camera.zoom.toFixed(3);
       canvas.dataset.cameraPitch=(Math.atan2(position.y-target.y,Math.hypot(position.x-target.x,position.z-target.z))*180/Math.PI).toFixed(3);
     }
     compass.querySelector('i').style.transform='rotate('+Number(northCompassBearing(rendered).toFixed(3))+'deg)';
@@ -1964,7 +1971,8 @@ function renderReferencePreview(){
             camera.angle+=Math.max(0,flight.pitchCrest-(flight.from.angle+flight.to.angle)/2)*arch;
           }
         }
-        if((flight.departureCutoff&&camera.zoom<=flight.departureCutoff)||(flight.departureLatest&&t>=flight.departureLatest)) flight.departure=null;
+        if(!flight.departureFirstFrame&&((flight.departureCutoff&&camera.zoom<=flight.departureCutoff)||(flight.departureLatest&&t>=flight.departureLatest))) flight.departure=null;
+        flight.departureFirstFrame=false;
         vertical=flight.fromVertical+(flight.toVertical-flight.fromVertical)*ease;
         if(t===1) flight=null;
       }else if(!nextPose){

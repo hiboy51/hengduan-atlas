@@ -7,6 +7,7 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
 const coldNavigationTimeout = 60000;
 const device = process.argv[3] || 'all';
+const markerOnly = process.argv[4] === 'marker';
 assert.ok(['all', 'mobile', 'desktop'].includes(device), 'Expected all, mobile or desktop');
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
@@ -543,7 +544,7 @@ async function checkPeakReading(page) {
 
 }
 
-async function checkMarkerReturn(browser, viewport) {
+async function checkMarkerReturn(browser, viewport, slow=false) {
   const mobile = viewport.width < 760;
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   try {
@@ -581,15 +582,30 @@ async function checkMarkerReturn(browser, viewport) {
       window.returnSamples = [];
       const observer = new MutationObserver(() => {
         if (scene.dataset.group !== 'gongga') return;
-        const pose = [readout.textContent, compass.style.transform];
+        const sample = [readout.textContent, compass.style.transform, canvas.dataset.core,
+          canvas.dataset.cameraZoom, canvas.dataset.cameraPitch];
         const last = window.returnSamples.at(-1);
-        if (last?.[0] === pose[0] && last?.[1] === pose[1]) return;
-        window.returnSamples.push([...pose, canvas.dataset.core]);
+        if (last && sample.every((value,i)=>last[i]===value)) return;
+        window.returnSamples.push(sample);
       });
       observer.observe(scene, {attributes: true, attributeFilter: ['data-group']});
-      observer.observe(canvas, {attributes: true, attributeFilter: ['data-core']});
+      observer.observe(canvas, {attributes: true, attributeFilter: ['data-core', 'data-camera-zoom', 'data-camera-pitch']});
       observer.observe(readout, {childList: true});
       observer.observe(compass, {attributes: true, attributeFilter: ['style']});
+    });
+    if(slow) await page.evaluate(()=>{
+      const request=window.requestAnimationFrame.bind(window);
+      const cancel=window.cancelAnimationFrame.bind(window);
+      const pending=new Map();
+      window.requestAnimationFrame=callback=>{
+        const id=request(()=>{
+          pending.set(id,setTimeout(()=>{pending.delete(id);callback(performance.now());},850));
+        });
+        return id;
+      };
+      window.cancelAnimationFrame=id=>{
+        clearTimeout(pending.get(id));pending.delete(id);cancel(id);
+      };
     });
     await activate(page.locator('[data-place-group]').filter({visible: true}).first());
     await expectRoute(page, 'gongga', 'yaha');
@@ -613,8 +629,9 @@ async function checkMarkerReturn(browser, viewport) {
     const samples = await page.evaluate(() => window.returnSamples);
     assert.ok(samples.some(([readout, bearing, core]) =>
       core === 'core-yaha-pass' && (readout !== expected[0] || bearing !== expected[1])),
-      'Early pullback should retain the outgoing HD tile');
-    assert.ok(samples.length >= 3, 'No intermediate camera poses during return');
+      'Early pullback should retain the outgoing HD tile: '+JSON.stringify(samples));
+    const poses = new Set(samples.map(([readout,bearing,,zoom,pitch])=>JSON.stringify([readout,bearing,zoom,pitch])));
+    assert.ok(poses.size >= 3, 'No intermediate camera poses during return: '+JSON.stringify(samples));
   } finally {
     await page.close();
   }
@@ -673,22 +690,24 @@ async function main() {
     if (device !== 'mobile') viewports.push({width: 1378, height: 950});
     for (const viewport of viewports) {
       const mobile = viewport.width < 760;
-      for (const [id, [member, place]] of Object.entries(linkedMembers)) {
-        await withPage(browser, viewport, 'group ' + id, page => checkGroup(page, id, member, place, mobile && id === 'yala'));
-      }
-      await checkCompass(browser, viewport);
-      for (const check of [checkPeakReading, checkGroupSearch, checkDirectoryRowLayout,
-        checkSingleDirectorySearch, checkExpandedGongga, checkExpandedYading, checkSiguniangValleys,
-        checkJiuzhai, checkZesangla, checkSaddle]) {
-        await withPage(browser, viewport, check.name, check);
+      if (!markerOnly) {
+        for (const [id, [member, place]] of Object.entries(linkedMembers)) {
+          await withPage(browser, viewport, 'group ' + id, page => checkGroup(page, id, member, place, mobile && id === 'yala'));
+        }
+        await checkCompass(browser, viewport);
+        for (const check of [checkPeakReading, checkGroupSearch, checkDirectoryRowLayout,
+          checkSingleDirectorySearch, checkExpandedGongga, checkExpandedYading, checkSiguniangValleys,
+          checkJiuzhai, checkZesangla, checkSaddle]) {
+          await withPage(browser, viewport, check.name, check);
+        }
       }
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
-      await checkMarkerReturn(browser, markerViewport);
+      await checkMarkerReturn(browser, markerViewport, markerOnly && mobile);
       console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
       await checkFreshMarkerLink(browser, markerViewport);
       console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
     }
-    if (device !== 'mobile') await checkFlatCompass(browser);
+    if (!markerOnly && device !== 'mobile') await checkFlatCompass(browser);
   } finally {
     await browser.close();
   }
