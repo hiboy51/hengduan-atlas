@@ -1,0 +1,30 @@
+// Virtual frame timestamps make the GPU-stall regression independent of the runner's speed.
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {join} = require('node:path');
+const {runInNewContext} = require('node:vm');
+
+const clock = readFileSync(join(__dirname, '../src/map/motion-clock.js'), 'utf8');
+const advance = runInNewContext(clock + '\nadvanceMapTween');
+for (const [duration, cap] of [[1050, 82], [320, 96], [420, 80]]) {
+  const start = 500;
+  const normal = {start};
+  assert.equal(advance(normal, start - 1, duration, cap), 0);
+  assert.equal(advance(normal, start + 16, duration, cap), 16 / duration);
+  for (let t = 32; t < duration; t += 16) advance(normal, start + t, duration, cap);
+  assert.equal(advance(normal, start + duration, duration, cap), 1);
+
+  const slow = {start};
+  assert.equal(advance(slow, start + 1600, duration, cap), .25);
+  assert.equal(advance(slow, start + 3200, duration, cap), 1);
+
+  const uneven = {start};
+  let last = 0;
+  for (const t of [16, 40, 180, 400, 920, 1450, 2100, 3200]) {
+    const progress = advance(uneven, start + t, duration, cap);
+    assert.ok(progress >= last && progress <= 1);
+    last = progress;
+  }
+  assert.equal(last, 1);
+}
+console.log('Map motion keeps intermediate frames and finishes under sustained frame stalls.');

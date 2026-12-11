@@ -596,7 +596,17 @@ async function checkMarkerReturn(browser, viewport) {
       return scene.querySelector('canvas').dataset.core === '' &&
         scene.querySelector('#ha-reading').textContent === expected[0] &&
         document.querySelector('.compass i').style.transform === expected[1];
-    }, expected, {timeout});
+    }, expected, {timeout}).catch(async error => {
+      const rendered = await page.evaluate(() => {
+        const scene = document.querySelector('#ha-scene');
+        return {route: location.hash, core: scene?.querySelector('canvas')?.dataset.core,
+          readout: scene?.querySelector('#ha-reading')?.textContent,
+          bearing: document.querySelector('.compass i')?.style.transform,
+          samples: window.returnSamples?.slice(-6)};
+      }).catch(() => null);
+      console.error('Yaha return did not settle', {expected, rendered});
+      throw error;
+    });
     assert.equal(new URL(page.url()).hash, '#group=gongga&member=yaha');
     const samples = await page.evaluate(() => window.returnSamples);
     assert.ok(samples.some(([readout, bearing, core]) =>

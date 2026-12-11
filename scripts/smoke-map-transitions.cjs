@@ -52,7 +52,17 @@ async function waitBasemap(page, model) {
     const boundaries = Number(canvas.dataset.provinceLines);
     return scene.dataset.model === String(model) && canvas.dataset.modelBlend === (model ? '1.000' : '0.000') &&
       (model ? boundaries > 0 : boundaries === 0);
-  }, model, {timeout});
+  }, model, {timeout}).catch(async error => {
+    const rendered = await page.evaluate(() => {
+      const scene = document.querySelector('#ha-scene');
+      const canvas = scene?.querySelector('canvas');
+      return {route: location.hash, model: scene?.dataset.model, blend: canvas?.dataset.modelBlend,
+        boundaries: canvas?.dataset.provinceLines, core: canvas?.dataset.core,
+        frames: window.mapTransitionTrace?.frames.slice(-6)};
+    }).catch(() => null);
+    console.error('Basemap did not settle', {expectedModel: model, rendered});
+    throw error;
+  });
   const pixels=await page.locator('#ha-scene > canvas').evaluate(canvas=>{
     const probe=document.createElement('canvas');
     probe.width=probe.height=8;

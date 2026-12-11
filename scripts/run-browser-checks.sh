@@ -17,6 +17,7 @@ case "$suite" in
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
   terrain)
+    node scripts/check-map-motion-clock.cjs
     run map-transitions
     run map-labels
     run map-framing

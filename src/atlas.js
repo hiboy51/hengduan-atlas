@@ -186,6 +186,7 @@ detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
 Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,danglingSedaElevation);
 Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,danglingSedaSatellite);
 /* @include-line data/terrain/ridge-colors.js */
+/* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
 const geographicPlaces={
   tiger:[100.1141,27.1922],bing:[98.63212,28.00184],salt:[98.59337,29.04726],
@@ -1944,11 +1945,7 @@ function renderReferencePreview(){
       const moveCamera=Boolean(flight)||nextPose;
       let controlsMoved=false;
       if(flight){
-        const elapsed=Math.max(0,now-(flight.lastFrame??flight.start));
-        // Keep a few visible positions per flight even if a terrain upload delays a frame.
-        flight.elapsed=(flight.elapsed||0)+Math.min(82,elapsed);
-        flight.lastFrame=now;
-        const t=clamp(flight.elapsed/flight.duration,0,1);
+        const t=advanceMapTween(flight,now,flight.duration,82);
         const ease=flight.geographic?t*t*t*(10+t*(-15+6*t)):1-Math.pow(1-t,3);
         for(const key of Object.keys(camera)){
           camera[key]=flight.from[key]+(flight.to[key]-flight.from[key])*ease;

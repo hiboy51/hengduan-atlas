@@ -730,13 +730,11 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   const meshJump=switched?(currentElevation(detail,x,z)-currentElevation(oldDetail,x,z))*.001:0;
   if(switched){
     const from=previous-meshJump;
-    view.elevationHandoff=motion.matches||Math.abs(from)<.0002?null:{from,value:from,last:performance.now(),elapsed:0};
+    view.elevationHandoff=motion.matches||Math.abs(from)<.0002?null:{from,value:from,start:performance.now()};
   }
   if(view.elevationHandoff){
     const handoff=view.elevationHandoff,now=performance.now();
-    handoff.elapsed+=Math.min(80,now-handoff.last);
-    handoff.last=now;
-    const t=clamp(handoff.elapsed/420,0,1);
+    const t=advanceMapTween(handoff,now,420,80);
     handoff.value=handoff.from*(1-t*t*(3-2*t));
     if(t===1) view.elevationHandoff=null;
   }
@@ -791,14 +789,11 @@ function updateTerrainMix(view,key,target){
     view[key]=target;
     view[slot]=null;
   }else if(target!==(view[slot]?.to??view[key])){
-    view[slot]={from:view[key],to:target,last:now,elapsed:0};
+    view[slot]={from:view[key],to:target,start:now};
   }
   if(view[slot]){
     const tween=view[slot],{from,to}=tween;
-    // A slow frame must not erase the entire transition on a low-power GPU.
-    tween.elapsed+=Math.min(96,now-tween.last);
-    tween.last=now;
-    const t=clamp(tween.elapsed/320,0,1);
+    const t=advanceMapTween(tween,now,320,96);
     view[key]=from+(to-from)*t*t*(3-2*t);
     if(t===1){
       view[key]=to;
