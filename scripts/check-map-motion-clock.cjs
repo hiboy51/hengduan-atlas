@@ -27,4 +27,7 @@ for (const [duration, cap] of [[1050, 82], [320, 96], [420, 80]]) {
   }
   assert.equal(last, 1);
 }
+const flight = {start: 0, checkpoints: [.25, .5, .75]};
+assert.deepEqual([1600, 3200, 4800, 6400].map(now => advance(flight, now, 1050, 82)), [.25, .5, .75, 1],
+  'A stalled long-distance flight must still render departure, widest view, and arrival approach');
 console.log('Map motion keeps intermediate frames and finishes under sustained frame stalls.');

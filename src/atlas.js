@@ -321,6 +321,7 @@ function amountText(story,amount,selectedRiver,areaId){
     // One continuous flight. The zoom-out peaks along the path, not at a
     // separate stop, and the camera turns along the shortest heading.
     flight.zoomArc=approach/Math.sqrt(from.zoom*to.zoom);
+    flight.checkpoints=[.25,.5,.75];
     flight.pitchCrest=distance>=25?72:distance>=8?60:53;
   }
   function restoreMapFlight(pose,heightScale,source){

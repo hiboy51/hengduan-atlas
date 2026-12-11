@@ -6,7 +6,15 @@ function advanceMapTween(tween,now,duration,maxStep){
   const delta=Math.max(0,now-last);
   const previous=tween.elapsed??0;
   tween.last=Math.max(last,now);
-  const next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
-  tween.elapsed=previous<duration/4&&next>duration/2?duration/4:next;
+  let next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
+  if(tween.checkpoints){
+    // Submit a frame at each visual phase of a long flight, even if the
+    // elapsed clock jumps past the point where it reaches its widest view.
+    for(const checkpoint of tween.checkpoints){
+      const mark=checkpoint*duration;
+      if(previous<mark&&next>mark){next=mark;break;}
+    }
+  }else if(previous<duration/4&&next>duration/2) next=duration/4;
+  tween.elapsed=next;
   return Math.min(1,tween.elapsed/duration);
 }

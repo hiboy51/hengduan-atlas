@@ -219,7 +219,7 @@ async function checkDirectLandmarkFlight(browser){
     assert.ok(angles.length>=5,'Expected several rendered poses during the flight');
     assert.ok(angles.every(a=>a>=Math.min(start,end)-.15&&a<=Math.max(start,end)+.15),
       'A direct flight should not swing past the destination heading or briefly turn north');
-    assert.ok(frames.some(f=>f.model),'A far HD-to-HD flight should include a wide view');
+    assert.ok(frames.some(f=>f.model),'A far HD-to-HD flight should include a wide view: '+JSON.stringify(frames.slice(-12)));
     console.log('Verified direct landmark flight without a heading reversal');
   }finally{await page.close();}
 }
