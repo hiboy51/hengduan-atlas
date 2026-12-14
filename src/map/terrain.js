@@ -534,7 +534,7 @@ function getOptical(view,area){
 }
 function satelliteScene(){
   if(state.mode!=='places') return false;
-  if(state.group&&!groupLake()) return true;
+  if(state.group&&!groupCloseup()) return true;
   return Boolean(state.place||state.group)&&camera.zoom>=5;
 }
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
@@ -731,7 +731,11 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   const oldDetail=view.projectedDetail;
   const switched=Boolean(oldDetail&&oldDetail!==detail);
   const previous=view.elevationHandoff?.value||0;
-  const meshJump=switched?(currentElevation(detail,x,z)-currentElevation(oldDetail,x,z))*.001:0;
+  // Transfer the endpoint elevation, not the intervening peaks, across DEM changes.
+  const approach=flight?.localApproach?flight:null;
+  const focusX=approach?.focusX??x,focusZ=approach?.focusZ??z;
+  const meshJump=switched?(currentElevation(detail,focusX,focusZ)-currentElevation(oldDetail,focusX,focusZ))*.001:0;
+  if(approach&&switched) approach.focusEnd=currentElevation(detail,focusX,focusZ)*.001*approach.toVertical;
   if(switched){
     const from=previous-meshJump;
     view.elevationHandoff=motion.matches||Math.abs(from)<.0002?null:{from,value:from,start:performance.now()};
@@ -744,7 +748,9 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   }
   const correction=view.elevationHandoff?.value||0;
   if(move){
-    const elevation=flight?.focusHeight??((currentElevation(detail,x,z)*.001+correction)*exaggeration);
+    const elevation=approach
+      ?approach.focusStart+(approach.focusEnd+correction*approach.toVertical-approach.focusStart)*approach.focusEase
+      :(currentElevation(detail,x,z)*.001+correction)*exaggeration;
     const tilt=pose.angle*Math.PI/180;
     const distance=view.scale/pose.zoom;
     orbit.target.set(x,elevation,z);

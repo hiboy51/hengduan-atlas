@@ -18,6 +18,7 @@ case "$suite" in
     run exploration
     run web
     ;;
+  group-motion-*) run group-motion "${suite#group-motion-}/4" ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
   groups-mobile-slow-return) run groups mobile marker ;;

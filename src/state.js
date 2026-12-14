@@ -86,7 +86,10 @@ function navigateAtlas(apply){
     navigationInProgress=false;
   }
   const route=atlasRoute();
-  if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
+  if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)){
+    if(source.group&&(state.group===source.group||state.groupReturn?.id===source.group)) prepareGroupFlight();
+    retainDeparture(source.terrain);
+  }
   if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
     fromArticle=columnView.hidden&&previous.startsWith('#topic=')&&previous.includes('&article=');
     navigationDepth++;

@@ -152,7 +152,7 @@ async function checkGroup(page, group, member, place, full = false) {
     await expectRoute(page, group, 'xiaogongga');
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), '1');
     assert.ok(await canvas.evaluate(node => document.querySelector('#ha-scene > canvas') === node));
-    const localBack = page.getByRole('button', {name:'‹ 返回原视角', exact:true});
+    const localBack = page.locator('.group-return').filter({hasText:'返回聚落'});
     await localBack.click({timeout});
     await expectRoute(page, group);
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), null);
@@ -283,7 +283,7 @@ async function checkExpandedGongga(page) {
   }
   await elevationList.getByRole('link',{name:'中山峰',exact:true}).click({timeout});
   await expectRoute(page,'gongga','zhongshan');
-  await expectSelected(page,'zhongshan');
+  await page.locator('.closeup-anchor').waitFor({state:'visible',timeout});
   await tapReadingIfNeeded(page,page.locator('.summit-elevation'));
   assert.equal(await page.locator('#ha-title').textContent(),'中山峰');
   assert.equal(await page.locator('.summit-elevation strong').textContent(),'6886 米');
@@ -291,7 +291,7 @@ async function checkExpandedGongga(page) {
   assert.equal(await page.locator('#ha-action').isVisible(),false);
   await showMap(page);
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
-  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).click({timeout});
+  await page.locator('.group-return').filter({hasText:'返回聚落'}).click({timeout});
   await expectRoute(page,'gongga');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
 
@@ -343,7 +343,7 @@ async function checkExpandedYading(page) {
   assert.equal(await detail.textContent(),'局部近看');
   await detail.click({timeout});
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
-  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).click({timeout});
+  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).first().click({timeout});
   await expectRoute(page,'yading','chonggu-temple');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
 }
@@ -387,7 +387,7 @@ async function checkSiguniangValleys(page){
   assert.match(await elevation.textContent(),/花海子湿地海拔/);
   await showMap(page);
   await page.waitForURL('**#group=siguniang&member=siguniang-haizi&detail=1',{timeout});
-  await page.waitForFunction(()=>document.querySelector('#ha-map-kind').textContent==='聚落局部',null,{timeout});
+  await page.waitForFunction(()=>document.querySelector('#ha-map-kind').textContent==='卫星近景'&&document.querySelector('#ha-scene canvas').dataset.imagery==='close-siguniang',null,{timeout});
   await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
   await expectRoute(page,'siguniang');
 }

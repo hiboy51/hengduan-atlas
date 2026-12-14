@@ -24,10 +24,11 @@ function groupDetailCore(member){
   const id='core-'+(member.place||member.id);
   return demSource[id]?.parent===selectedGroup()?.area?id:null;
 }
-// Group-only lakes share the single-landmark viewer without inventing catalogue entries.
-function groupLake(){
+// A point in a local group uses the landmark viewer even without a finer DEM.
+// Regional overviews and sightlines need their surrounding labels.
+function groupCloseup(){
   const member=state.groupDetail&&selectedGroupMember();
-  return member?.kind==='lake'&&!member.target&&groupDetailCore(member)?member:null;
+  return member&&!member.target&&!selectedGroup().regionalScale?member:null;
 }
 function selectedGroup(){return state.mode==='places'&&landmarkGroups[state.group]||null;}
 function selectedGroupMember(){return selectedGroup()?.members.find(member=>member.id===state.groupMember)||null;}
@@ -124,7 +125,7 @@ function openGroupDetail(){
   if(!member) return;
   if(state.groupDetail){
     if(state.groupReturn) return returnToLandmarkGroup();
-    return openLandmarkGroup(state.group,groupLake()?null:member.id);
+    return openLandmarkGroup(state.group,groupCloseup()?null:member.id);
   }
   activateGroupMarker(member);
 }
@@ -188,10 +189,10 @@ function groupPose(id,member,detail,direction,from=null){
   if(!member) return {values:[...uv(...center),zoom,yaw],angle};
   const point=groupMemberPoint(member);
   if(detail){
-    if(groupLake()) return lakePose(member.place||member.id,point,member.detailZoom??242,from);
+    if(groupCloseup()?.kind==='lake') return lakePose(member.place||member.id,point,member.detailZoom??242,from);
     const hasCore=Boolean(groupDetailCore(member));
     const detailZoom=hasCore?member.detailZoom??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
-    return {values:[...uv(...point),detailZoom,yaw],angle:group.regionalScale?composition.angle:Math.min(angle,42)};
+    return {values:[...uv(...point),detailZoom,yaw],angle:group.regionalScale?composition.angle:from?clamp(from.angle,35,50):Math.min(angle,42)};
   }
   if(member.kind==='viewpoint'&&member.target){
     const target=group.members.find(item=>item.id===member.target);
@@ -223,7 +224,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null){
     placeContext:false,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
-  if(groupLake()) flyToLake(values,angle,groupDetailCore(member));
+  if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
   else fly(values,!root.hasAttribute('data-atlas-loading'),angle,850,true);
   scrollToMapOnMobile();
 }
@@ -240,10 +241,10 @@ function syncGroupUI(){
   const localDetail=Boolean(group&&state.groupDetail);
   const linked=state.mode==='places'&&state.place&&(state.groupReturn||groupLinksForPlace(state.place));
   groupReturnButton.hidden=!localDetail&&!linked;
-  const lake=groupLake();
-  const restoreFocus=localDetail&&(!lake||state.groupReturn?.member);
+  const closeup=groupCloseup();
+  const restoreFocus=localDetail&&(!closeup||state.groupReturn?.member);
   groupReturnButton.textContent=restoreFocus?'‹ 返回原视角':state.groupReturn?'‹ 返回聚落':'‹ 看周边地标';
-  groupReadingReturn.hidden=!linked&&!lake;
+  groupReadingReturn.hidden=!linked&&!closeup;
   groupReadingReturn.textContent=groupReturnButton.textContent;
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
@@ -395,7 +396,7 @@ function renderGroupReading(){
 }
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
-  groupOverlay.hidden=!group||!projected||Boolean(groupLake());
+  groupOverlay.hidden=!group||!projected||Boolean(groupCloseup());
   if(groupOverlay.hidden) return;
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();

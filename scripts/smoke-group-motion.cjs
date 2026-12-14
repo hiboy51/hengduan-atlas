@@ -1,0 +1,77 @@
+// Exercise marker handlers with animation enabled, including markers hidden by label collisions.
+// Run locally against a streaming build. Optional third argument selects a group or a CI shard, e.g. 1/4.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=process.argv[2]||'http://127.0.0.1:8875/web/';
+async function walk(browser,width){
+  const mobile=width<760;
+  const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  // Read live flight and rendered orbit without shipping test hooks in the atlas.
+  await page.route('**/tiles/atlas-*.js',async route=>{
+    const response=await route.fetch();
+    const source=await response.text();
+    const body=source.replace('function prepareGroupFlight(){',`
+      window.motionProbe=()=>({groups:Object.keys(landmarkGroups),members:selectedGroup()?.members,
+        area:state.area,pose:{...camera},moving:!!flight,smooth:flight?.localApproach,
+        duration:flight?.duration,focus:rendererCache.get(canvas)?.orbit.target.y});
+      function prepareGroupFlight(){`);
+    await route.fulfill({response,body});
+  });
+  try{
+    await page.goto(new URL('#group=gongga',base).href);
+    await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
+    const all=await page.evaluate(()=>motionProbe().groups);
+    const filter=process.argv[3],shard=filter?.match(/^([1-9]\d*)\/([1-9]\d*)$/);
+    const groups=all.filter((id,i)=>shard?i%Number(shard[2])===Number(shard[1])-1:!filter||filter===id);
+    assert.ok(groups.length,'Unknown group or empty shard '+filter);
+    for(const group of groups){
+      await page.evaluate(id=>{location.hash='group='+id},group);
+      await page.waitForFunction(id=>history.state?.atlas?.route==='#group='+id&&!motionProbe().moving&&
+        document.querySelector('#ha-scene canvas').dataset.imagery===motionProbe().area,group);
+      const {members}=await page.evaluate(()=>motionProbe());
+      for(const member of members){
+        const label=width+' '+group+'/'+member.id;
+        const result=await page.evaluate(async id=>{
+          const before=motionProbe().pose,depth=history.state.atlas.depth;
+          const canvas=document.querySelector('#ha-scene canvas');
+          document.querySelector('[data-group-marker="'+id+'"]').click();
+          const start=motionProbe(),height=[];
+          do{
+            await new Promise(requestAnimationFrame);
+            height.push(motionProbe().focus);
+          }while(motionProbe().moving);
+          const a=history.state.atlas;
+          return {before,depth:a.depth-depth,pose:motionProbe().pose,smooth:start.smooth,duration:start.duration,
+            same:canvas===document.querySelector('#ha-scene canvas'),height,place:a.map.place,member:a.map.groupMember,
+            scenic:a.map.groupDirection||a.map.placeRelation,anchor:!!document.querySelector('.closeup-anchor:not([hidden])')};
+        },member.id);
+        assert.equal(result.depth,1,label);
+        assert.equal(result.place||result.member,member.place||member.id,label);
+        assert.ok(result.same&&result.smooth&&result.duration===1100&&result.height.length>=10&&result.height.every(Number.isFinite),label+' '+JSON.stringify(result));
+        if(!result.scenic){
+          assert.ok(Math.abs(result.pose.yaw-result.before.yaw)<.001,label+' heading');
+          if(group!=='sanjiangyuan'&&!member.target)assert.ok(result.anchor,label+' missing pin');
+        }
+        if(group==='gongga'&&!member.place&&!member.target){
+          const h=result.height;
+          const variation=h.slice(1).reduce((n,y,i)=>n+Math.abs(y-h[i]),0);
+          assert.ok(variation<=Math.abs(h.at(-1)-h[0])+.001,label+' focus reversals '+h);
+        }
+        await page.goBack({waitUntil:'commit'});
+        await page.waitForFunction(id=>location.hash==='#group='+id&&!motionProbe().moving,group);
+        const restored=await page.evaluate(()=>motionProbe().pose);
+        for(const key of ['u','v','zoom','angle'])assert.ok(Math.abs(restored[key]-result.before[key])<.0001,label+' return '+key);
+        assert.ok(Math.cos(restored.yaw-result.before.yaw)>.999999,label+' return yaw');
+        console.log(label,'passed',result.height.length,'frames');
+      }
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await page.close()}
+}
+(async()=>{
+  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  try{for(const width of [390,1378])await walk(browser,width)}
+  finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

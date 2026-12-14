@@ -93,6 +93,10 @@ jobs:
       matrix:
         suite:
           - navigation
+          - group-motion-1
+          - group-motion-2
+          - group-motion-3
+          - group-motion-4
           - groups-mobile
           - groups-desktop
           - groups-mobile-slow-return
