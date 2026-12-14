@@ -64,8 +64,8 @@ for(const [origin,links] of Object.entries(placeConnections)){
 const articles=Object.values(columnLibrary).flatMap(topic=>topic.articles);
 for(const [id,observations] of Object.entries(articleObservations)){
   const article=articles.find(entry=>entry.id===id);
-  for(const [number,[target,label]] of Object.entries(observations)){
-    assert.ok(article?.sections[number-1]&&targets.has(target)&&label.trim(),'Invalid map link in '+id+' section '+number);
+  for(const [number,[target,label,cue]] of Object.entries(observations)){
+    assert.ok(article?.sections[number-1]&&targets.has(target)&&label.trim()&&cue.trim(),'Invalid map link in '+id+' section '+number);
   }
 }
 console.log('Verified map links for '+Object.keys(placeConnections).length+' destinations and '+Object.keys(articleObservations).length+' articles.');

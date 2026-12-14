@@ -2,12 +2,14 @@
 let navigationInProgress=false;
 let navigationSaveTimer;
 let navigationDepth=0;
+let fromArticle=false;
 const mapReturn=root.querySelector('[data-place-return]');
 const columnReturn=root.querySelector('#ha-column-return');
 
 function labelReturnButtons(){
-  root.querySelector('.mobile-place-rail [data-place-directory]').textContent=navigationDepth?'‹ 返回来处':'‹ 地标目录';
-  mapReturn.textContent=navigationDepth>0?'‹ 返回来处':state.mode==='places'?'‹ 地标目录':'‹ 山系总览';
+  const back=fromArticle?'‹ 返回正文':'‹ 返回来处';
+  root.querySelector('.mobile-place-rail [data-place-directory]').textContent=navigationDepth?back:'‹ 地标目录';
+  mapReturn.textContent=navigationDepth>0?back:state.mode==='places'?'‹ 地标目录':'‹ 山系总览';
   columnReturn.textContent=navigationDepth>0?'‹ 返回来处':'‹ 地图导览';
 }
 
@@ -45,7 +47,7 @@ function mapSceneKey(map){
 function navigationSnapshot(destination=false){
   const arrival=destination&&flight;
   return {
-    route:atlasRoute(),depth:navigationDepth,
+    route:atlasRoute(),depth:navigationDepth,fromArticle,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:{...state},camera:{...(arrival?.savedPose||arrival?.to||camera)},vertical:arrival?.toVertical??vertical,
@@ -86,6 +88,7 @@ function navigateAtlas(apply){
   const route=atlasRoute();
   if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
   if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
+    fromArticle=columnView.hidden&&previous.startsWith('#topic=')&&previous.includes('&article=');
     navigationDepth++;
     labelReturnButtons();
     history.pushState({atlas:navigationSnapshot(true)},'',route);
@@ -108,6 +111,7 @@ function restoreAtlasLocation(snapshot){
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
   const validSnapshot=snapshot?.route===location.hash;
+  fromArticle=validSnapshot&&Boolean(snapshot.fromArticle);
   // Closing the dialog over the same route must not rebuild the map or the article.
   if(validSnapshot&&exploreDialog.open&&!snapshot.explore&&snapshot.route===atlasRoute()){
     navigationDepth=snapshot.depth;

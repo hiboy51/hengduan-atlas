@@ -61,7 +61,9 @@ async function check(browser,width){
     assert.equal(await position(),y);
     await click(inline);
     await route('member=jiuzhai-panda&detail=1');
-    await page.goBack();
+    const back=page.locator(mobile?'.mobile-place-rail [data-place-directory]':'[data-place-return]');
+    assert.match(await back.textContent(),/返回正文/);
+    await back.click();
     await route('article=five-flower-water');
     await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,y);
     await page.locator(inline).waitFor();

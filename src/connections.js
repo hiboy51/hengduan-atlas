@@ -89,9 +89,19 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
-  'seasonal-wetlands':{2:['lashihai','对照拉市海，找低平的湖岸']},
-  'lakes-and-pools':{2:['jiuzhai-shuzheng','沿树正沟看小湖怎样逐级排列']},
-  'five-flower-water':{1:['jiuzhai-panda','沿日则沟向上游找熊猫海']},
-  'how-to-read-snowline':{1:['hailuo','到贡嘎山东坡看海螺沟冰舌']},
-  'hailuogou-monitoring':{2:['gongga','回到贡嘎主峰，辨认冰川上游的雪峰']}
+  'what-is-hengduan':{2:['jiuzhai','定位九寨沟','把九寨沟和黄龙一起放回岷山，再对照以邛崃山为东界的划法。']},
+  'tiger-leaping-gorge':{2:['tiger','看虎跳峡两侧的山脊','从江面向两侧看，最近的山脊与更远的峰顶，哪一处算峡谷的上缘？']},
+  'river-capture-evidence':{1:['yangtze-first-bend','到石鼓看长江第一湾','沿江面追踪今天的转弯。要知道江水从前流向哪里，还得去河谷外找沉积物。']},
+  'mountain-slope-climate':{2:['tiger','沿虎跳峡看两岸山坡','从江边向上找坡面由陡转缓的地方。要比较各处的干湿，还需要降水和蒸发记录。']},
+  'how-to-read-snowline':{2:['hailuo','到贡嘎山东坡看海螺沟冰舌','顺着谷地找冰舌的末端。冰从高处流到这里，末端的高度能当作雪线吗？']},
+  'hailuogou-monitoring':{2:['gongga','回望贡嘎主峰','从高处的雪峰往谷底看，想象冰向下游流动时，冰舌的边缘怎样向上游退。']},
+  'glacial-landforms':{1:['hailuo','看海螺沟冰川两侧的坡地','沿冰体边缘找裸露的坡面。要分清哪些地方刚刚露出，还得对照更早的影像。']},
+  'seasonal-wetlands':{2:['lashihai','对照拉市海的湖岸','找一段低平的岸边。水位同样升高一米，水边线在缓岸和陡岸会分别移出多远？']},
+  'lakes-and-pools':{2:['jiuzhai-shuzheng','沿树正沟看群海','沿谷底数一数相邻的水面，找出大湖面收窄、断开又重新出现的位置。']},
+  'five-flower-water':{1:['jiuzhai-panda','沿日则沟向上游找熊猫海','先比较两座湖的轮廓，再看水色。岸边照片里能辨认的倒木，在这个尺度还看得清吗？']},
+  'mountain-biodiversity':{2:['siguniang','看四姑娘山的山脊与沟谷','从一条谷地到相邻谷地，植物种子若要越过山脊，途中会经过哪些高度？']},
+  'forest-line-observations':{1:['hailuo','看海螺沟谷底的林缘','从冰舌往下游找成片的树林。林缘只能提示植被分布，样地树龄要靠实地调查。']},
+  'anatomy-of-a-pass':{1:['jianziwan-pass','找剪子弯山垭口','沿山脊看两侧高处之间的低凹处，再看公路怎样沿坡接近它。']},
+  'salt-and-caravan-valleys':{2:['salt','看澜沧江边的盐田','在江面和陡坡之间找能铺开晒盐台的地方。盐田靠江，卤水却取自盐井。']},
+  'parallel-rivers-protection':{2:['bing','在丙中洛看怒江第一湾','顺着江湾看连续的山坡。遗产地边界要对照保护区划图才能确定。']}
 };

@@ -1270,7 +1270,8 @@ function openColumn(key,articleId,sectionId){
   columnHeading.textContent=article.title;
   root.querySelector('#ha-column-deck').textContent=article.summary;
   const cover=root.querySelector('#ha-column-cover');
-  const image=imageFigure(article.image||placePhoto[article.place]);
+  const image=article.image?imageFigure(article.image):
+    landmarkPhotographs[article.place]?photoFigure(landmarkPhotographs[article.place]):imageFigure(placePhoto[article.place]);
   cover.replaceChildren(...(image?[image]:[]));
   cover.hidden=!image;
 
@@ -1292,10 +1293,14 @@ function openColumn(key,articleId,sectionId){
       section.append(paragraph);
     }
     const observation=articleObservations[article.id]?.[id];
-    if(observation&&observation[0]!==state.place&&observation[0]!==state.groupMember){
+    if(observation){
       const inset=document.createElement('div');
-      inset.className='continue-trip';
-      inset.append(tripButton(observation));
+      inset.className='continue-trip map-observation';
+      const cue=document.createElement('p');
+      cue.textContent=observation[2];
+      const link=tripButton(observation);
+      link.textContent='地图观察 · '+link.textContent;
+      inset.append(cue,link);
       section.append(inset);
     }
     const outline=document.createElement('a');
@@ -1319,7 +1324,8 @@ function openColumn(key,articleId,sectionId){
     sourceList.append(link);
   }
   const place=Object.hasOwn(places,article.place)?article.place:null;
-  columnExample.hidden=!place||state.place===place;
+  columnExample.hidden=!place||state.place===place||
+    Object.values(articleObservations[article.id]||{}).some(([target])=>target===place);
   if(place){
     columnExample.href='#'+new URLSearchParams({place});
     columnExample.dataset.place=place;
