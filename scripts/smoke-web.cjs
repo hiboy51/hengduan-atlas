@@ -368,7 +368,14 @@ async function checkSatelliteDirectoryShortcuts(browser) {
       }
       await page.goto(new URL('?browse-tags=clear#view=places&q='+encodeURIComponent('中山峰'),base).href,{waitUntil:'commit',timeout});
       await page.locator('[data-directory-member=zhongshan]').click({timeout});
-      await trigger.click({timeout});
+      await openReading();
+      const exits=page.locator('#ha-reading-panel .exploration-exit');
+      await exits.getByRole('button',{name:/返回「中山峰」搜索结果/}).click({timeout});
+      assert.equal(await explore.locator('input').inputValue(),'中山峰');
+      await explore.locator('[data-destination=zhongshan]').waitFor({timeout});
+      await explore.locator('[data-dismiss]').click({timeout});
+      await explore.waitFor({state:'hidden',timeout});
+      await exits.locator('[data-explore-exit=fresh]').click({timeout});
       assert.equal(await explore.locator('input').inputValue(),'');
       await explore.locator('[data-kind=ice]').click({timeout});
       await explore.locator('[data-destination=hailuo]').click({timeout});
@@ -376,7 +383,7 @@ async function checkSatelliteDirectoryShortcuts(browser) {
       await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
       if(mobile) await openReading();
       assert.equal(await page.locator('.satellite-directory').isVisible(),false,'No satellite shortcuts on the regional overview');
-      console.log('Verified category shortcuts, back and stale-search reset at '+viewport.width+' px.');
+      console.log('Verified category shortcuts, back, search resume and fresh exploration at '+viewport.width+' px.');
     }finally{await page.close();}
   }
 }
