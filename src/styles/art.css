@@ -513,3 +513,7 @@
 }
 #hengduan-atlas .panel .external-photo-list small{grid-column:1;font-size:.72rem;color:var(--atlas-muted)}
 #hengduan-atlas .panel .external-photo-arrow{grid-area:1/2/3/3;padding-inline:1px}
+#hengduan-atlas .sight-distance.sight-key::before{
+  content:"";position:absolute;top:-4px;left:22%;right:22%;border-top:2px dashed #fff4d7;
+  filter:drop-shadow(0 1px 1px #142821)
+}

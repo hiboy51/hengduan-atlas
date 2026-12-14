@@ -404,15 +404,12 @@ function drawGroupMarkers(projected){
   const anchor=active?.target&&positions.get(active.id);
   const subject=active?.target&&positions.get(active.target);
   const visible=point=>point&&point[0]>6&&point[0]<width-6&&point[1]>6&&point[1]<height-6;
-  const lineVisible=visible(anchor)&&visible(subject);
-  groupSVG.style.visibility=lineVisible?'visible':'hidden';
-  if(anchor&&subject){
-    groupLine.setAttribute('x1',anchor[0]);groupLine.setAttribute('y1',anchor[1]);
-    groupLine.setAttribute('x2',subject[0]);groupLine.setAttribute('y2',subject[1]);
-  }
   const priority=item=>item.id===active?.id?3:item.id===active?.target?2:!active&&item.overviewPriority?1:0;
   const ordered=[...group.members].sort((a,b)=>priority(b)-priority(a));
+  let sightPending=true;
+  const sight=()=>drawSightline(groupLine,groupSightDistance,anchor,subject,width,height,occupied);
   for(const item of ordered){
+    if(sightPending&&priority(item)<2){sight();sightPending=false;}
     const marker=groupMarkers.get(item.id),point=positions.get(item.id);
     marker.hidden=!visible(point);
     const focused=item.id===active?.id;
@@ -428,13 +425,12 @@ function drawGroupMarkers(projected){
       top=clamp(top,4,Math.max(4,height-h-4));
       return {left,top,right:left+w,bottom:top+h};
     });
-    const box=boxes.find(candidate=>labelFits(candidate,occupied,4));
+    const box=markerBox(marker,boxes,occupied,4,width,height);
     marker.hidden=!box;
     if(box){
       occupied.push(box);
       marker.style.transform='translate('+box.left+'px,'+box.top+'px)';
     }
   }
-  if(lineVisible) drawSightDistance(groupSightDistance,true,anchor,subject,width,height,occupied);
-  else groupSightDistance.hidden=true;
+  if(sightPending) sight();
 }

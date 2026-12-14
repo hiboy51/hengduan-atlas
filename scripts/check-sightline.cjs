@@ -1,0 +1,39 @@
+// Exercise the projection and layout helpers without depending on GPU timing.
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {runInNewContext}=require('node:vm');
+function section(name,first,last){
+  const code=readFileSync(__dirname+'/../src/'+name,'utf8');
+  const start=code.indexOf(first),end=code.indexOf(last,start);
+  assert.ok(start>=0&&end>start);
+  return code.slice(start,end);
+}
+const {markerBox,sightSegment,drawSightline}=runInNewContext([
+  section('atlas.js','function labelFits','function mapLabelObstacles'),
+  section('atlas.js','const markerSlots','function stableLabelBox'),
+  section('map/viewpoints.js','function sightSegment','const viewpointGraphic'),
+  '({markerBox,sightSegment,drawSightline})'
+].join('\n'),{labelMeasure:()=>[94,22],clamp:(x,min,max)=>Math.min(max,Math.max(min,x))});
+const node={},box=(x,y)=>({left:x,top:y,right:x+60,bottom:y+24});
+const place=(x,blocks)=>markerBox(node,[box(x,40),box(x,80)],blocks,4,320,240);
+assert.equal(place(100,[box(100,40)]).top,80);
+for(let x=101;x<160;x++)assert.equal(place(x,[]).top,80,'A freed slot must not pull a label back');
+assert.equal(place(160,[box(160,80)]).top,40);
+const behind=Object.assign([-10000,-10000],{clip:[-500,-100,-1]});
+for(const [a,b,visible] of [
+  [[40,120],[270,120],true],[[80,120],[500,90],true],[[-30,100],[500,130],true],
+  [[80,120],behind,true],[behind,behind,false],[[730,90],[500,100],false],[[90,90],[90,90],true]
+]){
+  const segment=sightSegment(a,b,320,240);
+  assert.equal(!!segment,visible);
+  for(const [x,y] of segment||[])assert.ok(x>=-.001&&x<=320.001&&y>=-.001&&y<=240.001);
+  const line={style:{},setAttribute(){}};
+  const badge={textContent:'直线约 70 米',style:{},classList:{toggle(){}}};
+  const occupied=[box(80,80),box(150,110),box(130,150)];
+  drawSightline(line,badge,a,b,320,240,occupied);
+  assert.equal(line.style.visibility,visible?'visible':'hidden');
+  assert.equal(badge.hidden,false);
+  const r=occupied.pop();
+  assert.ok(r.left>=0&&r.top>=0&&r.right<=320&&r.bottom<=240);
+}
+console.log('Verified sticky label slots, sightline clipping, and persistent distance.');

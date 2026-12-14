@@ -120,8 +120,8 @@ async function gotoScenic(page,hash,{area,stationArea,label},group){
   }[hash];
   if(expected){
     assert.equal(result.distance,expected,hash);
-    assert.ok(result.badgeVisible,hash+' is missing the annotation next to the line');
   }
+  assert.ok(result.badgeVisible,hash+' is missing the annotation next to the line');
 }
 
 async function checkScenic(browser,viewport){

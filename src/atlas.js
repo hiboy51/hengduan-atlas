@@ -884,6 +884,31 @@ function labelMeasure(node){
   }
   return measure;
 }
+// Keep the same side of the geographic anchor until there is a real collision.
+// Try small slides along that edge before choosing a different side.
+const markerSlots=new WeakMap();
+function markerBox(node,boxes,occupied,gap,w,h){
+  const old=markerSlots.get(node);
+  const remember=(index,box,dx=0,dy=0)=>{
+    markerSlots.set(node,{index,dx,dy});
+    return box;
+  };
+  if(old&&boxes[old.index]){
+    const b=boxes[old.index];
+    const horizontal=old.index<2||old.index>=4;
+    const shift=(dx,dy)=>({left:b.left+dx,right:b.right+dx,top:b.top+dy,bottom:b.bottom+dy});
+    const fits=r=>r.left>=4&&r.top>=4&&r.right<=w-4&&r.bottom<=h-4&&labelFits(r,occupied,1);
+    const retained=shift(old.dx,old.dy);
+    if(fits(retained)) return retained;
+    for(const delta of [0,4,-4,8,-8,12,-12,16,-16]){
+      const dx=horizontal?delta:0,dy=horizontal?0:delta;
+      const r=shift(dx,dy);
+      if(fits(r)) return remember(old.index,r,dx,dy);
+    }
+  }
+  const index=boxes.findIndex(r=>labelFits(r,occupied,gap));
+  return index<0?null:remember(index,boxes[index]);
+}
 function stableLabelBox(node,x,y,xBounds,yBounds,width,height,occupied,gap,positions){
   // Retain the label's placement until it truly collides. A newly admitted
   // placement must have additional clearance so touching boxes don't flicker.
@@ -1842,7 +1867,7 @@ function renderReferencePreview(){
     drawGroupMarkers(projected);
     const saddleDisplayed=drawSaddle(projected,model);
     if(!projected){viewpointGraphic.hidden=true;return;}
-    const relationDisplayed=drawViewpoint(projected,model)||saddleDisplayed;
+    const relationDisplayed=drawViewpoint(projected)||saddleDisplayed;
     if(overviewScene()&&!sectionPanel.hidden){
       updateSectionMap(projected,canvas.clientWidth,canvas.clientHeight);
     }

@@ -213,7 +213,7 @@ function drawSaddle(projected,model){
       const left=clamp(x+dx,4,Math.max(4,w-width-4)),top=clamp(y+dy,4,Math.max(4,h-height-4));
       return {left,top,right:left+width,bottom:top+height};
     });
-    const box=boxes.find(candidate=>labelFits(candidate,occupied,3));
+    const box=markerBox(text,boxes,occupied,3,w,h);
     text.hidden=!box;
     if(!box) return;
     occupied.push(box);

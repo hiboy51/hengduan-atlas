@@ -879,7 +879,14 @@ function drawTerrain(canvas,camera,options={}){
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
     const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
     point.set(x,y,z);
-    if(cameraSpace.copy(point).applyMatrix4(view.camera.matrixWorldInverse).z>=0) return [-10000,-10000];
+    if(cameraSpace.copy(point).applyMatrix4(view.camera.matrixWorldInverse).z>=0){
+      // A point behind the eye is not a visible pin. Keep its homogeneous
+      // screen coordinates so a crossing sightline can end at the viewport.
+      const hidden=[-10000,-10000],depth=-cameraSpace.z;
+      const lens=view.camera.projectionMatrix.elements;
+      hidden.clip=[(.5*depth+.5*cameraSpace.x*lens[0])*w,(.5*depth-.5*cameraSpace.y*lens[5])*h,depth];
+      return hidden;
+    }
     point.project(view.camera);
     return [(.5+.5*point.x)*w,(.5-.5*point.y)*h];
   };

@@ -29,6 +29,11 @@ case "$suite" in
     ;;
   map-labels) run map-labels ;;
   extent-*) run map-framing "$suite" ;;
+  scenic-desktop)
+    node scripts/check-sightline.cjs
+    run sightline
+    run map-framing "$suite"
+    ;;
   scenic-*) run map-framing "$suite" ;;
   satellite-seams) run satellite-seams ;;
   saddles-mobile) run saddles mobile ;;

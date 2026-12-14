@@ -40,32 +40,72 @@ function sightDistanceBadge(host){
   host.append(badge);
   return badge;
 }
-function drawSightDistance(badge,visible,[ax,ay],[bx,by],w,h,occupied){
-  if(!visible||!badge.textContent){badge.hidden=true;return;}
+// Clip before perspective division, including views with one endpoint behind the eye.
+function sightSegment(a,b,w,h){
+  if(!a||!b) return null;
+  const start=a.clip||[a[0],a[1],1],end=b.clip||[b[0],b[1],1];
+  const planes=([x,y,z])=>[x,y,w*z-x,h*z-y,z-1e-8];
+  const from=planes(start),to=planes(end);
+  let low=0,high=1;
+  for(let i=0;i<from.length;i++){
+    if(from[i]<0&&to[i]<0) return null;
+    if(from[i]<0) low=Math.max(low,from[i]/(from[i]-to[i]));
+    if(to[i]<0) high=Math.min(high,from[i]/(from[i]-to[i]));
+  }
+  if(low>high) return null;
+  function at(t){
+    const [x,y,z]=start.map((v,i)=>v+(end[i]-v)*t);
+    return [x/z,y/z];
+  }
+  return [at(low),at(high)];
+}
+function drawSightline(line,badge,a,b,w,h,occupied){
+  const segment=sightSegment(a,b,w,h);
+  line.style.visibility=segment?'visible':'hidden';
+  if(!a||!b||!badge.textContent){badge.hidden=true;return;}
+  const [[ax,ay],[bx,by]]=segment||[[w/2,0],[w/2,0]];
+  if(segment){
+    line.setAttribute('x1',ax);line.setAttribute('y1',ay);
+    line.setAttribute('x2',bx);line.setAttribute('y2',by);
+  }
   const length=Math.hypot(bx-ax,by-ay);
-  if(length<.1){badge.hidden=true;return;}
-  const nx=(by-ay)/length,ny=(ax-bx)/length;
   badge.hidden=false;
   const [width,height]=labelMeasure(badge);
-  if(!width||!height){badge.hidden=true;return;}
-  const gap=Math.abs(nx)*width/2+Math.abs(ny)*height/2+9;
-  const offsets=length<36
-    ?[0,23,48,74].flatMap(extra=>
-      [[1,0],[-1,0],[1,.7],[-1,-.7],[1,-.7],[-1,.7],[0,1],[0,-1]].map(([i,j])=>
-        [i*(Math.abs(bx-ax)/2+width/2+13+extra),j*(Math.abs(by-ay)/2+height/2+13+extra)]))
-    :[[nx*gap,ny*gap],[-nx*gap,-ny*gap]];
-  const candidates=(length<36?[.5]:[.5,.35,.65,.22,.78]).flatMap(t=>offsets.map(([dx,dy])=>
-    [ax+(bx-ax)*t+dx,ay+(by-ay)*t+dy]));
-  for(const [x,y] of candidates){
-    const left=Math.round(x-width/2),top=Math.round(y-height/2);
-    const rect={left,top,right:left+width,bottom:top+height};
-    if(left<5||top<5||rect.right>w-5||rect.bottom>h-5||!labelFits(rect,occupied,5)) continue;
-    badge.style.transform='translate3d('+left+'px,'+top+'px,0)';
-    return;
+  const mx=(ax+bx)/2,my=(ay+by)/2;
+  const rect=(x,y)=>{
+    const left=clamp(x-width/2,5,Math.max(5,w-width-5));
+    const top=clamp(y-height/2,5,Math.max(5,h-height-5));
+    return {left,top,right:left+width,bottom:top+height};
+  };
+  // Reserve the visible segment before placing the distance and secondary peaks.
+  if(segment){
+    const steps=Math.max(1,Math.ceil(length/8));
+    for(let i=0;i<=steps;i++){
+      const x=ax+(bx-ax)*i/steps,y=ay+(by-ay)*i/steps;
+      occupied.push({left:x-3,right:x+3,top:y-3,bottom:y+3});
+    }
   }
-  // On a crowded frame the two endpoints take priority. The reading panel
-  // still exposes the distance without adding another control.
-  badge.hidden=true;
+  const side=length<36?[0,-height-14]:[(by-ay)/length,(ax-bx)/length];
+  const gap=length<36?1:Math.abs(side[0])*width/2+Math.abs(side[1])*height/2+9;
+  const boxes=[];
+  for(const t of length<36?[.5]:[.5,.35,.65,.22,.78]){
+    for(const sign of [1,-1]) boxes.push(rect(ax+(bx-ax)*t+sign*side[0]*gap,ay+(by-ay)*t+sign*side[1]*gap));
+  }
+  for(const sign of [1,-1]){
+    boxes.push(rect(mx,my+sign*(height*2+18)),rect(mx+sign*(width+12),my));
+  }
+  let box=segment&&markerBox(badge,boxes,occupied,5,w,h);
+  if(!box){
+    // With a crowded or offscreen line keep a compact, non-interactive key.
+    const free=[];
+    for(let y=height/2+8;y<h;y+=height+6){
+      for(const x of [w/2,width/2+8,w-width/2-8]) free.push(rect(x,y));
+    }
+    box=free.find(r=>labelFits(r,occupied,3))||rect(mx,my);
+  }
+  badge.classList.toggle('sight-key',length<10);
+  occupied.push(box);
+  badge.style.transform='translate3d('+box.left+'px,'+box.top+'px,0)';
 }
 const viewpointGraphic=document.createElement('div');
 viewpointGraphic.className='viewpoint-graphic';
@@ -158,9 +198,9 @@ function observationPose(station,subject,settings={}){
 function viewpointPose(id,relation){
   return observationPose(geographicPlaces[id],observationTarget(relation),relation);
 }
-function drawViewpoint(projected,model){
+function drawViewpoint(projected){
   const relation=currentViewpoint();
-  const enabled=relation&&state.placeRelation===true&&!state.placeContext&&!model;
+  const enabled=relation&&state.placeRelation===true&&!state.placeContext;
   viewpointGraphic.hidden=!enabled;
   if(!enabled) return false;
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -168,12 +208,6 @@ function drawViewpoint(projected,model){
   const inside=points.map(([x,y])=>x>=4&&x<=w-4&&y>=4&&y<=h-4);
   const separation=Math.hypot(points[0][0]-points[1][0],points[0][1]-points[1][1]);
   viewpointGraphic.classList.toggle('short-sightline',separation<18);
-  const lineVisible=inside.every(Boolean)&&separation>4;
-  viewpointLine.style.visibility=lineVisible?'visible':'hidden';
-  viewpointLine.setAttribute('x1',points[0][0]);
-  viewpointLine.setAttribute('y1',points[0][1]);
-  viewpointLine.setAttribute('x2',points[1][0]);
-  viewpointLine.setAttribute('y2',points[1][1]);
   const occupied=mapLabelObstacles();
   for(const index of [1,0]){
     const {pin,text}=viewpointLabels[index];
@@ -189,13 +223,13 @@ function drawViewpoint(projected,model){
       top=clamp(top,5,Math.max(5,h-height-5));
       return {left,top,right:left+width,bottom:top+height};
     });
-    const box=boxes.find(candidate=>labelFits(candidate,occupied,4));
+    const box=markerBox(text,boxes,occupied,4,w,h);
     text.hidden=!box;
     if(!box) continue;
     const placed=box;
     occupied.push(placed);
     text.style.transform='translate('+(placed.left-x)+'px,'+(placed.top-y)+'px)';
   }
-  drawSightDistance(viewpointDistance,lineVisible,points[0],points[1],w,h,occupied);
+  drawSightline(viewpointLine,viewpointDistance,points[0],points[1],w,h,occupied);
   return true;
 }
