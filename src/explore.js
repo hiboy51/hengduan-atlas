@@ -30,6 +30,42 @@ const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'hai
 let exploreKind='all';
 let exploreBrowse=false;
 let lastExplore=null;
+let freshExplore=false;
+
+// Both exits open the existing dialog. Browsing other options is reversible
+// until the reader actually chooses a new destination.
+function explorationExit(host){
+  const nav=document.createElement('nav');
+  nav.className='exploration-exit';
+  nav.setAttribute('aria-label','重新出发');
+  for(const fresh of [false,true]){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.exploreExit=fresh?'fresh':'resume';
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-controls',exploreDialog.id);
+    button.textContent=fresh?'探索其他风景':'';
+    button.addEventListener('click',()=>openExplore(fresh));
+    nav.append(button);
+  }
+  host.append(nav);
+  return nav;
+}
+const placeExit=explorationExit(readingPanel);
+const articleExit=explorationExit(columnContent);
+function syncExplorationExits(){
+  placeExit.hidden=!(state.mode==='places'&&(state.place||state.group||state.preview));
+  const query=lastExplore?.query.trim();
+  const shortQuery=query&&Array.from(query).length>14?Array.from(query).slice(0,13).join('')+'…':query;
+  const label=query?'返回「'+shortQuery+'」搜索结果':lastExplore?.browse?
+    '继续浏览'+(lastExplore.kind==='all'?'全部地标':exploreLabels[lastExplore.kind]):'';
+  for(const nav of [placeExit,articleExit]){
+    const resume=nav.firstElementChild;
+    resume.hidden=!label;
+    resume.title=query||'';
+    resume.textContent=label;
+  }
+}
 let selectedResult=null;
 let composing=false;
 function resultKey(entry){
@@ -52,18 +88,20 @@ for(const {id,group,terms} of groupDirectoryEntries){
 
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
-  return {selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
+  return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
 }
 function restoreExplore(saved){
   if(!saved||mapView.hidden){
     if(exploreDialog.open){
-      lastExplore=exploreSnapshot();
+      if(!freshExplore) lastExplore=exploreSnapshot();
       exploreDialog.close();
       composing=false;
     }
+    syncExplorationExits();
     exploreTrigger.setAttribute('aria-expanded','false');
     return;
   }
+  freshExplore=Boolean(saved.fresh);
   selectedResult=saved.selected||null;
   exploreInput.value=saved.query;
   exploreKind=saved.kind;
@@ -76,6 +114,7 @@ function restoreExplore(saved){
 function visitExplore(entry){
   selectedResult=resultKey(entry);
   navigateAtlas(()=>{
+    freshExplore=false;
     restoreExplore(null);
     if(entry.member||entry.group){
       openLandmarkGroup(entry.id,entry.member?.id,Boolean(entry.member&&!entry.member.target));
@@ -163,13 +202,16 @@ for(const [kind,label] of Object.entries(exploreLabels)){
   });
   exploreTypes.append(button);
 }
-exploreTrigger.addEventListener('click',event=>{
-  if(mapView.hidden) return;
-  event.stopImmediatePropagation();
+function openExplore(fresh=false){
+  if(mapView.hidden||exploreDialog.open) return;
   saveNavigationSnapshot();
-  restoreExplore(lastExplore||{query:'',kind:'all',browse:false,scroll:0});
+  restoreExplore(!fresh&&lastExplore?lastExplore:{fresh,query:'',kind:'all',browse:false,scroll:0});
   navigationDepth++;
   history.pushState({atlas:navigationSnapshot(true)},'',atlasRoute());
+}
+exploreTrigger.addEventListener('click',event=>{
+  event.stopImmediatePropagation();
+  openExplore();
 },true);
 exploreInput.addEventListener('compositionstart',()=>{composing=true;});
 exploreInput.addEventListener('compositionend',()=>{

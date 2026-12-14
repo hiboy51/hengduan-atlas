@@ -1404,6 +1404,7 @@ function renderReferencePreview(){
   }
 
   function renderDetails(){
+    syncExplorationExits();
     action.hidden=false;
     highlightBrowseMode();
     updateViewpointUI();

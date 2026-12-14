@@ -46,7 +46,7 @@ function navigationSnapshot(destination=false){
   const arrival=destination&&flight;
   return {
     route:atlasRoute(),depth:navigationDepth,
-    sheet:root.dataset.sheet,explore:exploreSnapshot(),
+    sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:{...state},camera:{...(arrival?.savedPose||arrival?.to||camera)},vertical:arrival?.toVertical??vertical,
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
@@ -74,6 +74,9 @@ function navigateAtlas(apply){
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
   const previous=atlasRoute();
+  if(!exploreDialog.open&&previous.startsWith('#view=places')){
+    lastExplore={query:placeQuery.value,kind:category.value,browse:true,scroll:0};
+  }
   navigationInProgress=true;
   try{
     apply();
@@ -109,9 +112,11 @@ function restoreAtlasLocation(snapshot){
   if(validSnapshot&&exploreDialog.open&&!snapshot.explore&&snapshot.route===atlasRoute()){
     navigationDepth=snapshot.depth;
     restoreExplore(null);
+    saveNavigationSnapshot();
     labelReturnButtons();
     return;
   }
+  if(validSnapshot&&Object.hasOwn(snapshot,'lastExplore')) lastExplore=snapshot.lastExplore;
   const source=visibleMapDeparture();
   navigationDepth=validSnapshot?snapshot.depth:0;
   navigationInProgress=true;

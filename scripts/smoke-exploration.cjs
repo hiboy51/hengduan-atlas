@@ -19,7 +19,7 @@ async function check(browser,width){
     await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await open();
-    await click('[data-kind=lake]');
+    await click('#atlas-explore [data-kind=lake]');
     for(const query of ['五花海','wǔ huā hǎi','wuhuahai','WHH']){
       await input.fill(query);
       await dialog.locator(lake).waitFor();
@@ -27,9 +27,28 @@ async function check(browser,width){
     await click(lake);
     await route('place=five-flower-lake');
     await read();
+    const resume=page.locator('#ha-reading-panel [data-explore-exit=resume]');
+    assert.equal(await resume.textContent(),'返回「WHH」搜索结果');
+    await resume.click();
+    assert.equal(await input.inputValue(),'WHH');
+    await dialog.locator('[data-dismiss]').click();
+    await dialog.waitFor({state:'hidden'});
     await click('#ha-place-facts .trip-article');
     await route('article=five-flower-water');
     if(mobile)await click('.journal-tools button:last-child');
+    const fresh=page.locator('#ha-column-view [data-explore-exit=fresh]');
+    await fresh.scrollIntoViewIfNeeded();
+    const before=await page.locator('#ha-column-view').evaluate(node=>node.scrollTop);
+    await fresh.click();
+    assert.equal(await input.inputValue(),'');
+    await dialog.locator('[data-kind=peak]').click();
+    await page.goBack();
+    await dialog.waitFor({state:'hidden'});
+    assert.equal(await page.locator('#ha-column-view').evaluate(node=>node.scrollTop),before);
+    await click('#ha-column-view [data-explore-exit=resume]');
+    assert.equal(await input.inputValue(),'WHH');
+    await dialog.locator('[data-dismiss]').click();
+    await dialog.waitFor({state:'hidden'});
     const inline='#ha-column-body [data-trip-target=jiuzhai-panda]';
     await page.locator(inline).scrollIntoViewIfNeeded();
     const position=()=>page.locator('#ha-column-view').evaluate(node=>node.scrollTop);
@@ -53,7 +72,7 @@ async function check(browser,width){
       await route(target.startsWith('jiuzhai-')?'member='+target:'place='+target);
       await read();
     }
-    await open();
+    await resume.click();
     assert.equal(await input.inputValue(),'WHH');
     assert.equal(await dialog.locator('[data-kind=lake]').getAttribute('aria-pressed'),'true');
     await input.fill('gongga');
@@ -70,6 +89,13 @@ async function check(browser,width){
     await click('#atlas-explore [data-reset]');
     await dialog.locator('[data-kind=lake]').waitFor();
     assert.equal(await input.inputValue(),'');
+    await click('#atlas-explore [data-kind=lake]');
+    await click(lake);
+    await route('place=five-flower-lake');
+    await read();
+    assert.equal(await resume.textContent(),'继续浏览湖泊');
+    await resume.click();
+    assert.equal(await dialog.locator('[data-kind=lake]').getAttribute('aria-pressed'),'true');
     assert.ok(await canvas.evaluate(el=>el===document.querySelector('#ha-scene>canvas')));
     assert.deepEqual(errors,[]);
     console.log('Exploration, search, article and map history passed at',width);
