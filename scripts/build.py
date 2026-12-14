@@ -160,6 +160,15 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     result = streaming_page(output.parent) if args.streaming else expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()})
     output.write_bytes(result.encode("utf-8"))
+    # Keep the art review separate. The production atlas never requests these files.
+    if args.streaming:
+        review = output.parent / "v012"
+        review.mkdir(exist_ok=True)
+        for name in ("index.html", "review.js", "edition.js", "themes.css"):
+            source = PROJECT / "design" / "v012" / name
+            target = review / name
+            if source.resolve() != target.resolve():
+                target.write_bytes(source.read_bytes())
     print(output)
 
 
