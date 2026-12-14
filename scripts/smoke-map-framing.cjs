@@ -25,7 +25,12 @@ async function checkExtent(browser, viewport, flat=false) {
     await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
     await page.waitForFunction(mode=>document.querySelector('#ha-scene > canvas').dataset.mode===mode,flat?'relief':'webgl',{timeout});
     if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
-    await page.locator('.extent-button').click({timeout});
+    const toggleExtent=async()=>{
+      const scope=page.locator('details').filter({has:page.locator('.extent-button')});
+      if(!await scope.evaluate(node=>node.open)) await scope.locator('summary').click({timeout});
+      await scope.locator('.extent-button').click({timeout});
+    };
+    await toggleExtent();
     await page.waitForFunction(()=>{
       const snapshot=history.state?.atlas;
       return snapshot?.map.extent && snapshot.camera.angle>=83.5 &&
@@ -63,7 +68,7 @@ async function checkExtent(browser, viewport, flat=false) {
       assert.ok(left>=0&&top>=0&&right<=boxes.w&&bottom<=boxes.h,name+' is clipped');
     }
     if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
-    await page.locator('.extent-button').click({timeout});
+    await toggleExtent();
     assert.equal(await page.locator('.extent-label').count(),0);
     console.log('Extent enter, landing and exit:',viewport.width,viewport.height,flat?'2D':'3D');
   } finally { await page.close(); }
