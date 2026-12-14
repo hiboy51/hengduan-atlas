@@ -37,7 +37,8 @@
 }
 @media (max-width:760px), (pointer:coarse) and (max-height:530px) {
   /* The place rail and masthead already provide both navigation actions. */
-  #hengduan-atlas[data-sheet] .atlas .panel .context-navigation {display:none}
+  #hengduan-atlas[data-sheet] .atlas .panel .context-navigation :is([data-place-return],[data-nav-overview]),
+  #hengduan-atlas[data-sheet] .atlas .panel .context-navigation:not(:has(button:not([hidden],[data-place-return],[data-nav-overview]))) {display:none}
 }
 @media (max-width:760px) and (orientation:portrait) {
   #hengduan-atlas[data-sheet=half]:fullscreen:not([data-journal]) .map-fullscreen-rescue .map-fullscreen {
