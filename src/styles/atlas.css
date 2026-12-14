@@ -13,7 +13,7 @@
 #hengduan-atlas .panel .featured-landmark{border:0;border-block:1px solid #b7c2af;background:transparent;border-radius:0;box-shadow:none;padding:12px 0}
 #hengduan-atlas #ha-place-facts .review-next{display:inline-block;margin:5px 8px 5px 0;padding:8px 13px;border:0;border-radius:2px;color:white;background:#254c3e;font-weight:600}
 #hengduan-atlas .head :is(button,a):focus-visible{outline:2px solid #ab5835;outline-offset:1px}
-@media(min-width:761px){#hengduan-atlas .atlas{grid-template-columns:minmax(0,1fr) clamp(350px,32vw,510px);gap:0 15px;padding:15px}#hengduan-atlas .atlas .panel{padding-inline:26px}}
+@media(min-width:761px) and (min-height:531px), (min-width:761px) and (pointer:fine){#hengduan-atlas .atlas{grid-template-columns:minmax(0,1fr) clamp(350px,32vw,510px);gap:0 15px;padding:15px}#hengduan-atlas .atlas .panel{padding-inline:26px}}
 @media(max-width:760px){#hengduan-atlas .head .mast{font-size:1.12rem}#hengduan-atlas[data-view=places] .head .modes [data-mode=places]{display:inline-block}#hengduan-atlas .head .modes button{padding:6px 9px;min-height:44px}}
 #hengduan-atlas .atlas .panel .featured-landmark :is(h2,p:last-of-type){color:#203e34}
 #hengduan-atlas .atlas .panel .featured-landmark .tag{color:#92442c}

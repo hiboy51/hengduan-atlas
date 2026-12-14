@@ -55,13 +55,3 @@
 #hengduan-atlas .saddle-reading .saddle-foot{font-size:.8125rem}
 #hengduan-atlas .saddle-links{display:flex;flex-wrap:wrap;gap:0 .75em}
 #hengduan-atlas .saddle-links a{color:#704126;text-underline-offset:.2em}
-@media(max-width:760px), (pointer:coarse) and (max-height:530px){
-  #hengduan-atlas .mobile-context-tools:has(.saddle-controls:not([hidden])){flex-wrap:wrap;row-gap:4px}
-  #hengduan-atlas .mobile-context-tools .saddle-controls{
-    position:static;flex:1 0 100%;min-inline-size:0;max-inline-size:100%;
-    width:100%;padding:0;border:0;background:none;
-  }
-  #hengduan-atlas .mobile-context-tools .saddle-controls button{
-    flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;
-  }
-}

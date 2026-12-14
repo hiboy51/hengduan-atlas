@@ -446,8 +446,15 @@
 #hengduan-atlas .viewpoint-reading small,#hengduan-atlas .viewpoint-reading a{display:block;margin-top:.45em}
 #hengduan-atlas .viewpoint-reading a{color:#704126}
 @media(max-width:760px), (pointer:coarse) and (max-height:530px){
-  #hengduan-atlas .mobile-context-tools .viewpoint-controls{
-    position:static;max-width:none;width:100%;padding:0;border:0;background:none;
+  /* Mode changes must never add a row to the map grid. Keep the controls
+     inside the scene so label collision tests see their real bounds. */
+  #hengduan-atlas .scene :is(.viewpoint-controls,.saddle-controls){
+    left:50%;right:auto;bottom:6px;transform:translateX(-50%);
+    width:max-content;max-width:calc(100% - 12px);padding:3px;
+  }
+  #hengduan-atlas .scene :is(.viewpoint-controls,.saddle-controls) button{
+    flex:1 1 auto;min-height:44px;font-size:clamp(13px,.8125rem,19px);
+    padding-inline:clamp(4px,2vw,12px);white-space:normal;overflow-wrap:anywhere;
   }
 }
 
@@ -516,4 +523,14 @@
 #hengduan-atlas .sight-distance.sight-key::before{
   content:"";position:absolute;top:-4px;left:22%;right:22%;border-top:2px dashed #fff4d7;
   filter:drop-shadow(0 1px 1px #142821)
+}
+
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas:is([data-sheet=half],[data-journal]) .scene :is(.viewpoint-controls,.saddle-controls){display:none}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:530px){
+  #hengduan-atlas .scene :is(.viewpoint-controls,.saddle-controls){
+    left:max(6px,env(safe-area-inset-left));transform:none;max-width:46%;
+  }
+  #hengduan-atlas .head .mast{font-size:clamp(19px,1.12rem,30px)}
 }

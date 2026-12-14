@@ -316,7 +316,7 @@
   #hengduan-atlas .summit-elevation a{grid-column:1/-1;justify-self:start;max-width:none;text-align:left}
 }
 #hengduan-atlas .reading-credit{display:none}
-@media(max-width:760px){
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
   #hengduan-atlas .map-credit{display:none}
   #hengduan-atlas .reading-credit{
     display:block;margin:0 0 13px;padding:0;border:0;background:none;

@@ -39,6 +39,7 @@ case "$suite" in
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
   layout)
+    run mobile-canvas
     run typography
     run geography-index
     ;;

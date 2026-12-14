@@ -1807,11 +1807,9 @@ function renderReferencePreview(){
   }
   const mobileControlSlots=[
     ['.place-locator','.mobile-camera-tools'],
+    ['.group-return','.mobile-camera-tools'],
     ['.camera-actions','.mobile-camera-tools'],
-    ['.map-facts','.mobile-context-tools'],
-    ['.viewpoint-controls','.mobile-context-tools'],
-    ['.saddle-controls','.mobile-context-tools'],
-    ['.group-return','.mobile-context-tools']
+    ['.map-facts','.mobile-context-tools']
   ].map(([control,slot])=>{
     const node=scene.querySelector(control);
     const marker=document.createComment('Desktop '+control);
@@ -1903,7 +1901,7 @@ function renderReferencePreview(){
     const imageryCredit=coreDate?'卫星影像 · Sentinel-2 · '+coreDate:closeupVisible?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
     const elevationCredit=(core||detail.source==='copernicus-glo30')?'高程 · Copernicus GLO-30 / Mapzen Terrain Tiles':'高程 · Mapzen Terrain Tiles';
     setReadout('#ha-map-credit',model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':imageryCredit+'　 '+elevationCredit);
-    setReadout('#ha-reading-credit',model?'高程 · Mapzen Terrain Tiles':imageryCredit);
+    setReadout('#ha-reading-credit',root.querySelector('#ha-map-credit').textContent);
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
     const wantsPhoto=!model;
     const opticalLabel=opticalScale?' · 影像约 '+opticalScale+' 米':wantsPhoto&&canvas.dataset.mode==='webgl'?' · 正在准备影像':'';

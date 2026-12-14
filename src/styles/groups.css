@@ -17,7 +17,16 @@
   font:700 12px/1.25 system-ui,sans-serif;box-shadow:0 1px 4px #10251d8c;
 }
 @media(max-width:760px), (pointer:coarse) and (max-height:530px){
-  #hengduan-atlas .mobile-context-tools .group-return{position:static;width:100%;margin:0}
+  #hengduan-atlas .mobile-camera-tools .group-return{
+    position:static;flex:1 1 auto;max-width:11em;min-width:0;margin:0 auto 0 0;
+    padding:0 4px;font-size:12px;line-height:1.2;overflow-wrap:anywhere;
+  }
+  #hengduan-atlas .mobile-camera-tools:has(.group-return:not([hidden])) .place-locator:not([hidden]){
+    padding-inline:4px;gap:4px;justify-content:center;flex:1 1 auto;max-width:12em;margin:0;
+  }
+  #hengduan-atlas .mobile-place-rail span{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
 }
 
 #hengduan-atlas .group-itinerary ul{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;padding:0;list-style:none}
@@ -39,3 +48,7 @@
 #hengduan-atlas .group-elevations dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 
 #hengduan-atlas .group-elevations dt a{display:block;min-height:24px;color:inherit;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#638c79}
+
+@media(max-width:405px){
+  #hengduan-atlas .mobile-camera-tools:has(.group-return:not([hidden])) .place-locator svg{display:none}
+}

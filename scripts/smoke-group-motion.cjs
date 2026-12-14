@@ -36,18 +36,26 @@ async function walk(browser,width){
         const result=await page.evaluate(async id=>{
           const before=motionProbe().pose,depth=history.state.atlas.depth;
           const canvas=document.querySelector('#ha-scene canvas');
+          const geometry=()=>{
+            const {x,y,width,height}=canvas.getBoundingClientRect();
+            return [x,y,width,height,canvas.width,canvas.height].join(',');
+          };
+          const initial=geometry();
+          let shifted=false;
           document.querySelector('[data-group-marker="'+id+'"]').click();
           const start=motionProbe(),height=[];
           do{
             await new Promise(requestAnimationFrame);
             height.push(motionProbe().focus);
+            if(geometry()!==initial) shifted=true;
           }while(motionProbe().moving);
           const a=history.state.atlas;
-          return {before,depth:a.depth-depth,pose:motionProbe().pose,smooth:start.smooth,duration:start.duration,
+          return {before,shifted,depth:a.depth-depth,pose:motionProbe().pose,smooth:start.smooth,duration:start.duration,
             same:canvas===document.querySelector('#ha-scene canvas'),height,place:a.map.place,member:a.map.groupMember,
             scenic:a.map.groupDirection||a.map.placeRelation,anchor:!!document.querySelector('.closeup-anchor:not([hidden])')};
         },member.id);
         assert.equal(result.depth,1,label);
+        if(mobile)assert.equal(result.shifted,false,label+' canvas changed during flight');
         assert.equal(result.place||result.member,member.place||member.id,label);
         assert.ok(result.same&&result.smooth&&result.duration===1100&&result.height.length>=10&&result.height.every(Number.isFinite),label+' '+JSON.stringify(result));
         if(!result.scenic){
