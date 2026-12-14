@@ -36,3 +36,8 @@
   #hengduan-atlas #atlas-explore h2{font-size:1.45rem}
   #hengduan-atlas #atlas-explore:not(.explore-browsing) .explore-types button{aspect-ratio:auto;min-height:clamp(74px,13dvh,120px)}
 }
+
+#hengduan-atlas .head .modes button[data-mode=places]{display:inline-flex;align-items:center;justify-content:center}
+#hengduan-atlas #atlas-explore .explore-results button[aria-current=true]{background:#e4eadf;box-shadow:inset 3px 0 #365b49;padding-inline:12px}
+#atlas-explore .explore-results button[aria-current=true]:after{content:'上次查看';font-size:.8rem}
+#atlas-explore .explore-results button{overflow-wrap:anywhere}

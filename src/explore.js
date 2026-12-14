@@ -6,7 +6,7 @@ exploreDialog.setAttribute('aria-labelledby','explore-heading');
 exploreDialog.innerHTML=`
   <header><h2 id="explore-heading">探索山河</h2><button type="button" data-dismiss>关闭 ×</button></header>
   <form role="search">
-    <input type="search" maxlength="100" aria-label="搜索地标" placeholder="搜索地标、山系或别名" autocomplete="off">
+    <input type="search" maxlength="100" aria-label="搜索地标" placeholder="地名、拼音或首字母" autocomplete="off">
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
@@ -29,15 +29,22 @@ const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).ma
 const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'zimei-pass-view'};
 let exploreKind='all';
 let exploreBrowse=false;
+let lastExplore=null;
+let selectedResult=null;
+let composing=false;
+function resultKey(entry){
+  return entry.member?'member:'+entry.id+'/'+entry.member.id:(entry.group?'group:':'place:')+entry.id;
+}
 const exploreEntries=Object.entries(places).map(([id,[name]])=>{
   const [area,region]=landmarkGeography[id]||[];
   const target=viewpointRelations[id]?.target;
   const subject=target&&places[target]?.[0];
-  const terms=[...localPlaceTerms[id],atlasSearchText(region),atlasSearchText(subject)];
+  const member=groupLinksForPlace(id)?.[1].members.find(item=>item.place===id);
+  const terms=[...localPlaceTerms[id],atlasSearchText(region),atlasSearchText(subject),atlasSearchText(member?.section)];
   return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:region||area};
 });
 for(const {id,member,group,terms} of groupDirectoryMembers){
-  exploreEntries.push({id,member,name:member.label,terms,kinds:[member.kind],note:group.title});
+  exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:[member.kind],note:group.title});
 }
 for(const {id,group,terms} of groupDirectoryEntries){
   exploreEntries.push({id,group,name:group.title,terms,kinds:['site'],note:'地标组'});
@@ -45,14 +52,19 @@ for(const {id,group,terms} of groupDirectoryEntries){
 
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
-  return {query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
+  return {selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
 }
 function restoreExplore(saved){
   if(!saved||mapView.hidden){
-    if(exploreDialog.open) exploreDialog.close();
+    if(exploreDialog.open){
+      lastExplore=exploreSnapshot();
+      exploreDialog.close();
+      composing=false;
+    }
     exploreTrigger.setAttribute('aria-expanded','false');
     return;
   }
+  selectedResult=saved.selected||null;
   exploreInput.value=saved.query;
   exploreKind=saved.kind;
   exploreBrowse=saved.browse;
@@ -62,10 +74,11 @@ function restoreExplore(saved){
   exploreScroll.scrollTop=saved.scroll;
 }
 function visitExplore(entry){
+  selectedResult=resultKey(entry);
   navigateAtlas(()=>{
     restoreExplore(null);
     if(entry.member||entry.group){
-      openLandmarkGroup(entry.id,entry.member?.id);
+      openLandmarkGroup(entry.id,entry.member?.id,Boolean(entry.member&&!entry.member.target));
       return;
     }
     const view=exploreKind==='pass'?'saddle':exploreKind==='viewpoint'?'viewpoint':null;
@@ -89,18 +102,26 @@ function renderExplore(){
     status.textContent='按类别浏览';
     return;
   }
-  const hits=exploreEntries.filter(entry=>
-    (exploreKind==='all'||entry.kinds.includes(exploreKind))&&
-    (!query||entry.terms.some(term=>term.includes(query)))
-  );
-  if(query){
-    const rank=entry=>atlasSearchText(entry.name)===query?0:atlasSearchText(entry.name).includes(query)?1:2;
-    hits.sort((a,b)=>rank(a)-rank(b));
+  const hits=[];
+  for(const entry of exploreEntries){
+    if(exploreKind!=='all'&&!entry.kinds.includes(exploreKind)) continue;
+    const rank=query?atlasSearchRank(entry.name,entry.terms,query):0;
+    if(Number.isFinite(rank)) hits.push({entry,rank});
   }
+  if(query) hits.sort((a,b)=>a.rank-b.rank);
   status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
-  if(!hits.length) exploreList.textContent='换个名称，或点「返回分类」清除筛选。';
-  for(const entry of hits){
+  if(!hits.length){
+    if(query&&exploreKind!=='all'){
+      const retry=document.createElement('button');
+      retry.type='button';
+      retry.textContent='在全部分类中搜索「'+exploreInput.value+'」';
+      retry.addEventListener('click',()=>exploreTypes.querySelector('[data-kind=all]').click());
+      exploreList.append(retry);
+    }else exploreList.textContent='试试地名、别名或拼音首字母。';
+  }
+  for(const {entry} of hits){
     const row=document.createElement('button');
+    if(resultKey(entry)===selectedResult) row.setAttribute('aria-current','true');
     row.type='button';
     row.dataset.destination=entry.member?.id||entry.id;
     const name=document.createElement('strong'),caption=document.createElement('small');
@@ -146,11 +167,18 @@ exploreTrigger.addEventListener('click',event=>{
   if(mapView.hidden) return;
   event.stopImmediatePropagation();
   saveNavigationSnapshot();
-  restoreExplore({query:'',kind:'all',browse:false,scroll:0});
+  restoreExplore(lastExplore||{query:'',kind:'all',browse:false,scroll:0});
   navigationDepth++;
   history.pushState({atlas:navigationSnapshot(true)},'',atlasRoute());
 },true);
-exploreInput.addEventListener('input',()=>{
+exploreInput.addEventListener('compositionstart',()=>{composing=true;});
+exploreInput.addEventListener('compositionend',()=>{
+  composing=false;
+  renderExplore();
+  scheduleNavigationSnapshot();
+});
+exploreInput.addEventListener('input',event=>{
+  if(composing||event.isComposing) return;
   renderExplore();
   scheduleNavigationSnapshot();
 });
@@ -169,7 +197,7 @@ exploreReset.addEventListener('click',()=>{
 });
 exploreDialog.querySelector('form').addEventListener('submit',event=>{
   event.preventDefault();
-  exploreList.firstElementChild?.click();
+  if(!composing) exploreList.querySelector('[data-destination]')?.click();
 });
 exploreScroll.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
 exploreDialog.addEventListener('cancel',event=>{

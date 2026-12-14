@@ -35,3 +35,12 @@
   }
   #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) .mobile-map-switch { grid-area:3 / 1 / 4 / -1 }
 }
+@media (max-width:760px), (pointer:coarse) and (max-height:530px) {
+  /* The place rail and masthead already provide both navigation actions. */
+  #hengduan-atlas[data-sheet] .atlas .panel .context-navigation {display:none}
+}
+@media (max-width:760px) and (orientation:portrait) {
+  #hengduan-atlas[data-sheet=half]:fullscreen:not([data-journal]) .map-fullscreen-rescue .map-fullscreen {
+    bottom:50dvh;
+  }
+}

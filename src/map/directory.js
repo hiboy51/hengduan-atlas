@@ -8,13 +8,52 @@ const extraAliases={
   kawagebo:['梅里雪山','卡瓦格博峰','梅里主峰','卡瓦博格']
 };
 
+/* @include content/pinyin.js */
 function atlasSearchText(value){
-  return String(value||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+  return String(value||'').normalize('NFKD').toLowerCase()
+    .replace(/u\u0308/g,'v').replace(/[^\p{L}\p{N}]+/gu,'');
+}
+
+// Cache catalogue terms only, never arbitrary text from the search input.
+const atlasSearchForms=new Map();
+function atlasTermRank(term,query){
+  if(!term) return Infinity;
+  let forms=atlasSearchForms.get(term);
+  if(!forms){
+    const syllables=Array.from(term,char=>atlasPinyin[char]||char);
+    const full=syllables.join('');
+    forms=full===term?[term]:[term,full,syllables.map(word=>word[0]).join('')];
+    atlasSearchForms.set(term,forms);
+  }
+  if(forms.includes(query)) return 0;
+  if(forms.some(form=>form.startsWith(query))) return 1;
+  return forms.some(form=>form.includes(query))?2:Infinity;
+}
+
+function atlasSearchRank(name,terms,query){
+  if(!query) return 0;
+  const title=atlasSearchText(name);
+  const primary=atlasTermRank(title,query);
+  if(primary<2) return primary;
+  let rank=primary===2?3:Infinity;
+  for(const term of terms){
+    if(term===title) continue;
+    const match=atlasTermRank(term,query);
+    if(match===0) return 2;
+    rank=Math.min(rank,match+3);
+  }
+  return rank;
 }
 
 const localPlaceTerms=Object.fromEntries(Object.entries(places).map(([id,[name]])=>[
   id,[name,landmarkGeography[id]?.[0],...(catalogAdditions[id]?.aliases||[]),...(extraAliases[id]||[])].filter(Boolean).map(atlasSearchText)
 ]));
+// A member that already has a standalone destination still needs its shorter map name.
+for(const group of Object.values(landmarkGroups)){
+  for(const member of group.members){
+    if(member.place) localPlaceTerms[member.place].push(...[member.label,...(member.aliases||[])].map(atlasSearchText));
+  }
+}
 
 for(const [value,[label]] of Object.entries(types)){
   category.add(new Option(label,value));
@@ -49,50 +88,53 @@ function groupDirectoryLink(id,group,member=null){
 
 function renderLandmarkDirectory(){
   const query=atlasSearchText(placeQuery.value);
-  const items=Object.keys(places).filter(id=>
-    (category.value==='all'||landmarkCategories[id].includes(category.value))&&
-    (!query||localPlaceTerms[id].some(term=>term.includes(query)))
-  );
+  const items=[];
+  const entries=[];
   const showGroups=category.value==='all'||category.value==='site';
-  const groups=showGroups?groupDirectoryEntries.filter(({terms})=>
-    !query||terms.some(term=>term.includes(query))):[];
-  const entries=groups.map(({id,group,terms})=>({
-    node:groupDirectoryLink(id,group),terms,title:atlasSearchText(group.title),group:true
-  }));
+  const represented=new Set();
+  let groupCount=0;
+  if(showGroups){
+    for(const {id,group,terms} of groupDirectoryEntries){
+      const rank=atlasSearchRank(group.title,terms,query);
+      if(!Number.isFinite(rank)) continue;
+      if(query&&group.entryPlace&&terms.some(term=>atlasTermRank(term,query)===0)) represented.add(group.entryPlace);
+      entries.push({node:groupDirectoryLink(id,group),rank});
+      groupCount++;
+    }
+  }
   for(const {id,group,member,terms} of groupDirectoryMembers){
     if(!query&&(category.value==='all'||category.value==='site'&&member.directoryUnderGroup)) continue;
     if(category.value!=='all'&&category.value!==member.kind) continue;
-    if(query&&!terms.some(term=>term.includes(query))) continue;
-    entries.push({node:groupDirectoryLink(id,group,member),terms,title:atlasSearchText(member.label),group:false});
+    const rank=atlasSearchRank(member.label,terms,query);
+    if(Number.isFinite(rank)) entries.push({node:groupDirectoryLink(id,group,member),rank});
   }
-
-  for(const id of items){
-    // Browse each collection once, but keep individual destinations in search
-    // and in filters such as 山峰, 垭口 and 观景台.
-    if(!query&&showGroups&&groupedDirectoryPlaces.has(id)) continue;
-    if(query&&groups.some(({group,terms})=>group.entryPlace===id&&terms.includes(query))) continue;
-    entries.push({node:makeButton(id,'directory'),terms:localPlaceTerms[id],title:atlasSearchText(places[id][0]),group:false});
+  for(const [id,[name]] of Object.entries(places)){
+    if(category.value!=='all'&&!landmarkCategories[id].includes(category.value)) continue;
+    const rank=atlasSearchRank(name,localPlaceTerms[id],query);
+    if(!Number.isFinite(rank)) continue;
+    items.push({id,rank});
+    // In browsing mode a group represents its members. In a search only hide duplicate entry points.
+    if((!query&&showGroups&&groupedDirectoryPlaces.has(id))||represented.has(id)) continue;
+    entries.push({node:makeButton(id,'directory'),rank});
   }
   if(query){
-    const pinRank=id=>localPlaceTerms[id].includes(query)?0:localPlaceTerms[id].some(term=>term.startsWith(query))?1:2;
-    items.sort((a,b)=>pinRank(a)-pinRank(b));
-    const resultsRank=({terms,title,group})=>{
-      if(title===query) return 0;
-      if(terms.includes(query)) return group?2:1;
-      return terms.some(term=>term.startsWith(query))?3:4;
-    };
-    entries.sort((a,b)=>resultsRank(a)-resultsRank(b));
+    const byRank=(a,b)=>a.rank-b.rank;
+    items.sort(byRank);
+    entries.sort(byRank);
   }
-  placeCount.textContent=groups.length?'找到 '+entries.length+' 条结果':'找到 '+entries.length+' 处地标';
+  placeCount.textContent=groupCount?'找到 '+entries.length+' 条结果':'找到 '+entries.length+' 处地标';
   searchClear.hidden=!placeQuery.value;
   searchEmpty.hidden=Boolean(entries.length);
   stopList.replaceChildren(...entries.map(entry=>entry.node));
   const homePins=['gongga','tiger','milk','kawagebo','salt','bing'];
-  const featured=category.value==='all'&&!query?items.filter(id=>homePins.includes(id)):items.slice(0,24);
-  pinHost.replaceChildren(...featured.map(id=>makeButton(id,'pin')));
+  const featured=category.value==='all'&&!query?items.filter(({id})=>homePins.includes(id)):items.slice(0,24);
+  pinHost.replaceChildren(...featured.map(({id})=>makeButton(id,'pin')));
   queueRender();
 }
 
+let directoryComposing=false;
+placeQuery.addEventListener('compositionstart',()=>{directoryComposing=true;});
+placeQuery.addEventListener('compositionend',()=>{directoryComposing=false;});
 placeQuery.addEventListener('input',()=>{
   renderLandmarkDirectory();
   scheduleNavigationSnapshot();
@@ -109,9 +151,10 @@ searchClear.addEventListener('click',()=>{
 });
 root.querySelector('.atlas-search').addEventListener('submit',event=>{
   event.preventDefault();
-  stopList.firstElementChild?.click();
+  if(!directoryComposing) stopList.firstElementChild?.click();
 });
 placeQuery.addEventListener('keydown',event=>{
+  if(event.isComposing||directoryComposing||event.keyCode===229) return;
   if(event.key==='ArrowDown'&&stopList.firstElementChild){
     event.preventDefault();
     stopList.firstElementChild.focus();

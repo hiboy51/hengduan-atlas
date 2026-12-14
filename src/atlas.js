@@ -222,7 +222,7 @@ function placeCamera(id){
   const key=closeupForPlace[id];
   const nominal=original?.[0]||48;
   const zoom=detailElevation['core-'+id]?180:key?Math.max(53,Math.min(75,nominal*2.2)):nominal;
-  const preset=[zoom,id==='five-flower-lake'?0:original?.[1]??.34];
+  const preset=id==='five-flower-lake'?[320,0]:[zoom,original?.[1]??.34];
   return [places[id][2],places[id][3],...preset];
 }
 chapters.overview[7]=[...uv(100.32,29.71),1.11,0];
@@ -1255,6 +1255,13 @@ function openColumn(key,articleId,sectionId){
       paragraph.textContent=paragraphText;
       section.append(paragraph);
     }
+    const observation=articleObservations[article.id]?.[id];
+    if(observation&&observation[0]!==state.place&&observation[0]!==state.groupMember){
+      const inset=document.createElement('div');
+      inset.className='continue-trip';
+      inset.append(tripButton(observation));
+      section.append(inset);
+    }
     const outline=document.createElement('a');
     outline.href=columnRoute(topicKey,article.id,id);
     outline.dataset.section=id;
@@ -1546,8 +1553,10 @@ function renderReferencePreview(){
         Object.hasOwn(passSaddles,id)&&!continuation?saddlePose(id,saddle):null;
       const values=view?.values||placeCamera(id);
       if(state.area==='regional'&&!view) values[2]=Math.min(values[2],7.5);
-      if(continuation&&!view) values[3]=continuation.yaw;
-      const angle=view?.angle??(continuation?clamp(continuation.angle,35,50):id==='five-flower-lake'?76:defaultViewingAngle());
+      // An incoming cross-valley heading can hide Five Flower Lake behind a ridge.
+      const carry=continuation&&!view&&id!=='five-flower-lake';
+      if(carry) values[3]=continuation.yaw;
+      const angle=view?.angle??(carry?clamp(continuation.angle,35,50):defaultViewingAngle());
       const change=previous&&previous!==id;
       const distance=change?landmarkDistance(previous,id):0;
       fly(values,!root.hasAttribute('data-atlas-loading'),angle,change?clamp(980+distance*5,980,1750):1100,true);
@@ -1610,7 +1619,7 @@ function renderReferencePreview(){
   root.querySelectorAll('[data-story]').forEach(button=>button.addEventListener('click',()=>showStory(button.dataset.story)));
   root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
     if(button.dataset.mode==='columns'){
-      const article=placeArticle(state.place||selectedGroupMember()?.place);
+      const article=placeArticle(state.place||selectedGroupMember()?.place||state.groupMember);
       if(!columnView.hidden)atlasBack();
       else if(article)openColumn(...article);
       else openColumn(columnTopic);

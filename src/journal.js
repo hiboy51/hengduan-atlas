@@ -42,22 +42,25 @@ function placeArticle(id){
   if(id==='jiuzhai-panda')return ['wetlands','five-flower-water'];
   return columnSequence.find(([topic,key])=>columnLibrary[topic].articles.some(a=>a.id===key&&a.place===id));
 }
+function tripButton([target,label]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label+' →';
+  button.dataset.tripTarget=target;
+  button.addEventListener('click',()=>{
+    const local=groupDirectoryMembers.find(entry=>entry.member.id===target);
+    if(local) openLandmarkGroup(local.id,target,!local.member.target);
+    else showPlace(target,null,viewpointRelations[target]?'viewpoint':null);
+  });
+  return button;
+}
 function addConnections(id){
   const links=placeConnections[id];
   if(!links)return;
   const next=document.createElement('nav');
   next.className='continue-trip';
   next.setAttribute('aria-label','沿地图继续探索');
-  for(const [target,label] of links){
-    const button=document.createElement('button');
-    button.type='button';
-    button.textContent=label+' →';
-    button.addEventListener('click',()=>{
-      if(target==='jiuzhai-panda')openLandmarkGroup('jiuzhai',target);
-      else showPlace(target,null,viewpointRelations[target]?'viewpoint':null);
-    });
-    next.append(button);
-  }
+  next.append(...links.map(tripButton));
   const article=placeArticle(id);
   if(article){
     const [topic,key]=article;

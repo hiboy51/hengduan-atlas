@@ -1,0 +1,71 @@
+const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {join}=require('node:path');
+const {runInNewContext}=require('node:vm');
+
+const read=file=>readFileSync(join(__dirname,'..',file),'utf8');
+function section(file,from,to){
+  const source=read(file);
+  const start=source.indexOf(from),end=source.indexOf(to,start);
+  assert.ok(start>=0&&end>start,'Missing search index boundary in '+file+': '+from+' … '+to);
+  return source.slice(start,end).replace(/\/\* @include(?:-line)? (\S+) \*\//g,(_,path)=>read(path)+'\n');
+}
+
+// Evaluate the same static indexes used by both directories without a browser or network.
+const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries}=runInNewContext([
+  section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
+  read('content/landmark-geography.js'),
+  read('content/viewpoint-relations.js'),
+  section('src/map/groups.js','/* @include content/gongga-group.js','function groupMemberPoint'),
+  section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
+  section('src/map/directory.js','const extraAliases','function groupDirectoryLink'),
+  section('src/explore.js','const exploreEntries','function exploreSnapshot'),
+  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries})'
+].join('\n'),{category:{add(){}},Option:class{}});
+
+const characters=new Set(exploreEntries.flatMap(({name,terms})=>[name,...terms]).join('').match(/\p{Script=Han}/gu));
+const missing=[...characters].filter(char=>!Object.hasOwn(atlasPinyin,char)||!/^[a-z]+$/.test(atlasPinyin[char]));
+assert.equal(missing.length,0,'Missing or invalid readings in content/pinyin.js: '+missing.sort().join(' '));
+
+for(const {name,terms} of exploreEntries){
+  for(const term of terms.filter(Boolean)){
+    const parts=Array.from(term,char=>atlasPinyin[char]||char);
+    for(const query of [term,parts.join(''),parts.map(word=>word[0]).join('')]){
+      assert.ok(Number.isFinite(atlasSearchRank(name,terms,query)),name+' is missing for '+query);
+    }
+  }
+}
+
+for(const [query,target] of [
+  ['五花海','five-flower-lake'],['Wǔ Huā Hǎi','five-flower-lake'],['WHH','five-flower-lake'],
+  ['GGS','gongga'],['muya gongga','gongga'],['chang hai','long-lake'],
+  ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda']
+]){
+  const rank=entry=>atlasSearchRank(entry.name,entry.terms,atlasSearchText(query));
+  const first=exploreEntries.filter(entry=>Number.isFinite(rank(entry))).sort((a,b)=>rank(a)-rank(b))[0];
+  assert.equal(first?.member?.id||first?.id,target,'Unexpected top result for '+query);
+}
+console.log('Verified '+characters.size+' atlas characters across '+exploreEntries.length+' search entries.');
+
+// Use the same resolved directory to catch broken editorial links before publishing.
+const {placeConnections,articleObservations,columnLibrary}=runInNewContext([
+  read('src/connections.js'),read('content/column-library.js'),
+  '({placeConnections,articleObservations,columnLibrary})'
+].join('\n'));
+const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
+for(const [origin,links] of Object.entries(placeConnections)){
+  assert.ok(targets.has(origin),'Unknown connection origin '+origin);
+  const seen=new Set([origin]);
+  for(const [target,label] of links){
+    assert.ok(targets.has(target)&&!seen.has(target)&&label.trim(),'Invalid link '+origin+' → '+target);
+    seen.add(target);
+  }
+}
+const articles=Object.values(columnLibrary).flatMap(topic=>topic.articles);
+for(const [id,observations] of Object.entries(articleObservations)){
+  const article=articles.find(entry=>entry.id===id);
+  for(const [number,[target,label]] of Object.entries(observations)){
+    assert.ok(article?.sections[number-1]&&targets.has(target)&&label.trim(),'Invalid map link in '+id+' section '+number);
+  }
+}
+console.log('Verified map links for '+Object.keys(placeConnections).length+' destinations and '+Object.keys(articleObservations).length+' articles.');

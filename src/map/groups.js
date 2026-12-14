@@ -98,7 +98,7 @@ function returnToLandmarkGroup(){
   if(state.groupReturn){
     const origin=state.groupReturn,departure=groupDeparture();
     navigateAtlas(()=>{
-      openLandmarkGroup(origin.id,origin.member,false,origin.direction);
+      openLandmarkGroup(origin.id,origin.member,origin.detail,origin.direction);
       if(origin.camera) flyBackToGroup(origin.camera,origin.vertical,departure);
     });
     return;
@@ -109,17 +109,9 @@ function returnToLandmarkGroup(){
     openLandmarkGroup(linked[0],member?.kind==='viewpoint'?member.id:null);
   }
 }
-function groupExternalObservation(member){
-  return Boolean(member?.kind==='viewpoint'&&!member.target&&member.place&&viewpointRelations[member.place]);
-}
-function openGroupObservation(member){
-  const origin={id:state.group,member:member.id,direction:false,depth:navigationDepth,
-    camera:{...camera},vertical};
-  navigateAtlas(()=>{
-    showPlace(member.place);
-    state.groupReturn=origin;
-    syncGroupUI();
-  });
+function opensGroupSightline(member){
+  return Boolean(member&&(member.target||viewpointRelations[member.place])&&
+    !(state.groupMember===member.id&&state.groupDirection));
 }
 function openGroupDetail(){
   const member=selectedGroupMember();
@@ -128,22 +120,33 @@ function openGroupDetail(){
     if(state.groupReturn) return returnToLandmarkGroup();
     return openLandmarkGroup(state.group,member.id);
   }
-  if(groupExternalObservation(member)) return openGroupObservation(member);
-  const origin={id:state.group,member:member.id,direction:state.groupDirection,depth:navigationDepth,
-    camera:{...camera},vertical};
-  if(member.place&&places[member.place]){
-    navigateAtlas(()=>{
-      // This is a dolly into the current view, not a new establishing shot.
-      showPlace(member.place,origin.camera);
-      state.groupReturn=origin;
-      syncGroupUI();
-    });
-  }else{
-    navigateAtlas(()=>{
-      openLandmarkGroup(origin.id,member.id,true);
-      state.groupReturn=origin;
-    });
-  }
+  activateGroupMarker(member);
+}
+
+// A group link and its marker enter the same scene. Only a viewpoint without
+// its own standalone scene needs the group to frame the subject.
+function groupMemberRoute(item){
+  if(item.place&&places[item.place]) return '#place='+item.place;
+  return groupHash(state.group,item.id,!item.target);
+}
+function activateGroupMarker(item){
+  const current=state.groupMember===item.id;
+  if(current&&state.groupDetail) return;
+  const origin={id:state.group,member:state.groupMember,direction:state.groupDirection,detail:state.groupDetail,
+    depth:navigationDepth,camera:{...camera},vertical};
+  navigateAtlas(()=>{
+    if(item.place&&places[item.place]){
+      // A pre-existing group sightline already shows the subject. Its
+      // "查看观景点" action opens the observation site itself.
+      showPlace(item.place,opensGroupSightline(item)?null:origin.camera);
+    }else if(opensGroupSightline(item)){
+      return openLandmarkGroup(origin.id,item.id,false,true);
+    }else{
+      openLandmarkGroup(origin.id,item.id,true);
+    }
+    state.groupReturn=origin;
+    syncGroupUI();
+  });
 }
 
 function geographyOfGroup(group){
@@ -200,24 +203,6 @@ function groupPose(id,member,detail,direction,from=null){
   const target=[center[0]*.12+point[0]*.88,center[1]*.12+point[1]*.88];
   return {values:[...uv(...target),Math.min(95,zoom*1.45),yaw],angle};
 }
-function groupFocusReady(item){
-  if(flight||state.groupMember!==item.id) return false;
-  const {values:[u,v]}=groupPose(state.group,item,false,state.groupDirection);
-  const offset=Math.hypot((camera.u-u)*(region.x1-region.x0),(camera.v-v)*(region.z1-region.z0));
-  const view=rendererCache.get(canvas);
-  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
-  const width=2*(view?.scale||1240)/camera.zoom*Math.tan((view?.camera.fov||45)*Math.PI/360)*Math.min(1,aspect);
-  // Orbiting keeps the same target; only moving the target substantially requires refocusing.
-  return offset<=clamp(width*.14,.25,12);
-}
-function activateGroupMarker(item){
-  if(groupExternalObservation(item)) return openGroupObservation(item);
-  if(state.groupMember===item.id){
-    if(flight||state.groupDetail) return;
-    if(groupFocusReady(item)) return openGroupDetail();
-  }
-  openLandmarkGroup(state.group,item.id,false,state.groupMember===item.id?state.groupDirection:null);
-}
 function openLandmarkGroup(id,memberId=null,detail=false,direction=null){
   if(!Object.hasOwn(landmarkGroups,id)) return;
   if(!navigationInProgress) return navigateAtlas(()=>openLandmarkGroup(id,memberId,detail,direction));
@@ -268,9 +253,8 @@ function syncGroupUI(){
   }
 }
 function groupDetailText(member){
-  if(groupExternalObservation(member)) return '观景视角';
+  if(opensGroupSightline(member)) return '观景视角';
   if(member?.place&&viewpointRelations[member.place]) return '查看观景点';
-  if(state.groupDetail) return '返回原视角';
   if(groupDetailCore(member)||member?.place&&demSource['core-'+member.place]) return '进入高清近景';
   return selectedGroup()?.regionalScale?'聚焦所在源区':'局部近看';
 }
@@ -341,10 +325,10 @@ function renderGroupReading(){
       }
       const row=document.createElement('div'),term=document.createElement('dt'),height=document.createElement('dd');
       const link=document.createElement('a');
-      link.href=groupHash(state.group,item.id);
+      link.href=groupMemberRoute(item);
       setGeographicText(link,item.label);
       link.addEventListener('click',event=>handleAtlasLink(event,()=>{
-        openLandmarkGroup(state.group,item.id);
+        activateGroupMarker(item);
         title.focus({preventScroll:true});
       }));
       term.append(link);
@@ -422,7 +406,7 @@ function drawGroupMarkers(projected){
     marker.hidden=!visible(point);
     const focused=item.id===active?.id;
     marker.setAttribute('aria-pressed',String(focused));
-    marker.title=!state.groupDetail&&groupFocusReady(item)?item.label+'：'+groupDetailText(item):item.label;
+    marker.title=focused&&state.groupDetail?item.label:item.label+'：'+groupDetailText(item);
     if(marker.hidden) continue;
     const [x,y]=point,w=marker.offsetWidth,h=marker.offsetHeight;
     const boxes=[

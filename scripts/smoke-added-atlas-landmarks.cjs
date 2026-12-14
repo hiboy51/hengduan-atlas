@@ -31,13 +31,9 @@ async function reading(p){
      console.log(width,id,visible,'visible map labels');
      await reading(p);assert.equal(await p.locator('#ha-title').textContent(),title);
      assert.equal(await p.locator('.group-elevations dt a').count(),count,id);
-     await p.locator('.group-elevations dt a[href="'+hash+'&member='+member+'"]').click({timeout});
-     await p.waitForFunction(m=>new URLSearchParams(location.hash.slice(1)).get('member')===m,member,{timeout});
-     await reading(p);
-     const drill=p.locator('#ha-action');
+     const target=high==='juli-observation'?'#place=juli-platform':hash+'&member='+member+'&detail=1';
+     await p.locator('.group-elevations dt a[href="'+target+'"]').click({timeout});
      if(high==='juli-observation'){
-      assert.equal(await drill.textContent(),'观景视角');
-      await drill.click({timeout});
       await p.waitForURL('**/#place=juli-platform',{timeout});
       await p.waitForFunction(()=>{
        const s=document.querySelector('#ha-scene'),c=s.querySelector('canvas');
@@ -49,16 +45,12 @@ async function reading(p){
       await p.getByRole('button',{name:'查看观景点',exact:true}).click({timeout});
       await p.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-juli-platform',null,{timeout});
       await p.goBack({waitUntil:'commit',timeout});
-      await p.waitForURL('**/#group=xindu&member=juli-platform',{timeout});
+      await p.waitForURL('**/#group=xindu',{timeout});
      }else if(high){
-      assert.equal(await drill.textContent(),'进入高清近景');
-      await drill.click({timeout});
+      await p.waitForURL('**/'+target,{timeout});
       await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core===k,high,{timeout});
       await p.goBack({waitUntil:'commit',timeout});
       await p.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
-     }else{
-      assert.equal(await drill.textContent(),'聚焦所在源区');
-      assert.ok(!await p.locator('#ha-scene > canvas').getAttribute('data-core'));
      }
     }
     await ready(p,'#group=zoige&member=zoige-observation');

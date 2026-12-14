@@ -105,6 +105,13 @@ function restoreAtlasLocation(snapshot){
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
   const validSnapshot=snapshot?.route===location.hash;
+  // Closing the dialog over the same route must not rebuild the map or the article.
+  if(validSnapshot&&exploreDialog.open&&!snapshot.explore&&snapshot.route===atlasRoute()){
+    navigationDepth=snapshot.depth;
+    restoreExplore(null);
+    labelReturnButtons();
+    return;
+  }
   const source=visibleMapDeparture();
   navigationDepth=validSnapshot?snapshot.depth:0;
   navigationInProgress=true;
@@ -121,7 +128,11 @@ function restoreAtlasLocation(snapshot){
     if(topic&&compatibleTopic(topic)){
       const article=columnLibrary[compatibleTopic(topic)].articles.find(item=>item.id===route.get('article'));
       // A shared article link has no previous map to supply its geographic context.
-      if(!validSnapshot){
+      if(validSnapshot){
+        // Restore the article's geographic context before evaluating its inline map links.
+        Object.assign(state,snapshot.map);
+        renderDetails();
+      }else{
         if(article?.place&&places[article.place]) showPlace(article.place);
         else renderDetails();
       }

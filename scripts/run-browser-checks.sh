@@ -13,7 +13,11 @@ run() {
 }
 
 case "$suite" in
-  navigation) run web ;;
+  navigation)
+    node scripts/check-pinyin.cjs
+    run exploration
+    run web
+    ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
   groups-mobile-slow-return) run groups mobile marker ;;
