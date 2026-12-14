@@ -25,6 +25,7 @@ function apply(){
   update();
   if(!refresh)return;
   root.dataset.art=theme;
+  root.classList.toggle('folio',theme==='base');
   css.disabled=theme==='base';
   for(const n of doc.querySelectorAll('.ed'))n.style.display=theme==='base'?'none':'';
   refresh();

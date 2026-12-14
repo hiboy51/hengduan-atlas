@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>穿行横断 · 山河探索图集</title></head><body>
-<div id="hengduan-atlas" lang="zh-CN" data-view="story" data-atlas-loading>
+<div id="hengduan-atlas" class="folio" lang="zh-CN" data-view="story" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css *//* @include src/styles/saddle.css *//* @include src/styles/groups.css */
 /* @include src/styles/atlas.css */
 /* @include src/styles/journal.css */
 /* @include src/styles/sheet.css */
 /* @include src/styles/explore.css */
+/* @include src/styles/folio.css */
 </style>
 <header class="head">
-  <div class="mast">穿行横断 <span>山河探索图集</span></div>
+  <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span></div>
   <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
     <button type="button" data-mode="places" aria-pressed="false">探索</button>
@@ -30,7 +31,7 @@
   <button type="button" data-story="overview" aria-pressed="true">总览</button>
   <button type="button" data-story="relief" aria-pressed="false">地势</button>
   <button type="button" data-story="rivers" aria-pressed="false">三江并流</button>
-  <p class="map-intro">横断山脉深处，三条大江并肩南下，雪峰上的冰川伸进了森林。</p>
+  <p class="map-intro">横断山脉深处，三条大江并肩南下，为什么最终流向三片海？</p>
 </nav>
 <nav class="mobile-place-rail" aria-label="地标导航">
   <button type="button" data-place-directory>‹ 地标目录</button>
@@ -105,7 +106,9 @@
         <p class="tag" id="ha-tag">山系总览</p>
         <h1 id="ha-title">认识横断山脉</h1>
       </div>
+      /* @include src/illustrations/rivers.html */
     </header>
+    <template id="ha-ice-diagram">/* @include src/illustrations/ice.html */</template>
     <div id="ha-place-facts" aria-label="地标资料" hidden></div>
     <p id="ha-description" class="description" aria-live="polite">从高山与深谷之间，认识横断山脉。</p>
     <div class="mobile-reading-actions" hidden>

@@ -1134,7 +1134,7 @@ function renderAtlasArticle(story,place){
     landmark.append(visit);
 
     const narrative=document.createElement('div');
-    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>群山大致南北延伸，江水沿谷下切。从东向西横穿这片山地，往往刚下到江边，又要沿着林坡攀上下一道山脊。</p></section>';
+    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。向南，怒江和澜沧江出境后分别称萨尔温江和湄公河。金沙江是长江上游，绕过山岭转向东流。</p></section>';
     guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
     guide.querySelector('p').textContent='在雅砻江和大渡河之间，找到大雪山的主峰贡嘎。翻到东坡，高处的积雪压实成冰，沿海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
     const scope=document.createElement('details');
@@ -1325,6 +1325,9 @@ function openColumn(key,articleId,sectionId){
     const title=document.createElement('h2');
     title.textContent=heading;
     section.append(title);
+    if(article.id==='how-to-read-snowline'&&id==='2'){
+      section.append(root.querySelector('#ha-ice-diagram').content.cloneNode(true));
+    }
     for(const paragraphText of Array.isArray(copy)?copy:[copy]){
       const paragraph=document.createElement('p');
       paragraph.textContent=paragraphText;
