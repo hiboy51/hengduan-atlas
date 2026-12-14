@@ -6,13 +6,14 @@ const mapReturn=root.querySelector('[data-place-return]');
 const columnReturn=root.querySelector('#ha-column-return');
 
 function labelReturnButtons(){
+  root.querySelector('.mobile-place-rail [data-place-directory]').textContent=navigationDepth?'‹ 返回来处':'‹ 地标目录';
   mapReturn.textContent=navigationDepth>0?'‹ 返回来处':state.mode==='places'?'‹ 地标目录':'‹ 山系总览';
   columnReturn.textContent=navigationDepth>0?'‹ 返回来处':'‹ 地图导览';
 }
 
 function atlasRoute(){
   const route=new URLSearchParams();
-  if(mapView.hidden) return columnRoute(columnTopic,columnArticle,columnSection);
+  if(!columnView.hidden) return columnRoute(columnTopic,columnArticle,columnSection);
   if(state.group) return groupHash(state.group,state.groupMember,state.groupDetail,state.groupDirection);
   if(state.mode==='places'){
     if(state.preview) route.set('preview',state.preview.id);
@@ -45,6 +46,8 @@ function navigationSnapshot(destination=false){
   const arrival=destination&&flight;
   return {
     route:atlasRoute(),depth:navigationDepth,
+    sheet:root.dataset.sheet,explore:exploreSnapshot(),
+    journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:{...state},camera:{...(arrival?.savedPose||arrival?.to||camera)},vertical:arrival?.toVertical??vertical,
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
@@ -79,7 +82,7 @@ function navigateAtlas(apply){
   }
   const route=atlasRoute();
   if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
-  if(previous!==route){
+  if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
     navigationDepth++;
     labelReturnButtons();
     history.pushState({atlas:navigationSnapshot(true)},'',route);
@@ -116,6 +119,12 @@ function restoreAtlasLocation(snapshot){
     const preview=route.get('preview');
     const previewCandidate=preview&&(validSnapshot?snapshot.map.preview:referencePreviewById(preview));
     if(topic&&compatibleTopic(topic)){
+      const article=columnLibrary[compatibleTopic(topic)].articles.find(item=>item.id===route.get('article'));
+      // A shared article link has no previous map to supply its geographic context.
+      if(!validSnapshot){
+        if(article?.place&&places[article.place]) showPlace(article.place);
+        else renderDetails();
+      }
       openColumn(topic,route.get('article'),route.get('section'));
     }else if(group&&Object.hasOwn(landmarkGroups,group)){
       openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')!=='terrain');
@@ -145,13 +154,19 @@ function restoreAtlasLocation(snapshot){
       vertical=snapshot.vertical;
       flight=null;
       nextPose=true;
-      if(!mapView.hidden){
+      if(columnView.hidden){
         renderDetails();
         if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
+        if(snapshot.sheet)root.dataset.sheet=snapshot.sheet;
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
       }
       if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) restoreMapFlight(snapshot.camera,snapshot.vertical,source);
       requestAnimationFrame(()=>{
+        if(!columnView.hidden){
+          root.toggleAttribute('data-long-read',Boolean(snapshot.longRead));
+          syncJournalSize();
+          columnView.scrollTop=snapshot.journalScroll||0;
+        }
         const {window:y,panel,list}=snapshot.scroll;
         scrollAtlasTo(y);
         root.querySelector('.panel').scrollTop=panel;
@@ -164,6 +179,7 @@ function restoreAtlasLocation(snapshot){
     navigationInProgress=false;
   }
   labelReturnButtons();
+  restoreExplore(validSnapshot?snapshot.explore:null);
   if(!validSnapshot) saveNavigationSnapshot();
 }
 

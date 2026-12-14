@@ -132,9 +132,9 @@ async function checkFullscreenNavigation(page, mobile) {
     await assertActive('Back to the map');
   }
   await page.locator('.modes [data-mode=places]').click();
-  await assertActive('Landmark directory', mobile);
-  await page.locator('#ha-place-query').fill('雅拉雪山');
-  await page.locator('.stop-list').getByText('雅拉雪山', {exact: true}).first().click();
+  assert.equal(await page.evaluate(()=>document.fullscreenElement?.id),'hengduan-atlas');
+  await page.locator('#atlas-explore input').fill('雅拉雪山');
+  await page.locator('[data-destination=yala]').filter({hasText:'山峰'}).click();
   await assertActive('Landmark selected');
   await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
   await page.locator('.place-locator').click();
@@ -145,21 +145,21 @@ async function checkFullscreenNavigation(page, mobile) {
   await assertActive('Column article', true);
   await page.locator('#ha-column-outline a').first().click();
   await page.waitForFunction(() => location.hash.includes('section=1') &&
-    document.querySelector('#hengduan-atlas').scrollTop > 0);
+    document.querySelector('#ha-column-view').scrollTop > 0);
   await assertActive('Article table of contents', true);
   await page.goBack();
   await page.waitForFunction(() => !location.hash.includes('section='));
   await assertActive('Same-document history', true);
-  await page.locator('.modes [data-mode=story]').click();
+  await page.locator('.journal-tools button').first().click();
+  await page.locator('#ha-column-articles .column-entry').first().waitFor();
+  await assertActive('Return to column directory', true);
   await canvas.waitFor({state: 'visible', timeout});
-  await assertActive('Return to overview');
-  await page.locator(mobile ? '.rail [data-mode=columns]' : '.modes [data-mode=columns]').click();
-  await assertActive('Open columns again', true);
   await page.locator('#ha-column-articles .column-entry').first().click();
   await page.locator('#ha-column-outline a').first().click();
+  await page.waitForFunction(()=>location.hash.includes('section=1'));
   const sectionUrl = page.url();
   await fs.click();
-  await page.waitForFunction(() => !document.fullscreenElement && window.scrollY > 0);
+  await page.waitForFunction(() => !document.fullscreenElement && document.querySelector('#ha-column-view').scrollTop > 0);
   assert.equal(page.url(), sectionUrl, 'Exit should keep the current section');
 }
 
@@ -351,36 +351,28 @@ async function checkSatelliteDirectoryShortcuts(browser) {
     const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
     try{
       const openReading=async()=>{if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});};
-      const shortcuts=page.getByRole('navigation',{name:'按类别浏览全部地标'});
+      const explore=page.locator('#atlas-explore');
+      const trigger=page.locator('.head [data-mode=places]');
       for(const [hash,category] of fixtures){
         await page.goto(new URL('?browse-tags='+category+hash,base).href,{waitUntil:'commit',timeout});
         await page.locator('#hengduan-atlas:not([data-atlas-loading])').waitFor({timeout});
         await openReading();
-        await shortcuts.waitFor({timeout});
-        assert.equal(await shortcuts.locator('button:visible').count(),6);
-        if(hash.startsWith('#place=')){
-          const nearby=page.locator('.related-places');
-          await nearby.waitFor({timeout});
-          assert.ok(await nearby.evaluate(node=>Boolean(node.compareDocumentPosition(
-            document.querySelector('.satellite-directory'))&Node.DOCUMENT_POSITION_FOLLOWING)),
-            'Nearby points must appear before the global category shortcuts');
-        }
-        await shortcuts.locator('[data-place-directory='+category+']').click({timeout});
-        assert.equal(new URL(page.url()).hash,'#view=places&category='+category);
-        assert.equal(await page.locator('#ha-category').inputValue(),category);
-        assert.ok(await page.locator('.stop-list').locator('a,button').count(),category+' should have results');
+        if(hash==='#place=gongga')await page.locator('.continue-trip .trip-article').waitFor({timeout});
+        await trigger.click({timeout});
+        await explore.locator('[data-kind='+category+']').click({timeout});
+        await explore.locator('[data-destination]').first().waitFor({timeout});
+        assert.equal(new URL(page.url()).hash,hash);
         await page.goBack({waitUntil:'commit',timeout});
+        await explore.waitFor({state:'hidden',timeout});
         await page.waitForURL('**'+hash,{timeout});
-        await shortcuts.waitFor({timeout});
       }
       await page.goto(new URL('?browse-tags=clear#view=places&q='+encodeURIComponent('中山峰'),base).href,{waitUntil:'commit',timeout});
-      const result=page.locator('[data-directory-member=zhongshan]');
-      await result.click({timeout});
-      await openReading();
-      await shortcuts.getByRole('button',{name:'冰川',exact:true}).click({timeout});
-      assert.equal(await page.locator('#ha-place-query').inputValue(),'','A category shortcut must clear the old landmark search');
-      assert.equal(new URL(page.url()).hash,'#view=places&category=ice');
-      assert.equal(await page.locator('.satellite-directory').isVisible(),false,'The results page must not repeat shortcut tags');
+      await page.locator('[data-directory-member=zhongshan]').click({timeout});
+      await trigger.click({timeout});
+      assert.equal(await explore.locator('input').inputValue(),'');
+      await explore.locator('[data-kind=ice]').click({timeout});
+      await explore.locator('[data-destination=hailuo]').click({timeout});
+      await page.waitForURL('**#place=hailuo',{timeout});
       await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
       if(mobile) await openReading();
       assert.equal(await page.locator('.satellite-directory').isVisible(),false,'No satellite shortcuts on the regional overview');

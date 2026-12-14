@@ -1,0 +1,33 @@
+#hengduan-atlas{--atlas-stock:#f8f6ed;--atlas-paper:#f8f6ed;--atlas-ink:#223f34;--atlas-action:#96482f;--atlas-line:#bbc4b6}
+#hengduan-atlas .head{background:#f6f4e9;color:#244738;border-bottom:2px solid #244738}
+#hengduan-atlas .mast{font-size:1.65rem;letter-spacing:.1em}
+#hengduan-atlas .mast span,#hengduan-atlas .header-attribution{color:#4b6457}
+#hengduan-atlas .head .modes button{color:#30503e;background:transparent;border:0;border-radius:0}
+#hengduan-atlas .head .modes button[aria-pressed=true]{box-shadow:inset 0 -2px #9f4b30}
+#hengduan-atlas .head .modes button[data-mode=places]{background:#254c3e;color:white;border-radius:3px}
+#hengduan-atlas .atlas{background:#eaece1}
+#hengduan-atlas .atlas .panel,#hengduan-atlas[data-view=places] .atlas .panel{background:#f8f6ed;border:0;border-radius:0;box-shadow:none}
+#hengduan-atlas .map-figure>.scene{border-radius:2px;box-shadow:none}
+#hengduan-atlas .atlas .rail{border-radius:0;border:0}
+#hengduan-atlas .map-credit{color:#47594e}
+#hengduan-atlas .panel .featured-landmark{border:0;border-block:1px solid #b7c2af;background:transparent;border-radius:0;box-shadow:none;padding:12px 0}
+#hengduan-atlas #ha-place-facts .review-next{display:inline-block;margin:5px 8px 5px 0;padding:8px 13px;border:0;border-radius:2px;color:white;background:#254c3e;font-weight:600}
+#hengduan-atlas .head :is(button,a):focus-visible{outline:2px solid #ab5835;outline-offset:1px}
+@media(min-width:761px){#hengduan-atlas .atlas{grid-template-columns:minmax(0,1fr) clamp(350px,32vw,510px);gap:0 15px;padding:15px}#hengduan-atlas .atlas .panel{padding-inline:26px}}
+@media(max-width:760px){#hengduan-atlas .head .mast{font-size:1.12rem}#hengduan-atlas[data-view=places] .head .modes [data-mode=places]{display:inline-block}#hengduan-atlas .head .modes button{padding:6px 9px;min-height:44px}}
+#hengduan-atlas .atlas .panel .featured-landmark :is(h2,p:last-of-type){color:#203e34}
+#hengduan-atlas .atlas .panel .featured-landmark .tag{color:#92442c}
+#hengduan-atlas .map-intro{display:none}
+#hengduan-atlas [data-mobile-view] .panel details>summary{cursor:pointer}
+@media(max-width:760px),(pointer:coarse) and (max-height:530px){
+  #hengduan-atlas[data-view=story] .atlas .rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;background:#254438}
+  #hengduan-atlas .atlas .rail button{border-radius:0}
+  #hengduan-atlas[data-chapter=overview] #ha-map-view[data-mobile-view=map] .map-intro{display:block;grid-column:1/-1;margin:0;padding:12px 17px;background:#f6f4e9;color:#254438;font:600 1rem/1.55 "Songti SC","STSong",serif}
+  #hengduan-atlas[data-view=story] .head .modes button[data-mode=columns]{display:block}
+  #hengduan-atlas[data-chapter=overview] .atlas .panel{display:flex;flex-direction:column}
+  #hengduan-atlas[data-chapter=overview] #ha-map-view[data-mobile-view=map] .atlas .panel{display:none}
+  #hengduan-atlas[data-chapter=overview] .mobile-reading-actions,#hengduan-atlas[data-chapter=overview] .reading-credit{order:2}
+  #hengduan-atlas[data-chapter=overview] .mobile-reading-actions [data-read-guide]{display:none}
+  #hengduan-atlas[data-chapter=overview] .panel>*{flex-shrink:0}
+  #hengduan-atlas .mobile-map-switch button[aria-pressed=true]{background:#f7f4e9;color:#244435;border-color:#f7f4e9}
+}

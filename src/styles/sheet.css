@@ -1,0 +1,37 @@
+#hengduan-atlas .sheet-handle { display:none }
+@media (max-width:760px), (pointer:coarse) and (max-height:530px) {
+  #hengduan-atlas[data-sheet]:not([data-journal="open"]) #ha-reading-panel {
+    padding-block-start:0;
+  }
+  #hengduan-atlas[data-sheet]:not([data-journal="open"]) .sheet-handle:not([hidden]) {
+    display:flex; align-items:center; justify-content:center; gap:.65em;
+    position:sticky; top:0; z-index:4; width:100%; min-height:44px;
+    border:0; border-bottom:1px solid #bcc5b8; border-radius:0;
+    color:#345041; background:#f8f6ed; padding:.45em .5em;
+    font:600 .875rem/1.35 "PingFang SC",sans-serif;
+    cursor:pointer; touch-action:none; user-select:none;
+  }
+  #hengduan-atlas .sheet-handle::before {
+    content:""; width:30px; height:4px; border-radius:2px; background:#738879;
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] .atlas {
+    grid-template: auto minmax(0,1fr) minmax(0,1fr) auto / minmax(0,1fr);
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] .scene {
+    grid-area:2 / 1; visibility:visible;
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] #ha-reading-panel {
+    grid-area:3 / 1; border-top:1px solid #7e9787;
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) .mobile-map-tools { display:none }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) .mobile-map-switch { grid-area:4 / 1 }
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:530px) {
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] .atlas {
+    grid-template: auto minmax(0,1fr) auto / minmax(0,1.2fr) minmax(0,1fr);
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] #ha-reading-panel {
+    grid-area:2 / 2; border:0; border-inline-start:1px solid #7e9787;
+  }
+  #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) .mobile-map-switch { grid-area:3 / 1 / 4 / -1 }
+}

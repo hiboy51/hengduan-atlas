@@ -22,7 +22,7 @@
     const active=document.fullscreenElement===root;
     const returningFocus=!active&&fullscreenPanel.parentNode===fullscreenRescue&&document.activeElement===fullscreenButton;
     // The atlas is fullscreen, not the scene. Keep the same exit control reachable off the map.
-    if(active&&(mapView.hidden||scene.inert)){
+    if(active&&(!columnView.hidden||scene.inert)){
       if(fullscreenPanel.parentNode!==fullscreenRescue) fullscreenRescue.append(fullscreenPanel);
     }else if(fullscreenPanel.parentNode!==fullscreenHome.parentNode) fullscreenHome.after(fullscreenPanel);
     const name=active?'退出全屏':'全屏地图';
@@ -31,7 +31,7 @@
     fullscreenButton.title=name;
     fullscreenButton.dataset.active=String(active);
     if(returningFocus){
-      const nextFocus=mapView.hidden?(columnArticle?columnHeading:columnDirectoryHeading):mobileReadingButton;
+      const nextFocus=!columnView.hidden?(columnArticle?columnHeading:columnDirectoryHeading):mobileReadingButton;
       nextFocus.focus({preventScroll:true});
     }
     labelLayoutReady=false;
@@ -475,7 +475,7 @@ function diagram(context,kind){
   }
 }
 function imageFigure(key){
-  const data=photographs[key];
+  const data=photographs[key]||landmarkPhotographs[key];
   return data?photoFigure(data):null;
 }
 function landmarkPhotos(id,member=null){
@@ -528,7 +528,7 @@ function photoFigure(data,kind=null,role=null){
   img.alt=data.alt;
   img.src=data.src;
   img.decoding='async';
-  if(kind) img.loading='lazy';
+  if(kind) img.loading='eager';
   if(data.width&&data.height){
     img.width=data.width;
     img.height=data.height;
@@ -995,10 +995,11 @@ function renderPlaceFacts(place){
     identity.append(paragraph);
   }
   placeFacts.append(identity);
-  placeFacts.append(...landmarkPhotos(place));
+  placeFacts.prepend(...landmarkPhotos(place));
+  addConnections(place);
 }
 const readingCover=root.querySelector('.reading-cover');
-const chapterCovers={overview:'meili',relief:'river'};
+const chapterCovers={overview:null,relief:'river'};
 let currentCover;
 
 function updateReadingCover(){
@@ -1047,7 +1048,7 @@ function renderAtlasArticle(story,place){
     const guide=document.createElement('section');
     guide.id='ha-river-guide';
     guide.className='article-passage overview-guide';
-    guide.innerHTML='<h2>从东到西看七脉六江</h2><p>选一组山河，观察山脊与两侧河谷的位置。</p>';
+    guide.innerHTML='<h2></h2><p></p>';
     appendGeographyGuide(guide);
     const landmark=document.createElement('section');
     landmark.className='featured-landmark';
@@ -1057,7 +1058,19 @@ function renderAtlasArticle(story,place){
     visit.textContent='查看卫星近景';
     visit.setAttribute('aria-label','查看贡嘎山卫星近景');
     landmark.append(visit);
-    host.append(guide,landmark);
+
+    const narrative=document.createElement('div');
+    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>群山大致南北延伸，江水沿谷下切。从东向西横穿这片山地，往往刚下到江边，又要沿着林坡攀上下一道山脊。</p></section>';
+    guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
+    guide.querySelector('p').textContent='在雅砻江和大渡河之间，找到大雪山的主峰贡嘎。翻到东坡，高处的积雪压实成冰，沿海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
+    const scope=document.createElement('details');
+    scope.innerHTML='<summary>地图范围与划分依据</summary>';
+    const bounds=document.createElement('p');
+    bounds.textContent=article.sections[0][1];
+    scope.append(bounds);
+    appendResearchExtent(scope);
+    host.append(narrative,guide,landmark,scope,referenceList(article.references));
+    return;
   }
   article.sections.forEach(([name,copy],index)=>{
     const section=document.createElement('section');
@@ -1066,7 +1079,6 @@ function renderAtlasArticle(story,place){
     const paragraph=document.createElement('p');
     paragraph.textContent=copy;
     section.append(heading,paragraph);host.append(section);
-    if(story==='overview'&&name==='横断山脉在哪里') appendResearchExtent(section);
 
     if(index===article.imageAfter&&article.image!==currentCover){
       const photo=imageFigure(article.image);
@@ -1130,18 +1142,6 @@ function columnEntry(topic,article){
   return row;
 }
 
-function articleForLandmark(id){
-  if(!id) return null;
-  const linked=columnSequence.find(([topic,articleId])=>
-    columnLibrary[topic].articles.some(article=>article.id===articleId&&article.place===id)
-  );
-  if(linked) return linked;
-  const topic=places[id]?.[5];
-  if(!legacyTopics.includes(topic)) return null;
-  const key=compatibleTopic(topic);
-  return [key,columnLibrary[key].articles[0]?.id];
-}
-
 function compatibleTopic(key){
   if(Object.hasOwn(columnLibrary,key)) return key;
   if(!legacyTopics.includes(key)) return null;
@@ -1158,12 +1158,14 @@ for(const key of columnTopics){
 }
 
 function highlightBrowseMode(){
-  root.dataset.view=mapView.hidden?'columns':state.mode;
-  root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===root.dataset.view)));
+  root.dataset.view=state.mode;
+  root.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===(columnView.hidden?state.mode:'columns'))));
 }
 
 function openMap(){
-  if(!mapView.hidden) return false;
+  if(columnView.hidden) return false;
+  delete root.dataset.journal;
+  root.removeAttribute('data-long-read');
   mapView.hidden=false;
   columnView.hidden=true;
   const view=rendererCache.get(canvas);
@@ -1196,9 +1198,14 @@ function openColumn(key,articleId,sectionId){
   columnTopic=topicKey;
   columnArticle=article?.id||null;
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
-  flight=null;
-  mapView.hidden=true;
-  columnView.hidden=false;
+  if(flight){
+    Object.assign(camera,flight.savedPose||flight.to);
+    vertical=flight.toVertical;
+    flight=null;
+    nextPose=true;
+    queueRender();
+  }
+  displayJournal();
   highlightBrowseMode();
   syncFullscreen();
   for(const link of columnNav.querySelectorAll('[data-column]')){
@@ -1269,7 +1276,7 @@ function openColumn(key,articleId,sectionId){
     sourceList.append(link);
   }
   const place=Object.hasOwn(places,article.place)?article.place:null;
-  columnExample.hidden=!place;
+  columnExample.hidden=!place||state.place===place;
   if(place){
     columnExample.href='#'+new URLSearchParams({place});
     columnExample.dataset.place=place;
@@ -1402,11 +1409,11 @@ function renderReferencePreview(){
   root.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(state.mode==='story' && button.dataset.story===state.story)));
     const browsing=state.mode==='places'&&!state.place&&!state.preview&&!state.group;
     const showingPlace=state.mode==='places'&&Boolean(state.place);
-    mobileReadingButton.textContent=browsing?'地标目录':state.group&&!state.groupMember?'聚落详情':showingPlace||state.preview||state.groupMember?'地标详情':'章节讲解';
+    mobileReadingButton.textContent='了解更多';
     setMobileView(browsing?'reading':'map');
     root.querySelector('.place-directory').hidden=!browsing;
-    satelliteDirectory.hidden=!showingPlace&&!state.group;
-    root.querySelector('.related-places').hidden=!showingPlace;
+    satelliteDirectory.hidden=true;
+    root.querySelector('.related-places').hidden=!showingPlace||!!placeConnections[state.place];
     renderNearbyLandmarks(showingPlace?state.place:null);
     root.querySelector('.mobile-reading-actions').hidden=!overviewScene();
     root.querySelector('#ha-mobile-place-type').textContent=state.group?landmarkGroups[state.group].title:showingPlace?landmarkCategoryText(state.place):'全部地标';
@@ -1484,8 +1491,9 @@ function renderReferencePreview(){
     setGeographicText(title,name);
     description.textContent=geoPlaceNarrative[state.place]||body;
     renderAtlasArticle(related,state.place);
-    const article=articleForLandmark(state.place);
-    action.textContent=article?'阅读专题':'山系总览';
+    const article=placeArticle(state.place);
+    action.hidden=!!placeConnections[state.place]||!article;
+    if(article)action.textContent='专题 · '+columnLibrary[article[0]].articles.find(a=>a.id===article[1]).title;
     syncSceneControls(null);
   }
   function showStory(key){
@@ -1601,7 +1609,12 @@ function renderReferencePreview(){
   }));
   root.querySelectorAll('[data-story]').forEach(button=>button.addEventListener('click',()=>showStory(button.dataset.story)));
   root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
-    if(button.dataset.mode==='columns') openColumn(columnTopic);
+    if(button.dataset.mode==='columns'){
+      const article=placeArticle(state.place||selectedGroupMember()?.place);
+      if(!columnView.hidden)atlasBack();
+      else if(article)openColumn(...article);
+      else openColumn(columnTopic);
+    }else if(!columnView.hidden&&button.dataset.mode==='story')atlasBack();
     else if(button.dataset.mode==='places') showPlace(null);
     else showStory('overview');
   }));
@@ -1613,7 +1626,7 @@ function renderReferencePreview(){
     }
     if(state.mode==='places'){
       if(state.preview){showPlace(null);return;}
-      const article=articleForLandmark(state.place);
+      const article=placeArticle(state.place);
       if(article) openColumn(...article);
       else showStory('overview');
       return;
@@ -1998,7 +2011,11 @@ function renderReferencePreview(){
   }).observe(scene);
   initializePlaceLocator();
   syncMobileControls();
+  /* @include src/connections.js */
+  /* @include src/journal.js */
+  /* @include src/explore.js */
   initializeAtlasNavigation();
+  /* @include src/sheet.js */
   if(mapView.hidden) finishAtlasStartup();
   queueRender();
 })();

@@ -1,0 +1,30 @@
+#hengduan-atlas .atlas #ha-column-view{
+  grid-area:1/2/3/3;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;
+  background:#f9f6ec;z-index:4;scroll-padding-top:55px;
+}
+#hengduan-atlas[data-journal] .atlas :is(.rail,.mobile-place-rail,.panel,.mobile-map-switch){display:none!important}
+#hengduan-atlas #ha-column-view .column-width{width:100%;padding:16px 20px;grid-template-columns:minmax(0,1fr);gap:16px}
+#hengduan-atlas #ha-column-view .column-library .column-directory-list{grid-template-columns:minmax(0,1fr)}
+#hengduan-atlas #ha-column-view .column-nav-inner{display:flex;flex-wrap:wrap;gap:0 15px;padding-block:5px}
+#hengduan-atlas #ha-column-view:has(.column-hero:not([hidden])) :is(.column-nav,.column-reading-nav){display:none}
+#hengduan-atlas #ha-column-view h1{font:700 1.85rem/1.32 "Songti SC",serif;letter-spacing:0}
+#hengduan-atlas #ha-column-view h2{font-size:1.24rem}
+#hengduan-atlas #ha-column-view .column-deck{font-size:1rem;margin:12px 0 0}
+#hengduan-atlas #ha-column-view .column-support{position:static;border:0;padding:0}
+#hengduan-atlas #ha-column-view .column-entry h3{font-size:1.15rem}
+#hengduan-atlas .journal-tools{position:sticky;top:0;z-index:6;background:#213e34;display:flex;align-items:center;padding:2px 10px;gap:8px}
+#hengduan-atlas .journal-tools button{min-height:44px;background:none;border:0;color:#fff6e4;font-size:.9rem;padding:0 6px}
+#hengduan-atlas .journal-tools button:first-child{margin-right:auto}
+#hengduan-atlas .journal-tools button:last-child{display:none}
+#hengduan-atlas .continue-trip{display:grid;margin:12px 0;border-top:1px solid #aeb9aa}
+#hengduan-atlas .continue-trip button{font-size:1rem;line-height:1.5;color:#24493b;text-align:left;background:none;border:0;border-bottom:1px solid #bcc6b8;border-radius:0;padding:11px 2px;min-height:45px}
+#hengduan-atlas .continue-trip .trip-article{color:#943f2a}
+#hengduan-atlas .continue-trip button:hover{background:#e7ecde}
+@media(max-width:760px),(pointer:coarse) and (max-height:530px){
+ #hengduan-atlas[data-journal] #ha-map-view .atlas{grid-template-rows:0 minmax(0,1fr) auto minmax(0,48%);padding:0;gap:0}
+ #hengduan-atlas[data-journal] #ha-map-view .atlas #ha-column-view{grid-area:4/1}
+ #hengduan-atlas[data-journal][data-long-read] #ha-map-view .atlas #ha-column-view{grid-area:1/1/5/2}
+ #hengduan-atlas .journal-tools button:last-child{display:block}
+ #hengduan-atlas #ha-column-view .column-width{padding:14px 17px}
+ #hengduan-atlas #ha-column-view h1{font-size:1.6rem}
+}

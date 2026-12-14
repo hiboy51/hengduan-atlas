@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>横断山脉地理图集</title></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>穿行横断 · 山河探索图集</title></head><body>
 <div id="hengduan-atlas" lang="zh-CN" data-view="story" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css *//* @include src/styles/saddle.css *//* @include src/styles/groups.css */
+/* @include src/styles/atlas.css */
+/* @include src/styles/journal.css */
+/* @include src/styles/sheet.css */
+/* @include src/styles/explore.css */
 </style>
 <header class="head">
-  <div class="mast">横断山脉 <span>地理图集</span></div>
+  <div class="mast">穿行横断 <span>山河探索图集</span></div>
   <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
     <button type="button" data-mode="places" aria-pressed="false">探索</button>
@@ -23,10 +27,10 @@
 <script>/* @include-line src/preview-startup.js */</script>
 <div class="atlas" inert>
 <nav class="rail" aria-label="地图导览章节">
-  <button type="button" data-story="overview" aria-pressed="true">山系总览</button>
-  <button type="button" data-story="relief" aria-pressed="false">岭谷地貌</button>
+  <button type="button" data-story="overview" aria-pressed="true">总览</button>
+  <button type="button" data-story="relief" aria-pressed="false">地势</button>
   <button type="button" data-story="rivers" aria-pressed="false">三江并流</button>
-  <button type="button" class="mobile-topic" data-mode="columns" aria-pressed="false">专题专栏</button>
+  <p class="map-intro">横断山脉深处，三条大江并肩南下，雪峰上的冰川伸进了森林。</p>
 </nav>
 <nav class="mobile-place-rail" aria-label="地标导航">
   <button type="button" data-place-directory>‹ 地标目录</button>

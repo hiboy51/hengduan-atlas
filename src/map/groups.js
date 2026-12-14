@@ -395,6 +395,7 @@ function renderGroupReading(){
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];
   const listed=new Set();
   host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url))));
+  if(member)addConnections(member.place||member.id);
   action.hidden=!member||state.groupDetail;
   action.textContent=groupDetailText(member);
 }

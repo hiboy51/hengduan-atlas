@@ -1,0 +1,184 @@
+// Keep the map and the reader's original directory untouched while the sheet is open.
+const exploreTrigger=root.querySelector('.head [data-mode="places"]');
+const exploreDialog=document.createElement('dialog');
+exploreDialog.id='atlas-explore';
+exploreDialog.setAttribute('aria-labelledby','explore-heading');
+exploreDialog.innerHTML=`
+  <header><h2 id="explore-heading">探索山河</h2><button type="button" data-dismiss>关闭 ×</button></header>
+  <form role="search">
+    <input type="search" maxlength="100" aria-label="搜索地标" placeholder="搜索地标、山系或别名" autocomplete="off">
+    <button type="button" data-clear hidden>清除</button>
+  </form>
+  <div class="explore-scroll">
+    <div class="explore-types" aria-label="地标分类" role="group"></div>
+    <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
+    <div class="explore-results"></div>
+    <details><summary>照片来源与许可 · 版面裁切</summary></details>
+  </div>`;
+root.append(exploreDialog);
+exploreTrigger.setAttribute('aria-controls',exploreDialog.id);
+exploreTrigger.setAttribute('aria-haspopup','dialog');
+exploreTrigger.setAttribute('aria-expanded','false');
+const exploreInput=exploreDialog.querySelector('input');
+const exploreScroll=exploreDialog.querySelector('.explore-scroll');
+const exploreList=exploreDialog.querySelector('.explore-results');
+const exploreTypes=exploreDialog.querySelector('.explore-types');
+const exploreClear=exploreDialog.querySelector('[data-clear]');
+const exploreReset=exploreDialog.querySelector('[data-reset]');
+const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name]))};
+const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'zimei-pass-view'};
+let exploreKind='all';
+let exploreBrowse=false;
+const exploreEntries=Object.entries(places).map(([id,[name]])=>{
+  const [area,region]=landmarkGeography[id]||[];
+  const target=viewpointRelations[id]?.target;
+  const subject=target&&places[target]?.[0];
+  const terms=[...localPlaceTerms[id],atlasSearchText(region),atlasSearchText(subject)];
+  return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:region||area};
+});
+for(const {id,member,group,terms} of groupDirectoryMembers){
+  exploreEntries.push({id,member,name:member.label,terms,kinds:[member.kind],note:group.title});
+}
+for(const {id,group,terms} of groupDirectoryEntries){
+  exploreEntries.push({id,group,name:group.title,terms,kinds:['site'],note:'地标组'});
+}
+
+function exploreSnapshot(){
+  if(!exploreDialog.open) return null;
+  return {query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
+}
+function restoreExplore(saved){
+  if(!saved||mapView.hidden){
+    if(exploreDialog.open) exploreDialog.close();
+    exploreTrigger.setAttribute('aria-expanded','false');
+    return;
+  }
+  exploreInput.value=saved.query;
+  exploreKind=saved.kind;
+  exploreBrowse=saved.browse;
+  renderExplore();
+  if(!exploreDialog.open) exploreDialog.showModal();
+  exploreTrigger.setAttribute('aria-expanded','true');
+  exploreScroll.scrollTop=saved.scroll;
+}
+function visitExplore(entry){
+  navigateAtlas(()=>{
+    restoreExplore(null);
+    if(entry.member||entry.group){
+      openLandmarkGroup(entry.id,entry.member?.id);
+      return;
+    }
+    const view=exploreKind==='pass'?'saddle':exploreKind==='viewpoint'?'viewpoint':null;
+    const preserve=!viewpointRelations[entry.id]&&!Object.hasOwn(passSaddles,entry.id)&&entry.id!=='five-flower-lake';
+    showPlace(entry.id,preserve?{yaw:camera.yaw,angle:camera.angle}:null,view);
+  });
+}
+function renderExplore(){
+  const query=atlasSearchText(exploreInput.value);
+  const browsing=exploreBrowse||Boolean(query);
+  exploreClear.hidden=!exploreInput.value;
+  exploreDialog.classList.toggle('explore-browsing',browsing);
+  for(const button of exploreTypes.children){
+    button.setAttribute('aria-pressed',String(browsing&&button.dataset.kind===exploreKind));
+  }
+  exploreList.replaceChildren();
+  exploreScroll.scrollTop=0;
+  const status=exploreDialog.querySelector('[role=status]');
+  exploreReset.textContent=browsing?'返回分类':'全部地标 ↗';
+  if(!browsing){
+    status.textContent='按类别浏览';
+    return;
+  }
+  const hits=exploreEntries.filter(entry=>
+    (exploreKind==='all'||entry.kinds.includes(exploreKind))&&
+    (!query||entry.terms.some(term=>term.includes(query)))
+  );
+  if(query){
+    const rank=entry=>atlasSearchText(entry.name)===query?0:atlasSearchText(entry.name).includes(query)?1:2;
+    hits.sort((a,b)=>rank(a)-rank(b));
+  }
+  status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
+  if(!hits.length) exploreList.textContent='换个名称，或点「返回分类」清除筛选。';
+  for(const entry of hits){
+    const row=document.createElement('button');
+    row.type='button';
+    row.dataset.destination=entry.member?.id||entry.id;
+    const name=document.createElement('strong'),caption=document.createElement('small');
+    name.textContent=entry.name;
+    caption.textContent=[exploreLabels[exploreKind==='all'?entry.kinds[0]:exploreKind],entry.note].filter(Boolean).join(' · ');
+    row.append(name,caption);
+    row.addEventListener('click',()=>visitExplore(entry));
+    exploreList.append(row);
+  }
+}
+for(const [kind,label] of Object.entries(exploreLabels)){
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.kind=kind;
+  const photo=landmarkPhotographs[exploreCovers[kind]];
+  if(photo){
+    const image=document.createElement('img');
+    image.alt='';
+    image.loading='lazy';
+    image.src=photo.src;
+    button.append(image);
+    const credit=document.createElement('div');
+    for(const [caption,url] of [[label+' · '+photo.author,photo.url],[photo.license,photo.licenseUrl]]){
+      const link=document.createElement('a');
+      link.textContent=caption;
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener';
+      credit.append(link,' ');
+    }
+    exploreDialog.querySelector('details').append(credit);
+  }
+  button.append(label);
+  button.addEventListener('click',()=>{
+    exploreKind=kind;
+    exploreBrowse=true;
+    renderExplore();
+    scheduleNavigationSnapshot();
+  });
+  exploreTypes.append(button);
+}
+exploreTrigger.addEventListener('click',event=>{
+  if(mapView.hidden) return;
+  event.stopImmediatePropagation();
+  saveNavigationSnapshot();
+  restoreExplore({query:'',kind:'all',browse:false,scroll:0});
+  navigationDepth++;
+  history.pushState({atlas:navigationSnapshot(true)},'',atlasRoute());
+},true);
+exploreInput.addEventListener('input',()=>{
+  renderExplore();
+  scheduleNavigationSnapshot();
+});
+exploreClear.addEventListener('click',()=>{
+  exploreInput.value='';
+  renderExplore();
+  exploreInput.focus();
+  scheduleNavigationSnapshot();
+});
+exploreReset.addEventListener('click',()=>{
+  exploreBrowse=!exploreDialog.classList.contains('explore-browsing');
+  exploreKind='all';
+  exploreInput.value='';
+  renderExplore();
+  scheduleNavigationSnapshot();
+});
+exploreDialog.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault();
+  exploreList.firstElementChild?.click();
+});
+exploreScroll.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
+exploreDialog.addEventListener('cancel',event=>{
+  event.preventDefault();
+  history.back();
+});
+exploreDialog.querySelector('[data-dismiss]').addEventListener('click',()=>history.back());
+exploreDialog.addEventListener('click',event=>{
+  if(event.target!==exploreDialog) return;
+  const rect=exploreDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) history.back();
+});
