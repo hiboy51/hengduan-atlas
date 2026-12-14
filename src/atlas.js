@@ -381,6 +381,7 @@ function amountText(story,amount,selectedRiver,areaId){
     vertical=source.vertical;
     fly([pose.u,pose.v,pose.zoom,pose.yaw],true,pose.angle,1050,true);
     if(flight){
+      flight.returning=true;
       flight.to.angle=pose.angle;
       flight.toVertical=heightScale;
       const distance=Math.hypot((pose.u-source.camera.u)*(region.x1-region.x0),(pose.v-source.camera.v)*(region.z1-region.z0));

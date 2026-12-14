@@ -8,7 +8,12 @@ function advanceMapTween(tween,now,duration,maxStep){
   tween.last=Math.max(last,now);
   let next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
   // During a close approach, a late render must not skip most of a zoom.
-  if(tween.localApproach) next=Math.min(next,previous+duration/10);
+  if(tween.localApproach){
+    // An unusually slow pullback can spend seconds on each frame. Once the
+    // clock is over a duration behind, keep the phases but catch up faster.
+    const stalledReturn=tween.returning&&elapsed-previous>duration;
+    next=Math.min(next,previous+duration/(stalledReturn?4:10));
+  }
   if(tween.checkpoints){
     // Submit a frame at each visual phase of a long flight, even if the
     // elapsed clock jumps past the point where it reaches its widest view.

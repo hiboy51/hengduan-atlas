@@ -40,3 +40,10 @@ for(let frame=1;frame<=10;frame++){
   prior=value;
 }
 assert.equal(prior,1);
+
+const pullback={start:0,localApproach:true,returning:true,checkpoints:[.0625,.25,.5,.75]};
+assert.deepEqual([2000,4000,6000,8000,10000].map(now=>advance(pullback,now,1050,82)),
+  [.0625,.25,.5,.75,1],'A severely delayed return should keep the outgoing frame and settle in five frames');
+const regularReturn={start:0,localApproach:true,returning:true};
+const regularEntry={start:0,localApproach:true};
+for(let t=0;t<=1104;t+=16)assert.equal(advance(regularReturn,t,1100,82),advance(regularEntry,t,1100,82));
