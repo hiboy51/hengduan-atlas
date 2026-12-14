@@ -36,7 +36,7 @@ function atlasRoute(){
 
 function mapSceneKey(map){
   if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.indexRiver,Boolean(map.extent)]);
-  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection)]);
+  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),Boolean(map.placeContext)]);
   if(map.place) return JSON.stringify(['place',map.place,Boolean(map.placeContext),Boolean(map.placeRelation),map.passView]);
   if(map.preview) return JSON.stringify(['preview',map.preview.id]);
   return 'directory';

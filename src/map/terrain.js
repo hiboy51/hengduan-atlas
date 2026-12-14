@@ -532,7 +532,11 @@ function getOptical(view,area){
   }
   return view.images.get(area.id).texture;
 }
-function satelliteScene(){return state.mode==='places'&&Boolean(state.group||state.place&&camera.zoom>=5);}
+function satelliteScene(){
+  if(state.mode!=='places') return false;
+  if(state.group&&!groupLake()) return true;
+  return Boolean(state.place||state.group)&&camera.zoom>=5;
+}
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
 const pendingSceneLayers=new Map();
 function requestSceneLayer(bundle,install){
@@ -740,7 +744,7 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   }
   const correction=view.elevationHandoff?.value||0;
   if(move){
-    const elevation=(currentElevation(detail,x,z)*.001+correction)*exaggeration;
+    const elevation=flight?.focusHeight??((currentElevation(detail,x,z)*.001+correction)*exaggeration);
     const tilt=pose.angle*Math.PI/180;
     const distance=view.scale/pose.zoom;
     orbit.target.set(x,elevation,z);
@@ -848,7 +852,13 @@ function drawTerrain(canvas,camera,options={}){
   const progress=clamp((zoom-106)/38,0,1);
   const candidate=options.coreId&&detail.id===demSource[options.coreId].parent&&progress>0&&terrainLayerReady(options.coreId)?getArea(options.coreId):null;
   const core=candidate&&getOptical(view,candidate)?candidate:null;
-  const coreWeight=core?progress*progress*(3-2*progress):0;
+  // A late tile must not introduce a full-strength texture and height step.
+  if(core!==view.core){
+    view.coreReveal=0;
+    view.coreRevealFlight=null;
+  }
+  const reveal=core?updateTerrainMix(view,'coreReveal',1):0;
+  const coreWeight=reveal*progress*progress*(3-2*progress);
   view.core=core;
   renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance);
   renderTerrainVectors(view,detail,zoom,options,core,coreWeight);

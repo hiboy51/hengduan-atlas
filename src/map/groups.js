@@ -24,6 +24,11 @@ function groupDetailCore(member){
   const id='core-'+(member.place||member.id);
   return demSource[id]?.parent===selectedGroup()?.area?id:null;
 }
+// Group-only lakes share the single-landmark viewer without inventing catalogue entries.
+function groupLake(){
+  const member=state.groupDetail&&selectedGroupMember();
+  return member?.kind==='lake'&&!member.target&&groupDetailCore(member)?member:null;
+}
 function selectedGroup(){return state.mode==='places'&&landmarkGroups[state.group]||null;}
 function selectedGroupMember(){return selectedGroup()?.members.find(member=>member.id===state.groupMember)||null;}
 function groupHash(id,member,detail=false,direction=null){
@@ -49,12 +54,13 @@ groupDirection.dataset.groupDirection='';
 groupDirection.hidden=true;
 root.querySelector('.context-navigation').append(groupReset,groupDirection);
 
-const groupReturnButton=modeButton('‹ 看周边地标',()=>state.groupDetail?openGroupDetail():returnToLandmarkGroup());
+const leaveGroupDetail=()=>state.groupDetail?openGroupDetail():returnToLandmarkGroup();
+const groupReturnButton=modeButton('‹ 看周边地标',leaveGroupDetail);
 groupReturnButton.dataset.placeGroup='';
 groupReturnButton.className='group-return';
 groupReturnButton.hidden=true;
 scene.append(groupReturnButton);
-const groupReadingReturn=modeButton('‹ 看周边地标',returnToLandmarkGroup);
+const groupReadingReturn=modeButton('‹ 看周边地标',leaveGroupDetail);
 groupReadingReturn.dataset.placeGroup='';
 groupReadingReturn.className='group-reading-return';
 groupReadingReturn.hidden=true;
@@ -118,7 +124,7 @@ function openGroupDetail(){
   if(!member) return;
   if(state.groupDetail){
     if(state.groupReturn) return returnToLandmarkGroup();
-    return openLandmarkGroup(state.group,member.id);
+    return openLandmarkGroup(state.group,groupLake()?null:member.id);
   }
   activateGroupMarker(member);
 }
@@ -182,6 +188,7 @@ function groupPose(id,member,detail,direction,from=null){
   if(!member) return {values:[...uv(...center),zoom,yaw],angle};
   const point=groupMemberPoint(member);
   if(detail){
+    if(groupLake()) return lakePose(member.place||member.id,point,member.detailZoom??242,from);
     const hasCore=Boolean(groupDetailCore(member));
     const detailZoom=hasCore?member.detailZoom??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
     return {values:[...uv(...point),detailZoom,yaw],angle:group.regionalScale?composition.angle:Math.min(angle,42)};
@@ -216,7 +223,8 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null){
     placeContext:false,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
-  fly(values,!root.hasAttribute('data-atlas-loading'),angle,850,true);
+  if(groupLake()) flyToLake(values,angle,groupDetailCore(member));
+  else fly(values,!root.hasAttribute('data-atlas-loading'),angle,850,true);
   scrollToMapOnMobile();
 }
 function clearLandmarkGroup(){
@@ -232,8 +240,10 @@ function syncGroupUI(){
   const localDetail=Boolean(group&&state.groupDetail);
   const linked=state.mode==='places'&&state.place&&(state.groupReturn||groupLinksForPlace(state.place));
   groupReturnButton.hidden=!localDetail&&!linked;
-  groupReturnButton.textContent=localDetail?'‹ 返回原视角':state.groupReturn?'‹ 返回聚落':'‹ 看周边地标';
-  groupReadingReturn.hidden=!linked;
+  const lake=groupLake();
+  const restoreFocus=localDetail&&(!lake||state.groupReturn?.member);
+  groupReturnButton.textContent=restoreFocus?'‹ 返回原视角':state.groupReturn?'‹ 返回聚落':'‹ 看周边地标';
+  groupReadingReturn.hidden=!linked&&!lake;
   groupReadingReturn.textContent=groupReturnButton.textContent;
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
@@ -385,7 +395,7 @@ function renderGroupReading(){
 }
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
-  groupOverlay.hidden=!group||!projected;
+  groupOverlay.hidden=!group||!projected||Boolean(groupLake());
   if(groupOverlay.hidden) return;
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();

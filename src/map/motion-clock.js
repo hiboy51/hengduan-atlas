@@ -7,6 +7,8 @@ function advanceMapTween(tween,now,duration,maxStep){
   const previous=tween.elapsed??0;
   tween.last=Math.max(last,now);
   let next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
+  // During a close approach, a late render must not skip most of a zoom.
+  if(tween.localApproach) next=Math.min(next,previous+duration/10);
   if(tween.checkpoints){
     // Submit a frame at each visual phase of a long flight, even if the
     // elapsed clock jumps past the point where it reaches its widest view.

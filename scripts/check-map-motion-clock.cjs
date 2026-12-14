@@ -31,3 +31,12 @@ const flight = {start: 0, checkpoints: [.25, .5, .75]};
 assert.deepEqual([1600, 3200, 4800, 6400].map(now => advance(flight, now, 1050, 82)), [.25, .5, .75, 1],
   'A stalled long-distance flight must still render departure, widest view, and arrival approach');
 console.log('Map motion keeps intermediate frames and finishes under sustained frame stalls.');
+
+const approach={start:0,localApproach:true};
+let prior=0;
+for(let frame=1;frame<=10;frame++){
+  const value=advance(approach,frame*510,1100,82);
+  assert.ok(value>prior&&value-prior<=.100001,'A stalled lake approach skipped an intermediate pose');
+  prior=value;
+}
+assert.equal(prior,1);

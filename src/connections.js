@@ -15,6 +15,37 @@ const placeConnections = {
     ['yanzi', '向北看燕子沟冰川'],
     ['gongga', '回望贡嘎主峰']
   ],
+  // Compare the western and southwestern lines of sight in content/viewpoint-relations.js.
+  yala:[
+    ['yunrao-yala','从云绕雅拉向东看主峰'],
+    ['balang-shengdu','从八郎生都隔着草甸望雅拉']
+  ],
+  'yunrao-yala':[
+    ['balang-shengdu','换到西南侧的八郎生都，看山脊的轮廓怎样变']
+  ],
+  'balang-shengdu':[
+    ['yala','靠近雅拉主峰看两侧山脊'],
+    ['yunrao-yala','从西侧的云绕雅拉再看同一座峰']
+  ],
+  // Valley and slope relationships from content/other-peak-groups.js.
+  milk:[
+    ['yading-five-color','越过东北侧的山坡看五色海'],
+    ['yang','向东南看牛奶海旁的央迈勇']
+  ],
+  'yading-five-color':[
+    ['milk','向西南找山坡另一侧的牛奶海'],
+    ['xian','向北看仙乃日宽缓的峰顶']
+  ],
+  xian:[['pearl','到北坡山脚找珍珠海'],['yang','比较央迈勇尖削的峰顶']],
+  yang:[['milk','到西北侧看牛奶海的湖盆'],['xianuo','向东看夏诺多吉的岩壁']],
+  pearl:[['chonggu','向东北看冲古草甸'],['xian','从湖边向南看仙乃日北坡']],
+  chonggu:[['chonggu-temple','看草甸西侧山坡上的冲古寺']],
+  'chonggu-temple':[['pearl','向西南找山脚下的珍珠海']],
+  // Compare lake margins using the landscape notes in the atlas catalogue.
+  shudu:[['bitahai','向南看碧塔海狭长的湖盆']],
+  bitahai:[['shudu','到属都湖比较湖岸与森林的交界']],
+  napa:[['lashihai','比较拉市海低平湖盆中的浅水与湿地']],
+  lashihai:[['napa','到纳帕海看季节性湿地的湖盆']],
   // Group notes, sections, observation sources and coordinates: content/travel-groups.js.
   jiuzhai: [
     ['jiuzhai-shuzheng','沿树正沟看阶梯般的树正群海'],
@@ -58,6 +89,8 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  'seasonal-wetlands':{2:['lashihai','对照拉市海，找低平的湖岸']},
+  'lakes-and-pools':{2:['jiuzhai-shuzheng','沿树正沟看小湖怎样逐级排列']},
   'five-flower-water':{1:['jiuzhai-panda','沿日则沟向上游找熊猫海']},
   'how-to-read-snowline':{1:['hailuo','到贡嘎山东坡看海螺沟冰舌']},
   'hailuogou-monitoring':{2:['gongga','回到贡嘎主峰，辨认冰川上游的雪峰']}
