@@ -44,13 +44,14 @@ function mapSceneKey(map){
   return 'directory';
 }
 
-function navigationSnapshot(destination=false){
-  const arrival=destination&&flight;
+function navigationSnapshot(){
+  // Automatic travel belongs to its destination. A gesture cancels the
+  // flight, so snapshots then follow the reader's live camera instead.
   return {
     route:atlasRoute(),depth:navigationDepth,fromArticle,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
-    map:{...state},camera:{...(arrival?.savedPose||arrival?.to||camera)},vertical:arrival?.toVertical??vertical,
+    map:{...state},camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical,
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
     topic:columnTopic,article:columnArticle,
@@ -96,7 +97,7 @@ function navigateAtlas(apply){
     fromArticle=columnView.hidden&&previous.startsWith('#topic=')&&previous.includes('&article=');
     navigationDepth++;
     labelReturnButtons();
-    history.pushState({atlas:navigationSnapshot(true)},'',route);
+    history.pushState({atlas:navigationSnapshot()},'',route);
   }else{
     saveNavigationSnapshot();
   }
@@ -184,6 +185,9 @@ function restoreAtlasLocation(snapshot){
         if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
         if(snapshot.sheet)root.dataset.sheet=snapshot.sheet;
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
+        // Restore the text before the first (potentially slow) terrain frame.
+        positionReadingPanel(snapshot.scroll.panel);
+        stopList.scrollTop=snapshot.scroll.list;
       }
       if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) restoreMapFlight(snapshot.camera,snapshot.vertical,source);
       requestAnimationFrame(()=>{
@@ -192,10 +196,7 @@ function restoreAtlasLocation(snapshot){
           syncJournalSize();
           columnView.scrollTop=snapshot.journalScroll||0;
         }
-        const {window:y,panel,list}=snapshot.scroll;
-        scrollAtlasTo(y);
-        positionReadingPanel(panel);
-        stopList.scrollTop=list;
+        scrollAtlasTo(snapshot.scroll.window);
         if(columnView.hidden&&!state.place&&!state.preview&&!state.group&&state.mode==='places') placeQuery.focus({preventScroll:true});
       });
       queueRender();

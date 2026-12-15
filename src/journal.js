@@ -55,8 +55,10 @@ function tripButton([target,label]){
       return;
     }
     const local=groupDirectoryMembers.find(entry=>entry.member.id===target);
-    if(local) openLandmarkGroup(local.id,target,!local.member.target);
-    else showPlace(target,null,viewpointRelations[target]?'viewpoint':null);
+    const valley=lakeFraming[state.place||groupCloseup()?.id]?.valley;
+    const from=!state.placeContext&&valley&&valley===lakeFraming[target]?.valley?camera:null;
+    if(local) openLandmarkGroup(local.id,target,!local.member.target,null,from);
+    else showPlace(target,from,viewpointRelations[target]?'viewpoint':null);
   });
   return button;
 }

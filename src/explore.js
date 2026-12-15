@@ -223,7 +223,7 @@ function openExplore(fresh=false){
   saveNavigationSnapshot();
   restoreExplore(!fresh&&lastExplore?lastExplore:{fresh,query:'',kind:'all',browse:false,scroll:0});
   navigationDepth++;
-  history.pushState({atlas:navigationSnapshot(true)},'',atlasRoute());
+  history.pushState({atlas:navigationSnapshot()},'',atlasRoute());
 }
 exploreTrigger.addEventListener('click',event=>{
   event.stopImmediatePropagation();

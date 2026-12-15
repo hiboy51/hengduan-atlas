@@ -271,14 +271,14 @@ function amountText(story,amount,selectedRiver,areaId){
   let vertical=overviewVertical;
   // Frame lakes by basin size. Adjacent Rize lakes share the same valley axis.
   const lakeFraming={
-    'five-flower-lake':{zoom:320,yaw:0},'jiuzhai-panda':{zoom:320,yaw:0},
+    'five-flower-lake':{zoom:320,yaw:0,valley:'rize'},'jiuzhai-panda':{zoom:320,yaw:0,valley:'rize'},
     milk:{zoom:315,angle:51},'yading-five-color':{zoom:315,angle:51},
     pearl:{zoom:290,angle:50},lugu:{zoom:144,angle:54},
     'long-lake':{zoom:165,angle:49},shudu:{zoom:216},bitahai:{zoom:235}
   };
   function lakePose(id,point,zoom,from){
     const preset=lakeFraming[id];
-    const yaw=preset?.yaw??from?.yaw??sceneForPlace[id]?.[1]??0;
+    const yaw=from?.yaw??preset?.yaw??sceneForPlace[id]?.[1]??0;
     return {values:[...uv(...point),preset?.zoom??zoom,yaw],angle:preset?.angle??45};
   }
   function flyToCloseup(values,angle,core){
@@ -326,17 +326,25 @@ function amountText(story,amount,selectedRiver,areaId){
     const id='core-'+state.place;
     return detailElevation[id]?.parent===state.area?id:null;
   }
+  function clearOrbitDamping(view){
+    const {orbit}=view;
+    view.controlTime=0;
+    orbit.enabled=false;
+    orbit.enableDamping=false;
+    orbit.update();
+    orbit.enableDamping=!motion.matches;
+    orbit.enabled=true;
+  }
+  function finishFlight(){
+    if(!flight)return;
+    Object.assign(camera,flight.savedPose||flight.to);
+    vertical=flight.toVertical;
+    flight=null;
+    nextPose=true;
+  }
   function fly(values,animate=true,angle=defaultViewingAngle(),duration=680,geographic=false){
     const view=rendererCache.get(canvas);
-    if(view){
-      view.controlTime=0;
-      const damping=view.orbit.enableDamping;
-      view.orbit.enabled=false;
-      view.orbit.enableDamping=false;
-      view.orbit.update();
-      view.orbit.enableDamping=damping;
-      view.orbit.enabled=true;
-    }
+    if(view) clearOrbitDamping(view);
     nextPose=true;
     const [u,v,zoom,yaw]=values;
     const targetYaw=geographic?camera.yaw+Math.atan2(Math.sin(yaw-camera.yaw),Math.cos(yaw-camera.yaw)):yaw;
@@ -1328,13 +1336,7 @@ function openColumn(key,articleId,sectionId){
   // Older links to a removed closing section still land at the end of the article.
   if(article && String(sectionId)==='3' && article.sections.length===2 && article.id!=='five-flower-water') sectionId='2';
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
-  if(flight){
-    Object.assign(camera,flight.savedPose||flight.to);
-    vertical=flight.toVertical;
-    flight=null;
-    nextPose=true;
-    queueRender();
-  }
+  if(flight){finishFlight();queueRender()}
   displayJournal();
   highlightBrowseMode();
   syncFullscreen();
@@ -2125,6 +2127,24 @@ function renderReferencePreview(){
     }));
   }
   let labelSettleTimer;
+  motion.addEventListener('change',()=>{
+    const view=rendererCache.get(canvas);
+    if(motion.matches){
+      clearTimeout(labelSettleTimer);
+      labelSettleTimer=undefined;
+      if(flight) finishFlight();
+      else if(view){
+        // Discard outstanding inertia without applying it to a hand-turned view.
+        const position=view.camera.position.clone(),target=view.orbit.target.clone();
+        clearOrbitDamping(view);
+        view.camera.position.copy(position);
+        view.orbit.target.copy(target);
+        view.camera.lookAt(target);
+      }
+    }
+    if(view) view.orbit.enableDamping=!motion.matches;
+    queueRender();
+  });
   function holdMapLabels(){
     clearTimeout(labelSettleTimer);
     labelSettleTimer=setTimeout(()=>{

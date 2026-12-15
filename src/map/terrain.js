@@ -736,9 +736,10 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   const focusX=approach?.focusX??x,focusZ=approach?.focusZ??z;
   const meshJump=switched?(currentElevation(detail,focusX,focusZ)-currentElevation(oldDetail,focusX,focusZ))*.001:0;
   if(approach&&switched) approach.focusEnd=currentElevation(detail,focusX,focusZ)*.001*approach.toVertical;
-  if(switched){
+  if(motion.matches) view.elevationHandoff=null;
+  else if(switched){
     const from=previous-meshJump;
-    view.elevationHandoff=motion.matches||Math.abs(from)<.0002?null:{from,value:from,start:performance.now()};
+    view.elevationHandoff=Math.abs(from)<.0002?null:{from,value:from,start:performance.now()};
   }
   if(view.elevationHandoff){
     const handoff=view.elevationHandoff,now=performance.now();

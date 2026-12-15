@@ -29,6 +29,7 @@ case "$suite" in
   groups-mobile-slow-return) run groups mobile marker ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
+    run reduced-motion
     run lake-entry
     run map-transitions
     ;;

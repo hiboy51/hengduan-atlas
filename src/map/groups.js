@@ -211,14 +211,14 @@ function groupPose(id,member,detail,direction,from=null){
   const target=[center[0]*.12+point[0]*.88,center[1]*.12+point[1]*.88];
   return {values:[...uv(...target),Math.min(95,zoom*1.45),yaw],angle};
 }
-function openLandmarkGroup(id,memberId=null,detail=false,direction=null){
+function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continuation=null){
   if(!Object.hasOwn(landmarkGroups,id)) return;
-  if(!navigationInProgress) return navigateAtlas(()=>openLandmarkGroup(id,memberId,detail,direction));
+  if(!navigationInProgress) return navigateAtlas(()=>openLandmarkGroup(id,memberId,detail,direction,continuation));
   const group=landmarkGroups[id];
   const member=group.members.find(item=>item.id===memberId);
   // Carry the user's current orientation through ordinary selections within this scene.
   // Leaving the explicit directional view restores the group's shared composition.
-  const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:null;
+  const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
   Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,
     placeContext:false,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:group.area});
