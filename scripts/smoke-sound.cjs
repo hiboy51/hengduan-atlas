@@ -56,8 +56,8 @@ async function check(browser,width,url){
       }
       return {sections,seconds:buffer.duration,peak,rms:Math.sqrt(sum/x.length),join:Math.abs(x[0]-x.at(-1))};
     });
-    assert.ok(stats.seconds===72&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
-    assert.ok(stats.sections[3]>stats.sections[0]*1.3&&stats.sections[4]>stats.sections[5]*1.3);
+    assert.ok(stats.seconds===96&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
+    assert.ok(stats.sections[3]>stats.sections[0]*1.3&&stats.sections[5]>stats.sections[7]*1.5,JSON.stringify(stats));
     await page.screenshot({path:'dist/sound-'+width+'.jpg',quality:80});
     if(process.env.ATLAS_AUDIO_EXPORT&&mobile){
       const pcm=await page.evaluate(()=>{
@@ -69,41 +69,46 @@ async function check(browser,width,url){
         for(let i=0;i<bytes.length;i+=24576)result+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
         return result;
       });
-      fs.writeFileSync('dist/ridges-v2.pcm',Buffer.from(pcm,'base64'));
+      fs.writeFileSync('dist/ridges-v3.pcm',Buffer.from(pcm,'base64'));
     }
-    await close();
-    const visit=async(id,name)=>{
-      await page.locator('.head [data-mode=places]').click();
+    const count=()=>page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.tones),30)));
+    const checkFeedback=async(action,tones,label)=>{
+      const before=await count();
+      await action();
+      assert.equal((await count())-before,tones,label);
+    };
+    await checkFeedback(close,2,'close dialog');
+    const visit=async(id,name,tones)=>{
+      await checkFeedback(()=>page.locator('.head [data-mode=places]').click(),tones?2:0,'explore');
       await page.locator('#atlas-explore input').fill(name);
-      await page.locator('#atlas-explore [data-destination='+id+']').first().click();
+      await checkFeedback(()=>page.locator('#atlas-explore [data-destination='+id+']').first().click(),tones,id);
       await page.waitForFunction(id=>location.hash.includes('place='+id),id);
     };
-    await visit('gongga','贡嘎山');
-    assert.equal(await page.evaluate(()=>probe.tones),3);
+    await visit('gongga','贡嘎山',3);
+    const start=await count();
     await page.mouse.move(width/2,300);
     await page.mouse.down();
     await page.mouse.move(width/2+35,325,{steps:4});
+    assert.equal(await count(),start,'no sound during drag');
     await page.mouse.up();
-    await page.mouse.wheel(0,100);
+    await page.waitForTimeout(350);
+    assert.equal(await count(),start+2,'one sound on release');
     await page.goBack();
     await page.waitForSelector('#atlas-explore[open]');
-    await page.locator('#atlas-explore [data-dismiss]').click();
-    assert.equal(await page.evaluate(()=>probe.tones),3);
+    await checkFeedback(()=>page.locator('#atlas-explore [data-dismiss]').click(),2,'dismiss');
     await open();await cue();await close();
-    await visit('five-flower-lake','五花海');
-    assert.deepEqual(await page.evaluate(()=>[probe.tones,probe.players.length]),[3,1]);
+    await visit('five-flower-lake','五花海',0);
+    assert.equal(await page.evaluate(()=>probe.players.length),1);
     await open();await cue();await close();
-    if(mobile)await page.locator('button[data-mobile-view=reading]').click();
-    await page.locator('#ha-place-facts .trip-article').click();
-    assert.equal(await page.evaluate(()=>probe.tones),5,'open article');
-    if(mobile)await page.locator('.journal-tools button:last-child').click();
-    // Space deliberate gestures beyond the anti-repeat window.
-    await page.waitForTimeout(750);
-    await page.locator('#ha-column-body [data-trip-target=jiuzhai-panda]').click();
-    assert.equal(await page.evaluate(()=>probe.tones),8,'return to terrain');
-    await page.waitForTimeout(750);
-    await visit('maobiliang','猫鼻梁');
-    assert.equal(await page.evaluate(()=>probe.tones),12,'viewpoint');
+    if(mobile)await checkFeedback(()=>page.locator('button[data-mobile-view=reading]').click(),2,'read');
+    if(mobile){
+      await checkFeedback(()=>page.locator('.sheet-handle').click(),2,'expand sheet once');
+      await checkFeedback(()=>page.locator('.sheet-handle').click(),2,'collapse sheet once');
+    }
+    await checkFeedback(()=>page.locator('#ha-place-facts .trip-article').click(),2,'open article');
+    if(mobile)await checkFeedback(()=>page.locator('.journal-tools button:last-child').click(),2,'expand');
+    await checkFeedback(()=>page.locator('#ha-column-body [data-trip-target=jiuzhai-panda]').click(),3,'return to terrain');
+    await visit('maobiliang','猫鼻梁',4);
     await open();await cue();await close();
     await visibility(true);
     await page.waitForFunction(()=>probe.ctx.state==='suspended');

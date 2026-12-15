@@ -252,11 +252,19 @@ function createRenderer(canvas){
   orbit.listenToKeyEvents(canvas);
   const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,
     terrain:new Map(),images:new Map(),overlayKey:null,scale:1240,size:[],projection:null,detail:region,controlTime:0};
+  let userOrbit=false,orbitMoved=false;
+  orbit.addEventListener('end',()=>{
+    if(userOrbit&&orbitMoved)atlasSound.settle();
+    userOrbit=false;
+  });
   orbit.addEventListener('start',()=>{
     if(mapView.hidden) return;
+    userOrbit=true;
+    orbitMoved=false;
     flight=null;
   });
   orbit.addEventListener('change',()=>{
+    if(userOrbit)orbitMoved=true;
     if(mapView.hidden||flight||!orbit.enabled) return;
     const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
     // Use the destination's declared coverage while its tile is still loading.
