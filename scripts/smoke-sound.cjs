@@ -48,9 +48,16 @@ async function check(browser,width,url){
       const x=buffer.getChannelData(0);
       let peak=0,sum=0;
       for(const v of x){peak=Math.max(peak,Math.abs(v));sum+=v*v}
-      return {seconds:buffer.duration,peak,rms:Math.sqrt(sum/x.length),join:Math.abs(x[0]-x.at(-1))};
+      const sections=[];
+      for(let i=0;i<x.length;i+=12*buffer.sampleRate){
+        let power=0;
+        for(const v of x.subarray(i,i+12*buffer.sampleRate))power+=v*v;
+        sections.push(Math.sqrt(power/(12*buffer.sampleRate)));
+      }
+      return {sections,seconds:buffer.duration,peak,rms:Math.sqrt(sum/x.length),join:Math.abs(x[0]-x.at(-1))};
     });
-    assert.ok(stats.seconds===48&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
+    assert.ok(stats.seconds===72&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
+    assert.ok(stats.sections[3]>stats.sections[0]*1.3&&stats.sections[4]>stats.sections[5]*1.3);
     await page.screenshot({path:'dist/sound-'+width+'.jpg',quality:80});
     if(process.env.ATLAS_AUDIO_EXPORT&&mobile){
       const pcm=await page.evaluate(()=>{
@@ -62,7 +69,7 @@ async function check(browser,width,url){
         for(let i=0;i<bytes.length;i+=24576)result+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
         return result;
       });
-      fs.writeFileSync('dist/ridges.pcm',Buffer.from(pcm,'base64'));
+      fs.writeFileSync('dist/ridges-v2.pcm',Buffer.from(pcm,'base64'));
     }
     await close();
     const visit=async(id,name)=>{
@@ -72,7 +79,7 @@ async function check(browser,width,url){
       await page.waitForFunction(id=>location.hash.includes('place='+id),id);
     };
     await visit('gongga','贡嘎山');
-    assert.equal(await page.evaluate(()=>probe.tones),2);
+    assert.equal(await page.evaluate(()=>probe.tones),3);
     await page.mouse.move(width/2,300);
     await page.mouse.down();
     await page.mouse.move(width/2+35,325,{steps:4});
@@ -81,10 +88,23 @@ async function check(browser,width,url){
     await page.goBack();
     await page.waitForSelector('#atlas-explore[open]');
     await page.locator('#atlas-explore [data-dismiss]').click();
-    assert.equal(await page.evaluate(()=>probe.tones),2);
+    assert.equal(await page.evaluate(()=>probe.tones),3);
     await open();await cue();await close();
     await visit('five-flower-lake','五花海');
-    assert.deepEqual(await page.evaluate(()=>[probe.tones,probe.players.length]),[2,1]);
+    assert.deepEqual(await page.evaluate(()=>[probe.tones,probe.players.length]),[3,1]);
+    await open();await cue();await close();
+    if(mobile)await page.locator('button[data-mobile-view=reading]').click();
+    await page.locator('#ha-place-facts .trip-article').click();
+    assert.equal(await page.evaluate(()=>probe.tones),5,'open article');
+    if(mobile)await page.locator('.journal-tools button:last-child').click();
+    // Space deliberate gestures beyond the anti-repeat window.
+    await page.waitForTimeout(750);
+    await page.locator('#ha-column-body [data-trip-target=jiuzhai-panda]').click();
+    assert.equal(await page.evaluate(()=>probe.tones),8,'return to terrain');
+    await page.waitForTimeout(750);
+    await visit('maobiliang','猫鼻梁');
+    assert.equal(await page.evaluate(()=>probe.tones),12,'viewpoint');
+    await open();await cue();await close();
     await visibility(true);
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
     await visibility(false);
