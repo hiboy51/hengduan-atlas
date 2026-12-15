@@ -504,6 +504,7 @@ function getOptical(view,area){
     if(imagery?.bundle) requestSceneLayer(imagery.bundle,({image})=>{
       if(typeof image!=='string') throw new Error('Incomplete satellite layer');
       imagery.image=image;
+      getOptical(view,area);
     });
     return null;
   }
@@ -521,7 +522,13 @@ function getOptical(view,area){
       }
       queueRender();
     };
-    image.addEventListener('load',()=>{
+    const upload=()=>{
+      // Avoid draining the GPU queue for backdrops while flying to an
+      // already decoded close-up. Keep a wide fallback on a slow connection.
+      if(flight&&(area===region||(area.id==='overview-context'&&view.images.get(state.area)?.texture))){
+        entry.pending=upload;
+        return;
+      }
       const texture=new T.Texture(image);
       texture.flipY=false;
       texture.minFilter=T.LinearMipmapLinearFilter;
@@ -534,11 +541,26 @@ function getOptical(view,area){
         texture.dispose();
       }
       finish();
+    };
+    image.addEventListener('load',async()=>{
+      // Decode the two large backdrops off the rendering path where possible.
+      if(!isLocalTile(area.id)&&image.decode) await image.decode().catch(()=>{});
+      upload();
     },{once:true});
     image.addEventListener('error',finish,{once:true});
     image.src=satelliteData[area.id].image;
   }
-  return view.images.get(area.id).texture;
+  const entry=view.images.get(area.id);
+  if(entry.pending&&!flight&&!view.uploadScheduled){
+    const upload=entry.pending;
+    entry.pending=null;
+    view.uploadScheduled=true;
+    requestAnimationFrame(()=>{
+      view.uploadScheduled=false;
+      upload();
+    });
+  }
+  return entry.texture;
 }
 function satelliteScene(){
   if(state.mode!=='places') return false;
@@ -613,7 +635,7 @@ function overviewVectorHeight(area,x,z){
   return d*(u+v-1)+b*(1-v)+c*(1-u);
 }
 
-function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance){
+function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
   const showPhoto=(options.satellite||options.modelBlend<1)&&!options.scan;
   const context=getOverviewContext();
@@ -622,7 +644,6 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   const stationPhoto=showPhoto&&stationAsset&&options.stationArea!==detail.id&&terrainLayerReady(options.stationArea)
     ?getOptical(view,{id:options.stationArea}):null;
   view.renderer.domElement.dataset.stationImagery=stationPhoto?options.stationArea:'';
-  const closePhoto=showPhoto&&detail!==region&&closeAsset?getOptical(view,detail):null;
   view.renderer.domElement.dataset.imagery=showPhoto?(closePhoto?detail.id:widePhoto?(regionalPhoto?region.id:context.id):''):'';
   view.renderer.domElement.dataset.terrain=detail.id;
   view.renderer.domElement.dataset.core=core?.id||'';
@@ -645,14 +666,14 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
       surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:options.modelBlend,
       contextSurface:Number(backdrop),focusAxis,focusTone,
       lighting:tile.light||rootTile.light,baseLighting:rootTile.light,overviewRelief:rootTile.overviewRelief,ridgeColorBounds,
-      baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds,baseOpticalBounds,
+      baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds:widePhoto?wideOpticalBounds:noClip,baseOpticalBounds,
       closeOptical:closePhoto,closeOpticalBounds:closePhoto?opticalBounds(closeAsset):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
       stationOptical:stationPhoto,stationOpticalBounds:stationPhoto?opticalBounds(stationAsset):noClip,hasStationOptical:Number(Boolean(stationPhoto)),
       coreOptical:corePhoto,
       coreOpticalBounds:corePhoto?opticalBounds(satelliteData[core.id]):noClip,
       coreMix:corePhoto?coreWeight:0,
       geometryMix:area===core?coreWeight:0,
-      photoMode:widePhoto?(regionalPhoto?2:1):0
+      photoMode:regionalPhoto?2:widePhoto||closePhoto?1:0
     });
   }
   // Let the matched surfaces overlap a few metres. Shader discard and
@@ -776,6 +797,12 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     orbit.target.y+=delta;
     camera3d.lookAt(orbit.target);
   }
+  if(!move&&view.projection.aspect!==aspect){
+    // Browser chrome and orientation change the scale used to interpret
+    // orbit distance. Keep the live pan target and heading, so the next
+    // rotation cannot feed a stale distance back into the saved zoom.
+    camera3d.position.sub(orbit.target).setLength(view.scale/pose.zoom).add(orbit.target);
+  }
   view.projectedDetail=detail;
   // OrbitControls owns both the position and the focus point during a gesture.
   // Rendering may update the lens, but must not snap the focus to the terrain.
@@ -841,6 +868,9 @@ function drawTerrain(canvas,camera,options={}){
   const view=rendererCache.get(canvas);
   // Keep the outgoing texture alive through the blend and start the incoming wide tile during the flight.
   const needsPhoto=view&&!options.scan&&(options.satellite||options.warmSatellite||(view.modelBlend??1)<1);
+  if(view&&options.warmSatellite&&options.area?.startsWith('close-')&&terrainLayerReady(options.area)){
+    getOptical(view,{id:options.area});
+  }
   const widePhoto=needsPhoto?getOptical(view,getOverviewContext()):null;
   const regionalPhoto=needsPhoto&&zoom>=8?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
@@ -853,7 +883,10 @@ function drawTerrain(canvas,camera,options={}){
     return mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model);
   }
   canvas.dataset.mode='webgl';
-  options.modelBlend=updateTerrainMix(view,'modelBlend',options.model||(!widePhoto&&options.satellite)?1:0);
+  // A deep link can deliver the close-up well before the wide basemap.
+  // Reveal it over the existing relief without waiting for unrelated terrain.
+  const closePhoto=needsPhoto&&detail!==region&&satelliteData[detail.id]?getOptical(view,detail):null;
+  options.modelBlend=updateTerrainMix(view,'modelBlend',options.model||(!widePhoto&&!closePhoto&&options.satellite)?1:0);
   options.modelScale=updateTerrainMix(view,'modelScale',options.model&&!options.focus?1:0);
   canvas.dataset.modelBlend=options.modelBlend.toFixed(3);
   view.maxZoom=maxZoom;
@@ -877,7 +910,7 @@ function drawTerrain(canvas,camera,options={}){
   const reveal=core?updateTerrainMix(view,'coreReveal',1):0;
   const coreWeight=reveal*progress*progress*(3-2*progress);
   view.core=core;
-  renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,options,exaggeration,distance);
+  renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance);
   renderTerrainVectors(view,detail,zoom,options,core,coreWeight);
   view.vectors.scale.y=exaggeration;
   const count=updateProvinceLayer(view,detail,options.modelBlend,exaggeration,distance);

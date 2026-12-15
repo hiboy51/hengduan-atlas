@@ -80,6 +80,8 @@ const terrainFragment=`
       float radius=min(halfSize.x,halfSize.y)*.67;
       vec2 corner=abs(offset)-(halfSize-vec2(radius));
       float rounded=radius-length(max(corner,0.0))-min(max(corner.x,corner.y),0.0);
+      // Even the largest negative edge perturbation is only 1.49 * .17.
+      if(rounded>=1.26*feather && edge>=feather) return 1.0;
       float n=sin(dot(offset,vec2(.73,.51))/feather*4.7)
         +.49*sin(dot(offset,vec2(-.43,.89))/feather*8.6);
       return smoothstep(0.0,feather,rounded+n*feather*.17)*smoothstep(0.0,feather*.38,edge);
@@ -94,9 +96,12 @@ const terrainFragment=`
       return textureLod(imagery,uv,max(0.0,log2(span*max(resolution.x,resolution.y)))).rgb;
     }
     vec3 blendOpticalPatch(vec3 underlay,inout vec3 coarse,sampler2D imagery,
-                           vec2 point,vec4 bounds,float feather,float amount,inout float coverage){
+                           vec2 point,vec4 bounds,float feather,float amount,inout float coverage,
+                           bool covered){
       vec2 uv=(point-bounds.xy)/(bounds.zw-bounds.xy);
       vec2 dx=dFdx(uv),dy=dFdy(uv);
+      // Evaluate derivatives in uniform control flow, including at a seam.
+      if(covered) return underlay;
       float weight=opticalPatchWeight(point,bounds,feather);
       if(weight==0.0||amount<=0.0) return underlay;
       float edge=1.0-weight;
@@ -184,23 +189,27 @@ const terrainFragment=`
         vec3 natural=clamp((color-reliefTint)/reliefLight,0.0,1.0);
         vec3 coarse=natural;
         float coverage=0.0;
-        natural=blendOpticalPatch(natural,coarse,wideOptical,model.xz,wideOpticalBounds,
-          imageryFeather(wideOpticalBounds,.08,40.0,150.0),1.0,coverage);
+        float closeFeather=imageryFeather(closeOpticalBounds,.29,3.1,12.0);
+        bool covered=hasCloseOptical==1.0&&opticalPatchWeight(model.xz,closeOpticalBounds,closeFeather)==1.0;
+        if(wideOpticalBounds.z>wideOpticalBounds.x){
+          natural=blendOpticalPatch(natural,coarse,wideOptical,model.xz,wideOpticalBounds,
+            imageryFeather(wideOpticalBounds,.08,40.0,150.0),1.0,coverage,covered);
+        }
         if(photoMode>1.5){
           natural=blendOpticalPatch(natural,coarse,baseOptical,model.xz,baseOpticalBounds,
-            imageryFeather(baseOpticalBounds,.16,55.0,135.0),1.0,coverage);
+            imageryFeather(baseOpticalBounds,.16,55.0,135.0),1.0,coverage,covered);
         }
         if(hasStationOptical>0.0){
           natural=blendOpticalPatch(natural,coarse,stationOptical,model.xz,stationOpticalBounds,
-            imageryFeather(stationOpticalBounds,.29,3.1,12.0),hasStationOptical,coverage);
+            imageryFeather(stationOpticalBounds,.29,3.1,12.0),hasStationOptical,coverage,covered);
         }
         if(hasCloseOptical>0.0){
           natural=blendOpticalPatch(natural,coarse,closeOptical,model.xz,closeOpticalBounds,
-            imageryFeather(closeOpticalBounds,.29,3.1,12.0),hasCloseOptical,coverage);
+            closeFeather,hasCloseOptical,coverage,false);
         }
         if(coreMix>0.0){
           natural=blendOpticalPatch(natural,coarse,coreOptical,model.xz,coreOpticalBounds,
-            imageryFeather(coreOpticalBounds,.31,.78,2.55),coreMix,coverage);
+            imageryFeather(coreOpticalBounds,.31,.78,2.55),coreMix,coverage,false);
         }
         vec3 graded=mix(natural,vec3(luma(natural)),.09*coverage);
         color=graded*reliefLight+reliefTint;

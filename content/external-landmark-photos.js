@@ -1,5 +1,7 @@
 // Public source pages for exact photos that are not embedded in the atlas.
 const landmarkExternalPhotos={
+  "yangtze-first-bend":[{"role":"observation","title":"从石鼓观景台望向河弯上游的沙洲","source":"飘飘何所恃 · 汽车之家","url":"https://club2.autoimg.cn/album/g19/M11/86/BB/userphotos/2016/02/26/10/970_wKgFWFbPtJuANky8AA5DfJBXBAE259.jpg"}],
+  "zimei-pass":[{"role":"place","title":"子梅垭口石堆旁的徒步者","source":"mxsy · 8264 户外","url":"https://image1.8264.com/forum/202311/21/1142401pgbe11dpr4v41au.jpg!t3w825h0"}],
   "maobiliang":[{"role":"observation","title":"从猫鼻梁看幺妹峰顶的帽子云","source":"张梦 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2025/09/25/094209558680.jpg"}],
   "yunrao-yala":[{"role":"observation","title":"云绕雅拉观景台的金色雪峰","source":"蒋涛 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105345453644.jpg"}],
   "balang-shengdu":[{"role":"observation","title":"从八郎生都观景平台望雅拉雪山","source":"沈伯韩 · 新华社","url":"https://www.xinhuanet.com/politics/20241102/9b369a6dbb254e888fde65810b939ec3/202411029b369a6dbb254e888fde65810b939ec3_46205b21061a41c98493f4f2d1b1b371.jpg"}],
@@ -7,7 +9,7 @@ const landmarkExternalPhotos={
   "ge-di-la-mu":[{"role":"observation","title":"从格底拉姆望雅拉与雅姆雪山","source":"陈子卓 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2025/07/21/113135852479.jpg"},{"role":"place","title":"格底拉姆高地上的灯塔与远山","source":"汇客厅·小仙 · 凤凰网","url":"https://x0.ifengimg.com/res/2022/0F9367AEF16136BE877577B8C21EE35BDEA2B907_size34_w1080_h720.jpg"}],
   "lengga":[{"role":"observation","title":"从冷嘎措湖边看贡嘎雪峰倒影","source":"田相和 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105344742968.jpg"}],
   "zesangla":[{"role":"observation","title":"从泽桑拉草甸望贡嘎","source":"o宇怀o · 米拍","url":"https://www.mipai.com.cn/works/w_6912cc9432a69?f=user&i="}],
-  "minor-rock":[{"role":"place","title":"黑石城实拍","source":"何鳳娟 · Flickr","url":"https://www.flickr.com/photos/152918949@N03/54346058800/"}],
+  "minor-rock":[{"role":"place","title":"黑石城实拍","source":"何鳳娟 · Flickr","url":"https://www.flickr.com/photos/152918949@N03/54346058800/"},{"role":"observation","title":"从黑石城望贡嘎主峰（画面左侧）","source":"石铜钢 · 凯风网","url":"https://www.kaiwind.com/resources/kaiwind/image/2020/05/15/688358_700x700.jpeg"}],
   "yulong":[{"role":"place","title":"从蓝月谷看玉龙雪山主峰扇子陡","source":"ShuQizhe · 维基共享资源","url":"https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"}],
   "chola":[{"role":"place","title":"公路上所见的雀儿山主峰（画面左侧）","source":"王曦 · 新华社","url":"https://www.news.cn/photo/20250622/7356a30ae8c642969f5031e8efda059e/c.html?page=9"}],
   "dagu":[{"role":"place","title":"达古 17 号冰川现场照片（图 1c）","source":"Yida Xie · Scientific Reports","url":"https://www.nature.com/articles/s41598-025-89722-6#Fig1"}],

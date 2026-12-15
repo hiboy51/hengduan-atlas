@@ -30,6 +30,14 @@ for (const [duration, cap] of [[1050, 82], [320, 96], [420, 80]]) {
 const flight = {start: 0, checkpoints: [.25, .5, .75]};
 assert.deepEqual([1600, 3200, 4800, 6400].map(now => advance(flight, now, 1050, 82)), [.25, .5, .75, 1],
   'A stalled long-distance flight must still render departure, widest view, and arrival approach');
+const firstVisit={start:0,geographic:true,from:{zoom:1.11},to:{zoom:180}};
+let lastVisit=0;
+for(const now of [16,32,2326,2342,2374,2410,2520,2600,2750,2860,2960,3100]){
+  const t=advance(firstVisit,now,1100,82);
+  assert.ok(t>=lastVisit&&t-lastVisit<=.100001,'Cold satellite entry skipped a zoom phase');
+  lastVisit=t;
+}
+assert.equal(lastVisit,1);
 // A new range tile can miss several frames just as the camera accelerates.
 // Even the time catch-up branch must leave intermediate views in both directions.
 for(const returning of [false,true]){

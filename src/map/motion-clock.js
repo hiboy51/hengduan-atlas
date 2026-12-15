@@ -8,7 +8,10 @@ function advanceMapTween(tween,now,duration,maxStep){
   tween.last=Math.max(last,now);
   let next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
   // A late terrain frame must not skip the middle of a regional or local zoom.
-  if(tween.regionalApproach||tween.localApproach){
+  // The first satellite visit can spend several frames decoding the basemap.
+  // Keep the intervening valley in view even for direct search / hash entries.
+  const enteringDetail=tween.geographic&&tween.from.zoom<5&&tween.to.zoom>=18;
+  if(tween.regionalApproach||tween.localApproach||enteringDetail){
     // An unusually slow pullback can spend seconds on each frame. Once the
     // clock is over a duration behind, keep the phases but catch up faster.
     const stalledReturn=tween.localApproach&&tween.returning&&elapsed-previous>duration;

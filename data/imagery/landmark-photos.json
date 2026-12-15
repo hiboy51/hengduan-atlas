@@ -51,9 +51,10 @@
     "width": 900
   },
   "bing": {
-    "alt": "怒江绕着山脚拐出一个大弯",
+    "alsoObservation": true,
+    "alt": "怒江在两山间回转，环抱着覆雪的田地和浅滩",
     "author": "Claire liy",
-    "caption": "丙中洛的怒江第一湾，摄于 2014 年",
+    "caption": "从丙中洛公路观景台一带俯瞰怒江第一湾，田地下方的浅滩沿着河弯内侧伸展。摄于 2014 年 2 月",
     "height": 480,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -659,7 +660,7 @@
   "seda": {
     "alt": "色达喇荣沟沿坡而建的红色僧舍，前景是一条上坡路。",
     "author": "Valerian Guillot",
-    "caption": "2015 年的色达喇荣沟，红色僧舍沿山坡密集分布。",
+    "caption": "2015 年的色达喇荣沟，红色僧舍沿山坡密集分布",
     "height": 600,
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -949,6 +950,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Yihun_Lhatso.JPG",
     "width": 800
   },
+  "zheduo-lookout": {
+    "alt": "折多山垭口白塔、经幡和穿过山口的公路",
+    "author": "rheins",
+    "caption": "沿石阶望去，白塔旁的公路穿过折多山垭口。2012 年 10 月摄于距观雪台约 70 米处",
+    "height": 675,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "折多山口 - Zheduo Mountain Pass - 2012.10 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%8A%98%E5%A4%9A%E5%B1%B1%E5%8F%A3_-_Zheduo_Mountain_Pass_-_2012.10_-_panoramio.jpg",
+    "width": 900
+  },
   "zheduo-lookout-view": {
     "alt": "从折多山观雪台附近向西望去的垭口山坡",
     "author": "山海风",
@@ -1024,7 +1036,7 @@
   "zoige-flower-lake": {
     "alt": "若尔盖花湖开阔的水面，倒映着蓝天和成片白云。",
     "author": "Yumeto",
-    "caption": "若尔盖花湖的浅水倒映着高原上的云。",
+    "caption": "若尔盖花湖的浅水倒映着高原上的云",
     "height": 675,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",

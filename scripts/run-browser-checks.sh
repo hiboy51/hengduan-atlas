@@ -45,11 +45,15 @@ case "$suite" in
   satellite-seams) run satellite-seams ;;
   terrain-blocks) run terrain-blocks ;;
   group-render) node scripts/measure-group-render.cjs "$base" ;;
+  startup) node scripts/measure-startup.cjs "$base" ;;
+  returns) node scripts/measure-return.cjs "$base" ;;
+  mobile-viewport) run mobile-viewport ;;
   saddles) run saddles mobile; run saddles desktop ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
   layout)
     run mobile-canvas
+    run mobile-viewport
     run typography
     run geography-index
     ;;

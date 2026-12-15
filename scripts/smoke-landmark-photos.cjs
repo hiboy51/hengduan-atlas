@@ -118,6 +118,11 @@ async function checkPhoto(page,id,offline=false){
           ?['both']:[location&&'place',observation&&'observation'].filter(Boolean);
         assert.deepEqual(await page.locator(figures).evaluateAll(nodes=>nodes.map(node=>node.dataset.photoKind)),expected,id);
         const wanted=expected.includes('both')?[]:(referenceData[id]||[]).filter(ref=>!expected.includes(ref.role));
+        if(['bing','yangtze-first-bend','zheduo-lookout','zimei-pass','minor-rock'].includes(id)){
+          const roles=expected.includes('both')?['observation','place']:[...expected,...wanted.map(ref=>ref.role)].sort();
+          assert.deepEqual(roles,['observation','place'],id+' needs both the site and the view');
+          assert.ok(!(await page.locator(figures).allTextContents()).join('').includes('。。'),id+' caption punctuation');
+        }
         const refBox=page.locator('.external-photo-references');
         assert.deepEqual(await refBox.locator('a').evaluateAll(links=>links.map(a=>[
           a.getAttribute('href'),a.target,a.rel,a.dataset.referenceRole

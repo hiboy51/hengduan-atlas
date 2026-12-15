@@ -82,3 +82,17 @@
 - 格底拉姆地点照取自[汇客廰旅行在凤凰网的原文](https://ishare.ifeng.com/c/s/v002tfuEFcbDzmJjQoRepnobROpXUeQwbGdGKwCSqUeH3aY__)，文末署名汇客厅·小仙。用灯塔辨认高地，远处雪山不作雅拉辨峰依据。陈子卓的雅拉、雅姆双峰照单独作观景照。
 - 新旧四张均用无登录浏览器打开具体图片，未确认转载许可，网页与离线版均不嵌入。两处地点照证明拍摄区域，未核到精确站位。两地间仅按同一目标换方向比较，未新增路线。
 - 其余五处仍留空。丙中洛、石鼓缺与指定观景台匹配的河湾视角，未用航拍或另一个山头的照片替代。黑石城未确认镜头指向贡嘎的一张。折多山观雪台和子梅垭口缺站位环境照，远处雪山不能代替观景点本身。
+
+### 0.18 · 两处河湾、两座垭口和黑石城
+
+11 处同时属于景点与观景台的地标均有地点和观景两类来源。5 处两类均能离线看，另 6 处至少一类需联网打开原图。全图集有 91 张内嵌照片与 42 条原图链接。补图沿用原有地标、站位、目标和去向，没有为填满栏目添加推荐。
+
+| 地点 | 实拍与机位核对 | 展示与限制 |
+| --- | --- | --- |
+| 丙中洛 · 怒江第一湾 | [Claire liy 摄于 2014 年 2 月](https://commons.wikimedia.org/wiki/File:1.the_first_bend_of_Nu_river.jpg)。图源回推的相机位置距[公路观景台](https://www.openstreetmap.org/node/1705323153)约 15 米。[林子2005 的公路观景台组照](https://you.m.autohome.com.cn/details/117359)可对读[田块](https://img2.autoimg.cn/travelplat/g24/M02/F7/14/750x0_1_autohomecar__ChcCL13ibWSAKjiLAA8Zn-XYtVw198.jpg)、[内侧浅滩](https://img2.autoimg.cn/travelplat/g28/M0A/97/BB/750x0_1_autohomecar__ChcCR13ibWWAN1gXAA2Z1wh64zk051.jpg)和外侧陡坡。 | 沿用 CC BY-SA 3.0 许可的一张照片，合并为两种用途。只称公路观景台一带。删去两处重复的河弯描述，正文比较两岸坡面。 |
+| 石鼓 · 长江第一湾 | [飘飘何所恃在汽车之家第 56 楼](https://club.autohome.com.cn/bbs/thread/cdcbd1fe9734a910/49957244-3.html#56)列出同坡由低到高三个平台。[第一处的第二图](https://club2.autoimg.cn/album/g19/M11/86/BB/userphotos/2016/02/26/10/970_wKgFWFbPtJuANky8AA5DfJBXBAE259.jpg)可见河弯上游的沙洲、田地与山脚。[地图站位](https://www.openstreetmap.org/node/2493594740)在[公路起约 114 米的短径](https://www.openstreetmap.org/way/241764448)尽头，坡位及上游视野吻合。 | 仅链接。无相机 GPS 或官方平台编号，不能据此确认米级位置。拍摄只取上游，未拍全下游。[原有全景](https://commons.wikimedia.org/wiki/File:Cn1202-03.jpg)的机位相距约 103 米，保留作地点照。 |
+| 折多山观雪台 | [rheins 在 2012 年 10 月拍摄的山口](https://commons.wikimedia.org/wiki/File:%E6%8A%98%E5%A4%9A%E5%B1%B1%E5%8F%A3_-_Zheduo_Mountain_Pass_-_2012.10_-_panoramio.jpg)。相机位置 30.073408°N、101.804333°E，距[标记](https://www.openstreetmap.org/node/4373140161)约 70 米，可见白塔、石阶与公路。 | 按 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 缩小并转码，图注明示年代及相对位置。保留原向西观景照。 |
+| 子梅垭口 | [mxsy 在 8264 的游记](https://www.8264.com/youji/5717082.html)第八天到达垭口后的[首张照片](https://image1.8264.com/forum/202311/21/1142401pgbe11dpr4v41au.jpg!t3w825h0)，正文第 68 图。石堆、背包客与雪坡标示垭口环境。 | 仅链接，与原有隔谷远眺照分列。未用上子梅村或只见远峰的照片。 |
+| 黑石城 | 石铜钢[《黑石城看贡嘎》](https://www.kaiwind.com/n1820/c569274/content.html)的[第 1 图](https://www.kaiwind.com/resources/kaiwind/image/2020/05/15/688358_700x700.jpeg)。图注明示黑石城机位和长焦镜头，左侧主峰与前方山脊清楚可辨。 | 仅链接。未混用同组其他峰照，也不沿用旧文中的峰高。 |
+
+上述资料均已用无登录浏览器检查具体图像和图注。三张外链照片未确认网页和离线转载许可，黑石城与子梅垭口也未确认相机精确坐标。链接只在主动打开时访问。320、1378 像素宽度检查双用途展示、外链属性、图片解码与来源，另用离线页检查。外部网站以后的可用性无法保证。

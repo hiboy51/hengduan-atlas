@@ -34,6 +34,20 @@ async function main(){
       page.on('console',m=>{if(m.type()==='error'&&/shader|webgl/i.test(m.text())) errors.push(m.text());});
       try{
         const scene=page.locator('#ha-scene');
+        // The local image must actually replace the simulated relief even
+        // if neither of the larger basemap requests completes.
+        const backgrounds=/\/tiles\/(overview-context|regional)-[a-f\d]+\.json$/;
+        const blocked=new Set();
+        await page.route(backgrounds,route=>{
+          blocked.add(route.request().url().match(backgrounds)[1]);
+          return route.abort('failed');
+        });
+        await page.goto(new URL('?satellite-seam-check=local-only#place=yala',base).href);
+        await waitForLayers(page,'close-yala');
+        assert.equal(blocked.size,2,'Test must withhold both backgrounds');
+        assert.deepEqual(errors,[]);
+        await page.unroute(backgrounds);
+        console.log(viewport.width,'Yala visible without regional or wide imagery');
         for(const [name,hash,imagery,core,station] of scenarios){
           const url=new URL(base);
           url.searchParams.set('satellite-seam-check',name);

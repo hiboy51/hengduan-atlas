@@ -1,4 +1,4 @@
-// Compare a culled frame to the full mesh with identical shaders, textures and pose.
+// Compare against the full mesh and full optical blend with identical textures and pose.
 // The switches below exist only in the intercepted copy of the streaming build.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -10,6 +10,7 @@ const scenes=[
   ['#group=zoige&member=zoige-observation','close-zoige-group'],
   ['#place=five-flower-lake','close-jiuzhai','core-five-flower-lake'],
   ['#place=lijiang-black-dragon','close-yulong-group',null,'close-lijiang'],
+  ['#place=yala','close-yala','core-yala'],
   ['#place=kawagebo','close-meili','core-kawagebo']
 ];
 async function compare(browser,width,height){
@@ -19,7 +20,15 @@ async function compare(browser,width,height){
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/tiles/atlas-*.js',async route=>{
     const response=await route.fetch();
-    const body=(await response.text()).replace('selectTerrainBlocks(tile,planes);',`
+    const source=await response.text();
+    const shortcuts=['if(rounded>=1.26*feather && edge>=feather) return 1.0;','if(covered) return underlay;'];
+    for(const statement of shortcuts) assert.ok(source.includes(statement),'Missing shader shortcut: '+statement);
+    const body=source.replace('selectTerrainBlocks(tile,planes);',`
+      const shader=window.drawAll?window.fullBlend:terrainFragment;
+      if(tile.material.fragmentShader!==shader){
+        tile.material.fragmentShader=shader;
+        tile.material.needsUpdate=true;
+      }
       if(window.drawAll){
         const g=tile.mesh.geometry;
         g.clearGroups();
@@ -27,8 +36,14 @@ async function compare(browser,width,height){
         tile.mesh.visible=true;
       }else selectTerrainBlocks(tile,planes);
     `).replace('function prepareGroupFlight(){',`
-      window.terrainReady=()=>!flight&&!nextPose&&frame===undefined;
+      window.terrainReady=()=>{
+        const view=rendererCache.get(canvas);
+        return !flight&&!nextPose&&frame===undefined&&
+          (!satelliteScene()||(view.images.get('overview-context')?.texture&&
+            (camera.zoom<8||view.images.get('regional')?.texture)));
+      };
       window.compareMesh=()=>{
+        window.fullBlend=${JSON.stringify(shortcuts)}.reduce((s,part)=>s.replace(part,''),terrainFragment);
         const {renderer}=rendererCache.get(canvas);
         const gl=renderer.getContext();
         const pixels=()=>{
