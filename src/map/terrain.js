@@ -862,7 +862,8 @@ function northCompassBearing(view){
 function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
-  const maxZoom=options.coreId?340:options.scenic?175:108;
+  // The same limit applies on entry and on the first manual orbit after a resize.
+  const maxZoom=options.coreId?(lakeFraming[options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);

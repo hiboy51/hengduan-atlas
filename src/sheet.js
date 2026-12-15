@@ -31,6 +31,12 @@
     }
     if (root.dataset.sheet !== 'full' && root.dataset.sheet !== 'half') root.dataset.sheet = 'half';
     const full = root.dataset.sheet === 'full';
+    // Pair short titles with the handle only when it is the sole action.
+    // Long names and group controls need their own line, especially in landscape.
+    panel.classList.toggle('paired-heading',
+      Boolean(facts.firstElementChild?.matches('.landmark-photo')) &&
+      panel.querySelector('#ha-title').textContent.length <= 10 &&
+      !panel.querySelector('.context-navigation button:not([hidden],[data-place-return],[data-nav-overview])'));
     if (scene.inert !== full) scene.inert = full;
     handle.hidden = false;
     handle.setAttribute('aria-expanded', String(full));

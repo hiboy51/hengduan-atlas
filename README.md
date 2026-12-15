@@ -23,7 +23,7 @@ python3 scripts/check.py
 
 - 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
 - 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录雅拉与聚落往返、模拟慢网首屏和法螺观景台镜头。卫星近景分开记录图层选中时间与画面完成切换的时间。
-- 运行 `node design/v019/capture.cjs` 可从已构建的离线页生成[0.19 美术专项审阅页](dist/v019/index.html)，图中为当前版本的实际画面。详见[专项计划](docs/art-direction-019.md)。
+- 运行 `node design/v019/compare.cjs` 可将本轮离线图集与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
 
 ## 正式发布
 

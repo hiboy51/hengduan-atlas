@@ -1,0 +1,83 @@
+/* The simulated relief is coloured in the shader. Keep the original treatment
+   on the fallback canvas, and leave all satellite scenes untouched. */
+#hengduan-atlas.folio .scene[data-model=true] > canvas[data-mode=webgl]{filter:none}
+#hengduan-atlas.folio .scene[data-model=true]::after{
+  background:linear-gradient(#102d2b29,transparent 12%,transparent 87%,#102d2b36);
+  box-shadow:none;
+}
+
+/* Regional names orient the reader from a distance. */
+#hengduan-atlas.folio .scene[data-model=true] .atlas-labels span{
+  letter-spacing:.24em;
+  color:#fff6d9;
+  text-shadow:0 1px 2px #152f28,0 0 4px #152f28,0 0 9px #152f28;
+}
+
+/* A halo follows the glyphs. The full button still takes part in collisions. */
+#hengduan-atlas.folio .scene .range-labels .range-marker:not([aria-pressed=true]){
+  border:0;
+  padding-inline:8px;
+  font-size:14px;
+  letter-spacing:.06em;
+  color:#0e352d;
+  background:transparent;
+  box-shadow:none;
+  text-shadow:0 0 2px #fff9e7,0 0 3px #fff9e7,0 0 6px #fff9e7;
+  -webkit-text-stroke:2px #fff9e7;
+  paint-order:stroke fill;
+}
+#hengduan-atlas.folio .scene .range-labels .range-marker::before{
+  display:block;
+  position:absolute;
+  left:0;
+  top:calc(50% - 2.5px);
+  width:5px;
+  height:5px;
+  border-radius:0;
+  background:var(--range-tone);
+  transform:rotate(45deg);
+  box-shadow:0 0 0 1px #1c4139cc;
+}
+#hengduan-atlas.folio .scene .range-labels .range-context.overview-river,
+#hengduan-atlas.folio .scene .range-labels .range-context.focus-river{
+  background:none;
+  border:0;
+  color:#cffaff;
+  box-shadow:none;
+  font-size:13px;
+  letter-spacing:.12em;
+  text-shadow:0 1px 2px #00272e,0 0 5px #00272e;
+  -webkit-text-stroke:2.5px #103b42;
+  paint-order:stroke fill;
+}
+#hengduan-atlas.folio .scene .range-labels button:is(.range-marker,.overview-river):is(:hover,:active,:focus-visible){
+  background:#fff7e3;
+  color:#7f3318;
+  box-shadow:0 2px 6px #143c3440;
+  text-shadow:none;
+  -webkit-text-stroke:0;
+}
+#hengduan-atlas.folio .scene .geography-index-map-label{
+  background:#183b34f2;
+  border-color:transparent;
+  border-radius:1px;
+  box-shadow:0 1px 4px #0e2b2540;
+}
+#hengduan-atlas.folio .scene .geography-index-map-label:is(:hover,:focus-visible){
+  background:#fff7e3;
+}
+@media(max-width:760px), (pointer:coarse) and (max-height:530px){
+  #hengduan-atlas.folio .scene[data-model=true] .atlas-labels span{letter-spacing:.18em}
+  #hengduan-atlas.folio .scene .range-labels .range-marker:not([aria-pressed=true]){
+    padding-inline:7px 3px;font-size:12px;letter-spacing:.02em;
+  }
+  #hengduan-atlas.folio .scene .range-labels .range-context.overview-river,
+  #hengduan-atlas.folio .scene .range-labels .range-context.focus-river{
+    font-size:11px;letter-spacing:.03em;
+  }
+}
+@media(max-width:360px){
+  #hengduan-atlas.folio .scene .range-labels .range-marker:not([aria-pressed=true]):has(wbr){
+    font-size:11px;letter-spacing:0;padding-inline-end:2px;text-wrap:balance;
+  }
+}

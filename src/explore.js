@@ -26,7 +26,7 @@ const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
 const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name]))};
-const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'zimei-pass-view'};
+const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view'};
 let exploreKind='all';
 let exploreBrowse=false;
 let lastExplore=null;
@@ -138,7 +138,7 @@ function renderExplore(){
   const status=exploreDialog.querySelector('[role=status]');
   exploreReset.textContent=browsing?'返回分类':'全部地标 ↗';
   if(!browsing){
-    status.textContent='按类别浏览';
+    status.textContent='';
     return;
   }
   // Prefer contiguous spellings (including spaced pinyin). Otherwise allow
@@ -173,7 +173,14 @@ function renderExplore(){
     row.type='button';
     row.dataset.destination=entry.member?.id||entry.id;
     const name=document.createElement('strong'),caption=document.createElement('small');
-    name.textContent=entry.name;
+    // Keep the place name verbatim, but let the distinctive part stand out
+    // when several results share the same valley or mountain.
+    const split=entry.name.lastIndexOf(' · ');
+    if(split!==-1){
+      const region=document.createElement('span');
+      region.textContent=entry.name.slice(0,split+3);
+      name.append(region,entry.name.slice(split+3));
+    }else name.textContent=entry.name;
     caption.textContent=[exploreLabels[exploreKind==='all'?entry.kinds[0]:exploreKind],entry.note].filter(Boolean).join(' · ');
     row.append(name,caption);
     row.addEventListener('click',()=>visitExplore(entry));
@@ -194,7 +201,8 @@ for(const [kind,label] of Object.entries(exploreLabels)){
   const photo=landmarkPhotographs[exploreCovers[kind]];
   if(photo){
     const image=document.createElement('img');
-    image.alt='';
+    image.alt=photo.alt;
+    image.setAttribute('aria-hidden','true');
     image.loading='lazy';
     image.src=photo.src;
     button.append(image);
@@ -209,7 +217,9 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     }
     exploreDialog.querySelector('details').append(credit);
   }
-  button.append(label);
+  const name=document.createElement('span');
+  name.textContent=label;
+  button.append(name);
   button.addEventListener('click',()=>{
     exploreKind=kind;
     exploreBrowse=true;

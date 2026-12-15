@@ -20,6 +20,12 @@ async function check(browser,width){
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await open();
     assert.equal(await dialog.locator('.category-size:visible').count(),6);
+    assert.ok(await dialog.locator('.explore-types button:visible').evaluateAll(entries=>entries.every(entry=>{
+      const image=entry.querySelector('img').getBoundingClientRect();
+      const label=entry.querySelector('span').getBoundingClientRect();
+      const count=entry.querySelector('.category-size').getBoundingClientRect();
+      return image.bottom<=Math.min(label.top,count.top)&&label.right<=count.left;
+    })),'The photograph and its index entry must not overlap');
     await input.fill('maoxian');
     await dialog.locator('[data-destination=diexi]').waitFor();
     await input.fill('九寨沟 湖泊');
@@ -39,7 +45,19 @@ async function check(browser,width){
     }
     await click(lake);
     await route('place=five-flower-lake');
+    if(mobile)assert.equal(await page.locator('#ha-mobile-place-type').textContent(),'五花海');
     await read();
+    if(mobile){
+      await page.locator('#ha-scene > canvas[data-core=core-five-flower-lake]').waitFor();
+      await page.locator('#ha-image-scale').waitFor();
+      const date=await page.locator('#ha-core-date').textContent();
+      const stamp=await page.locator('#ha-image-scale').textContent();
+      assert.ok(date&&stamp.startsWith(date)&&stamp.includes('影像约'));
+      const title=await page.locator('#ha-title').boundingBox();
+      const handle=await page.locator('.sheet-handle').boundingBox();
+      assert.ok(title.y>=handle.y-1&&title.y+title.height<=handle.y+handle.height+1);
+      assert.ok(handle.height>=44&&handle.width>300,'The entire title strip accepts a swipe');
+    }
     const resume=page.locator('#ha-reading-panel [data-explore-exit=resume]');
     assert.equal(await resume.textContent(),'返回「WHH」搜索结果');
     await resume.click();
@@ -94,9 +112,11 @@ async function check(browser,width){
     await dialog.getByText(/在全部分类中搜索/).click();
     await dialog.locator('[data-destination=gongga]').filter({hasText:'山峰'}).click();
     await route('place=gongga');
+    if(mobile)assert.equal(await page.locator('#ha-mobile-place-type').textContent(),'贡嘎山');
     await read();
     await click('#ha-place-facts [data-trip-target=zimei-pass]');
     await route('place=zimei-pass');
+    if(mobile)assert.equal(await page.locator('#ha-mobile-place-type').textContent(),'子梅垭口');
     await page.goBack();
     await route('place=gongga');
     await open();

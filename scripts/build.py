@@ -29,7 +29,15 @@ def expand(path, stack=(), overrides=None):
         return landmark_photo_runtime()
     if overrides and path in overrides:
         return overrides[path]
-    return INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
+    text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
+    if path.suffix == ".css":
+        # Keep the web shell small without an extra stylesheet request. Remove
+        # only standalone comments and indentation. Preserve /*! ... */ notices,
+        # selector whitespace, quoted content and continued strings.
+        if "\\\n" not in text:
+            text = re.sub(r"^[ \t]*/\*(?![!])(?:(?!\*/).)*\*/[ \t]*$", "", text, flags=re.M | re.S)
+            text = "\n".join(line.strip() for line in text.splitlines() if line.strip()) + "\n"
+    return text
 
 
 PHOTO_MANIFEST = PROJECT / "data/imagery/landmark-photos.json"

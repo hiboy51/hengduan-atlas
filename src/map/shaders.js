@@ -141,18 +141,20 @@ const terrainFragment=`
         vec3 fillLight=normalize(vec3(.35,.80,.48));
         float sun=max(0.0,dot(normal,keyLight));
         float fill=max(0.0,dot(normal,fillLight));
-        vec3 lowland=vec3(.16,.27,.29);
-        vec3 midland=vec3(.35,.42,.40);
-        vec3 highland=vec3(.65,.60,.49);
+        // Keep ridge colours on a shared, softly lit relief. This branch
+        // stays separate from the optical imagery during a camera flight.
+        vec3 lowland=vec3(.21,.34,.33);
+        vec3 midland=vec3(.43,.51,.46);
+        vec3 highland=vec3(.78,.73,.61);
         vec3 base=mix(lowland,midland,smoothstep(.38,3.25,model.y));
         base=mix(base,highland,smoothstep(2.75,5.95,model.y));
         float crest=smoothstep(.22,.81,relief.a);
-        base*=mix(1.0,mix(.79,1.16,crest),regionalMask);
-        base=mix(base,vec3(.10,.21,.23),1.0-smoothstep(.0,.08,model.y));
-        float ridgeTint=rangeWeight*(focusTone.a>0.0?.81:.71);
-        vec3 color=mix(base,rangeColor,ridgeTint)*(.54+.55*sun+.10*fill);
-        color+=sun*vec3(.046,.026,.010)+(1.0-sun)*vec3(.008,.019,.024);
-        modelColor=color;
+        base*=mix(1.0,mix(.87,1.12,crest),regionalMask);
+        base=mix(base,vec3(.15,.29,.31),1.0-smoothstep(.0,.08,model.y));
+        float ridgeTint=rangeWeight*(focusTone.a>0.0?.78:.64);
+        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.24);
+        vec3 reliefColor=mix(base,pigment,ridgeTint)*(.68+.40*sun+.10*fill);
+        modelColor=reliefColor+mix(vec3(.012,.033,.037),vec3(.068,.049,.020),sun);
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);

@@ -64,3 +64,14 @@ function setPlaceEyebrow(node,types,name,alternate){
     node.append(document.createElement('wbr'),geographicToken(alternate));
   }
 }
+
+// Keep a question and its lead-in in separate phrases when they no longer
+// fit on one line. Each phrase can itself wrap on a narrow or enlarged page.
+function setArticleHeading(node,title){
+  const phrases=title.match(/[^，]+，?/g)||[title];
+  node.replaceChildren(...phrases.map(text=>{
+    const phrase=document.createElement('span');
+    phrase.textContent=text;
+    return phrase;
+  }));
+}

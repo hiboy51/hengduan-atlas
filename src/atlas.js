@@ -215,12 +215,14 @@ for(const [id,point] of Object.entries(geographicPlaces)){
   places[id][2]=x;places[id][3]=y;
 }
 const sceneForPlace={
-  tiger:[32,-.65],bing:[26,.2],gongga:[24,.85],hailuo:[33,1.0],
+  tiger:[32,-.65],bing:[26,.2],gongga:[24,-Math.PI/2],hailuo:[33,1.0],
   siguniang:[22,.36],kawagebo:[25,1.08],mingyong:[32,.92],
   milk:[30,.45],yulong:[26,.83],baishui:[32,.84],salt:[6,.23],shudu:[6,.39],yulongcuo:[6,.14]
 };
 // Keep the approaches to small structures and the valley upstream of waterfalls in frame.
 const localFraming={
+  // Show the flanking ridges at the widest scale with the full summit texture.
+  gongga:144,
   'luding-bridge':310,'dege-press':305,songzanlin:260,
   nuorilang:300,baishuitai:280,huanglong:242,moshi:255,jiaju:246,zhonglu:246
 };
@@ -270,8 +272,9 @@ function amountText(story,amount,selectedRiver,areaId){
   const overviewVertical=2.5;
   let vertical=overviewVertical;
   // Frame lakes by basin size. Adjacent Rize lakes share the same valley axis.
+  const rizeFraming={zoom:520,maxZoom:620,angle:50,yaw:0,valley:'rize'};
   const lakeFraming={
-    'five-flower-lake':{zoom:320,yaw:0,valley:'rize'},'jiuzhai-panda':{zoom:320,yaw:0,valley:'rize'},
+    'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
     milk:{zoom:315,angle:51},'yading-five-color':{zoom:315,angle:51},
     pearl:{zoom:290,angle:50},lugu:{zoom:144,angle:54},
     'long-lake':{zoom:165,angle:49},shudu:{zoom:216},bitahai:{zoom:235}
@@ -998,8 +1001,13 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
     const overviewRiver=node.classList.contains('overview-river');
     const [dx,dy]=entry?entry.shift:overviewRiver?[0,0]:[0,node.classList.contains('map-anchor')?-21:-14];
     const px=x-width/2+dx,py=y-height/2+dy;
+    // Try the mapped ridge itself before displacing its name along the
+    // valley. A long, wrapped name can also clear a neighbour diagonally.
     const shifts=geography?[
       [0,0],[0,-31],[0,22],[24,0],[-24,0],[24,-24],[-24,-24],[0,-53],[0,47]
+    ]:entry?[
+      [0,0],[-dx,-dy],[-dx-24,0],[-dx+24,0],[0,-24],[0,24],[-18,-12],[18,12],[-dx-16,-dy],[-dx+16,-dy],
+      [0,-49],[0,49],[-22,-28],[22,28],[-18,16],[18,-16],[0,-76],[0,76]
     ]:overviewRiver?[
       [0,0],[0,17],[0,-17],[15,0],[-15,0],[0,34],[0,-34],[15,22],[-15,22],
       [15,-22],[-15,-22],[25,38],[-25,38],[25,-38],[-25,-38],[0,60],[0,-60]
@@ -1134,8 +1142,14 @@ let currentCover;
 function updateOverviewPlate(){
   const plate=root.querySelector('.reading-header .plate');
   const overview=state.mode==='story'&&!state.ridge&&state.story==='overview';
-  if(!overview){plate.replaceChildren();return;}
+  if(!overview){
+    if(plate.parentElement.contains(description)) descriptionHome.after(description);
+    plate.replaceChildren();
+    return;
+  }
   if(plate.childElementCount) return;
+  // The question belongs with its heading, before the photograph and map action.
+  plate.before(description);
   const id='yangtze-first-bend';
   const figure=photoFigure(landmarkPhotographs[id],null,null,'lazy');
   const caption=figure.querySelector('figcaption');
@@ -1376,7 +1390,7 @@ function openColumn(key,articleId,sectionId){
 
   columnDirectoryLink.href=columnRoute(topicKey);
   root.querySelector('#ha-column-topic').textContent=topic.title;
-  columnHeading.textContent=article.title;
+  setArticleHeading(columnHeading,article.title);
   root.querySelector('#ha-column-deck').textContent=article.summary;
   const cover=root.querySelector('#ha-column-cover');
   const image=article.image?imageFigure(article.image):
@@ -1582,9 +1596,11 @@ function renderReferencePreview(){
     root.querySelector('.related-places').hidden=!showingPlace||!!placeConnections[state.place];
     renderNearbyLandmarks(showingPlace?state.place:null);
     root.querySelector('.mobile-reading-actions').hidden=!overviewScene();
-    const pointName=groupCloseup()?.label||(showingPlace&&places[state.place][1]==='lake'&&places[state.place][0].split(' · ').at(-1));
-    root.querySelector('#ha-mobile-place-type').textContent=pointName||(state.group?landmarkGroups[state.group].title:
-      showingPlace?landmarkCategoryText(state.place):'全部地标');
+    const railTitle=root.querySelector('#ha-mobile-place-type');
+    const locationName=groupCloseup()?.label||state.preview?.name||
+      (showingPlace&&places[state.place][0])||landmarkGroups[state.group]?.title||'全部地标';
+    railTitle.textContent=locationName.split(' · ').at(-1);
+    railTitle.title=locationName;
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
     positionReadingPanel(0);
     pinHost.replaceChildren();
@@ -1720,7 +1736,8 @@ function renderReferencePreview(){
       if(state.area==='regional'&&!view) values[2]=Math.min(values[2],7.5);
       const carry=continuation&&!view;
       if(carry) values[3]=continuation.yaw;
-      const angle=view?.angle??(carry?clamp(continuation.angle,35,50):defaultViewingAngle());
+      // Keep the incoming bearing. A lower pitch separates the summit from its back slope.
+      const angle=view?.angle??(id==='gongga'?31:carry?clamp(continuation.angle,35,50):defaultViewingAngle());
       // Begin fetching the chosen area before zoom crosses the detail threshold.
       // A direct overview/search entry has no previous landmark.
       if(state.area.startsWith('close-')) terrainLayerReady(state.area);
@@ -1982,6 +1999,10 @@ function renderReferencePreview(){
     setReadout('#ha-map-credit',model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':imageryCredit+'　 '+elevationCredit);
     setReadout('#ha-reading-credit',root.querySelector('#ha-map-credit').textContent);
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
+    // Only identify the image actually in view. A late tile or a regional
+    // fallback must not inherit the preceding close-up's date or resolution.
+    setReadout('#ha-image-scale',!model&&coreDate&&opticalScale&&canvas.dataset.mode==='webgl'
+      ?coreDate+' · 影像约 '+opticalScale+' 米':'');
     const wantsPhoto=!model;
     const opticalLabel=opticalScale?' · 影像约 '+opticalScale+' 米':wantsPhoto&&canvas.dataset.mode==='webgl'?' · 正在准备影像':'';
     setReadout('#ha-grid',model?(detail===region?'主区网格约 2.2 公里':terrainSourceText(detail))+(canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):' · 2D 坡影'):terrainSourceText(core||detail)+(canvas.dataset.mode==='relief'?' · 2D 坡影':'')+opticalLabel);

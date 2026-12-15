@@ -128,7 +128,7 @@ async function checkGroup(page, group, member, place, full = false) {
     assert.ok((await page.evaluate(()=>history.state.atlas.camera.angle))<=32,'A viewpoint should open facing the mountain');
   }else if(place==='five-flower-lake'){
     const pose=await page.evaluate(()=>history.state.atlas.camera);
-    assert.ok(pose.angle===45&&pose.zoom===320&&yawDistance(pose.yaw,0)<.001,'Five Flower Lake should open along the valley');
+    assert.ok(pose.angle===50&&pose.zoom===520&&yawDistance(pose.yaw,0)<.001,'Five Flower Lake should open along the valley');
   }else{
     assert.ok(yawDistance((await page.evaluate(()=>history.state.atlas.camera)).yaw,origin.yaw)<.001,group+' spun on entry');
   }
@@ -305,6 +305,15 @@ async function checkExpandedGongga(page) {
   await result.click({timeout});
   await expectRoute(page,'gongga','zhongshan');
   await expectSelected(page,'zhongshan');
+
+  // A direct peak link has no incoming bearing. Show the western face and
+  // retain the finest tile, even with the wider frame around the summit.
+  await openRoute(page,'#place=gongga');
+  await page.waitForSelector('#ha-scene > canvas[data-core=core-gongga]',{timeout});
+  const peak=await page.evaluate(()=>history.state.atlas.camera);
+  assert.ok(Math.abs(Math.sin(peak.yaw)+1)<.000001);
+  assert.equal(peak.zoom,144);
+  assert.equal(peak.angle,31);
 }
 
 async function checkExpandedYading(page) {
