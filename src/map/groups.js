@@ -74,7 +74,11 @@ groupOverlay.setAttribute('aria-label','聚落地标');
 const groupSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');
 groupSVG.setAttribute('aria-hidden','true');
 const groupLine=document.createElementNS('http://www.w3.org/2000/svg','line');
-groupSVG.append(groupLine);
+const markerLeaders=document.createElementNS(groupSVG.namespaceURI,'path');
+const markerDots=document.createElementNS(groupSVG.namespaceURI,'path');
+markerDots.setAttribute('stroke-linecap','round');
+markerDots.setAttribute('stroke-width','4');
+groupSVG.append(groupLine,markerLeaders,markerDots);
 groupOverlay.append(groupSVG);
 const groupSightDistance=sightDistanceBadge(groupOverlay);
 scene.append(groupOverlay);
@@ -394,6 +398,24 @@ function renderGroupReading(){
   action.hidden=!member||state.groupDetail;
   action.textContent=groupDetailText(member);
 }
+function groupMarkerSlots(x,y,w,h,spread){
+  if(!spread) return [
+    [x-w/2,y-h-7],[x-w/2,y+6],[x-w-8,y-h/2],[x+8,y-h/2],
+    [x-w/2,y-2*h-12],[x-w/2,y+h+12],[x-w-8,y-h-7],[x+8,y+6]
+  ];
+  // Try the flanks before a second row on the same axis. In a narrow
+  // viewport keep the leaders short, preserving the valley between them.
+  const sides=[[x-w-16,y-h/2],[x+16,y-h/2]];
+  const corners=(dx,dy)=>[[x-w-dx,y+dy],[x+dx,y+dy],[x-w-dx,y-h-dy],[x+dx,y-h-dy]];
+  const compact=compactSection.matches;
+  const nearby=corners(16,8);
+  return [
+    [x-w/2,y-h-9],[x-w/2,y+9],
+    ...(compact?sides:nearby),...(compact?nearby:sides),
+    ...corners(16,compact?20:24),...corners(compact?36:48,8),
+    [x-w/2,y-2*h-12],[x-w/2,y+h+12]
+  ];
+}
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
   groupOverlay.hidden=!group||!projected||Boolean(groupCloseup());
@@ -404,6 +426,17 @@ function drawGroupMarkers(projected){
   const anchor=active?.target&&positions.get(active.id);
   const subject=active?.target&&positions.get(active.target);
   const visible=point=>point&&point[0]>6&&point[0]<width-6&&point[1]>6&&point[1]<height-6;
+  // In a crowded valley, leave the ground points visible between the names.
+  // A focused landmark or a viewpoint retains its existing sightline layout.
+  const spread=!active&&group.members.some(item=>item.overviewPriority);
+  let leaders='',dots='';
+  if(spread){
+    for(const p of positions.values()){
+      if(!visible(p)) continue;
+      const [x,y]=p;
+      occupied.push({left:x-4,right:x+4,top:y-4,bottom:y+4});
+    }
+  }
   const priority=item=>item.id===active?.id?3:item.id===active?.target?2:!active&&item.overviewPriority?1:0;
   const ordered=[...group.members].sort((a,b)=>priority(b)-priority(a));
   let sightPending=true;
@@ -417,10 +450,7 @@ function drawGroupMarkers(projected){
     marker.title=focused&&state.groupDetail?item.label:item.label+'：'+groupDetailText(item);
     if(marker.hidden) continue;
     const [x,y]=point,w=marker.offsetWidth,h=marker.offsetHeight;
-    const boxes=[
-      [x-w/2,y-h-7],[x-w/2,y+6],[x-w-8,y-h/2],[x+8,y-h/2],
-      [x-w/2,y-2*h-12],[x-w/2,y+h+12],[x-w-8,y-h-7],[x+8,y+6]
-    ].map(([left,top])=>{
+    const boxes=groupMarkerSlots(x,y,w,h,spread).map(([left,top])=>{
       left=clamp(left,4,Math.max(4,width-w-4));
       top=clamp(top,4,Math.max(4,height-h-4));
       return {left,top,right:left+w,bottom:top+h};
@@ -430,7 +460,14 @@ function drawGroupMarkers(projected){
     if(box){
       occupied.push(box);
       marker.style.transform='translate('+box.left+'px,'+box.top+'px)';
+      if(spread){
+        const start='M'+x+' '+y;
+        leaders+=start+'L'+clamp(x,box.left+3,box.right-3)+' '+clamp(y,box.top+3,box.bottom-3);
+        dots+=start+'h.01';
+      }
     }
   }
   if(sightPending) sight();
+  markerLeaders.setAttribute('d',leaders);
+  markerDots.setAttribute('d',dots);
 }

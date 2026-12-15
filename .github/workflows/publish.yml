@@ -75,6 +75,7 @@ jobs:
         run: |
           (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
           unzip -tq dist/hengduan-atlas.zip
+          python scripts/check-release.py --archive dist/hengduan-atlas.zip
       - name: Store the Drop mirror bundle
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
@@ -100,7 +101,8 @@ jobs:
           - group-motion-mobile-1
           - group-motion-mobile-2
           - group-motion-mobile-3
-          - groups-desktop
+          - groups-desktop-links
+          - groups-desktop-details
           - terrain
           - navigation-desktop
           - navigation-reference
@@ -108,6 +110,7 @@ jobs:
           - groups-mobile
           - content
           - layout
+          - basin-framing
           - scenic-desktop
           - extents
           - saddles
@@ -159,6 +162,19 @@ jobs:
           trap 'kill "$server_pid" "$sample_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
           bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 | tee "$logs/browser.log"
+      - name: Report individual browser checks
+        if: always()
+        env:
+          SUITE: ${{ matrix.suite }}
+          RESULT: ${{ job.status }}
+        run: |
+          log="$RUNNER_TEMP/atlas-browser-logs/browser.log"
+          printf '### %s · %s\n\n' "$SUITE" "$RESULT" >> "$GITHUB_STEP_SUMMARY"
+          if test -f "$log"; then
+            awk '/^== [^ ]+ ==$/{active=$2}
+                 /^Completed [^ ]+ in [0-9]+s$/{print "- " $2 " · " $4;active=""}
+                 END{if(active!="") print "- Incomplete · " active}' "$log" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Keep browser failure logs
         if: failure()
         uses: actions/upload-artifact@v4

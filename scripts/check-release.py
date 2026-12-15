@@ -1,0 +1,66 @@
+"""Check the exact public atlas package and probe matching files on one or more hosts."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+import re
+from urllib.parse import urljoin
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+
+
+def release(root):
+    # Ignore old hashed files left by incremental local builds. Only follow the
+    # runtime and image references in this specific version of the atlas.
+    entry = (root / 'index.html').read_bytes()
+    runtime, = re.findall(rb'<script defer src="(tiles/atlas-[a-f0-9]{12}\.js)"', entry)
+    runtime = runtime.decode()
+    assets = {name.decode() for name in re.findall(
+        rb'"(tiles/[a-z0-9-]+-[a-f0-9]{12}\.(?:json|webp))"', (root / runtime).read_bytes())}
+    names = {'index.html', runtime, *assets}
+    digests = {name: sha256((root / name).read_bytes()).hexdigest() for name in sorted(names)}
+    for name in names - {'index.html'}:
+        if not digests[name].startswith(Path(name).stem.rsplit('-', 1)[1]):
+            raise ValueError(f'Hash mismatch in local build: {name}')
+    sample = ['index.html', runtime]
+    for prefix in ['core-yala', 'close-jiuzhai', 'photo-five-flower-lake']:
+        path, = [name for name in assets if re.fullmatch(f'tiles/{prefix}-[a-f0-9]{{12}}[.](json|webp)', name)]
+        sample.append(path)
+    return digests, sample
+
+
+def check_archive(path, digests):
+    with ZipFile(path) as archive:
+        names = [info.filename for info in archive.infolist() if not info.is_dir()]
+        if sorted(names) != sorted(digests):
+            raise ValueError(f'Unexpected, missing or duplicate files: {set(names) ^ digests.keys()}')
+        for name in names:
+            if sha256(archive.read(name)).hexdigest() != digests[name]:
+                raise ValueError(f'Package differs from build: {name}')
+        print(f'Archive matches all {len(names)} files.')
+
+
+def check_host(base, digests, sample):
+    for name in sample:
+        url = urljoin(base.rstrip('/') + '/', '' if name == 'index.html' else name)
+        request = Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'Hengduan-Atlas-Release'})
+        with urlopen(request, timeout=30) as response:
+            digest = sha256(response.read()).hexdigest()
+        if digest != digests[name]:
+            raise ValueError(f'Published file differs from build: {url} ({digest[:12]})')
+        print(base, name, digest[:12], flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--web', type=Path, default=Path('dist/web'))
+    parser.add_argument('--archive', type=Path)
+    parser.add_argument('sites', nargs='*')
+    args = parser.parse_args()
+    if not args.archive and not args.sites:
+        parser.error('Specify a ZIP archive or at least one site URL')
+    digests, sample = release(args.web)
+    if args.archive:
+        check_archive(args.archive, digests)
+    for site in args.sites:
+        check_host(site, digests, sample)

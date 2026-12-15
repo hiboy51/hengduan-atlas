@@ -223,6 +223,9 @@ const sceneForPlace={
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
+  // Keep the near river bend in frame, or the settlement and both valley walls.
+  tiger:225,shuangqiao:216,balagezong:257,salt:255,
+  naba:265,dugong:250,fugong:245,
   'luding-bridge':310,'dege-press':305,songzanlin:260,
   nuorilang:300,baishuitai:280,huanglong:242,moshi:255,jiaju:246,zhonglu:246
 };
@@ -273,11 +276,18 @@ function amountText(story,amount,selectedRiver,areaId){
   let vertical=overviewVertical;
   // Frame lakes by basin size. Adjacent Rize lakes share the same valley axis.
   const rizeFraming={zoom:520,maxZoom:620,angle:50,yaw:0,valley:'rize'};
+  const shuzhengFraming={zoom:420,maxZoom:520,angle:54,valley:'shuzheng'};
+  const yadingLakes={zoom:435,maxZoom:540,angle:54,valley:'yading'};
   const lakeFraming={
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
-    milk:{zoom:315,angle:51},'yading-five-color':{zoom:315,angle:51},
-    pearl:{zoom:290,angle:50},lugu:{zoom:144,angle:54},
-    'long-lake':{zoom:165,angle:49},shudu:{zoom:216},bitahai:{zoom:235}
+    'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
+    'jiuzhai-shuzheng':shuzhengFraming,'jiuzhai-rhinoceros':shuzhengFraming,
+    // Compare the small pool with the north end of Long Lake along the same axis.
+    'long-lake':{zoom:165,angle:49,valley:'zechawa'},
+    'jiuzhai-five-color':{zoom:595,maxZoom:670,angle:56,valley:'zechawa'},
+    milk:yadingLakes,'yading-five-color':yadingLakes,
+    pearl:{zoom:510,maxZoom:610,angle:56},yulongcuo:{zoom:222,angle:49},
+    lugu:{zoom:144,angle:54},shudu:{zoom:216},bitahai:{zoom:198,angle:50}
   };
   function lakePose(id,point,zoom,from){
     const preset=lakeFraming[id];

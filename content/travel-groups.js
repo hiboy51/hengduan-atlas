@@ -781,6 +781,7 @@ const travelGroups = {
       },
       {
         "id": "jiuzhai-panda",
+        "overviewPriority": true,
         "label": "熊猫海",
         "kind": "lake",
         "section": "日则沟",

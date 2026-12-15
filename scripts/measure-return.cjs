@@ -1,9 +1,23 @@
 // Local streaming build only. Never add timing probes to the shipped atlas.
 const {chromium}=require('playwright');
-const base=process.argv[2]||'http://127.0.0.1:8875/web/';
+const base=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||'http://127.0.0.1:8875/web/';
+// Keep the normal return tour unchanged. Pass --yala to compare the first
+// flight and a repeat with the same renderer, camera and resident textures.
+const repeatYala=process.argv.includes('--yala');
 async function measure(browser,width){
  const page=await browser.newPage({viewport:{width,height:width===390?844:900},isMobile:width===390,hasTouch:width===390});
  try{
+  if(repeatYala)await page.addInitScript(()=>{
+   const gl=WebGL2RenderingContext.prototype,read=gl.getParameter;
+   window.filterChecks=[];
+   gl.getParameter=function(key){
+    if(key!==0x84ff)return read.call(this,key); // MAX_TEXTURE_MAX_ANISOTROPY_EXT
+    const start=performance.now(),value=read.call(this,key);
+    filterChecks.push({phase:performance.getEntriesByName('atlas-map-interactive').length?'flight':'startup',
+      ms:Math.round((performance.now()-start)*10)/10,value});
+    return value;
+   };
+  });
   await page.route('**/tiles/atlas-*.js',async route=>{
    const response=await route.fetch();
    const body=(await response.text()).replace('function prepareGroupFlight(){',
@@ -30,6 +44,17 @@ async function measure(browser,width){
   await page.evaluate(()=>location.hash='place=yala');
   await settle('#place=yala');
   await end('yala');
+  if(repeatYala){
+   await page.evaluate(()=>history.back());
+   await page.waitForFunction(()=>history.state?.atlas?.route==='#story=overview'&&!readFlight().moving&&
+    document.querySelector('#ha-scene>canvas').dataset.modelBlend==='1.000',null,{timeout:60000});
+   await begin();
+   await page.evaluate(()=>location.hash='place=yala');
+   await settle('#place=yala');
+   await end('yala-repeat');
+   console.log(width,'anisotropy',await page.evaluate(()=>filterChecks));
+   return;
+  }
   for(const [group,id] of [['gongga','yaha'],['meili','feilai']]){
    const route='#group='+group;
    await page.evaluate(h=>location.hash=h,route);

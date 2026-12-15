@@ -225,6 +225,9 @@ function createRenderer(canvas){
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
   if(!context) return null;
   const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  // Three queries this limit lazily. Query it before the first terrain draw
+  // so the first satellite image need not wait for already queued GL work.
+  const opticalAnisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   renderer.setClearColor(0x000000,0);
   const graph=new T.Scene();
   const ground=new T.Group(),vectors=new T.Group();
@@ -250,7 +253,7 @@ function createRenderer(canvas){
   orbit.zoomToCursor=true;
   orbit.screenSpacePanning=false;
   orbit.listenToKeyEvents(canvas);
-  const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,
+  const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,opticalAnisotropy,
     terrain:new Map(),images:new Map(),overlayKey:null,scale:1240,size:[],projection:null,detail:region,controlTime:0};
   orbit.addEventListener('start',()=>{
     if(mapView.hidden) return;
@@ -532,7 +535,7 @@ function getOptical(view,area){
       const texture=new T.Texture(image);
       texture.flipY=false;
       texture.minFilter=T.LinearMipmapLinearFilter;
-      texture.anisotropy=Math.min(8,view.renderer.capabilities.getMaxAnisotropy());
+      texture.anisotropy=view.opticalAnisotropy;
       texture.needsUpdate=true;
       try{
         view.renderer.initTexture(texture);

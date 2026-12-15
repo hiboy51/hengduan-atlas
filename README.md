@@ -1,6 +1,6 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 95 处地标，分布在 46 个近景地形区。专题专栏收录 8 个主题、16 篇文章。
+可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 98 处地标，分布在 49 个近景地形区。专题专栏收录 8 个主题、17 篇文章。
 
 ## 运行
 
@@ -22,18 +22,22 @@ python3 scripts/check.py
 只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。直接打开 `dist/index.html` 也可以浏览离线版，无需启动服务。
 
 - 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
-- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check paper-labels map-labels` 复查按需版的纸签命中、河流选中、静态地名和连续缩放。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
+- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check map-labels basin-framing` 复查按需版的纸签命中、河流选中、静态地名、连续缩放、聚落双湖和沿沟取景。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
 - 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录雅拉与聚落往返、模拟慢网首屏和法螺观景台镜头。卫星近景分开记录图层选中时间与画面完成切换的时间。
 - 运行 `node design/v019/compare.cjs` 可将本轮离线图集与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
 - 构建后运行 `python3 design/v019/labels.py` 生成[地名交互试样](dist/labels/index.html)。同目录的 `atlas.html` 随页面一起保留。用 `node design/v019/labels-check.cjs` 检查离线试样。按需版先运行 `python3 scripts/build.py --streaming`，再运行 `python3 design/v019/labels.py --web dist/web`。用同一个检查脚本附上本机服务的 `/labels/` 完整地址即可复测。
+
+[0.20 取景记录](docs/framing-020.md) · [首次飞入与影像复核](docs/render-020.md)
 
 ## 正式发布
 
 推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景、地图过渡和持续缩放时的标签。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
 
-浏览器检查当前分成 24 组。导航按手机、桌面、辅助检查与探索拆分，聚落动效按成员切分为桌面 5 份、手机 3 份，范围与鞍部的短检查分别合并。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
+浏览器检查当前分成 26 组。导航按手机、桌面、辅助检查与探索拆分，聚落动效按成员切分为桌面 5 份、手机 3 份，范围与鞍部的短检查分别合并。桌面聚落分开验证地图直达和详情返回，湖泊与谷地取景独立检查。每组摘要列出各检查耗时和中断点。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
 
-花生壳 Drop 使用同一次构建的 ZIP。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
+花生壳 Drop 使用同一次构建的 ZIP。构建时对照首页引用的地图程序和图片逐一检查包内文件。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
+
+发布后可用 `python3 scripts/check-release.py --web dist/web --archive <同一次构建的站点 ZIP> <Pages 地址> <花生壳地址>` 检查压缩包和两站。先逐文件校验站点包，再从两个公开入口分别比对首页、地图程序、雅拉高清核心区、九寨沟卫星图和五花海实拍。若自动同步因缺少凭据跳过，须在有权管理原站的本机用该 ZIP 更新花生壳后复核。
 
 ## 首屏测量
 
@@ -107,7 +111,7 @@ python3 scripts/build_landmark_elevations.py
 
 ## 高清核心区
 
-95 处地标均可在左下角定位小图上查看全局位置并飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
+98 处地标均可定位到全图，再飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
 
 如需重制三处核心区，安装 Pillow、NumPy 和 Rasterio，再运行 `python3 scripts/build_detail_tiles.py --cache /path/to/tile-cache`。其余地标用 `python3 scripts/extend_detail_tiles.py --cache /path/to/tile-cache` 生成。两个命令下载公开源数据，离线 HTML 构建直接使用仓库内素材。
 

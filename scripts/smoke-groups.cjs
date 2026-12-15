@@ -7,7 +7,8 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
 const coldNavigationTimeout = 60000;
 const device = process.argv[3] || 'all';
-const markerOnly = process.argv[4] === 'marker';
+const section = process.argv[4] || 'all';
+assert.ok(['all', 'links', 'details', 'marker'].includes(section), 'Unknown group test section');
 assert.ok(['all', 'mobile', 'desktop'].includes(device), 'Expected all, mobile or desktop');
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
@@ -697,10 +698,13 @@ async function main() {
     if (device !== 'mobile') viewports.push({width: 1378, height: 950});
     for (const viewport of viewports) {
       const mobile = viewport.width < 760;
-      if (!markerOnly) {
+      if (section === 'all' || section === 'links') {
         for (const [id, [member, place]] of Object.entries(linkedMembers)) {
           await withPage(browser, viewport, 'group ' + id, page => checkGroup(page, id, member, place, mobile && id === 'yala'));
         }
+      }
+      if (section === 'links') continue;
+      if (section !== 'marker') {
         await checkCompass(browser, viewport);
         for (const check of [checkPeakReading, checkGroupSearch, checkDirectoryRowLayout,
           checkSingleDirectorySearch, checkExpandedGongga, checkExpandedYading, checkSiguniangValleys,
@@ -709,12 +713,12 @@ async function main() {
         }
       }
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
-      await checkMarkerReturn(browser, markerViewport, markerOnly && mobile);
+      await checkMarkerReturn(browser, markerViewport, section === 'marker' && mobile);
       console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
       await checkFreshMarkerLink(browser, markerViewport);
       console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
     }
-    if (!markerOnly && device !== 'mobile') await checkFlatCompass(browser);
+    if ((section === 'all' || section === 'details') && device !== 'mobile') await checkFlatCompass(browser);
   } finally {
     await browser.close();
   }

@@ -6,11 +6,13 @@ base=${2:-http://127.0.0.1:8765/web/}
 cd "$(dirname "$0")/.."
 
 run() {
-  printf '\n== %s ==\n' "$1"
-  local name=$1 started=$SECONDS
+  local name=$1 started=$SECONDS label=$1
   shift
+  local arg
+  for arg in "$@"; do label="$label-$arg"; done
+  printf '\n== %s ==\n' "$label"
   node "scripts/smoke-$name.cjs" "$base" "$@"
-  printf 'Completed %s in %ss\n' "$name" "$((SECONDS-started))"
+  printf 'Completed %s in %ss\n' "$label" "$((SECONDS-started))"
 }
 
 case "$suite" in
@@ -26,6 +28,7 @@ case "$suite" in
   group-motion-*) run group-motion "${suite#group-motion-}/4" ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
+  groups-desktop-links|groups-desktop-details) run groups desktop "${suite##*-}" ;;
   groups-mobile-slow-return) run groups mobile marker ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
@@ -33,7 +36,8 @@ case "$suite" in
     run lake-entry
     run map-transitions
     ;;
-  map-labels) run map-labels ;;
+  map-labels) run map-labels; run paper-labels; run dense-groups ;;
+  basin-framing) run basin-framing ;;
   paper-labels) run paper-labels ;;
   extents) for size in desktop mobile short flat; do run map-framing "extent-$size"; done ;;
   extent-*) run map-framing "$suite" ;;
