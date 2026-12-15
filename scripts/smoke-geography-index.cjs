@@ -34,19 +34,36 @@ async function checkRangeFlight(browser,width,height){
         const values=measure();
         if(!canvas.isConnected||values.some((n,i)=>n!==initial[i]))travel.changes.push(values);
         const z=Number(canvas.dataset.cameraZoom);
-        if(travel.zooms.at(-1)!==z)travel.zooms.push(z);
+        if(travel.zooms.at(-1)!==z){
+          travel.zooms.push(z);
+          travel.lastChange=performance.now();
+        }
         requestAnimationFrame(sample);
       }
       sample();
       return travel.zooms[0];
     });
     const settle=async hash=>{
-      await page.waitForFunction(hash=>{
+      // A software renderer can take over 20 seconds to produce the required
+      // intermediate zooms. Fail a missed click or a motionless map separately.
+      await page.waitForURL(url=>url.hash===hash,{timeout,waitUntil:'commit'});
+      const startTime=await page.evaluate(()=>performance.now());
+      await page.waitForFunction(({hash,startTime,idle})=>{
         const snapshot=history.state?.atlas;
-        return snapshot?.route===hash&&travel.zooms.at(-1)===Number(snapshot.camera.zoom.toFixed(3));
-      },hash,{timeout});
-      return page.evaluate(async()=>{
+        if(location.hash===hash&&snapshot?.route===hash&&travel.zooms.length>1&&
+          travel.zooms.at(-1)===Number(snapshot.camera.zoom.toFixed(3)))return true;
+        if(performance.now()-Math.max(startTime,travel.lastChange)>idle){
+          throw new Error('No camera progress for '+hash+': '+JSON.stringify({
+            route:snapshot?.route,target:snapshot?.camera?.zoom,zooms:travel.zooms
+          }));
+        }
+        return false;
+      },{hash,startTime,idle:timeout},{polling:150,timeout:60000});
+      await page.waitForFunction(async()=>{
         for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);
+        return true;
+      },null,{timeout});
+      return page.evaluate(()=>{
         const zooms=travel.zooms;
         travel.zooms=[zooms.at(-1)];
         return zooms;
