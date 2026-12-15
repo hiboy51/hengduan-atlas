@@ -6,7 +6,7 @@ exploreDialog.setAttribute('aria-labelledby','explore-heading');
 exploreDialog.innerHTML=`
   <header><h2 id="explore-heading">探索山河</h2><button type="button" data-dismiss>关闭 ×</button></header>
   <form role="search">
-    <input type="search" maxlength="100" aria-label="搜索地标" placeholder="地名、拼音或首字母" autocomplete="off">
+    <input type="search" maxlength="100" aria-label="搜索地标" enterkeyhint="search" placeholder="地名、拼音或首字母" autocomplete="off">
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
@@ -141,19 +141,28 @@ function renderExplore(){
     status.textContent='按类别浏览';
     return;
   }
+  // Prefer contiguous spellings (including spaced pinyin). Otherwise allow
+  // separate location and feature terms, such as “九寨沟 湖泊”.
+  const words=exploreInput.value.trim().split(/\s+/).map(atlasSearchText).filter(Boolean);
   const hits=[];
+  let otherHits=0;
   for(const entry of exploreEntries){
-    if(exploreKind!=='all'&&!entry.kinds.includes(exploreKind)) continue;
-    const rank=query?atlasSearchRank(entry.name,entry.terms,query):0;
-    if(Number.isFinite(rank)) hits.push({entry,rank});
+    let rank=query?atlasSearchRank(entry.name,entry.terms,query):0;
+    if(!Number.isFinite(rank)&&words.length>1){
+      const terms=[...entry.terms,...entry.kinds.map(kind=>exploreLabels[kind])];
+      if(words.every(word=>Number.isFinite(atlasSearchRank(entry.name,terms,word))))rank=6;
+    }
+    if(!Number.isFinite(rank))continue;
+    if(exploreKind!=='all'&&!entry.kinds.includes(exploreKind)){otherHits++;continue;}
+    hits.push({entry,rank});
   }
   if(query) hits.sort((a,b)=>a.rank-b.rank);
   status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
   if(!hits.length){
-    if(query&&exploreKind!=='all'){
+    if(query&&otherHits){
       const retry=document.createElement('button');
       retry.type='button';
-      retry.textContent='在全部分类中搜索「'+exploreInput.value+'」';
+      retry.textContent='在全部分类中搜索「'+exploreInput.value+'」 · '+otherHits+' 条';
       retry.addEventListener('click',()=>exploreTypes.querySelector('[data-kind=all]').click());
       exploreList.append(retry);
     }else exploreList.textContent='试试地名、别名或拼音首字母。';
@@ -175,6 +184,13 @@ for(const [kind,label] of Object.entries(exploreLabels)){
   const button=document.createElement('button');
   button.type='button';
   button.dataset.kind=kind;
+  if(kind!=='all'){
+    const count=document.createElement('small');
+    count.className='category-size';
+    count.textContent=exploreEntries.filter(entry=>entry.kinds.includes(kind)).length+' 项';
+    count.setAttribute('aria-hidden','true');
+    button.append(count);
+  }
   const photo=landmarkPhotographs[exploreCovers[kind]];
   if(photo){
     const image=document.createElement('img');
@@ -213,6 +229,14 @@ exploreTrigger.addEventListener('click',event=>{
   event.stopImmediatePropagation();
   openExplore();
 },true);
+exploreDialog.addEventListener('keydown',event=>{
+  if(composing||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
+  const row=event.target.closest('[data-destination]');
+  const next=event.key==='ArrowDown'?(row?row.nextElementSibling:
+    event.target===exploreInput&&exploreList.querySelector('[data-destination]')):
+    event.key==='ArrowUp'&&row&&(row.previousElementSibling||exploreInput);
+  if(next){event.preventDefault();next.focus();}
+});
 exploreInput.addEventListener('compositionstart',()=>{composing=true;});
 exploreInput.addEventListener('compositionend',()=>{
   composing=false;

@@ -1,5 +1,5 @@
 // Exercise marker handlers with animation enabled, including markers hidden by label collisions.
-// Run locally against a streaming build. Optional third argument selects a group or a CI shard, e.g. 1/4.
+// Run locally against a streaming build. Optional third argument selects a group or a CI shard, e.g. 1/4. Fourth argument optionally selects mobile or desktop.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8875/web/';
@@ -13,7 +13,8 @@ async function walk(browser,width){
     const response=await route.fetch();
     const source=await response.text();
     const body=source.replace('function prepareGroupFlight(){',`
-      window.motionProbe=()=>({groups:Object.keys(landmarkGroups),members:selectedGroup()?.members,
+      window.motionCases=()=>Object.entries(landmarkGroups).flatMap(([id,g])=>g.members.map(m=>[id,m.id]));
+      window.motionProbe=()=>({members:selectedGroup()?.members,
         area:state.area,pose:{...camera},moving:!!flight,smooth:flight?.localApproach,
         duration:flight?.duration,focus:rendererCache.get(canvas)?.orbit.target.y});
       function prepareGroupFlight(){`);
@@ -22,16 +23,28 @@ async function walk(browser,width){
   try{
     await page.goto(new URL('#group=gongga',base).href);
     await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
-    const all=await page.evaluate(()=>motionProbe().groups);
+    const cases=await page.evaluate(()=>motionCases());
     const filter=process.argv[3],shard=filter?.match(/^([1-9]\d*)\/([1-9]\d*)$/);
-    const groups=all.filter((id,i)=>shard?i%Number(shard[2])===Number(shard[1])-1:!filter||filter===id);
-    assert.ok(groups.length,'Unknown group or empty shard '+filter);
-    for(const group of groups){
+    // Split the ordered member list, not group names. Every case returns to
+    // the same group overview, so a shard can start partway through a group.
+    let selected=cases.filter(([id])=>!filter||filter===id);
+    if(shard){
+      const index=Number(shard[1]),count=Number(shard[2]);
+      const boundary=n=>Math.floor(cases.length*n/count);
+      selected=cases.slice(boundary(index-1),boundary(index));
+    }
+    assert.ok(selected.length,'Unknown group or empty shard '+filter);
+    console.log(width,selected.length,'of',cases.length,'member flights');
+    let completed=0;
+    for(const group of new Set(selected.map(([id])=>id))){
+      const ids=new Set(selected.filter(([id])=>id===group).map(([,member])=>member));
       await page.evaluate(id=>{location.hash='group='+id},group);
       await page.waitForFunction(id=>history.state?.atlas?.route==='#group='+id&&!motionProbe().moving&&
         document.querySelector('#ha-scene canvas').dataset.imagery===motionProbe().area,group);
       const {members}=await page.evaluate(()=>motionProbe());
       for(const member of members){
+        if(!ids.has(member.id))continue;
+        completed++;
         const label=width+' '+group+'/'+member.id;
         const result=await page.evaluate(async id=>{
           const before=motionProbe().pose,depth=history.state.atlas.depth;
@@ -75,11 +88,13 @@ async function walk(browser,width){
         console.log(label,'passed',result.height.length,'frames');
       }
     }
+    assert.equal(completed,selected.length);
     assert.deepEqual(errors,[]);
   }finally{await page.close()}
 }
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  try{for(const width of [390,1378])await walk(browser,width)}
+  const widths={mobile:[390],desktop:[1378],both:[390,1378]};
+  try{for(const width of widths[process.argv[4]||"both"])await walk(browser,width)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

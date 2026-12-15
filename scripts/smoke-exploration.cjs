@@ -19,7 +19,20 @@ async function check(browser,width){
     await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await open();
+    assert.equal(await dialog.locator('.category-size:visible').count(),6);
+    await input.fill('maoxian');
+    await dialog.locator('[data-destination=diexi]').waitFor();
+    await input.fill('九寨沟 湖泊');
+    assert.equal(await dialog.locator('[data-destination=diexi]').count(),0);
+    await dialog.locator(lake).waitFor();
+    await input.press('ArrowDown');
+    assert.ok(await dialog.locator('[data-destination]:focus').count());
+    await page.keyboard.press('ArrowUp');
+    assert.ok(await input.evaluate(node=>node===document.activeElement));
+    await input.fill('');
     await click('#atlas-explore [data-kind=lake]');
+    await input.fill('无此地标xyz');
+    assert.equal(await dialog.getByText(/在全部分类中搜索/).count(),0);
     for(const query of ['五花海','wǔ huā hǎi','wuhuahai','WHH']){
       await input.fill(query);
       await dialog.locator(lake).waitFor();

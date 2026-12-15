@@ -436,10 +436,13 @@ async function checkFullGeographyGuide(browser) {
 }
 
 async function smoke() {
+  const suite=process.argv[3]||'all';
+  assert.ok(['all','mobile','desktop','reference'].includes(suite));
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
     for (const viewport of [{width: 390, height: 844}, {width: 1378, height: 950}]) {
       const mobile = viewport.width < 760;
+      if(suite!=='all'&&suite!==(mobile?'mobile':'desktop'))continue;
       const page = await browser.newPage({viewport, hasTouch: mobile, reducedMotion: 'reduce'});
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -450,14 +453,24 @@ async function smoke() {
         assert.ok(await page.locator('#ha-scene .camera-actions > .compass + .map-fullscreen').count());
         await checkDesktopGestures(page);
       }
-      const closeup = page.waitForResponse(response =>
-        new URL(response.url()).pathname.includes('/tiles/close-yala-') && response.ok(), {timeout});
-      await page.goto(new URL('#place=yala', base).href);
-      await closeup;
-      await page.waitForFunction(() => {
-        const map = document.querySelector('#ha-scene > canvas');
-        return map.dataset.mode === 'webgl' && map.dataset.imagery === 'close-yala' && map.clientHeight > 180;
-      }, {}, {timeout});
+      // One bounded deadline covers route dispatch, HTTP and the rendered
+      // tile. Report each milestone, including the stage that timed out.
+      const start=Date.now(), milestones={width:viewport.width};
+      const remaining=()=>Math.max(1,40000-(Date.now()-start));
+      try {
+        await Promise.all([
+          page.waitForResponse(response =>
+            new URL(response.url()).pathname.includes('/tiles/close-yala-') && response.ok(),
+            {timeout:remaining()}).then(()=>{milestones.responseMs=Date.now()-start;}),
+          page.goto(new URL('#place=yala',base).href,{timeout:remaining()})
+            .then(()=>{milestones.routeMs=Date.now()-start;})
+        ]);
+        await page.waitForFunction(() => {
+          const map = document.querySelector('#ha-scene > canvas');
+          return map.dataset.mode === 'webgl' && map.dataset.imagery === 'close-yala' && map.clientHeight > 180;
+        }, {}, {timeout:remaining()});
+        milestones.visibleMs=Date.now()-start;
+      }finally{console.log('Yala closeup',JSON.stringify(milestones));}
       if (mobile) {
         await page.locator('[data-mobile-view=reading]').click();
         await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
@@ -502,6 +515,7 @@ async function smoke() {
       console.log(`Verified atlas navigation, fullscreen and satellite imagery at ${viewport.width} × ${viewport.height}.`);
       await page.close();
     }
+    if(suite==='desktop'||suite==='mobile')return;
     await checkLargeMobileText(browser);
     await checkStartup(browser);
     await checkViewpointScenes(browser);

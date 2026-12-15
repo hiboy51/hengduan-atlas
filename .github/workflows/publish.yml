@@ -92,27 +92,30 @@ jobs:
       fail-fast: false
       matrix:
         suite:
-          - navigation
-          - group-motion-1
-          - group-motion-2
-          - group-motion-3
-          - group-motion-4
-          - groups-mobile
+          - group-motion-desktop-1
+          - group-motion-desktop-2
+          - group-motion-desktop-3
+          - group-motion-desktop-4
+          - group-motion-desktop-5
+          - group-motion-mobile-1
+          - group-motion-mobile-2
+          - group-motion-mobile-3
           - groups-desktop
-          - groups-mobile-slow-return
           - terrain
-          - map-labels
-          - extent-desktop
-          - extent-mobile
-          - extent-short
-          - extent-flat
-          - scenic-desktop
-          - scenic-mobile
-          - satellite-seams
-          - layout
+          - navigation-desktop
+          - navigation-reference
+          - navigation-mobile
+          - groups-mobile
           - content
-          - saddles-mobile
-          - saddles-desktop
+          - layout
+          - scenic-desktop
+          - extents
+          - saddles
+          - exploration
+          - map-labels
+          - satellite-seams
+          - groups-mobile-slow-return
+          - scenic-mobile
     steps:
       - uses: actions/checkout@v6
         with:

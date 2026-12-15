@@ -7,9 +7,10 @@ cd "$(dirname "$0")/.."
 
 run() {
   printf '\n== %s ==\n' "$1"
-  local name=$1
+  local name=$1 started=$SECONDS
   shift
   node "scripts/smoke-$name.cjs" "$base" "$@"
+  printf 'Completed %s in %ss\n' "$name" "$((SECONDS-started))"
 }
 
 case "$suite" in
@@ -18,6 +19,10 @@ case "$suite" in
     run exploration
     run web
     ;;
+  navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
+  exploration) node scripts/check-pinyin.cjs; run exploration ;;
+  group-motion-mobile-*) run group-motion "${suite##*-}/3" mobile ;;
+  group-motion-desktop-*) run group-motion "${suite##*-}/5" desktop ;;
   group-motion-*) run group-motion "${suite#group-motion-}/4" ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
@@ -28,6 +33,7 @@ case "$suite" in
     run map-transitions
     ;;
   map-labels) run map-labels ;;
+  extents) for size in desktop mobile short flat; do run map-framing "extent-$size"; done ;;
   extent-*) run map-framing "$suite" ;;
   scenic-desktop)
     node scripts/check-sightline.cjs
@@ -36,6 +42,7 @@ case "$suite" in
     ;;
   scenic-*) run map-framing "$suite" ;;
   satellite-seams) run satellite-seams ;;
+  saddles) run saddles mobile; run saddles desktop ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
   layout)

@@ -1670,6 +1670,9 @@ function renderReferencePreview(){
       const carry=continuation&&!view;
       if(carry) values[3]=continuation.yaw;
       const angle=view?.angle??(carry?clamp(continuation.angle,35,50):defaultViewingAngle());
+      // Begin fetching the chosen area before zoom crosses the detail threshold.
+      // A direct overview/search entry has no previous landmark.
+      if(state.area.startsWith('close-')) terrainLayerReady(state.area);
       const change=previous&&previous!==id;
       const distance=change?landmarkDistance(previous,id):0;
       if(!view&&places[id][1]==='lake'&&detailCoreId()){
@@ -1679,9 +1682,6 @@ function renderReferencePreview(){
       if(change&&flight){
         if(!flight.zoomArc) shapeLandmarkFlight(distance);
         retainDeparture(departure);
-        // Start the destination before the old layer is released, only for
-        // the actual chosen landmark (not the surrounding catalog).
-        if(state.area.startsWith('close-')) terrainLayerReady(state.area);
         const incoming=relation?.core||detailCoreId();
         if(incoming&&values[2]>=106) terrainLayerReady(incoming);
       }
