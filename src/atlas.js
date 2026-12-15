@@ -546,13 +546,18 @@ function landmarkPhotos(id,member=null){
   const references=Object.hasOwn(landmarkExternalPhotos,id)
     ?landmarkExternalPhotos[id].filter(item=>item.role==='observation'?!view:!place)
     :[];
-  if(references.length) photos.push(externalPhotoReferences(references));
+  if(references.length){
+    const links=externalPhotoReferences(references);
+    // A station photograph alone cannot show readers which peak to look for.
+    if(references.some(item=>item.role==='observation')) photos.unshift(links);
+    else photos.push(links);
+  }
   return photos;
 }
 function externalPhotoReferences(references){
   const section=document.createElement('aside'),heading=document.createElement('h2'),list=document.createElement('ul');
   section.className='external-photo-references';
-  heading.textContent='外部实拍';
+  heading.textContent=references.every(item=>item.role==='observation')?'从这里望出去':'外部实拍';
   list.className='external-photo-list';
   for(const {role,title,source,url} of references){
     const item=document.createElement('li'),link=document.createElement('a');
@@ -1003,6 +1008,16 @@ function updateLabelZoomBands(zoom){
 const mobileViewButtons=[...root.querySelectorAll('[data-mobile-view]')];
 const mobileReadingButton=mobileViewButtons.find(button=>button.dataset.mobileView==='reading');
 const readingPanel=root.querySelector('#ha-reading-panel');
+// A hidden mobile panel has no scroll box. Apply its destination when shown.
+let pendingPanelScroll=null;
+function positionReadingPanel(top){
+  if(compactSection.matches&&mapView.dataset.mobileView!=='reading'){
+    pendingPanelScroll=top;
+    return;
+  }
+  readingPanel.scrollTop=top;
+  pendingPanelScroll=null;
+}
 function setMobileView(view){
   mapView.dataset.mobileView=view;
   const reading=compactSection.matches&&view==='reading';
@@ -1012,6 +1027,7 @@ function setMobileView(view){
     button.setAttribute('aria-pressed',String(button.dataset.mobileView===view));
   }
   syncFullscreen();
+  if(pendingPanelScroll!==null&&(reading||!compactSection.matches))positionReadingPanel(pendingPanelScroll);
 }
 for(const button of mobileViewButtons){
   button.addEventListener('click',()=>{
@@ -1552,7 +1568,7 @@ function renderReferencePreview(){
     root.querySelector('#ha-mobile-place-type').textContent=pointName||(state.group?landmarkGroups[state.group].title:
       showingPlace?landmarkCategoryText(state.place):'全部地标');
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
-    root.querySelector('.panel').scrollTop=0;
+    positionReadingPanel(0);
     pinHost.replaceChildren();
     stopList.replaceChildren();
     const contextual=state.ridge||showingPlace||state.preview||state.indexRiver||state.group;

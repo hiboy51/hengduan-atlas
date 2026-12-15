@@ -48,7 +48,7 @@ const viewpointRelations={
   "maobiliang": {
     "label": "猫鼻梁",
     "area": "close-siguniang",
-    "explanation": "从猫鼻梁隔谷往北偏东望四姑娘山，四个峰顶沿着山脊排开。",
+    "explanation": "从猫鼻梁向北偏东望，幺妹峰在四座山峰的最北端。沿山脊往南，依次是三峰、二峰和大峰。",
     "source": "https://www.amosa.com.cn/m/article?id=57972&mid=63882",
     "target": "siguniang",
     "subject": "幺妹峰",

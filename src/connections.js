@@ -1,4 +1,13 @@
 const placeConnections = {
+  siguniang:[
+    ['maobiliang','到猫鼻梁，隔谷辨认幺妹峰'],
+    ['siguniang-changping','转到西侧，沿长坪沟看山壁']
+  ],
+  'siguniang-changping':[
+    ['siguniang','从木骡子向东找幺妹峰'],
+    ['shuangqiao','翻过西侧山脊，比较双桥沟的宽谷底']
+  ],
+  shuangqiao:[['siguniang-changping','向东看长坪沟的木骡子草甸']],
   gongga: [
     ['zimei-pass', '从子梅垭口望主峰'],
     ['hailuo', '看东坡的海螺沟冰川']

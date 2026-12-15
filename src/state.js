@@ -54,7 +54,7 @@ function navigationSnapshot(destination=false){
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
     topic:columnTopic,article:columnArticle,
-    scroll:{window:atlasScrollTop(),panel:root.querySelector('.panel').scrollTop,list:stopList.scrollTop}
+    scroll:{window:atlasScrollTop(),panel:pendingPanelScroll??readingPanel.scrollTop,list:stopList.scrollTop}
   };
 }
 
@@ -192,7 +192,7 @@ function restoreAtlasLocation(snapshot){
         }
         const {window:y,panel,list}=snapshot.scroll;
         scrollAtlasTo(y);
-        root.querySelector('.panel').scrollTop=panel;
+        positionReadingPanel(panel);
         stopList.scrollTop=list;
         if(columnView.hidden&&!state.place&&!state.preview&&!state.group&&state.mode==='places') placeQuery.focus({preventScroll:true});
       });

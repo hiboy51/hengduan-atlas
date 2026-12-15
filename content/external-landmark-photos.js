@@ -1,5 +1,6 @@
 // Public source pages for exact photos that are not embedded in the atlas.
 const landmarkExternalPhotos={
+  "maobiliang":[{"role":"observation","title":"从猫鼻梁看幺妹峰顶的帽子云","source":"张梦 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2025/09/25/094209558680.jpg"}],
   "yunrao-yala":[{"role":"observation","title":"云绕雅拉观景台的金色雪峰","source":"蒋涛 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105345453644.jpg"}],
   "balang-shengdu":[{"role":"observation","title":"从八郎生都观景平台望雅拉雪山","source":"沈伯韩 · 新华社","url":"https://www.xinhuanet.com/politics/20241102/9b369a6dbb254e888fde65810b939ec3/202411029b369a6dbb254e888fde65810b939ec3_46205b21061a41c98493f4f2d1b1b371.jpg"}],
   "yuzixi":[{"role":"observation","title":"鱼子西星空营地望雅拉的帽子云","source":"郑钰霖 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2025/07/21/113135448163.jpg"}],
