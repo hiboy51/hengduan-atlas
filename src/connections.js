@@ -89,19 +89,19 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
-  'what-is-hengduan':{2:['jiuzhai','定位九寨沟','把九寨沟和黄龙一起放回岷山，再对照以邛崃山为东界的划法。']},
-  'tiger-leaping-gorge':{2:['tiger','看虎跳峡两侧的山脊','从江面向两侧看，最近的山脊与更远的峰顶，哪一处算峡谷的上缘？']},
+  'what-is-hengduan':{2:['jiuzhai','定位九寨沟','九寨沟位于岷山山地。沿两侧山脊往沟里看，湖泊和瀑布就藏在山岭之间。']},
+  'tiger-leaping-gorge':{2:['tiger','看虎跳峡两侧的山脊','从金沙江往两侧看，先找紧贴江面的陡坡，再看坡顶与远处雪峰之间还隔着几道山脊。']},
   'river-capture-evidence':{1:['yangtze-first-bend','到石鼓看长江第一湾','沿江面追踪今天的转弯。要知道江水从前流向哪里，还得去河谷外找沉积物。']},
-  'mountain-slope-climate':{2:['tiger','沿虎跳峡看两岸山坡','从江边向上找坡面由陡转缓的地方。要比较各处的干湿，还需要降水和蒸发记录。']},
+  'mountain-slope-climate':{2:['tiger','沿虎跳峡看两岸山坡','顺金沙江看山脊怎样夹住谷底。横穿峡谷的气流，要先翻过这些山脊。']},
   'how-to-read-snowline':{2:['hailuo','到贡嘎山东坡看海螺沟冰舌','沿谷底向下看，找出冰面变暗、逐渐与两侧碎石混在一起的位置。']},
-  'hailuogou-monitoring':{2:['gongga','回望贡嘎主峰','从高处的雪峰往谷底看，想象冰向下游流动时，冰舌的边缘怎样向上游退。']},
+  'hailuogou-monitoring':{2:['gongga','回望贡嘎主峰','从贡嘎主峰往东看，海螺沟的冰从高处的积雪区流向林带。']},
   'glacial-landforms':{1:['hailuo','看海螺沟冰川两侧的坡地','沿冰体边缘找裸露的坡面。要分清哪些地方刚刚露出，还得对照更早的影像。']},
-  'seasonal-wetlands':{2:['lashihai','对照拉市海的湖岸','找一段低平的岸边。水位同样升高一米，水边线在缓岸和陡岸会分别移出多远？']},
+  'seasonal-wetlands':{2:['napa','看纳帕海的湖滨草滩','沿湖盆边缘找低平的草滩。雨季水面扩展时，这些滩地会逐渐被淹没。']},
   'lakes-and-pools':{2:['jiuzhai-shuzheng','沿树正沟看群海','沿谷底数一数相邻的水面，找出大湖面收窄、断开又重新出现的位置。']},
-  'five-flower-water':{1:['jiuzhai-panda','沿日则沟向上游找熊猫海','先看熊猫海两侧的山坡，再沿谷底辨认湖岸。'],2:['five-flower-lake','回到五花海看岸线','对照开篇的倒木，找一找卫星图上还能分辨的水陆边界。']},
-  'mountain-biodiversity':{2:['siguniang','看四姑娘山的山脊与沟谷','从一条谷地到相邻谷地，植物种子若要越过山脊，途中会经过哪些高度？']},
-  'forest-line-observations':{1:['hailuo','看海螺沟谷底的林缘','从冰舌往下游找成片的树林。林缘只能提示植被分布，样地树龄要靠实地调查。']},
+  'five-flower-water':{1:['jiuzhai-panda','沿日则沟向上游找熊猫海','照片里映在湖中的山崖夹着日则沟，沿湖岸一直伸向下游。'],2:['five-flower-lake','沿日则沟回到五花海','从熊猫海向下游看，两侧谷坡在五花海附近退开，湖面在沟底铺展开。']},
+  'mountain-biodiversity':{2:['siguniang','看四姑娘山的山脊与沟谷','沿高处的山脊找相连的峰顶，再看哪几条深谷把高山分隔开。']},
+  'forest-line-observations':{1:['hailuo','看海螺沟谷底的林缘','从冰舌往下游看，灰色的碎石滩在哪里逐渐让位给成片的树林？']},
   'anatomy-of-a-pass':{1:['jianziwan-pass','找剪子弯山垭口','沿山脊看两侧高处之间的低凹处，再看公路怎样沿坡接近它。']},
   'salt-and-caravan-valleys':{2:['salt','看澜沧江边的盐田','在江面和陡坡之间找能铺开晒盐台的地方。盐田靠江，卤水却取自盐井。']},
-  'parallel-rivers-protection':{2:['bing','在丙中洛看怒江第一湾','顺着江湾看连续的山坡。遗产地边界要对照保护区划图才能确定。']}
+  'parallel-rivers-protection':{2:['bing','在丙中洛看怒江第一湾','从江湾向两岸抬高视线，看林地怎样沿山坡延伸到高处。']}
 };

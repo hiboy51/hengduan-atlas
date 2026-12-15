@@ -238,10 +238,10 @@ chapters.people[7]=[...uv(98.86,28.87),2.9,.12];
 chapters.ice[7]=placeCamera('hailuo');
 chapters.overview[3]='拖动环绕，滚轮或双指缩放，右键或双指移动平移。点「全屏地图」可专注探索山河。';
 chapters.relief[3]='移动剖切线，比较这条真实地形剖面上的低谷与高峰。';
-chapters.rivers[3]='选择河流，突出区域尺度的真实河道。';
+chapters.rivers[3]='选一条江，顺流看它在哪里转弯。';
 chapters.climate[3]='移动滑块可高亮指定海拔。植被和雪线还会随坡向、地点及季节变化。';
 chapters.life[3]='俯视亚丁的高山谷地与湖盆。';
-chapters.people[3]='古道、盐井专题使用真实地形作为空间背景。';
+chapters.people[3]='顺着澜沧江找盐井，再看两岸哪里有平地可铺盐田。';
 chapters.ice[3]='冰蓝色线条是开放街图收录的冰川轮廓。';
 chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。';
 function terrainSourceText(area,real=false){
@@ -1120,7 +1120,7 @@ function renderAtlasArticle(story,place){
     if(place==='gongga'){
       const observe=document.createElement('section');
       observe.className='article-passage observation';
-      observe.innerHTML='<h2>山脊与冰川谷</h2><p>俯瞰可追踪冰川沿哪条谷地下行。把镜头放低，就能看出谷底与两侧山脊的高差。</p>';
+      observe.innerHTML='<h2>一座山，两条冰川谷</h2><p>从主峰往东看，海螺沟与北面的燕子沟之间隔着一道山脊。沿两条谷地往下，能看到高处连片的冰雪逐渐收窄成冰舌。</p>';
       host.append(observe);
     }
     const addition=catalogAdditions[place];
@@ -1296,6 +1296,8 @@ function openColumn(key,articleId,sectionId){
   const article=topic.articles.find(item=>item.id===articleId);
   columnTopic=topicKey;
   columnArticle=article?.id||null;
+  // Older links to a removed closing section still land at the end of the article.
+  if(article && String(sectionId)==='3' && article.sections.length===2 && article.id!=='five-flower-water') sectionId='2';
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
   if(flight){
     Object.assign(camera,flight.savedPose||flight.to);

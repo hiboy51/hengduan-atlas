@@ -52,7 +52,7 @@ const travelGroups = {
           33.4785429
         ],
         "source": "https://www.openstreetmap.org/node/471136350",
-        "note": "图钉落在白河汇入黄河的地方。附近地势平缓，黄河转过宽弯，河曲内侧留出草滩。",
+        "note": "白河在这里汇入黄河。黄河在平坦的草地上转过一道宽弯，河曲内侧留出草滩。",
         "detailCore": true,
         "overviewPriority": true,
         "positionLabel": "汇流点"
@@ -80,7 +80,7 @@ const travelGroups = {
           33.5840928
         ],
         "source": "https://www.openstreetmap.org/node/4191833410",
-        "note": "达扎寺位于若尔盖县城东北部，镇名取自这座寺院。地图把寺院与县城中心分开标注。",
+        "note": "若尔盖县城所在的达扎寺镇，得名于县城东北部的这座寺院。",
         "detailCore": true,
         "positionLabel": "寺院图钉"
       }
@@ -114,7 +114,7 @@ const travelGroups = {
   },
   "sanjiangyuan": {
     "title": "三江源 · 东部源区",
-    "lead": "把三条大河分开看：北面是黄河源区两座湖和玛多；中间是长江水系的通天河；西南是澜沧江上游的扎曲河谷。地图只展示三江源东部，不把这些点称为三条江的唯一源头。",
+    "lead": "三江源东部，北面是黄河源区的两座湖和玛多，中间是长江水系的通天河，西南是澜沧江上游的扎曲河谷。",
     "area": "close-sanjiangyuan-group",
     "regionalScale": true,
     "aliases": [
@@ -137,7 +137,7 @@ const travelGroups = {
         "overviewPriority": true,
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/node/244081292",
-        "note": "县城在扎陵湖、鄂陵湖以东，是这张东部源区地图上的黄河水系聚落。",
+        "note": "从玛多县城往西，先到鄂陵湖，再往西是扎陵湖。",
         "detailCore": true
       },
       {
@@ -193,7 +193,7 @@ const travelGroups = {
         "overviewPriority": true,
         "section": "长江源区",
         "source": "https://www.openstreetmap.org/way/67334553",
-        "note": "这座 G215 公路桥横跨曲麻莱境内的通天河。图钉在桥身，不是直门达监测断面。",
+        "note": "G215 在曲麻莱跨过通天河。顺河往东南，才到下游的直门达监测断面。",
         "detailCore": true
       },
       {
@@ -207,7 +207,7 @@ const travelGroups = {
         ],
         "section": "长江源区",
         "source": "https://www.cqsses.org.cn/upload/20250708/86371af5918b1a.pdf#page=20",
-        "note": "位于通天河东南方向的下游河段。图钉采用公开监测断面坐标，不标作同名大桥。",
+        "note": "从曲麻莱通天河大桥沿江而下，河道转向东南。这里标出的是直门达监测断面。",
         "detailCore": true
       },
       {
@@ -221,7 +221,7 @@ const travelGroups = {
         "overviewPriority": true,
         "section": "澜沧江源区",
         "source": "https://www.openstreetmap.org/node/3318129396",
-        "note": "杂多县城在扎曲河谷内。扎曲是澜沧江的上游河流之一，这里不是已认定的单一源头。",
+        "note": "杂多县城沿扎曲河谷展开。扎曲是澜沧江上游的河流之一。",
         "detailCore": true
       },
       {
@@ -343,7 +343,7 @@ const travelGroups = {
         "kind": "viewpoint",
         "place": "ge-di-la-mu",
         "section": "高地上的观景点",
-        "note": "在鱼子西东北侧。从这里向北偏东望，雅拉雪山和旁边的雅姆雪山都曾入镜。"
+        "note": "在鱼子西东北侧。向北偏东望，雅拉雪山和雅姆雪山并排出现在山脊上方。"
       }
     ],
     "sources": [
@@ -426,7 +426,7 @@ const travelGroups = {
           29.7983587
         ],
         "source": "https://www.openstreetmap.org/way/759957643",
-        "note": "格聂峰以东草甸上的小水体。从上方看，近圆的岸线把它和周围的草地分开。图钉在水面内，不是观景台。"
+        "note": "从上方看，格聂峰东侧的草甸里嵌着一片近圆的小湖。图钉标在湖内。"
       },
       {
         "id": "naiganduo",
@@ -776,7 +776,7 @@ const travelGroups = {
         "label": "五花海",
         "kind": "lake",
         "section": "日则沟",
-        "note": "从湖面轮廓看它只占沟底一小段。水深不同，浅处的钙华和倒木更容易透过湖水看到。",
+        "note": "五花海在熊猫海下游。靠岸的浅水里，能透过蓝绿色的湖水看见湖底的倒木。",
         "place": "five-flower-lake"
       },
       {

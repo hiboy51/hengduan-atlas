@@ -123,12 +123,12 @@ function updateSaddleUI(){
   saddleFoot.hidden=!data;
   if(!data){
     saddleTitle.textContent='看山口周边';
-    saddleIntro.textContent='现有 30 米高程网格里，地标附近的两侧山肩和沟谷不够清楚。这里保留卫星斜视，不画不可靠的鞍部剖面。';
+    saddleIntro.textContent='沿山脊找两侧山肩之间的低处。间距约 30 米的高程网格难以准确分辨鞍部。';
     return;
   }
-  saddleTitle.textContent='同一个垭口，为什么有高有低？';
-  saddleIntro.textContent='顺山脊看，垭口是两座山肩之间的低处；换个方向，脚下的山口又高于两边的沟谷。两个方向一对照，才看得出鞍部的形状。';
-  saddleFoot.textContent=data.offset?'剖面中心取地标旁约 '+data.offset+' 米处的地形低点，地图上的地标坐标不变。':'剖面穿过地图标出的垭口位置。';
+  saddleTitle.textContent='沿山脊是低处，横过山脊是高处';
+  saddleIntro.textContent='从谷底翻山，路在垭口附近越过最高处。沿山脊走到同一个地方，脚下却是两座山肩间的凹口。';
+  saddleFoot.textContent=data.offset?'剖面中心取地标旁约 '+data.offset+' 米处的地形低点。':'剖面穿过地图标出的垭口位置。';
   saddleCoordinate.href=catalogAdditions[id].source;
   const [pass,a,b]=saddleMarkers;
   pass.text.textContent=data.offset?'鞍部低处':'垭口 · 低处';
