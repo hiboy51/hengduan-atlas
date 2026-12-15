@@ -191,25 +191,6 @@
 #hengduan-atlas .scene :is(.map-brand,.map-discovery,.map-status,.map-facts,.compass,.place-locator){z-index:6}
 #hengduan-atlas .scene .section-profile{z-index:7}
 #hengduan-atlas .scene .map-help{z-index:8}
-#hengduan-atlas .scene .range-context.overview-river{
-  color:var(--river-label-tone,#a7ece7);
-  padding:2px 4px;
-  border:0;
-  background:#14292de8;
-  border-radius:3px;
-  font-size:11px;
-  line-height:1.25;
-  font-weight:650;
-}
-#hengduan-atlas .scene .range-marker{
-  min-height:25px;
-  padding:4px 7px;
-  font-size:12px;
-  line-height:1.2;
-  border-color:#456053;
-  border-inline-start:3px solid var(--range-tone);
-}
-#hengduan-atlas .scene .range-marker::before{display:none}
 #hengduan-atlas[data-chapter=overview] .scene[data-range=""] .atlas-labels span{
   font-family:"Noto Serif SC","Songti SC","Noto Serif CJK SC",serif;
   font-weight:750;
@@ -219,12 +200,6 @@
   #hengduan-atlas[data-chapter=overview] .scene[data-range=""] .atlas-labels span{
     font-size:clamp(14px,2.3vw,18px);
   }
-  #hengduan-atlas .scene .range-marker{
-    max-width:min(34%,12em);
-    min-height:22px;padding:3px 5px;font-size:.6875rem;line-height:1.25;
-    white-space:normal;overflow-wrap:anywhere;
-  }
-  #hengduan-atlas .scene .range-context.overview-river{font-size:.625rem}
 }
 
 /* Keep the map and reading panel in the same mobile workspace, above the controls. */

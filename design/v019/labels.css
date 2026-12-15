@@ -1,91 +1,25 @@
-/* One footprint for every treatment. Do not touch the inline map projection
-   or the hit testing of noninteractive geographic annotations. */
-#hengduan-atlas[data-label-style] #ha-scene .range-labels :is(button.range-marker,button.overview-river){
-  padding-inline:16px 11px;
-  min-height:24px;
-  cursor:pointer;
+/* The comparison inherits C from the atlas. Keep one measured footprint
+   across all four treatments so swapping the ink cannot move a label. */
+#hengduan-atlas:not([data-label-style=c]) #ha-scene .range-labels :is(button,a)::after{
+  background:transparent;
 }
-#hengduan-atlas[data-label-style] #ha-scene .range-labels button.overview-river{
-  --range-tone:#45cfe0;
+#hengduan-atlas[data-label-style=base] #ha-scene .range-labels button.range-marker::before{
+  left:6px;width:5px;height:5px;border-radius:0;
+  transform:rotate(45deg);box-shadow:0 0 0 1px #1c4139cc;
 }
-#hengduan-atlas[data-label-style=b]{
-  --label-ground:#fff9e8ca;
-  --water-ground:#0c383fd1;
-  --lift:0 1px 4px #142f2a55;
-  --edge:14px 5px 5px 14px;
+#hengduan-atlas[data-label-style=base] #ha-scene .range-labels button.overview-river::before{display:none}
+#hengduan-atlas:is([data-label-style=base],[data-label-style=a]) #ha-scene .range-labels :is(button.range-marker,button.overview-river):where(:not(:active,:hover,:focus-visible,[aria-pressed=true])){
+  color:#0e352d;background:transparent;box-shadow:none;
+  text-shadow:0 0 2px #fff9e7,0 0 3px #fff9e7,0 0 6px #fff9e7;
+  -webkit-text-stroke:2px #fff9e7;paint-order:stroke fill;
 }
-#hengduan-atlas[data-label-style=c]{
-  --label-ground:#fffbef;
-  --water-ground:#13424b;
-  --lift:0 2px 4px #11292266,0 0 0 1px #193c3538;
-  --edge:3px;
+#hengduan-atlas:is([data-label-style=base],[data-label-style=a]) #ha-scene .range-labels button.overview-river:where(:not(:active,:hover,:focus-visible,[aria-pressed=true])){
+  color:#cffaff;text-shadow:0 1px 2px #00272e,0 0 5px #00272e;
+  -webkit-text-stroke:2.5px #103b42;
 }
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene :is(.range-labels button,.range-labels a,button.pin,button.group-marker){
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:background-color .14s,color .14s,box-shadow .14s;
+#hengduan-atlas[data-label-style=b] #ha-scene .range-labels :is(button.range-marker,button.overview-river):where(:not(:active,:hover,:focus-visible,[aria-pressed=true])){
+  background:#fff9e8ca;box-shadow:0 1px 4px #142f2a55;border-radius:14px 5px 5px 14px;
 }
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene .range-labels :is(button,a)::before{
-  content:"";
-  display:block;position:absolute;left:5px;top:50%;margin:-3px 0 0;
-  width:6px;height:6px;border:0;border-radius:50%;
-  background:var(--range-tone,var(--context-label-tone,#e4c47d));
-  box-shadow:0 0 0 1px #203f36,0 0 0 2.5px #fff8e7,0 1px 5px 2px #0e261e66;
-  transform:none;transition:transform .14s;
-}
-#hengduan-atlas[data-label-style] #ha-scene .range-labels :is(button.map-anchor,a){
-  padding-inline:18px 7px;border-radius:3px;
-}
-#hengduan-atlas[data-label-style=base] #ha-scene .range-labels :is(button.map-anchor,a)::before{
-  position:absolute;left:6px;
-}
-#hengduan-atlas[data-label-style=base] #ha-scene .range-labels .range-marker::before{left:6px}
-#hengduan-atlas[data-label-style]:is([data-label-style=b],[data-label-style=c]) #ha-scene .range-labels :is(button.range-marker,button.overview-river){
-  background:var(--label-ground);border-radius:var(--edge);color:#10392e;
-  box-shadow:var(--lift);text-shadow:none;-webkit-text-stroke:0;
-}
-#hengduan-atlas[data-label-style]:is([data-label-style=b],[data-label-style=c]) #ha-scene .range-labels button.overview-river{
-  background:var(--water-ground);color:#c9f8ff;
-}
-#hengduan-atlas[data-label-style] #ha-scene .range-labels :is(button.range-marker,button.overview-river)::after{
-  content:"";position:absolute;inset:-3px -1px;
-}
-#hengduan-atlas[data-label-style=c] #ha-scene .range-labels :is(button.range-marker,button.overview-river)::after{
-  background:currentColor;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='m1 1 4 4-4 4'/%3E%3C/svg%3E") right 4px center/5px 9px no-repeat;
-}
-@media(max-width:760px){
-  #hengduan-atlas[data-label-style] #ha-scene .range-labels button.range-marker:has(wbr){
-    max-width:41%;text-wrap:balance;
-  }
-}
-@media(max-width:360px){
-  #hengduan-atlas[data-label-style] #ha-scene .range-labels :is(button.range-marker,button.overview-river){
-    padding:2px 9px 2px 14px;min-height:22px;
-  }
-  #hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene .range-labels :is(button.range-marker,button.overview-river)::before{left:4px}
-}
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene :is(button.pin,button.group-marker):not([aria-pressed=true]){
-  border-radius:3px;box-shadow:0 1px 4px #14292255;
-}
-@media(hover:hover){
-  #hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene :is(.range-labels button,.range-labels a,button.pin,button.group-marker):hover{
-    color:#923818;background:#fffaec;box-shadow:0 0 0 1px #b55931,0 2px 6px #132f2b66;text-shadow:none;-webkit-text-stroke:0;
-  }
-  #hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene .range-labels :is(button,a):hover::before{transform:scale(1.2)}
-}
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene :is(.range-labels button,.range-labels a,button.pin,button.group-marker):focus-visible{
-  outline:2px solid #fff9e8;outline-offset:2px;box-shadow:0 0 0 5px #923818;
-}
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene :is(.range-labels button,.range-labels a,button.pin,button.group-marker):is(:active,[aria-pressed=true],[data-selected]){
-  color:#fff9e8;background:#a33d1c;box-shadow:0 0 0 1px #fff7e5,0 1px 6px #3d231e88;
-  transition:none;text-shadow:none;-webkit-text-stroke:0;
-}
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene .range-labels :is(button,a):active::before{
-  transform:scale(1.25);transition:none;
-}
-#hengduan-atlas[data-label-style]:not([data-label-style=base]) #ha-scene .range-caption:not(:empty){color:var(--rust)}
-@media(prefers-reduced-motion:reduce){
-  #hengduan-atlas[data-label-style] #ha-scene :is(.range-labels button,.range-labels a,.pin,.group-marker),
-  #hengduan-atlas[data-label-style] #ha-scene .range-labels :is(button,a)::before{transition:none!important}
+#hengduan-atlas[data-label-style=b] #ha-scene .range-labels button.overview-river:where(:not(:active,:hover,:focus-visible,[aria-pressed=true])){
+  background:#0c383fd1;
 }

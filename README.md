@@ -22,6 +22,7 @@ python3 scripts/check.py
 只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。直接打开 `dist/index.html` 也可以浏览离线版，无需启动服务。
 
 - 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
+- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check paper-labels map-labels` 复查按需版的纸签命中、河流选中、静态地名和连续缩放。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
 - 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录雅拉与聚落往返、模拟慢网首屏和法螺观景台镜头。卫星近景分开记录图层选中时间与画面完成切换的时间。
 - 运行 `node design/v019/compare.cjs` 可将本轮离线图集与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
 - 构建后运行 `python3 design/v019/labels.py` 生成[地名交互试样](dist/labels/index.html)。同目录的 `atlas.html` 随页面一起保留。用 `node design/v019/labels-check.cjs` 检查离线试样。按需版先运行 `python3 scripts/build.py --streaming`，再运行 `python3 design/v019/labels.py --web dist/web`。用同一个检查脚本附上本机服务的 `/labels/` 完整地址即可复测。

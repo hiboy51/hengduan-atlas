@@ -29,8 +29,8 @@ iframe{display:block;border:0;width:100%;height:100%;min-height:0}
  <nav aria-label="切换地图标签样式">
   <button data-variant="base" aria-pressed="false">原版</button>
   <button data-variant="a" aria-pressed="false"><i>A</i>圆标</button>
-  <button data-variant="b" aria-pressed="true"><i>B</i>轻衬</button>
-  <button data-variant="c" aria-pressed="false"><i>C</i>纸签</button>
+  <button data-variant="b" aria-pressed="false"><i>B</i>轻衬</button>
+  <button data-variant="c" aria-pressed="true"><i>C</i>纸签</button>
  </nav>
 </header>
 <iframe title="穿行横断互动地图" allow="fullscreen" allowfullscreen></iframe>
@@ -38,7 +38,7 @@ iframe{display:block;border:0;width:100%;height:100%;min-height:0}
 const atlas=document.querySelector('iframe');
 const tabs=[...document.querySelectorAll('button')];
 const query=new URLSearchParams(location.search);
-let style=tabs.find(b=>b.dataset.variant===query.get('style'))?.dataset.variant || 'b';
+let style=tabs.find(b=>b.dataset.variant===query.get('style'))?.dataset.variant || 'c';
 const target=location.protocol==='file:'?'*':location.origin;
 function select(label){
   style=label;

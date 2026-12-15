@@ -840,9 +840,9 @@ function prepareRangeMarkers(){
       const label=document.createElement(river?'button':'span');
       label.className='range-context map-river overview-river';
       label.textContent=name;
-      if(river) label.style.setProperty('--river-label-tone',ridgeRiverPalette[principalRivers.indexOf(river)]);
       if(river){
         label.type='button';
+        label.setAttribute('aria-pressed',String(state.indexRiver===river[0]));
         label.dataset.inlandTributary=String(['岷江','大渡河','雅砻江'].includes(name));
         label.setAttribute('aria-label','聚焦'+name);
         label.addEventListener('click',()=>highlightNamedRiver(river[0],river[3]));
@@ -2053,9 +2053,13 @@ function renderReferencePreview(){
     const pins=Array.from(pinHost.querySelectorAll('button.pin')).sort((a,b)=>pinPriority(b)-pinPriority(a)||
       Number(a.dataset.overviewTier||0)-Number(b.dataset.overviewTier||0)||Number(wasShown(b))-Number(wasShown(a)));
     const regionOrientation=model&&wideRegionLabels&&(regionalOverview||(place||localPoint)&&state.placeContext);
-    positionRegionLabels(projected,w,h,regionOrientation,occupied);
+    // A shallow landscape view can only hold a few names. Give the
+    // destinations first choice before placing regional lettering there.
+    const labelsFirst=regionalOverview&&compactSection.matches&&h<320;
+    if(!labelsFirst) positionRegionLabels(projected,w,h,regionOrientation,occupied);
     const reduceRiverLabels=regionalOverview&&compactSection.matches&&overviewPinTier===0;
     positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels);
+    if(labelsFirst) positionRegionLabels(projected,w,h,regionOrientation,occupied);
     const labelBudget=compactSection.matches?5:10;
     let overviewPins=0;
     for(const button of pins){

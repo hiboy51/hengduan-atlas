@@ -69,7 +69,7 @@ async function check(browser,width,height){
       assert.deepEqual(await positions(),points,width+' '+key+' moved a label or changed its hit area');
     };
     await route('#story=overview');
-    await variant('b');
+    await variant('c');
     const home=await pose();
     const original=await canvas.boundingBox();
     assert.ok(original.x>=0&&original.y>=0&&original.x+original.width<=width+1&&original.y+original.height<=height+1);
@@ -119,10 +119,10 @@ async function check(browser,width,height){
       await page.keyboard.press('Enter');
     }
     await route('#story=overview&river=15');
-    assert.ok(await river.evaluate(el=>el.hasAttribute('data-selected')),'Selected river not marked');
+    assert.equal(await river.getAttribute('aria-pressed'),'true');
     await frame.locator('[data-geography-label=yulong]').waitFor();
     await back('#story=overview',home);
-    assert.ok(await river.evaluate(el=>!el.hasAttribute('data-selected')));
+    assert.equal(await river.getAttribute('aria-pressed'),'false');
     await activate(frame.locator('.head [data-mode=places]'));
     await activate(frame.locator('#atlas-explore [data-dismiss]'));
     await frame.locator('#atlas-explore').waitFor({state:'hidden'});

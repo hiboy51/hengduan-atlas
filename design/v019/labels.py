@@ -16,7 +16,7 @@ assert entry.count('id="hengduan-atlas"') == 1
 assert entry.count('</style>') >= 1
 css = (HERE / 'labels.css').read_text()
 bridge = (HERE / 'labels-bridge.js').read_text()
-entry = entry.replace('id="hengduan-atlas"', 'id="hengduan-atlas" data-label-style="b"', 1)
+entry = entry.replace('id="hengduan-atlas"', 'id="hengduan-atlas" data-label-style="c"', 1)
 entry = entry.replace('</style>', css + '\n</style>\n<script>' + bridge + '</script>', 1)
 atlas.write_text(entry)
 template = (HERE / 'labels.html').read_text()

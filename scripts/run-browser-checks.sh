@@ -34,6 +34,7 @@ case "$suite" in
     run map-transitions
     ;;
   map-labels) run map-labels ;;
+  paper-labels) run paper-labels ;;
   extents) for size in desktop mobile short flat; do run map-framing "extent-$size"; done ;;
   extent-*) run map-framing "$suite" ;;
   scenic-desktop)
