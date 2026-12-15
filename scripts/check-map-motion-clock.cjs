@@ -30,7 +30,19 @@ for (const [duration, cap] of [[1050, 82], [320, 96], [420, 80]]) {
 const flight = {start: 0, checkpoints: [.25, .5, .75]};
 assert.deepEqual([1600, 3200, 4800, 6400].map(now => advance(flight, now, 1050, 82)), [.25, .5, .75, 1],
   'A stalled long-distance flight must still render departure, widest view, and arrival approach');
-console.log('Map motion keeps intermediate frames and finishes under sustained frame stalls.');
+// A new range tile can miss several frames just as the camera accelerates.
+// Even the time catch-up branch must leave intermediate views in both directions.
+for(const returning of [false,true]){
+  const duration=returning?1050:900;
+  const travel={start:0,regionalApproach:true,returning};
+  let previous=0;
+  for(const now of [16,98,180,262,1600,2100,2600,3100,3600,4100,4600,5100,5600]){
+    const t=advance(travel,now,duration,82);
+    assert.ok(t>=previous&&t-previous<=.100001,'A regional zoom skipped a phase after a slow render');
+    previous=t;
+  }
+  assert.equal(previous,1);
+}
 
 const approach={start:0,localApproach:true};
 let prior=0;
@@ -47,3 +59,4 @@ assert.deepEqual([2000,4000,6000,8000,10000].map(now=>advance(pullback,now,1050,
 const regularReturn={start:0,localApproach:true,returning:true};
 const regularEntry={start:0,localApproach:true};
 for(let t=0;t<=1104;t+=16)assert.equal(advance(regularReturn,t,1100,82),advance(regularEntry,t,1100,82));
+console.log('Regional and local map motion keep intermediate frames under sustained frame stalls.');

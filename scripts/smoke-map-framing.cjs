@@ -33,7 +33,11 @@ async function checkExtent(browser, viewport, flat=false) {
     await toggleExtent();
     await page.waitForFunction(()=>{
       const snapshot=history.state?.atlas;
+      // History already stores the destination while WebGL is still flying.
+      // Flat relief uses a fixed projection and has no animated camera.
+      const view=document.querySelector('#ha-scene > canvas').dataset;
       return snapshot?.map.extent && snapshot.camera.angle>=83.5 &&
+        (view.mode==='relief'||(view.cameraPitch===snapshot.camera.angle.toFixed(3)&&view.cameraZoom===snapshot.camera.zoom.toFixed(3))) &&
         document.querySelectorAll('.extent-label:not([hidden])').length===4;
     },null,{timeout}).catch(async error=>{
       const rendered=await page.evaluate(()=>{

@@ -91,6 +91,7 @@ function navigateAtlas(apply){
   if(!exploreDialog.open)atlasSound.enter(previousSound,soundDestination());
   if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)){
     if(source.group&&(state.group===source.group||state.groupReturn?.id===source.group)) prepareGroupFlight();
+    if(flight&&source.regional&&ridgeMapScene()) flight.regionalApproach=true;
     retainDeparture(source.terrain);
   }
   if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
@@ -201,6 +202,7 @@ function restoreAtlasLocation(snapshot){
       });
       queueRender();
     }else if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) retainDeparture(source.terrain);
+    if(flight&&source?.regional&&ridgeMapScene()) flight.regionalApproach=true;
   }finally{
     navigationInProgress=false;
   }

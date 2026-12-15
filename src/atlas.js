@@ -71,7 +71,7 @@
   document.addEventListener('fullscreenchange',syncFullscreen);
   /* @include src/map/viewpoints.js */
   /* @include src/map/saddle.js */
-  const labelControls=scene.querySelectorAll('.map-brand,.map-discovery,.map-status,.map-help,.map-fullscreen,.compass,.place-locator,.map-facts,.section-marker,.viewpoint-controls,.saddle-controls,.group-return');
+  const labelControls=scene.querySelectorAll('.map-intro,.map-brand,.map-discovery,.map-status,.map-help,.map-fullscreen,.compass,.place-locator,.map-facts,.section-marker,.viewpoint-controls,.saddle-controls,.group-return');
   const mapLabelPlacements=new WeakMap();
   let mapLabelMeasures=new WeakMap();
   let labelLayoutReady=false,lastLabelLayout=0,overviewPinTier=0,wideRegionLabels=true;
@@ -365,7 +365,7 @@ function amountText(story,amount,selectedRiver,areaId){
     const terrain=view?.detail&&view.detail!==region?{area:view.detail.id,core:view.core?.id}:null;
     const group=state.group||state.groupReturn?.id;
     const local=Boolean(group||places[state.place]?.[1]==='lake'&&!state.placeRelation);
-    return {key:mapSceneKey(state),camera:{...camera},vertical,terrain,local,group};
+    return {key:mapSceneKey(state),camera:{...camera},vertical,terrain,local,group,regional:ridgeMapScene()};
   }
   function retainDeparture(terrain){
     if(!flight||!terrain||flight.departure) return;
@@ -667,6 +667,8 @@ const riverNames={'367':'岷江','15':'金沙江','125':'独龙江','134':'怒�
 }
 const rangeOrder=["minshan","qionglai","daxue","shaluli","yunling","nu","gaoligong"];
 const rangeLabels=root.querySelector('.range-labels');
+const mapIntro=scene.querySelector('.map-intro');
+const rangeCaption=mapIntro.querySelector('.range-caption');
 /* @include src/map/geography-index-labels.js */
 const extentButton=root.querySelector('.extent-button');
 function toggleResearchExtent(){
@@ -812,6 +814,9 @@ function appendRangeReading(host,id){
 }
 function prepareRangeMarkers(){
   labelLayoutReady=false;
+  mapIntro.hidden=!ridgeMapScene()||state.extent;
+  const range=mountainRanges[state.ridge];
+  rangeCaption.textContent=range?range.name+' · '+range.segment.replace(/^横断七脉 · /,''):'';
   rangeLabels.replaceChildren();
   const activeLabels=appendGeographyIndexLabels();
   if(overviewScene()&&state.extent){
@@ -969,6 +974,10 @@ function positionRegionLabels(projected,w,h,visible,occupied){
   }
 }
 function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
+  // In landscape the toolbars sit outside the map. Reserve only the paper
+  // caption and the actual controls, so a visible valley can still be selected.
+  const short=compactSection.matches&&h<320;
+  const caption=short?mapIntro.offsetHeight:0;
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
@@ -978,7 +987,10 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
     const margin=node.hidden?6:0;
     const extent=node.classList.contains('extent-label');
     const geography=Boolean(node.dataset.geographyLabel);
-    if(secondaryRiver||x<margin||x>w-margin||y<(extent?8:63)+margin||y>h-(extent?8:65)-margin){node.hidden=true;continue;}
+    const compact=extent||short;
+    const topLimit=compact?Math.max(8,caption):63;
+    const bottomLimit=h-(compact?8:65);
+    if(secondaryRiver||x<margin||x>w-margin||y<topLimit+margin||y>bottomLimit-margin){node.hidden=true;continue;}
     const wasHidden=node.hidden;
     if(wasHidden) node.hidden=false;
     const [width,height]=labelMeasure(node);
@@ -992,7 +1004,7 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
       [0,0],[0,17],[0,-17],[15,0],[-15,0],[0,34],[0,-34],[15,22],[-15,22],
       [15,-22],[-15,-22],[25,38],[-25,38],[25,-38],[-25,-38],[0,60],[0,-60]
     ]:[[0,0],[0,-24],[0,24],[-18,0],[18,0],[0,-49],[0,49],[-22,-28],[22,28],[0,-76],[0,76]];
-    const [top,bottom]=extent?[8,h-8]:[64,h-73];
+    const [top,bottom]=compact?[Math.max(8,caption+8),h-8]:[64,h-73];
     const choices=shifts.map(([ox,oy])=>[clamp(px+ox,7,w-width-7),clamp(py+oy,top,bottom-height)]);
     const box=stableLabelBox(node,x,y,[7,w-7],[top,bottom],width,height,occupied,compactSection.matches?8:5,choices);
     node.hidden=!box;
@@ -1059,6 +1071,7 @@ function showMountainRange(id){
   state.story='overview';
   state.ridge=id;
   state.area=demSource['range-'+id]?'range-'+id:id==='qionglai'?'siguniang':'regional';
+  if(state.area.startsWith('range-')) terrainLayerReady(state.area);
   state.extent=false;
   state.indexRiver=null;
   state.place=null;

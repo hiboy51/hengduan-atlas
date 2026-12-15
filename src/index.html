@@ -39,7 +39,6 @@
   <button type="button" data-story="overview" aria-pressed="true">总览</button>
   <button type="button" data-story="relief" aria-pressed="false">地势</button>
   <button type="button" data-story="rivers" aria-pressed="false">三江并流</button>
-  <p class="map-intro">横断山脉深处，三条大江并肩南下，为什么最终流向三片海？</p>
 </nav>
 <nav class="mobile-place-rail" aria-label="地标导航">
   <button type="button" data-place-directory>‹ 地标目录</button>
@@ -71,8 +70,11 @@
       <div class="section-footer"><span class="section-scale"></span><output for="ridge-offset"></output></div>
     </section>
     <div class="scan-pass" aria-hidden="true"></div><div class="atlas-labels" aria-hidden="true"></div>
-    <div class="map-brand">
-      <small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div>
+    <div class="map-heading">
+      <p class="map-intro"><span>横断山脉深处，三条大江并肩南下，为什么最终流向三片海？</span><span class="range-caption"></span></p>
+      <div class="map-brand">
+        <small id="ha-map-kind">模拟地形</small><div id="ha-grid"></div>
+      </div>
     </div>
     <button type="button" class="place-locator" hidden>
       <svg viewBox="0 0 120 106" aria-hidden="true">

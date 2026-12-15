@@ -61,6 +61,40 @@ async function check(browser,width,height,large){
         assert.deepEqual(changes[0],undefined,id+' initial '+start);
       }
     }
+    // The story rail, a wrapped introduction and the place rail must all
+    // leave the same map rectangle, including on landscape and large text.
+    const overview='#story=overview',ridge=overview+'&range=shaluli';
+    const ready=async hash=>{
+      // A wide landscape viewport can adjust the default angle/zoom on
+      // the first render, before the fitted pose reaches browser history.
+      await page.waitForFunction(hash=>{
+        const snapshot=history.state?.atlas,view=document.querySelector('#ha-scene > canvas').dataset;
+        return snapshot?.route===hash&&view.cameraPitch===snapshot.camera.angle.toFixed(3)&&
+          view.cameraZoom===snapshot.camera.zoom.toFixed(3);
+      },hash);
+      await settle();
+      return page.evaluate(()=>history.state.atlas.camera);
+    };
+    await page.evaluate(hash=>{location.hash=hash},overview);
+    const homePose=await ready(overview);
+    const original=await page.evaluate(()=>{
+      window.frames=[];window.collect=true;
+      return measure();
+    });
+    await page.locator('.range-marker[data-mountain=shaluli]').tap();
+    const ridgePose=await ready(ridge);
+    await page.locator('[data-geography-label=genie-south]').tap();
+    await ready('#group=genie-south');
+    await page.locator('.mobile-place-rail [data-place-directory]').tap();
+    assert.deepEqual(await ready(ridge),ridgePose);
+    await page.goBack({waitUntil:'commit'});
+    assert.deepEqual(await ready(overview),homePose);
+    const shifted=await page.evaluate(before=>{
+      window.collect=false;
+      return frames.find(values=>values.some((n,i)=>n!==before[i]));
+    },original);
+    assert.deepEqual(shifted,undefined,width+'px: overview → Shaluli → Genie South → overview, initial '+original);
+    console.log(width,'Shaluli, Genie South and both returns kept the canvas fixed.');
     assert.deepEqual(errors,[]);
   }finally{await page.close()}
 }

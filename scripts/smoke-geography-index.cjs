@@ -14,15 +14,75 @@ async function readIfNeeded(page,control){
     if(await reading.isVisible()) await reading.click({timeout});
   }
 }
+// A settled screenshot misses a layout change in the frame before the zoom.
+async function checkRangeFlight(browser,width,height){
+  const mobile=width<=760;
+  const page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,reducedMotion:'no-preference'});
+  try{
+    await page.goto(new URL('#story=overview',base).href);
+    const marker=page.locator('.range-marker[data-mountain=shaluli]');
+    await marker.waitFor({timeout});
+    const start=await page.evaluate(()=>{
+      const canvas=document.querySelector('#ha-scene > canvas');
+      const measure=()=>{
+        const {x,y,width,height}=canvas.getBoundingClientRect();
+        return [x,y,width,height,canvas.width,canvas.height,document.querySelector('.map-intro').getBoundingClientRect().height];
+      };
+      const initial=measure();
+      window.travel={zooms:[],changes:[]};
+      function sample(){
+        const values=measure();
+        if(!canvas.isConnected||values.some((n,i)=>n!==initial[i]))travel.changes.push(values);
+        const z=Number(canvas.dataset.cameraZoom);
+        if(travel.zooms.at(-1)!==z)travel.zooms.push(z);
+        requestAnimationFrame(sample);
+      }
+      sample();
+      return travel.zooms[0];
+    });
+    const settle=async hash=>{
+      await page.waitForFunction(hash=>{
+        const snapshot=history.state?.atlas;
+        return snapshot?.route===hash&&travel.zooms.at(-1)===Number(snapshot.camera.zoom.toFixed(3));
+      },hash,{timeout});
+      return page.evaluate(async()=>{
+        for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);
+        const zooms=travel.zooms;
+        travel.zooms=[zooms.at(-1)];
+        return zooms;
+      });
+    };
+    await marker[mobile?'tap':'click']({timeout});
+    const inward=await settle('#story=overview&range=shaluli');
+    if(mobile)await page.locator('.map-intro').getByText(/沙鲁里山/).waitFor({timeout});
+    await page.goBack({waitUntil:'commit'});
+    const outward=await settle('#story=overview');
+    assert.deepEqual(await page.evaluate(()=>travel.changes),[],width+'px: map resized during range selection or return');
+    assert.equal(outward.at(-1),start);
+    for(const zooms of [inward,outward]){
+      const span=Math.log(zooms.at(-1)/zooms[0]);
+      assert.ok(zooms.length>=9,'Insufficient intermediate zooms: '+zooms);
+      for(let i=1;i<zooms.length;i++){
+        const part=Math.log(zooms[i]/zooms[i-1])/span;
+        assert.ok(part>=0&&part<.2,'Zoom reversed or skipped a phase: '+zooms);
+      }
+    }
+    console.log(width+'px: Shaluli entry and return kept the canvas fixed, '+inward.length+'/'+outward.length+' zoom samples.');
+  }finally{await page.close()}
+}
 (async()=>{
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
+  await checkRangeFlight(b,596,1187);
+  await checkRangeFlight(b,1378,900);
   for(const width of [320,1378]){
    const p=await b.newPage({viewport:{width,height:width===320?680:900},hasTouch:width===320,isMobile:width===320,reducedMotion:'reduce'});
    const errors=[];
    p.on('pageerror',e=>errors.push(e.message));
    await p.goto(new URL('#story=overview',base).href);
    await p.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
+   const mapRect=()=>p.locator('#ha-scene > canvas').boundingBox();
+   const initial=await mapRect();
    for(const [type,ids] of Object.entries(cases)){
     for(const id of ids){
      const route='#story=overview&'+type+'='+id;
@@ -30,6 +90,7 @@ async function readIfNeeded(page,control){
      await p.waitForFunction(h=>location.hash===h&&history.state?.atlas?.route===h,route,{timeout});
      const cue=hasGroup[type].has(id) ? '[data-geography-kind=group]' : '[data-geography-label]';
      await p.locator(cue+':visible').first().waitFor({timeout});
+     assert.deepEqual(await mapRect(),initial,width+'px: '+route+' changed the map bounds');
     }
    }
    for(const [river,place,toHash] of [['146','ugong','#place=ugong'],['15','yulong','#group=yulong']]){

@@ -20,9 +20,14 @@
 #hengduan-atlas .map-intro{display:none}
 #hengduan-atlas [data-mobile-view] .panel details>summary{cursor:pointer}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
-  #hengduan-atlas[data-view=story] .atlas .rail{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;background:#254438}
+  #hengduan-atlas[data-view=story] .atlas .rail{grid-template-columns:1fr 1fr minmax(max-content,1fr);gap:0;padding:0;background:#254438}
   #hengduan-atlas .atlas .rail button{border-radius:0}
-  #hengduan-atlas[data-chapter=overview] #ha-map-view[data-mobile-view=map] .map-intro{display:block;grid-column:1/-1;margin:0;padding:12px 17px;background:#f6f4e9;color:#254438;font:600 1rem/1.55 "Songti SC","STSong",serif}
+  /* The paper caption covers the map edge without resizing its projection. */
+  #hengduan-atlas .scene .map-heading{position:absolute;inset:0 0 auto;z-index:6;pointer-events:none}
+  #hengduan-atlas .map-heading .map-brand{position:relative;width:fit-content}
+  #hengduan-atlas #ha-map-view[data-mobile-view=map] .map-intro:not([hidden]){display:grid;margin:0;pointer-events:auto}
+  #hengduan-atlas .map-intro span{grid-area:1/1;align-self:center}
+  #hengduan-atlas .map-intro:has(.range-caption:not(:empty)) span:first-child{visibility:hidden}
   #hengduan-atlas[data-view=story] .head .modes button[data-mode=columns]{display:block}
   #hengduan-atlas[data-chapter=overview] .atlas .panel{display:flex;flex-direction:column}
   #hengduan-atlas[data-chapter=overview] #ha-map-view[data-mobile-view=map] .atlas .panel{display:none}

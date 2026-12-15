@@ -7,11 +7,11 @@ function advanceMapTween(tween,now,duration,maxStep){
   const previous=tween.elapsed??0;
   tween.last=Math.max(last,now);
   let next=Math.max(previous+Math.min(delta,maxStep),elapsed/2);
-  // During a close approach, a late render must not skip most of a zoom.
-  if(tween.localApproach){
+  // A late terrain frame must not skip the middle of a regional or local zoom.
+  if(tween.regionalApproach||tween.localApproach){
     // An unusually slow pullback can spend seconds on each frame. Once the
     // clock is over a duration behind, keep the phases but catch up faster.
-    const stalledReturn=tween.returning&&elapsed-previous>duration;
+    const stalledReturn=tween.localApproach&&tween.returning&&elapsed-previous>duration;
     next=Math.min(next,previous+duration/(stalledReturn?4:10));
   }
   if(tween.checkpoints){

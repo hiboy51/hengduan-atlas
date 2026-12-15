@@ -22,7 +22,7 @@
 #hengduan-atlas.folio .head .modes button[aria-pressed=true]{color:var(--rust);box-shadow:none}
 #hengduan-atlas.folio .head .modes button:hover{background:var(--wash)}
 #hengduan-atlas.folio .atlas .map-intro{box-shadow:inset 0 1px var(--rule);text-wrap:pretty;position:relative;padding-inline-start:42px}
-#hengduan-atlas.folio .atlas .map-intro:before{content:"";position:absolute;top:1.43em;left:16px;width:1.05em;height:2px;background:var(--rust)}
+#hengduan-atlas.folio .atlas .map-intro:before{content:"";position:absolute;top:calc(50% - 1px);left:16px;width:1.05em;height:2px;background:var(--rust)}
 #hengduan-atlas.folio .scene[data-model=true]>canvas{filter:saturate(.65) sepia(.24) brightness(1.16) contrast(.92)}
 #hengduan-atlas.folio .scene .range-marker{font:700 13px/1.3 var(--serif);color:#192f27;background:#fff9e8ed;letter-spacing:.12em;border:0;border-left:3px solid var(--range-tone);border-radius:1px;box-shadow:0 1px 5px #16281933}
 #hengduan-atlas.folio .scene .range-context.overview-river{color:#c1f9ff;background:#123c48e6;font-size:12px;border-radius:0;letter-spacing:.15em;font-weight:600}
@@ -98,7 +98,7 @@
  #hengduan-atlas.folio .head .mast span{display:none}
  #hengduan-atlas.folio .scene .range-marker{font-size:11px;letter-spacing:0}
  #hengduan-atlas.folio .scene .range-context.overview-river{font-size:10px;letter-spacing:.03em}
- #hengduan-atlas.folio[data-chapter=overview] #ha-map-view[data-mobile-view=map] .map-intro{background:var(--paper);color:var(--ink);font:600 16px/1.6 var(--serif);padding:10px 16px 10px 42px}
+ #hengduan-atlas.folio #ha-map-view[data-mobile-view=map] .map-intro{background:var(--paper);color:var(--ink);font:600 16px/1.6 var(--serif);padding:10px 16px 10px 42px}
 }
 @media(max-width:365px){#hengduan-atlas.folio .head .mast .mark{display:none}#hengduan-atlas.folio .head{padding-inline:7px}}
 #hengduan-atlas.folio .plate{display:none}
