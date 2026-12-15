@@ -173,3 +173,11 @@
 #hengduan-atlas.folio .area-track:after{content:"";position:absolute;left:calc(var(--estimate) - var(--error));width:calc(2 * var(--error));box-sizing:border-box;top:1px;height:14px;border-inline:2px solid #872f16;background:linear-gradient(#872f16,#872f16) center/100% 2px no-repeat;filter:drop-shadow(0 1px 0 #fff9)}
 #hengduan-atlas.folio .ice-area .area-scale{margin:5px 0 14px;color:#476056;font-size:.75rem}
 #hengduan-atlas.folio .ice-area :is(small,a){display:block;font:400 .79rem/1.65 system-ui}
+
+/* One photographic index for the view and its station. */
+#hengduan-atlas.folio .panel .paired-photos{border-color:var(--rule);padding-block:12px 4px}
+#hengduan-atlas.folio .panel .paired-photos h2{font:700 1.1rem/1.4 var(--serif);margin:0;color:var(--ink)}
+#hengduan-atlas.folio .panel .paired-photos .external-photo-list{gap:0}
+#hengduan-atlas.folio .panel .paired-photos li+li{border-top:1px solid var(--rule)}
+#hengduan-atlas.folio .panel .paired-photos a{border:0;border-radius:0;background:none;padding:11px 0;gap:4px 10px;color:var(--rust);font-size:.94rem;font-weight:600}
+#hengduan-atlas.folio .panel .paired-photos small{color:#476056;font-weight:400;font-size:.78rem}

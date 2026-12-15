@@ -262,6 +262,19 @@ def check_data():
     print(f"Photo coverage across {len(dual)} dual-role landmarks: {complete} complete, "
           f"{len(only_place)} place only, {len(only_view)} view only, {len(none)} without photos.")
 
+    # A source link can fill an online gap but is not an offline photograph.
+    missing_roles = []
+    for id in sorted(dual):
+        roles = {entry["role"] for entry in external_photos.get(id, [])}
+        if id in photos:
+            roles.add("place")
+        if id + "-view" in photos or photos.get(id, {}).get("alsoObservation"):
+            roles.add("observation")
+        if roles != {"place", "observation"}:
+            missing_roles.append(id + " (" + ", ".join(sorted({"place", "observation"} - roles)) + ")")
+    print(f"Both roles including external references: {len(dual)-len(missing_roles)}/{len(dual)}. "
+          f"Missing: {', '.join(missing_roles) or 'none'}")
+
     boundaries = read_literal("data/vectors/provincial-boundaries.js")
     assert urlsplit(boundaries["source"]).scheme == "https" and boundaries["license"]
     assert boundaries["bounds"] == elevations["regional"]["bounds"]

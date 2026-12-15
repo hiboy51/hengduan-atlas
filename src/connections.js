@@ -29,6 +29,8 @@ const placeConnections = {
     ['yunrao-yala','从云绕雅拉向东看主峰'],
     ['balang-shengdu','从八郎生都隔着草甸望雅拉']
   ],
+  yuzixi:[['ge-di-la-mu','换到东北侧的格底拉姆，看雅拉旁的雅姆雪山']],
+  'ge-di-la-mu':[['yuzixi','换到西南侧的鱼子西，看雅拉峰前的山脊']],
   'yunrao-yala':[
     ['balang-shengdu','换到西南侧的八郎生都，看山脊的轮廓怎样变']
   ],

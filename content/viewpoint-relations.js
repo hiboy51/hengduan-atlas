@@ -70,7 +70,7 @@ const viewpointRelations={
   "bing": {
     "label": "怒江第一湾观景台",
     "area": "close-bing",
-    "explanation": "从高处看怒江绕过山脚。这里用稍高的角度，让河湾的两段水道都能入画。",
+    "explanation": "怒江绕过山脚折回，来水与去水之间夹着一片向江心伸出的土地。",
     "source": "https://www.ynxc.gov.cn/html/2026/ggzslm_0805/3036451.html",
     "point": [
       98.63527,
@@ -99,7 +99,7 @@ const viewpointRelations={
   "yuzixi": {
     "label": "鱼子西",
     "area": "close-yala",
-    "explanation": "从鱼子西向北望雅拉雪山，近处是新都桥北面的草地与山脊。",
+    "explanation": "从鱼子西向北偏东望，雅拉峰前横着一道较低的山脊。郑钰霖的照片里，峰顶和山脚各有一层云。",
     "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
     "target": "yala",
     "subject": "雅拉雪山",
@@ -110,7 +110,7 @@ const viewpointRelations={
   "ge-di-la-mu": {
     "label": "格底拉姆",
     "area": "close-yala",
-    "explanation": "格底拉姆和鱼子西相邻，从这处高地往东北可望雅拉雪山。",
+    "explanation": "从格底拉姆向北偏东望，雅拉与雅姆雪山并排出现。陈子卓的照片里，两座雪峰之间的山脊向下凹。",
     "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
     "target": "yala",
     "subject": "雅拉雪山",

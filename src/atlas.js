@@ -557,7 +557,9 @@ function landmarkPhotos(id,member=null){
 function externalPhotoReferences(references){
   const section=document.createElement('aside'),heading=document.createElement('h2'),list=document.createElement('ul');
   section.className='external-photo-references';
-  heading.textContent=references.every(item=>item.role==='observation')?'从这里望出去':'外部实拍';
+  const paired=new Set(references.map(item=>item.role)).size>1;
+  section.classList.toggle('paired-photos',paired);
+  heading.textContent=paired?'观景点与远山':references[0].role==='observation'?'从这里望出去':'外部实拍';
   list.className='external-photo-list';
   for(const {role,title,source,url} of references){
     const item=document.createElement('li'),link=document.createElement('a');
@@ -570,7 +572,7 @@ function externalPhotoReferences(references){
     link.href=url;
     link.target='_blank';
     link.rel='noopener noreferrer';
-    link.setAttribute('aria-label',title+'（新标签页打开）');
+    link.setAttribute('aria-label',meta.textContent+'，'+title+'（新标签页打开）');
     link.dataset.referenceRole=role;
     link.append(text,meta,arrow);
     item.append(link);list.append(item);
