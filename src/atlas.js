@@ -571,7 +571,7 @@ function externalPhotoReferences(references){
   section.append(heading,list);
   return section;
 }
-function photoFigure(data,kind=null,role=null){
+function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
   figure.className=kind?'photo landmark-photo':'photo';
   if(kind) figure.dataset.photoKind=kind;
@@ -580,9 +580,9 @@ function photoFigure(data,kind=null,role=null){
   action.setAttribute('aria-label','查看实拍：'+data.caption);
   const img=document.createElement('img');
   img.alt=data.alt;
+  img.loading=loading;
   img.src=data.src;
   img.decoding='async';
-  if(kind) img.loading='eager';
   if(data.width&&data.height){
     img.width=data.width;
     img.height=data.height;
@@ -1081,7 +1081,27 @@ const readingCover=root.querySelector('.reading-cover');
 const chapterCovers={overview:null,relief:'river'};
 let currentCover;
 
+function updateOverviewPlate(){
+  const plate=root.querySelector('.reading-header .plate');
+  const overview=state.mode==='story'&&!state.ridge&&state.story==='overview';
+  if(!overview){plate.replaceChildren();return;}
+  if(plate.childElementCount) return;
+  const id='yangtze-first-bend';
+  const figure=photoFigure(landmarkPhotographs[id],null,null,'lazy');
+  const caption=figure.querySelector('figcaption');
+  const observation=document.createElement('span');
+  observation.textContent=landmarkPhotographs[id].caption+'。';
+  const credit=caption.querySelector('a');
+  credit.textContent=landmarkPhotographs[id].author;
+  credit.setAttribute('aria-label','摄影与原图出处 · '+credit.textContent);
+  caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
+  const visit=makeButton(id,'list');
+  visit.textContent='在地图上看石鼓 · 长江第一湾 →';
+  plate.append(figure,visit);
+}
+
 function updateReadingCover(){
+  updateOverviewPlate();
   const key=state.ridge?null:state.mode==='story'?chapterCovers[state.story]:null;
   if(currentCover===key) return;
   currentCover=key;
@@ -1139,7 +1159,7 @@ function renderAtlasArticle(story,place){
     landmark.append(visit);
 
     const narrative=document.createElement('div');
-    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。向南，怒江和澜沧江出境后分别称萨尔温江和湄公河。金沙江是长江上游，绕过山岭转向东流。</p></section>';
+    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓转向，沿着弯曲的河谷向东流。它是长江的上游，江水最终流入东海。</p></section>';
     guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
     guide.querySelector('p').textContent='在雅砻江和大渡河之间，找到大雪山的主峰贡嘎。翻到东坡，高处的积雪压实成冰，沿海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
     const scope=document.createElement('details');

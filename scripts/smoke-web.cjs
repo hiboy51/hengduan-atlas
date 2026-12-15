@@ -45,10 +45,14 @@ async function checkLargeMobileText(browser) {
         const surface=selector=>[style(selector).backgroundColor,style(selector).backgroundImage];
         return {
           tools:surface('.mobile-map-tools'), tabs:surface('.mobile-map-switch'),
+          header:surface('.head'), chapters:surface('.rail'), intro:surface('.map-intro'),
           chapter:style('.rail button[aria-pressed=true]').color,
           active:style('.mobile-map-switch button[aria-pressed=true]').color
         };
       });
+      for(const part of ['chapters','intro','tools','tabs']){
+        assert.deepEqual(dock[part],dock.header,'Continuous atlas paper from masthead to '+part);
+      }
       assert.deepEqual(dock.tools,dock.tabs,'Both rows share the same dock surface');
       assert.equal(dock.chapter,dock.active,'Chapter and map selection use the same accent');
       assert.equal(await page.locator('.mobile-camera-tools .dock-caption:visible, .mobile-camera-tools .map-fullscreen-label:visible').count(),3);

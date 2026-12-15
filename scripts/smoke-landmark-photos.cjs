@@ -50,7 +50,19 @@ async function checkPhoto(page,id,offline=false){
       });
       await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
       await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
-      assert.equal(fetched.length,0,'Overview startup must not fetch the landmark photo library');
+      if(mobile){
+        assert.equal(fetched.length,0,'Hidden overview must not request photos');
+        await page.locator('button[data-mobile-view=reading]').click();
+      }
+      const panorama=page.locator('.reading-header .plate img');
+      await panorama.evaluate(img=>img.decode());
+      assert.equal(fetched.length,1,'Only the selected overview photograph loads');
+      assert.equal(await panorama.getAttribute('alt'),photos['yangtze-first-bend'].alt);
+      assert.ok(await panorama.evaluate(img=>Math.abs(img.clientHeight-img.clientWidth*img.naturalHeight/img.naturalWidth)<1));
+      await page.locator('.plate [data-place=yangtze-first-bend]').click();
+      await page.waitForFunction(()=>location.hash==='#place=yangtze-first-bend',null,{timeout});
+      await page.goBack({waitUntil:'commit'});
+      await panorama.waitFor({state:'attached',timeout});
       for(const [id,route] of [
         ['gongga','#place=gongga'],['jiuzhai-five-color','#group=jiuzhai&member=jiuzhai-five-color&detail=1'],
         ['zhongshan','#group=gongga&member=zhongshan'],['zoige-flower-lake','#group=zoige&member=zoige-flower-lake'],
