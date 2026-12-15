@@ -1350,14 +1350,18 @@ function openColumn(key,articleId,sectionId){
     const title=document.createElement('h2');
     title.textContent=heading;
     section.append(title);
-    if(article.id==='how-to-read-snowline'&&id==='2'){
-      section.append(root.querySelector('#ha-ice-diagram').content.cloneNode(true));
-    }
     for(const paragraphText of Array.isArray(copy)?copy:[copy]){
       const paragraph=document.createElement('p');
       paragraph.textContent=paragraphText;
       section.append(paragraph);
     }
+    const plate=article.fieldPhotos?.[id];
+    if(plate){
+      const photo=photoFigure({...landmarkPhotographs[plate.key],caption:plate.caption},null,null,'lazy');
+      photo.classList.add('field-photo');
+      section.append(photo);
+    }
+    if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
     const observation=articleObservations[article.id]?.[id];
     if(observation){
       const inset=document.createElement('div');

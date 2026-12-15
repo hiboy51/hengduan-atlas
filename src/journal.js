@@ -83,3 +83,43 @@ function addConnections(id){
   if(photo)photo.after(next);
   else placeFacts.append(next);
 }
+
+// A shared zero baseline, with the published uncertainty drawn around each estimate.
+function glacierAreaFigure({observations,source}){
+  const figure=document.createElement('figure');
+  figure.className='ice-area';
+  const title=document.createElement('figcaption');
+  title.textContent='海螺沟冰缘裸地面积 · 平方公里';
+  figure.append(title);
+  const limit=Math.ceil(Math.max(...observations.map(([,value,error])=>value+error))*2)/2;
+  for(const [year,value,error] of observations){
+    const row=document.createElement('div');
+    const date=document.createElement('strong');
+    date.textContent=year+' 年';
+    const number=document.createElement('span');
+    number.textContent=value.toFixed(2)+' ± '+error.toFixed(2);
+    const track=document.createElement('div');
+    track.className='area-track';
+    track.setAttribute('aria-hidden','true');
+    track.style.setProperty('--estimate',100*value/limit+'%');
+    track.style.setProperty('--error',100*error/limit+'%');
+    row.append(date,number,track);
+    figure.append(row);
+  }
+  const axis=document.createElement('div');
+  axis.className='area-scale';
+  for(let tick=0;tick<=limit;tick+=.5){
+    const label=document.createElement('span');
+    label.textContent=String(tick);
+    axis.append(label);
+  }
+  const note=document.createElement('small');
+  note.textContent='青色条表示估算面积，红线标出论文给出的误差范围。';
+  const link=document.createElement('a');
+  link.textContent='数据来源 · Earth Surface Dynamics，2022，图 4';
+  link.href=source[1];
+  link.target='_blank';
+  link.rel='noopener';
+  figure.append(axis,note,link);
+  return figure;
+}
