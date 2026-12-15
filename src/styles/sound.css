@@ -16,3 +16,4 @@
 #ha-sound [aria-checked=true] i:after{margin-left:auto}
 #ha-sound p{font-size:.85rem;color:var(--rust)}
 #ha-sound p:empty{display:none}
+#hengduan-atlas #ha-score{display:block;width:100%;min-height:44px;box-sizing:border-box;margin:0 0 16px;padding:6px 10px;border:0;border-radius:4px;color:var(--ink);background-color:var(--wash);font:600 1rem/1.5 var(--serif);text-overflow:ellipsis;cursor:pointer}

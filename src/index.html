@@ -222,12 +222,17 @@
   <form method="dialog"><button aria-label="关闭声音设置">完成</button></form>
   <h2 id="ha-sound-title">声音</h2>
   <button type="button" role="switch" aria-checked="false" data-sound="music" aria-label="背景音乐">
-    <span>背景音乐<small>《岭间》 · 笛声、弦乐与铜管</small></span><i aria-hidden="true"></i>
+    <span>背景音乐</span><i aria-hidden="true"></i>
   </button>
+  <select id="ha-score" aria-label="选择背景音乐">
+    <option value="ridges-v3">岭间 · 笛声与铜管</option>
+    <option value="pass">越过山口 · 圆号与弦乐</option>
+    <option value="river">江源 · 远歌与拨弦</option>
+  </select>
+  <p role="status"></p>
   <button type="button" role="switch" aria-checked="false" data-sound="cue" aria-label="探索音效">
     <span>探索音效<small>按钮、视角与地图探索</small></span><i aria-hidden="true"></i>
   </button>
-  <p role="status"></p>
 </dialog>
 <dialog id="ha-media" aria-label="地貌实拍大图">
   <div class="dialog-head"><form method="dialog"><button type="submit">关闭大图</button></form></div>

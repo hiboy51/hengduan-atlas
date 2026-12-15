@@ -254,32 +254,41 @@ function playRidgeCue(ctx,out,kind,time){
   }
 }
 
+/* @include src/music/pass.js */
+/* @include src/music/river.js */
+/* @include src/music/scores.js */
+
 const atlasSound=(()=>{
   const toggle=root.querySelector('#ha-sound-toggle');
   const dialog=root.querySelector('#ha-sound');
   const status=dialog.querySelector('[role=status]');
   const switches=dialog.querySelectorAll('[data-sound]');
   const enabled={music:false,cue:false};
-  let context,rendering,player,level,idleTimer,revision=0;
+  const score=dialog.querySelector('#ha-score');
+  const requested=new URLSearchParams(location.search).get('score');
+  if(Object.hasOwn(atlasScores,requested))score.value=requested;
+  const voices=new Map();
+  let context,preparing,player,idleTimer,cached;
   toggle.inert=false;
   toggle.addEventListener('click',()=>dialog.showModal());
   function sync(){
     for(const control of switches)control.setAttribute('aria-checked',String(enabled[control.dataset.sound]));
     toggle.toggleAttribute('data-playing',enabled.music||enabled.cue);
   }
-  function stop(){
-    if(!player)return;
-    const now=context.currentTime;
-    const volume=level.gain.value;
-    level.gain.cancelScheduledValues(now);
-    level.gain.setValueAtTime(volume,now);
-    level.gain.setTargetAtTime(0,now,.024);
-    player.stop(now+.14);
+  function stop(fade=.14){
+    // Include the outgoing voice if mute interrupts a crossfade.
+    for(const [voice,gain] of voices){
+      const now=context.currentTime;
+      const volume=gain.value;
+      gain.cancelScheduledValues(now);
+      gain.setValueAtTime(volume,now);
+      gain.linearRampToValueAtTime(0,now+fade);
+      voice.stop(now+fade);
+    }
     player=null;
   }
   function fail(){
     enabled.music=enabled.cue=false;
-    revision++;
     stop();
     sync();
     status.textContent='声音暂时无法播放，请稍后重试。';
@@ -293,7 +302,47 @@ const atlasSound=(()=>{
     else if(!enabled.music&&!enabled.cue)idleTimer=setTimeout(()=>context.suspend().catch(()=>{}),180);
     else context.resume().catch(fail);
   }
-  for(const control of switches)control.addEventListener('click',async()=>{
+  // Render one score at a time. Re-read the selection after every await so
+  // a slow render cannot start music after mute or replace a later choice.
+  async function prepare(){
+    status.textContent='';
+    if(!enabled.music){stop();return}
+    if(player&&cached.id===score.value)return;
+    status.textContent='正在准备《'+atlasScores[score.value].title+'》…';
+    if(preparing)return;
+    preparing=true;
+    try{
+      while(enabled.music&&(!player||cached.id!==score.value)){
+        const id=score.value;
+        const track=atlasScores[id];
+        let buffer;
+        try{
+          buffer=cached?.id===id?cached.buffer:await track.render();
+        }catch(error){
+          if(!enabled.music||score.value!==id)continue;
+          throw error;
+        }
+        if(!enabled.music||score.value!==id)continue;
+        const fade=player ? .45 : .65;
+        stop(fade);
+        cached={id,buffer};
+        player=context.createBufferSource();
+        const level=context.createGain();
+        voices.set(player,level.gain);
+        player.addEventListener('ended',event=>voices.delete(event.target));
+        level.gain.setValueAtTime(0,context.currentTime);
+        level.gain.linearRampToValueAtTime(track.gain,context.currentTime+fade);
+        player.buffer=buffer;
+        player.loop=true;
+        player.connect(level).connect(context.destination);
+        player.start();
+      }
+      status.textContent='';
+    }catch{fail()}
+    finally{preparing=false}
+  }
+  score.addEventListener('change',prepare);
+  for(const control of switches)control.addEventListener('click',()=>{
     const key=control.dataset.sound;
     enabled[key]=!enabled[key];
     sync();
@@ -308,26 +357,8 @@ const atlasSound=(()=>{
         if(!enabled.music)status.textContent='';
         return;
       }
-      const current=++revision;
-      status.textContent='';
-      if(!enabled.music){stop();return}
-      if(!rendering)status.textContent='正在准备《岭间》…';
-      rendering??=renderRidges();
-      const buffer=await rendering;
-      if(current!==revision)return;
-      status.textContent='';
-      player=context.createBufferSource();
-      level=context.createGain();
-      level.gain.setValueAtTime(0,context.currentTime);
-      level.gain.linearRampToValueAtTime(.74,context.currentTime+.65);
-      player.buffer=buffer;
-      player.loop=true;
-      player.connect(level).connect(context.destination);
-      player.start();
-    }catch{
-      rendering=null;
-      fail();
-    }
+      prepare();
+    }catch{fail()}
   });
   document.addEventListener('visibilitychange',activity);
   window.addEventListener('pagehide',()=>context?.suspend().catch(()=>{}));

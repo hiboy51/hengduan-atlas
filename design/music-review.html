@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山口与江源 · 穿行横断试听室</title>
+<style>
+*{box-sizing:border-box}
+:root{--pine:#153c36;--ink:#1f463e;--rust:#a84022;--line:#cdc6af;--paper:#fbf7eb;--serif:"Songti SC","STSong",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui}
+main{width:min(90%,740px);margin:0 auto;padding:clamp(16px,4vh,54px) 0}
+header,footer,.caption,.row,.time{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:9px 0;border-top:1px solid var(--pine);font:600 13px/1.8 system-ui;letter-spacing:.09em}
+header{border-top:3px solid var(--pine);border-bottom:1px solid var(--line)}
+header b{font:700 19px/1.5 var(--serif)}
+a{color:var(--rust);text-decoration:none;font-weight:650}
+h1,h2,p{margin:0}
+h1{font:700 clamp(32px,6vw,48px)/1.25 var(--serif);letter-spacing:.04em;margin:24px 0 6px}
+p{color:#4a6357}
+button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;min-height:44px;padding:0}
+button:focus-visible,a:focus-visible,.graph:focus-within{outline:3px solid #dd8956;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0}
+nav button{border-top:1px solid var(--line);font:700 clamp(16px,3vw,22px)/1.4 var(--serif);padding:12px 0}
+small{font:500 12px/1.7 system-ui;letter-spacing:.12em;display:block}
+nav [aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+nav [aria-pressed=true] small,.time a{color:#efca87}
+.player{background:var(--pine);color:var(--paper);padding:clamp(18px,4vw,30px)}
+.row{gap:clamp(13px,3vw,26px)}
+#play{background:#f3d59f;color:var(--pine);width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center}
+#play:before{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:currentColor;margin-left:4px}
+#play[aria-label=暂停]:before{border:0;border-inline:5px solid currentColor;width:6px;height:18px;margin:0}
+.graph{position:relative;flex:1;height:84px;--at:0%}
+svg,input{width:100%;height:100%;display:block;position:absolute;inset:0;margin:0;cursor:pointer}
+svg{stroke:#8bb2a0;stroke-width:2.6}
+svg.played{stroke:#f3d59f;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+.graph:after{content:"";position:absolute;left:var(--at);top:0;height:100%;width:2px;background:#fcda9d;pointer-events:none}
+input{opacity:0}
+.time{font:500 13px/1.6 system-ui;font-variant-numeric:tabular-nums;margin:6px 0 15px;color:#e0e5d8}
+#parts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #627f75}
+#parts button{padding:12px 0 0;font-weight:650;letter-spacing:.06em}
+#parts button[aria-current=true]{color:#ffda96;box-shadow:inset 0 2px}
+.caption{padding:14px 0 20px;align-items:baseline}
+.caption a{flex:none}
+.check{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:10px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h2{font:700 19px/1.6 var(--serif)}
+.check p,.caption{font-size:14px}
+.actions{display:flex;gap:20px}
+.actions button{font-weight:650;border-bottom:1px solid var(--rust);color:var(--rust)}
+footer{letter-spacing:0;flex-wrap:wrap}
+@media(max-width:520px){
+  h1{margin-top:16px}nav{margin-top:16px}nav button{padding:9px 0}
+  .graph{height:68px}#play{width:46px;height:46px}
+  .caption{display:block}.caption a{display:inline-block;padding-top:8px}
+  .check{padding-top:14px}.actions{justify-content:space-between;width:100%;gap:4px}
+}
+</style>
+<main>
+<header><b>穿行横断</b><span>原创配乐　／　试听室</span></header>
+<h1>山口与江源</h1>
+<p>选一段播放，换曲就能听到对应段落。三首曲子的整体响度接近。</p>
+<nav aria-label="比较曲目">
+  <button data-id="pass"><small>候选 A</small>越过山口</button>
+  <button data-id="river"><small>候选 B</small>江源</button>
+  <button data-id="ridges-v3"><small>原版对照</small>岭间</button>
+</nav>
+<section class="player" aria-label="配乐试听">
+  <div class="row">
+    <button id="play" aria-label="播放"></button>
+    <div class="graph">
+      <svg viewBox="0 -55 640 110" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <svg class="played" viewBox="0 -55 640 110" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+      <input type="range" min="0" step="0.1" aria-label="播放进度">
+    </div>
+  </div>
+  <div class="time"><span id="clock"></span><a id="save" download>下载 MP3 ↓</a></div>
+  <div id="parts"></div>
+  <audio loop preload="auto"></audio>
+  <div role="status"></div>
+</section>
+<div class="caption"><p id="notes"></p><a id="map">带到贡嘎地图 ↗</a></div>
+<div class="check">
+  <div><h2>试试地图里的声音</h2><p>在高潮处点一下，听提示音是否清楚。</p></div>
+  <div class="actions">
+    <button data-cue="tap">轻触</button><button data-cue="near">进入近景</button>
+    <button data-cue="vista">远眺</button><button data-cue="article">打开专题</button>
+  </div>
+</div>
+<footer><span>地图默认静音，点刊名旁的喇叭开启背景音乐。</span><!-- archive --></footer>
+</main>
+<script src="scores.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const all=s=>Array.from(document.querySelectorAll(s));
+const music=$('audio'),range=$('input'),play=$('#play');
+const parts=['开场','展开','高潮','回落'];
+const cues={
+  pass:[0,35,71,83],
+  river:[0,32,65,89],
+  'ridges-v3':[0,24,60,84]
+};
+const notes={
+  pass:'圆号先吹出三个上行音，弦乐接过旋律。到山口，两条声部才合在一起。',
+  river:'一声无词的呼唤从远处传来，另一侧低声回应。近处的拨弦渐渐汇入合唱。',
+  'ridges-v3':'《岭间》第三版。笛声渐远，低鼓、短弓与铜管一起推进。'
+};
+const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+let id,offset=0,wanted=false,ready=false,request=0;
+const buttons=parts.map((label,i)=>{
+  const button=document.createElement('button');
+  button.onclick=()=>seek(cues[id][i],true);
+  $('#parts').append(button);
+  return button;
+});
+function position(){
+  const total=tracks[id].seconds;
+  $('.graph').style.setProperty('--at',100*offset/total+'%');
+  range.value=offset;
+  range.setAttribute('aria-valuetext',time(offset));
+  $('#clock').textContent=time(offset)+'　/　'+time(Math.round(total));
+  buttons.forEach((btn,i)=>btn.setAttribute('aria-current',offset>=cues[id][i]&&offset<(cues[id][i+1]??Infinity)));
+  play.setAttribute('aria-label',wanted?'暂停':'播放');
+}
+function error(){
+  wanted=false;
+  position();
+  $('[role=status]').textContent='音频暂时无法播放，请重新选择曲目。';
+}
+function seek(t,start){
+  offset=t;
+  wanted=start;
+  position();
+  if(!ready)return;
+  music.currentTime=t;
+  if(!start){music.pause();return}
+  music.play().catch(e=>{if(e.name!=='AbortError')error()});
+}
+async function choose(key){
+  if(id===key&&ready)return;
+  // Match musical sections, not timestamps, across scores of different lengths.
+  const section=id?cues[id].findLastIndex(t=>t<=offset):0;
+  const version=++request;
+  id=key;
+  history.replaceState(null,'','?score='+id);
+  ready=false;
+  music.pause();
+  offset=cues[id][section];
+  const track=tracks[id];
+  range.max=track.seconds;
+  all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  const d=track.shape.map((v,i)=>'M'+(i*4+2)+' '+(-v)+'v'+(2*v)).join('');
+  all('path').forEach(p=>p.setAttribute('d',d));
+  buttons.forEach((btn,i)=>btn.innerHTML=parts[i]+'<small>'+time(cues[id][i])+'</small>');
+  $('#notes').textContent=notes[id];
+  $('#map').href='../?score='+id+'#group=gongga';
+  $('#save').href=id+'.mp3';
+  $('#save').download=track.title+'.mp3';
+  $('[role=status]').textContent='';
+  position();
+  try{
+    // Blob URLs allow immediate seeking even on a server without byte ranges.
+    const result=await fetch(id+'.mp3');
+    if(!result.ok)throw Error();
+    const blob=await result.blob();
+    if(version!==request)return;
+    if(music.src)URL.revokeObjectURL(music.src);
+    music.onloadedmetadata=()=>{
+      if(version!==request)return;
+      ready=true;
+      seek(offset,wanted);
+    };
+    music.src=URL.createObjectURL(blob);
+  }catch{if(version===request)error()}
+}
+play.onclick=()=>seek(ready?music.currentTime:offset,!wanted);
+range.oninput=()=>seek(+range.value,wanted);
+music.ontimeupdate=()=>{if(ready&&!music.seeking){offset=music.currentTime;position()}};
+music.onerror=error;
+all('nav button').forEach(b=>b.onclick=()=>choose(b.dataset.id));
+let context,bus;
+all('[data-cue]').forEach(b=>b.onclick=()=>{
+  context??=new AudioContext();
+  context.resume();
+  const now=context.currentTime;
+  if(bus)bus.gain.setTargetAtTime(0,now,.014);
+  bus=context.createGain();
+  bus.connect(context.destination);
+  playRidgeCue(context,bus,b.dataset.cue,now);
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){seek(offset,false);context?.suspend()}
+});
+const requested=new URLSearchParams(location.search).get('score');
+choose(Object.hasOwn(tracks,requested)?requested:'river');
+</script>
+</html>

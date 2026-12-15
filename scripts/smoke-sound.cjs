@@ -6,14 +6,25 @@ const base=process.argv[2]||'http://127.0.0.1:8890/';
 async function check(browser,width,url){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?780:880},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
-  page.setDefaultTimeout(18000);
+  page.setDefaultTimeout(30000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
-    window.probe={players:[],tones:0};
+    window.probe={players:[],tones:0,pending:0};
+    window.OfflineAudioContext=class extends OfflineAudioContext{
+      async startRendering(){
+        probe.pending++;
+        try{return await super.startRendering()}finally{probe.pending--}
+      }
+    };
     window.AudioContext=class extends AudioContext{
       constructor(...args){super(...args);probe.ctx=this}
-      createBufferSource(){const node=super.createBufferSource();probe.players.push(node);return node}
+      createBufferSource(){
+        const node=super.createBufferSource();
+        node.onended=()=>node.ended=true;
+        probe.players.push(node);
+        return node;
+      }
       createOscillator(){probe.tones++;return super.createOscillator()}
     };
   });
@@ -21,6 +32,7 @@ async function check(browser,width,url){
   const music=()=>page.locator('[data-sound=music]').click();
   const cue=()=>page.locator('[data-sound=cue]').click();
   const close=()=>page.locator('#ha-sound form button').click();
+  const select=id=>page.locator('#ha-score').selectOption(id);
   const visibility=hidden=>page.evaluate(hidden=>{
     Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
     document.dispatchEvent(new Event('visibilitychange'));
@@ -38,6 +50,8 @@ async function check(browser,width,url){
     }
     await open();
     assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
+    await select('river');
+    await select('ridges-v3');
     assert.equal(await page.evaluate(()=>!!probe.ctx),false);
     await cue();
     assert.equal(await page.evaluate(()=>probe.players.length),0);
@@ -114,8 +128,26 @@ async function check(browser,width,url){
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
     await visibility(false);
     await page.waitForFunction(()=>probe.ctx.state==='running');
-    await open();await music();
+    const locationBefore=page.url();
+    await open();
+    // A changed selection while rendering must never start the stale score.
+    await select('pass');
+    await select('river');
+    await page.waitForFunction(()=>probe.players.length>=2&&probe.players[0].ended);
+    assert.deepEqual(await page.evaluate(()=>probe.players.map(p=>p.buffer.duration)),[96,104]);
+    await select('pass');
+    await page.waitForFunction(()=>probe.players.length===3);
+    assert.ok(await page.evaluate(()=>probe.players[2].loop&&Math.abs(probe.players[2].buffer.duration-101.95)<.001));
+    assert.equal(page.url(),locationBefore);
+    // Mute during the crossfade. Neither voice can leak on the next resume.
+    await page.locator('[data-sound=music]').evaluate(button=>button.click());
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
+    assert.ok(await page.evaluate(()=>probe.players.every(p=>p.ended)));
+    await select('river');
+    await music();await music();
+    await page.waitForFunction(()=>probe.ctx.state==='suspended');
+    await page.waitForFunction(()=>probe.pending===0&&!document.querySelector('#ha-sound [role=status]').textContent);
+    assert.equal(await page.evaluate(()=>probe.players.length),3);
     assert.deepEqual(errors,[]);
     console.log(width,stats);
   }finally{await page.close()}
