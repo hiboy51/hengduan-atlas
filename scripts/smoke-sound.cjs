@@ -32,7 +32,19 @@ async function check(browser,width,url){
   const music=()=>page.locator('[data-sound=music]').click();
   const cue=()=>page.locator('[data-sound=cue]').click();
   const close=()=>page.locator('#ha-sound form button').click();
-  const select=id=>page.locator('#ha-score').selectOption(id);
+  const mute=async()=>{
+    const button=page.locator('#ha-sound-toggle');
+    assert.equal(await button.getAttribute('aria-label'),'静音');
+    const url=page.url();
+    const tones=await page.evaluate(()=>probe.tones);
+    await button.click();
+    assert.equal(await page.locator('#ha-sound[open]').count(),0);
+    assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
+    assert.equal(await button.getAttribute('aria-label'),'声音设置');
+    await page.waitForFunction(()=>probe.ctx.state==='suspended');
+    assert.equal(await page.evaluate(()=>probe.tones),tones);
+    assert.equal(page.url(),url);
+  };
   const visibility=hidden=>page.evaluate(hidden=>{
     Object.defineProperty(document,'hidden',{configurable:true,value:hidden});
     document.dispatchEvent(new Event('visibilitychange'));
@@ -50,8 +62,21 @@ async function check(browser,width,url){
     }
     await open();
     assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
-    assert.equal(await page.locator('#ha-score').inputValue(),'river');
+    assert.equal(await page.locator('#ha-sound select').count(),0);
+    assert.match(await page.locator('[data-sound=music]').textContent(),/江源/);
+    const volume=page.locator('#ha-music-volume');
+    assert.equal(await volume.inputValue(),'32');
+    await volume.press('ArrowLeft');
+    assert.equal(await volume.getAttribute('aria-valuetext'),'31%');
+    await volume.press('ArrowRight');
     assert.equal(await page.evaluate(()=>!!probe.ctx),false);
+    // Mute during preparation. Completing the async render must not undo it.
+    await music();
+    await close();
+    await mute();
+    await page.waitForFunction(()=>probe.pending===0);
+    assert.equal(await page.evaluate(()=>probe.players.length),0);
+    await open();
     await cue();
     assert.equal(await page.evaluate(()=>probe.players.length),0);
     await music();
@@ -90,31 +115,108 @@ async function check(browser,width,url){
       await action();
       assert.equal((await count())-before,tones,label);
     };
+    const session=mobile&&await page.context().newCDPSession(page);
+    const touch=(type,touchPoints=[])=>session.send('Input.dispatchTouchEvent',{type,touchPoints});
+    await checkFeedback(async()=>{
+      await volume.press('Home');
+      assert.equal(await volume.inputValue(),'0');
+      await volume.press('End');
+      assert.equal(await volume.inputValue(),'100');
+      await volume.fill('32');
+      assert.equal(await page.evaluate(()=>probe.players.length),1);
+    },0,'music volume');
     await checkFeedback(close,2,'close dialog');
+    if(!mobile){
+      await checkFeedback(()=>page.locator('.section-launch').click(),2,'open section');
+      await checkFeedback(async()=>{
+        await page.locator('.section-plot').click();
+        await page.locator('#ridge-offset').press('ArrowRight');
+      },0,'profile position');
+      await checkFeedback(()=>page.locator('[data-close-section]').click(),2,'close section');
+    }
     const visit=async(id,name,tones)=>{
       await checkFeedback(()=>page.locator('.head [data-mode=places]').click(),tones?2:0,'explore');
-      await page.locator('#atlas-explore input').fill(name);
+      const input=page.locator('#atlas-explore input');
+      await checkFeedback(async()=>{
+        await input.click();
+        await input.fill(name);
+        await input.press('ArrowDown');
+        assert.ok(await page.locator('#atlas-explore [data-destination]:focus').count());
+        await page.keyboard.press('ArrowUp');
+        assert.ok(await input.evaluate(n=>n===document.activeElement));
+      },0,'focus, type and browse results');
       await checkFeedback(()=>page.locator('#atlas-explore [data-destination='+id+']').first().click(),tones,id);
       await page.waitForFunction(id=>location.hash.includes('place='+id),id);
     };
     await visit('gongga','贡嘎山',3);
-    const start=await count();
-    await page.mouse.move(width/2,300);
-    await page.mouse.down();
-    await page.mouse.move(width/2+35,325,{steps:4});
-    assert.equal(await count(),start,'no sound during drag');
-    await page.mouse.up();
-    await page.waitForTimeout(350);
-    assert.equal(await count(),start+2,'one sound on release');
+    const canvas=page.locator('#ha-scene > canvas');
+    const mapPoint=()=>canvas.evaluate(node=>{
+      const box=node.getBoundingClientRect();
+      const x=box.x+box.width/2;
+      for(const ratio of [.4,.6,.3,.7,.5]){
+        const y=box.y+box.height*ratio;
+        if([-32,0,32].every(dx=>document.elementFromPoint(x+dx,y)===node))return {x,y};
+      }
+      throw Error('No unobstructed map gesture area');
+    });
+    // Include the old delayed cue after release, and verify the camera moved.
+    const quietCamera=(label,keys,action)=>checkFeedback(async()=>{
+      const camera=()=>page.evaluate(()=>history.state.atlas.camera);
+      const initial=await camera();
+      await action();
+      await page.waitForTimeout(350);
+      const final=await camera();
+      assert.ok(keys.some(key=>Math.abs(initial[key]-final[key])>.000001),label+' changed camera');
+    },0,label);
+    const drag=async button=>{
+      const {x,y}=await mapPoint();
+      await page.mouse.move(x,y);
+      await page.mouse.down({button});
+      await page.mouse.move(x+40,y+16,{steps:4});
+      await page.mouse.up({button});
+    };
+    await quietCamera('rotate',['yaw'],()=>drag('left'));
+    await quietCamera('pan',['u','v'],()=>drag('right'));
+    await quietCamera('wheel',['zoom'],async()=>{
+      const {x,y}=await mapPoint();
+      await page.mouse.move(x,y);
+      await page.mouse.wheel(0,160);
+    });
+    if(mobile)await quietCamera('pinch',['zoom'],async()=>{
+      const {x,y}=await mapPoint();
+      const pair=d=>[{id:1,x:x-d,y},{id:2,x:x+d,y}];
+      await touch('touchStart',pair(32));
+      for(const d of [42,54,68])await touch('touchMove',pair(d));
+      await touch('touchEnd');
+    });
+    await quietCamera('keyboard pan',['u','v'],()=>canvas.press('ArrowRight'));
+    await quietCamera('north',['yaw'],()=>page.locator('.compass').click());
     await page.goBack();
     await page.waitForSelector('#atlas-explore[open]');
     await checkFeedback(()=>page.locator('#atlas-explore [data-dismiss]').click(),2,'dismiss');
-    await open();await cue();await close();
+    assert.equal(await page.evaluate(()=>probe.players.length),1);
+    await mute();
+    assert.equal(await page.evaluate(()=>probe.players[0].ended),true);
     await visit('five-flower-lake','五花海',0);
     assert.equal(await page.evaluate(()=>probe.players.length),1);
-    await open();await cue();await close();
-    if(mobile)await checkFeedback(()=>page.locator('button[data-mobile-view=reading]').click(),2,'read');
+    await open();await cue();await music();await close();
     if(mobile){
+      const switchTo=view=>checkFeedback(()=>page.locator('button[data-mobile-view='+view+']').click(),2,view);
+      const swipe=(dy,selector)=>checkFeedback(async()=>{
+        const box=await page.locator('.sheet-handle').boundingBox();
+        const point=d=>[{id:1,x:box.x+box.width/2,y:box.y+box.height/2+d}];
+        await touch('touchStart',point(0));
+        await touch('touchMove',point(dy));
+        await touch('touchEnd');
+        await page.waitForSelector(selector);
+      },0,'swipe sheet to '+selector);
+      await switchTo('reading');
+      await swipe(-72,'#hengduan-atlas[data-sheet=full]');
+      await swipe(72,'#hengduan-atlas[data-sheet=half]');
+      await swipe(72,'#ha-map-view[data-mobile-view=map]');
+      await switchTo('reading');
+      await switchTo('map');
+      await switchTo('reading');
       await checkFeedback(()=>page.locator('.sheet-handle').click(),2,'expand sheet once');
       await checkFeedback(()=>page.locator('.sheet-handle').click(),2,'collapse sheet once');
     }
@@ -122,31 +224,22 @@ async function check(browser,width,url){
     if(mobile)await checkFeedback(()=>page.locator('.journal-tools button:last-child').click(),2,'expand');
     await checkFeedback(()=>page.locator('#ha-column-body [data-trip-target=jiuzhai-panda]').click(),3,'return to terrain');
     await visit('maobiliang','猫鼻梁',4);
-    await open();await cue();await close();
     await visibility(true);
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
     await visibility(false);
     await page.waitForFunction(()=>probe.ctx.state==='running');
-    const locationBefore=page.url();
+    await mute();
+    assert.ok(await page.evaluate(()=>probe.players.length===2&&probe.players.every(p=>p.ended)));
     await open();
-    // A changed selection while rendering must never start the stale score.
-    await select('pass');
-    await select('ridges-v3');
-    await page.waitForFunction(()=>probe.players.length>=2&&probe.players[0].ended);
-    assert.deepEqual(await page.evaluate(()=>probe.players.map(p=>p.buffer.duration)),[104,96]);
-    await select('pass');
-    await page.waitForFunction(()=>probe.players.length===3);
-    assert.ok(await page.evaluate(()=>probe.players[2].loop&&Math.abs(probe.players[2].buffer.duration-101.95)<.001));
-    assert.equal(page.url(),locationBefore);
-    // Mute during the crossfade. Neither voice can leak on the next resume.
-    await page.locator('[data-sound=music]').evaluate(button=>button.click());
-    await page.waitForFunction(()=>probe.ctx.state==='suspended');
-    assert.ok(await page.evaluate(()=>probe.players.every(p=>p.ended)));
-    await select('river');
-    await music();await music();
-    await page.waitForFunction(()=>probe.ctx.state==='suspended');
-    await page.waitForFunction(()=>probe.pending===0&&!document.querySelector('#ha-sound [role=status]').textContent);
-    assert.equal(await page.evaluate(()=>probe.players.length),3);
+    await cue();
+    await close();
+    await open();
+    assert.equal(await page.locator('[data-sound=cue]').getAttribute('aria-checked'),'true');
+    await cue();
+    await music();
+    await close();
+    await page.waitForFunction(()=>probe.players.length===3&&probe.ctx.state==='running');
+    await mute();
     assert.deepEqual(errors,[]);
     console.log(width,stats);
   }finally{await page.close()}

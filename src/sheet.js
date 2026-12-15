@@ -38,11 +38,11 @@
     if (handle.textContent !== label) handle.textContent = label;
   }
 
-  function resize(size) {
+  function resize(size,byButton=false) {
     if (!isPlaceReading() || root.dataset.journal === 'open' || size === root.dataset.sheet) return;
     root.dataset.sheet = size;
     sync();
-    root.dispatchEvent(new Event('atlas-sheet-change', {bubbles:true}));
+    root.dispatchEvent(new CustomEvent('atlas-sheet-change', {bubbles:true,detail:{byButton}}));
   }
 
   let gesture;
@@ -63,7 +63,8 @@
     if (delta < 0) resize('full');
     else if (root.dataset.sheet === 'full') resize('half');
     else {
-      mapButton.click();
+      setMobileView('map');
+      scheduleNavigationSnapshot();
       mapButton.focus({preventScroll:true});
     }
   });
@@ -72,7 +73,7 @@
       consumed = false;
       return;
     }
-    resize(root.dataset.sheet === 'half' ? 'full' : 'half');
+    resize(root.dataset.sheet === 'half' ? 'full' : 'half',true);
   });
 
   const observer = new MutationObserver(sync);

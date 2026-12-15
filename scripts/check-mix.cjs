@@ -5,15 +5,11 @@ const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 
 async function checkMix(page,dir){
-  const {clips,rows,peak,recovery,solo}=await page.evaluate(async()=>{
+  const {clips,rows,peak,recovery,solo,defaultGainDb}=await page.evaluate(async()=>{
     const rate=24000;
-    const score=await atlasScores.river.render();
-    const order=['tap','select','back','settle','near','vista','article','map'];
-    // The two envelopes changed since 331348a. Older cues were pure sines.
-    const original={...ridgeCues,
-      settle:[[0,196,.034,.034,.32,0,-20],[.042,392,.014,.04,.28,.12,0]],
-      vista:[[0,147,.061,.12,1.3,0,0],[.04,440,.052,.24,1.48,-.35,-75],[.25,660,.034,.17,1.2,.42,0],[.42,1321,.012,.09,1.3,.2,0]]
-    };
+    const score=await renderRiver();
+    const order=Object.keys(cueMix);
+    const defaultGainDb=20*Math.log10(.32);
     const clips={},rows=[];
     let peak=0,recovery=0,solo=0;
     const db=(a,b)=>10*Math.log10(a/b);
@@ -31,7 +27,7 @@ async function checkMix(page,dir){
       }
       return db(max,energy(l,r,at,rate*.05));
     }
-    async function render(offset,shift,legacy,rapid=false){
+    async function render(offset,shift,louder,rapid=false){
       const ctx=new OfflineAudioContext(4,rate*14,rate);
       const merge=ctx.createChannelMerger(4);
       merge.connect(ctx.destination);
@@ -44,13 +40,15 @@ async function checkMix(page,dir){
       const music=pair(0),effects=pair(2);
       const src=ctx.createBufferSource(),level=ctx.createGain();
       src.buffer=score;
-      level.gain.value=atlasScores.river.gain;
+      level.gain.value=riverGain;
       const mix=createAtlasMix(ctx,music,effects);
-      mix.setCues(!legacy);
+      // Use the same cues and the same current mixer at both listening levels.
+      if(louder)mix.setVolume(.63);
+      mix.setCues(true);
       src.connect(level).connect(mix.music);
       src.start(0,offset);
-      const events=Array.from({length:rapid?48:8},(_,i)=>({
-        t:.5+i*(rapid ? .055 : 1.65),kind:order[(i+shift)%8]
+      const events=Array.from({length:rapid?48:order.length},(_,i)=>({
+        t:.5+i*(rapid ? .055 : 1.9),kind:order[(i+shift)%order.length]
       }));
       // Suspending in the audio clock lets each gesture see the actual
       // preceding samples through the analyser, independent of CPU speed.
@@ -60,11 +58,7 @@ async function checkMix(page,dir){
       for(const [i,event] of events.entries()){
         await stops[i];
         event.frame=Math.round(ctx.currentTime*rate);
-        if(legacy){
-          for(const [delay,hz,vol,attack,tail,pan,bend] of original[event.kind]){
-            ridgeTone(ctx,effects,ctx.currentTime+delay,hz,vol,attack,.024,tail,pan,bend);
-          }
-        }else mix.play(event.kind);
+        mix.play(event.kind);
         await ctx.resume();
       }
       if(rapid){
@@ -84,7 +78,7 @@ async function checkMix(page,dir){
       if(rapid){
         function musicLevel(at){
           const reference=energy(score.getChannelData(0),score.getChannelData(1),offset*rate+at,rate);
-          return db(energy(stems[0],stems[1],at,rate),reference*atlasScores.river.gain**2);
+          return db(energy(stems[0],stems[1],at,rate),reference*riverGain**2);
         }
         recovery=musicLevel(rate*5);
         solo=musicLevel(rate*9);
@@ -95,31 +89,31 @@ async function checkMix(page,dir){
         const bytes=new Uint8Array(pcm.buffer);
         let encoded='';
         for(let i=0;i<bytes.length;i+=24576)encoded+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
-        clips[legacy?'before':'after']=encoded;
+        clips[louder?'before':'after']=encoded;
       }
       return Object.fromEntries(events.map(({kind,frame})=>[kind,difference(stems,frame)]));
     }
     const median=values=>{
       const sorted=values.sort((a,b)=>a-b);
-      return +((sorted[3]+sorted[4])/2).toFixed(1);
+      return +sorted[Math.floor(sorted.length/2)].toFixed(1);
     };
     for(const start of [0,32,65]){
       const before=[],after=[];
-      for(let i=0;i<8;i++){
+      for(let i=0;i<order.length;i++){
         before.push(await render(start,i,true));
         after.push(await render(start,i,false));
       }
       for(const cue of order)rows.push({start,cue,before:median(before.map(r=>r[cue])),after:median(after.map(r=>r[cue]))});
     }
     await render(65,0,false,true);
-    return {clips,rows,peak,recovery,solo};
+    return {clips,rows,peak,recovery,solo,defaultGainDb};
   });
   console.table(rows);
   console.log({peak,recovery,solo});
-  assert.ok(Math.abs(solo)<.1,'music should return to its original level when cues are off');
-  assert.ok(peak<.95&&Math.abs(recovery+4)<.1,'clipping or failure to recover after repeated clicks');
+  assert.ok(Math.abs(solo-defaultGainDb)<.1,'disabling cues should preserve the chosen music level');
+  assert.ok(peak<.95&&Math.abs(recovery-defaultGainDb)<.1,'clipping or failure to recover after repeated clicks');
   for(const row of rows){
-    assert.ok(row.after>row.before+4&&row.after<13,JSON.stringify(row));
+    assert.ok(row.after>=row.before-1&&row.after<13,JSON.stringify(row));
     if(row.start===65)assert.ok(row.after>=-3,JSON.stringify(row));
   }
   for(const [name,clip] of Object.entries(clips)){

@@ -7,15 +7,14 @@ const dir='dist/debug/listen';
 const code=execFileSync('python3',['-c',
   'from scripts.build import expand,PROJECT; print(expand(PROJECT/"src/sound.js"))'
 ],{encoding:'utf8'}).split('const atlasSound=')[0];
-const ids=['pass','river','ridges-v3'];
-const tracks={};
-async function exportScore(browser,id){
+async function exportScore(browser){
+  const id='river';
   const page=await browser.newPage();
   await page.addScriptTag({content:code});
-  const {pcm,shape,...stats}=await page.evaluate(async id=>{
-    const {gain,render,title}=atlasScores[id];
+  const {pcm,shape,...stats}=await page.evaluate(async()=>{
+    const title="江源",gain=riverGain;
     const start=performance.now();
-    const b=await render();
+    const b=await renderRiver();
     const renderMs=Math.round(performance.now()-start);
     if(b.numberOfChannels!==2||b.sampleRate!==24000)throw Error('Expected 24 kHz stereo');
     const out=new Int16Array(b.length*2);
@@ -40,10 +39,9 @@ async function exportScore(browser,id){
     let pcm='';
     for(let i=0;i<bytes.length;i+=24576)pcm+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
     return {pcm,shape,title,renderMs,seconds:b.duration,peak,rms:Math.sqrt(power/out.length),join};
-  },id);
+  });
   await page.close();
   console.log(id,stats);
-  tracks[id]={title:stats.title,seconds:stats.seconds,shape};
   assert.ok(stats.peak<.99&&stats.rms>.005&&stats.join<.02);
   const file='dist/'+id+'.pcm';
   fs.writeFileSync(file,Buffer.from(pcm,'base64'));
@@ -54,6 +52,7 @@ async function exportScore(browser,id){
   const result=spawnSync('ffmpeg',[...input,'-af','ebur128=peak=true','-f','null','-'],{encoding:'utf8'});
   assert.equal(result.status,0);
   console.log(result.stderr.split('Summary:').at(-1).split('[out#')[0]);
+  return {title:stats.title,seconds:stats.seconds,shape};
 }
 (async()=>{
   fs.mkdirSync(dir,{recursive:true});
@@ -63,11 +62,9 @@ async function exportScore(browser,id){
     await mixPage.addScriptTag({content:code});
     await require('./check-mix.cjs')(mixPage,dir);
     await mixPage.close();
-    for(const id of ids)await exportScore(browser,id);
+    const track=await exportScore(browser);
     // Use the same cue synthesizer and pitches as the map.
-    fs.writeFileSync(dir+'/scores.js',code+'\nconst tracks='+JSON.stringify(tracks)+';');
-    const archive=fs.existsSync(dir+'/previous.html');
-    fs.writeFileSync(dir+'/index.html',fs.readFileSync('design/music-review.html','utf8')
-      .replace('<!-- archive -->',archive?'<a href="previous.html">往期试听 ↗</a>':''));
+    fs.writeFileSync(dir+'/scores.js',code+'\nconst track='+JSON.stringify(track)+';');
+    fs.copyFileSync('design/music-review.html',dir+'/index.html');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
