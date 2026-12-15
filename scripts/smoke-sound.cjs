@@ -50,8 +50,7 @@ async function check(browser,width,url){
     }
     await open();
     assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
-    await select('river');
-    await select('ridges-v3');
+    assert.equal(await page.locator('#ha-score').inputValue(),'river');
     assert.equal(await page.evaluate(()=>!!probe.ctx),false);
     await cue();
     assert.equal(await page.evaluate(()=>probe.players.length),0);
@@ -70,8 +69,8 @@ async function check(browser,width,url){
       }
       return {sections,seconds:buffer.duration,peak,rms:Math.sqrt(sum/x.length),join:Math.abs(x[0]-x.at(-1))};
     });
-    assert.ok(stats.seconds===96&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
-    assert.ok(stats.sections[3]>stats.sections[0]*1.3&&stats.sections[5]>stats.sections[7]*1.5,JSON.stringify(stats));
+    assert.ok(stats.seconds===104&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
+    assert.ok(stats.sections[6]>stats.sections[3]*1.3&&stats.sections[6]>stats.sections[8]*1.5,JSON.stringify(stats));
     await page.screenshot({path:'dist/sound-'+width+'.jpg',quality:80});
     if(process.env.ATLAS_AUDIO_EXPORT&&mobile){
       const pcm=await page.evaluate(()=>{
@@ -83,7 +82,7 @@ async function check(browser,width,url){
         for(let i=0;i<bytes.length;i+=24576)result+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
         return result;
       });
-      fs.writeFileSync('dist/ridges-v3.pcm',Buffer.from(pcm,'base64'));
+      fs.writeFileSync('dist/river.pcm',Buffer.from(pcm,'base64'));
     }
     const count=()=>page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.tones),30)));
     const checkFeedback=async(action,tones,label)=>{
@@ -132,9 +131,9 @@ async function check(browser,width,url){
     await open();
     // A changed selection while rendering must never start the stale score.
     await select('pass');
-    await select('river');
+    await select('ridges-v3');
     await page.waitForFunction(()=>probe.players.length>=2&&probe.players[0].ended);
-    assert.deepEqual(await page.evaluate(()=>probe.players.map(p=>p.buffer.duration)),[96,104]);
+    assert.deepEqual(await page.evaluate(()=>probe.players.map(p=>p.buffer.duration)),[104,96]);
     await select('pass');
     await page.waitForFunction(()=>probe.players.length===3);
     assert.ok(await page.evaluate(()=>probe.players[2].loop&&Math.abs(probe.players[2].buffer.duration-101.95)<.001));

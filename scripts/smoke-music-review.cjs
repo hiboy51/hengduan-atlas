@@ -19,10 +19,32 @@ async function compare(browser,width){
     await page.waitForFunction(()=>document.querySelector('audio').readyState>=2);
     assert.ok(await page.evaluate(()=>document.querySelector('audio').paused&&document.body.scrollWidth<=innerWidth));
     await page.screenshot({path:'dist/audition-'+width+'.jpg',fullPage:true,quality:88});
+    const before=page.locator('[data-mix=before]'),after=page.locator('[data-mix=after]');
+    await before.click();
+    await page.waitForFunction(()=>document.querySelector('progress').value>.65);
+    await after.click();
+    await page.waitForFunction(()=>sources[0].level.gain.value<.01&&sources[1].level.gain.value>.99);
+    assert.ok(await page.evaluate(()=>document.querySelector('progress').value>.65&&document.querySelector('audio').paused));
+    if(mobile){
+      await page.waitForFunction(()=>document.querySelector('progress').value>13.7);
+      assert.match(await page.locator('#gesture').textContent(),/回看地图/);
+      await page.waitForFunction(()=>!active);
+    }else{
+      await after.click();
+      assert.equal(await page.evaluate(()=>sources.length),0);
+    }
+    await after.click();
     await page.getByRole('button',{name:/高潮/}).click();
     await section('river',65);
+    assert.equal(await page.evaluate(()=>sources.length),0);
+    assert.equal(await page.locator('[data-cue]').count(),8);
     for(const btn of await page.locator('[data-cue]').all())await btn.click();
     assert.equal(await page.evaluate(()=>context.state),'running');
+    assert.ok(await page.evaluate(()=>{
+      const data=new Float32Array(mix.music.fftSize);
+      mix.music.getFloatTimeDomainData(data);
+      return data.some(sample=>Math.abs(sample)>.005);
+    }),'music should reach the mixer');
     await page.locator('[data-id=pass]').click();
     await section('pass',71);
     assert.equal(new URL(page.url()).searchParams.get('score'),'pass');

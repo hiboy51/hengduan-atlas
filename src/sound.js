@@ -7,8 +7,9 @@ function soundDestination(){
   return point?'near:'+point:'';
 }
 
-function ridgeTone(ctx,out,start,hz,peak,attack,hold,tail,pan,bend=0,vibrato=false){
+function ridgeTone(ctx,out,start,hz,peak,attack,hold,tail,pan,bend=0,vibrato=false,wave){
   const osc=ctx.createOscillator(),env=ctx.createGain(),side=ctx.createStereoPanner();
+  if(wave)osc.setPeriodicWave(wave);
   side.pan.value=pan;
   osc.frequency.setValueAtTime(hz*2**(bend/1200),start);
   osc.frequency.exponentialRampToValueAtTime(hz,start+Math.min(.32,attack+.08));
@@ -242,18 +243,14 @@ const ridgeCues={
   tap:[[0,392,.043,.004,.128,0,85],[.007,988,.012,.006,.102,.07,12]],
   select:[[0,440,.044,.008,.21,0,0],[.037,659,.023,.013,.26,.1,0]],
   back:[[0,392,.039,.006,.19,.14,0],[.047,262,.034,.013,.29,-.18,0]],
-  settle:[[0,196,.034,.034,.32,0,-20],[.042,392,.014,.04,.28,.12,0]],
+  settle:[[0,196,.034,.024,.32,0,-20],[.012,392,.029,.015,.28,.12,0]],
   near:[[0,196,.085,.012,.62,0,160],[.065,587,.044,.034,1.1,.24,-18],[.19,880,.021,.09,1.05,-.3,0]],
-  vista:[[0,147,.061,.12,1.3,0,0],[.04,440,.052,.24,1.48,-.35,-75],[.25,660,.034,.17,1.2,.42,0],[.42,1321,.012,.09,1.3,.2,0]],
+  vista:[[0,147,.061,.12,1.3,0,0],[.014,440,.052,.052,1.48,-.35,-75],[.25,660,.034,.17,1.2,.42,0],[.42,1321,.012,.09,1.3,.2,0]],
   article:[[0,392,.045,.018,.46,-.28,22],[.09,294,.054,.047,.81,.24,0]],
   map:[[0,220,.06,.036,1.1,.2,0],[.12,294,.045,.082,.92,-.34,-25],[.27,587,.022,.125,1,.3,0]]
 };
-function playRidgeCue(ctx,out,kind,time){
-  for(const [offset,hz,volume,attack,tail,pan,bend] of ridgeCues[kind]){
-    ridgeTone(ctx,out,time+offset,hz,volume,attack,.024,tail,pan,bend);
-  }
-}
 
+/* @include src/music/mix.js */
 /* @include src/music/pass.js */
 /* @include src/music/river.js */
 /* @include src/music/scores.js */
@@ -268,7 +265,7 @@ const atlasSound=(()=>{
   const requested=new URLSearchParams(location.search).get('score');
   if(Object.hasOwn(atlasScores,requested))score.value=requested;
   const voices=new Map();
-  let context,preparing,player,idleTimer,cached;
+  let context,mix,preparing,player,idleTimer,cached;
   toggle.inert=false;
   toggle.addEventListener('click',()=>dialog.showModal());
   function sync(){
@@ -289,6 +286,7 @@ const atlasSound=(()=>{
   }
   function fail(){
     enabled.music=enabled.cue=false;
+    mix?.setCues(false);
     stop();
     sync();
     status.textContent='声音暂时无法播放，请稍后重试。';
@@ -334,7 +332,7 @@ const atlasSound=(()=>{
         level.gain.linearRampToValueAtTime(track.gain,context.currentTime+fade);
         player.buffer=buffer;
         player.loop=true;
-        player.connect(level).connect(context.destination);
+        player.connect(level).connect(mix.music);
         player.start();
       }
       status.textContent='';
@@ -348,12 +346,11 @@ const atlasSound=(()=>{
     sync();
     try{
       context??=new AudioContext();
+      mix??=createAtlasMix(context);
       activity();
       if(key!=='music'){
-        if(!enabled.cue){
-          clearTimeout(settleTimer);
-          fadeCue();
-        }
+        if(!enabled.cue)clearTimeout(settleTimer);
+        mix.setCues(enabled.cue);
         if(!enabled.music)status.textContent='';
         return;
       }
@@ -363,20 +360,10 @@ const atlasSound=(()=>{
   document.addEventListener('visibilitychange',activity);
   window.addEventListener('pagehide',()=>context?.suspend().catch(()=>{}));
   window.addEventListener('pageshow',activity);
-  let cueBus,action,settleTimer;
-  function fadeCue(){
-    if(!cueBus)return;
-    cueBus.gain.setTargetAtTime(0,context.currentTime,.014);
-    cueBus=null;
-  }
+  let action,settleTimer;
   function play(kind){
     if(!enabled.cue||document.hidden||!context)return;
-    try{
-      fadeCue();
-      cueBus=context.createGain();
-      cueBus.connect(context.destination);
-      playRidgeCue(context,cueBus,kind,context.currentTime);
-    }catch{fail()}
+    try{mix.play(kind)}catch{fail()}
   }
   // A nested .click() (keyboard search or a forwarded button) belongs to
   // the same gesture. A navigation cue replaces its ordinary button sound.

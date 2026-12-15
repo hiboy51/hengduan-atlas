@@ -59,6 +59,10 @@ async function exportScore(browser,id){
   fs.mkdirSync(dir,{recursive:true});
   const browser=await chromium.launch();
   try{
+    const mixPage=await browser.newPage();
+    await mixPage.addScriptTag({content:code});
+    await require('./check-mix.cjs')(mixPage,dir);
+    await mixPage.close();
     for(const id of ids)await exportScore(browser,id);
     // Use the same cue synthesizer and pitches as the map.
     fs.writeFileSync(dir+'/scores.js',code+'\nconst tracks='+JSON.stringify(tracks)+';');

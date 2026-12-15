@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>山口与江源 · 穿行横断试听室</title>
+<title>江源与地图音效 · 穿行横断试听室</title>
 <style>
 *{box-sizing:border-box}
 :root{--pine:#153c36;--ink:#1f463e;--rust:#a84022;--line:#cdc6af;--paper:#fbf7eb;--serif:"Songti SC","STSong",serif}
@@ -18,7 +18,7 @@ h1{font:700 clamp(32px,6vw,48px)/1.25 var(--serif);letter-spacing:.04em;margin:2
 p{color:#4a6357}
 button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;min-height:44px;padding:0}
 button:focus-visible,a:focus-visible,.graph:focus-within{outline:3px solid #dd8956;outline-offset:3px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 0}
 nav button{border-top:1px solid var(--line);font:700 clamp(16px,3vw,22px)/1.4 var(--serif);padding:12px 0}
 small{font:500 12px/1.7 system-ui;letter-spacing:.12em;display:block}
 nav [aria-pressed=true]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
@@ -43,8 +43,16 @@ input{opacity:0}
 .check{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:10px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 h2{font:700 19px/1.6 var(--serif)}
 .check p,.caption{font-size:14px}
-.actions{display:flex;gap:20px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px 16px}
 .actions button{font-weight:650;border-bottom:1px solid var(--rust);color:var(--rust)}
+.compare{margin:16px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compare button{font-weight:650;background:#e5e9da;border-radius:3px;min-height:48px}
+.compare button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
+.compare button:before{content:"▶";font:12px system-ui;margin-right:10px}
+.compare button[aria-pressed=true]:before{content:"■"}
+.compare div{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-size:14px}
+.compare progress{flex:1;min-width:0;height:8px;accent-color:var(--rust)}
+.compare b{min-width:6em;color:var(--rust)}
 footer{letter-spacing:0;flex-wrap:wrap}
 @media(max-width:520px){
   h1{margin-top:16px}nav{margin-top:16px}nav button{padding:9px 0}
@@ -55,12 +63,18 @@ footer{letter-spacing:0;flex-wrap:wrap}
 </style>
 <main>
 <header><b>穿行横断</b><span>原创配乐　／　试听室</span></header>
-<h1>山口与江源</h1>
-<p>选一段播放，换曲就能听到对应段落。三首曲子的整体响度接近。</p>
+<h1>江源与地图音效</h1>
+<p>同一段合唱，八次操作。播放时可切换版本，再点一次停止。</p>
+<section class="compare" aria-label="江源高潮混音对比">
+  <button data-mix="before" aria-pressed="false">原混音</button>
+  <button data-mix="after" aria-pressed="false">新混音</button>
+  <div><b id="gesture">八种音效</b><progress max="14" value="0" aria-label="对比进度"></progress><span id="elapsed">0:00 / 0:14</span></div>
+</section>
+<h2>随曲试听</h2>
 <nav aria-label="比较曲目">
-  <button data-id="pass"><small>候选 A</small>越过山口</button>
-  <button data-id="river"><small>候选 B</small>江源</button>
-  <button data-id="ridges-v3"><small>原版对照</small>岭间</button>
+  <button data-id="river"><small>地图主曲</small>江源</button>
+  <button data-id="pass"><small>圆号与弦乐</small>越过山口</button>
+  <button data-id="ridges-v3"><small>笛声与铜管</small>岭间</button>
 </nav>
 <section class="player" aria-label="配乐试听">
   <div class="row">
@@ -71,17 +85,19 @@ footer{letter-spacing:0;flex-wrap:wrap}
       <input type="range" min="0" step="0.1" aria-label="播放进度">
     </div>
   </div>
-  <div class="time"><span id="clock"></span><a id="save" download>下载 MP3 ↓</a></div>
+  <div class="time"><span id="clock"></span><a id="save" download>下载纯音乐 ↓</a></div>
   <div id="parts"></div>
   <audio loop preload="auto"></audio>
   <div role="status"></div>
 </section>
 <div class="caption"><p id="notes"></p><a id="map">带到贡嘎地图 ↗</a></div>
 <div class="check">
-  <div><h2>试试地图里的声音</h2><p>在高潮处点一下，听提示音是否清楚。</p></div>
+  <p>播放时点按下方音效，暂停后可单独听。</p>
   <div class="actions">
-    <button data-cue="tap">轻触</button><button data-cue="near">进入近景</button>
-    <button data-cue="vista">远眺</button><button data-cue="article">打开专题</button>
+    <button data-cue="tap">轻触</button><button data-cue="select">切换</button>
+    <button data-cue="back">返回</button><button data-cue="settle">镜头停稳</button>
+    <button data-cue="near">进入近景</button><button data-cue="vista">远眺</button>
+    <button data-cue="article">打开专题</button><button data-cue="map">回看地图</button>
   </div>
 </div>
 <footer><span>地图默认静音，点刊名旁的喇叭开启背景音乐。</span><!-- archive --></footer>
@@ -125,6 +141,7 @@ function error(){
   $('[role=status]').textContent='音频暂时无法播放，请重新选择曲目。';
 }
 function seek(t,start){
+  if(start){stopComparison();activate();mix.setCues(true)}
   offset=t;
   wanted=start;
   position();
@@ -175,18 +192,88 @@ range.oninput=()=>seek(+range.value,wanted);
 music.ontimeupdate=()=>{if(ready&&!music.seeking){offset=music.currentTime;position()}};
 music.onerror=error;
 all('nav button').forEach(b=>b.onclick=()=>choose(b.dataset.id));
-let context,bus;
-all('[data-cue]').forEach(b=>b.onclick=()=>{
-  context??=new AudioContext();
+let context,mix;
+function activate(){
+  if(!context){
+    context=new AudioContext();
+    mix=createAtlasMix(context);
+    context.createMediaElementSource(music).connect(mix.music);
+  }
   context.resume();
-  const now=context.currentTime;
-  if(bus)bus.gain.setTargetAtTime(0,now,.014);
-  bus=context.createGain();
-  bus.connect(context.destination);
-  playRidgeCue(context,bus,b.dataset.cue,now);
+}
+const sounds=all('[data-cue]');
+sounds.forEach(b=>b.onclick=()=>{
+  stopComparison();
+  activate();
+  mix.setCues(true);
+  mix.play(b.dataset.cue);
+});
+// The comparison stems start on the same audio clock. Switch levels
+// without restarting the phrase or running the baked audio through the mix.
+const versions=all('[data-mix]');
+let clips,active,sources=[],frame;
+function showComparison(t){
+  const index=Math.min(sounds.length-1,Math.floor((t-.5)/1.65));
+  $('#gesture').textContent=index<0?'八种音效':(index+1)+' · '+sounds[index].textContent;
+  $('#elapsed').textContent=time(t)+' / 0:14';
+  $('progress').value=t;
+  versions.forEach(b=>b.setAttribute('aria-pressed',String(active===b)));
+}
+function stopComparison(){
+  if(!active)return;
+  active=null;
+  cancelAnimationFrame(frame);
+  for(const {source,level} of sources){
+    level.gain.setTargetAtTime(0,context.currentTime,.008);
+    source.stop(context.currentTime+.05);
+  }
+  sources=[];
+  showComparison(0);
+}
+function selectVersion(){
+  sources.forEach(({level},i)=>level.gain.setTargetAtTime(versions[i]===active?1:0,context.currentTime,.009));
+}
+versions.forEach(button=>button.onclick=async()=>{
+  if(active===button){stopComparison();return}
+  activate();
+  seek(offset,false);
+  mix.setCues(false);
+  active=button;
+  if(sources.length){selectVersion();return}
+  showComparison(0);
+  try{
+    clips??=Promise.all(versions.map(async b=>{
+      const res=await fetch(b.dataset.mix+'.wav');
+      if(!res.ok)throw Error();
+      return context.decodeAudioData(await res.arrayBuffer());
+    }));
+    const buffers=await clips;
+    if(!active||sources.length)return;
+    const start=context.currentTime+.025;
+    sources=buffers.map(buffer=>{
+      const source=context.createBufferSource(),level=context.createGain();
+      source.buffer=buffer;
+      level.gain.value=0;
+      source.connect(level).connect(context.destination);
+      source.start(start);
+      return {source,level};
+    });
+    selectVersion();
+    function tick(){
+      const t=Math.max(0,context.currentTime-start);
+      if(t>=14){stopComparison();return}
+      showComparison(t);
+      frame=requestAnimationFrame(tick);
+    }
+    tick();
+  }catch{
+    clips=null;
+    stopComparison();
+    $('#gesture').textContent='请重试';
+  }
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){seek(offset,false);context?.suspend()}
+  if(document.hidden){stopComparison();seek(offset,false);context?.suspend()}
 });
 const requested=new URLSearchParams(location.search).get('score');
 choose(Object.hasOwn(tracks,requested)?requested:'river');
