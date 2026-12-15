@@ -1,0 +1,115 @@
+/* A single instrument rail keeps the map edge clear. Preserve all 44px hit targets. */
+#hengduan-atlas .mobile-map-switch svg{display:none}
+#hengduan-atlas.folio{
+  --jade:#183932;
+  --brass:#f3cd89;
+  --instrument:linear-gradient(112deg,#234b41,#173931 70%,#16332f);
+}
+#hengduan-atlas.folio .atlas :is(.camera-actions,.viewpoint-controls,.saddle-controls){
+  gap:0;border:none;border-radius:14px;background:var(--instrument);
+  color:var(--on-night);box-shadow:0 4px 14px #081a1938,inset 0 1px #ffffff1c;
+}
+#hengduan-atlas.folio .atlas .camera-actions :is(button,summary),
+#hengduan-atlas.folio .scene :is(.viewpoint-controls,.saddle-controls) button{
+  background:transparent;color:var(--on-night);border:0;box-shadow:none;border-radius:10px;
+}
+#hengduan-atlas.folio .scene :is(.viewpoint-controls,.saddle-controls) button[aria-pressed=true]{
+  background:var(--paper);color:var(--jade);font-weight:750;
+}
+#hengduan-atlas.folio .camera-actions .compass span{display:grid;place-items:center}
+#hengduan-atlas.folio .camera-actions .compass .north-label{display:none}
+#hengduan-atlas.folio .camera-actions .compass i{
+  display:block;position:relative;width:26px;height:26px;margin:0;font-size:0;
+  background:radial-gradient(circle,transparent 59%,#d6e4d4b3 61% 65%,transparent 68%);
+}
+#hengduan-atlas.folio .camera-actions .compass i:before{
+  content:"";position:absolute;inset:0 8px;
+  background:linear-gradient(#ff975a 50%,#fff5d8 50%);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+#hengduan-atlas.folio .camera-actions .compass i:after{
+  content:"";position:absolute;inset:11px;background:var(--jade);border-radius:50%;
+}
+#hengduan-atlas.folio .camera-actions .map-help summary{
+  display:grid;place-items:center;font:600 17px/1 Georgia,serif;
+  background:radial-gradient(circle,transparent 9px,currentColor 9.5px 10.5px,transparent 11px);
+}
+#hengduan-atlas.folio .camera-actions .fullscreen-icon{width:22px;height:22px}
+#hengduan-atlas.folio .scene :is(.place-locator,.group-return){
+  border:none;background:var(--instrument);color:var(--on-night);
+  box-shadow:0 3px 12px #07171340;border-radius:12px;
+}
+#hengduan-atlas.folio .atlas .mobile-map-tools{
+  background:var(--instrument);border:0;box-shadow:inset 0 1px #ffffff20;
+}
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions{
+  background:none;box-shadow:none;gap:2px;
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))){
+  justify-content:center;
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions{gap:8px}
+#hengduan-atlas.folio .atlas .mobile-camera-tools :is(.place-locator,.group-return){
+  border:0;box-shadow:none;background:none;color:var(--on-night);font-weight:550;
+  padding-inline:4px;min-height:44px;
+}
+#hengduan-atlas.folio .atlas .mobile-camera-tools .group-return{
+  color:var(--brass);font-weight:700;
+}
+#hengduan-atlas.folio .mobile-camera-tools .place-locator:not([hidden])::before{
+  content:"";width:18px;height:18px;flex:none;border-radius:50%;
+  background:radial-gradient(circle,var(--brass) 3px,transparent 3.5px 6px,var(--brass) 6.5px 7.5px,transparent 8px),
+    linear-gradient(var(--brass) 3px,transparent 3px 15px,var(--brass) 15px) center/1.5px 100% no-repeat,
+    linear-gradient(90deg,var(--brass) 3px,transparent 3px 15px,var(--brass) 15px) center/100% 1.5px no-repeat;
+}
+#hengduan-atlas.folio .atlas .mobile-camera-tools .place-locator svg{display:none}
+#hengduan-atlas.folio .atlas .mobile-map-switch{
+  background:var(--paper);gap:0;border:0;box-shadow:inset 0 1px #2440351a;
+}
+#hengduan-atlas.folio .atlas .mobile-map-switch button{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:0 3px;background:none;color:#4a625a;letter-spacing:.04em;
+  border:0;border-radius:0;box-shadow:none;position:relative;
+}
+#hengduan-atlas.folio .atlas .mobile-map-switch button[aria-pressed=true]{
+  color:var(--rust);font-weight:800;
+}
+#hengduan-atlas.folio .mobile-map-switch button[aria-pressed=true]:after{
+  content:"";position:absolute;top:-4px;height:3px;width:44px;border-radius:0 0 4px 4px;background:currentColor;
+}
+#hengduan-atlas.folio .mobile-map-switch svg{display:block;flex:none;width:21px;height:21px}
+#hengduan-atlas.folio .atlas :is(.mobile-map-switch,.mobile-camera-tools,.camera-actions) :is(button,summary):focus-visible{
+  outline:2px solid currentColor;outline-offset:-4px;
+}
+#hengduan-atlas.folio .atlas :is(.camera-actions,.mobile-camera-tools) :is(button,summary):active{
+  background-color:#ffffff20;
+}
+@media(max-width:365px){
+  #hengduan-atlas.folio .mobile-camera-tools:has(.group-return:not([hidden])) .place-locator:before{display:none}
+  #hengduan-atlas.folio .atlas .mobile-map-switch button{gap:4px;letter-spacing:0}
+}
+/* Anchor help to the rail even when the three camera tools are centered. */
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-help{position:static}
+#hengduan-atlas.folio .mobile-camera-tools .map-help p{
+  right:max(10px,env(safe-area-inset-right));max-height:48dvh;overflow:auto;
+  background:var(--paper);color:var(--ink);border:0;line-height:1.65;
+  padding:14px 16px;box-shadow:0 6px 24px #041e1a40;
+}
+#hengduan-atlas.folio .atlas .rail button[aria-pressed=true]{
+  background:linear-gradient(0deg,#efd99514,transparent);position:relative;box-shadow:none;color:#ffe2ac;
+}
+#hengduan-atlas.folio .atlas .rail button[aria-pressed=true]:after{
+  content:"";position:absolute;inset:auto 32% 0;height:3px;background:var(--brass);border-radius:4px 4px 0 0;
+}
+#hengduan-atlas.folio .atlas .mobile-place-rail button{border:0;box-shadow:none;background:none}
+#hengduan-atlas.folio .atlas .mobile-context-tools select{
+  color:var(--ink);background:var(--paper);border:none;border-radius:10px;padding-inline:12px;
+}
+#hengduan-atlas.folio .context-navigation button{
+  background:var(--wash);color:var(--jade);border:none;border-radius:9px;
+}
+#hengduan-atlas.folio .atlas .sheet-handle{color:var(--ink);border:0;background:none}
+#hengduan-atlas.folio .atlas .sheet-handle:before{background:var(--rust)}
+@media(hover:hover){
+  #hengduan-atlas.folio .atlas .camera-actions :is(button,summary):hover{background-color:#ffffff18}
+}

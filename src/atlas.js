@@ -217,11 +217,16 @@ const sceneForPlace={
   siguniang:[22,.36],kawagebo:[25,1.08],mingyong:[32,.92],
   milk:[30,.45],yulong:[26,.83],baishui:[32,.84],salt:[6,.23],shudu:[6,.39],yulongcuo:[6,.14]
 };
+// Keep the approaches to small structures and the valley upstream of waterfalls in frame.
+const localFraming={
+  'luding-bridge':310,'dege-press':305,songzanlin:260,
+  nuorilang:300,baishuitai:280,huanglong:242,moshi:255,jiaju:246,zhonglu:246
+};
 function placeCamera(id){
   const original=sceneForPlace[id];
   const key=closeupForPlace[id];
   const nominal=original?.[0]||48;
-  const zoom=detailElevation['core-'+id]?180:key?Math.max(53,Math.min(75,nominal*2.2)):nominal;
+  const zoom=detailElevation['core-'+id]?(localFraming[id]??180):key?Math.max(53,Math.min(75,nominal*2.2)):nominal;
   return [places[id][2],places[id][3],zoom,original?.[1]??.34];
 }
 chapters.overview[7]=[...uv(100.32,29.71),1.11,0];
@@ -1500,7 +1505,6 @@ function renderReferencePreview(){
   root.querySelectorAll('[data-story]').forEach(button=>button.setAttribute('aria-pressed',String(state.mode==='story' && button.dataset.story===state.story)));
     const browsing=state.mode==='places'&&!state.place&&!state.preview&&!state.group;
     const showingPlace=state.mode==='places'&&Boolean(state.place);
-    mobileReadingButton.textContent='了解更多';
     setMobileView(browsing?'reading':'map');
     root.querySelector('.place-directory').hidden=!browsing;
     satelliteDirectory.hidden=true;

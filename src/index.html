@@ -8,6 +8,7 @@
 /* @include src/styles/sheet.css */
 /* @include src/styles/explore.css */
 /* @include src/styles/folio.css */
+/* @include src/styles/instruments.css */
 </style>
 <header class="head">
   <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span></div>
@@ -77,7 +78,7 @@
     </button>
     <svg class="river-traces" aria-hidden="true" hidden></svg>
     <div class="camera-actions">
-      <button class="compass" type="button" aria-label="恢复正北" title="指针表示水平北向，点击使北方朝上"><span aria-hidden="true">北 <i>↑</i></span></button>
+      <button class="compass" type="button" aria-label="恢复正北" title="指针表示水平北向，点击使北方朝上"><span aria-hidden="true"><span class="north-label">北 </span><i>↑</i></span></button>
       <div class="map-fullscreen">
         <button type="button" class="map-fullscreen-toggle" aria-controls="hengduan-atlas" aria-label="全屏地图" title="全屏地图" hidden><svg class="fullscreen-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path data-enter d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/><path data-exit d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></svg><span class="map-fullscreen-label">全屏地图</span></button>
         <p class="map-fullscreen-status" role="status" aria-live="polite"></p>
@@ -157,8 +158,8 @@
     <div class="mobile-camera-tools" role="group" aria-label="地图操作"></div>
   </div>
   <nav class="mobile-map-switch" aria-label="地图与阅读">
-    <button type="button" data-mobile-view="map" aria-controls="ha-scene" aria-pressed="true">地图</button>
-    <button type="button" data-mobile-view="reading" aria-controls="ha-reading-panel" aria-pressed="false">章节讲解</button>
+    <button type="button" data-mobile-view="map" aria-controls="ha-scene" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/><path d="m2 5 7-2v15l-7 2z" fill="currentColor" opacity=".24"/></svg>地图</button>
+    <button type="button" data-mobile-view="reading" aria-controls="ha-reading-panel" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 9l4 1m-4 3 4 1"/></svg>了解更多</button>
   </nav>
 </div>
 

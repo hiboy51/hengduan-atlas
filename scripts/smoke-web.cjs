@@ -39,6 +39,10 @@ async function checkLargeMobileText(browser) {
         return issues;
       });
       assert.deepEqual(await readLayoutIssues(), [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
+      assert.equal(await page.locator('.mobile-map-switch button svg:visible').count(),2);
+      const compactControls=await page.locator('.mobile-camera-tools button:visible,.mobile-camera-tools summary:visible,.mobile-map-switch button:visible').evaluateAll(nodes=>
+        nodes.filter(n=>n.offsetWidth<44||n.offsetHeight<44||parseFloat(getComputedStyle(n).borderTopWidth)>0).map(n=>n.outerHTML.slice(0,80)));
+      assert.deepEqual(compactControls,[],'Toolbar controls retain borderless 44px hit areas');
       const fs = page.locator('.map-fullscreen-toggle');
       const route = await page.evaluate(() => location.hash);
       assert.equal(await fs.textContent(), '全屏地图');
@@ -83,6 +87,8 @@ async function checkLargeMobileText(browser) {
       if (await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open)) await help.click();
       await page.locator('.mobile-camera-tools .map-help summary').click();
       assert.equal(await page.locator('.mobile-camera-tools .map-help').evaluate(node => node.open), true);
+      const hint=await page.locator('.mobile-camera-tools .map-help p').boundingBox();
+      assert.ok(hint&&hint.x>=0&&hint.y>=0&&hint.x+hint.width<=viewport.width+1,'Help stays inside the viewport');
       await page.locator('.mobile-camera-tools .map-help summary').click();
       await page.locator('[data-mobile-view=reading]').click();
       await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
