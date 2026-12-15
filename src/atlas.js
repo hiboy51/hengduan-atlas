@@ -977,10 +977,10 @@ function positionRegionLabels(projected,w,h,visible,occupied){
   }
 }
 function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
-  // In landscape the toolbars sit outside the map. Reserve only the paper
-  // caption and the actual controls, so a visible valley can still be selected.
-  const short=compactSection.matches&&h<320;
-  const caption=short?mapIntro.offsetHeight:0;
+  // The mobile overview also places its toolbar below the map in portrait.
+  // Reserve the actual caption and obstacles, not a second toolbar inside it.
+  const outsideControls=compactSection.matches&&(h<320||overviewScene());
+  const caption=outsideControls?mapIntro.offsetHeight:0;
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
@@ -990,7 +990,7 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
     const margin=node.hidden?6:0;
     const extent=node.classList.contains('extent-label');
     const geography=Boolean(node.dataset.geographyLabel);
-    const compact=extent||short;
+    const compact=extent||outsideControls;
     const topLimit=compact?Math.max(8,caption):63;
     const bottomLimit=h-(compact?8:65);
     if(secondaryRiver||x<margin||x>w-margin||y<topLimit+margin||y>bottomLimit-margin){node.hidden=true;continue;}
