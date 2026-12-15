@@ -40,6 +40,18 @@ async function checkLargeMobileText(browser) {
       });
       assert.deepEqual(await readLayoutIssues(), [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
       assert.equal(await page.locator('.mobile-map-switch button svg:visible').count(),2);
+      const dock=await page.evaluate(()=>{
+        const style=selector=>getComputedStyle(document.querySelector(selector));
+        const surface=selector=>[style(selector).backgroundColor,style(selector).backgroundImage];
+        return {
+          tools:surface('.mobile-map-tools'), tabs:surface('.mobile-map-switch'),
+          chapter:style('.rail button[aria-pressed=true]').color,
+          active:style('.mobile-map-switch button[aria-pressed=true]').color
+        };
+      });
+      assert.deepEqual(dock.tools,dock.tabs,'Both rows share the same dock surface');
+      assert.equal(dock.chapter,dock.active,'Chapter and map selection use the same accent');
+      assert.equal(await page.locator('.mobile-camera-tools .dock-caption:visible, .mobile-camera-tools .map-fullscreen-label:visible').count(),3);
       const compactControls=await page.locator('.mobile-camera-tools button:visible,.mobile-camera-tools summary:visible,.mobile-map-switch button:visible').evaluateAll(nodes=>
         nodes.filter(n=>n.offsetWidth<44||n.offsetHeight<44||parseFloat(getComputedStyle(n).borderTopWidth)>0).map(n=>n.outerHTML.slice(0,80)));
       assert.deepEqual(compactControls,[],'Toolbar controls retain borderless 44px hit areas');

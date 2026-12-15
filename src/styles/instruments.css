@@ -14,7 +14,7 @@
   background:transparent;color:var(--on-night);border:0;box-shadow:none;border-radius:10px;
 }
 #hengduan-atlas.folio .scene :is(.viewpoint-controls,.saddle-controls) button[aria-pressed=true]{
-  background:var(--paper);color:var(--jade);font-weight:750;
+  background:#ffffff12;color:var(--brass);font-weight:750;box-shadow:inset 0 -2px var(--brass);
 }
 #hengduan-atlas.folio .camera-actions .compass span{display:grid;place-items:center}
 #hengduan-atlas.folio .camera-actions .compass .north-label{display:none}
@@ -40,21 +40,45 @@
   box-shadow:0 3px 12px #07171340;border-radius:12px;
 }
 #hengduan-atlas.folio .atlas .mobile-map-tools{
-  background:var(--instrument);border:0;box-shadow:inset 0 1px #ffffff20;
+  background:var(--night);border:0;box-shadow:inset 0 1px #ffffff20;
 }
 #hengduan-atlas.folio .mobile-camera-tools .camera-actions{
   background:none;box-shadow:none;gap:2px;
 }
-#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))){
-  justify-content:center;
+/* One dock. Keep all three tools labelled when no location actions compete for space. */
+#hengduan-atlas .dock-caption,
+#hengduan-atlas.folio .camera-actions .compass .dock-caption,
+#hengduan-atlas.folio .mobile-camera-tools .map-fullscreen-label{display:none}
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions .compass i{scale:.85}
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-help summary{
+  background:none;display:flex;align-items:center;justify-content:center;
 }
-#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions{gap:8px}
+#hengduan-atlas.folio .mobile-camera-tools .help-symbol{
+  display:grid;place-items:center;width:19px;height:19px;line-height:1;
+  border:1.6px solid;border-radius:50%;font:600 14px/1 Georgia,serif;
+}
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions :is(.compass,.map-fullscreen-toggle,.map-help summary){
+  font:550 13px/1.25 system-ui,sans-serif;gap:5px;color:var(--on-night);
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions{
+  flex:1;gap:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;align-items:center;
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions :is(.compass,.map-fullscreen-toggle){
+  width:100%;padding-inline:0;
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions .compass>span{
+  display:flex;align-items:center;gap:4px;
+}
+#hengduan-atlas.folio .mobile-camera-tools:not(:has(>button:not([hidden]))) .camera-actions :is(.dock-caption,.map-fullscreen-label){
+  display:inline;
+}
+#hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-fullscreen:has(button[hidden]){display:none}
 #hengduan-atlas.folio .atlas .mobile-camera-tools :is(.place-locator,.group-return){
   border:0;box-shadow:none;background:none;color:var(--on-night);font-weight:550;
   padding-inline:4px;min-height:44px;
 }
 #hengduan-atlas.folio .atlas .mobile-camera-tools .group-return{
-  color:var(--brass);font-weight:700;
+  color:var(--on-night);font-weight:600;
 }
 #hengduan-atlas.folio .mobile-camera-tools .place-locator:not([hidden])::before{
   content:"";width:18px;height:18px;flex:none;border-radius:50%;
@@ -64,18 +88,18 @@
 }
 #hengduan-atlas.folio .atlas .mobile-camera-tools .place-locator svg{display:none}
 #hengduan-atlas.folio .atlas .mobile-map-switch{
-  background:var(--paper);gap:0;border:0;box-shadow:inset 0 1px #2440351a;
+  background:var(--night);gap:0;border:0;box-shadow:inset 0 1px #fff9e830;
 }
 #hengduan-atlas.folio .atlas .mobile-map-switch button{
   display:flex;align-items:center;justify-content:center;gap:8px;
-  padding:0 3px;background:none;color:#4a625a;letter-spacing:.04em;
+  padding:0 3px;background:none;color:var(--on-night);letter-spacing:.04em;
   border:0;border-radius:0;box-shadow:none;position:relative;
 }
 #hengduan-atlas.folio .atlas .mobile-map-switch button[aria-pressed=true]{
-  color:var(--rust);font-weight:800;
+  color:var(--brass);font-weight:750;
 }
 #hengduan-atlas.folio .mobile-map-switch button[aria-pressed=true]:after{
-  content:"";position:absolute;top:-4px;height:3px;width:44px;border-radius:0 0 4px 4px;background:currentColor;
+  content:"";position:absolute;bottom:-4px;height:3px;width:44px;border-radius:4px 4px 0 0;background:currentColor;
 }
 #hengduan-atlas.folio .mobile-map-switch svg{display:block;flex:none;width:21px;height:21px}
 #hengduan-atlas.folio .atlas :is(.mobile-map-switch,.mobile-camera-tools,.camera-actions) :is(button,summary):focus-visible{
@@ -96,7 +120,7 @@
   padding:14px 16px;box-shadow:0 6px 24px #041e1a40;
 }
 #hengduan-atlas.folio .atlas .rail button[aria-pressed=true]{
-  background:linear-gradient(0deg,#efd99514,transparent);position:relative;box-shadow:none;color:#ffe2ac;
+  background:linear-gradient(0deg,#efd99514,transparent);position:relative;box-shadow:none;color:var(--brass);
 }
 #hengduan-atlas.folio .atlas .rail button[aria-pressed=true]:after{
   content:"";position:absolute;inset:auto 32% 0;height:3px;background:var(--brass);border-radius:4px 4px 0 0;
