@@ -31,7 +31,7 @@
 #atlas-explore details a{color:inherit}
 #atlas-explore summary{cursor:pointer}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
-  #hengduan-atlas #atlas-explore{inset:auto 0 0;width:100%;height:min(72dvh,650px);padding-inline:16px}
+  #hengduan-atlas #atlas-explore{inset:auto 0 0;width:100%;height:min(84dvh,758px);padding-inline:16px}
   #atlas-explore header{padding:4px 0}
   #hengduan-atlas #atlas-explore h2{font-size:1.45rem}
   #hengduan-atlas #atlas-explore:not(.explore-browsing) .explore-types button{aspect-ratio:auto;min-height:clamp(74px,13dvh,120px)}

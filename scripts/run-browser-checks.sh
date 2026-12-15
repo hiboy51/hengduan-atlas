@@ -23,6 +23,7 @@ case "$suite" in
     ;;
   navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
   exploration) node scripts/check-pinyin.cjs; run exploration ;;
+  west-sichuan) run west-sichuan ;;
   group-motion-mobile-*) run group-motion "${suite##*-}/3" mobile ;;
   group-motion-desktop-*) run group-motion "${suite##*-}/5" desktop ;;
   group-motion-*) run group-motion "${suite#group-motion-}/4" ;;

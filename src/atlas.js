@@ -170,11 +170,13 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/sanjiangyuan-group.js */
 /* @include-line data/terrain/dangling-seda.js */
 /* @include-line data/imagery/dangling-seda.js */
+/* @include-line data/terrain/western-sichuan.js */
+/* @include-line data/imagery/western-sichuan.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
 /* @include-line data/imagery/travel-group-satellite.js */
-for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite]]){
+for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite]]){
   for(const id of Object.keys(elevation)){
     if(id.startsWith('core-')){
       detailElevation[id]=elevation[id];
@@ -185,8 +187,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,danglingSedaElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,danglingSedaSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,danglingSedaElevation,westernSichuanElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,danglingSedaSatellite,westernSichuanSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
@@ -223,6 +225,9 @@ const sceneForPlace={
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
+  danba:232,'siguniang-town':242,'garze-town':189,tangke:235,bamei:225,kangding:220,
+  yajiang:250,daocheng:196,songpan:254,chuanzhusi:222,'shangrila-town':242,'yading-village':263,
+  'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
   // Keep the near river bend in frame, or the settlement and both valley walls.
   tiger:225,shuangqiao:216,balagezong:257,salt:255,
   naba:265,dugong:250,fugong:245,
@@ -280,6 +285,11 @@ function amountText(story,amount,selectedRiver,areaId){
   const yadingLakes={zoom:435,maxZoom:540,angle:54,valley:'yading'};
   const lakeFraming={
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
+    'arrow-bamboo':{zoom:420,maxZoom:540,angle:50,valley:'rize'},
+    honghaizi:{zoom:425,maxZoom:540,angle:53},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
+    lenggacuo:{zoom:585,maxZoom:670,angle:55},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
+    'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:480,maxZoom:590,angle:51},
+    'dagu-tear-lake':{zoom:565,maxZoom:670,angle:54},
     'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
     'jiuzhai-shuzheng':shuzhengFraming,'jiuzhai-rhinoceros':shuzhengFraming,
     // Compare the small pool with the north end of Long Lake along the same axis.
@@ -1213,6 +1223,12 @@ function renderAtlasArticle(story,place){
         background.textContent='地理与遗产资料';
         references.append(background);
       }
+      if(addition.travelRole){
+        const travel=document.createElement('a');
+        travel.href=addition.travelSource;
+        travel.textContent=addition.travelRole;
+        references.append(travel);
+      }
       host.append(references);
     }else host.append(referenceList([story]));
     return;
@@ -1991,9 +2007,22 @@ function renderReferencePreview(){
       if(date.textContent!==coreDate){
         date.textContent=coreDate;
         date.dateTime=coreDate;
+        root.querySelector('#ha-core-year').textContent=coreDate.slice(0,4);
       }
       const link=root.querySelector('#ha-core-sentinel-link');
-      if(link.getAttribute('href')!==currentImagery.source) link.href=currentImagery.source;
+      const tileId=core?.id||canvas.dataset.imagery;
+      if(link.dataset.tile!==tileId){
+        link.dataset.tile=tileId;
+        link.href=currentImagery.source;
+        const otherScenes=root.querySelector('#ha-companion-scenes');
+        otherScenes.replaceChildren();
+        for(const [index,href] of (currentImagery.sources||[]).slice(1).entries()){
+          const companion=document.createElement('a');
+          companion.href=href;
+          companion.textContent='图幅 '+(index+2);
+          otherScenes.append(' · ',companion);
+        }
+      }
     }
     if(rendered){
       const {position}=rendered.camera,{target}=rendered.orbit;

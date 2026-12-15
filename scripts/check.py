@@ -23,7 +23,7 @@ def read_literal(relative_path):
 
 def check_data():
     catalog = (PROJECT / "content/catalog.js").read_text(encoding="utf-8")
-    base_types = dict(re.findall(r"^\s*(\w+):\['[^']+','(site|peak|lake|ice|pass|viewpoint)'", catalog, re.M))
+    base_types = dict(re.findall(r"^\s*(\w+):\['[^']+','(site|peak|lake|ice|pass|viewpoint|town)'", catalog, re.M))
     base_places = set(base_types)
     extra = read_literal("content/extra-landmarks.js")
     assert not base_places.intersection(extra), "A landmark ID occurs in both catalogs."
@@ -67,7 +67,7 @@ def check_data():
     elevations.update({key: value for key, value in group_dem.items() if key.startswith("close-")})
     imagery.update({key: value for key, value in group_photo.items() if key.startswith("close-")})
     assert base_places <= set(index), "An original landmark lost its closeup."
-    allowed_types = {"site", "peak", "lake", "ice", "pass", "viewpoint"}
+    allowed_types = {"site", "peak", "lake", "ice", "pass", "viewpoint", "town"}
     primary_types = {**base_types, **{key: entry["type"] for key, entry in extra.items()}}
     extra_categories = read_literal("content/landmark-categories.js")
     assert set(extra_categories) <= places, "Extra categories refer to an unknown landmark."
@@ -80,6 +80,8 @@ def check_data():
         assert 94 <= lon <= 107 and 22 <= lat <= 36, f"Point outside the regional imagery: {name}"
         assert entry["type"] in allowed_types, f"Unknown landmark type: {name}"
         assert urlsplit(entry["source"]).scheme == "https", f"Missing source URL: {name}"
+        if "travelRole" in entry:
+            assert entry["type"] == "town" and entry["travelRole"] and urlsplit(entry["travelSource"]).scheme == "https", name
         if name in index:
             west, south, east, north = elevations[index[name]]["bounds"]
             assert west <= lon <= east and south <= lat <= north, f"Landmark outside its closeup: {name}"
@@ -144,6 +146,25 @@ def check_data():
     assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places} | expected_jiuzhai | expected_group_cores), (
         "Every landmark needs matching high-resolution terrain and imagery."
     )
+    reviewed = json.loads((PROJECT / "data/imagery/scene-review.json").read_text(encoding="utf-8"))
+    rendered = {key: photo for key, photo in {**imagery, **core_imagery}.items()
+                if photo.get("rendering") == "reflectance"}
+    assert reviewed.keys() == rendered.keys(), "Review missing or obsolete for a reflectance image."
+    for key, photo in rendered.items():
+        review = reviewed[key]
+        scene = review["scene"]
+        assert photo["source"].endswith("/" + scene) and photo["acquired"].replace("-", "") == scene.split("_")[2], key
+        if "scenes" in review:
+            sources = photo["sources"]
+            assert sources[0] == photo["source"] and review["datatake"], key
+            assert [src.rsplit("/", 1)[-1] for src in sources] == review["scenes"], key
+            assert all(item.split("_")[2] == scene.split("_")[2] for item in review["scenes"]), key
+        assert not (review["nodata"] or review["defect"]) and review["target"] not in (3, 8, 9, 10), key
+        if review["center_clouds"]:
+            assert review["center_clouds"] <= .4 and review.get("reviewNote"), key
+        assert review["clouds"] + review["cloud_shadow"] <= .4, key
+        assert hashlib.sha256(b64decode(photo["image"].split(",")[1], validate=True)).hexdigest() == review["sha256"], key
+    print(f"Validated {len(rendered)} reviewed satellite scenes and their image checksums.")
     for name, relation in relations.items():
         if "core" in relation:
             terrain = core_elevations[relation["core"]]
@@ -192,6 +213,8 @@ def check_data():
             lo, la = point
             assert west < lo < east and south < la < north, f"Group member outside scene: {member}"
             assert member["kind"] in allowed_types
+            categories = [member["kind"], *member.get("categories", [])]
+            assert set(categories) <= allowed_types and len(categories) == len(set(categories)), member["id"]
             if "source" in member or "place" not in member:
                 assert urlsplit(member["source"]).scheme == "https"
             if "positionSource" in member:

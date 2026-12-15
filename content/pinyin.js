@@ -41,5 +41,9 @@ const atlasPinyin={
   门:'men',间:'jian',附:'fu',陡:'dou',院:'yuan',陵:'ling',隆:'long',雀:'que',雅:'ya',
   雨:'yu',雪:'xue',雾:'wu',青:'qing',面:'mian',顶:'ding',风:'feng',飞:'fei',香:'xiang',
   马:'ma',高:'gao',鱼:'yu',鲁:'lu',麻:'ma',黄:'huang',黎:'li',黑:'hei',鼓:'gu',
-  鼻:'bi',龙:'long',
+  鼻:'bi',龙:'long',七:'qi',争:'zheng',会:'hui',友:'you',后:'hou',安:'an',州:'zhou',打:'da',
+  机:'ji',棚:'peng',毕:'bi',沃:'wo',泪:'lei',潘:'pan',炉:'lu',王:'wang',盘:'pan',磐:'pan',
+  章:'zhang',竹:'zhu',箭:'jian',红:'hong',羊:'yang',艳:'yan',芦:'lu',葫:'hu',进:'jin',阿:'a',
+  入:'ru',商:'shang',宿:'su',枢:'shu',纽:'niu',给:'ji',补:'bu',贸:'mao',食:'shi',
+  两:'liang',望:'wang',片:'pian',
 };

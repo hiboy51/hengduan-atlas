@@ -6,7 +6,8 @@ const GonggaGroup= {
     {
       "id": "lengga",
       "elevationKind": "lake",
-      "label": "冷嘎措",
+      "label": "冷嘎措望贡嘎",
+      "mapLabel": "冷嘎措",
       "point": [
         101.6836,
         29.6511

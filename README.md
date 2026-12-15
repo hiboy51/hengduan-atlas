@@ -1,6 +1,6 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口与观景台在卫星近景中探索。当前收录 98 处地标，分布在 49 个近景地形区。专题专栏收录 8 个主题、17 篇文章。
+可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口、观景台与聚居地在卫星近景中探索。当前收录 126 处地标，分布在 56 个近景地形区。专题专栏收录 8 个主题、17 篇文章。
 
 ## 运行
 
@@ -33,7 +33,7 @@ python3 scripts/check.py
 
 推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景、地图过渡和持续缩放时的标签。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
 
-浏览器检查当前分成 26 组。导航按手机、桌面、辅助检查与探索拆分，聚落动效按成员切分为桌面 5 份、手机 3 份，范围与鞍部的短检查分别合并。桌面聚落分开验证地图直达和详情返回，湖泊与谷地取景独立检查。每组摘要列出各检查耗时和中断点。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
+浏览器检查当前分成 27 组，其中川西新增地标和聚落有独立检查。导航按手机、桌面、辅助检查与探索拆分，聚落动效按成员切分为桌面 5 份、手机 3 份，范围与鞍部的短检查分别合并。桌面聚落分开验证地图直达和详情返回，湖泊与谷地取景独立检查。每组摘要列出各检查耗时和中断点。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
 
 花生壳 Drop 使用同一次构建的 ZIP。构建时对照首页引用的地图程序和图片逐一检查包内文件。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
@@ -64,7 +64,7 @@ python3 scripts/check.py
 ## 数据来源
 
 - 地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。近景网格约 48–106 米，区域模型标注展示倍率，详细剖面提供等比视图。
-- 近景使用 [EOxCloudless](https://s2maps.eu/) 的 Sentinel-2 合成影像，区域影像使用 [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)。页面的「地图数据与署名」展示各图层的详细来源。
+- 近景采用 [Sentinel-2 L2A](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html) 影像，部分外围仍采用 [EOxCloudless](https://s2maps.eu/) 合成影像，区域影像使用 [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)。页面的「地图数据与署名」展示各图层的详细来源。
 - 河网和地物使用 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) 与 [OpenStreetMap](https://www.openstreetmap.org/copyright)。山脉高亮表示代表岭带。
 - 实拍来源和许可随图片显示。Three.js 的 MIT 许可保留在 `vendor/three-runtime.js` 的文件头。
 
@@ -82,7 +82,7 @@ python3 scripts/build_landmark_elevations.py
 ## 新都桥、若尔盖、三江源与党岭、色达
 
 - 新都桥用真实卫星中景串起六处村镇与观景高地，甲根坝、瓦泽村、居里寺垭口观景平台另有局部高清影像。其余三个地点复用现有近景。
-- 若尔盖中景使用同日 Sentinel-2 图幅，五处地标可下探至 10 米影像。
+- 若尔盖中景使用同日 Sentinel-2 图幅，六处地标可下探至 10 米影像。
 - 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。它使用区域级卫星影像与约 900 米采样的真实 DEM，不称为高清近景。
 - 党岭村和色达喇荣五明佛学院各有 Sentinel-2 10 米核心影像。党岭不是葫芦海，喇荣沟点位不等于色达县城。
 - 对应图层的生成脚本位于 `scripts/build_xindu_group.py`、`scripts/build_zoige_group_tiles.py`、`scripts/build_sanjiangyuan_group.py` 和 `scripts/build_dangling_seda_tiles.py`。更新图层或坐标后，运行 `python3 scripts/build_landmark_elevations.py` 重新采样。
@@ -99,7 +99,7 @@ python3 scripts/build_landmark_elevations.py
 
 ## 地标聚落
 
-在「探索 → 景点」里打开雅拉、贡嘎、四姑娘山、亚丁、玉龙雪山与虎跳峡、梅里雪山或九寨沟等地标组，先看按山脊、谷地或观景侧构图的卫星斜视中景。点地图上的地标，镜头保持当前朝向靠近；到位后再点同一地标进入细节；已经在聚焦视角则点一次即可。地图不重复列出地标按钮；「看整组」和观景方向在聚落详情里。返回时镜头拉回原聚落视角；未配独立图层的地点只做中景局部放大。观景点默认从观景点所在一侧看向所观景物；可切换回观景点近景或周边地形。跨图幅的远景标为「区域观景示意」；这些构图不是地面实景，也不表示可见度或通行情况。丽江、香格里拉等行程节点单独链接，不混入梅里的同画幅观山点。
+「探索 → 地标组」收录 17 组，包括贡嘎、九寨沟、黄龙和毕棚沟。先看按山脊、谷地或观景侧构图的卫星中景，点一次地图标签即可进入单点。普通地点沿用当前朝向，返回时恢复聚落镜头。城镇、村落可以从「聚居地」单独查找。搜“补给”或“交通枢纽”可找到有相应资料的镇区，图钉只标注聚居地。观景点默认从观景点所在一侧看向所观景物；可切换回观景点近景或周边地形。跨图幅的远景标为「区域观景示意」；这些构图不是地面实景，也不表示可见度或通行情况。丽江、香格里拉等行程节点单独链接，不混入梅里的同画幅观山点。
 
 ## 地图切换
 
@@ -111,9 +111,9 @@ python3 scripts/build_landmark_elevations.py
 
 ## 高清核心区
 
-98 处地标均可定位到全图，再飞回卫星近景。新增核心区通常宽约 6 公里，最初三处样板宽约 7–8 公里。接近地标时约 10 米卫星影像和约 30 米高程网格逐渐接入，外围延续标准近景。页面数据署名记录 Copernicus DEM GLO-30、Mapzen Terrain Tiles 与 EOxCloudless 的用途。高清影像使用 Sentinel-2 L2A 单次拍摄影像或 EOxCloudless 合成图，页面按来源显示拍摄日期及署名。
+126 处目录地标和 25 处仅在聚落中出现的地点，共有 151 幅卫星核心图。接近目标时，约 10 米的 Sentinel-2 可见光影像和约 30 米的高程网格逐渐接入。外围延续中景，缩放时可能遇到不同的拍摄日期。数据署名区给出拍摄日和来源。
 
-如需重制三处核心区，安装 Pillow、NumPy 和 Rasterio，再运行 `python3 scripts/build_detail_tiles.py --cache /path/to/tile-cache`。其余地标用 `python3 scripts/extend_detail_tiles.py --cache /path/to/tile-cache` 生成。两个命令下载公开源数据，离线 HTML 构建直接使用仓库内素材。
+[逐图复核](docs/imagery-review-021.md)记录海螺沟参照、雪坡高光、山谷暗部和云影。[地标更新办法](docs/landmark-update.md)列出选片、实拍许可、路线和桌面手机验收步骤。普通构建直接使用仓库中的素材，无需联网。影像筛选与重制另需 Pillow、NumPy 和 Rasterio。
 
 ## 复核记录
 

@@ -19,7 +19,7 @@ async function check(browser,width){
     await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await open();
-    assert.equal(await dialog.locator('.category-size:visible').count(),6);
+    assert.equal(await dialog.locator('.category-size:visible').count(),8);
     assert.ok(await dialog.locator('.explore-types button:visible').evaluateAll(entries=>entries.every(entry=>{
       const image=entry.querySelector('img').getBoundingClientRect();
       const label=entry.querySelector('span').getBoundingClientRect();
@@ -108,7 +108,10 @@ async function check(browser,width){
     await resume.click();
     assert.equal(await input.inputValue(),'WHH');
     assert.equal(await dialog.locator('[data-kind=lake]').getAttribute('aria-pressed'),'true');
+    // 冷嘎措 now matches 贡嘎 in 湖泊. The peak alias still exercises the empty-category escape.
     await input.fill('gongga');
+    await dialog.locator('[data-destination=lenggacuo]').waitFor();
+    await input.fill('muyagongga');
     await dialog.getByText(/在全部分类中搜索/).click();
     await dialog.locator('[data-destination=gongga]').filter({hasText:'山峰'}).click();
     await route('place=gongga');
@@ -120,7 +123,7 @@ async function check(browser,width){
     await page.goBack();
     await route('place=gongga');
     await open();
-    assert.equal(await input.inputValue(),'gongga');
+    assert.equal(await input.inputValue(),'muyagongga');
     await click('#atlas-explore [data-reset]');
     await dialog.locator('[data-kind=lake]').waitFor();
     assert.equal(await input.inputValue(),'');

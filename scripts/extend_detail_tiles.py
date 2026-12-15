@@ -19,7 +19,8 @@ from rasterio.vrt import WarpedVRT
 
 from build import PROJECT
 from build_detail_tiles import (DEM_ROOT, CORE_SIZES_KM, SENTINEL_SCENES, area_bounds,
-                                crop_imagery, get, write_literal)
+                                crop_imagery, get, reviewed_layers, write_literal)
+from build_landmark_elevations import GRIDS
 from check import read_literal
 
 MOSAIC_SOURCE = "https://cloudless.eox.at/documentation/product-list"
@@ -101,10 +102,18 @@ def main():
     cache.mkdir(parents=True, exist_ok=True)
     names, points = landmarks()
     parents = read_literal("data/terrain/closeup-index.js")
-    elevation = read_literal("data/terrain/elevation.js") | read_literal("data/terrain/expanded-elevation.js")
-    group_layers = read_literal("data/terrain/gongga-group-elevation.js")
-    elevation.update(group_layers)
-    tasks = [key for key in parents if key not in CORE_SIZES_KM and f"core-{key}" not in group_layers][:args.limit]
+    # Do not duplicate dedicated group/addition cores in detail-elevation.js,
+    # or replace reviewed scenes with an old cached TCI and a new grid.
+    elevation = {}
+    for name in GRIDS:
+        if name != "detail-elevation.js":
+            elevation.update(read_literal("data/terrain/" + name))
+    protected = reviewed_layers()
+    tasks = [key for key in parents if key not in CORE_SIZES_KM
+             and f"core-{key}" not in elevation and f"core-{key}" not in protected][:args.limit]
+    if not tasks:
+        print("No legacy detail crops to refresh.")
+        return
     # Reuse the verified acquisition IDs distributed with the current atlas.
     verified_footprints = set()
     for identifier, photo in read_literal("data/imagery/detail-satellite.js").items():

@@ -19,6 +19,7 @@ const travelGroups = {
         "id": "zoige-county",
         "label": "若尔盖县城",
         "kind": "site",
+        "categories": ["town"],
         "point": [
           102.961726,
           33.5767761
@@ -83,6 +84,12 @@ const travelGroups = {
         "note": "若尔盖县城所在的达扎寺镇，得名于县城东北部的这座寺院。",
         "detailCore": true,
         "positionLabel": "寺院图钉"
+      },
+      {
+        "id": "tangke",
+        "label": "唐克镇",
+        "kind": "town",
+        "place": "tangke"
       }
     ],
     "sources": [
@@ -130,6 +137,7 @@ const travelGroups = {
         "id": "sanjiang-maduo",
         "label": "玛多县城",
         "kind": "site",
+        "categories": ["town"],
         "point": [
           98.3343125,
           34.781552
@@ -214,6 +222,7 @@ const travelGroups = {
         "id": "sanjiang-zaduo",
         "label": "杂多县城",
         "kind": "site",
+        "categories": ["town"],
         "point": [
           95.2998759,
           32.8957993
@@ -289,6 +298,7 @@ const travelGroups = {
         "id": "waze",
         "label": "瓦泽村",
         "kind": "site",
+        "categories": ["town"],
         "section": "河谷里的村镇",
         "detailCore": true,
         "point": [
@@ -302,6 +312,7 @@ const travelGroups = {
         "id": "jiagenba",
         "label": "甲根坝镇",
         "kind": "site",
+        "categories": ["town"],
         "section": "河谷里的村镇",
         "overviewPriority": true,
         "detailCore": true,
@@ -432,6 +443,7 @@ const travelGroups = {
         "id": "naiganduo",
         "label": "乃干多村",
         "kind": "site",
+        "categories": ["town"],
         "section": "草甸、村落与垭口",
         "detailCore": true,
         "point": [
@@ -451,6 +463,7 @@ const travelGroups = {
           "下则通村"
         ],
         "kind": "site",
+        "categories": ["town"],
         "section": "草甸、村落与垭口",
         "overviewPriority": true,
         "detailCore": true,
@@ -743,8 +756,8 @@ const travelGroups = {
         "section": "日则沟",
         "note": "在珍珠滩瀑布下游。沿谷底可以看到水流由落差较大的瀑布转入长而平缓的湖面。",
         "point": [
-          103.898946,
-          33.163408
+          103.898566,
+          33.162098
         ],
         "source": "https://www.openstreetmap.org/relation/20046455",
         "elevation": 2367,
@@ -798,6 +811,13 @@ const travelGroups = {
         "elevationSourceLabel": "九寨沟景区"
       },
       {
+        "id": "arrow-bamboo",
+        "label": "箭竹海",
+        "kind": "lake",
+        "section": "日则沟",
+        "place": "arrow-bamboo"
+      },
+      {
         "id": "jiuzhai-five-color",
         "label": "五彩池",
         "kind": "lake",
@@ -836,6 +856,285 @@ const travelGroups = {
       [
         "中国科学院空天信息创新研究院 · 九寨沟水体遥感监测",
         "https://aircas.cas.cn/dtxw/tpxw/202008/t20200807_5650835.html"
+      ]
+    ]
+  },
+  "danba-valley": {
+    "title": "丹巴河谷与藏寨",
+    "area": "close-danba",
+    "lead": "大金川和小金川在县城相会。沿大金川往北，甲居的房屋散落在谷坡上。县城东边，中路藏寨的田地也高出河谷。",
+    "aliases": [
+      "丹巴",
+      "甲居",
+      "中路",
+      "大金川",
+      "小金川"
+    ],
+    "members": [
+      {
+        "id": "danba",
+        "place": "danba",
+        "label": "丹巴县城",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "jiaju",
+        "place": "jiaju",
+        "label": "甲居藏寨",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "zhonglu",
+        "place": "zhonglu",
+        "label": "中路藏寨",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "丹巴县城",
+        "https://www.danba.gov.cn/danba/c102386/202006/01971d1dce8745a6869c9d37d3911672.shtml"
+      ],
+      [
+        "甲居藏寨",
+        "https://www.openstreetmap.org/way/525755155"
+      ],
+      [
+        "中路藏寨",
+        "https://www.openstreetmap.org/way/525755153"
+      ]
+    ]
+  },
+  "tagong-basin": {
+    "title": "塔公草原与寺塔",
+    "area": "close-yala",
+    "lead": "力丘河绕过镇子西侧。塔公寺在密集的街巷里，往东偏北，木雅金塔立在开阔的草地上。",
+    "aliases": [
+      "塔公",
+      "塔公寺",
+      "木雅金塔"
+    ],
+    "members": [
+      {
+        "id": "tagong",
+        "place": "tagong",
+        "label": "塔公草原",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "tagong-monastery",
+        "place": "tagong-monastery",
+        "label": "塔公寺",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "muya-stupa",
+        "place": "muya-stupa",
+        "label": "木雅金塔",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "塔公草原",
+        "https://en.wikipedia.org/wiki/Tagong"
+      ],
+      [
+        "塔公寺",
+        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+      ],
+      [
+        "木雅金塔",
+        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+      ]
+    ]
+  },
+  "muge-lakes": {
+    "title": "木格措与七色海",
+    "area": "close-muge",
+    "lead": "木格措的水面横在群山间。顺谷往东北，七色海收成一条窄带。七色海西边，隔着山脊，红海子岸边的草地上有一条弯弯的公路。",
+    "aliases": [
+      "木格措",
+      "康定",
+      "红海子",
+      "七色海"
+    ],
+    "members": [
+      {
+        "id": "muge",
+        "place": "muge",
+        "label": "木格措",
+        "kind": "lake",
+        "overviewPriority": true
+      },
+      {
+        "id": "qisehai",
+        "place": "qisehai",
+        "label": "七色海",
+        "kind": "lake",
+        "overviewPriority": true
+      },
+      {
+        "id": "honghaizi",
+        "place": "honghaizi",
+        "label": "红海子",
+        "kind": "lake",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "木格措",
+        "https://zh.wikipedia.org/wiki/木格措"
+      ],
+      [
+        "七色海",
+        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+      ],
+      [
+        "红海子",
+        "https://sichuan.scol.com.cn/ggxw/202612/83375105.html"
+      ]
+    ]
+  },
+  "huanglong-pools": {
+    "title": "黄龙沟的彩池与古寺",
+    "area": "close-minshan",
+    "lead": "争艳池沿着沟底铺开。往上游，两侧山坡渐渐合拢。黄龙古寺背后，五彩池沿坡面层层升高。",
+    "aliases": [
+      "黄龙",
+      "黄龙沟",
+      "争艳池",
+      "黄龙古寺",
+      "黄龙五彩池"
+    ],
+    "members": [
+      {
+        "id": "zhengyan-pools",
+        "place": "zhengyan-pools",
+        "label": "争艳池",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "huanglong",
+        "place": "huanglong",
+        "label": "黄龙沟",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "huanglong-temple",
+        "place": "huanglong-temple",
+        "label": "黄龙古寺",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "huanglong-five-color",
+        "place": "huanglong-five-color",
+        "label": "五彩池",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "争艳池",
+        "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2618033.html"
+      ],
+      [
+        "黄龙沟",
+        "https://www.abzdfz.com.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml"
+      ],
+      [
+        "黄龙古寺",
+        "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2618033.html"
+      ],
+      [
+        "五彩池",
+        "https://uav.news.cn/2021-10/28/c_1211423049.htm"
+      ]
+    ]
+  },
+  "songpan-valley": {
+    "title": "岷江上游的松潘与川主寺",
+    "area": "close-songpan",
+    "lead": "从川主寺镇沿岷江往南，开阔的河谷逐渐收窄。到了松潘古城，城墙沿着山坡向上延伸。",
+    "aliases": [
+      "松潘",
+      "松潘古城",
+      "川主寺",
+      "岷江"
+    ],
+    "members": [
+      {
+        "id": "songpan",
+        "place": "songpan",
+        "label": "松潘古城",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "chuanzhusi",
+        "place": "chuanzhusi",
+        "label": "川主寺镇",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "松潘古城",
+        "https://www.songpan.gov.cn/spxrmzf/c100050/202607/a3d24135b3f54055ad72b2ba01505d77.shtml"
+      ],
+      [
+        "川主寺镇",
+        "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml"
+      ]
+    ]
+  },
+  "bipeng": {
+    "title": "毕棚沟的两片湖",
+    "area": "close-bipeng",
+    "lead": "龙王海两岸是林地。沿沟向西南溯源，山谷几次转弯，到了磐羊湖，雪峰下的岩壁已经近在眼前。",
+    "aliases": [
+      "毕棚沟",
+      "毕棚",
+      "理县",
+      "龙王海",
+      "磐羊湖"
+    ],
+    "members": [
+      {
+        "id": "longwang-hai",
+        "place": "longwang-hai",
+        "label": "龙王海",
+        "kind": "lake",
+        "overviewPriority": true
+      },
+      {
+        "id": "panyang-lake",
+        "place": "panyang-lake",
+        "label": "磐羊湖",
+        "kind": "lake",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "龙王海",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202401/8cd34c086e874a019a74b67c4064ad53.shtml"
+      ],
+      [
+        "磐羊湖",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202401/8cd34c086e874a019a74b67c4064ad53.shtml"
       ]
     ]
   }

@@ -39,7 +39,8 @@ function displayJournal(){
 function placeArticle(id){
   if(['zimei-pass','yaha-pass','gongga'].includes(id))return ['climate','how-to-read-snowline'];
   if(id==='hailuo')return ['ice','hailuogou-monitoring'];
-  if(['huanglong','jiuzhai-shuzheng','jiuzhai-five-color'].includes(id))return ['wetlands','lakes-and-pools'];
+  if(['huanglong','huanglong-five-color','zhengyan-pools','jiuzhai-shuzheng','jiuzhai-five-color'].includes(id))return ['wetlands','lakes-and-pools'];
+  if(id==='yajiang')return ['people','anatomy-of-a-pass'];
   if(id==='jiuzhai')return ['ranges','what-is-hengduan'];
   if(id==='jiuzhai-panda')return ['wetlands','five-flower-water'];
   return columnSequence.find(([topic,key])=>columnLibrary[topic].articles.some(a=>a.id===key&&a.place===id));

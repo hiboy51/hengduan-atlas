@@ -1,6 +1,7 @@
 const publishedLandmarkElevations={
   "xinduqiao":{"metres":3460,"label":"集镇海拔","source":"四川在线 · 新都桥","url":"https://sichuan.scol.com.cn/ggxw/202411/82842512.html","approximate":true},
   "five-flower-lake":{"metres":2462,"label":"湖面海拔","source":"九寨沟景区","url":"https://www.jiuzhai.com/about/scenic-spot/eature-spot/6098-2017-11-28-20","approximate":true},
+  "arrow-bamboo":{"metres":2629,"label":"湖面海拔","source":"九寨沟景区","url":"https://www.jiuzhai.com/about/scenic-spot/eature-spot/6094-2017-11-28-22","approximate":true},
   "long-lake":{"metres":3101,"label":"湖面海拔","source":"九寨沟景区","url":"https://www.jiuzhai.com/about/scenic-spot/eature-spot/6088-2017-11-28-27","approximate":true},
   "nuorilang":{"metres":2343,"label":"瀑布所在海拔","source":"九寨沟景区","url":"https://www.jiuzhai.com/about/scenic-spot/eature-spot/6117-2017-11-28-02","approximate":true},
   "pearl":{"metres":4100,"label":"湖面海拔","source":"生态中国网·稻城亚丁","url":"https://www.eco.gov.cn/news_info/40516.html","approximate":true},

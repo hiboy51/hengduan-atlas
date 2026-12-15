@@ -83,7 +83,7 @@
 #hengduan-atlas.folio #ha-column-view .column-hero .column-topic{color:var(--rust);letter-spacing:.12em}
 #hengduan-atlas.folio #ha-column-view .column-deck{color:var(--ink);line-height:1.75}
 #hengduan-atlas.folio #ha-column-view .journal-tools{background:var(--paper);box-shadow:inset 0 -1px var(--rule)}
-#hengduan-atlas.folio #ha-column-view .journal-tools button{color:var(--ink)}
+#hengduan-atlas.folio #ha-column-view .journal-tools button{color:var(--ink);font-size:min(.9rem,19px)}
 #hengduan-atlas.folio #ha-column-view .journal-tools button:first-child{color:var(--rust)}
 #hengduan-atlas.folio #ha-column-view .column-section{counter-increment:passage}
 #hengduan-atlas.folio #ha-column-body{counter-reset:passage}
@@ -153,7 +153,7 @@
   color:var(--rust);font:italic 15px/1 Georgia,serif;
 }
 #hengduan-atlas.folio #atlas-explore .explore-types button img{
-  grid-area:1/1/2/-1;position:static;z-index:auto;height:clamp(78px,12dvh,150px);align-self:stretch;
+  grid-area:1/1/2/-1;position:static;z-index:auto;height:clamp(68px,10.7dvh,138px);align-self:stretch;
 }
 #hengduan-atlas.folio #atlas-explore .explore-types button[data-kind=ice] img{object-position:center 62%}
 #hengduan-atlas.folio #atlas-explore .explore-types button[data-kind=lake] img{object-position:center 80%}
@@ -161,10 +161,14 @@
 #hengduan-atlas.folio #atlas-explore .explore-types button span{grid-area:2/2}
 #hengduan-atlas.folio #atlas-explore .explore-types button:hover span{color:var(--rust)}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
- #hengduan-atlas.folio #atlas-explore .explore-types button img{height:clamp(64px,9.8dvh,120px)}
+ #hengduan-atlas.folio #atlas-explore .explore-types button img{height:clamp(56px,9.5dvh,112px)}
  #hengduan-atlas.folio #atlas-explore header{padding:10px 0}
 }
+#hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 2px;
+}
 #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button{
+  overflow-wrap:anywhere;
   background:none;border:0;color:var(--ink);padding-inline:5px;
 }
 #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button[aria-pressed=true]{

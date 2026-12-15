@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from build_detail_tiles import write_literal
+from build_detail_tiles import reviewed_layers, write_group
 from check import read_literal
 from extend_detail_tiles import crop_grid, crop_photo, inside_parent
 
@@ -16,6 +16,7 @@ bounds = [101.437, 29.816, 101.661, 30.255]
 
 def build(cache):
     group = read_literal('content/travel-groups.js')['xindu']
+    protected = reviewed_layers('xindu-group.js')
     mid = crop_grid(bounds)
     w, h = mid['w'], mid['h']
     samples = np.frombuffer(b64decode(mid['height']), dtype='<i2').reshape(h, w)
@@ -33,10 +34,10 @@ def build(cache):
         raster.update(parent=parent, label=member['label'])
         return key, raster, crop_photo(raster['bounds'], point, key, cache)
 
+    members = [m for m in group['members'] if m.get('detailCore') and 'core-'+m['id'] not in protected]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        rows = [(parent, mid, photo), *pool.map(build_core, [m for m in group['members'] if m.get('detailCore')])]
-    write_literal('data/terrain/xindu-group.js', 'xinduGroupElevation', {k:t for k,t,_ in rows})
-    write_literal('data/imagery/xindu-group.js', 'xinduGroupSatellite', {k:s for k,_,s in rows})
+        rows = [(parent, mid, photo), *pool.map(build_core, members)]
+    write_group('xindu-group.js', 'xinduGroup', {k:t for k,t,_ in rows}, {k:s for k,_,s in rows})
     for key, terrain, satellite in rows:
         print(f"{key}: {terrain['w']}x{terrain['h']} DEM; {satellite['w']}x{satellite['h']} RGB")
 

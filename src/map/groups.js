@@ -169,6 +169,12 @@ function geographyOfGroup(group){
 }
 // Eye side (degrees clockwise from north) and down-angle of each establishing shot.
 const groupComposition={
+  'danba-valley':{side:174,angle:52},
+  'tagong-basin':{side:180,angle:51,maxZoom:106,mobileZoom:1.4,desktopZoom:1.15},
+  'muge-lakes':{side:151,angle:52,mobileZoom:1.5,desktopZoom:1.45},
+  'huanglong-pools':{side:180,angle:54,maxZoom:106,mobileZoom:1.4,desktopZoom:1.15},
+  'songpan-valley':{side:180,angle:48,mobileZoom:1.7,desktopZoom:1.5},
+  bipeng:{side:210,angle:49,mobileZoom:1.75,desktopZoom:1.55},
   gongga:{side:275,angle:42,desktopZoom:1.12},       // Western viewpoints in front of the north–south ridge.
   yala:{side:253,angle:41},         // Read the western approaches against the summit.
   siguniang:{side:162,angle:47,mobileZoom:1.16}, // Look up the three valleys while keeping the four peaks oblique.
@@ -187,7 +193,7 @@ function groupPose(id,member,detail,direction,from=null){
   const mobile=compactSection.matches;
   const composition=groupComposition[id];
   const shrink=group.regionalScale?(mobile?0.82:0.92):1;
-  const zoom=clamp(shrink*(mobile?450*(composition.mobileZoom||1):550*(composition.desktopZoom||1))/Math.max(6,span),group.regionalScale?1.1:7,77);
+  const zoom=clamp(shrink*(mobile?450*(composition.mobileZoom||1):550*(composition.desktopZoom||1))/Math.max(6,span),group.regionalScale?1.1:7,composition.maxZoom??77);
   const yaw=from?.yaw??(180-composition.side)*Math.PI/180;
   const angle=member&&from?clamp(from.angle,35,group.regionalScale?70:Math.max(50,composition.angle)):composition.angle;
   if(!member) return {values:[...uv(...center),zoom,yaw],angle};
@@ -395,7 +401,8 @@ function renderGroupReading(){
   const listed=new Set();
   host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url))));
   if(member)addConnections(member.place||member.id);
-  action.hidden=!member||state.groupDetail;
+  // The lake connection already opens the detailed shoreline from the observation view.
+  action.hidden=!member||state.groupDetail||(member.id==='lengga'&&state.groupDirection);
   action.textContent=groupDetailText(member);
 }
 function groupMarkerSlots(x,y,w,h,spread){

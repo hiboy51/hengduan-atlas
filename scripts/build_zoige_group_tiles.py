@@ -19,7 +19,7 @@ from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 
-from build_detail_tiles import DEM_ROOT, SENTINEL_ITEMS, area_bounds, get, write_literal
+from build_detail_tiles import DEM_ROOT, SENTINEL_ITEMS, area_bounds, get, reviewed_layers, write_group
 
 AREA = "close-zoige-group"
 BOUNDS = [102.323, 33.354, 103.099, 34.045]
@@ -110,9 +110,10 @@ def build(cache, content, days):
                        "sortby":"+properties.eo:cloud_cover", "limit":100})
     features = json.loads(get(SATELLITE+query,cache/"stac.json").read_bytes())["features"]
     group = json.loads(content.read_bytes())
+    protected = reviewed_layers("zoige-group.js")
     tasks = [(AREA, group["title"], BOUNDS, True)]
     for member in group["members"]:
-        if member.get("detailCore"):
+        if member.get("detailCore") and "core-"+member["id"] not in protected:
             tasks.append(("core-"+member["id"], member["label"], area_bounds(member["point"], (4.0,4.0)), False))
     with ThreadPoolExecutor(max_workers=5) as pool:
         grids = dict(zip((spec[0] for spec in tasks),pool.map(lambda spec:elevation(*spec),tasks)))
@@ -130,8 +131,7 @@ def build(cache, content, days):
         except (ValueError,OSError,rasterio.errors.RasterioError) as issue:
             print(str(issue),flush=True)
             continue
-        write_literal("data/terrain/zoige-group.js","zoigeGroupElevation",grids)
-        write_literal("data/imagery/zoige-group.js","zoigeGroupSatellite",{AREA:photo,**photos})
+        write_group("zoige-group.js", "zoigeGroup", grids, {AREA:photo, **photos})
         return
 
     raise ValueError("No same-day clear footprint covered the Zoige group and member crops.")

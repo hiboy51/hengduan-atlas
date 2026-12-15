@@ -37,5 +37,11 @@ const landmarkExternalPhotos={
   "sanjiang-zaduo":[{"role":"place","title":"扎曲河谷里的杂多县城航拍","source":"魏兴华 · 中国新闻网","url":"https://n.sinaimg.cn/translate/20170806/tbcA-fyitpmh2390185.jpg"}],
   "sanjiang-angsai":[{"role":"place","title":"昂赛大峡谷实拍（2020 年）","source":"吕雪莉 · 新华社","url":"https://www.xinhuanet.com/travel/20230209/802fa82ee15545a9923673a09d5c4b80/20230209802fa82ee15545a9923673a09d5c4b80_20230209e8b8decfde514eee9799deee27f1c5b8.jpg"}],
   "tongtian-bridge":[{"role":"place","title":"国道 G215 曲麻莱通天河大桥航拍","source":"汽车之家 · 原帖实拍","url":"https://club2.autoimg.cn/album/g26/M09/A6/7F/userphotos/2022/08/13/22/500_ChxkjmL3sb-AAnUwAHKY1BIdUR0499.jpg"}],
-  "waze":[{"role":"place","title":"瓦泽村路口的木雅白塔与街景","source":"长空雁叫 · 携程游记","url":"https://dimg04.c-ctrip.com/images/01073120008t8x9b7E5E1_W_600_0_Q90.jpg?proc=autoorient"}]
+  "waze":[{"role":"place","title":"瓦泽村路口的木雅白塔与街景","source":"长空雁叫 · 携程游记","url":"https://dimg04.c-ctrip.com/images/01073120008t8x9b7E5E1_W_600_0_Q90.jpg?proc=autoorient"}],
+  "bamei":[{"role":"place","title":"八美中路街景与龙灯路指路牌（2019 年）","source":"阳谷悠笛 · 汽车之家","url":"https://club2.autoimg.cn/album/g27/M02/94/32/userphotos/2019/10/09/20/970_ChcCQF2d1UuASJs1AAkFj3LDkUc957.jpg"}],
+  "cuopu-lake":[{"role":"place","title":"俯看措普湖与北岸林间的小湖（2021 年）","source":"胥冰洁 · 新华社","url":"https://www.news.cn/photo/2021-10/29/c_1128009865_2.htm"}],
+  "honghaizi":[{"role":"place","title":"红海子岸边的草地、弯道和远处的雪山","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/479162"}],
+  "qisehai":[{"role":"place","title":"从题有七色海的岸边望向湖面（2017 年 2 月）","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/400845"}],
+  "lenggacuo":[{"role":"place","title":"冷嘎措湖面的贡嘎雪峰倒影（与观景点同图）","source":"田相和 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105344742968.jpg"}],
+  "dagu-tear-lake":[{"role":"place","title":"俯看泪湖与岸边的栈道（2025 年图集第 1 图）","source":"胥辉 · 澎湃新闻","url":"https://imgpai.thepaper.cn/newpai/image/1754990498067_zb41Qh_1754990785935.jpg?x-oss-process=image/resize,w_1024"}]
 };

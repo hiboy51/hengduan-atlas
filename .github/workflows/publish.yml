@@ -115,6 +115,7 @@ jobs:
           - extents
           - saddles
           - exploration
+          - west-sichuan
           - map-labels
           - satellite-seams
           - groups-mobile-slow-return

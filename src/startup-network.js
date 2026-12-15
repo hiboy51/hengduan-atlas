@@ -11,9 +11,11 @@
   const place = route.get('place');
   const group = route.get('group');
   if (route.has('topic')) return;
-  const bundle = Object.hasOwn(groupLinks,group) ? groupLinks[group] :
+  const layers = ATLAS_LAYER_URLS;
+  const index = Object.hasOwn(groupLinks,group) ? groupLinks[group] :
     (Object.hasOwn(closeupLinks,place) ? closeupLinks[place] : null);
-  if (!bundle) return;
+  if (index === null) return;
+  const bundle = layers[index];
   // Share the in-flight response with the atlas, including when HTTP caching is disabled.
   const response = fetch(bundle).then(result => result.ok ? result.json() : null).catch(() => null);
   window.atlasInitialLayer = { bundle, response };

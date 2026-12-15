@@ -136,6 +136,26 @@ def write_literal(path, name, data):
     (PROJECT / path).write_text("const " + name + "={\n  " + content + "\n};\n", encoding="utf-8")
 
 
+def reviewed_layers(filename="detail-satellite.js"):
+    """Legacy RGB/mosaic tools must leave a reviewed crop and its aligned DEM together."""
+    path = "data/imagery/" + filename
+    if not (PROJECT / path).exists():
+        return set()
+    return {key for key, photo in read_literal(path).items() if photo.get("rendering") == "reflectance"}
+
+
+def write_group(filename, prefix, terrain, imagery):
+    """Update selected group layers without deleting unrelated or reviewed entries."""
+    if terrain.keys() != imagery.keys():
+        raise ValueError(f"Unpaired group layers in {filename}")
+    protected = reviewed_layers(filename)
+    for directory, suffix, changes in (("terrain", "Elevation", terrain), ("imagery", "Satellite", imagery)):
+        path = f"data/{directory}/{filename}"
+        current = read_literal(path) if (PROJECT / path).exists() else {}
+        current.update({key: value for key, value in changes.items() if key not in protected})
+        write_literal(path, prefix + suffix, current)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True)
@@ -158,8 +178,13 @@ def main():
         imagery = crop_imagery(elevation["bounds"], point[1], place, cache)
         return place, name, elevation, imagery
 
+    protected = reviewed_layers()
+    tasks = [key for key in CORE_SIZES_KM if "core-" + key not in protected]
+    if not tasks:
+        print("All pilot tiles use reviewed imagery. Use sentinel_scene.py to prepare replacements.")
+        return
     with ThreadPoolExecutor() as pool:
-        tiles = list(pool.map(build, CORE_SIZES_KM))
+        tiles = list(pool.map(build, tasks))
     for path, name, index in (("data/terrain/detail-elevation.js", "detailElevation", 2),
                               ("data/imagery/detail-satellite.js", "detailSatellite", 3)):
         current = read_literal(path) if (PROJECT / path).exists() else {}

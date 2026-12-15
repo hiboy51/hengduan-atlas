@@ -11,13 +11,12 @@ from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 
-from build_detail_tiles import SENTINEL_ITEMS, SENTINEL_SCENES, area_bounds, crop_imagery, get, write_literal
+from build_detail_tiles import SENTINEL_ITEMS, SENTINEL_SCENES, area_bounds, crop_imagery, get, reviewed_layers, write_group
 from check import read_literal
 from extend_detail_tiles import crop_grid
 
 PARENT = "close-sanjiangyuan-group"
-TERRAIN = "data/terrain/sanjiangyuan-group.js"
-IMAGERY = "data/imagery/sanjiangyuan-group.js"
+LAYER = "sanjiangyuan-group.js"
 SCENES = "https://earth-search.aws.element84.com/v1/search?"
 # Broader native-resolution lake tiles preserve context along both shorelines.
 EXTENT_KM = {"zhaling": 15, "eling": 15}
@@ -71,14 +70,12 @@ def data(member, cache):
 
 def build(cache):
     group=read_literal("content/travel-groups.js")["sanjiangyuan"]
+    protected=reviewed_layers(LAYER)
+    members=[member for member in group["members"] if "core-"+member["id"] not in protected]
     with ThreadPoolExecutor(max_workers=7) as pool:
-        crops=list(pool.map(lambda member:data(member,cache),group["members"]))
-    terrain={k:v for k,v in read_literal(TERRAIN).items() if not k.startswith("core-")}
-    imagery={k:v for k,v in read_literal(IMAGERY).items() if not k.startswith("core-")}
-    terrain.update({"core-"+key:dem for key,dem,_ in crops})
-    imagery.update({"core-"+key:photo for key,_,photo in crops})
-    write_literal(TERRAIN,"sanjiangyuanGroupElevation",terrain)
-    write_literal(IMAGERY,"sanjiangyuanGroupSatellite",imagery)
+        crops=list(pool.map(lambda member:data(member,cache),members))
+    write_group(LAYER, "sanjiangyuanGroup", {"core-"+key:dem for key,dem,_ in crops},
+                {"core-"+key:photo for key,_,photo in crops})
 
 
 if __name__=="__main__":

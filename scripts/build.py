@@ -60,7 +60,7 @@ def landmark_photo_runtime(destination=None):
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
-EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "dangling-seda.js")
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "dangling-seda.js", "western-sichuan.js")
 
 
 def streaming_assets(destination):
@@ -134,9 +134,15 @@ def streaming_page(destination):
     travel_groups = json.loads((PROJECT / "content/travel-groups.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
     group_areas.update({key: group["area"] for key, group in travel_groups.items()})
     group_tiles = {key: locations[area] for key, area in group_areas.items()}
+    # Share long hashed URLs across places and groups in the same valley.
+    urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))
+    indices = {url: number for number, url in enumerate(urls)}
+    def links(routes):
+        return json.dumps({key: indices[url] for key, url in routes.items()}, separators=(",", ":"))
     startup = ((PROJECT / "src/startup-network.js").read_text()
-               .replace("ATLAS_CLOSEUP_LINKS", json.dumps(targets, separators=(",", ":")))
-               .replace("ATLAS_GROUP_LINKS", json.dumps(group_tiles, separators=(",", ":"))))
+               .replace("ATLAS_LAYER_URLS", json.dumps(urls, separators=(",", ":")))
+               .replace("ATLAS_CLOSEUP_LINKS", links(targets))
+               .replace("ATLAS_GROUP_LINKS", links(group_tiles)))
     startup = "<script>" + startup + "</script>"
     # This first request is independent of the parser and starts only on valid close-up links.
     overrides[vendor] = "__ATLAS_WEB_VENDOR__"

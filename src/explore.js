@@ -25,8 +25,8 @@ const exploreList=exploreDialog.querySelector('.explore-results');
 const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
-const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name]))};
-const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view'};
+const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:'地标组'};
+const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view',town:'garze-town',cluster:'danba'};
 let exploreKind='all';
 let exploreBrowse=false;
 let lastExplore=null;
@@ -76,14 +76,15 @@ const exploreEntries=Object.entries(places).map(([id,[name]])=>{
   const target=viewpointRelations[id]?.target;
   const subject=target&&places[target]?.[0];
   const member=groupLinksForPlace(id)?.[1].members.find(item=>item.place===id);
-  const terms=[...localPlaceTerms[id],atlasSearchText(region),atlasSearchText(subject),atlasSearchText(member?.section)];
-  return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:region||area};
+  const role=catalogAdditions[id]?.travelRole;
+  const terms=[...localPlaceTerms[id],atlasSearchText(role),atlasSearchText(region),atlasSearchText(subject),atlasSearchText(member?.section)];
+  return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:role||region||area};
 });
 for(const {id,member,group,terms} of groupDirectoryMembers){
-  exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:[member.kind],note:group.title});
+  exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:[member.kind,...(member.categories||[])],note:group.title});
 }
 for(const {id,group,terms} of groupDirectoryEntries){
-  exploreEntries.push({id,group,name:group.title,terms,kinds:['site'],note:'地标组'});
+  exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:'地标组'});
 }
 
 function exploreSnapshot(){
@@ -181,7 +182,8 @@ function renderExplore(){
       region.textContent=entry.name.slice(0,split+3);
       name.append(region,entry.name.slice(split+3));
     }else name.textContent=entry.name;
-    caption.textContent=[exploreLabels[exploreKind==='all'?entry.kinds[0]:exploreKind],entry.note].filter(Boolean).join(' · ');
+    const kind=exploreKind==='all'?entry.kinds[0]:exploreKind;
+    caption.textContent=kind==='cluster'?entry.group.members.length+' 处地标':[exploreLabels[kind],entry.note].filter(Boolean).join(' · ');
     row.append(name,caption);
     row.addEventListener('click',()=>visitExplore(entry));
     exploreList.append(row);

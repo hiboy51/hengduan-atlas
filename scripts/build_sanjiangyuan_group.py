@@ -10,7 +10,7 @@ from rasterio.transform import from_bounds
 from rasterio.vrt import WarpedVRT
 from rasterio.enums import Resampling
 
-from build_detail_tiles import write_literal
+from build_detail_tiles import write_group
 from check import read_literal
 
 NAME = 'close-sanjiangyuan-group'
@@ -60,6 +60,5 @@ def satellite():
 
 if __name__=='__main__':
     t=elevation();s=satellite()
-    write_literal('data/terrain/sanjiangyuan-group.js','sanjiangyuanGroupElevation',{NAME:t})
-    write_literal('data/imagery/sanjiangyuan-group.js','sanjiangyuanGroupSatellite',{NAME:s})
+    write_group('sanjiangyuan-group.js', 'sanjiangyuanGroup', {NAME:t}, {NAME:s})
     print(f"{NAME}: {t['w']}x{t['h']} DEM, {s['w']}x{s['h']} RGB")

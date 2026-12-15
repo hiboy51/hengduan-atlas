@@ -39,7 +39,9 @@ for(const {name,terms} of exploreEntries){
 for(const [query,target] of [
   ['五花海','five-flower-lake'],['Wǔ Huā Hǎi','five-flower-lake'],['WHH','five-flower-lake'],
   ['GGS','gongga'],['muya gongga','gongga'],['chang hai','long-lake'],
-  ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda']
+  ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda'],
+  ['jiaotongshuniu','chuanzhusi'],['lenggacuo','lenggacuo'],['日瓦','shangrila-town'],['松州古城','songpan'],
+  ['chuanzhusi','chuanzhusi'],['箭竹海','arrow-bamboo'],['盘羊湖','panyang-lake']
 ]){
   const rank=entry=>atlasSearchRank(entry.name,entry.terms,atlasSearchText(query));
   const first=exploreEntries.filter(entry=>Number.isFinite(rank(entry))).sort((a,b)=>rank(a)-rank(b))[0];
