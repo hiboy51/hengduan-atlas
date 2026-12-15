@@ -146,16 +146,19 @@ async function checkScenic(browser,viewport){
     },null,{timeout});
     await page.getByRole('button',{name:'观景视角',exact:true}).click({timeout});
     for(const [id,view] of Object.entries(observations)) await gotoScenic(page,'#place='+id,view);
+    let memberViews=0;
     for(const [group,info] of Object.entries(groups)){
       for(const member of info.members.filter(item=>item.target)){
         await gotoScenic(page,'#group='+group+'&member='+member.id,info,member);
+        memberViews++;
       }
     }
     for(const id of ['yunrao-yala','balang-shengdu']){
       await gotoScenic(page,'#group=yala&member='+id,{area:'close-yala'},{id,target:'yala'});
+      memberViews++;
     }
     assert.deepEqual(errors,[]);
-    console.log('Observation point, subject and sightline:',viewport.width,'14 standalone, 9 within groups');
+    console.log('Observation point, subject and sightline:',viewport.width,Object.keys(observations).length,'standalone,',memberViews,'within groups');
   } finally { await page.close(); }
 }
 

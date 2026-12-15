@@ -43,6 +43,8 @@ case "$suite" in
     ;;
   scenic-*) run map-framing "$suite" ;;
   satellite-seams) run satellite-seams ;;
+  terrain-blocks) run terrain-blocks ;;
+  group-render) node scripts/measure-group-render.cjs "$base" ;;
   saddles) run saddles mobile; run saddles desktop ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;

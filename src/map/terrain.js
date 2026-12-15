@@ -373,6 +373,7 @@ function terrainRim(area,axes){
   side(false,x1,z0,z1,i=>i*w+w-1,h);
   return edges;
 }
+/* @include src/map/terrain-blocks.js */
 function getMesh(view,area){
   if(view.terrain.has(area.id)) return view.terrain.get(area.id);
   const {w,h,axisX,axisZ,sample}=area;
@@ -455,11 +456,17 @@ function getMesh(view,area){
     }
     for(let n=0;n<ring.length;n++) tri(center,ring[n],ring[(n+1)%ring.length]);
   }
-  for(let row=0;row<h-1;row++) for(let col=0;col<w-1;col++){
-    const a=row*w+col,b=a+1,c=a+w,d=c+1;
-    if(added&&(row===0||row===h-2||col===0||col===w-2)){
-      edgeTriangle(a,c,b);edgeTriangle(b,c,d);
-    }else{tri(a,c,b);tri(b,c,d);}
+  const blocks=[],side=32;
+  for(let top=0;top<h-1;top+=side) for(let left=0;left<w-1;left+=side){
+    const bottom=Math.min(top+side,h-1),right=Math.min(left+side,w-1);
+    const start=i,firstExtra=vertex;
+    for(let row=top;row<bottom;row++) for(let col=left;col<right;col++){
+      const a=row*w+col,b=a+1,c=a+w,d=c+1;
+      if(added&&(row===0||row===h-2||col===0||col===w-2)){
+        edgeTriangle(a,c,b);edgeTriangle(b,c,d);
+      }else{tri(a,c,b);tri(b,c,d);}
+    }
+    blocks.push(terrainBlock(vertices,coreDeltas,w,left,top,right,bottom,firstExtra,vertex,start,i-start));
   }
   const buffer=new T.InterleavedBuffer(vertices,5);
   const geometry=new T.BufferGeometry();
@@ -468,11 +475,12 @@ function getMesh(view,area){
   geometry.setIndex(new T.BufferAttribute(indices.subarray(0,i),1));
   if(coreDeltas) geometry.setAttribute('coreDelta',new T.BufferAttribute(coreDeltas,3));
   const material=terrainMaterial({polygonOffset:area!==region,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-  const mesh=new T.Mesh(geometry,material);
+  // One shared material, one draw per contiguous run of visible blocks.
+  const mesh=new T.Mesh(geometry,[material]);
   mesh.frustumCulled=false;
   mesh.visible=false;
   view.ground.add(mesh);
-  const tile={mesh,material,light:makeReliefLight(area),vertices,axes:[gridAxis(area,true),gridAxis(area,false)]};
+  const tile={mesh,material,blocks,light:makeReliefLight(area),vertices,axes:[gridAxis(area,true),gridAxis(area,false)]};
   view.terrain.set(area.id,tile);
   if(isLocalTile(area.id)){
     const localIds=[...view.terrain.keys()].filter(isLocalTile);
@@ -623,10 +631,12 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   const focusAxis=range?[...world(...range.trace[0]),...world(...range.trace.at(-1))]:noClip;
   const focusTone=range?[...range.rgb,1]:noClip;
   const corePhoto=core?getOptical(view,core):null;
+  const planes=terrainClipPlanes(view.camera,exaggeration);
   function display(area,clipArea){
     const tile=getMesh(view,area);
     const backdrop=area===context;
-    tile.mesh.visible=true;
+    selectTerrainBlocks(tile,planes);
+    if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
