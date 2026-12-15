@@ -8,7 +8,7 @@ const timeout = 20000;
 const coldNavigationTimeout = 60000;
 const device = process.argv[3] || 'all';
 const section = process.argv[4] || 'all';
-assert.ok(['all', 'links', 'details', 'marker'].includes(section), 'Unknown group test section');
+assert.ok(['all', 'links', 'details', 'controls', 'marker'].includes(section), 'Unknown group test section');
 assert.ok(['all', 'mobile', 'desktop'].includes(device), 'Expected all, mobile or desktop');
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
@@ -553,6 +553,26 @@ async function checkPeakReading(page) {
 
 }
 
+async function loadYahaSightline(page) {
+  const hash = '#group=gongga&member=yaha';
+  const start = Date.now();
+  await openRoute(page, hash);
+  // Check one rendered scene. Waiting for a separate animation frame per DOM
+  // predicate can stall behind a cold software renderer even after first paint.
+  await page.waitForFunction(hash => {
+    const scene = document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene');
+    const canvas = scene?.querySelector(':scope > canvas');
+    const bounds = canvas?.getBoundingClientRect();
+    const marker = scene?.querySelector('[data-group-marker=yaha]');
+    return location.hash === hash && scene?.dataset.group === 'gongga' &&
+      scene.dataset.groupMember === 'yaha' && bounds?.width > 0 && bounds.height > 0 &&
+      getComputedStyle(canvas).visibility === 'visible' &&
+      marker?.getAttribute('aria-pressed') === 'true' && marker.title.includes('查看观景点') &&
+      marker.getClientRects().length > 0;
+  }, hash, {polling: 120, timeout: coldNavigationTimeout});
+  console.log('Yaha cold sightline ready in', Date.now() - start, 'ms');
+}
+
 async function openYahaDetail(page, activate) {
   const route = '#place=yaha-pass&view=photo';
   const errors = [];
@@ -569,7 +589,7 @@ async function openYahaDetail(page, activate) {
     phase = 'first HD frame';
     await page.waitForFunction(hash => location.hash === hash &&
       document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass',
-    route, {timeout: coldNavigationTimeout});
+      route, {polling: 120, timeout: coldNavigationTimeout});
     assert.deepEqual(errors, [], 'Unexpected application errors entering Yaha');
     console.log('Yaha activation to route', navigated - start, 'ms, route to HD', Date.now() - navigated, 'ms');
   } catch (error) {
@@ -587,18 +607,13 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
   const mobile = viewport.width < 760;
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   try {
-    await openRoute(page, '#group=gongga&member=yaha');
-    await ensureReady(page);
+    await loadYahaSightline(page);
     const activate = control => mobile ? control.tap({timeout}) : control.click({timeout});
-    const waitFocused = () => page.waitForFunction(() =>
-      document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
-    await expectRoute(page, 'gongga', 'yaha'); // Retain HD pullback coverage on legacy sightline links.
     // Use the map's rendered readout to verify the final pose, not history alone.
     const readPose = () => page.evaluate(() => [
       document.querySelector('#ha-reading').textContent,
       document.querySelector('.compass i').style.transform,
     ]);
-    await waitFocused();
     const expected = await readPose();
     const pitch=Number(await page.locator('#ha-scene > canvas').getAttribute('data-camera-pitch') ?? NaN);
     assert.ok(Number.isFinite(pitch)&&pitch<=30,'Yaha should first open along the view towards Gongga: '+pitch);
@@ -677,14 +692,7 @@ async function checkFreshMarkerLink(browser, viewport) {
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   // A cold document load gets its own deadline; interaction timeouts stay unchanged.
   try {
-    await page.goto(new URL('#group=gongga&member=yaha', base).href, {
-      waitUntil: 'commit',
-      timeout: coldNavigationTimeout,
-    });
-    await ensureReady(page);
-    await expectRoute(page, 'gongga', 'yaha');
-    await page.waitForFunction(() =>
-      document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
+    await loadYahaSightline(page);
     await openYahaDetail(page, marker => mobile ? marker.tap({timeout}) : marker.click({timeout}));
   } finally {
     await page.close();
@@ -735,13 +743,14 @@ async function main() {
           await withPage(browser, viewport, check.name, check);
         }
       }
+      if (section === 'controls') continue;
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
       await checkMarkerReturn(browser, markerViewport, section === 'marker' && mobile);
       console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
       await checkFreshMarkerLink(browser, markerViewport);
       console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
     }
-    if ((section === 'all' || section === 'details') && device !== 'mobile') await checkFlatCompass(browser);
+    if (['all', 'details', 'controls'].includes(section) && device !== 'mobile') await checkFlatCompass(browser);
   } finally {
     await browser.close();
   }

@@ -28,7 +28,9 @@ case "$suite" in
   group-motion-*) run group-motion "${suite#group-motion-}/4" ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
-  groups-desktop-links|groups-desktop-details) run groups desktop "${suite##*-}" ;;
+  groups-desktop-links) run groups desktop links ;;
+  # Give the two animated cold starts their own fresh browser and timing.
+  groups-desktop-details) run groups desktop marker; run groups desktop controls ;;
   groups-mobile-slow-return) run groups mobile marker ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
