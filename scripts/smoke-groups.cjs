@@ -553,13 +553,42 @@ async function checkPeakReading(page) {
 
 }
 
+async function openYahaDetail(page, activate) {
+  const route = '#place=yaha-pass&view=photo';
+  const errors = [];
+  const onError = error => errors.push(error.message);
+  page.on('pageerror', onError);
+  let phase = 'one-click navigation';
+  const start = Date.now();
+  try {
+    await activate(page.locator('[data-group-marker=yaha]'));
+    // The click must work immediately, even when software rendering spends
+    // multiple seconds on each intermediate pose before showing the HD tile.
+    await page.waitForURL(url => url.hash === route, {timeout, waitUntil: 'commit'});
+    const navigated = Date.now();
+    phase = 'first HD frame';
+    await page.waitForFunction(hash => location.hash === hash &&
+      document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass',
+    route, {timeout: coldNavigationTimeout});
+    assert.deepEqual(errors, [], 'Unexpected application errors entering Yaha');
+    console.log('Yaha activation to route', navigated - start, 'ms, route to HD', Date.now() - navigated, 'ms');
+  } catch (error) {
+    const rendered = await page.evaluate(() => ({
+      route: location.hash, canvas: {...document.querySelector('#ha-scene > canvas')?.dataset},
+    })).catch(() => null);
+    console.error('Yaha detail failed at', phase, {rendered, errors});
+    throw error;
+  } finally {
+    page.off('pageerror', onError);
+  }
+}
+
 async function checkMarkerReturn(browser, viewport, slow=false) {
   const mobile = viewport.width < 760;
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   try {
     await openRoute(page, '#group=gongga&member=yaha');
     await ensureReady(page);
-    const marker = page.locator('[data-group-marker=yaha]');
     const activate = control => mobile ? control.tap({timeout}) : control.click({timeout});
     const waitFocused = () => page.waitForFunction(() =>
       document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
@@ -576,9 +605,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
     const savedPitch=await page.evaluate(()=>history.state.atlas.camera.angle);
     assert.ok(Math.abs(savedPitch-pitch)<.01,'Yaha settled camera and history differ: '+pitch+' vs '+savedPitch);
     // Yaha has already been focused; the next marker tap should open its detail.
-    await activate(marker);
-    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo' &&
-      document.querySelector('#ha-scene > canvas').dataset.core === 'core-yaha-pass', null, {timeout});
+    await openYahaDetail(page, activate);
     const initial = await readPose();
     assert.equal(initial[1], expected[1], 'A close-up opened from the group must keep the current heading');
     assert.notDeepEqual(initial, expected, 'Landmark detail must have a distinct camera');
@@ -656,13 +683,9 @@ async function checkFreshMarkerLink(browser, viewport) {
     });
     await ensureReady(page);
     await expectRoute(page, 'gongga', 'yaha');
-    const marker = page.locator('[data-group-marker=yaha]');
     await page.waitForFunction(() =>
       document.querySelector('[data-group-marker=yaha]')?.title.includes('查看观景点'), null, {timeout});
-    if (mobile) await marker.tap({timeout});
-    else await marker.click({timeout});
-    await page.waitForFunction(() => location.hash === '#place=yaha-pass&view=photo' &&
-      document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass', null, {timeout});
+    await openYahaDetail(page, marker => mobile ? marker.tap({timeout}) : marker.click({timeout}));
   } finally {
     await page.close();
   }
