@@ -21,6 +21,10 @@ python3 scripts/check.py
 
 只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。直接打开 `dist/index.html` 也可以浏览离线版，无需启动服务。
 
+- 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
+- 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录雅拉与聚落往返、模拟慢网首屏和法螺观景台镜头。卫星近景分开记录图层选中时间与画面完成切换的时间。
+- 运行 `node design/v019/capture.cjs` 可从已构建的离线页生成[0.19 美术专项审阅页](dist/v019/index.html)，图中为当前版本的实际画面。详见[专项计划](docs/art-direction-019.md)。
+
 ## 正式发布
 
 推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景、地图过渡和持续缩放时的标签。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。

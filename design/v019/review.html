@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>穿行横断 · 0.19 美术审阅</title>
+<style>
+:root{--ink:#173c34;--paper:#f7f4eb;--rule:#c4c6b5;--red:#a83d1c;--serif:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1520px;padding:0 clamp(16px,4vw,76px) 48px;color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,sans-serif}
+header,nav,.folio,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:18px 0 12px;border-bottom:2px solid var(--ink)}
+b{font:900 24px/1.2 var(--serif);letter-spacing:.09em}
+header span,figcaption,footer,summary{font-size:13px;letter-spacing:.05em}
+a,button,select{color:inherit;text-underline-offset:4px}
+nav{justify-content:flex-start;gap:clamp(14px,3vw,56px);overflow:auto;border-bottom:1px solid var(--rule)}
+nav a{flex:none;text-decoration:none;font-size:15px;padding:14px 1px 11px;border-bottom:3px solid transparent}
+nav a[aria-current],a:hover{color:var(--red);border-color:currentColor}
+.folio{padding:clamp(18px,2.4vw,38px) 0;align-items:baseline;justify-content:flex-start;gap:20px}
+h1{margin:0;font:800 clamp(24px,2.9vw,46px)/1.35 var(--serif);text-wrap:balance}
+em{font:italic 25px Georgia,serif;color:var(--red)}
+.views{display:grid;grid-template-columns:3.315fr 1fr;gap:clamp(20px,3vw,54px);align-items:start}
+figure{margin:0;min-width:0}
+button{background:none;font:inherit;border:0;padding:0;cursor:pointer}
+select{font:inherit;border:none;background-color:transparent;text-decoration:underline;text-underline-offset:3px;max-width:52%}
+figcaption{height:34px;margin-bottom:6px}
+figure button{display:block;width:100%;cursor:zoom-in;outline:1px solid #213d3429;box-shadow:0 6px 16px #1b2e2610}
+img{display:block;width:100%;height:auto}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:26px 0;margin-top:32px;border-block:1px solid var(--rule)}
+h2{font:700 19px var(--serif);margin:0 0 8px}
+.notes section:last-child h2{color:var(--red)}
+p{margin:0;max-width:43em}
+footer{margin-top:24px;flex-wrap:wrap}
+footer a{font-size:15px;font-weight:650}
+summary{cursor:pointer}
+details{margin-top:24px;font-size:13px;color:#496059}
+details a{display:inline-block;margin:4px 14px 2px 0}
+dialog{max-width:100%;max-height:100%;border:none;padding:0;color:white;background:transparent;overflow:auto}
+dialog::backdrop{background:#0a221ef5}
+dialog button{display:block;margin-left:auto;position:sticky;top:0;background:#0a221e;padding:10px 16px}
+dialog img{width:auto;max-width:none;cursor:zoom-out}
+@media(max-width:760px){
+ header{flex-wrap:wrap;gap:5px}header span{font-size:12px}b{font-size:20px}
+ .views,.notes{display:flex;flex-direction:column;gap:22px}
+ .folio{gap:12px;padding:20px 0 4px}
+ .views figure{width:100%}
+ .views figure:last-child{order:-1;max-width:min(100%,33vh);align-self:center}
+ figcaption{font-size:12px;white-space:nowrap;letter-spacing:0}
+ .notes{margin-top:24px}
+}
+@media(max-height:580px) and (max-width:760px){.views figure:last-child{max-width:288px}}
+</style>
+<header><b>穿行横断</b><span>美术审阅　／　0.19 专项</span><a href="../index.html#story=overview">打开地图 ↗</a></header>
+<nav aria-label="审阅场景"></nav>
+<main>
+  <div class="folio"><em></em><h1></h1></div>
+  <div class="views">
+    <figure><figcaption>桌面　1378 × 900 <span>0.18 实测</span></figcaption><button><img width="1378" height="900" alt=""></button></figure>
+    <figure><figcaption>手机　390 × 844 <select aria-label="手机画面"></select></figcaption><button><img width="390" height="844" alt=""></button></figure>
+  </div>
+  <div class="notes" aria-live="polite">
+    <section><h2>眼前的画面</h2><p id="now"></p></section>
+    <section><h2>下一稿</h2><p id="next"></p></section>
+  </div>
+</main>
+<footer><span>图为 0.18 本地版截屏。手机为触屏模拟，点击画面可查看原尺寸。</span><a id="forward"></a></footer>
+<details><summary>图中摄影与地图署名</summary><p>以下为图集中使用的实拍。分类图按版面裁切。地图资料、地形与卫星影像的日期和精度见<a href="../index.html">图集内的地图数据与署名</a>。</p></details>
+<dialog><button>关闭 ×</button><img alt=""></dialog>
+<script>
+const scenes=[
+  ['home','总览','先看出三江并行，再找山脉',
+   '手机上，七条山脉的浅底名签最醒目。三条江的名字与细小河线混在地形暗纹里。导览照片里的金沙江河弯清晰，适合和图上的石鼓对照。',
+   '保留七脉六江与总览引子。先试一张低对比度的山地底图，让水系连续可追。山名沿山脊排，给短河名留出完整字面。点选后才突出目标山系，触控面积不缩小。',
+   [['home','地图'],['intro','导览']]],
+  ['explore','探索','让六张照片各自说清一种风景',
+   '山峰和湖泊的主体识别最快。冰川图里碎石比冰体醒目，观景台封面大半被云雾占据，叠上白字后更难理解照片在指向什么。',
+   '沿用六类和一步进入。逐张检查主体落点，冰川看冰舌与谷壁，观景台优先能辨认站位与远山关系的实拍。统一图号和题签的基线，先核授权、再定裁幅。'],
+  ['search','搜索','从一串贡嘎山地名里找出主峰',
+   '输入 gongga 后，主峰、冰川和垭口一起出现。多行相同的流域信息与箭头重复占位，最有用的地物差异反而不突出。',
+   '保留输入即查和分类恢复。优先显示匹配的地名和地貌类型，连续几条记录若同属一个流域，试着共用一条说明。核对原有结果顺序和键盘操作步数。'],
+  ['peak','辨峰','点进贡嘎，先知道自己在哪儿',
+   '从搜索进入，手机顶栏显示「山峰」，地图中央只有轻量定位点。桌面右侧实拍能认出峰顶，左侧雪壁亮部连成一片。两边的山脊很难直接对上。',
+   '把地点名放回现有顶栏。保留中心定位点和手势区。用地图上的坡向与实拍中的雪壁逐一对读，优先调整构图。未经核实的机位不强行对齐。',
+   [['peak','地图'],['peak-read','半屏'],['peak-full','全文']]],
+  ['pass','观景','沿视线，从子梅垭口看到贡嘎',
+   '视线、距离与两端标签已经交代清楚。手机下方的视角切换、地图工具和底部导航叠成三排，彼此的字重和选中样式不同。',
+   '保留三种视角与常显距离。让站位和峰名形成一组清楚的起止标记，视角切换与地图工具共用一套图标、间距和选中态。用雪面与林地两种背景检验可读性。'],
+  ['lake','湖泊','把五花海放回日则沟',
+   '卫星图中央的亮斑紧贴定位点，左下的另一片湖面更容易被注意到。半屏实拍能看清水下倒木，却看不出上下游关系。',
+   '用同一沟谷的两片湖试排地图，先交代河谷走向，再让实拍呈现水色。构图不靠增加饱和度，图注区分卫星观察尺度和岸边拍摄季节。',
+   [['lake','地图'],['lake-read','半屏']]],
+  ['article','专题','读到湖底，再回到地图',
+   '五花海的照片和开篇问题衔接得很好。手机标题断在「藏」与「在」之间，图片下的署名、许可和说明连成一段，阅读重心来回跳。',
+   '按语意组织标题换行，图注与署名分层，保留作者和许可。段落旁的地图观察只突出要看的地物，点击回图后仍能原路回到那一行。']
+];
+const nav=document.querySelector('nav'),selector=document.querySelector('select'),views=[...document.querySelectorAll('figure img')];
+const link=(parent,url,title)=>{
+  const a=document.createElement('a');a.href=url;a.textContent=title;parent.append(a);return a;
+};
+const tabs=scenes.map(([id,title])=>link(nav,'#'+id,title));
+const zoom=document.querySelector('dialog');
+for(const view of views){
+  view.parentElement.onclick=()=>{
+    zoom.querySelector('img').src=view.src;
+    zoom.querySelector('img').alt=view.alt;
+    zoom.showModal();zoom.scrollTo(0,0);
+  };
+}
+zoom.onclick=()=>zoom.close();
+function show(){
+  const index=Math.max(0,scenes.findIndex(row=>'#'+row[0]===location.hash));
+  const [id,name,title,now,next,states=[[id,'']]]=scenes[index];
+  document.querySelector('em').textContent=String(index+1).padStart(2,'0');
+  document.querySelector('h1').textContent=title;
+  document.getElementById('now').textContent=now;
+  document.getElementById('next').textContent=next;
+  tabs.forEach((tab,i)=>i===index?tab.setAttribute('aria-current','page'):tab.removeAttribute('aria-current'));
+  nav.scrollLeft=tabs[index].offsetLeft-nav.offsetLeft-nav.clientWidth*.4;
+  views[0].src='1378-'+id+'.jpg';views[0].alt='放大桌面'+name+'画面';
+  selector.replaceChildren(...states.map(([key,label])=>new Option(label,key)));
+  selector.hidden=states.length===1;
+  selector.onchange=()=>{
+    views[1].src='390-'+selector.value+'.jpg';
+    views[1].alt='放大手机'+name+selector.selectedOptions[0].text+'画面';
+  };
+  selector.onchange();
+  const more=scenes[(index+1)%scenes.length],forward=document.getElementById('forward');
+  forward.textContent=more[1]+' →';forward.href='#'+more[0];
+  window.scrollTo(0,0);
+}
+const credits=document.querySelector('details');
+for(const record of PHOTO_SOURCES){
+  const line=document.createElement('div');
+  link(line,record.url,record.author);link(line,record.licenseUrl,record.license);credits.append(line);
+}
+addEventListener('hashchange',show);
+show();
+</script>
+</html>
