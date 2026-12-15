@@ -15,11 +15,15 @@ python3 scripts/check.py
 
 部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版先显示来自真实高程数据的轻量总览预览，地图运行时单独下载。非首屏地形和光照、卫星底图、地标近景、高清核心区和实拍图片均按需加载；直接打开地标链接会优先请求对应近景。单文件离线版不需要额外的瓦片目录。
 
-## 自动发布
+## 本机 Debug 预览
+
+快速迭代默认在本机提交和验证。运行 `python3 scripts/debug.py`，在[侧边栏或本机浏览器](http://127.0.0.1:8890/)查看。脚本构建并检查离线与按需加载两版，仅在回环地址提供 `dist/debug/`。服务运行时用 `python3 scripts/debug.py --build-only` 更新，然后刷新原页。Ctrl+C 停止。Debug 流程不执行推送或部署。
+
+## 正式发布
 
 推送到 `main` 后，[GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 检查地标数据、离线与网页版 JavaScript、按需加载的瓦片，并在桌面和手机视口验证卫星近景、地图过渡和持续缩放时的标签。检查通过后，工作流将网页版发布到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/)。发布后核对线上首页、地图运行时和一块高清瓦片的校验值。拉取请求只运行构建和检查。工作流也可手动运行。
 
-浏览器检查分成 `navigation`、`groups-mobile`、`groups-desktop`、`terrain`、`layout`、`content`、`saddles-mobile`、`saddles-desktop` 八组。垭口的两个视口分开运行，避免共用一个软件渲染进程。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
+浏览器检查当前分成 24 组。导航按手机、桌面、辅助检查与探索拆分，聚落动效按成员切分为桌面 5 份、手机 3 份，范围与鞍部的短检查分别合并。各组测试同一次构建，全部通过后才部署。某一组失败时，其余组照常跑完，失败的组会保留浏览器、HTTP 服务和运行机资源日志。启动本地预览并装好 Playwright 与 Chromium 后，可用 `bash scripts/run-browser-checks.sh groups-mobile <网页版地址>` 单独复验一组。
 
 花生壳 Drop 使用同一次构建的 ZIP。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
