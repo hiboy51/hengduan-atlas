@@ -9,9 +9,16 @@
 /* @include src/styles/explore.css */
 /* @include src/styles/folio.css */
 /* @include src/styles/instruments.css */
+/* @include src/styles/sound.css */
 </style>
 <header class="head">
-  <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span></div>
+  <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span>
+    <button type="button" id="ha-sound-toggle" aria-label="声音设置" aria-haspopup="dialog" aria-controls="ha-sound" title="声音设置" inert>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M16 9q2 3 0 6m3-9q5 6 0 12"/>
+      </svg>
+    </button>
+  </div>
   <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
     <button type="button" data-mode="places" aria-pressed="false">探索</button>
@@ -85,7 +92,7 @@
       </div>
       <details class="map-help">
         <summary aria-label="地图操作帮助"><span class="help-symbol" aria-hidden="true">?</span><span class="dock-caption">帮助</span></summary>
-        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点聚落中的地标可拉近，再点一次看近景。浅虚线标示省界。垂直倍率表示地图把高差放大了多少。</p>
+        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点聚落中的地标可进入近景。浅虚线标示省界。垂直倍率表示地图把高差放大了多少。</p>
       </details>
     </div>
     <div class="map-facts" hidden>
@@ -211,6 +218,17 @@
     </aside>
   </div>
 </main>
+<dialog id="ha-sound" aria-labelledby="ha-sound-title">
+  <form method="dialog"><button aria-label="关闭声音设置">完成</button></form>
+  <h2 id="ha-sound-title">声音</h2>
+  <button type="button" role="switch" aria-checked="false" data-sound="music" aria-label="背景音乐">
+    <span>背景音乐<small>《岭间》 · 原创器乐</small></span><i aria-hidden="true"></i>
+  </button>
+  <button type="button" role="switch" aria-checked="false" data-sound="cue" aria-label="近景提示音">
+    <span>近景提示音<small>进入卫星近景时轻响一次</small></span><i aria-hidden="true"></i>
+  </button>
+  <p role="status"></p>
+</dialog>
 <dialog id="ha-media" aria-label="地貌实拍大图">
   <div class="dialog-head"><form method="dialog"><button type="submit">关闭大图</button></form></div>
   <img alt="">

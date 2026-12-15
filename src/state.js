@@ -76,6 +76,7 @@ function navigateAtlas(apply){
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
   const previous=atlasRoute();
+  const previousCloseup=soundDestination();
   if(!exploreDialog.open&&previous.startsWith('#view=places')){
     lastExplore={query:placeQuery.value,kind:category.value,browse:true,scroll:0};
   }
@@ -86,6 +87,8 @@ function navigateAtlas(apply){
     navigationInProgress=false;
   }
   const route=atlasRoute();
+  const closeup=soundDestination();
+  if(closeup&&closeup!==previousCloseup&&columnView.hidden&&!exploreDialog.open)atlasSound.enter();
   if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)){
     if(source.group&&(state.group===source.group||state.groupReturn?.id===source.group)) prepareGroupFlight();
     retainDeparture(source.terrain);

@@ -1,0 +1,18 @@
+#hengduan-atlas #ha-sound-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;background:none;color:var(--ink);border-radius:50%}
+#hengduan-atlas #ha-sound-toggle:is(:hover,[data-playing]){background:var(--wash);color:var(--rust)}
+#ha-sound-toggle[data-playing] .sound-off,#ha-sound-toggle:not([data-playing]) .sound-on{display:none}
+@media(max-width:1050px){#hengduan-atlas.folio .mast span{display:none}}
+#hengduan-atlas #ha-sound{box-sizing:border-box;width:min(360px,92vw);padding:20px 22px 12px;color:var(--ink);background:var(--paper);border:none;border-radius:5px;box-shadow:0 18px 70px #102c2955;max-height:88dvh;overflow:auto}
+#hengduan-atlas #ha-sound::backdrop{background:#102c2966}
+#ha-sound h2{font:700 1.45rem/1.55 var(--serif);margin:0 0 14px}
+#hengduan-atlas #ha-sound button{border:0;background:none;color:var(--ink);padding:0;border-radius:0}
+#ha-sound form{float:right}
+#hengduan-atlas #ha-sound form button{color:var(--rust);font-weight:700;min-width:44px}
+#hengduan-atlas #ha-sound button[role=switch]{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid var(--rule);padding:16px 0;text-align:left;font:650 1rem/1.5 system-ui}
+#ha-sound small{display:block;font:400 .8rem/1.6 system-ui;color:#476056;margin-top:3px}
+#ha-sound i{flex:none;width:40px;border-radius:20px;background:#657972;padding:3px;box-sizing:content-box}
+#ha-sound i:after{content:"";display:block;width:19px;height:19px;background:var(--paper);border-radius:50%}
+#ha-sound [aria-checked=true] i{background:var(--rust)}
+#ha-sound [aria-checked=true] i:after{margin-left:auto}
+#ha-sound p{font-size:.85rem;color:var(--rust)}
+#ha-sound p:empty{display:none}

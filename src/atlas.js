@@ -1509,6 +1509,7 @@ function renderReferencePreview(){
   syncSceneControls(null);
 }
 
+/* @include src/sound.js */
 /* @include src/state.js */
   const nearbyList=root.querySelector('.nearby-landmarks');
   const nearbyNote=root.querySelector('.nearby-note');
