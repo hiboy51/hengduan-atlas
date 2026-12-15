@@ -78,9 +78,7 @@ function addConnections(id){
     next.append(read);
   }
   placeFacts.hidden=false;
-  const photo=placeFacts.querySelector('figure.photo');
-  if(photo)photo.after(next);
-  else placeFacts.append(next);
+  placeFacts.append(next);
 }
 
 // A shared zero baseline, with the published uncertainty drawn around each estimate.

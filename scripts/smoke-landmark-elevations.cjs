@@ -44,7 +44,12 @@ const literal = name => {
       dispatchEvent(new PopStateEvent('popstate',{state:null}));
       const facts=document.querySelector('#ha-place-facts');
       const elevation=facts.querySelector('.summit-elevation');
+      const intro=facts.querySelector('#ha-description');
+      const photo=facts.querySelector('.landmark-photo');
+      const next=facts.querySelector('.continue-trip');
+      const before=(a,b)=>!!(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING));
       return {
+        ordered:before(elevation,intro)&&(!photo||before(photo,elevation))&&(!next||before(intro,next)),
         text:elevation?.querySelector('strong')?.textContent,
         method:elevation?.dataset.elevationMethod,
         label:elevation?.querySelector('span')?.textContent,
@@ -54,6 +59,7 @@ const literal = name => {
     }),checks.map(([route])=>route));
     checks.forEach(([route,expected],number)=>{
       const result=results[number];
+      assert.ok(result.ordered,route+' detail order should be photo, elevation, introduction, then links');
       assert.ok(result.shown,route+' did not open with an elevation');
       assert.equal(result.text,expected.text,route);
       assert.equal(result.method,expected.method,route);

@@ -50,12 +50,21 @@
 #hengduan-atlas.folio #ha-reading-panel .geography-guide button:hover{background:var(--wash)}
 #hengduan-atlas.folio .atlas #ha-place-facts figure.landmark-photo{margin:18px 0 14px;padding:0;background:none;border:0;box-shadow:none}
 #hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo :is(button,img){border-radius:0;display:block;width:100%;padding:0;border:0}
-#hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo img{max-height:42vh;object-fit:contain;background:var(--night)}
+#hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo img{height:auto;aspect-ratio:auto;max-height:46vh;object-fit:contain;background:var(--night)}
 #hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo figcaption{padding:9px 0;color:#53665b;font-size:12px;line-height:1.6;background:none}
 #hengduan-atlas.folio .atlas #ha-place-facts .summit-elevation{border:0;border-block:1px solid var(--rule);padding:10px 0;border-radius:0;background:transparent}
 #hengduan-atlas.folio .atlas #ha-place-facts .summit-elevation strong{font:700 1.8rem/1.3 var(--serif);color:var(--ink)}
 #hengduan-atlas.folio .atlas #ha-place-facts figure.landmark-photo{margin-inline:calc(-1 * var(--pad,26px))}
-#hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo figcaption{padding-inline:var(--pad,26px)}
+#hengduan-atlas.folio .atlas #ha-place-facts .landmark-photo figcaption{padding-inline:var(--pad,26px);font-size:.9rem;color:var(--ink)}
+#hengduan-atlas.folio #ha-place-facts .photo-credit{display:block;margin-top:5px;color:#53665b;font:400 .75rem/1.6 system-ui;overflow-wrap:anywhere}
+#hengduan-atlas.folio #ha-place-facts .photo-credit a{font-size:inherit;color:inherit;text-underline-offset:2px}
+#hengduan-atlas.folio .atlas #ha-place-facts .summit-elevation{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;border-bottom:0;padding:10px 0 0}
+#hengduan-atlas.folio .atlas #ha-place-facts .summit-elevation a{max-width:100%;font-size:.75rem;text-align:left}
+#hengduan-atlas.folio .atlas #ha-place-facts:not([data-kind=peak]) .summit-elevation strong{font:650 1rem/1.5 system-ui}
+#hengduan-atlas.folio .atlas #ha-place-facts .place-geography{margin-top:6px}
+#hengduan-atlas.folio .atlas #ha-place-facts .description{margin:14px 0 18px;font-weight:400;line-height:1.85}
+#hengduan-atlas.folio .atlas #ha-place-facts .group-elevations{background:none;border:0;border-radius:0;padding:0}
+#hengduan-atlas.folio .atlas #ha-place-facts .group-elevations>div{border-bottom:1px solid var(--rule);border-top:0;padding-block:9px}
 #hengduan-atlas.folio .atlas .continue-trip button{color:var(--ink);font-weight:600;border-color:var(--rule)}
 #hengduan-atlas.folio .atlas .continue-trip button.trip-article{color:var(--rust)}
 #hengduan-atlas.folio #ha-column-view .column-hero{background:var(--paper);color:var(--ink)}

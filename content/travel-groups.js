@@ -776,7 +776,7 @@ const travelGroups = {
         "label": "五花海",
         "kind": "lake",
         "section": "日则沟",
-        "note": "五花海在熊猫海下游。靠岸的浅水里，能透过蓝绿色的湖水看见湖底的倒木。",
+        "note": "从熊猫海沿日则沟往下游，谷坡在五花海两侧退开。水流离开湖盆后，继续向下游的珍珠滩瀑布而去。",
         "place": "five-flower-lake"
       },
       {

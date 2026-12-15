@@ -310,14 +310,14 @@ function renderGroupReading(){
   host.replaceChildren();
   const elevations=group.members.map(item=>[item,groupMemberElevation(item,group)]).filter(([,value])=>value);
   if(member){
+    placeFacts.dataset.kind=member.kind||places[member.place]?.[1]||'site';
+    placeFacts.hidden=false;
+    placeFacts.append(...landmarkPhotos(member.place||member.id,member));
     const elevation=groupMemberElevation(member,group);
-    if(elevation){
-      placeFacts.append(elevationFigure(elevation));
-      placeFacts.hidden=false;
-    }
-    const photos=landmarkPhotos(member.place||member.id,member);
-    if(photos.length){placeFacts.append(...photos);placeFacts.hidden=false;}
+    if(elevation)placeFacts.append(elevationFigure(elevation));
+    placeFacts.append(description);
   }else if(elevations.length){
+    placeFacts.append(description);
     let list,sectionName;
     for(const [item,elevation] of elevations){
       if(!list||item.section!==sectionName){

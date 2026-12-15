@@ -88,6 +88,8 @@
   });
   const title = root.querySelector('#ha-title');
   const description = root.querySelector('#ha-description');
+  const descriptionHome = document.createComment('reading introduction');
+  description.before(descriptionHome);
   const placeFacts = root.querySelector('#ha-place-facts');
   const example = root.querySelector('#ha-example');
   const tag = root.querySelector('#ha-tag');
@@ -610,7 +612,11 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
     label.textContent=role;
     caption.append(label,' · ');
   }
-  caption.append(data.caption+'。',original,' · ',licence,data.crop?' · 裁切缩图':' · 网页缩图');
+  caption.append(data.caption+'。');
+  const credit=document.createElement('span');
+  credit.className='photo-credit';
+  credit.append(original,' · ',licence,data.crop?' · 裁切缩图':' · 网页缩图');
+  caption.append(credit);
   figure.append(action,caption);
   return figure;
 }
@@ -1056,25 +1062,30 @@ function focusRangeSpot(id,anchor=rangeKeySpot(mountainRanges[id])){
 }
 
 function renderPlaceFacts(place){
+  // Restore the shared live region before replacing the previous destination.
+  if(placeFacts.contains(description)) descriptionHome.after(description);
+  delete placeFacts.dataset.kind;
   placeFacts.hidden=!place;
   placeFacts.replaceChildren();
   if(!place) return;
   const [name,basin,note,range]=landmarkGeography[place]||[places[place][0]];
   const kind=places[place][1]==='site'&&landmarkCategories[place].includes('viewpoint')?'viewpoint':places[place][1];
+  placeFacts.dataset.kind=kind;
   const elevation=listedElevation(place)||gridElevation(place,kind);
   if(elevation) placeFacts.append(elevationFigure(elevation));
   const identity=document.createElement('div');
   identity.className='place-geography';
   const label=range?makeRangeButton(range,'inline'):document.createElement('strong');
   label.textContent=name;
-  identity.append(label);
+  if(range||name!==places[place][0]) identity.append(label);
   for(const line of [basin,peakElevations[place]?'':note].filter(Boolean)){
     const paragraph=document.createElement('p');
     paragraph.textContent=line;
     identity.append(paragraph);
   }
-  placeFacts.append(identity);
+  if(identity.childElementCount) placeFacts.append(identity);
   placeFacts.prepend(...landmarkPhotos(place));
+  placeFacts.append(description);
   addConnections(place);
 }
 const readingCover=root.querySelector('.reading-cover');
