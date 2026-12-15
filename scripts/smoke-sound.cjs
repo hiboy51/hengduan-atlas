@@ -32,14 +32,24 @@ async function check(browser,width,url){
   const music=()=>page.locator('[data-sound=music]').click();
   const cue=()=>page.locator('[data-sound=cue]').click();
   const close=()=>page.locator('#ha-sound form button').click();
+  const muteAll=page.locator('#ha-mute-all');
   const mute=async()=>{
     const button=page.locator('#ha-sound-toggle');
-    assert.equal(await button.getAttribute('aria-label'),'静音');
+    assert.equal(await button.getAttribute('aria-label'),'声音设置');
+    assert.equal(await button.getAttribute('aria-haspopup'),'dialog');
     const url=page.url();
-    const tones=await page.evaluate(()=>probe.tones);
+    // Finish the previous control's queued feedback before opening the panel.
+    const tones=await page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.tones),30)));
+    const on=await page.locator('#ha-sound [aria-checked=true]').count();
+    assert.ok(on>0);
     await button.click();
+    assert.equal(await page.locator('#ha-sound[open]').count(),1);
+    assert.equal(await page.locator('#ha-sound [aria-checked=true]').count(),on);
+    assert.ok(await muteAll.isEnabled());
+    await muteAll.click();
     assert.equal(await page.locator('#ha-sound[open]').count(),0);
     assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
+    assert.ok(await muteAll.isDisabled());
     assert.equal(await button.getAttribute('aria-label'),'声音设置');
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
     assert.equal(await page.evaluate(()=>probe.tones),tones);
@@ -62,6 +72,7 @@ async function check(browser,width,url){
     }
     await open();
     assert.equal(await page.locator('#ha-sound [aria-checked=false]').count(),2);
+    assert.ok(await muteAll.isDisabled());
     assert.equal(await page.locator('#ha-sound select').count(),0);
     assert.match(await page.locator('[data-sound=music]').textContent(),/江源/);
     const volume=page.locator('#ha-music-volume');
@@ -126,6 +137,10 @@ async function check(browser,width,url){
       assert.equal(await page.evaluate(()=>probe.players.length),1);
     },0,'music volume');
     await checkFeedback(close,2,'close dialog');
+    await checkFeedback(open,0,'reopen sound settings without interrupting playback');
+    await checkFeedback(()=>volume.fill('23'),0,'adjust music during playback');
+    assert.ok(await page.evaluate(()=>probe.ctx.state==='running'&&probe.players.length===1&&!probe.players[0].ended));
+    await close();
     if(!mobile){
       await checkFeedback(()=>page.locator('.section-launch').click(),2,'open section');
       await checkFeedback(async()=>{
@@ -197,6 +212,7 @@ async function check(browser,width,url){
     assert.equal(await page.evaluate(()=>probe.players.length),1);
     await mute();
     assert.equal(await page.evaluate(()=>probe.players[0].ended),true);
+    assert.equal(await volume.inputValue(),'23');
     await visit('five-flower-lake','五花海',0);
     assert.equal(await page.evaluate(()=>probe.players.length),1);
     await open();await cue();await music();await close();
@@ -235,7 +251,9 @@ async function check(browser,width,url){
     await close();
     await open();
     assert.equal(await page.locator('[data-sound=cue]').getAttribute('aria-checked'),'true');
-    await cue();
+    await close();
+    await mute();
+    await open();
     await music();
     await close();
     await page.waitForFunction(()=>probe.players.length===3&&probe.ctx.state==='running');

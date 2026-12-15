@@ -42,6 +42,7 @@ const atlasSound=(()=>{
   const dialog=root.querySelector('#ha-sound');
   const status=dialog.querySelector('[role=status]');
   const switches=dialog.querySelectorAll('[data-sound]');
+  const muteAll=dialog.querySelector('#ha-mute-all');
   const enabled={music:false,cue:false};
   const volume=dialog.querySelector('#ha-music-volume');
   let context,mix,preparing,player,level,idleTimer,buffer,action;
@@ -53,18 +54,16 @@ const atlasSound=(()=>{
   }
   volume.addEventListener('input',updateVolume);
   toggle.inert=false;
-  toggle.addEventListener('click',()=>{
-    if(!enabled.music){dialog.showModal();return}
+  toggle.addEventListener('click',()=>dialog.showModal());
+  muteAll.addEventListener('click',()=>{
     silence();
     activity();
+    dialog.close();
   });
   function sync(){
     for(const control of switches)control.setAttribute('aria-checked',String(enabled[control.dataset.sound]));
     toggle.toggleAttribute('data-playing',enabled.music||enabled.cue);
-    toggle.title=enabled.music?'静音':'声音设置';
-    toggle.setAttribute('aria-label',toggle.title);
-    if(enabled.music)toggle.removeAttribute('aria-haspopup');
-    else toggle.setAttribute('aria-haspopup','dialog');
+    muteAll.disabled=!enabled.music&&!enabled.cue;
   }
   function stop(){
     if(!player)return;
@@ -104,7 +103,7 @@ const atlasSound=(()=>{
     preparing=true;
     try{
       buffer??=await renderRiver();
-      // The header can mute the map while the first render is still running.
+      // The first render can finish after the reader has muted the map.
       if(!enabled.music)return;
       status.textContent='';
       player=context.createBufferSource();
@@ -177,7 +176,7 @@ const atlasSound=(()=>{
       return;
     }
     const control=event.target.closest('button,a[href],summary,[role=button],[role=tab],[role=switch]');
-    if(!control||control.matches('#ha-sound-toggle,.compass,.sheet-handle,:disabled,[aria-disabled=true]'))return;
+    if(!control||control.matches('#ha-sound-toggle,#ha-mute-all,.compass,.sheet-handle,:disabled,[aria-disabled=true]'))return;
     // A selected view is a no-op. True toggles still need feedback in both directions.
     if(control.matches(':is(.viewpoint-controls button,[data-pass-view],[data-section-scale],.mobile-map-switch button)[aria-pressed=true]'))return;
     if(event.isTrusted&&action){
