@@ -6,31 +6,36 @@ function soundDestination(){
   return point?'near:'+point:'';
 }
 
-function ridgeTone(ctx,out,start,hz,peak,attack,hold,tail,pan,bend,wave){
+// Paper brushes the surface a little longer than the first wood resonance.
+// The 128th harmonic is the centre of each texture, including during a sweep.
+function ridgeTone(ctx,out,start,waves,damping,[type,delay,hz,peak,attack,decay,pan=0,sweep=1]){
   const osc=ctx.createOscillator(),env=ctx.createGain(),side=ctx.createStereoPanner();
-  if(wave)osc.setPeriodicWave(wave);
+  osc.setPeriodicWave(waves[type]);
   side.pan.value=pan;
-  osc.frequency.setValueAtTime(hz*2**(bend/1200),start);
-  osc.frequency.exponentialRampToValueAtTime(hz,start+Math.min(.32,attack+.08));
-  const end=start+attack+hold+tail;
+  const at=start+delay;
+  osc.frequency.setValueAtTime(hz/128,at);
+  if(sweep!==1)osc.frequency.exponentialRampToValueAtTime(hz*sweep/128,at+attack+decay*.25);
+  if(type!=='paper')peak*=damping;
   const gain=env.gain;
-  gain.setValueAtTime(0,start);
-  gain.linearRampToValueAtTime(peak,start+attack);
-  gain.linearRampToValueAtTime(peak*.75,start+attack+hold);
-  gain.exponentialRampToValueAtTime(.000001,end);
+  gain.setValueAtTime(0,at);
+  gain.linearRampToValueAtTime(peak,at+attack);
+  gain.linearRampToValueAtTime(peak*.7,at+attack+decay*(type==='paper' ? .22 : .065));
+  gain.exponentialRampToValueAtTime(peak*.001,at+attack+decay);
+  gain.linearRampToValueAtTime(0,at+attack+decay+.004);
   osc.connect(env).connect(side).connect(out);
-  osc.start(start);
-  osc.stop(end);
+  osc.start(at);
+  osc.stop(at+attack+decay+.004);
 }
 
+// Colour, offset (s), centre (Hz), amplitude, attack (s), decay to -60 dB (s), pan, final frequency ratio.
 const ridgeCues={
-  tap:[[0,392,.043,.004,.128,0,85],[.007,988,.012,.006,.102,.07,12]],
-  select:[[0,440,.044,.008,.21,0,0],[.037,659,.023,.013,.26,.1,0]],
-  back:[[0,392,.039,.006,.19,.14,0],[.047,262,.034,.013,.29,-.18,0]],
-  near:[[0,196,.085,.012,.62,0,160],[.065,587,.044,.034,1.1,.24,-18],[.19,880,.021,.09,1.05,-.3,0]],
-  vista:[[0,147,.061,.12,1.3,0,0],[.014,440,.052,.052,1.48,-.35,-75],[.25,660,.034,.17,1.2,.42,0],[.42,1321,.012,.09,1.3,.2,0]],
-  article:[[0,392,.045,.018,.46,-.28,22],[.09,294,.054,.047,.81,.24,0]],
-  map:[[0,220,.06,.036,1.1,.2,0],[.12,294,.045,.082,.92,-.34,-25],[.27,587,.022,.125,1,.3,0]]
+  tap:[['paper',0,1170,.024,.014,.190],['wood',0,355,.006,.012,.14]],
+  select:[['paper',0,1165,.024,.019,.245,0,1.16],['wood',.012,392,.007,.018,.18]],
+  back:[['paper',.002,1090,.021,.014,.20,0,.70],['wood',0,277,.011,.022,.2]],
+  near:[['paper',0,1030,.022,.015,.23,0,.84],['wood',0,247,.014,.019,.24],['air',.01,392,.028,.031,.46,.14]],
+  vista:[['paper',0,1140,.023,.020,.27,.16,1.18],['wood',.004,294,.011,.023,.24],['air',.012,330,.026,.043,.49,-.22],['air',.056,494,.015,.046,.56,.31]],
+  article:[['paper',0,1400,.022,.018,.26,-.19,.69],['paper',.051,915,.023,.028,.24,.19,1.12]],
+  map:[['paper',0,935,.022,.021,.227,.1,1.16],['wood',.004,247,.015,.016,.22],['air',.019,330,.026,.033,.41,-.13]]
 };
 
 /* @include src/music/mix.js */
@@ -46,6 +51,7 @@ const atlasSound=(()=>{
   const enabled={music:false,cue:false};
   const volume=dialog.querySelector('#ha-music-volume');
   let context,mix,preparing,player,level,idleTimer,buffer,action;
+  let startedAt=0,resumeAt=0;
   function updateVolume(){
     const value=volume.valueAsNumber;
     volume.nextElementSibling.textContent=value+'%';
@@ -68,6 +74,8 @@ const atlasSound=(()=>{
   function stop(){
     if(!player)return;
     const now=context.currentTime,gain=level.gain,current=gain.value;
+    // Keep the same position when music is re-enabled in this visit.
+    resumeAt=(resumeAt+now-startedAt)%buffer.duration;
     gain.cancelScheduledValues(now);
     gain.setValueAtTime(current,now);
     gain.linearRampToValueAtTime(0,now+.025);
@@ -113,7 +121,8 @@ const atlasSound=(()=>{
       player.buffer=buffer;
       player.loop=true;
       player.connect(level).connect(mix.music);
-      player.start();
+      startedAt=context.currentTime;
+      player.start(startedAt,resumeAt);
     }catch{if(enabled.music)fail()}
     finally{preparing=false}
   }

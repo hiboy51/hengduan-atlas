@@ -5,16 +5,21 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const dir='dist/debug/listen';
 const code=execFileSync('python3',['-c',
-  'from scripts.build import expand,PROJECT; print(expand(PROJECT/"src/sound.js"))'
+  'import sys; sys.path.insert(0,"scripts"); from build import expand,PROJECT; print(expand(PROJECT/"src/sound.js"))'
 ],{encoding:'utf8'}).split('const atlasSound=')[0];
-async function exportScore(browser){
+// Only the local listening room needs the previous score. Read the exact
+// RC3 source without checking it out or putting a second score in the atlas.
+const baseline='5c985b67fc23cd7a80cbdcb34c51ccfc16ad1323';
+const previous=path=>execFileSync('git',['show',baseline+':'+path],{encoding:'utf8'});
+const oldCode=previous('src/sound.js').split('const atlasSound=')[0]
+  .replace(/\/\* @include (src\/music\/\w+\.js) \*\//g,(_,path)=>previous(path));
+
+async function exportScore(page){
   const id='river';
-  const page=await browser.newPage();
-  await page.addScriptTag({content:code});
   const {pcm,shape,...stats}=await page.evaluate(async()=>{
     const title="江源",gain=riverGain;
     const start=performance.now();
-    const b=await renderRiver();
+    const b=window.reviewScore=await renderRiver();
     const renderMs=Math.round(performance.now()-start);
     if(b.numberOfChannels!==2||b.sampleRate!==24000)throw Error('Expected 24 kHz stereo');
     const out=new Int16Array(b.length*2);
@@ -40,7 +45,6 @@ async function exportScore(browser){
     for(let i=0;i<bytes.length;i+=24576)pcm+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
     return {pcm,shape,title,renderMs,seconds:b.duration,peak,rms:Math.sqrt(power/out.length),join};
   });
-  await page.close();
   console.log(id,stats);
   assert.ok(stats.peak<.99&&stats.rms>.005&&stats.join<.02);
   const file='dist/'+id+'.pcm';
@@ -51,20 +55,33 @@ async function exportScore(browser){
   fs.renameSync(mp3+'.tmp',mp3);
   const result=spawnSync('ffmpeg',[...input,'-af','ebur128=peak=true','-f','null','-'],{encoding:'utf8'});
   assert.equal(result.status,0);
-  console.log(result.stderr.split('Summary:').at(-1).split('[out#')[0]);
+  const summary=result.stderr.split('Summary:').at(-1).split('[out#')[0];
+  console.log(summary);
+  const lra=Number(summary.match(/LRA:\s+([\d.]+) LU/)[1]);
+  assert.ok(lra>=2&&lra<6,'unexpected sustained dynamics '+lra);
   return {title:stats.title,seconds:stats.seconds,shape};
 }
 (async()=>{
   fs.mkdirSync(dir,{recursive:true});
   const browser=await chromium.launch();
   try{
-    const mixPage=await browser.newPage();
-    await mixPage.addScriptTag({content:code});
-    await require('./check-mix.cjs')(mixPage,dir);
-    await mixPage.close();
-    const track=await exportScore(browser);
-    // Use the same cue synthesizer and pitches as the map.
-    fs.writeFileSync(dir+'/scores.js',code+'\nconst track='+JSON.stringify(track)+';');
+    const checkMix=require('./check-mix.cjs');
+    const old=await browser.newPage();
+    await old.addScriptTag({content:oldCode});
+    await checkMix(old,dir,true);
+    await old.close();
+    const current=await browser.newPage();
+    await current.addScriptTag({content:code});
+    const track=await exportScore(current);
+    await checkMix(current,dir);
+    await current.close();
+    // file:// blocks cross-file fetch. Only the two comparison excerpts
+    // are embedded. The full loop is rendered locally, just like the map.
+    const previews={};
+    for(const id of ['before','after']){
+      previews[id]='data:audio/wav;base64,'+fs.readFileSync(dir+'/'+id+'.wav','base64');
+    }
+    fs.writeFileSync(dir+'/scores.js',code+'\nconst track='+JSON.stringify(track)+';\nconst previews='+JSON.stringify(previews)+';');
     fs.copyFileSync('design/music-review.html',dir+'/index.html');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

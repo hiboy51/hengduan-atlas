@@ -6,85 +6,88 @@
 <style>
 *{box-sizing:border-box}
 :root{--pine:#153c36;--ink:#1f463e;--rust:#a84022;--line:#cdc6af;--paper:#fbf7eb;--serif:"Songti SC","STSong",serif}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui}
+body{margin:0;background:var(--paper);color:var(--ink);font:.9375rem/1.65 system-ui}
 main{width:min(90%,740px);margin:0 auto;padding:clamp(16px,4vh,54px) 0}
 header,footer,.caption,.row,.time{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header,footer{padding:9px 0;border-top:1px solid var(--pine);font:600 13px/1.8 system-ui;letter-spacing:.09em}
+header,footer{padding:9px 0;border-top:1px solid var(--pine);font:600 .8125rem/1.8 system-ui;letter-spacing:.09em}
 header{border-top:3px solid var(--pine);border-bottom:1px solid var(--line)}
-header b{font:700 19px/1.5 var(--serif)}
+header b{font:700 1.1875rem/1.5 var(--serif)}
 a{color:var(--rust);text-decoration:none;font-weight:650}
 h1,h2,p{margin:0}
-h1{font:700 clamp(32px,6vw,48px)/1.25 var(--serif);letter-spacing:.04em;margin:24px 0 6px}
+h1{font:700 min(12vw,clamp(1.75rem,6vw,3rem))/1.25 var(--serif);letter-spacing:.04em;margin:24px 0 6px}
 p{color:#4a6357}
 button{cursor:pointer;color:inherit;background:none;border:0;font:inherit;min-height:44px;padding:0}
 button:focus-visible,a:focus-visible,.graph:focus-within{outline:3px solid #dd8956;outline-offset:3px}
-small{font:500 12px/1.7 system-ui;letter-spacing:.12em;display:block}
-.time a{color:#efca87}
-.player{margin-top:10px;background:var(--pine);color:var(--paper);padding:clamp(18px,4vw,30px)}
+.time button{color:#efca87;font-weight:650}
+.player{margin-top:10px;background:var(--pine);color:var(--paper);padding:clamp(15px,4vw,30px) clamp(15px,4vw,30px) 4px}
 .row{gap:clamp(13px,3vw,26px)}
 #play{background:#f3d59f;color:var(--pine);width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center}
 #play:before{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:currentColor;margin-left:4px}
 #play[aria-label=暂停]:before{border:0;border-inline:5px solid currentColor;width:6px;height:18px;margin:0}
 .graph{position:relative;flex:1;height:84px;--at:0%}
 svg,input{width:100%;height:100%;display:block;position:absolute;inset:0;margin:0;cursor:pointer}
-svg{stroke:#8bb2a0;stroke-width:2.6}
+svg{stroke:#8bb2a0;stroke-width:2.6;pointer-events:none}
 svg.played{stroke:#f3d59f;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
 .graph:after{content:"";position:absolute;left:var(--at);top:0;height:100%;width:2px;background:#fcda9d;pointer-events:none}
-input{opacity:0}
-.time{font:500 13px/1.6 system-ui;font-variant-numeric:tabular-nums;margin:6px 0 15px;color:#e0e5d8}
-#parts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #627f75}
-#parts button{padding:12px 0 0;font-weight:650;letter-spacing:.06em}
-#parts button[aria-current=true]{color:#ffda96;box-shadow:inset 0 2px}
+input{opacity:0;touch-action:pan-y}
+.time{font:500 .875rem/1.6 system-ui;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:0 12px;color:#e0e5d8}
+[role=status]:not(:empty){padding-bottom:12px;color:#efca87}
 .caption{padding:14px 0 20px;align-items:baseline}
-.caption a{flex:none}
+.caption a{flex:none;display:inline-flex;min-height:44px;align-items:center}
 .check{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:10px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-h2{font:700 19px/1.6 var(--serif)}
-.check p,.caption{font-size:14px}
+h2{font:700 1.1875rem/1.6 var(--serif)}
+.check p,.caption{font-size:.875rem}
 .actions{display:flex;flex-wrap:wrap;width:100%;gap:6px 16px}
-.actions button{flex:1 0 64px;font-weight:650;border-bottom:1px solid var(--rust);color:var(--rust)}
+.actions button{flex:1 0 4.15em;font-weight:650;border-bottom:1px solid var(--rust);color:var(--rust)}
 .compare{margin:16px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .compare button{font-weight:650;background:#e5e9da;border-radius:3px;min-height:48px}
 .compare button[aria-pressed=true]{background:var(--pine);color:var(--paper)}
 .compare button:before{content:"▶";font:12px system-ui;margin-right:10px}
 .compare button[aria-pressed=true]:before{content:"■"}
-.compare div{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-size:14px}
+.compare div{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums;font-size:.875rem}
 .compare progress{flex:1;min-width:0;height:8px;accent-color:var(--rust)}
 .compare b{min-width:6em;color:var(--rust)}
-footer{letter-spacing:0;flex-wrap:wrap}
+header,footer{flex-wrap:wrap}
+footer{letter-spacing:0}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:22rem){
+  .compare div{gap:4px}
+  .compare progress{flex-basis:100%;order:1}
+  .compare b{flex:1}
+}
 @media(max-width:520px){
   h1{margin-top:16px}
   .graph{height:68px}#play{width:46px;height:46px}
-  .caption{display:block}.caption a{display:inline-block;padding-top:8px}
-  .check{padding-top:14px}.actions{justify-content:space-between;width:100%;gap:4px}
+  .caption{display:block;padding-bottom:4px}
+  .check{padding-top:14px}.actions{width:100%;gap:4px}
 }
 </style>
 <main>
 <header><b>穿行横断</b><span>原创配乐　／　试听室</span></header>
 <h1>江源与地图音效</h1>
-<p>同一段合唱，七次点选。播放时可切换音乐音量，再点一次停止。</p>
-<section class="compare" aria-label="江源高潮音量对比">
-  <button data-mix="before" aria-pressed="false">音乐 63%</button>
-  <button data-mix="after" aria-pressed="false">默认 32%</button>
+<p>两版的七次操作顺序相同，音乐音量均为 32%。播放中可随时切换，再点当前版本停止。</p>
+<section class="compare" aria-label="对比两版配乐和音效">
+  <button data-mix="before" aria-pressed="false">旧版</button>
+  <button data-mix="after" aria-pressed="false">新版</button>
   <div><b id="gesture">七种音效</b><progress max="14" value="0" aria-label="对比进度"></progress><span id="elapsed">0:00 / 0:14</span></div>
 </section>
-<h2>《江源》全曲</h2>
+<h2>新版《江源》循环试听</h2>
 <section class="player" aria-label="配乐试听">
   <div class="row">
     <button id="play" aria-label="播放"></button>
     <div class="graph">
       <svg viewBox="0 -55 640 110" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
       <svg class="played" viewBox="0 -55 640 110" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
-      <input type="range" min="0" step="0.1" aria-label="播放进度">
+      <input type="range" min="0" step="0.1" aria-label="点选试听位置">
     </div>
   </div>
-  <div class="time"><span id="clock"></span><a id="save" href="river.mp3" download="江源.mp3">下载纯音乐 ↓</a></div>
-  <div id="parts"></div>
-  <audio loop preload="auto"></audio>
+  <div class="time"><span id="clock"></span><button id="join">听循环衔接 · 1:55</button></div>
   <div role="status"></div>
 </section>
-<div class="caption"><p>一声无词的呼唤从远处传来，另一侧低声回应。近处的拨弦渐渐汇入合唱。</p><a id="map" href="../#group=gongga">去贡嘎地图试听 ↗</a></div>
+<div class="caption"><p>点波形从任意位置听起。留意丝弦和远处的长音如何交替。</p><a id="save" href="river.mp3" download="江源.mp3">下载纯音乐 ↓</a></div>
 <div class="check">
-  <p>随曲试听采用地图默认音量。点按下方音效，暂停音乐后可单独听。</p>
+  <h2>新版地图音效</h2>
+  <p>暂停音乐可单独听音效，也可以连点几次试试。</p>
   <div class="actions">
     <button data-cue="tap">轻触</button><button data-cue="select">切换</button>
     <button data-cue="back">返回</button>
@@ -92,76 +95,93 @@ footer{letter-spacing:0;flex-wrap:wrap}
     <button data-cue="article">打开专题</button><button data-cue="map">回看地图</button>
   </div>
 </div>
-<footer>地图默认静音。点刊名旁的喇叭可调节音乐音量、开关音效或选择「全部静音」。</footer>
+<footer><a id="map" href="../index.html#group=gongga">去贡嘎地图试听 ↗</a><span>地图默认静音，点刊名旁的喇叭开启声音。</span></footer>
 </main>
 <script src="scores.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
-const music=$('audio'),range=$('input'),play=$('#play');
-const parts=['开场','展开','高潮','回落'];
-const cues=[0,32,65,89];
+const range=$('input'),play=$('#play'),statusLine=$('[role=status]');
 const time=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-let offset=0,wanted=false,ready=false;
+let offset=0,context,mix,score,player,playFrame;
 range.max=track.seconds;
 const waveform=track.shape.map((v,i)=>'M'+(i*4+2)+' '+(-v)+'v'+(2*v)).join('');
 all('.graph path').forEach(p=>p.setAttribute('d',waveform));
-const buttons=parts.map((label,i)=>{
-  const button=document.createElement('button');
-  button.innerHTML=label+'<small>'+time(cues[i])+'</small>';
-  button.onclick=()=>seek(cues[i],true);
-  $('#parts').append(button);
-  return button;
-});
 function position(){
-  const total=track.seconds;
-  $('.graph').style.setProperty('--at',100*offset/total+'%');
+  $('.graph').style.setProperty('--at',100*offset/track.seconds+'%');
   range.value=offset;
   range.setAttribute('aria-valuetext',time(offset));
-  $('#clock').textContent=time(offset)+'　/　'+time(Math.round(total));
-  buttons.forEach((btn,i)=>btn.setAttribute('aria-current',offset>=cues[i]&&offset<(cues[i+1]??Infinity)));
-  play.setAttribute('aria-label',wanted?'暂停':'播放');
+  $('#clock').textContent=time(offset)+' / '+time(track.seconds);
+  play.setAttribute('aria-label',player?'暂停':'播放');
 }
-function error(){
-  wanted=false;
-  position();
-  $('[role=status]').textContent='音频暂时无法播放，请刷新后重试。';
-}
-function seek(t,start){
-  if(start){stopComparison();activate();mix.setCues(true)}
-  offset=t;
-  wanted=start;
-  position();
-  if(!ready)return;
-  music.currentTime=t;
-  if(!start){music.pause();return}
-  music.play().catch(e=>{if(e.name!=='AbortError')error()});
-}
-async function loadMusic(){
-  try{
-    // Blob URLs allow immediate seeking even on a server without byte ranges.
-    const result=await fetch($('#save').href);
-    if(!result.ok)throw Error();
-    music.onloadedmetadata=()=>{
-      ready=true;
-      seek(offset,wanted);
-    };
-    music.src=URL.createObjectURL(await result.blob());
-  }catch{error()}
-}
-play.onclick=()=>seek(ready?music.currentTime:offset,!wanted);
-range.oninput=()=>seek(+range.value,wanted);
-music.ontimeupdate=()=>{if(ready&&!music.seeking){offset=music.currentTime;position()}};
-music.onerror=error;
-let context,mix;
 function activate(){
   if(!context){
     context=new AudioContext();
     mix=createAtlasMix(context);
-    context.createMediaElementSource(music).connect(mix.music);
   }
   context.resume();
 }
+function pause(){
+  if(!player)return;
+  cancelAnimationFrame(playFrame);
+  if(player.source){
+    const now=context.currentTime;
+    offset=(now-player.start)%track.seconds;
+    player.level.gain.setTargetAtTime(0,now,.01);
+    player.source.stop(now+.06);
+  }
+  player=null;
+  statusLine.textContent='';
+  position();
+}
+// Use the same loop and mix as the map, including the seam. The MP3 is
+// only for download. A file:// media element can be silent in Web Audio.
+async function listen(t){
+  stopComparison();
+  pause();
+  activate();
+  mix.setCues(true);
+  offset=t%track.seconds;
+  const request=player={};
+  position();
+  try{
+    statusLine.textContent='正在准备《江源》…';
+    score??=renderRiver();
+    const buffer=await score;
+    if(request!==player)return;
+    statusLine.textContent='';
+    const source=context.createBufferSource(),level=context.createGain();
+    source.buffer=buffer;
+    source.loop=true;
+    source.connect(level).connect(mix.music);
+    const now=context.currentTime;
+    level.gain.setValueAtTime(0,now);
+    level.gain.linearRampToValueAtTime(riverGain,now+.08);
+    source.start(now,offset);
+    Object.assign(request,{source,level,start:now-offset});
+    function tick(){
+      offset=(context.currentTime-player.start)%track.seconds;
+      position();
+      playFrame=requestAnimationFrame(tick);
+    }
+    tick();
+  }catch{
+    score=null;
+    if(request!==player)return;
+    pause();
+    statusLine.textContent='音乐暂时无法播放，请重试。';
+  }
+}
+play.onclick=()=>player?pause():listen(offset);
+$('#join').onclick=()=>listen(track.seconds-5);
+range.oninput=()=>{
+  const next=Number(range.value);
+  pause();
+  stopComparison();
+  offset=next;
+  position();
+};
+range.onchange=()=>listen(Number(range.value));
 const sounds=all('[data-cue]');
 sounds.forEach(b=>b.onclick=()=>{
   stopComparison();
@@ -197,14 +217,14 @@ function selectVersion(){
 versions.forEach(button=>button.onclick=async()=>{
   if(active===button){stopComparison();return}
   activate();
-  seek(offset,false);
+  pause();
   mix.setCues(false);
   active=button;
   if(sources.length){selectVersion();return}
   showComparison(0);
   try{
     clips??=Promise.all(versions.map(async b=>{
-      const res=await fetch(b.dataset.mix+'.wav');
+      const res=await fetch(previews[b.dataset.mix]);
       if(!res.ok)throw Error();
       return context.decodeAudioData(await res.arrayBuffer());
     }));
@@ -234,9 +254,8 @@ versions.forEach(button=>button.onclick=async()=>{
   }
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){stopComparison();seek(offset,false);context?.suspend()}
+  if(document.hidden){stopComparison();pause();context?.suspend()}
 });
 position();
-loadMusic();
 </script>
 </html>
