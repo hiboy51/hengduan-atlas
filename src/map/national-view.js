@@ -15,8 +15,9 @@ const nationalView=(()=>{
     labels.append(el);
     return {el,lon,lat};
   });
-  let mode='regional',tween=null,amount=0,deadline,loading,layer,requestId=0,noticeTimer;
-  let first=startup.first;
+  let mode='regional',tween=null,amount=0,skipTimer,loading,layer,requestId=0,noticeTimer;
+  const skip=root.querySelector('.atlas-loading-skip');
+  let first=startup.first,fence;
   const active=()=>mode!=='regional';
   const locked=()=>Boolean(tween);
   const eligible=()=>overviewScene()&&!state.indexRiver&&!state.extent&&sectionPanel.hidden&&
@@ -43,6 +44,7 @@ const nationalView=(()=>{
       try{image.src=url;await image.decode()}finally{URL.revokeObjectURL(url)}
       if(image.naturalWidth!==1761||image.naturalHeight!==1201)throw Error('unexpected terrain dimensions');
       layer={height,image};
+      startup.stage('national');
       return layer;
     }).catch(()=>null).finally(()=>{loading=null});
     return loading;
@@ -142,7 +144,7 @@ const nationalView=(()=>{
   function advance(now){
     if(!active())return;
     if(!eligible()||flight){returnPose=null;return finish(false)}
-    if(!tween)return;
+    if(!tween||root.hasAttribute('data-atlas-loading'))return;
     // Use rendered frames as the clock. A cold shader upload, a delayed GPU
     // or a backgrounded tab must never skip the transition in one step.
     const delta=Math.max(0,now-(tween.last??now));
@@ -153,6 +155,7 @@ const nationalView=(()=>{
       tween.elapsed+=Math.min(delta,52);
     }
     const f=Math.min(1,tween.elapsed/tween.duration);
+    if(f>=1&&mode==='intro')startup.markPlayed();
     if(f>=1||motion.matches)return finish(tween.out);
     const ease=f*f*(3-2*f);
     amount=tween.out?ease:1-ease;
@@ -163,20 +166,43 @@ const nationalView=(()=>{
     return first&&eligible()&&view&&!motion.matches&&!view.shadeFailed&&
       (!layer||!view.shadeTexture||view.shadeFading);
   }
+  // Poll once per animation frame without submitting more work while the GPU
+  // finishes the two terrain passes. Keep the camera clock stopped under cover.
+  function awaitingFrame(){
+    if(!fence)return false;
+    const {gl,sync}=fence;
+    if(sync&&!gl.isContextLost()){
+      if(gl.clientWaitSync(sync,0,0)===gl.TIMEOUT_EXPIRED)return true;
+      gl.deleteSync(sync);
+    }
+    fence=null;
+    startup.stage('frame');
+    return true; // present the completed progress bar before uncovering the map
+  }
   function opening(){
-    clearTimeout(deadline);
+    clearTimeout(skipTimer);
+    skip.hidden=true;
+    if(mode==='intro'&&!tween.submitted){
+      tween.submitted=true;
+      const gl=rendererCache.get(canvas).renderer.getContext();
+      fence={gl,sync:gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0)};
+      gl.flush();
+      return true;
+    }
     const ready=first&&eligible()&&layer&&!motion.matches&&rendererCache.get(canvas)?.shadeTexture;
     first=false;
     if(!ready)return false;
-    try{localStorage.setItem(startup.key,'1')}catch{return false}
+    startup.stage('region');
     start('intro');
     return true;
   }
   function init(){
     display('regional');
     if(!first)return;
-    // A slow or unavailable optional file must never strand the cover.
-    deadline=setTimeout(()=>{first=false;queueRender()},2100);
+    startup.stage('app');
+    // A slow transfer offers a way out. It never silently cancels the intro.
+    skipTimer=setTimeout(()=>{if(first)skip.hidden=false},6000);
+    skip.addEventListener('click',()=>{first=false;queueRender()},{once:true});
     load().then(data=>{
       if(!data)first=false;
       queueRender();
@@ -203,6 +229,6 @@ const nationalView=(()=>{
     });
   }
   /* @include src/map/national-input.js */
-  return {init,opening,waiting,preparing:()=>first,cameraForFrame,active,locked,advance,render,flat,
+  return {init,opening,waiting,awaitingFrame,preparing:()=>first,cameraForFrame,active,locked,advance,render,flat,
     bearing:view=>northCompassBearing(view)*(1-amount)};
 })();

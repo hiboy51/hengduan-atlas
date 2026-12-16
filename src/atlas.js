@@ -2228,6 +2228,11 @@ function renderReferencePreview(){
         frame=undefined;
         return;
       }
+      if(nationalView.awaitingFrame()){
+        frame=undefined;
+        queueRender();
+        return;
+      }
       nationalView.advance(now);
       const flying=Boolean(flight);
       const moveCamera=flying||nextPose;

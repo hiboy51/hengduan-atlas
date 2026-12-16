@@ -2,7 +2,7 @@
   const pack=ATLAS_OVERVIEW_PACK;
   const zipped=typeof DecompressionStream==='function';
   const [url,total]=zipped?pack.gzip:pack.raw;
-  const state=window.atlasOpeningState={};
+  const state=window.atlasOpeningState={download};
   window.atlasOpeningFailed=()=>{
     state.failed=true;
     state.paint?.();

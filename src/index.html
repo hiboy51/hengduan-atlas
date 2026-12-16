@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>穿行横断 · 山河探索图集</title></head><body>
-<div id="hengduan-atlas" class="folio" lang="zh-CN" data-view="story" data-national="__ATLAS_NATIONAL__" data-atlas-loading>
+<div id="hengduan-atlas" class="folio" lang="zh-CN" data-view="story" data-national="__ATLAS_NATIONAL__" data-national-bytes="__ATLAS_NATIONAL_BYTES__" data-shade="__ATLAS_SHADE__" data-shade-bytes="__ATLAS_SHADE_BYTES__" data-atlas-loading>
 <style>/* @include src/styles/base.css *//* @include src/styles/layout.css */
 /* @include src/styles/art.css *//* @include src/styles/saddle.css *//* @include src/styles/groups.css */
 /* @include src/styles/atlas.css */
@@ -48,6 +48,7 @@
     <span class="atlas-loading-percent" aria-hidden="true"></span>
     <p class="atlas-loading-status" role="status">正在展开地图</p>
     <button type="button" class="atlas-loading-retry" hidden>重新加载</button>
+    <button type="button" class="atlas-loading-skip" hidden>直接看横断山区</button>
     <noscript><style>#hengduan-atlas .atlas-load :is(progress,p){display:none}</style>此地图需要启用 JavaScript。</noscript>
   </div>
 </div>
@@ -64,10 +65,10 @@
   <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
 </nav>
 <figure class="map-figure" aria-label="横断山脉互动地图">
-  <div class="scene" id="ha-scene" data-shade="__ATLAS_SHADE__" data-model="true" data-satellite="false">
+  <div class="scene" id="ha-scene" data-model="true" data-satellite="false">
     <canvas role="img" tabindex="0" aria-label="横断山脉三维地形。拖动环绕，滚轮或双指缩放，右键或方向键平移。"></canvas>
     <div class="national-labels" hidden>
-      <button type="button" class="national-target" aria-label="回到横断山区">横断山区</button>
+      <button type="button" class="national-target" aria-label="回到横断山区"></button>
     </div>
     <span class="national-status" role="status" hidden></span>
     <div class="pins" aria-label="地图上的地标"></div>
@@ -125,7 +126,7 @@
       </div>
       <details class="map-help">
         <summary aria-label="地图操作帮助"><span class="help-symbol" aria-hidden="true">?</span><span class="dock-caption">帮助</span></summary>
-        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。总览继续缩小可看到全国地势，放大或点「横断山区」返回。选中地图后也可用减号和加号切换。点聚落中的地标可进入近景。浅虚线标示省界。垂直倍率表示地图把高差放大了多少。</p>
+        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。总览继续缩小可看到全国地势，放大或点高亮区域返回。选中地图后也可用减号和加号切换。点聚落中的地标可进入近景。浅虚线标示省界。垂直倍率表示地图把高差放大了多少。</p>
       </details>
     </div>
     <div class="map-facts" hidden>

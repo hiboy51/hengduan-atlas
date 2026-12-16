@@ -52,7 +52,7 @@ html,body{margin:0}
 }
 .atlas-loading-percent{float:right;color:var(--brass);margin-left:10px;font-variant-numeric:tabular-nums}
 #hengduan-atlas .atlas-loading-status{margin:0}
-#hengduan-atlas .atlas-loading-retry{
+#hengduan-atlas :is(.atlas-loading-retry,.atlas-loading-skip){
   margin-top:8px;padding:10px 18px;background:var(--brass);border:none;color:#122f2d;font:600 15px/1.6 system-ui;cursor:pointer;
 }
 @media(max-aspect-ratio:11/10){

@@ -129,6 +129,8 @@ def include_preview(page, destination=None):
     source = (asset(destination, "national-view", "bin", national) if destination else
               "data:application/octet-stream;base64," + b64encode(national).decode("ascii"))
     page = page.replace("__ATLAS_NATIONAL__", source)
+    page = page.replace("__ATLAS_NATIONAL_BYTES__", str(len(national)))
+    page = page.replace("__ATLAS_SHADE_BYTES__", str(len(shade)))
 
     marker = "<!-- @web-atlas-preview -->"
     if marker not in page:
