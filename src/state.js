@@ -2,11 +2,36 @@
 let navigationInProgress=false;
 let navigationSaveTimer;
 let navigationDepth=0;
+// Sibling ranges and rivers share the overview they were opened from.
+let overviewDepth=null;
 let fromArticle=false;
 const mapReturn=root.querySelector('[data-place-return]');
+const overviewReturn=root.querySelector('[data-nav-overview]');
+const mapKey=scene.querySelector('.map-brand');
 const columnReturn=root.querySelector('#ha-column-return');
 
+function geographicFocus(){
+  return ridgeMapScene()&&Boolean(state.ridge||state.indexRiver);
+}
+
+function syncOverviewReturn(){
+  const focus=geographicFocus();
+  const contextual=focus||state.place||state.preview||state.group;
+  // The reading panel and the map use one control. A distinct back button
+  // only makes sense when going back one step leads somewhere else.
+  mapReturn.hidden=!contextual||(focus&&(!navigationDepth||overviewDepth===navigationDepth-1));
+  overviewReturn.hidden=!contextual;
+  overviewReturn.textContent=focus?'‹ 回总览':'山系总览';
+  const onMap=focus&&!(compactSection.matches&&mapView.dataset.mobileView==='reading');
+  const target=onMap?(compactSection.matches?mapIntro:mapKey):mapReturn.parentElement;
+  if(overviewReturn.parentElement===target) return;
+  if(target===mapIntro) mapIntro.append(overviewReturn);
+  else if(target===mapKey) mapKey.prepend(overviewReturn);
+  else mapReturn.after(overviewReturn);
+}
+
 function labelReturnButtons(){
+  syncOverviewReturn();
   const back=fromArticle?'‹ 返回正文':'‹ 返回来处';
   root.querySelector('.mobile-place-rail [data-place-directory]').textContent=navigationDepth?back:'‹ 地标目录';
   mapReturn.textContent=navigationDepth>0?back:state.mode==='places'?'‹ 地标目录':'‹ 山系总览';
@@ -48,7 +73,7 @@ function navigationSnapshot(){
   // Automatic travel belongs to its destination. A gesture cancels the
   // flight, so snapshots then follow the reader's live camera instead.
   return {
-    route:atlasRoute(),depth:navigationDepth,fromArticle,
+    route:atlasRoute(),depth:navigationDepth,overviewDepth,fromArticle,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:{...state},camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical,
@@ -72,7 +97,7 @@ function scheduleNavigationSnapshot(){
   navigationSaveTimer=setTimeout(saveNavigationSnapshot,180);
 }
 
-function navigateAtlas(apply){
+function navigateAtlas(apply,replace=false){
   if(navigationInProgress) return apply();
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
@@ -88,6 +113,8 @@ function navigateAtlas(apply){
     navigationInProgress=false;
   }
   const route=atlasRoute();
+  if(!geographicFocus()) overviewDepth=null;
+  else if(previous==='#story=overview'&&!history.state?.atlas?.explore) overviewDepth=navigationDepth;
   if(!exploreDialog.open)atlasSound.enter(previousSound,soundDestination());
   if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)){
     if(source.group&&(state.group===source.group||state.groupReturn?.id===source.group)) prepareGroupFlight();
@@ -96,12 +123,27 @@ function navigateAtlas(apply){
   }
   if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
     fromArticle=columnView.hidden&&previous.startsWith('#topic=')&&previous.includes('&article=');
-    navigationDepth++;
+    if(!replace) navigationDepth++;
     labelReturnButtons();
-    history.pushState({atlas:navigationSnapshot()},'',route);
+    if(replace) saveNavigationSnapshot();
+    else history.pushState({atlas:navigationSnapshot()},'',route);
   }else{
     saveNavigationSnapshot();
   }
+}
+
+function returnToOverview(){
+  if(!geographicFocus()) return showStory('overview');
+  const steps=navigationDepth-overviewDepth;
+  if(Number.isInteger(overviewDepth)&&overviewDepth>=0&&steps>0&&steps<history.length){
+    saveNavigationSnapshot();
+    overviewReturn.disabled=true;
+    history.go(-steps);
+    return;
+  }
+  // Shared links and expired history may have no parent. Stay in the atlas and
+  // avoid adding an overview → focus → overview loop on Back.
+  navigateAtlas(()=>showStory('overview'),true);
 }
 
 function atlasBack(){
@@ -118,6 +160,8 @@ function restoreAtlasLocation(snapshot){
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
   const validSnapshot=snapshot?.route===location.hash;
+  overviewReturn.disabled=false;
+  overviewDepth=validSnapshot?snapshot.overviewDepth??null:null;
   fromArticle=validSnapshot&&Boolean(snapshot.fromArticle);
   // Closing the dialog over the same route must not rebuild the map or the article.
   if(validSnapshot&&exploreDialog.open&&!snapshot.explore&&snapshot.route===atlasRoute()){

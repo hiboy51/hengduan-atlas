@@ -809,7 +809,14 @@ function prepareRangeMarkers(){
   labelLayoutReady=false;
   mapIntro.hidden=!ridgeMapScene()||state.extent;
   const range=mountainRanges[state.ridge];
-  rangeCaption.textContent=range?range.name+' · '+range.segment.replace(/^横断七脉 · /,''):'';
+  const river=principalRivers.find(([key])=>key===state.indexRiver);
+  rangeCaption.textContent=range?range.name:river?.[1]||'';
+  if(range){
+    const segment=document.createElement('small');
+    segment.textContent=range.segment.replace(/^横断七脉 · /,'');
+    rangeCaption.append(segment);
+  }
+  syncOverviewReturn();
   rangeLabels.replaceChildren();
   const activeLabels=appendGeographyIndexLabels();
   if(overviewScene()&&state.extent){
@@ -1045,6 +1052,7 @@ function setMobileView(view){
   const reading=compactSection.matches&&view==='reading';
   scene.inert=reading;
   readingPanel.inert=compactSection.matches&&!reading;
+  syncOverviewReturn();
   for(const button of mobileViewButtons){
     button.setAttribute('aria-pressed',String(button.dataset.mobileView===view));
   }
@@ -1573,9 +1581,6 @@ function renderReferencePreview(){
     positionReadingPanel(0);
     pinHost.replaceChildren();
     stopList.replaceChildren();
-    const contextual=state.ridge||showingPlace||state.preview||state.indexRiver||state.group;
-    root.querySelector('.range-back').hidden=!contextual;
-    root.querySelector('[data-nav-overview]').hidden=!contextual;
     prepareRangeMarkers();
     sectionLaunch.hidden=!overviewScene();
     extentButton.hidden=!overviewScene();
@@ -1760,7 +1765,7 @@ function renderReferencePreview(){
   }
   mapReturn.addEventListener('click',atlasBack);
   columnReturn.addEventListener('click',atlasBack);
-  root.querySelector('[data-nav-overview]').addEventListener('click',()=>showStory('overview'));
+  overviewReturn.addEventListener('click',returnToOverview);
   root.querySelectorAll('[data-place-directory]').forEach(button=>button.addEventListener('click',()=>{
     const next=button.dataset.placeDirectory;
     if(!next&&(state.place||state.preview||state.group)){atlasBack();return;}
@@ -2245,7 +2250,7 @@ function renderReferencePreview(){
       if(!scene.inert) markMapStartup();
       frame=undefined;
       const view=rendererCache.get(canvas);
-      if(flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
+      if(flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.ridgeMixFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
       if(flying&&!flight) saveNavigationSnapshot();
       else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });

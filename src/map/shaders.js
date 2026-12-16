@@ -52,7 +52,9 @@ const terrainFragment=`
     uniform vec4 coreOpticalBounds;
     uniform float coreMix;
     uniform float modelScene;
-    uniform vec4 focusAxis;
+    uniform lowp sampler2D atlasMask;
+    uniform vec4 maskBounds;
+    uniform vec4 ridgeBounds;
     uniform vec4 focusTone;
     uniform float contextSurface;
     uniform float paperEdge;
@@ -152,17 +154,25 @@ const terrainFragment=`
         float coverage=max(relief.r,max(relief.g,relief.b));
         vec3 rangeColor=relief.rgb/max(coverage,.001);
         float rangeWeight=smoothstep(.06,.68,coverage*regionalMask);
+        // The study area sets the visible edge. Texture bounds only guard
+        // against sampling stretched edge texels on the neighbouring mesh.
+        float zone=texture(atlasMask,(model.xz-maskBounds.xy)/(maskBounds.zw-maskBounds.xy)).r;
+        float spine=0.,selected=0.;
         if(focusTone.a>0.0){
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
-          rangeWeight*=mix(1.0,.39,smoothstep(.10,.25,distance(hue,rangeColor)));
+          float own=1.-smoothstep(.045,.144,distance(hue,rangeColor));
+          spine=texture(atlasMask,(model.xz-ridgeBounds.xy)/(ridgeBounds.zw-ridgeBounds.xy)).g;
+          selected=max(own*rangeWeight,spine*.86);
+          zone=max(zone,selected*focusTone.a);
         }
         // North-west light is fixed to the ground, including during a turn.
         // The first frame and the optional detail share a single palette.
         float rim=min(edge.x,edge.y);
-        float interior=smoothstep(.0,.108,rim);
+        float interior=smoothstep(0.,.045,rim);
+        float strength=.10+.90*zone;
         float sun=dot(normalize(vec3(grad,1.0)),vec3(.77,.57,.28));
         float crest=clamp(1.47*(relief.a-.47),-1.,1.)*regionalMask;
-        float exposure=.49+mix(.25,1.43,interior)*(sun-.28)+.14*crest;
+        float exposure=.49+1.38*(sun-.28)+.14*crest;
         float h=model.y;
         if(shadeBlend>0.0){
           vec2 size=vec2(textureSize(detailShade,0));
@@ -175,7 +185,7 @@ const terrainFragment=`
           h=mix(h,7.2*clamp(.5+(field.b-field.g)/.36,0.,1.),.76*amount);
         }
         float gain=mix(1.13,1.35,interior*shadeBlend);
-        float light=clamp(.50+gain*(exposure-.47),0.,1.);
+        float light=clamp(.50+gain*(exposure-.47)*strength,0.,1.);
         float high=smoothstep(3.18,4.78,h);
         float rock=smoothstep(4.18,5.58,h);
         float peak=smoothstep(5.0,5.75,h);
@@ -195,15 +205,24 @@ const terrainFragment=`
         // Warm light on exposed upper crests only. Keep white paper in reserve
         // on the highest faces and leave the gold profile line distinct.
         float glint=smoothstep(.46,.78,light)*smoothstep(-.02,.51,crest);
-        glint*=smoothstep(3.72,4.66,h)*(1.-.72*peak)*interior;
+        glint*=smoothstep(3.72,4.66,h)*(1.-.72*peak)*zone;
         modelColor=mix(modelColor,vec3(1.,.769,.435),glint*.82);
         modelColor=mix(modelColor,vec3(1.,.981,.91),peak*smoothstep(.17,.74,light)*.59);
         vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
-        float wash=rangeWeight*(focusTone.a>0.0?.57:.105)*(1.-peak)*(1.-chapterWash);
+        float wash=rangeWeight*.105*(1.-peak)*(1.-chapterWash)*zone;
         modelColor=mix(modelColor,modelColor*mix(vec3(1.),pigment,.64)+pigment*.24,wash);
         float veil=clamp((depth/distanceHint-.89)*.36,0.,.31);
-        float fade=1.-smoothstep(-.11,.105,rim);
-        modelColor=mix(modelColor,vec3(.89,.865,.738),fade*.61);
+        modelColor=mix(modelColor,vec3(.89,.865,.738),(1.-zone)*.59);
+        if(focusTone.a>0.){
+          // A print wash preserves the light-to-dark relief of the chosen
+          // slopes. Keep snow lights legible and cool the surrounding hills.
+          float grey=luma(modelColor);
+          vec3 quiet=mix(modelColor,vec3(grey)*vec3(.90,1.,1.06),.47)*.84;
+          vec3 ink=focusTone.rgb*vec3(1.08,1.02,1.);
+          vec3 ridge=mix(modelColor,ink*(.18+.97*grey),(.54+.27*spine)*(1.-.69*peak));
+          ridge+=vec3(.042,.039,.018)*spine*smoothstep(.38,.90,light);
+          modelColor=mix(modelColor,mix(quiet,ridge,smoothstep(.04,.9,selected)),focusTone.a);
+        }
         modelColor=mix(modelColor,vec3(.96,.911,.78),veil);
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
@@ -288,16 +307,6 @@ const terrainFragment=`
       if(activeHeight>0.0){
         float band=1.0-smoothstep(.055,.13,abs(model.y-activeHeight));
         color=mix(color,vec3(.96,.71,.42),band*.78);
-      }
-      if(focusTone.a>0.0){
-        vec2 axis=focusAxis.zw-focusAxis.xy;
-        vec2 offset=model.xz-focusAxis.xy;
-        float t=clamp(dot(offset,axis)/max(dot(axis,axis),.001),0.0,1.0);
-        float distanceToAxis=length(offset-t*axis);
-        float attention=1.0-smoothstep(21.0,173.0,distanceToAxis);
-        float luma=dot(color,vec3(.2126,.7152,.0722));
-        color=mix(mix(vec3(luma),color,.80)*.89,color,attention);
-        color=mix(color,focusTone.rgb*(.55+.49*luma),attention*.065);
       }
       float haze=clamp((depth/distanceHint-.65)*.28,0.0,.38);
       vec3 mist=scanMode>.5?vec3(.29,.46,.49):(photoMode>.5?vec3(.42,.51,.55):vec3(.71,.67,.575));

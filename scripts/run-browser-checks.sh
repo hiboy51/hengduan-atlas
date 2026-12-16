@@ -36,6 +36,11 @@ case "$suite" in
   groups-desktop-details) run groups desktop marker; run groups desktop controls ;;
   groups-mobile-slow-return) run groups mobile marker ;;
   morning-relief) run morning-relief ;;
+  relief-focus)
+    node scripts/check-atlas-mask.cjs
+    run relief-focus
+    run geography-index
+    ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion
