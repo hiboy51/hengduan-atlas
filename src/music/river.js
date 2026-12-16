@@ -1,205 +1,179 @@
-// 江源 · original wordless antiphon in E, thirteen eight-second phrases.
-// Each phrase has its own breath. The far bank answers across the rests.
+// 江源 · an open circle of E, G, A, B and D. Voices cross the loop boundary
+// independently, with no downbeat, percussion build or final cadence.
 async function renderRiver(){
-  const rate=24000,frames=104*rate;
-  const ctx=new OfflineAudioContext(2,frames+10*rate,rate);
+  const rate=24000,frames=120*rate;
+  // Allow the last sustained note and its longest reflection to ring out.
+  const ctx=new OfflineAudioContext(2,frames+18*rate,rate);
   let seed=4387;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const pitch=m=>440*2**((m-69)/12);
-  const mix=ctx.createGain();
+  const mix=ctx.createGain(),far=ctx.createGain();
   const cut=ctx.createBiquadFilter();
   cut.type='highpass';
-  cut.frequency.value=32;
-  cut.Q.value=.52;
+  cut.frequency.value=44;
+  cut.Q.value=.55;
   mix.connect(cut).connect(ctx.destination);
+  far.connect(mix);
   function pan(bus,value){
     const node=ctx.createStereoPanner();
     node.pan.value=value;
     node.connect(bus);
     return node;
   }
-  // The gorge has a broad, dark decay, with separate early reflections.
-  const ir=ctx.createBuffer(2,rate*5,rate);
+
+  // A soft diffuse valley, with a little more distance on the answering bank.
+  const ir=ctx.createBuffer(2,rate*3.4,rate);
   for(let ch=0;ch<2;ch++){
     const x=ir.getChannelData(ch);
     let a=0,b=0;
     for(let i=0;i<x.length;i++){
-      a+=.43*(rand()*2-1-a);
-      b+=.04*(a-b);
-      x[i]=(a-b)*Math.min(i/1600,1)*Math.exp(-i/(rate*.85));
+      a+=.34*(rand()*2-1-a);
+      b+=.048*(a-b);
+      x[i]=(a-b)*Math.min(i/1700,1,(x.length-i)/9200)*Math.exp(-i/(rate*.87));
     }
   }
   const room=ctx.createConvolver(),send=ctx.createGain();
   room.buffer=ir;
-  send.gain.value=.65;
-  send.connect(room).connect(cut);
-  mix.connect(send);
-  const canyon=ctx.createGain();
-  canyon.connect(mix);
-  for(const [seconds,amount,side] of [[.405,.21,.67],[.723,.115,-.73],[1.27,.056,.39]]){
+  send.gain.value=.78;
+  mix.connect(send).connect(room).connect(cut);
+  for(const [seconds,amount,side] of [[.37,.19,.68],[.82,.105,-.64],[1.42,.061,.27]]){
     const delay=ctx.createDelay(2),wall=ctx.createBiquadFilter(),g=ctx.createGain();
-    wall.frequency.value=1650;
+    wall.frequency.value=1620;
     delay.delayTime.value=seconds;
     g.gain.value=amount;
-    canyon.connect(delay).connect(wall).connect(g).connect(pan(mix,side));
+    far.connect(delay).connect(wall).connect(g).connect(pan(mix,side));
   }
-
-  const noise=ctx.createBuffer(1,rate*12,rate);
+  const noise=ctx.createBuffer(1,rate*20,rate);
   const air=noise.getChannelData(0);
   for(let i=0;i<air.length;i++)air[i]=2*rand()-1;
-  function rush(t,d,center,amount,attack,side){
+  function breath(t,d,center,amount,attack,side){
     const n=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain();
     n.buffer=noise;
     filter.type='bandpass';
-    filter.Q.value=1.4;
-    filter.frequency.setValueAtTime(center*.65,t);
+    filter.Q.value=1.12;
+    filter.frequency.setValueAtTime(center*.67,t);
     filter.frequency.exponentialRampToValueAtTime(center,t+attack);
-    filter.frequency.exponentialRampToValueAtTime(center*.56,t+d);
+    filter.frequency.exponentialRampToValueAtTime(center*.60,t+d);
     g.gain.setValueAtTime(0,t);
     g.gain.linearRampToValueAtTime(amount,t+attack);
     g.gain.linearRampToValueAtTime(0,t+d);
     n.connect(filter).connect(g).connect(pan(mix,side));
-    n.start(t,rand()*(12-d),d);
+    n.start(t,rand()*(20-d),d);
   }
 
-  // A sustained pedal can bake its vowel into the harmonics. The moving
-  // voice instead uses a glottal source and fixed resonances below.
-  function wave(hz,centres){
-    const harmonics=Math.min(44,Math.floor(10000/hz));
-    const real=new Float32Array(harmonics+1),imag=new Float32Array(harmonics+1);
-    for(let i=1;i<=harmonics;i++){
-      const h=i*hz;
-      let value=centres.length ? .085 : .85/i**.25;
-      for(const [f,w,v] of centres)value+=v*Math.exp(-.5*((h-f)/w)**2);
-      imag[i]=value/i;
-    }
-    imag[1]+=.31;
-    return ctx.createPeriodicWave(real,imag);
+  // Different spectra, attack lengths and pitch drift for each bow and breath.
+  const waves=[
+    [0,1,.61,.33,.16,.14,.08,.07,.047,.039,.02,.015,.01],
+    [0,1,.47,.24,.11,.13,.054,.029,.025,.01],
+    [0,1,.31,.077,.048,.056,.028,.012]
+  ].map(a=>ctx.createPeriodicWave(new Float32Array(a.length),new Float32Array(a)));
+  function swell(t,d,key,level,side,voice,cents,attack){
+    const source=ctx.createOscillator(),g=ctx.createGain(),tone=ctx.createBiquadFilter();
+    source.setPeriodicWave(waves[voice]);
+    source.frequency.value=pitch(key);
+    const hz=[820,1470,1940][voice]*(.9+.22*rand());
+    tone.frequency.setValueAtTime(hz*.5,t);
+    tone.frequency.exponentialRampToValueAtTime(hz,t+d*.45);
+    tone.frequency.exponentialRampToValueAtTime(hz*.6,t+d);
+    source.detune.setValueAtTime(cents-3,t);
+    for(let i=1;i<=6;i++)source.detune.linearRampToValueAtTime(cents+rand()*5-2.5,t+i*d/6);
+    const release=Math.min(.43*d,4.6);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(level*.32,t+attack*.44);
+    g.gain.linearRampToValueAtTime(level,t+attack);
+    g.gain.linearRampToValueAtTime(level*.84,t+d-release);
+    g.gain.linearRampToValueAtTime(level*.28,t+d-release*.4);
+    g.gain.linearRampToValueAtTime(0,t+d);
+    source.connect(tone).connect(g).connect(pan(voice===2?far:mix,side));
+    source.start(t);source.stop(t+d);
   }
-  const vowels=[
-    [[415,105,1.2],[910,125,.9],[2280,210,.74]],
-    [[705,145,1.25],[1110,161,1],[2630,300,.84]],
-    [[325,120,1.3],[805,164,.55],[1780,210,.35]]
+
+  // Staggered bass and inner voices. The next foothold is already audible
+  // when the preceding note recedes, including across 120 → 0.
+  const bass=[
+    [2.8,40],[14.7,38],[24.2,43],[34.9,33],[45.6,40],[55.8,35],
+    [65.3,38],[75.1,33],[86.6,40],[97.1,43],[108.6,38],[116.7,35]
   ];
-  function call(t,notes,gain,side,vowel=1,offset=0,drift=0){
-    const d=notes.at(-1)[0];
-    const start=t+rand()*.044;
-    const hz=pitch(notes[0][1]+offset);
-    const voice=ctx.createOscillator(),mouth=ctx.createBiquadFilter(),g=ctx.createGain();
-    const pedal=notes.length===2;
-    if(!pedal)gain*=.83;
-    voice.setPeriodicWave(wave(hz,pedal ? vowels[vowel] : []));
-    mouth.frequency.setValueAtTime(590,start);
-    mouth.frequency.exponentialRampToValueAtTime(vowel===1?3420:2120,start+.46);
-    mouth.frequency.exponentialRampToValueAtTime(930,start+d+.08);
-    const wobble=ctx.createOscillator(),width=ctx.createGain();
-    wobble.frequency.value=pedal ? .18+.13*rand() : 4.2+.83*rand();
-    width.gain.setValueAtTime(0,start);
-    width.gain.linearRampToValueAtTime(pedal ? 1+rand()*2 : 6+rand()*6,start+.82);
-    wobble.connect(width).connect(voice.detune);
-    voice.detune.value=drift;
-    voice.frequency.setValueAtTime(hz*(pedal ? 1 : .962),start);
-    g.gain.setValueAtTime(0,start);
-    for(let i=0;i<notes.length-1;i++){
-      const [at,key,stress=1]=notes[i],time=start+at;
-      const f=pitch(key+offset);
-      if(i){
-        voice.frequency.exponentialRampToValueAtTime(f,time+.046);
-      }else voice.frequency.exponentialRampToValueAtTime(f,time+.16);
-      const end=start+notes[i+1][0];
-      voice.frequency.linearRampToValueAtTime(f*(.996+.008*rand()),end-.046);
-      g.gain.linearRampToValueAtTime(gain*stress,time+(pedal ? 1.17 : i ? .09 : .32));
-      g.gain.linearRampToValueAtTime(gain*stress*(i===notes.length-2 ? .43 : .71),end-(pedal ? .68 : .08));
-    }
-    g.gain.linearRampToValueAtTime(0,start+d+.23);
-    let source=voice;
-    if(!pedal){
-      for(const [f,w,weight] of vowels[vowel]){
-        const resonance=ctx.createBiquadFilter();
-        resonance.type='peaking';
-        resonance.frequency.value=f;
-        resonance.Q.value=f/(2*w);
-        resonance.gain.value=weight*6.2;
-        source=source.connect(resonance);
-      }
-    }
-    source.connect(mouth).connect(g).connect(pan(canyon,side));
-    wobble.start(start);voice.start(start);
-    wobble.stop(start+d+.24);voice.stop(start+d+.24);
-    if(!offset&&!pedal)rush(start,.68,1850,gain*.16,.16,side);
+  for(const [i,[t,key]] of bass.entries()){
+    const next=bass[i+1]?.[0]??120+bass[0][0],d=next-t+5.5;
+    // Let the air show between bows, away from a common bar line.
+    const space=i===2||i===5||i===8;
+    swell(t,d-(space?2.2:0),key,space ? .064 : .099,-.06,0,0,space?5.6:4.2);
+    if(!space)swell(t+1.2,d-.4,key+12,.037,.32,1,3,3.6);
   }
-  // Stopped silk strings, and a skin struck well below the melody.
-  function strike(t,key,gain,side,drum=false){
-    const bus=pan(drum ? mix : canyon,side);
-    const modes=drum ? [[1,1,2.9],[1.56,.47,1.6],[2.12,.31,1.25]]
-      : [[1,1,3.6],[2.004,.57,2.5],[3.015,.19,1.3],[5.04,.15,.7]];
-    for(const [ratio,weight,duration] of modes){
-      const osc=ctx.createOscillator(),g=ctx.createGain();
-      const hz=pitch(key)*ratio;
-      osc.frequency.setValueAtTime(hz*(drum ? 1.41 : 1.013),t);
-      osc.frequency.exponentialRampToValueAtTime(hz,t+.098);
-      g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(gain*weight,t+(drum ? .042 : .015));
-      g.gain.exponentialRampToValueAtTime(.00002,t+duration);
-      osc.connect(g).connect(bus);
-      osc.start(t);osc.stop(t+duration);
-    }
-    rush(t,drum ? .62 : .11,drum ? 240 : 1770,gain*.58,.022,side);
+  const chords=[
+    [0,47,55,64],[11,52,59,69],[21.5,50,57,64],[32,50,59,67],
+    [41.2,52,57,62],[50.9,47,55,64],[61.3,50,57,64],[70.8,50,59,69],
+    [81.4,52,57,64],[91.2,47,55,62],[101.7,50,59,64],[111.9,52,57,62]
+  ];
+  for(const [t,low,mid,high] of chords){
+    const open=t===21.5||t===50.9||t===81.4;
+    swell(t,open?10.5:15.8,low,open ? .044 : .055,-.41,1,-4,4.8);
+    if(!open)swell(t+1.05,15.6,low,.035,.46,1,4,5.4);
+    swell(t+3.5,open?11.3:14.1,mid,.041,.26,1,-2,4.2);
+    swell(t+5.2,12.6,high,open ? .016 : .024,-.27,2,3,4.6);
+    breath(t,15,470,.056,6+rand()*4,-.61);
+    breath(t+3,13,1650,.011,6.6,.63);
   }
-  // The riverbed moves in long, overlapping spans, rarely on the call's beat.
-  for(const [t,d,root,level] of [
-    [0,10.4,28,.17],[9.2,6.8,38,.106],[15.1,8.3,33,.135],[22,10,28,.18],
-    [31.4,8.8,31,.13],[39,9,38,.11],[47.3,8.8,33,.14],[55,9.2,28,.18],
-    [63,7.7,36,.158],[69.9,6.2,31,.183],[75.1,5.6,38,.167],
-    [79.7,9.6,33,.16],[88.1,9.8,28,.155],[96.9,9.1,35,.103]
+  // Short phrases on opposite slopes. Air starts a little before the note.
+  for(const [t,key,d,side] of [
+    [4.1,64,4.8,-.31],[7.4,71,4.6,-.24],[13.8,69,4.9,.43],[17.5,62,4.4,.37],
+    [25.1,67,5.8,.25],[29.6,64,4.5,.21],[36.6,59,4.9,-.47],[39.7,62,5.3,-.42],
+    [47.6,69,5.9,-.15],[51.5,67,4.7,-.3],[57.9,64,5.6,.43],[62.4,59,4.2,.3],
+    [69.3,62,4.5,.21],[72.4,69,5.8,.28],[80,64,5.9,-.3],[84.7,67,4.4,-.38],
+    [92.1,59,4.9,.49],[95.4,64,6.1,.31],[103.3,71,4.7,-.29],[107.1,69,4.3,-.33],
+    [113.2,62,5.3,.21],[117.1,59,5.8,.31]
   ]){
-    call(t,[[0,root],[d]],level,0,2);
-    call(t+.48,[[0,root+19],[d-.28]],level*.41,-.36,2,0,-4);
-    call(t+.75,[[0,root+12],[d-.1]],level*.52,.31,0,0,5);
-    rush(t,d,390,level*.42,d*.56,-.74);
-    rush(t+.46,d,1150,level*.14,d*.71,.72);
+    const level=key>67 ? .045 : .059;
+    breath(t-.23,d*.8,2100,.012,.82,side);
+    swell(t,d,key,level,side,2,-3,1.17);
+    swell(t+.21,d-.12,key,level*.39,-side,1,5,1.49);
   }
-  // First ridge, a solo call and a far response.
-  const ridge=[[0,64],[1.08,71,1.1],[2.86,69,.83],[3.45,67,.67],[4.8,64,.78],[6.4]];
-  call(.34,ridge,.109,-.24);
-  call(7.63,[[0,55],[1.43,59],[2.1,62,.81],[3.7,59,.69],[5.9]],.084,.54,0);
-  call(15.7,[[0,57],[.87,64],[3.1,62,.82],[4.32,59,.7],[6.61]],.104,-.27);
-  call(23.46,[[0,59],[.62,62],[2.6,57],[3.53,52,.8],[6.7]],.093,.45,2);
-  // A close view of the water. Sparse ripples gather into a moving pulse.
-  const stream=[
-    [0,47],[3.3,59],[4,64],[6.49,71],[7.35,67],[11.9,50],[13.54,57],[14.13,62],[15,64],
-    [21,45],[21.63,52],[23.1,59],[27.54,55],[28.41,52],[30,47],
-    [32,43],[33.42,50],[34,59],[35.62,67],[36,64],[37.5,62],[38.33,59],
-    [40,50],[40.73,57],[41.44,62],[43,69],[43.63,64],[45,57],[46.1,62],
-    [47,45],[47.74,52],[48.5,59],[49.25,64],[50,69],[51.53,64],[52,59],[53.33,57],[54,52],
-    [56,47],[56.72,52],[57.51,59],[58.36,64],[59,67],[60,71],[61.4,64],[62.43,59],
-    [63.55,48],[64.28,55],[65,59],[66.43,64],[67.2,67],[68.53,64],[69.17,59],
-    [71,50],[72.45,55],[73.9,62],[75.55,57],[76.24,62],[76.95,69],[78.2,64],[79,62],
-    [81.2,52],[82.62,59],[84.12,64],[86.5,69],[88,64],[89.5,59],
-    [92.5,47],[94,52],[94.95,59],[96.63,64],[99,59],[100.45,52]
-  ];
-  for(const [t,key] of stream)strike(t+.043*rand(),key,(key>60 ? .04 : .064)*(.82+rand()*.35),.94*rand()-.47);
-  call(35,[[0,52],[2.3,55],[3.1,59],[6.47]],.055,.39,2);
-  call(46.2,[[0,57],[2.3,59],[4.25,64],[7.1]],.068,-.25,0);
-  for(const t of [21.3,30.8,46.8,52.45,55,58.13,60,62.47,63,66,68,69.55,71,74,75.13,78,79.74,83,87.9]){
-    strike(t,30,t<50 ? .074 : t%1===0 ? .117 : .154,0,true);
-  }
-  // Over the pass. The same call returns in contrary motion over a low choir.
-  function choir(t,notes){
-    call(t,notes,.103,-.1);
-    call(t+.11,notes,.037,.54,0,0,-7);
-    call(t+.18,notes,.073,-.52,2,-12,6);
-  }
-  choir(55.83,ridge);
-  call(60.27,[[0,52],[1.4,55],[2.61,59],[4.41,60],[7.8]],.08,.37,0);
-  choir(64.21,[[0,67],[1.21,71],[2.24,74],[4.77,71,.87],[6.1]]);
-  call(68.28,[[0,55],[2.04,62],[4.3,59],[7.1]],.076,.43,2);
-  choir(71.32,[[0,71],[.95,74],[2.78,76,.72],[5.26,74,.88],[6.95,69,.79],[8.1]]);
-  call(77.42,[[0,57],[1.38,62],[3,64],[6.45]],.085,.4,1);
-  choir(80.38,[[0,69],[1.75,67],[3.32,64,.82],[6.9]]);
-  call(89.55,[[0,59],[1.3,57,.89],[2.31,52,.71],[6.2]],.072,.21,2);
 
-  // Fold the gorge's decay into the next downbeat before matching levels.
+  // Damped silk strings and their sympathetic harmonics. The gaps in one
+  // strand make room for a response elsewhere, without a repeating pulse.
+  function silk(t,key,side,weight){
+    const bus=pan(far,side);
+    for(const [ratio,level,d] of [[1,1,5.4],[2.002,.47,3.5],[3.009,.21,2.8],[5.014,.082,1.7]]){
+      const osc=ctx.createOscillator(),env=ctx.createGain();
+      const hz=pitch(key)*ratio,peak=.061*level*weight;
+      osc.frequency.setValueAtTime(hz*1.005,t);
+      osc.frequency.exponentialRampToValueAtTime(hz,t+.15);
+      env.gain.setValueAtTime(0,t);
+      env.gain.linearRampToValueAtTime(peak,t+.029);
+      env.gain.exponentialRampToValueAtTime(peak*.31,t+d*.17);
+      env.gain.exponentialRampToValueAtTime(.000001,t+d);
+      osc.connect(env).connect(bus);
+      osc.start(t);osc.stop(t+d);
+    }
+    breath(t,.19,1480,.021*weight,.04,side);
+  }
+  for(const [t,side,notes] of [
+    [1.2,.36,[52,59,64]],[10.7,-.47,[71,67]],[16.25,.21,[50,57,62,69]],
+    [22.4,-.28,[55,64,71]],[27.85,.44,[71,62,59]],[33.7,-.34,[52,57]],
+    [40.5,.29,[57,64,69]],[46.3,-.38,[52,59,67]],[54.4,.36,[74,71,62]],
+    [60.6,-.32,[47,59,64]],[67.5,.43,[50,57,62]],[74.6,-.43,[69,64]],
+    [79.15,.17,[57,64,71]],[86.4,-.25,[52,59]],[90.9,.42,[67,71,62]],
+    [97,-.49,[55,62,64]],[104.3,.31,[59,62]],[110.7,-.3,[50,57,64]],[117,.35,[59,52]]
+  ]){
+    let at=t;
+    for(const key of notes){
+      silk(at,key,side,(key>62 ? .78 : 1)*(.82+rand()*.31));
+      at+=.65+rand()*1.63;
+    }
+  }
+  // A few thin upper partials pass overhead while the bass rests.
+  for(const [t,key,side] of [[18.8,76,-.49],[27.2,74,.56],[48.1,71,.38],
+    [58.6,76,-.41],[83.8,74,-.43],[88.9,71,.45],[101.3,79,.24]]){
+    swell(t,6.7,key,.013,side,2,-2,2.4);
+    swell(t+.34,5.3,key,.008,-side,2,6,1.72);
+  }
+  // Light, irregular replies to the lower plucks. No common accent with the bows.
+  for(const [at,key,side] of [[8.85,76,.57],[30.21,79,-.39],[42.87,76,-.41],
+    [59.7,71,.38],[70.88,74,-.43],[89.46,76,.56],[108.41,79,-.36]]){
+    silk(at,key,side,.32);
+    silk(at+.38,key===71?64:key-5,-side,.18);
+  }
   const raw=await ctx.startRendering(),loop=ctx.createBuffer(2,frames,rate);
   let energy=0;
   for(let ch=0;ch<2;ch++){

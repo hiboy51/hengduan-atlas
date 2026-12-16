@@ -21,6 +21,11 @@ async function check(browser,width,url){
       constructor(...args){super(...args);probe.ctx=this}
       createBufferSource(){
         const node=super.createBufferSource();
+        const start=node.start.bind(node);
+        node.start=(when,offset,...args)=>{
+          node.offset=offset;
+          start(when,offset,...args);
+        };
         node.onended=()=>node.ended=true;
         probe.players.push(node);
         return node;
@@ -94,19 +99,32 @@ async function check(browser,width,url){
     await page.waitForFunction(()=>probe.players[0]?.loop&&probe.ctx.state==='running');
     const stats=await page.evaluate(()=>{
       const buffer=probe.players[0].buffer;
-      const x=buffer.getChannelData(0);
-      let peak=0,sum=0;
-      for(const v of x){peak=Math.max(peak,Math.abs(v));sum+=v*v}
-      const sections=[];
-      for(let i=0;i<x.length;i+=12*buffer.sampleRate){
-        let power=0;
-        for(const v of x.subarray(i,i+12*buffer.sampleRate))power+=v*v;
-        sections.push(Math.sqrt(power/(12*buffer.sampleRate)));
+      const rate=buffer.sampleRate;
+      let peak=0,join=0;
+      const seconds=new Float64Array(buffer.duration);
+      for(let channel=0;channel<buffer.numberOfChannels;channel++){
+        const x=buffer.getChannelData(channel);
+        join=Math.max(join,Math.abs(x[0]-x.at(-1)));
+        for(let i=0;i<x.length;i++){
+          peak=Math.max(peak,Math.abs(x[i]));
+          seconds[Math.floor(i/rate)]+=x[i]*x[i]/(rate*buffer.numberOfChannels);
+        }
       }
-      return {sections,seconds:buffer.duration,peak,rms:Math.sqrt(sum/x.length),join:Math.abs(x[0]-x.at(-1))};
+      // No chapter should be a compulsory climax. Slide the listening
+      // window around the whole circle, including across the seam.
+      const power=(start,length)=>{
+        let total=0;
+        for(let i=0;i<length;i++)total+=seconds[(start+i)%seconds.length];
+        return total/length;
+      };
+      const levels=seconds.map((_,i)=>10*Math.log10(power(i,12)));
+      const spread=Math.max(...levels)-Math.min(...levels);
+      const seamDb=10*Math.log10(power(0,4)/power(seconds.length-4,4));
+      return {seconds:buffer.duration,channels:buffer.numberOfChannels,peak,join,
+        rms:Math.sqrt(power(0,seconds.length)),spread,seamDb};
     });
-    assert.ok(stats.seconds===104&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
-    assert.ok(stats.sections[6]>stats.sections[3]*1.3&&stats.sections[6]>stats.sections[8]*1.5,JSON.stringify(stats));
+    assert.ok(stats.seconds===120&&stats.channels===2&&stats.peak<1&&stats.rms>.005&&stats.join<.02,JSON.stringify(stats));
+    assert.ok(stats.spread<5&&stats.spread>1&&Math.abs(stats.seamDb)<2,JSON.stringify(stats));
     await page.screenshot({path:'dist/sound-'+width+'.jpg',quality:80});
     if(process.env.ATLAS_AUDIO_EXPORT&&mobile){
       const pcm=await page.evaluate(()=>{
@@ -257,6 +275,10 @@ async function check(browser,width,url){
     await music();
     await close();
     await page.waitForFunction(()=>probe.players.length===3&&probe.ctx.state==='running');
+    assert.ok(await page.evaluate(()=>{
+      const [a,b,c]=probe.players;
+      return a.offset===0&&b.offset>0&&c.offset!==b.offset&&a.buffer===b.buffer&&b.buffer===c.buffer;
+    }),'a muted visit should resume its existing score');
     await mute();
     assert.deepEqual(errors,[]);
     console.log(width,stats);

@@ -4,13 +4,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 
-async function checkMix(page,dir){
-  const {clips,rows,peak,recovery,solo,defaultGainDb}=await page.evaluate(async()=>{
+async function checkMix(page,dir,reference=false){
+  const result=await page.evaluate(async reference=>{
     const rate=24000;
-    const score=await renderRiver();
+    const score=window.reviewScore||await renderRiver();
     const order=Object.keys(cueMix);
     const defaultGainDb=20*Math.log10(.32);
-    const clips={},rows=[];
+    let clip;
+    const rows=[];
     let peak=0,recovery=0,solo=0;
     const db=(a,b)=>10*Math.log10(a/b);
     function energy(a,b,start,n){
@@ -85,11 +86,11 @@ async function checkMix(page,dir){
         if(energy(stems[2],stems[3],rate*7,rate)>0)throw Error('Cue played after mute');
         return;
       }
-      if(offset===65&&shift===0){
+      if(offset===65&&shift===0&&!louder){
         const bytes=new Uint8Array(pcm.buffer);
         let encoded='';
         for(let i=0;i<bytes.length;i+=24576)encoded+=btoa(String.fromCharCode(...bytes.subarray(i,i+24576)));
-        clips[louder?'before':'after']=encoded;
+        clip=encoded;
       }
       return Object.fromEntries(events.map(({kind,frame})=>[kind,difference(stems,frame)]));
     }
@@ -97,29 +98,54 @@ async function checkMix(page,dir){
       const sorted=values.sort((a,b)=>a-b);
       return +sorted[Math.floor(sorted.length/2)].toFixed(1);
     };
-    for(const start of [0,32,65]){
-      const before=[],after=[];
+    if(reference){
+      await render(65,0,false);
+      return {clip};
+    }
+    for(const start of [0,32,56,65,88,106]){
+      const high=[],normal=[];
       for(let i=0;i<order.length;i++){
-        before.push(await render(start,i,true));
-        after.push(await render(start,i,false));
+        high.push(await render(start,i,true));
+        normal.push(await render(start,i,false));
       }
-      for(const cue of order)rows.push({start,cue,before:median(before.map(r=>r[cue])),after:median(after.map(r=>r[cue]))});
+      for(const cue of order)rows.push({start,cue,high:median(high.map(r=>r[cue])),normal:median(normal.map(r=>r[cue]))});
     }
     await render(65,0,false,true);
-    return {clips,rows,peak,recovery,solo,defaultGainDb};
-  });
+    // A short burst should lighten, never lose feedback, then regain the
+    // original weight. Test the cues in isolation so the score cannot mask a miss.
+    const ctx=new OfflineAudioContext(2,rate*5,rate),mix=createAtlasMix(ctx);
+    mix.setCues(true);
+    const times=[.1,.28,.46,.64,.82,1,1.18,1.36,4.5];
+    const marks=times.map(t=>ctx.suspend(t)),frames=[];
+    const output=ctx.startRendering();
+    for(const mark of marks){
+      await mark;
+      frames.push(Math.round(ctx.currentTime*rate));
+      mix.play('tap');
+      await ctx.resume();
+    }
+    const b=await output;
+    const powers=frames.map(frame=>energy(b.getChannelData(0),b.getChannelData(1),frame,rate*.12));
+    const taps=powers.map(p=>db(p,powers[0]));
+    return {clip,rows,peak,recovery,solo,defaultGainDb,taps};
+  },reference);
+  const name=reference?'before':'after';
+  const target=dir+'/'+name+'.wav';
+  execFileSync('ffmpeg',['-loglevel','error','-y','-f','s16le','-ar','24000','-ac','2','-i','pipe:0',
+    '-af','afade=t=in:d=0.04,afade=t=out:st=13.85:d=0.15','-f','wav',target+'.tmp'],{input:Buffer.from(result.clip,'base64')});
+  fs.renameSync(target+'.tmp',target);
+  if(reference)return;
+  const {rows,peak,recovery,solo,defaultGainDb}=result;
   console.table(rows);
-  console.log({peak,recovery,solo});
+  const {taps}=result;
+  console.log({peak,recovery,solo,taps});
+  assert.ok(taps.every(v=>Number.isFinite(v)&&v>-10)&&taps.at(-2)<-2&&Math.abs(taps.at(-1))<.25,
+    'rapid feedback should soften and recover '+taps);
   assert.ok(Math.abs(solo-defaultGainDb)<.1,'disabling cues should preserve the chosen music level');
   assert.ok(peak<.95&&Math.abs(recovery-defaultGainDb)<.1,'clipping or failure to recover after repeated clicks');
   for(const row of rows){
-    assert.ok(row.after>=row.before-1&&row.after<13,JSON.stringify(row));
-    if(row.start===65)assert.ok(row.after>=-3,JSON.stringify(row));
-  }
-  for(const [name,clip] of Object.entries(clips)){
-    execFileSync('ffmpeg',['-loglevel','error','-y','-f','s16le','-ar','24000','-ac','2','-i','pipe:0',
-      '-af','afade=t=in:d=0.04,afade=t=out:st=13.85:d=0.15','-f','wav',dir+'/'+name+'.tmp'],{input:Buffer.from(clip,'base64')});
-    fs.renameSync(dir+'/'+name+'.tmp',dir+'/'+name+'.wav');
+    assert.ok(row.normal>=row.high-1&&row.normal<6,JSON.stringify(row));
+    assert.ok(row.normal>=-3,JSON.stringify(row));
   }
 }
 module.exports=checkMix;

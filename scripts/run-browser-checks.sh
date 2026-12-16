@@ -42,6 +42,7 @@ case "$suite" in
     run geography-index
     ;;
   national-view) run national-view ;;
+  sound) run sound ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion
