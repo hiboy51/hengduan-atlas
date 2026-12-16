@@ -125,6 +125,11 @@ def include_preview(page, destination=None):
            "data:image/webp;base64," + b64encode(shade).decode("ascii"))
     page = page.replace("__ATLAS_SHADE__", url)
 
+    national = (PROJECT / "data/terrain/national-view.bin").read_bytes()
+    source = (asset(destination, "national-view", "bin", national) if destination else
+              "data:application/octet-stream;base64," + b64encode(national).decode("ascii"))
+    page = page.replace("__ATLAS_NATIONAL__", source)
+
     marker = "<!-- @web-atlas-preview -->"
     if marker not in page:
         raise ValueError("Cannot locate the atlas startup preview")

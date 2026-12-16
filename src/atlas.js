@@ -2094,7 +2094,7 @@ function renderReferencePreview(){
   }
   function advanceOrbit(now){
     const view=rendererCache.get(canvas);
-    if(!view) return false;
+    if(!view||nationalView.active()) return false;
     const orbit=view.orbit;
     const damping=orbit.dampingFactor;
     const elapsed=view.controlTime?now-view.controlTime:1000/60;
@@ -2153,8 +2153,11 @@ function renderReferencePreview(){
     locatorAction.textContent=regional?'飞回卫星近景':'查看全局位置';
     placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+(point?point.label:places[place][0]));
   }
+  /* @include src/map/national-view.js */
   function finishAtlasStartup(){
-    if(!root.hasAttribute('data-atlas-loading')) return;
+    if(!root.hasAttribute('data-atlas-loading')||nationalView.waiting()) return;
+    // Keep the cover until the first national frame actually reaches the canvas.
+    if(nationalView.opening())return;
     for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
     delete window.atlasOpeningState;
@@ -2162,7 +2165,7 @@ function renderReferencePreview(){
   }
   let mapStartupMeasured=false;
   function markMapStartup(){
-    if(mapStartupMeasured||!canvas.dataset.mode) return;
+    if(mapStartupMeasured||!canvas.dataset.mode||root.hasAttribute('data-atlas-loading')||nationalView.locked()) return;
     mapStartupMeasured=true;
     if(canvas.dataset.mode==='webgl') performance.mark('atlas-map-interactive');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -2202,6 +2205,7 @@ function renderReferencePreview(){
         frame=undefined;
         return;
       }
+      nationalView.advance(now);
       const flying=Boolean(flight);
       const moveCamera=flying||nextPose;
       let controlsMoved=false;
@@ -2235,6 +2239,7 @@ function renderReferencePreview(){
       frame=undefined;
       const view=rendererCache.get(canvas);
       if(flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
+      if(nationalView.locked()) queueRender();
       if(flying&&!flight) saveNavigationSnapshot();
       else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });
@@ -2251,6 +2256,7 @@ function renderReferencePreview(){
   /* @include src/journal.js */
   /* @include src/explore.js */
   initializeAtlasNavigation();
+  nationalView.init();
   /* @include src/sheet.js */
   if(mapView.hidden) finishAtlasStartup();
   queueRender();

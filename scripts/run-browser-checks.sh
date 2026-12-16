@@ -35,6 +35,7 @@ case "$suite" in
   # Give the two animated cold starts their own fresh browser and timing.
   groups-desktop-details) run groups desktop marker; run groups desktop controls ;;
   groups-mobile-slow-return) run groups mobile marker ;;
+  national-view) run national-view ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion
