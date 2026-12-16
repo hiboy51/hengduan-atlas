@@ -37,6 +37,9 @@ function displayJournal(){
   syncJournalSize();
 }
 function placeArticle(id){
+  if(['siguniang','siguniang-da','siguniang-er','siguniang-san','maobiliang','siguniang-changping'].includes(id))return ['ranges','siguniang-ridge'];
+  if(['muge','qisehai'].includes(id))return ['wetlands','muge-lakes'];
+  if(['luorong','chonggu'].includes(id))return ['life','yading-meadows'];
   if(['zimei-pass','yaha-pass','gongga'].includes(id))return ['climate','how-to-read-snowline'];
   if(id==='hailuo')return ['ice','hailuogou-monitoring'];
   if(['huanglong','huanglong-five-color','zhengyan-pools','jiuzhai-shuzheng','jiuzhai-five-color'].includes(id))return ['wetlands','lakes-and-pools'];

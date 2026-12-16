@@ -10,6 +10,7 @@ exploreDialog.innerHTML=`
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
+    <nav class="explore-trails" aria-label="川西主题"></nav>
     <div class="explore-types" aria-label="地标分类" role="group"></div>
     <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
     <div class="explore-results"></div>
@@ -81,7 +82,7 @@ const exploreEntries=Object.entries(places).map(([id,[name]])=>{
   return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:role||region||area};
 });
 for(const {id,member,group,terms} of groupDirectoryMembers){
-  exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:[member.kind,...(member.categories||[])],note:group.title});
+  exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:memberCategories(member),note:group.title});
 }
 for(const {id,group,terms} of groupDirectoryEntries){
   exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:'地标组'});
@@ -145,17 +146,21 @@ function renderExplore(){
   // Prefer contiguous spellings (including spaced pinyin). Otherwise allow
   // separate location and feature terms, such as “九寨沟 湖泊”.
   const words=exploreInput.value.trim().split(/\s+/).map(atlasSearchText).filter(Boolean);
+  const trail=findTrail(query);
   const hits=[];
   let otherHits=0;
   for(const entry of exploreEntries){
-    let rank=query?atlasSearchRank(entry.name,entry.terms,query):0;
+    const stop=trail?.stops?.get(entry.member?.id||entry.id);
+    if(trail&&(entry.group||!stop)) continue;
+    let rank=stop?stop.index:query?atlasSearchRank(entry.name,entry.terms,query):0;
+    if(entry.id==='seda-town'&&atlasTermRank('色达',query)===0) rank=0;
     if(!Number.isFinite(rank)&&words.length>1){
       const terms=[...entry.terms,...entry.kinds.map(kind=>exploreLabels[kind])];
       if(words.every(word=>Number.isFinite(atlasSearchRank(entry.name,terms,word))))rank=6;
     }
     if(!Number.isFinite(rank))continue;
     if(exploreKind!=='all'&&!entry.kinds.includes(exploreKind)){otherHits++;continue;}
-    hits.push({entry,rank});
+    hits.push({entry,rank,stop});
   }
   if(query) hits.sort((a,b)=>a.rank-b.rank);
   status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
@@ -168,7 +173,7 @@ function renderExplore(){
       exploreList.append(retry);
     }else exploreList.textContent='试试地名、别名或拼音首字母。';
   }
-  for(const {entry} of hits){
+  for(const {entry,stop} of hits){
     const row=document.createElement('button');
     if(resultKey(entry)===selectedResult) row.setAttribute('aria-current','true');
     row.type='button';
@@ -183,11 +188,25 @@ function renderExplore(){
       name.append(region,entry.name.slice(split+3));
     }else name.textContent=entry.name;
     const kind=exploreKind==='all'?entry.kinds[0]:exploreKind;
-    caption.textContent=kind==='cluster'?entry.group.members.length+' 处地标':[exploreLabels[kind],entry.note].filter(Boolean).join(' · ');
+    caption.textContent=kind==='cluster'?entry.group.members.length+' 处地标':[stop?.caption||exploreLabels[kind],stop?.caption?.startsWith('望')?exploreLabels[kind]:entry.note].filter(Boolean).join(' · ');
     row.append(name,caption);
     row.addEventListener('click',()=>visitExplore(entry));
     exploreList.append(row);
   }
+}
+for(const {title} of travelTrails){
+  const button=document.createElement('button');
+  button.type='button';
+  button.dataset.trail=title;
+  button.textContent=title;
+  button.addEventListener('click',()=>{
+    exploreInput.value=title;
+    exploreKind='all';
+    renderExplore();
+    exploreReset.focus({preventScroll:true});
+    scheduleNavigationSnapshot();
+  });
+  exploreDialog.querySelector('.explore-trails').append(button);
 }
 for(const [kind,label] of Object.entries(exploreLabels)){
   const button=document.createElement('button');

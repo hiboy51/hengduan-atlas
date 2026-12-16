@@ -231,7 +231,18 @@ def check_data():
         assert all(label and name in places for label, name in group.get("itinerary", []))
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"
-    assert {key.removesuffix("-view") for key in photos} <= places | group_points.keys()
+    # A plate specific to an article must carry that article's ID and be used in its fieldPhotos.
+    columns = (PROJECT / "content/column-library.js").read_text(encoding="utf-8")
+    article_photos = set()
+    for article in re.split(r"\bid\s*:\s*", columns)[1:]:
+        article_id = re.match(r"""['"]([a-z0-9-]+)['"]""", article).group(1)
+        for plates in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
+            keys = set(re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            assert keys <= photos.keys(), f"Missing field photograph in {article_id}: {keys - photos.keys()}"
+            if article_id in keys:
+                article_photos.add(article_id)
+    unknown = {key.removesuffix("-view") for key in photos.keys() - article_photos} - places - group_points.keys()
+    assert not unknown, f"Unknown photograph IDs: {unknown}"
     assert photos.keys() == {file.stem for file in photo_dir.glob("*.webp")}
     for id, photo in photos.items():
         assert all(photo[key] for key in ("author", "title", "caption", "alt", "license", "licenseUrl", "url")), id

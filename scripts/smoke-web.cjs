@@ -342,7 +342,7 @@ async function checkObservationCoverage(browser) {
     'yunrao-yala':'雅拉雪山','balang-shengdu':'雅拉雪山','yaha-pass':'贡嘎主峰','zimei-pass':'贡嘎主峰',
     'feilai':'卡瓦格博','maobiliang':'幺妹峰','nuorilang-lookout':'诺日朗瀑布','bing':'怒江第一湾',
     'yangtze-first-bend':'金沙江大弯','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
-    'zheduo-lookout':'北侧山肩','lijiang-black-dragon':'玉龙雪山'
+    'zheduo-lookout':'西侧坡面','lijiang-black-dragon':'玉龙雪山'
   };
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
     const mobile=viewport.width<760;

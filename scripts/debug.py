@@ -29,18 +29,20 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--build-only", action="store_true", help="Update a running preview")
     mode.add_argument("--check", nargs="+", metavar="SUITE", help="Run browser checks on a temporary preview, then close it")
+    parser.add_argument('--destination', type=Path, default=PREVIEW, help='Directory for the local web build')
     parser.add_argument("--port", type=int, help="Preview port (default 8890, automatic for --check)")
     args = parser.parse_args()
+    preview = args.destination.resolve()
     for command in [
         ["scripts/build.py"],
         ["scripts/check.py"],
-        ["scripts/build.py", "--streaming", "--output", "dist/debug/index.html"],
-        ["scripts/check.py", "--web", "dist/debug/index.html"],
+        ["scripts/build.py", "--streaming", "--output", str(preview / "index.html")],
+        ["scripts/check.py", "--web", str(preview / "index.html")],
     ]:
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)
     if args.build_only:
         return
-    handler = partial(PreviewHandler, directory=str(PREVIEW))
+    handler = partial(PreviewHandler, directory=str(preview))
     port = args.port if args.port is not None else (0 if args.check else 8890)
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         base = f"http://127.0.0.1:{server.server_port}/"

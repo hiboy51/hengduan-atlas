@@ -39,10 +39,21 @@
     "url": "https://commons.wikimedia.org/wiki/File:1_baishuitai_2018_aerial_pano_2018.jpg",
     "width": 900
   },
+  "balang-pass": {
+    "alt": "巴朗山垭口的旧公路、碎石坡和指向四姑娘山的路牌",
+    "author": "Leeshan Chung",
+    "caption": "2013 年 7 月的巴朗山垭口。过了小金县的界牌，公路沿着碎石坡拐向右侧",
+    "height": 506,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "巴郎山垭口 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%B7%B4%E9%83%8E%E5%B1%B1%E5%9E%AD%E5%8F%A3_-_panoramio.jpg",
+    "width": 900
+  },
   "barkam": {
     "alt": "两山间的马尔康，一排临河楼房沿着河弯延伸。",
     "author": "Philippe Semanaz",
-    "caption": "马尔康城区。沿河的楼房在山脚下拐了个弯。2006 年 10 月。",
+    "caption": "马尔康城区。沿河的楼房在山脚下拐了个弯。2006 年 10 月",
     "height": 513,
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
@@ -107,9 +118,9 @@
     "width": 900
   },
   "chonggu": {
-    "alt": "亚丁 · 冲古草甸",
+    "alt": "冲古草甸，溪水弯过谷底，远处是林坡和山壁",
     "author": "liuzusai刘祖赛",
-    "caption": "亚丁 · 冲古草甸实拍",
+    "caption": "冲古草甸上，细细的水道在平坦的谷底绕了几个弯",
     "height": 598,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -118,9 +129,9 @@
     "width": 900
   },
   "chonggu-temple": {
-    "alt": "冲古寺",
+    "alt": "冲古寺的金色屋檐和后方雪峰",
     "author": "marroyo12",
-    "caption": "冲古寺实拍",
+    "caption": "冲古寺的屋檐露出树梢，背后是陡直的雪壁",
     "height": 760,
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -164,7 +175,7 @@
   "daofu": {
     "alt": "俯瞰冬日的道孚县城，河谷右侧一排山脊的阴影落向谷底。",
     "author": "Johannes Geiger",
-    "caption": "俯瞰道孚县城，成排的山脊伸向鲜水河，房屋沿山脚排开。2011 年 1 月。",
+    "caption": "俯瞰道孚县城，成排的山脊伸向鲜水河，房屋沿山脚排开。2011 年 1 月",
     "height": 675,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -184,9 +195,9 @@
     "width": 900
   },
   "diexi": {
-    "alt": "叠溪海子",
+    "alt": "叠溪海子，水面夹在两侧陡坡之间",
     "author": "Memes",
-    "caption": "叠溪海子实拍",
+    "caption": "叠溪海子两岸陡峭，山坡的阴影一直落到水边",
     "height": 675,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -250,9 +261,9 @@
     "width": 900
   },
   "garze-monastery": {
-    "alt": "甘孜寺",
+    "alt": "甘孜寺红色廊柱、彩绘门窗和重檐屋顶",
     "author": "Colegota",
-    "caption": "甘孜寺实拍",
+    "caption": "甘孜寺的正面，成排的彩窗一直延伸到高起的重檐下",
     "height": 675,
     "license": "CC BY-SA 2.5 es",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/es/deed.en",
@@ -272,16 +283,16 @@
     "width": 900
   },
   "genie": {
-    "alt": "格聂峰的白色峰顶和石脊立在绿色山坡后方",
+    "alt": "格聂峰顶没入云中，陡壁上岩石与积雪相间",
     "author": "Zhangzhugang",
-    "caption": "从喇嘛垭乡北部垭口望格聂峰",
+    "caption": "从喇嘛垭乡北部垭口望格聂峰，云层遮住峰顶，下方的积雪沿岩壁直落",
     "crop": [
-      1585,
-      830,
-      1780,
-      1140
+      1640,
+      735,
+      1250,
+      790
     ],
-    "height": 576,
+    "height": 569,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "title": "Mount Genyen 2014.09.16 10-27-17.jpg",
@@ -372,9 +383,9 @@
     "width": 900
   },
   "jiajin-pass": {
-    "alt": "夹金山垭口",
+    "alt": "雾中夹金山垭口的公路与路牌",
     "author": "Leeshan Chung",
-    "caption": "夹金山垭口实拍",
+    "caption": "夹金山垭口，路牌立在雾中的碎石坡旁",
     "height": 506,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -383,9 +394,9 @@
     "width": 900
   },
   "jiaju": {
-    "alt": "甲居藏寨",
+    "alt": "甲居藏寨分布在高低不同的坡地上",
     "author": "爵士鼓手",
-    "caption": "甲居藏寨实拍",
+    "caption": "甲居藏寨的白墙散落在山坡上，房子之间隔着林地",
     "height": 598,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -394,9 +405,9 @@
     "width": 900
   },
   "jianziwan-pass": {
-    "alt": "剪子弯山垭口",
+    "alt": "剪子弯山垭口的公路和坡顶路牌",
     "author": "rheins",
-    "caption": "剪子弯山垭口实拍",
+    "caption": "剪子弯山垭口，公路在低缓的山脊上转弯",
     "height": 675,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -405,9 +416,9 @@
     "width": 900
   },
   "jiazi": {
-    "alt": "嘉子峰",
+    "alt": "嘉子峰，山壁右侧是一整片雪坡",
     "author": "Radium7556",
-    "caption": "从上日乌且营地望嘉子峰",
+    "caption": "从上日乌且营地望嘉子峰，山顶隐在云里，右侧的积雪一直铺到山脚",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -427,9 +438,9 @@
     "width": 900
   },
   "jiuzhai-five-color": {
-    "alt": "九寨沟五彩池，摄于 2002 年",
+    "alt": "透过橙黄的枝叶俯看蓝色的九寨沟五彩池",
     "author": "Charlie fong",
-    "caption": "九寨沟五彩池，摄于 2002 年",
+    "caption": "九寨沟五彩池，橙黄的树叶掩映着蓝色池水。摄于 2002 年",
     "height": 600,
     "license": "公有领域",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -438,9 +449,9 @@
     "width": 900
   },
   "jiuzhai-mirror": {
-    "alt": "九寨沟镜海的水面与两侧山林",
+    "alt": "镜海岸边的秋林和倒影",
     "author": "Culantor Lin",
-    "caption": "日则沟镜海",
+    "caption": "日则沟镜海，对岸红黄相间的林带在水中又映出一层",
     "height": 675,
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
@@ -449,9 +460,9 @@
     "width": 900
   },
   "jiuzhai-panda": {
-    "alt": "熊猫海",
+    "alt": "熊猫海的山影和两岸碎石滩",
     "author": "Suicasmo",
-    "caption": "熊猫海实拍",
+    "caption": "熊猫海的浅滩沿着岸边伸展，远处的山脊倒映在湖心",
     "height": 600,
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -471,9 +482,9 @@
     "width": 900
   },
   "jiuzhai-rhinoceros": {
-    "alt": "犀牛海",
+    "alt": "犀牛海，蓝绿色湖面夹在两片林坡之间",
     "author": "Jean-Marie Hullot from France",
-    "caption": "犀牛海实拍",
+    "caption": "犀牛海的湖面向远处收窄，两侧林坡在谷口留出一道缺口",
     "height": 600,
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
@@ -482,9 +493,9 @@
     "width": 900
   },
   "jiuzhai-shuzheng": {
-    "alt": "九寨沟树正沟的梯级湖群",
+    "alt": "俯瞰树正沟里林木相隔的梯级湖群",
     "author": "Suicasmo",
-    "caption": "九寨沟树正沟的梯级湖群实拍",
+    "caption": "俯看树正群海，一道道长满树木的堤埂把水面分成几层",
     "height": 600,
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -570,9 +581,9 @@
     "width": 900
   },
   "long-lake": {
-    "alt": "九寨沟 · 长海",
+    "alt": "隔着岸边树梢看长海和远处的雪峰",
     "author": "Suicasmo",
-    "caption": "九寨沟 · 长海实拍",
+    "caption": "长海的水面伸向雪山，两岸的林坡一直落到湖边",
     "height": 600,
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -603,9 +614,9 @@
     "width": 900
   },
   "luding-bridge": {
-    "alt": "泸定桥",
+    "alt": "泸定桥的木板桥面、铁链与大渡河",
     "author": "N509FZ",
-    "caption": "泸定桥实拍",
+    "caption": "从泸定桥西端看大渡河两岸，木板铺在几条并排的铁链上",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -614,9 +625,9 @@
     "width": 900
   },
   "lugu": {
-    "alt": "泸沽湖",
+    "alt": "泸沽湖的湖湾与小岛",
     "author": "石璐",
-    "caption": "泸沽湖实拍",
+    "caption": "俯看泸沽湖，近岸伸进水里的山坡围出几道湖湾",
     "height": 506,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -625,9 +636,9 @@
     "width": 900
   },
   "luorong": {
-    "alt": "洛绒牛场",
+    "alt": "洛绒牛场的草地、曲流和远处的雪山",
     "author": "Guyin Lee",
-    "caption": "洛绒牛场实拍",
+    "caption": "洛绒牛场，溪流沿着林坡下的草地蜿蜒，远处的雪峰露在山口",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -658,9 +669,9 @@
     "width": 900
   },
   "milk": {
-    "alt": "亚丁 · 牛奶海",
+    "alt": "牛奶海近岸的碎石滩和青蓝色湖水",
     "author": "rheins",
-    "caption": "亚丁 · 牛奶海实拍",
+    "caption": "牛奶海岸边，浅水下的碎石一直延伸到湖水变蓝的地方",
     "height": 675,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -680,9 +691,9 @@
     "width": 900
   },
   "moxi": {
-    "alt": "磨西古镇天主教堂",
+    "alt": "磨西天主教堂的钟楼和院墙",
     "author": "蒋亦炯",
-    "caption": "磨西古镇天主教堂实拍",
+    "caption": "磨西古镇的天主教堂，钟楼的两层飞檐高出院墙",
     "height": 675,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -691,14 +702,14 @@
     "width": 900
   },
   "muge": {
-    "alt": "木格措",
-    "author": "ping lin",
-    "caption": "木格措实拍",
-    "height": 672,
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "title": "木格措湖 - panoramio.jpg",
-    "url": "https://commons.wikimedia.org/wiki/File:%E6%9C%A8%E6%A0%BC%E6%8E%AA%E6%B9%96_-_panoramio.jpg",
+    "alt": "木格措开阔的湖面，远处的林坡和碎石坡逐渐靠拢",
+    "author": "Weiguang Teng",
+    "caption": "木格措开阔的湖面两侧，一边是林坡，一边是大片裸露的碎石。2009 年 9 月 8 日",
+    "height": 600,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Kangding, Garze, Sichuan, China - panoramio - Weiguang Teng (4).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kangding,_Garze,_Sichuan,_China_-_panoramio_-_Weiguang_Teng_(4).jpg",
     "width": 900
   },
   "muya-stupa": {
@@ -735,9 +746,9 @@
     "width": 900
   },
   "nuorilang": {
-    "alt": "诺日朗瀑布",
+    "alt": "诺日朗瀑布，林间的水流越过宽阔崖缘",
     "author": "Chensiyuan",
-    "caption": "诺日朗瀑布实拍",
+    "caption": "从上方看诺日朗瀑布，几片平静的水面到了崖边，分成一排细瀑",
     "height": 709,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -800,10 +811,21 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E7%8F%8D%E7%8F%A0%E6%B5%B7(%E5%8D%93%E7%8E%9B%E6%8B%89%E9%94%99)_-_Pearl_Lake_-_2012.10_-_panoramio.jpg",
     "width": 900
   },
+  "qisehai": {
+    "alt": "七色海，两岸林木围住细长的水面，水中映出蓝天和白云",
+    "author": "Weiguang Teng",
+    "caption": "七色海的两片林坡在远处合拢，近岸水面映着白云。2009 年 9 月 8 日",
+    "height": 760,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "Kangding, Garze, Sichuan, China - panoramio - Weiguang Teng (9).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kangding,_Garze,_Sichuan,_China_-_panoramio_-_Weiguang_Teng_(9).jpg",
+    "width": 507
+  },
   "reddomain": {
-    "alt": "勒多曼因",
+    "alt": "勒多曼因峰的尖顶与右侧雪脊",
     "author": "Radium7556",
-    "caption": "从日乌且垭口望勒多曼因峰",
+    "caption": "从日乌且垭口望勒多曼因峰，雪脊从尖顶向右逐级降低",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -812,9 +834,9 @@
     "width": 900
   },
   "riwuqie": {
-    "alt": "日乌且峰",
+    "alt": "日乌且峰的尖顶和山壁上的雪槽",
     "author": "Radium7556",
-    "caption": "日乌且峰实拍",
+    "caption": "日乌且峰的岩壁上，几条雪槽从峰顶向下散开",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -845,14 +867,14 @@
     "width": 900
   },
   "shuangqiao": {
-    "alt": "四姑娘山 · 双桥沟",
-    "author": "Polyphys",
-    "caption": "四姑娘山 · 双桥沟实拍",
-    "height": 675,
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "title": "四姑娘山双桥沟.jpg",
-    "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+    "alt": "双桥沟，黄叶、常绿树林和远处的积雪山峰",
+    "author": "landagent",
+    "caption": "双桥沟的谷底，金黄的树冠和深绿的林带相间，背后的山脊已经覆雪",
+    "height": 609,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "四姑娘山双桥沟 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F_-_panoramio.jpg",
     "width": 900
   },
   "shudu": {
@@ -899,6 +921,23 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1.jpg",
     "width": 570
   },
+  "siguniang-da": {
+    "alt": "四姑娘山大峰的雪顶和山脊上露出的深色岩壁",
+    "author": "Johannes Böckh",
+    "caption": "从西南看四姑娘山大峰，峰顶宽圆，山脊向右逐渐降低",
+    "crop": [
+      2888,
+      810,
+      973,
+      668
+    ],
+    "height": 618,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Mount Siguniang 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Siguniang_2.jpg",
+    "width": 900
+  },
   "siguniang-er": {
     "alt": "草甸后方的四姑娘山二峰，岩壁和积雪形成层状纹路",
     "author": "Zhangmoon618",
@@ -916,6 +955,40 @@
     "url": "https://commons.wikimedia.org/wiki/File:The_Second_Peak_of_Mt.Siguniang.jpg",
     "width": 392
   },
+  "siguniang-ridge": {
+    "alt": "四姑娘山四峰，左端幺妹峰高出其余三峰，最右是宽圆的大峰",
+    "author": "Johannes Böckh",
+    "caption": "从西南望四姑娘山，左起为幺妹峰、三峰、二峰、大峰。2019 年 3 月 29 日",
+    "crop": [
+      0,
+      399,
+      4032,
+      2200
+    ],
+    "height": 491,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Mount Siguniang 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Siguniang_2.jpg",
+    "width": 900
+  },
+  "siguniang-san": {
+    "alt": "四姑娘山三峰深色的尖顶、积雪和右侧鞍部",
+    "author": "Johannes Böckh",
+    "caption": "从西南看四姑娘山三峰，深色岩棱在峰顶收成尖角，右侧是一道鞍部",
+    "crop": [
+      2368,
+      1210,
+      765,
+      554
+    ],
+    "height": 554,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "Daguniang Feng .jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Daguniang_Feng_.jpg",
+    "width": 765
+  },
   "siguniang-town": {
     "alt": "四姑娘山镇旁的沃日河从两坡之间穿过，房屋和道路沿山脚分布",
     "author": "Zhangmoon618",
@@ -928,9 +1001,9 @@
     "width": 900
   },
   "songduo-pass": {
-    "alt": "亚丁 · 松多垭口",
+    "alt": "亚丁松多垭口的碎石坡和远处山脊",
     "author": "rheins",
-    "caption": "亚丁 · 松多垭口实拍",
+    "caption": "松多垭口附近，碎石铺满坡地，远处的山脊豁开一道缺口",
     "height": 675,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -961,9 +1034,9 @@
     "width": 900
   },
   "tagong": {
-    "alt": "塔公草原实景",
+    "alt": "塔公草原开阔的草地和远处的缓坡",
     "author": "墨池山下的小屋",
-    "caption": "塔公草原实景",
+    "caption": "塔公草原上，低缓的草坡在远处连成一道道起伏的山脊",
     "height": 500,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1016,9 +1089,9 @@
     "width": 900
   },
   "wenchuan": {
-    "alt": "映秀镇",
+    "alt": "映秀镇的桥梁、河道和山坡下的街区",
     "author": "Baycrest",
-    "caption": "映秀镇实拍",
+    "caption": "俯看映秀镇，两岸的街区挤在河道与山脚之间",
     "height": 600,
     "license": "CC BY-SA 2.5",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
@@ -1055,9 +1128,9 @@
     "width": 900
   },
   "xianuo": {
-    "alt": "夏诺多吉山峰",
+    "alt": "亚丁夏诺多吉，深色山壁后是一条倾斜的雪脊",
     "author": "Jungne",
-    "caption": "亚丁夏诺多吉",
+    "caption": "夏诺多吉的尖顶右侧，一条长脊斜向下伸入雪坡",
     "height": 533,
     "license": "公有领域",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -1066,9 +1139,9 @@
     "width": 800
   },
   "xiaogongga": {
-    "alt": "小贡嘎",
+    "alt": "小贡嘎，尖顶下露出几道深色岩脊",
     "author": "Radium7556",
-    "caption": "从日乌且垭口望小贡嘎",
+    "caption": "从日乌且垭口望小贡嘎，岩脊在尖顶下分开，夹着两片雪坡",
     "height": 600,
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -1077,9 +1150,9 @@
     "width": 900
   },
   "xinduqiao": {
-    "alt": "新都桥",
+    "alt": "新都桥以东，河滩旁的树叶有的已经金黄，有的已经落尽",
     "author": "rheins",
-    "caption": "新都桥实拍",
+    "caption": "2012 年 10 月 26 日，新都桥镇中心以东约 15 公里的河谷",
     "height": 675,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -1090,7 +1163,7 @@
   "xuebaoding": {
     "alt": "雪宝顶的尖峰与向右伸展的雪坡",
     "author": "dayu490301",
-    "caption": "从雪山梁望雪宝顶",
+    "caption": "从雪山梁望雪宝顶，尖顶右侧是一道长长的雪坡",
     "height": 600,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -1099,9 +1172,9 @@
     "width": 900
   },
   "yading-five-color": {
-    "alt": "亚丁 · 五色海",
+    "alt": "亚丁五色海，碎石坡环绕的深蓝色湖面",
     "author": "rheins",
-    "caption": "亚丁 · 五色海实拍",
+    "caption": "俯看亚丁五色海，深蓝的水面嵌在浅色岩坡间，岸线向右收窄",
     "height": 675,
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
@@ -1131,6 +1204,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:Kangding,_Garze,_Sichuan,_China_-_panoramio_-_Weiguang_Teng_(27).jpg",
     "width": 900
   },
+  "yajiageng": {
+    "alt": "两片绿林之间，弯曲的溪流穿过红色石滩",
+    "author": "liuzusai刘祖赛",
+    "caption": "俯瞰雅家埂红石滩的一段，溪水在红色石滩上分出几道白线",
+    "height": 598,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "雅家梗红石滩 2016 刘祖赛 稻城亚丁 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%85%E5%AE%B6%E6%A2%97%E7%BA%A2%E7%9F%B3%E6%BB%A9_2016_%E5%88%98%E7%A5%96%E8%B5%9B_%E7%A8%BB%E5%9F%8E%E4%BA%9A%E4%B8%81_-_panoramio.jpg",
+    "width": 900
+  },
   "yajiang": {
     "alt": "雅砻江边的楼房沿堤排成一线，背后是陡坡",
     "author": "山海风",
@@ -1143,9 +1227,9 @@
     "width": 900
   },
   "yala": {
-    "alt": "雅拉雪山上几道雪脊崭露，峰顶没入薄云",
+    "alt": "雅拉雪山，前方是起伏的绿色山脊，峰顶被云遮住",
     "author": "Munford",
-    "caption": "雅拉雪山的雪脊，峰顶有云遮挡",
+    "caption": "雅拉雪山的峰顶隐在云中，岩壁上的几道雪槽从云底一直延伸到山脊后方",
     "crop": [
       282,
       144,
@@ -1171,9 +1255,9 @@
     "width": 562
   },
   "yang": {
-    "alt": "央迈勇山峰",
+    "alt": "亚丁央迈勇，巨大的三角形雪壁和前方的深色山脊",
     "author": "雷淼（Jungne 上传）",
-    "caption": "亚丁央迈勇",
+    "caption": "央迈勇尖顶下的雪壁向两侧展开，左下方被近处的山脊挡住",
     "height": 600,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1193,9 +1277,9 @@
     "width": 900
   },
   "yulongcuo": {
-    "alt": "玉隆拉措 · 新路海",
+    "alt": "玉隆拉措的蓝绿色湖面、小岛和远处的雪峰",
     "author": "User: (WT-shared) Elyasaf at wts wikivoyage",
-    "caption": "玉隆拉措 · 新路海实拍",
+    "caption": "新路海岸边，湖水绕过一座小岛，远处两道山脊间露出雪山",
     "height": 600,
     "license": "公有领域",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -1215,9 +1299,9 @@
     "width": 900
   },
   "zheduo-lookout-view": {
-    "alt": "从折多山观雪台附近向西望去的垭口山坡",
+    "alt": "从折多山观雪台附近向西望去，前方是起伏的草坡和低云",
     "author": "山海风",
-    "caption": "在折多山观雪台附近向西望垭口山坡（相机距地图标记约 12 米）",
+    "caption": "从折多山观雪台附近向西望，近处的草坡挡住了远山的一部分。机位距地图标记约 12 米",
     "height": 600,
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -1259,9 +1343,9 @@
     "width": 900
   },
   "zhonglu": {
-    "alt": "中路藏寨",
+    "alt": "中路藏寨，田地背后是山坡和村屋",
     "author": "Marym1718",
-    "caption": "中路藏寨实拍",
+    "caption": "中路藏寨的田地铺到村边，房屋沿着山脚排开",
     "height": 675,
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",

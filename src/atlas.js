@@ -128,7 +128,7 @@ for(const [id,entry] of Object.entries(catalogAdditions)){
 }
 /* @include-line content/landmark-categories.js */
 const landmarkCategories=Object.fromEntries(Object.entries(places).map(([id,[,type]])=>
-  [id,[type,...(landmarkExtraCategories[id]||[])]]
+  [id,[...new Set([type,...(landmarkExtraCategories[id]||[]),...(type==='lake'?['site']:[])])]]
 ));
 function landmarkCategoryText(id){
   return landmarkCategories[id].map(type=>types[type][0]).join(' · ');
@@ -225,8 +225,12 @@ const sceneForPlace={
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
+  xinlong:268,'seda-town':211,yajiageng:320,bamei:256,
+  zhongshan:196,edgar:196,riwuqie:193,reddomain:205,daddomain:205,xiaogongga:187,jiazi:197,longshan:204,
+  'siguniang-da':225,'siguniang-er':242,'siguniang-san':214,'siguniang-haizi':265,'siguniang-changping':298,
+  luorong:308,'chonggu-temple':270,
   daofu:215,luhuo:202,barkam:228,
-  danba:232,'siguniang-town':242,'garze-town':189,tangke:235,bamei:225,kangding:220,
+  danba:232,'siguniang-town':242,'garze-town':189,tangke:235,kangding:220,
   yajiang:250,daocheng:196,songpan:254,chuanzhusi:222,'shangrila-town':242,'yading-village':263,
   'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
   // Keep the near river bend in frame, or the settlement and both valley walls.
@@ -287,15 +291,16 @@ function amountText(story,amount,selectedRiver,areaId){
   const lakeFraming={
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
     'arrow-bamboo':{zoom:420,maxZoom:540,angle:50,valley:'rize'},
-    honghaizi:{zoom:425,maxZoom:540,angle:53},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
-    lenggacuo:{zoom:910,maxZoom:1080,angle:59},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
-    'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:840,maxZoom:1000,angle:58},
+    'genie-eye':{zoom:855,maxZoom:1050,angle:58},
+    honghaizi:{zoom:510,maxZoom:645,angle:54},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
+    lenggacuo:{zoom:730,maxZoom:930,angle:59},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
+    'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:650,maxZoom:875,angle:58},
     'dagu-tear-lake':{zoom:565,maxZoom:670,angle:54},
     'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
     'jiuzhai-shuzheng':shuzhengFraming,'jiuzhai-rhinoceros':shuzhengFraming,
     // Compare the small pool with the north end of Long Lake along the same axis.
     'long-lake':{zoom:165,angle:49,valley:'zechawa'},
-    'jiuzhai-five-color':{zoom:595,maxZoom:670,angle:56,valley:'zechawa'},
+    'jiuzhai-five-color':{zoom:1050,maxZoom:1240,angle:59,valley:'zechawa'},
     milk:yadingLakes,'yading-five-color':yadingLakes,
     pearl:{zoom:510,maxZoom:610,angle:56},yulongcuo:{zoom:222,angle:49},
     lugu:{zoom:144,angle:54},shudu:{zoom:216},bitahai:{zoom:198,angle:50}
@@ -576,7 +581,7 @@ function landmarkPhotos(id,member=null){
   }
   const photos=[place?photoFigure(place,'place',siteLabel):null,view?photoFigure(view,'observation','观景实拍'):null].filter(Boolean);
   const references=Object.hasOwn(landmarkExternalPhotos,id)
-    ?landmarkExternalPhotos[id].filter(item=>item.role==='observation'?!view:!place)
+    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='observation'?!view:!place))
     :[];
   if(references.length){
     const links=externalPhotoReferences(references);
@@ -1567,40 +1572,10 @@ function renderReferencePreview(){
 
 /* @include src/sound.js */
 /* @include src/state.js */
-  const nearbyList=root.querySelector('.nearby-landmarks');
-  const nearbyNote=root.querySelector('.nearby-note');
   const satelliteDirectory=root.querySelector('.satellite-directory');
 
   function landmarkDistance(first,second){
     return surfaceDistance(geographicPlaces[first],geographicPlaces[second]);
-  }
-
-  function renderNearbyLandmarks(id){
-    if(!id){
-      nearbyList.replaceChildren();
-      return;
-    }
-    const type=places[id][1];
-    const nearest=Object.keys(places).filter(candidate=>candidate!==id&&landmarkCategories[candidate].includes(type))
-      .map(candidate=>({candidate,distance:landmarkDistance(id,candidate)}))
-      .sort((a,b)=>a.distance-b.distance||a.candidate.localeCompare(b.candidate)).slice(0,4);
-    nearbyNote.textContent=nearest.length?'按直线距离排序':'暂无同类地标';
-    nearbyList.replaceChildren(...nearest.map(({candidate,distance})=>{
-      const li=document.createElement('li');
-      const button=makeButton(candidate,'list');
-      const name=document.createElement('span');
-      const label=document.createElement('span');
-      button.className='nearby-landmark';
-      button.removeAttribute('aria-pressed');
-      name.className='nearby-name';
-      setGeographicText(name,places[candidate][0]);
-      label.className='nearby-distance';
-      label.textContent=distance<.01?'不足 10 米':distance<1?'约 '+(Math.round(distance*100)*10)+' 米'
-        :distance.toLocaleString('zh-CN',{maximumFractionDigits:distance<100?1:0})+' 公里';
-      button.replaceChildren(name,label);
-      li.append(button);
-      return li;
-    }));
   }
 
   function renderDetails(){
@@ -1620,13 +1595,13 @@ function renderReferencePreview(){
     setMobileView(browsing?'reading':'map');
     root.querySelector('.place-directory').hidden=!browsing;
     satelliteDirectory.hidden=true;
-    root.querySelector('.related-places').hidden=!showingPlace||!!placeConnections[state.place];
-    renderNearbyLandmarks(showingPlace?state.place:null);
     root.querySelector('.mobile-reading-actions').hidden=!overviewScene();
     const railTitle=root.querySelector('#ha-mobile-place-type');
     const locationName=groupCloseup()?.label||state.preview?.name||
       (showingPlace&&places[state.place][0])||landmarkGroups[state.group]?.title||'全部地标';
-    railTitle.textContent=locationName.split(' · ').at(-1);
+    const shortName={yuzixi:'鱼子西',chola:'雀儿山主峰',dagu:'达古17号冰川','jiuzhai-five-color':'九寨五彩池',
+      'huanglong-five-color':'黄龙五彩池','yading-five-color':'亚丁五色海','shangrila-town':'稻城香格里拉镇'};
+    railTitle.textContent=shortName[state.place||groupCloseup()?.id]||locationName.split(' · ').at(-1);
     railTitle.title=locationName;
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
     positionReadingPanel(0);
@@ -2076,7 +2051,7 @@ function renderReferencePreview(){
       const [x,y]=projected(u,v);
       closeupAnchor.hidden=relationDisplayed||x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
       if(!closeupAnchor.hidden){
-        closeupAnchor.classList.toggle('small-water',!state.placeContext&&['lenggacuo','panyang-lake'].includes(state.place||localPoint?.id));
+        closeupAnchor.classList.toggle('small-water',!state.placeContext&&['lenggacuo','panyang-lake','genie-eye','jiuzhai-five-color'].includes(state.place||localPoint?.id));
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
         closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
       }

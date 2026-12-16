@@ -99,7 +99,7 @@ async function checkPhoto(page,id,offline=false){
         ['yunrao-yala','#place=yunrao-yala'],['balang-shengdu','#place=balang-shengdu'],
         ['zesangla','#group=gongga&member=zesangla'],['lengga','#group=gongga&member=lengga'],
         ['genie-eye','#group=genie-south&member=genie-eye'],['lenggu-new','#group=genie-south&member=lenggu-new'],
-        ['chola','#place=chola'],['gongga','#place=gongga'],['dangling','#place=dangling'],
+        ['yala','#place=yala'],['chola','#place=chola'],['gongga','#place=gongga'],['dangling','#place=dangling'],
         ...Object.entries({
           xindu:['waze','jiagenba','juli-platform'],
           zoige:['zoige-county','zoige-yellow-river-bend','zoige-observation','zoige-dazha-monastery'],
@@ -117,7 +117,7 @@ async function checkPhoto(page,id,offline=false){
         const expected=location&&(location.alsoObservation||location.url===observation?.url)
           ?['both']:[location&&'place',observation&&'observation'].filter(Boolean);
         assert.deepEqual(await page.locator(figures).evaluateAll(nodes=>nodes.map(node=>node.dataset.photoKind)),expected,id);
-        const wanted=expected.includes('both')?[]:(referenceData[id]||[]).filter(ref=>!expected.includes(ref.role));
+        const wanted=expected.includes('both')?[]:(referenceData[id]||[]).filter(ref=>ref.supplement||!expected.includes(ref.role));
         if(['bing','yangtze-first-bend','zheduo-lookout','zimei-pass','minor-rock'].includes(id)){
           const roles=expected.includes('both')?['observation','place']:[...expected,...wanted.map(ref=>ref.role)].sort();
           assert.deepEqual(roles,['observation','place'],id+' needs both the site and the view');

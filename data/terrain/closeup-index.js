@@ -127,5 +127,9 @@ const closeupForPlace={
   "dagu-tear-lake":"close-dagu",
   "daofu":"close-daofu",
   "luhuo":"close-luhuo",
-  "barkam":"close-barkam"
+  "barkam":"close-barkam",
+  "xinlong":"close-xinlong",
+  "seda-town":"close-seda-town",
+  "balang-pass":"close-balang-pass",
+  "yajiageng":"close-yajiageng"
 };

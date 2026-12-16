@@ -82,7 +82,7 @@ async function check(browser,width){
     await input.fill('长海');
     await click('#atlas-explore [data-destination=long-lake]');
     const lake=await checkView('long-lake',165,49);
-    await next('jiuzhai-five-color',595,56,lake);
+    await next('jiuzhai-five-color',1050,59,lake);
     await read();
     await click('#ha-place-facts .trip-article');
     const article=page.locator('#ha-column-view');
@@ -101,10 +101,10 @@ async function check(browser,width){
     assert.equal(await page.locator('#atlas-explore [data-kind=lake]').getAttribute('aria-pressed'),'true');
     await click('#atlas-explore [data-dismiss]');
     assert.ok(await canvas.evaluate(c=>document.querySelector('#ha-scene>canvas')===c));
-    for(const [id,zoom,angle] of [['lenggacuo',910,59],['panyang-lake',840,58]]){
-      await route('#place='+id);
+    for(const [id,zoom,angle] of [['lenggacuo',730,59],['panyang-lake',650,58],['genie-eye',855,58]]){
+      await route(id==='genie-eye'?'#group=genie-south&member=genie-eye&detail=1':'#place='+id);
       await checkView(id,zoom,angle);
-      assert.ok(await page.locator('.closeup-anchor').evaluate(node=>node.offsetWidth<=7));
+      assert.ok(await page.locator('.closeup-anchor').evaluate(node=>node.offsetWidth<=38&&getComputedStyle(node).clipPath.startsWith('polygon')));
     }
     assert.deepEqual(errors,[]);
     console.log(width+'px: group focus, Shuzheng, Yading, Tiger, Zechawa, article return and search passed');

@@ -12,7 +12,7 @@ function section(file,from,to){
 }
 
 // Evaluate the same static indexes used by both directories without a browser or network.
-const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries}=runInNewContext([
+const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,findTrail}=runInNewContext([
   section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
   read('content/landmark-geography.js'),
   read('content/viewpoint-relations.js'),
@@ -20,10 +20,10 @@ const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries}=runInNewConte
   section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
   section('src/map/directory.js','const extraAliases','function groupDirectoryLink'),
   section('src/explore.js','const exploreEntries','function exploreSnapshot'),
-  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries})'
+  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,findTrail})'
 ].join('\n'),{category:{add(){}},Option:class{}});
 
-const characters=new Set(exploreEntries.flatMap(({name,terms})=>[name,...terms]).join('').match(/\p{Script=Han}/gu));
+const characters=new Set(exploreEntries.flatMap(({name,terms})=>[name,...terms]).concat(travelTrails.flatMap(t=>t.terms)).join('').match(/\p{Script=Han}/gu));
 const missing=[...characters].filter(char=>!Object.hasOwn(atlasPinyin,char)||!/^[a-z]+$/.test(atlasPinyin[char]));
 assert.equal(missing.length,0,'Missing or invalid readings in content/pinyin.js: '+missing.sort().join(' '));
 
@@ -56,6 +56,13 @@ const {placeConnections,articleObservations,columnLibrary}=runInNewContext([
   '({placeConnections,articleObservations,columnLibrary})'
 ].join('\n'));
 const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
+for(const trail of travelTrails){
+  for(const id of trail.stops.keys())assert.ok(targets.has(id),'Unknown '+trail.title+' destination '+id);
+  for(const term of trail.terms){
+    assert.equal(findTrail(term),trail,term);
+    assert.equal(findTrail(Array.from(term,char=>atlasPinyin[char]).join('')),trail,term);
+  }
+}
 for(const [origin,links] of Object.entries(placeConnections)){
   assert.ok(targets.has(origin),'Unknown connection origin '+origin);
   const seen=new Set([origin]);

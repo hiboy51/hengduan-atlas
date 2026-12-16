@@ -126,55 +126,14 @@
 }
 #hengduan-atlas .place-geography p{margin:0;font-size:12px}
 #hengduan-atlas .atlas .panel #ha-place-facts:not([hidden])+.description{margin:18px 0 21px}
-#hengduan-atlas .related-places{margin-top:21px;padding:17px 0;border-top:1px solid var(--atlas-line)}
-#hengduan-atlas .related-places summary{cursor:pointer;font-size:1rem;line-height:1.6;padding-block:10px;margin-bottom:8px}
-#hengduan-atlas .related-places .nearby-note{
-  margin:-4px 0 10px;
-  color:var(--atlas-caption);
-  font-size:13px;
-}
-#hengduan-atlas .nearby-landmarks{
-  display:grid;
-  gap:6px;
-  margin:0 0 14px;
-  padding:0;
-  list-style:none;
-}
-#hengduan-atlas .nearby-landmarks:empty{display:none}
-#hengduan-atlas .nearby-landmarks li{min-inline-size:0}
-#hengduan-atlas .nearby-landmark{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  align-items:baseline;
-  gap:6px 12px;
-  width:100%;
-  min-height:44px;
-  padding:9px 11px;
-  border:1px solid var(--atlas-line);
-  border-radius:7px;
-  background:var(--atlas-light);
-  color:var(--atlas-ink);
-  text-align:start;
-}
-#hengduan-atlas .nearby-landmark:hover{background:var(--atlas-inset);border-color:#a68d71}
-#hengduan-atlas .nearby-landmark:focus-visible,
 #hengduan-atlas .satellite-directory button:focus-visible{
   outline:2px solid var(--atlas-action);
   outline-offset:2px;
 }
-#hengduan-atlas .nearby-landmark .nearby-name{overflow-wrap:anywhere;font-weight:700}
-#hengduan-atlas .nearby-landmark .nearby-distance{
-  color:var(--atlas-caption);
-  font-size:12px;
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
 #hengduan-atlas .satellite-directory{margin-top:20px;padding-top:14px;border-top:1px solid var(--atlas-line)}
 #hengduan-atlas .satellite-directory h2{margin:0 0 9px;font-size:15px;color:var(--atlas-ink)}
 #hengduan-atlas .satellite-directory button{min-block-size:36px}
-@media(max-width:400px){
-  #hengduan-atlas .nearby-landmark{column-gap:8px;padding-inline:9px}
-}
+
 #hengduan-atlas .place-types{display:flex;flex-wrap:wrap;gap:8px}
 #hengduan-atlas .place-directory .stop-list{max-height:none;gap:5px}
 #hengduan-atlas .place-directory .stop-list > :is(button,a){

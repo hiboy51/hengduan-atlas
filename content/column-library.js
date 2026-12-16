@@ -56,6 +56,21 @@ const columnLibrary = {
         ["邻谷越切越深", "水少的一侧保留下较平缓的谷地，邻近的河流却仍在下切。久而久之，原先的谷地就高悬在深峡谷旁。盐源盆地一带的河网留下了可能失去部分来水的线索。即使几片缓坡今天高度相近，它们也可能各自形成。"]
       ],
       sources: [columnSources.relief, columnSources.casRange]
+    },{
+      id: 'siguniang-ridge',
+      title: "从猫鼻梁望去，哪一座是幺妹峰？",
+      summary: "这面布满雪槽的北壁，属于四姑娘山最高的幺妹峰。在山的另一边，站在猫鼻梁望过去，四个峰顶挤在一小段天际线上。",
+      sections: [
+        ["最高的那座离得最远", "面向四姑娘山，先找左边高耸的幺妹峰。往右数，依次是三峰、二峰和顶上宽圆的大峰。按猫鼻梁与各峰的位置估算，大峰离观景台约 9.6 公里，幺妹峰却在约 14.2 公里外。这列山峰大致南北排列，从西南侧斜望，视线从一端扫到另一端，水平只转了约 16°。"],
+        ["转到西侧，冰川悬在半山腰", "长坪沟里的木骡子草甸，与幺妹峰顶的水平距离只剩约 3.5 公里。从这里向东偏南看，晴天能望见西壁上几片彼此分开的冰川。山壁陡峭，冰体悬在高处，末端远离谷底，因而得名悬冰川。"]
+      ],
+      fieldPhotos: {1:{key:'siguniang-ridge',caption:'四姑娘山西南侧 · 2019 年 3 月 29 日。拍摄地点在猫鼻梁东北约 4 公里，左起幺妹峰、三峰、二峰、大峰'}},
+      sources: [
+        ["川观新闻 · 从猫鼻梁远眺四姑娘山", "https://cbgc.scol.com.cn/news/5686572"],
+        ["阿坝州登山户外运动协会 · 辨认四姑娘山", "https://www.amosa.com.cn/m/article?id=57972&mid=63882"],
+        ["四姑娘山地质公园 · 幺妹峰冰川", "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511"]
+      ],
+      place: 'siguniang'
     }]
   },
   rivers: {
@@ -165,6 +180,24 @@ const columnLibrary = {
       ],
       sources: [columnSources.napa, columnSources.napa2010, columnSources.napaWater, columnSources.napaDrain],
       place: 'napa'
+    },{
+      id: 'muge-lakes',
+      title: "九千年前，木格措为什么突然变深了？",
+      summary: "从七色海沿谷往上，绕过一道道山坡，木格措的湖面在眼前铺开。藏在湖底的微小藻壳，记录了湖水大幅上涨的一段往事。",
+      sections: [
+        ["水从山间的缺口流走", "七色海贴着山脚弯成一钩月牙。往西南走到木格措，山坡向两边退开，水面宽了许多。木格措的湖水从东北角流出，汇入雅拉河。要是山石堵住出口，湖水就会越积越高，直到漫过新的低处。"],
+        ["湖底少了阳光", [
+          "研究者一层层检查木格措湖底的沉积物。早期留下的藻壳，大多来自栖息在水底的硅藻。到了约九千年前，浮游硅藻突然占了上风。水变深，照到湖底的光就少了，底栖硅藻能生长的地方也随之缩小。",
+          "湖东岸还留着滑坡的痕迹。结合湖底的记录，研究者推测，当时可能有一场地震引发滑坡，坍落的山石堵住了出水口，抬高了湖面。"
+        ]]
+      ],
+      fieldPhotos: {1:{key:'qisehai',caption:'七色海 · 2009 年 9 月 8 日。与开篇的木格措摄于同一天，两岸林木在水面尽头收拢'}},
+      sources: [
+        ["中国中央电视台 · 七色海", "https://www.cntv.cn/lm/159/62/24023.html"],
+        ["Hu 等 · 木格措全新世的湖水深度变化", "https://doi.org/10.1177/0959683615618263"],
+        ["《湖泊科学》· 木格措的硅藻记录（图 3）", "https://jlakes.alljournals.cn/hpkx/article/pdf/20200511#page=6"]
+      ],
+      place: 'muge'
     }]
   },
   life: {
@@ -189,6 +222,22 @@ const columnLibrary = {
       ],
       sources: [columnSources.succession, columnSources.iceLandsat, columnSources.gongga],
       place: 'hailuo'
+    },{
+      id: 'yading-meadows',
+      title: "亚丁的雪峰下，溪水怎么拐出这么多弯？",
+      summary: "洛绒牛场的栈道横过草地，脚下的溪水却一路绕弯。抬头就是陡峭的山壁，谷底怎么会有这么宽的平地？",
+      sections: [
+        ["冰川留下的宽谷底", "洛绒牛场所在的山谷，曾有冰川沿谷缓缓移动。冰底和两侧夹带的岩块磨蚀谷床和山壁，谷地随之加深、拓宽。冰川退去后，陡壁间留下了一条宽底的槽谷，今天的溪流只占了谷底窄窄的一线。"],
+        ["一个弯怎样越拐越大", "顺着山谷往北，到冲古草甸看一道河弯。水流拐弯时，外侧的岸容易被冲刷，内侧的水流较缓，泥沙容易落下来。只要两边有足够的平地，外岸后退，内岸淤长，河弯就有了向草地深处扩展的余地。"]
+      ],
+      fieldPhotos: {2:{key:'chonggu',caption:'亚丁 · 冲古草甸。溪水绕过伸入河弯的草地，两侧的森林沿山坡向上延伸'}},
+      sources: [
+        ["稻城县人民政府 · 亚丁的贡嘎冲古冰川谷", "https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml"],
+        ["稻城亚丁景区 · 洛绒牛场", "https://www.yading.cn/_20170925/0925499837.pdf#page=11"],
+        ["美国国家公园管理局 · 冰川怎样拓宽山谷", "https://www.nps.gov/articles/ushapedvalleysfjordshangingvalleys.htm"],
+        ["美国地质调查局 · 河曲的形成", "https://www.usgs.gov/educational-resources/find-feature-meander"]
+      ],
+      place: 'luorong'
     }]
   },
   people: {

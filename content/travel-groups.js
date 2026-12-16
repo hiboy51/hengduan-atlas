@@ -292,7 +292,7 @@ const travelGroups = {
         "place": "xinduqiao",
         "section": "河谷里的村镇",
         "overviewPriority": true,
-        "note": "沿开阔的谷底分布，房屋、耕地和河道在同一条谷地里。新都桥的开阔感来自地势，并非草原上孤立的一座镇。"
+        "note": "新都桥的房屋和田块沿谷底铺开。深秋的河湾旁，有的树还满枝金黄，有的已经露出枝杈。"
       },
       {
         "id": "waze",

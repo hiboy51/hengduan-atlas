@@ -6,6 +6,7 @@ const otherPeakGroups = {
     "members": [
       {
         "id": "siguniang-da",
+        "detailCore": true,
         "label": "大峰",
         "point": [
           102.90583,
@@ -13,13 +14,14 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "source": "https://www.peakwiki.org/en/peak.php?pid=15",
-        "note": "四峰中最靠南、海拔最低的一座。山体由灰岩、砂岩和板岩组成。",
+        "note": "从南往北数，山脊上的第一座就是大峰。再往北，山脊先陷下一道鞍部，才升到二峰。",
         "elevation": 5025,
         "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
         "section": "四座山峰"
       },
       {
         "id": "siguniang-er",
+        "detailCore": true,
         "label": "二峰",
         "point": [
           102.90862,
@@ -34,6 +36,7 @@ const otherPeakGroups = {
       },
       {
         "id": "siguniang-san",
+        "detailCore": true,
         "label": "三峰",
         "point": [
           102.90707,
@@ -41,7 +44,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "source": "https://www.peakwiki.org/en/peak.php?pid=71",
-        "note": "三峰和北邻的幺妹峰都由花岗岩组成。两座峰顶相距约 2.9 公里。",
+        "note": "三峰是幺妹峰南面最近的一座。沿两峰间的山脊看，一道鞍部把两个峰顶分开，峰顶相距约 2.9 公里。",
         "elevation": 5355,
         "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
         "section": "四座山峰"
@@ -72,6 +75,7 @@ const otherPeakGroups = {
       },
       {
         "id": "siguniang-changping",
+        "detailCore": true,
         "label": "长坪沟",
         "kind": "site",
         "section": "三条沟谷",
@@ -82,11 +86,13 @@ const otherPeakGroups = {
           31.1138315
         ],
         "source": "https://www.openstreetmap.org/node/4478835190",
+        "aliases": ["木骡子","木骡子草甸"],
         "positionLabel": "木骡子草甸",
         "note": "四峰西侧的长谷。地图标在沟内的木骡子草甸，森林到这里退开，谷底变宽，可以辨认四姑娘山西侧的高陡山壁。"
       },
       {
         "id": "siguniang-haizi",
+        "detailCore": true,
         "label": "海子沟",
         "kind": "site",
         "section": "三条沟谷",
@@ -97,6 +103,7 @@ const otherPeakGroups = {
           31.0517257
         ],
         "source": "https://www.openstreetmap.org/way/379715040",
+        "aliases": ["花海子","花海子湿地"],
         "positionLabel": "花海子湿地",
         "note": "四峰东南侧的曲折槽谷。地图标在花海子湿地；沿沟向高处看，山谷分出支沟，两侧还能找到冰川留下的湖盆。"
       }
@@ -185,6 +192,7 @@ const otherPeakGroups = {
       },
       {
         "id": "luorong",
+        "detailCore": true,
         "label": "洛绒牛场",
         "kind": "site",
         "point": [
@@ -197,7 +205,7 @@ const otherPeakGroups = {
           "Luorong Pasture"
         ],
         "source": "https://www.openstreetmap.org/way/533086209",
-        "note": "三神山之间的一片高山草甸。央迈勇在西南，夏诺多吉在东南；谷底的溪流穿过草地。"
+        "note": "三神山之间的一片高山草甸。央迈勇在西南，夏诺多吉在东偏南；谷底的溪流穿过草地。"
       },
       {
         "id": "milk",
@@ -229,6 +237,7 @@ const otherPeakGroups = {
       },
       {
         "id": "chonggu-temple",
+        "detailCore": true,
         "label": "冲古寺",
         "kind": "site",
         "point": [

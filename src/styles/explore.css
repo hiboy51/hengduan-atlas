@@ -58,3 +58,8 @@
 #hengduan-atlas .exploration-exit button:not([hidden])+button:not([hidden]){color:#93472d}
 #hengduan-atlas .exploration-exit button:hover{text-decoration:underline;text-underline-offset:4px}
 #hengduan-atlas .exploration-exit button:focus-visible{outline:2px solid #93472d;outline-offset:2px}
+#atlas-explore .explore-trails{display:flex;flex-wrap:wrap;align-items:center;column-gap:.9rem;margin:0 0 .75rem;padding:0 0 .5rem;border-bottom:1px solid #c7c5af}
+#atlas-explore .explore-trails::before{content:"主题";font:700 .875rem/1.5 serif;letter-spacing:.1em;color:#9c4023}
+#hengduan-atlas #atlas-explore .explore-trails button{min-height:40px;padding:.25rem 0;color:#27473f;font-size:.9rem;text-decoration:underline;text-decoration-color:#879d8c;text-underline-offset:.32em}
+#hengduan-atlas #atlas-explore .explore-trails button:is(:hover,:focus-visible){color:#9c4023}
+#atlas-explore.explore-browsing .explore-trails{display:none}

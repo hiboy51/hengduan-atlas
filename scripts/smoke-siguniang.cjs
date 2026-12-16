@@ -51,7 +51,7 @@ async function check(browser,width){
     await route('place=siguniang');
     await read();
     await page.locator('#ha-place-facts .trip-article').click();
-    await route('article=mountain-biodiversity');
+    await route('article=siguniang-ridge');
     await page.goBack();
     await route('place=siguniang');
     await page.locator('.head [data-mode=places]').click();

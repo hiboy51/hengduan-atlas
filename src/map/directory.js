@@ -1,4 +1,5 @@
 const extraAliases={
+  pearl:['卓玛拉措'],muge:['野人海'],
   gongga:['木雅贡嘎','贡嘎雪山'],
   siguniang:['四姑娘山','幺妹峰'],
   baishui:['白水1号冰川','白水一号冰川'],
@@ -45,6 +46,11 @@ function atlasSearchRank(name,terms,query){
   return rank;
 }
 
+/* @include content/exploration-trails.js */
+function memberCategories(member){
+  return [...new Set([member.kind,...(member.categories||[]),...(member.kind==='lake'?['site']:[])])];
+}
+
 const localPlaceTerms=Object.fromEntries(Object.entries(places).map(([id,[name]])=>[
   id,[name,landmarkGeography[id]?.[0],...(catalogAdditions[id]?.aliases||[]),...(extraAliases[id]||[])].filter(Boolean).map(atlasSearchText)
 ]));
@@ -88,12 +94,13 @@ function groupDirectoryLink(id,group,member=null){
 
 function renderLandmarkDirectory(){
   const query=atlasSearchText(placeQuery.value);
+  const trail=findTrail(query);
   const items=[];
   const entries=[];
   const showGroups=category.value==='all'||category.value==='site';
   const represented=new Set();
   let groupCount=0;
-  if(showGroups){
+  if(showGroups&&!trail){
     for(const {id,group,terms} of groupDirectoryEntries){
       const rank=atlasSearchRank(group.title,terms,query);
       if(!Number.isFinite(rank)) continue;
@@ -104,13 +111,13 @@ function renderLandmarkDirectory(){
   }
   for(const {id,group,member,terms} of groupDirectoryMembers){
     if(!query&&(category.value==='all'||category.value==='site'&&member.directoryUnderGroup)) continue;
-    if(category.value!=='all'&&category.value!==member.kind) continue;
-    const rank=atlasSearchRank(member.label,terms,query);
+    if(category.value!=='all'&&!memberCategories(member).includes(category.value)) continue;
+    const rank=trail?trail.stops.get(member.id)?.index:atlasSearchRank(member.label,terms,query);
     if(Number.isFinite(rank)) entries.push({node:groupDirectoryLink(id,group,member),rank});
   }
   for(const [id,[name]] of Object.entries(places)){
     if(category.value!=='all'&&!landmarkCategories[id].includes(category.value)) continue;
-    const rank=atlasSearchRank(name,localPlaceTerms[id],query);
+    const rank=trail?trail.stops.get(id)?.index:atlasSearchRank(name,localPlaceTerms[id],query);
     if(!Number.isFinite(rank)) continue;
     items.push({id,rank});
     // In browsing mode a group represents its members. In a search only hide duplicate entry points.

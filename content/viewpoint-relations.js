@@ -132,13 +132,13 @@ const viewpointRelations={
   "zheduo-lookout": {
     "label": "折多山观雪台",
     "area": "close-zheduo",
-    "explanation": "沿着垭口往北看，山脊从公路越岭的低处抬向北侧山肩。",
-    "source": "https://www.kangding.gov.cn/kdcsjs/article/107034",
+    "explanation": "从观雪台向西看，公路越过山口，山坡向新都桥一侧降下去。虚线标出照片的朝向。",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%8A%98%E5%A4%9A%E5%B1%B1%E4%B8%8A%E7%9A%84%E5%B1%B1%E5%8F%A3%E5%BE%80%E8%A5%BF%E7%9C%BA%E6%9C%9B_-_panoramio.jpg",
     "point": [
-      101.806215,
-      30.081283
+      101.7954,
+      30.073987
     ],
-    "subject": "北侧山肩",
+    "subject": "西侧坡面",
     "angle": 30,
     "zoom": 155
   },

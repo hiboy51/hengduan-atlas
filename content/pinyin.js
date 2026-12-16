@@ -47,4 +47,6 @@ const atlasPinyin={
   入:'ru',商:'shang',宿:'su',枢:'shu',纽:'niu',给:'ji',补:'bu',贸:'mao',食:'shi',
   两:'liang',望:'wang',片:'pian',
   梭:'suo',泥:'ni',霍:'huo',鲜:'xian',
+  人:'ren',位:'wei',卓:'zhuo',叶:'ye',埂:'geng',如:'ru',旧:'jiu',柯:'ke',梗:'geng',环:'huan',
+  看:'kan',秋:'qiu',茹:'ru',赏:'shang',越:'yue',野:'ye',隧:'sui',骡:'luo',
 };

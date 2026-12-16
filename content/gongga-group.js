@@ -33,6 +33,7 @@ const GonggaGroup= {
     },
     {
       "id": "zhongshan",
+      "detailCore": true,
       "label": "中山峰",
       "point": [
         101.92299,
@@ -52,6 +53,7 @@ const GonggaGroup= {
     },
     {
       "id": "edgar",
+      "detailCore": true,
       "label": "爱德嘉峰",
       "point": [
         101.91265,
@@ -70,6 +72,7 @@ const GonggaGroup= {
     },
     {
       "id": "riwuqie",
+      "detailCore": true,
       "label": "日乌且峰",
       "point": [
         101.8702,
@@ -90,6 +93,7 @@ const GonggaGroup= {
     },
     {
       "id": "reddomain",
+      "detailCore": true,
       "label": "勒多曼因",
       "point": [
         101.83712,
@@ -110,6 +114,7 @@ const GonggaGroup= {
     },
     {
       "id": "daddomain",
+      "detailCore": true,
       "label": "达多曼因",
       "point": [
         101.84441,
@@ -130,6 +135,7 @@ const GonggaGroup= {
     },
     {
       "id": "xiaogongga",
+      "detailCore": true,
       "label": "小贡嘎",
       "point": [
         101.8771817,
@@ -141,6 +147,7 @@ const GonggaGroup= {
     },
     {
       "id": "jiazi",
+      "detailCore": true,
       "label": "嘉子峰",
       "point": [
         101.8866491,
@@ -152,6 +159,7 @@ const GonggaGroup= {
     },
     {
       "id": "longshan",
+      "detailCore": true,
       "label": "龙山",
       "point": [
         101.8916273,
