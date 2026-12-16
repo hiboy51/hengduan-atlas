@@ -229,7 +229,8 @@
 
 /* The map key doubles as the progress meter. Only retry captures a tap. */
 #hengduan-atlas.folio .scene #ha-layer-load:not([hidden]){position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:clamp(12px,.8rem,16px);letter-spacing:.025em;line-height:1.5;color:#fff7de}
-#ha-layer-load:not([hidden])~:is(#ha-map-kind,#ha-image-scale,#ha-grid){display:none!important}
+.map-brand:has(#ha-layer-load:not([hidden])) #ha-grid,
+#ha-layer-load:not([hidden])~:is(#ha-map-kind,#ha-image-scale){display:none!important}
 #ha-layer-load b{font-weight:600}
 #ha-layer-load span{color:#ffda96;font-variant-numeric:tabular-nums}
 #ha-layer-load span:empty{display:none}

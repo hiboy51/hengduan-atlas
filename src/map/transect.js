@@ -2,13 +2,16 @@ const sectionTransect={latitude:29.60,west:98.90,east:102.34};
 const sectionRivers=['15','540','309'];
 const sectionLongitude=fraction=>sectionTransect.west+(sectionTransect.east-sectionTransect.west)*fraction;
 const sectionKm=(sectionTransect.east-sectionTransect.west)*latitudeScale*Math.cos(sectionTransect.latitude*Math.PI/180);
+// The three long ridge labels meet near the southern Nu on desktop. Pick
+// another point on that river, keeping its usual location on a narrow map.
+const wideRiverAnchors=new WeakMap();
 const overviewRiverLabels=[
-  ['怒江','146',26.82],['澜沧江','40',29.18],['金沙江','15',31.45],
+  ['怒江','146',26.82,28.55],['澜沧江','40',29.18],['金沙江','15',31.45],
   ['雅砻江','540',30.80],['大渡河','309',29.06],['岷江','367',30.86]
-].map(([name,id,latitude])=>{
+].map(([name,id,latitude,wideLatitude])=>{
   const points=rangeWater[id].flat();
-  const nearest=points.reduce((best,point)=>Math.abs(point[1]-latitude)<Math.abs(best[1]-latitude)?point:best);
-  return [name,...nearest];
+  const nearest=lat=>points.reduce((best,point)=>Math.abs(point[1]-lat)<Math.abs(best[1]-lat)?point:best);
+  return [name,...nearest(latitude),wideLatitude&&nearest(wideLatitude)];
 });
 const sectionCrossings=sectionRivers.map(id=>{
   for(const part of rangeWater[id]){

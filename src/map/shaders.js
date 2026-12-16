@@ -21,9 +21,10 @@ const terrainFragment=`
     uniform vec4 clipArea;
     uniform vec4 tint;
     uniform float exaggeration;
-    uniform lowp sampler2D detailShade;
+    uniform highp sampler2D detailShade;
     uniform float shadeBlend;
     uniform float chapterWash;
+    uniform float travelLod;
     uniform float contour;
     uniform float distanceHint;
     uniform float activeHeight;
@@ -51,7 +52,9 @@ const terrainFragment=`
     uniform vec4 coreOpticalBounds;
     uniform float coreMix;
     uniform float modelScene;
-    uniform vec4 focusAxis;
+    uniform lowp sampler2D atlasMask;
+    uniform vec4 maskBounds;
+    uniform vec4 ridgeBounds;
     uniform vec4 focusTone;
     uniform float contextSurface;
     uniform float paperEdge;
@@ -108,7 +111,16 @@ const terrainFragment=`
       float weight=opticalPatchWeight(point,bounds,feather);
       if(weight==0.0||amount<=0.0) return underlay;
       float edge=1.0-weight;
-      vec3 detail=textureGrad(imagery,uv,dx*exp2(.85*edge),dy*exp2(.85*edge)).rgb;
+      vec3 detail;
+      if(travelLod>0.5){
+        // Select a trilinear mip from the projected pixel footprint. Keep
+        // the full mesh, source imagery, seam grading and canvas resolution.
+        vec2 texels=vec2(textureSize(imagery,0));
+        float span=max(length(dx*texels),length(dy*texels));
+        detail=textureLod(imagery,uv,log2(max(span,.001))+.85*edge).rgb;
+      }else{
+        detail=textureGrad(imagery,uv,dx*exp2(.85*edge),dy*exp2(.85*edge)).rgb;
+      }
       // In the overlap, match the coarse colour of both co-registered views.
       // Low-pass correction is gradually removed before the full-detail centre.
       vec3 low=opticalLowPass(imagery,uv,bounds,clamp(feather*.13,.24,2.8));
@@ -142,42 +154,76 @@ const terrainFragment=`
         float coverage=max(relief.r,max(relief.g,relief.b));
         vec3 rangeColor=relief.rgb/max(coverage,.001);
         float rangeWeight=smoothstep(.06,.68,coverage*regionalMask);
+        // The study area sets the visible edge. Texture bounds only guard
+        // against sampling stretched edge texels on the neighbouring mesh.
+        float zone=texture(atlasMask,(model.xz-maskBounds.xy)/(maskBounds.zw-maskBounds.xy)).r;
+        float spine=0.,selected=0.;
         if(focusTone.a>0.0){
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
-          rangeWeight*=mix(1.0,.39,smoothstep(.10,.25,distance(hue,rangeColor)));
+          float own=1.-smoothstep(.045,.144,distance(hue,rangeColor));
+          spine=texture(atlasMask,(model.xz-ridgeBounds.xy)/(ridgeBounds.zw-ridgeBounds.xy)).g;
+          selected=max(own*rangeWeight,spine*.86);
+          zone=max(zone,selected*focusTone.a);
         }
-        // Elevation sets the paper colour. Warm NW light and cool reflected
-        // light retain relief even where the seven range washes overlap.
-        vec3 normal=normalize(vec3(-grad.x*exaggeration,1.0,-grad.y*exaggeration));
-        vec3 light=normalize(vec3(-.80,.57,-.53));
-        float sun=dot(normal,light);
-        float crest=regionalMask*(relief.a-.49);
-        vec3 paper=mix(vec3(.105,.260,.252),vec3(.30,.45,.38),smoothstep(.2,2.7,model.y));
-        paper=mix(paper,vec3(.575,.618,.509),smoothstep(2.3,3.95,model.y));
-        paper=mix(paper,vec3(.765,.704,.609),smoothstep(3.8,4.8,model.y));
-        float alpine=smoothstep(4.65,5.65,model.y);
-        paper=mix(paper,vec3(.975,.956,.86),alpine);
-        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
-        float wash=rangeWeight*(focusTone.a>0.0?.69:.43)*(1.0-.78*alpine);
-        wash*=mix(1.0,.18,chapterWash);
-        vec3 base=mix(paper,pigment,wash);
-        float shade=smoothstep(-.58,.85,sun);
-        vec3 shadow=base*vec3(.47,.57,.62)+vec3(.025,.045,.054);
-        vec3 lit=base*vec3(1.095,1.07,1.015)+vec3(.047,.04,.037);
-        modelColor=mix(shadow,lit,shade)+crest*vec3(.235,.225,.19);
-        // Retire the contour at scales too small to distinguish adjacent lines.
-        float contourZ=model.y*.8;
-        float footprint=max(.002,fwidth(contourZ));
-        float ink=1.0-smoothstep(.0,footprint*.95,abs(fract(contourZ+.5)-.5));
-        ink*=(1.0-smoothstep(.09,.29,footprint))*smoothstep(.3,1.2,model.y);
-        modelColor=mix(modelColor,vec3(.16,.24,.195),.13*ink);
-        modelColor=mix(vec3(.10,.245,.26),modelColor,smoothstep(.01,.12,model.y));
+        // North-west light is fixed to the ground, including during a turn.
+        // The first frame and the optional detail share a single palette.
+        float rim=min(edge.x,edge.y);
+        float interior=smoothstep(0.,.045,rim);
+        float strength=.10+.90*zone;
+        float sun=dot(normalize(vec3(grad,1.0)),vec3(.77,.57,.28));
+        float crest=clamp(1.47*(relief.a-.47),-1.,1.)*regionalMask;
+        float exposure=.49+1.38*(sun-.28)+.14*crest;
+        float h=model.y;
         if(shadeBlend>0.0){
           vec2 size=vec2(textureSize(detailShade,0));
-          float rock=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).r-.502;
-          float reliefWeight=shadeBlend*regionalMask;
-          modelColor+=rock*reliefWeight*vec3(.49,.452,.393);
+          vec3 field=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).rgb;
+          // Only the colour ramp uses the low-frequency height tint. Profile
+          // readings and the surface itself always come from the original DEM.
+          float amount=shadeBlend*interior;
+          exposure=mix(exposure,(field.g-.17)/.66,amount);
+          crest=mix(crest,clamp((field.r-field.g)/.14,-1.,1.),amount);
+          h=mix(h,7.2*clamp(.5+(field.b-field.g)/.36,0.,1.),.76*amount);
         }
+        float gain=mix(1.13,1.35,interior*shadeBlend);
+        float light=clamp(.50+gain*(exposure-.47)*strength,0.,1.);
+        float high=smoothstep(3.18,4.78,h);
+        float rock=smoothstep(4.18,5.58,h);
+        float peak=smoothstep(5.0,5.75,h);
+
+        // Jade valley, cool reflected sky on the shaded flanks, ivory summits.
+        vec3 shadow=mix(vec3(.12,.315,.323),vec3(.18,.31,.39),smoothstep(.7,3.35,h));
+        shadow=mix(shadow,vec3(.305,.415,.516),high);
+        shadow=mix(shadow,vec3(.61,.753,.827),rock);
+        vec3 lit=mix(vec3(.37,.66,.565),vec3(.684,.758,.561),smoothstep(.36,3.25,h));
+        lit=mix(lit,vec3(.946,.803,.629),high);
+        lit=mix(lit,vec3(1.,.987,.936),rock);
+        modelColor=mix(shadow,lit,smoothstep(.148,.84,light));
+        modelColor+=vec3(.213,.211,.197)*(light-.47);
+        modelColor+=vec3(.031,.036,.045)*smoothstep(2.3,4.9,h);
+        modelColor=mix(modelColor,vec3(.643,.779,.763),.14*(1.-smoothstep(.7,2.15,h)));
+
+        // Warm light on exposed upper crests only. Keep white paper in reserve
+        // on the highest faces and leave the gold profile line distinct.
+        float glint=smoothstep(.46,.78,light)*smoothstep(-.02,.51,crest);
+        glint*=smoothstep(3.72,4.66,h)*(1.-.72*peak)*zone;
+        modelColor=mix(modelColor,vec3(1.,.769,.435),glint*.82);
+        modelColor=mix(modelColor,vec3(1.,.981,.91),peak*smoothstep(.17,.74,light)*.59);
+        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
+        float wash=rangeWeight*.105*(1.-peak)*(1.-chapterWash)*zone;
+        modelColor=mix(modelColor,modelColor*mix(vec3(1.),pigment,.64)+pigment*.24,wash);
+        float veil=clamp((depth/distanceHint-.89)*.36,0.,.31);
+        modelColor=mix(modelColor,vec3(.89,.865,.738),(1.-zone)*.59);
+        if(focusTone.a>0.){
+          // A print wash preserves the light-to-dark relief of the chosen
+          // slopes. Keep snow lights legible and cool the surrounding hills.
+          float grey=luma(modelColor);
+          vec3 quiet=mix(modelColor,vec3(grey)*vec3(.90,1.,1.06),.47)*.84;
+          vec3 ink=focusTone.rgb*vec3(1.08,1.02,1.);
+          vec3 ridge=mix(modelColor,ink*(.18+.97*grey),(.54+.27*spine)*(1.-.69*peak));
+          ridge+=vec3(.042,.039,.018)*spine*smoothstep(.38,.90,light);
+          modelColor=mix(modelColor,mix(quiet,ridge,smoothstep(.04,.9,selected)),focusTone.a);
+        }
+        modelColor=mix(modelColor,vec3(.96,.911,.78),veil);
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);
@@ -261,16 +307,6 @@ const terrainFragment=`
       if(activeHeight>0.0){
         float band=1.0-smoothstep(.055,.13,abs(model.y-activeHeight));
         color=mix(color,vec3(.96,.71,.42),band*.78);
-      }
-      if(focusTone.a>0.0){
-        vec2 axis=focusAxis.zw-focusAxis.xy;
-        vec2 offset=model.xz-focusAxis.xy;
-        float t=clamp(dot(offset,axis)/max(dot(axis,axis),.001),0.0,1.0);
-        float distanceToAxis=length(offset-t*axis);
-        float attention=1.0-smoothstep(21.0,173.0,distanceToAxis);
-        float luma=dot(color,vec3(.2126,.7152,.0722));
-        color=mix(mix(vec3(luma),color,.80)*.89,color,attention);
-        color=mix(color,focusTone.rgb*(.55+.49*luma),attention*.065);
       }
       float haze=clamp((depth/distanceHint-.65)*.28,0.0,.38);
       vec3 mist=scanMode>.5?vec3(.29,.46,.49):(photoMode>.5?vec3(.42,.51,.55):vec3(.71,.67,.575));

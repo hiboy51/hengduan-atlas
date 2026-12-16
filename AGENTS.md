@@ -11,6 +11,8 @@
 
 默认只做本地 Debug 构建、验证与 Git 提交，提供本机预览链接。用 `python3 scripts/debug.py` 启动或 `python3 scripts/debug.py --build-only` 更新已有服务。未经用户明确要求发布，不执行推送、远端工作流或公网部署。
 
+按 [Git 开发、验收与发布](docs/release-workflow.md) 管理三类任务。常规修复、数据导入更新、功能开发分别使用 `codex/fix/`、`codex/data/`、`codex/feature/` 短分支。需要合版时才用 `codex/release/版本号`，列出全部类型并合并检查。自动检查、用户验收与发布授权分别记录。
+
 ## 迭代交付记录
 
 每轮交付分别列出本轮原计划、本轮追加和后续计划。原计划与追加逐项交代完成情况、未完成事项及验证范围。没有追加时注明无。后续计划简列优先顺序，保留未解决的问题。同步更新 docs/exploration-roadmap.md，提交日志按本仓库规则单列。

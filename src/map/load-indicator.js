@@ -59,28 +59,53 @@ function followLayer(area,core){
     paintLayerNotice();
   },350);
 }
-function requestSceneLayer(bundle,install){
+// Keep the shared valley when switching lakes, and the separate foreground
+// around a viewpoint. Retiring a job must not evict an already decoded tile.
+function retireLocalLayers(area,core,station){
+  const early=window.atlasInitialLayer;
+  if(!early&&!pendingSceneLayers.size) return;
+  const keep=bundle=>bundle===demSource[area]?.bundle||bundle===demSource[core]?.bundle||
+    bundle===demSource[station]?.bundle;
+  if(early&&!keep(early.bundle)){
+    delete window.atlasInitialLayer;
+    early.controller.abort();
+  }
+  for(const [bundle,job] of pendingSceneLayers){
+    if(!job.local||keep(bundle)) continue;
+    pendingSceneLayers.delete(bundle);
+    job.controller.abort();
+  }
+}
+function requestSceneLayer(bundle,install,local=false){
   if(pendingSceneLayers.has(bundle)) return;
-  const job={loaded:0,failed:false};
+  const early=window.atlasInitialLayer;
+  const initial=early?.bundle===bundle?early:null;
+  const controller=initial?.controller||new AbortController();
+  const job={loaded:0,failed:false,controller,local};
   pendingSceneLayers.set(bundle,job);
   const report=bytes=>{
+    if(pendingSceneLayers.get(bundle)!==job) return;
     job.loaded=bytes;
     if(layerFocus?.bundle===bundle) paintLayerNotice();
   };
-  const download=()=>window.atlasDownloadTile(bundle,report);
-  const early=window.atlasInitialLayer;
-  if(early?.bundle===bundle){
+  const download=()=>window.atlasDownloadTile(bundle,report,controller.signal);
+  if(initial){
     delete window.atlasInitialLayer;
-    early.report=report;
-    report(early.loaded);
+    initial.report=report;
+    report(initial.loaded);
   }
-  const response=early?.bundle===bundle?early.response.then(payload=>payload??download()):download();
+  const response=initial?initial.response.then(payload=>{
+    if(controller.signal.aborted) return;
+    return payload??download();
+  }):download();
   response.then(payload=>{
+    if(pendingSceneLayers.get(bundle)!==job) return;
     install(payload);
     pendingSceneLayers.delete(bundle);
     if(layerFocus?.bundle===bundle) clearLayerNotice();
     queueRender();
   }).catch(()=>{
+    if(pendingSceneLayers.get(bundle)!==job) return;
     job.failed=true;
     if(layerFocus?.bundle===bundle) paintLayerNotice();
     queueRender();

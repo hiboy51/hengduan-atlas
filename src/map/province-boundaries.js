@@ -9,7 +9,8 @@ function updateProvinceLayer(view,detail,blend,exaggeration,distance){
     const layer=new T.Group();
     const material=new T.RawShaderMaterial({
       glslVersion:T.GLSL3,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false,
-      uniforms:{strength:{value:0},bounds:{value:areaBounds(region)},viewport:{value:new Float32Array([1,1])},dashSpan:{value:9}},
+      uniforms:{atlasMask:{value:view.mask.texture},maskBounds:{value:view.mask.bounds},
+        strength:{value:0},bounds:{value:areaBounds(region)},viewport:{value:new Float32Array([1,1])},dashSpan:{value:9}},
       vertexShader:`
         precision highp float;
         uniform mat4 modelViewMatrix, projectionMatrix;
@@ -38,7 +39,8 @@ function updateProvinceLayer(view,detail,blend,exaggeration,distance){
       fragmentShader:`
         precision highp float;
         uniform float strength, dashSpan;
-        uniform vec4 bounds;
+        uniform vec4 bounds, maskBounds;
+        uniform sampler2D atlasMask;
         in float walk, across;
         in vec2 mapPoint;
         out vec4 result;
@@ -53,8 +55,9 @@ function updateProvinceLayer(view,detail,blend,exaggeration,distance){
           float inner=(1.-smoothstep(.29,.63,abs(across)))*dash;
           vec2 distanceFromEdge=min(mapPoint-bounds.xy,bounds.zw-mapPoint);
           float crop=smoothstep(0.,10.,min(distanceFromEdge.x,distanceFromEdge.y));
+          float zone=texture(atlasMask,(mapPoint-maskBounds.xy)/(maskBounds.zw-maskBounds.xy)).r;
           result=vec4(mix(vec3(.15,.19,.17),vec3(.87,.83,.72),inner*.99),
-            strength*crop*max(.47*outer,.91*inner));
+            strength*crop*zone*max(.47*outer,.91*inner));
         }
       `
     });
@@ -117,7 +120,7 @@ function updateProvinceLayer(view,detail,blend,exaggeration,distance){
   return entry.layer.children.length;
 }
 
-function drawFlatProvinceLayer(ctx,area,x,y,w,h,scale){
+function drawFlatProvinceLayer(ctx,area,x,y,w,h,scale,mask){
   ctx.save();
   ctx.beginPath();
   ctx.rect(x,y,w,h);
@@ -139,5 +142,16 @@ function drawFlatProvinceLayer(ctx,area,x,y,w,h,scale){
   ctx.strokeStyle='rgba(225,216,188,.89)';
   ctx.setLineDash([6*scale,3*scale]);
   ctx.stroke();
+  if(!mask.alpha){
+    const alpha=mask.alpha=document.createElement('canvas');
+    alpha.width=alpha.height=maskSize;
+    const dest=alpha.getContext('2d'),image=dest.createImageData(maskSize,maskSize);
+    for(let i=0;i<image.data.length;i+=4) image.data[i+3]=mask.bytes[i];
+    dest.putImageData(image,0,0);
+  }
+  const [x0,z0,x1,z1]=mask.bounds;
+  const sx=w/(area.x1-area.x0),sy=h/(area.z1-area.z0);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(mask.alpha,x+(x0-area.x0)*sx,y+(z0-area.z0)*sy,(x1-x0)*sx,(z1-z0)*sy);
   ctx.restore();
 }

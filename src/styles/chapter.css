@@ -1,11 +1,13 @@
 /* Marginal notes on the atlas plate. Keep the terrain alone in the gesture plane. */
 #hengduan-atlas .chapter-field{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 #hengduan-atlas .chapter-field svg{position:absolute;width:100%;height:100%;inset:0;overflow:hidden}
-#hengduan-atlas .chapter-field path{fill:none;stroke:#ffe2a1;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 1px #172c29)}
-#hengduan-atlas[data-chapter=rivers] .chapter-field path{stroke-dasharray:4 4;stroke:#fff8d9}
+#hengduan-atlas .chapter-field svg{fill:none;stroke:#ffde91;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#hengduan-atlas .chapter-field use{stroke:#132f37;stroke-width:4;opacity:.8}
+#hengduan-atlas[data-chapter=rivers] .chapter-field svg{stroke-dasharray:4 5;stroke:#fff8d9}
 #hengduan-atlas .chapter-field span{
   position:absolute;top:0;left:0;white-space:pre;text-align:center;
-  font:700 13px/22px var(--serif);color:#fffbe9;text-shadow:0 1px 3px #102d27,0 0 4px #102d27,1px 0 2px #102d27,-1px 0 2px #102d27;
+  font:700 13px/22px var(--serif);color:#fffbe9;text-shadow:0 1px 2px #102d27,0 0 4px #102d27,0 0 7px #102d27;
+  -webkit-text-stroke:1.7px #152f32;paint-order:stroke fill;
 }
 #hengduan-atlas .chapter-field span::first-line{font-size:15px;letter-spacing:.09em}
 #hengduan-atlas .chapter-field span::before,#hengduan-atlas .chapter-field span::after{
@@ -17,7 +19,7 @@
 #hengduan-atlas .chapter-field .south::before{bottom:100%}
 #hengduan-atlas .chapter-field .north::after{top:calc(100% + var(--reach) - 4px)}
 #hengduan-atlas .chapter-field .south::after{bottom:calc(100% + var(--reach) - 4px)}
-#hengduan-atlas .chapter-field .muted{opacity:.63}
+#hengduan-atlas .chapter-field .muted{opacity:.84}
 #hengduan-atlas.folio .scene .map-facts{bottom:20px;left:18px;width:min(355px,80%);padding:9px 15px 10px;background:#102f2cf2;border:1px solid #f9edd34d;border-radius:3px;color:#fff9e9}
 #hengduan-atlas.folio .map-facts .level-control:not([hidden]){display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:13px;color:inherit}
 #hengduan-atlas.folio .map-facts #ha-level{flex:1;min-width:60px;accent-color:#dfb271;min-height:32px}
@@ -52,3 +54,12 @@
 #hengduan-atlas.folio .scene .map-facts .chapter-foot{min-height:40px}
 #hengduan-atlas.folio .map-facts .example{font-variant-numeric:tabular-nums}
 #hengduan-atlas.folio .map-facts .chapter-jump{margin-inline-start:auto}
+
+/* A short profile and an even shorter slider compete in a narrow portrait
+   footer. Share the full width, keeping the compact pair in landscape. */
+@media(max-width:420px) and (min-height:630px){
+  #hengduan-atlas.folio .mobile-context-tools .map-facts :is(.level-control,#ha-profile){
+    grid-column:1/-1;
+  }
+  #hengduan-atlas.folio .mobile-context-tools .map-facts #ha-profile{height:54px}
+}

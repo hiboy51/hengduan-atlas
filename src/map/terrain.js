@@ -163,29 +163,91 @@ function drawProfile(canvas,amount){
     canvas.setAttribute('aria-label','自西向东，'+profile.marks.map((p,i)=>['沙鲁里山','雅砻江谷','大雪山'][i]+'约'+Math.round(p.height/100)*100+'米').join('，'));
   }
 }
-function mapFallback(canvas,area,model){
+/* @include src/map/atlas-mask.js */
+// The 2D atlas has no GPU or extra texture. Each elevation stop contains a
+// shaded RGB triplet followed by the RGB triplet of its sunlit slope.
+const flatTints=[
+  [0,44,98,99,111,176,153],[3200,41,73,91,195,214,166],
+  [4380,58,87,114,255,207,139],[5120,115,154,181,255,227,179],
+  [5900,175,210,222,255,252,238]
+];
+function flatAtlasPixel(data,index,z,rise,run){
+  const sun=clamp(.51+1.92*(.77*rise+.57*run),0,1);
+  let j=1;
+  while(j<flatTints.length-1&&z>flatTints[j][0]) j++;
+  const a=flatTints[j-1],b=flatTints[j];
+  const fraction=clamp((z-a[0])/(b[0]-a[0]),0,1);
+  for(let k=1;k<=3;k++){
+    const shadow=a[k]+fraction*(b[k]-a[k]);
+    const bright=a[k+3]+fraction*(b[k+3]-a[k+3]);
+    data[index+k-1]=shadow+sun*(bright-shadow);
+  }
+  data[index+3]=255;
+}
+const flatPaper=[222,219,194];
+function mapFallback(canvas,area,model,range){
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
-  let image=area.relief;
-  if(!image){
+  const key=model?'atlasRelief':'relief';
+  let image=area[key];
+  const mask=model?atlasMaskFor(canvas,range):null;
+  if(!image||(model&&area.lastRange!==range)){
+    if(model) area.lastRange=range;
     image=document.createElement('canvas');
     image.width=area.w;image.height=area.h;
     const dest=image.getContext('2d');
     const img=dest.createImageData(area.w,area.h);
+    const dx=2000*(area.x1-area.x0)/(area.w-1),dy=2000*(area.z1-area.z0)/(area.h-1);
     for(let row=0;row<area.h;row++) for(let col=0;col<area.w;col++){
       const i=row*area.w+col,z=area.sample[i];
       const a=area.sample[i-Math.min(col,1)],b=area.sample[i+Math.min(area.w-col-1,1)];
+      if(model){
+        const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
+        const x=area.x0+col*dx/2000,y=area.z0+row*dy/2000;
+        const inside=flatMaskSample(mask.bytes,0,mask.bounds,x,y);
+        const selected=range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
+        const shade=.18+.82*Math.max(inside,selected);
+        flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy);
+        const grey=img.data[i*4+1];
+        for(let k=0;k<3;k++){
+          const c=img.data[i*4+k];
+          const paper=c+(1-shade)*(flatPaper[k]-c)*.74;
+          img.data[i*4+k]=range?
+            (.46*paper+.4*grey)*(1-selected)+selected*(c*.4+(55+.83*grey)*range.rgb[k]*.74):paper;
+        }
+        continue;
+      }
       const shadow=Math.max(.53,Math.min(1.3,1+(b-a)/(area.step*1.5)));
       const t=Math.max(0,Math.min(1,(z-950)/5400));
       img.data.set([Math.round((49+179*t)*shadow),Math.round((92+143*t)*shadow),Math.round((75+154*t)*shadow),255],i*4);
     }
-    dest.putImageData(img,0,0);area.relief=image;
+    dest.putImageData(img,0,0);area[key]=image;
   }
   const scale=Math.min(canvas.width/image.width,canvas.height/image.height);
   const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(canvas.height-h)/2;
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.drawImage(image,x,y,w,h);
-  if(model) drawFlatProvinceLayer(ctx,area,x,y,w,h,canvas.width/canvas.clientWidth);
+  if(model){
+    // Composite the province lines through the geographic mask before
+    // laying in the relief. Only fade a sheet edge where it meets a gutter.
+    ctx.save();
+    drawFlatProvinceLayer(ctx,area,x,y,w,h,canvas.width/canvas.clientWidth,mask);
+    ctx.globalCompositeOperation='destination-over';
+    ctx.drawImage(image,x,y,w,h);
+    if(x>.5||y>.5){
+      const gradient=x>.5?ctx.createLinearGradient(x,0,x+w,0):ctx.createLinearGradient(0,y,0,y+h);
+      gradient.addColorStop(0,'transparent');
+      gradient.addColorStop(.075,'black');
+      gradient.addColorStop(.925,'black');
+      gradient.addColorStop(1,'transparent');
+      ctx.globalCompositeOperation='destination-in';
+      ctx.fillStyle=gradient;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+    }
+    ctx.globalCompositeOperation='destination-over';
+    ctx.fillStyle='rgb('+flatPaper.join(',')+')';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.restore();
+  }else ctx.drawImage(image,x,y,w,h);
   canvas.dataset.provinceLines=String(model?provincialBoundaries.paths.length:0);
   canvas.dataset.mode='relief';
   return (u,v)=>{
@@ -207,9 +269,9 @@ const ridgeColorBounds=opticalBounds(overviewReliefData);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
-    detailShade:null,shadeBlend:0,chapterWash:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
-    stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
-    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
+    detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
+    wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,ridgeBounds:noClip,focusTone:noClip
   };
   return new T.RawShaderMaterial({
     glslVersion:T.GLSL3,vertexShader:terrainVertex,fragmentShader:terrainFragment,side:T.DoubleSide,
@@ -596,7 +658,7 @@ function terrainLayerReady(id){
     asset.height=height;
     if(isLocalTile(id)) satelliteData[id].image=image;
     else reliefLight[id]=light;
-  });
+  },isLocalTile(id));
   return false;
 }
 function overviewScene(){return ridgeMapScene()&&!state.ridge;}
@@ -631,14 +693,15 @@ function overviewVectorHeight(area,x,z){
 
 // Request the extra relief only after the first interactive frame. The
 // geographic grid, labels and profile remain usable without this texture.
-function atlasShade(view,model){
-  if(!model) return 0;
+function atlasShade(view,options){
+  if(!options.modelBlend) return 0;
   if(view.shadeTexture){
     const blend=motion.matches?1:clamp((performance.now()-view.shadeStart)/360,0,1);
     view.shadeFading=blend<1;
     return blend;
   }
-  if(!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
+  // A satellite deep link can briefly show the base map while imagery loads.
+  if(options.model&&!options.warmSatellite&&!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
     view.shadeRequested=true;
     const image=new Image();
     image.fetchPriority='low';
@@ -657,10 +720,24 @@ function atlasShade(view,model){
   return 0;
 }
 
+// Only ease texture filtering during a local flight that's missing frames.
+// Reuse the previous approach's timings for the first frame of its return.
+// A gesture, reduced motion or a settled camera always uses full filtering.
+function localFlightFilter(view){
+  if(!flight?.localApproach) return 0;
+  const now=performance.now();
+  if(flight.lastDraw!==undefined){
+    const interval=Math.min(120,now-flight.lastDraw);
+    view.motionGap=(view.motionGap??interval)*.7+interval*.3;
+  }
+  flight.lastDraw=now;
+  if(view.motionGap>50) flight.travelLod=true;
+  return Number(Boolean(flight.travelLod));
+}
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
   view.shadeFading=false;
-  const shadeBlend=atlasShade(view,options.modelBlend>0);
+  const shadeBlend=atlasShade(view,options);
   view.renderer.domElement.dataset.shade=shadeBlend>0?'detail':'base';
   const showPhoto=(options.satellite||options.modelBlend<1)&&!options.scan;
   const context=getOverviewContext();
@@ -674,24 +751,33 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   view.renderer.domElement.dataset.core=core?.id||'';
   for(const item of view.terrain.values()) item.mesh.visible=false;
   const range=mountainRanges[options.focusRange];
-  const focusAxis=range?[...world(...range.trace[0]),...world(...range.trace.at(-1))]:noClip;
-  const focusTone=range?[...range.rgb,1]:noClip;
+  const mask=atlasMaskFor(view,range);
+  if(!mask.texture){
+    const tex=mask.texture=new T.DataTexture(mask.bytes,maskSize,maskSize,T.RGBAFormat);
+    tex.minFilter=tex.magFilter=T.LinearFilter;
+    tex.needsUpdate=true;
+  }
+  // Retain the last ridge field during the reverse flight.
+  const amount=updateTerrainMix(view,'ridgeMix',range?1:0);
+  const focusTone=amount&&mask.range?[...mask.range.rgb,amount]:noClip;
   const corePhoto=core?getOptical(view,core):null;
   const planes=terrainClipPlanes(view.camera,exaggeration);
+  const travelLod=localFlightFilter(view);
   function display(area,clipArea){
     const tile=getMesh(view,area);
     const backdrop=area===context;
     selectTerrainBlocks(tile,planes);
     if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
-      detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,
+      detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
       contour:options.lines?(detail===region?.5:.2):0,
       localBlend:options.model||backdrop?0:tile.light?1:-1,
       surfaceBounds:areaBounds(backdrop?region:area),paperEdge:0,modelScene:options.modelBlend,
-      contextSurface:Number(backdrop),focusAxis,focusTone,
+      contextSurface:Number(backdrop),focusTone,
+      atlasMask:mask.texture,maskBounds:mask.bounds,ridgeBounds:mask.ridgeBounds,
       lighting:tile.light||rootTile.light,baseLighting:rootTile.light,overviewRelief:rootTile.overviewRelief,ridgeColorBounds,
       baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds:widePhoto?wideOpticalBounds:noClip,baseOpticalBounds,
       closeOptical:closePhoto,closeOpticalBounds:closePhoto?opticalBounds(closeAsset):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
@@ -899,8 +985,12 @@ function drawTerrain(canvas,camera,options={}){
   if(view&&options.warmSatellite&&options.area?.startsWith('close-')&&terrainLayerReady(options.area)){
     getOptical(view,{id:options.area});
   }
-  const widePhoto=needsPhoto?getOptical(view,getOverviewContext()):null;
-  const regionalPhoto=needsPhoto&&zoom>=8?getOptical(view,region):null;
+  // Fetch the two shared backdrops after the chosen valley on a cold visit.
+  // Cached textures stay visible and failed foreground requests fall back.
+  const parent=needsPhoto&&options.area?.startsWith('close-')?demSource[options.area]:null;
+  const waitForParent=parent?.bundle&&!parent.height&&!pendingSceneLayers.get(parent.bundle)?.failed;
+  const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
+  const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
   const detail=options.departureArea?getArea(options.departureArea):
     options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
@@ -908,7 +998,7 @@ function drawTerrain(canvas,camera,options={}){
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    return mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model);
+    return mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange]);
   }
   canvas.dataset.mode='webgl';
   // A deep link can deliver the close-up well before the wide basemap.

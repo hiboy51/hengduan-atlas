@@ -174,9 +174,8 @@
 #hengduan-atlas .scene .range-key::before{display:none}
 #hengduan-atlas .range-key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #hengduan-atlas .range-key span::before{content:"";width:9px;height:9px;border-radius:2px;background:#e5bd81}
-#hengduan-atlas .range-key span+span::before{width:13px;height:2px;background:#8bcbc5}
-#hengduan-atlas .range-key span.province-legend{color:#c7c6b8}
-#hengduan-atlas .range-key span.province-legend::before{height:0;border-top:2px dashed #ded5bf;background:none;border-radius:0}
+#hengduan-atlas .range-key span+span::before{width:13px;height:2px;background:#b1f1f6;box-shadow:0 0 0 1px #103c50bb}
+#hengduan-atlas .range-key span.province-legend::before{height:0;border-top:2px dashed #ded5bf;background:none;box-shadow:none;border-radius:0}
 #hengduan-atlas .range-key.extent-active span{display:none}
 #hengduan-atlas .range-key.extent-active::after{content:"研究区边缘参照点"}
 #hengduan-atlas .scene .section-launch{position:static;min-height:37px;padding:5px 10px;white-space:nowrap}

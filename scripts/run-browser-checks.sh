@@ -24,7 +24,7 @@ case "$suite" in
   navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
   exploration) node scripts/check-pinyin.cjs; run exploration ;;
   trails) run trails ;;
-  chapters) run chapters ;;
+  chapters) run chapters; run chapter-touch ;;
   west-sichuan) run west-sichuan ;;
   group-motion-mobile-*) run group-motion "${suite##*-}/3" mobile ;;
   group-motion-desktop-*) run group-motion "${suite##*-}/5" desktop ;;
@@ -35,6 +35,12 @@ case "$suite" in
   # Give the two animated cold starts their own fresh browser and timing.
   groups-desktop-details) run groups desktop marker; run groups desktop controls ;;
   groups-mobile-slow-return) run groups mobile marker ;;
+  morning-relief) run morning-relief ;;
+  relief-focus)
+    node scripts/check-atlas-mask.cjs
+    run relief-focus
+    run geography-index
+    ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion

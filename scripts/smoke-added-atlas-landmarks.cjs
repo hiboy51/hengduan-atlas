@@ -1,11 +1,15 @@
-// Verify the three new groups and the two new standalone locations.
+// Verify the whole published member list, including standalone destinations
+// added to an existing group in later data batches.
+const fs=require('node:fs'),path=require('node:path');
+const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/travel-groups.js'),'utf8')
+  .replace(/^const travelGroups\s*=\s*/,'').trim().replace(/;$/,''));
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const timeout=23000;
 const groups=[
-  ['xindu','close-xindu-group','新都桥',6,'juli-platform','juli-observation'],
-  ['zoige','close-zoige-group','若尔盖草原与湿地',5,'zoige-flower-lake','core-zoige-flower-lake'],
-  ['sanjiangyuan','close-sanjiangyuan-group','三江源 · 东部源区',7,'zhaling','core-zhaling']
+  ['xindu','close-xindu-group','新都桥','juli-platform','juli-observation'],
+  ['zoige','close-zoige-group','若尔盖草原与湿地','zoige-flower-lake','core-zoige-flower-lake'],
+  ['sanjiangyuan','close-sanjiangyuan-group','三江源 · 东部源区','zhaling','core-zhaling']
 ];
 async function ready(p,hash){
   await p.goto(new URL(hash,base).href,{waitUntil:'commit',timeout});
@@ -21,7 +25,7 @@ async function reading(p){
    for(const width of [320,1378]){
     const p=await b.newPage({viewport:{width,height:840},hasTouch:width===320,isMobile:width===320,reducedMotion:'reduce'});
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
-    for(const [id,area,title,count,member,high] of groups){
+    for(const [id,area,title,member,high] of groups){
      const hash='#group='+id;
      await ready(p,hash);
      await p.waitForFunction(area=>document.querySelector('#ha-scene > canvas')?.dataset.imagery===area,area,{timeout});
@@ -30,7 +34,12 @@ async function reading(p){
      assert.ok(visible>=2,id+' did not frame multiple group labels at '+width+'px');
      console.log(width,id,visible,'visible map labels');
      await reading(p);assert.equal(await p.locator('#ha-title').textContent(),title);
-     assert.equal(await p.locator('.group-elevations dt a').count(),count,id);
+     const rows=await p.locator('.group-elevations dt a').evaluateAll(links=>links.map(a=>{
+       const params=new URLSearchParams(a.hash.slice(1));
+       return params.get('place')||params.get('member');
+     }));
+     assert.deepEqual(rows,catalog[id].members.map(m=>m.place||m.id),id+' group list');
+     if(id==='zoige') assert.equal(await p.locator('.group-elevations a[href="#place=tangke"]').count(),1);
      const target=high==='juli-observation'?'#place=juli-platform':hash+'&member='+member+'&detail=1';
      await p.locator('.group-elevations dt a[href="'+target+'"]').click({timeout});
      if(high==='juli-observation'){

@@ -90,12 +90,15 @@
     <div class="map-heading">
       <p class="map-intro"><span>三条大江在横断山脉并肩南下，<br>为何最终流向三片海？</span><span class="range-caption"></span></p>
       <div class="map-brand">
-        <small id="ha-layer-load" hidden>
-          <b role="status"></b><span aria-hidden="true"></span>
-          <progress max="100" aria-label="图层载入进度"></progress>
-          <button type="button" hidden>重试</button>
-        </small>
-        <small id="ha-map-kind">模拟地形</small><span id="ha-image-scale"></span><div id="ha-grid"></div>
+        <div class="map-key-strip">
+          <small id="ha-layer-load" hidden>
+            <b role="status"></b><span aria-hidden="true"></span>
+            <progress max="100" aria-label="图层载入进度"></progress>
+            <button type="button" hidden>重试</button>
+          </small>
+          <small id="ha-map-kind">模拟地形</small><span id="ha-image-scale"></span>
+        </div>
+        <div id="ha-grid"></div>
       </div>
     </div>
     <button type="button" class="place-locator" hidden>
@@ -107,7 +110,7 @@
       </svg>
       <span class="locator-action">查看全局位置</span>
     </button>
-    <div class="chapter-field" hidden aria-hidden="true"><svg><path/></svg></div>
+    <div class="chapter-field" hidden aria-hidden="true"><svg><use href="#ha-section-line"/><path id="ha-section-line"/></svg></div>
     <svg class="river-traces" aria-hidden="true" hidden></svg>
     <div class="camera-actions">
       <button class="compass" type="button" aria-label="恢复正北" title="指针表示水平北向，点击使北方朝上"><span aria-hidden="true"><span class="north-label">北 </span><i>↑</i><span class="dock-caption">正北</span></span></button>
