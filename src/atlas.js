@@ -254,6 +254,7 @@ function terrainSourceText(area,real=false){
   const shuzhengFraming={zoom:420,maxZoom:520,angle:54,valley:'shuzheng'};
   const yadingLakes={zoom:435,maxZoom:540,angle:54,valley:'yading'};
   const lakeFraming={
+    zhaling:{zoom:167,angle:49},eling:{zoom:167,angle:51},
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
     'arrow-bamboo':{zoom:420,maxZoom:540,angle:50,valley:'rize'},
     'genie-eye':{zoom:855,maxZoom:1050,angle:58},
@@ -308,7 +309,7 @@ function terrainSourceText(area,real=false){
     flight.localApproach=true;
   }
   function presetVertical(){
-    if(groupCloseup()&&state.placeContext) return overviewVertical;
+    if(state.group&&state.placeContext) return overviewVertical;
     if(state.group) return 1.1;
     if(state.place) return state.placeContext?overviewVertical:state.passView==='saddle'?1.35:1.1;
     if(overviewScene()) return overviewVertical;
@@ -1632,10 +1633,8 @@ function renderReferencePreview(){
       return;
     }
     if(state.group){
-      if(groupCloseup()){
-        closeupAnchor.hidden=true;
-        pinHost.append(closeupAnchor);
-      }
+      closeupAnchor.hidden=true;
+      pinHost.append(closeupAnchor);
       renderGroupReading();
       syncChapter();
       return;
@@ -1691,9 +1690,17 @@ function renderReferencePreview(){
     frameMap(chapters[key][7]);
     scrollToMapOnMobile();
   }
+  function groupLocation(){
+    const member=selectedGroupMember();
+    return member?groupMemberPoint(member):geographyOfGroup(selectedGroup()).center;
+  }
   function placeRegionCamera(id){
-    const [u,v]=id?places[id].slice(2,4):uv(...groupMemberPoint(groupCloseup()));
-    return [startU*.6+u*.4,startV*.6+v*.4,1.04,0];
+    const point=id?geographicPlaces[id]:groupLocation();
+    const [u,v]=uv(...point);
+    const cx=startU*.6+u*.4,cz=startV*.6+v*.4;
+    const center=coords(region.x0+(region.x1-region.x0)*cx,region.z0+(region.z1-region.z0)*cz);
+    const zoom=fitMapPoints([point],center,0,82,1.04,{vertical:overviewVertical,padX:58,padY:88});
+    return [cx,cz,zoom,0];
   }
   function placeLocalArea(id,relation=null){
     if(relation?.area) return relation.area;
@@ -1703,7 +1710,7 @@ function renderReferencePreview(){
     const covered=bounds&&point&&point[0]>=bounds[0]&&point[1]>=bounds[1]&&point[0]<=bounds[2]&&point[1]<=bounds[3]&&satelliteData[candidate];
     return covered?candidate:'regional';
   }
-  function setPlaceScope(regional,previous=null,departure=null,continuation=null){
+  function setPlaceScope(regional,previous=null,departure=null,continuation=null,restore=null){
     state.placeContext=regional;
     const id=state.place;
     const relation=!regional&&state.placeRelation&&currentViewpoint();
@@ -1713,6 +1720,8 @@ function renderReferencePreview(){
     const saddle=!regional&&state.passView==='saddle';
     if(regional){
       fly(placeRegionCamera(id),true,82,1050,true);
+    }else if(restore){
+      fly([restore.u,restore.v,restore.zoom,restore.yaw],true,restore.angle,1050,true);
     }else{
       const view=relation?viewpointPose(id,relation):
         Object.hasOwn(passSaddles,id)&&!continuation?saddlePose(id,saddle):null;
@@ -1756,6 +1765,7 @@ function renderReferencePreview(){
     state.mode='places';
     state.place=id;
     state.placeContext=false;
+    state.locatorPose=null;
     state.passView=passViewFor(id,requestedView??(continuation?'photo':null));
     state.placeRelation=state.passView?state.passView==='viewpoint':!continuation&&Object.hasOwn(viewpointRelations,id);
     state.ridge=null;
@@ -1942,7 +1952,8 @@ function renderReferencePreview(){
     const model=!satelliteScene();
     updatePlaceLocator();
     const departure=flight?.departure;
-    const scenic=Boolean(state.groupDirection||state.placeRelation&&!state.placeContext);
+    const scenic=Boolean((state.groupDirection||state.placeRelation)&&!state.placeContext);
+    const groupLocationUV=group&&state.placeContext?uv(...groupLocation()):null;
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
     const targetCore=scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
@@ -1965,7 +1976,7 @@ function renderReferencePreview(){
       overlay:state.mode==='story'?chapters[story][6]:place?.[1]==='ice'?'glacier':null,
       amount:state.amount,
       selectedRiver:state.river,
-      focus:place?[place[2],place[3]]:localPoint?uv(...groupMemberPoint(localPoint)):undefined,
+      focus:place?[place[2],place[3]]:localPoint?uv(...groupMemberPoint(localPoint)):groupLocationUV||undefined,
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
@@ -1981,7 +1992,7 @@ function renderReferencePreview(){
     const rendered=rendererCache.get(canvas);
     const detail=rendered?.detail||region;
     const core=rendered?.core;
-    const mapKind=state.preview?'参考定位':model?(place||localPoint?'全局位置':'模拟地形')
+    const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
       :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'聚落局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
     setReadout('#ha-map-kind',mapKind);
     root.querySelector('#ha-core-credit').hidden=!(core||detail.source==='copernicus-glo30');
@@ -2017,7 +2028,7 @@ function renderReferencePreview(){
       canvas.dataset.cameraPitch=(Math.atan2(position.y-target.y,Math.hypot(position.x-target.x,position.z-target.z))*180/Math.PI).toFixed(3);
     }
     compass.querySelector('i').style.transform='rotate('+Number(nationalView.bearing(rendered).toFixed(3))+'deg)';
-    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||(place&&model),projected,canvas.clientWidth,canvas.clientHeight);
+    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||((place||groupLocationUV)&&model),projected,canvas.clientWidth,canvas.clientHeight);
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
     root.querySelector('#ha-closeup-credit').hidden=model||!closeupVisible||Boolean(currentImagery?.acquired);
     const imageryCredit=coreDate?'卫星影像 · Sentinel-2 · '+coreDate:closeupVisible?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
@@ -2054,8 +2065,8 @@ function renderReferencePreview(){
       }
     }
     let closeupBox;
-    if(state.place||localPoint){
-      const [u,v]=localPoint?uv(...groupMemberPoint(localPoint)):places[state.place].slice(2,4);
+    if(state.place||localPoint||groupLocationUV){
+      const [u,v]=groupLocationUV||(localPoint?uv(...groupMemberPoint(localPoint)):places[state.place].slice(2,4));
       const [x,y]=projected(u,v);
       closeupAnchor.hidden=relationDisplayed||x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
       if(!closeupAnchor.hidden){
@@ -2063,7 +2074,7 @@ function renderReferencePreview(){
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
         closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
       }
-    }
+    }else if(group) closeupAnchor.hidden=true;
     // The underlying map selection is frozen while travelling between
     // scales. Carry visible labels with the lens, keeping their offsets.
     if(nationalView.active()&&labelLayoutReady){
@@ -2087,7 +2098,7 @@ function renderReferencePreview(){
     const wasShown=button=>!button.hidden&&!button.classList.contains('occluded')&&mapLabelPlacements.has(button);
     const pins=Array.from(pinHost.querySelectorAll('button.pin')).sort((a,b)=>pinPriority(b)-pinPriority(a)||
       Number(a.dataset.overviewTier||0)-Number(b.dataset.overviewTier||0)||Number(wasShown(b))-Number(wasShown(a)));
-    const regionOrientation=model&&wideRegionLabels&&(regionalOverview||(place||localPoint)&&state.placeContext);
+    const regionOrientation=model&&wideRegionLabels&&(regionalOverview||(place||group)&&state.placeContext);
     // A shallow landscape view can only hold a few names. Give the
     // destinations first choice before placing regional lettering there.
     const labelsFirst=regionalOverview&&compactSection.matches&&h<320;
@@ -2141,7 +2152,10 @@ function renderReferencePreview(){
   const locatorAction=placeLocator.querySelector('.locator-action');
   let locatorPlace,locatorScope;
   function locatorPoint([lon,lat]){
-    return [11+(lon-96.1)*11.05, 8+(34-lat)*9.6];
+    // Use the full atlas coverage, including the northern headwaters. Apply
+    // the same projection to the river network, mountain traces and dot.
+    const [west,south,east,north]=satelliteData.regional.bounds;
+    return [6+(lon-west)*108/(east-west),6+(north-lat)*94/(north-south)];
   }
   function initializePlaceLocator(){
     const appendPath=(group,segments)=>{
@@ -2157,21 +2171,30 @@ function renderReferencePreview(){
     const rivers=placeLocator.querySelector('.locator-rivers');
     for(const [id] of principalRivers) appendPath(rivers,principalRiverPaths[id]);
     placeLocator.addEventListener('click',()=>{
-      if(state.place) return setPlaceScope(!state.placeContext);
-      const point=groupCloseup();
-      if(!point) return;
-      state.placeContext=!state.placeContext;
-      if(state.placeContext) fly(placeRegionCamera(null),true,82,1050,true);
-      else{
-        const pose=groupPose(state.group,point,true,false);
-        flyToCloseup(pose.values,pose.angle,groupDetailCore(point));
+      if(!state.place&&!selectedGroup()) return;
+      if(!state.placeContext){
+        state.locatorPose={...(flight?.savedPose||flight?.to||camera)};
+        if(state.place) return setPlaceScope(true);
+        state.placeContext=true;
+        fly(placeRegionCamera(null),true,82,1050,true);
+      }else{
+        const pose=state.locatorPose;
+        state.locatorPose=null;
+        if(state.place) return setPlaceScope(false,null,null,null,pose);
+        state.placeContext=false;
+        if(pose) fly([pose.u,pose.v,pose.zoom,pose.yaw],true,pose.angle,1050,true);
+        else{
+          const local=groupPose(state.group,selectedGroupMember(),state.groupDetail,state.groupDirection);
+          fly(local.values,true,local.angle,1050,true);
+        }
       }
       updatePlaceLocator();
+      scheduleNavigationSnapshot();
     });
   }
   function updatePlaceLocator(){
-    const point=groupCloseup();
-    const place=state.place||point?.id;
+    const group=selectedGroup(),point=selectedGroupMember();
+    const place=state.place||(group?state.group+'/'+(point?.id||'')+'/'+state.groupDirection:null);
     const regional=Boolean(state.placeContext&&place);
     if(place===locatorPlace&&regional===locatorScope) return;
     locatorPlace=place;
@@ -2179,11 +2202,12 @@ function renderReferencePreview(){
     placeLocator.hidden=!place;
     scene.dataset.placeScope=place?(regional?'region':'local'):'';
     if(!place) return;
-    const [x,y]=locatorPoint(point?groupMemberPoint(point):geographicPlaces[place]);
+    const [x,y]=locatorPoint(group?groupLocation():geographicPlaces[place]);
     locatorDot.setAttribute('cx',x);
     locatorDot.setAttribute('cy',y);
-    locatorAction.textContent=regional?'飞回卫星近景':'查看全局位置';
-    placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+(point?point.label:places[place][0]));
+    const back=group&&!point?'飞回聚落':group&&state.groupDirection?'飞回观景视角':'飞回卫星近景';
+    locatorAction.textContent=regional?back:'查看全局位置';
+    placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+(group?(point?.label||group.title):places[place][0]));
   }
   /* @include src/map/national-view.js */
   function finishAtlasStartup(){

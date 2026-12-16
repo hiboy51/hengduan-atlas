@@ -73,7 +73,7 @@ async function walk(browser,width){
         assert.ok(result.same&&result.smooth&&result.duration===1100&&result.height.length>=10&&result.height.every(Number.isFinite),label+' '+JSON.stringify(result));
         if(!result.scenic){
           assert.ok(Math.abs(result.pose.yaw-result.before.yaw)<.001,label+' heading');
-          if(group!=='sanjiangyuan'&&!member.target)assert.ok(result.anchor,label+' missing pin');
+          if(!member.target)assert.ok(result.anchor,label+' missing pin');
         }
         if(group==='gongga'&&!member.place&&!member.target){
           const h=result.height;
