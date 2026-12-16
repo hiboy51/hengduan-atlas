@@ -17,25 +17,30 @@ function nationalSurface(image,samples){
   texture.minFilter=T.LinearMipmapLinearFilter;
   texture.needsUpdate=true;
   const uniforms={plate:{value:texture},regionMask:{value:null},maskBounds:{value:null},
+    regional:{value:texture},nearProjection:{value:null},nearLift:{value:1},
     visibility:{value:1},lift:{value:1},focus:{value:1}};
   const material=new T.RawShaderMaterial({
-    uniforms,glslVersion:T.GLSL3,transparent:true,side:T.DoubleSide,depthWrite:false,
+    uniforms,glslVersion:T.GLSL3,depthWrite:true,
     vertexShader:`
       precision highp float;
       in vec3 position;
       in vec2 uv;
-      uniform float lift;
+      uniform float lift,nearLift;
+      uniform mat4 nearProjection;
       uniform mat4 projectionMatrix,modelViewMatrix;
       out vec2 xy,ground;
+      out vec4 arrival;
       void main(){
         xy=uv;
         ground=position.xz;
+        arrival=nearProjection*vec4(position.x,position.y*nearLift,position.z,1.);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position.x,position.y*lift,position.z,1.);
       }`,
     fragmentShader:`
       precision highp float;
       in vec2 xy,ground;
-      uniform sampler2D plate,regionMask;
+      in vec4 arrival;
+      uniform sampler2D plate,regionMask,regional;
       uniform vec4 maskBounds;
       uniform float visibility,focus;
       out vec4 result;
@@ -54,7 +59,20 @@ function nationalSurface(image,samples){
         vec3 zone=mix(shade,accent,wash);
         zone=mix(zone,vec3(1.,.87,.52),.86*(1.-smoothstep(.03,.27,abs(wash-.52))));
         land=mix(land,zone,focus);
-        result=vec4(mix(paper,land,sheet),visibility);
+        vec3 farColor=mix(paper,land,sheet);
+        // Reproject the completed regional drawing at its true terrain
+        // coordinates. Fade its edges first as surrounding land enters.
+        vec2 uv=arrival.xy/max(.001,arrival.w)*.5+.5;
+        vec2 d=abs(uv-.5)*2.;
+        // Match the regional paper wash outside the atlas mask, so that
+        // the dissolve follows the valleys instead of the viewport sides.
+        float outer=(1.-wash)*(1.-smoothstep(.0,.90,visibility));
+        farColor=mix(farColor,vec3(.626,.666,.616)+.14*land,outer);
+        float rim=length(d*d);
+        float feather=smoothstep(0.,max(.001,1.22*sqrt(visibility)),1.-max(d.x,d.y));
+        float weight=(1.-visibility)*feather*(1.-smoothstep(.37,1.15,rim)*smoothstep(0.,.15,visibility));
+        vec3 local=texture(regional,uv).rgb;
+        result=vec4(mix(farColor,local,weight),1.);
       }`
   });
   const graph=new T.Scene();
@@ -62,8 +80,8 @@ function nationalSurface(image,samples){
   const lens=new T.PerspectiveCamera(terrainFov*180/Math.PI,1,1,65000);
   const point=new T.Vector3();
   const [cx,cz]=world(104.3,30);
-  return function paint(view,t,w,h){
-    const {renderer,camera:near,orbit}=view;
+  function cameraForFrame(view,t,w,h){
+    const {camera:near,orbit}=view;
     const start=near.position.clone().sub(orbit.target);
     const distance=start.length();
     const caption=mapIntro.offsetHeight;
@@ -71,7 +89,10 @@ function nationalSurface(image,samples){
     const radius=distance*(fit/distance)**t;
     const pitch= Math.acos(clamp(start.y/distance,-1,1))*(1-t);
     const yaw=Math.atan2(start.x,start.z)*(1-t);
-    const centre=orbit.target.clone().lerp(point.set(cx,0,cz),t);
+    // Pan at the speed of the changing footprint. A linear world-space pan
+    // would drag the destination sideways fastest when closest to it.
+    const shift=fit>distance?(radius-distance)/(fit-distance):t;
+    const centre=orbit.target.clone().lerp(point.set(cx,0,cz),shift);
     lens.aspect=w/h;
     lens.near=radius*.03;
     lens.setViewOffset(w,h,0,-caption*t/2,w,h);
@@ -79,23 +100,46 @@ function nationalSurface(image,samples){
       .multiplyScalar(radius).add(centre);
     lens.lookAt(centre);
     lens.updateMatrixWorld();
-    const mix=fade(.015,.22,t);
+    return lens;
+  }
+  // Keep a GPU-only colour attachment for the short flight. Reproject it
+  // onto the 3D relief instead of redrawing the full 616 × 557 mesh per frame.
+  let cached,projection;
+  function release(){
+    cached?.dispose();
+    cached=projection=null;
+    uniforms.regional.value=texture;
+  }
+  function paint(view,t,w,h){
+    const {renderer,camera:near}=view;
+    const matrix=near.projectionMatrix.clone().multiply(near.matrixWorldInverse);
+    const {width,height}=renderer.domElement;
+    if(locked()&&(!projection?.equals(matrix)||cached.image.width!==width||cached.image.height!==height)){
+      const ready=mode==='intro'&&!cached;
+      release();
+      // Framebuffer-sized allocation with no JS-side pixel buffer or readback.
+      cached=new T.DataTexture(null,width,height,T.RGBAFormat);
+      cached.source.dataReady=false;
+      cached.minFilter=cached.magFilter=T.LinearFilter;
+      cached.needsUpdate=true;
+      if(!ready)renderer.render(view.graph,near);
+      renderer.copyFramebufferToTexture(cached);
+      projection=matrix;
+    }
+    uniforms.regional.value=cached||texture;
+    uniforms.nearProjection.value=matrix;
+    uniforms.nearLift.value=vertical;
     uniforms.regionMask.value=view.mask.texture;
     uniforms.maskBounds.value=view.mask.bounds;
-    uniforms.visibility.value=mix;
-    uniforms.focus.value=fade(.50,.93,t);
+    uniforms.visibility.value=fade(.001,.49,t);
+    uniforms.focus.value=fade(.48,.90,t);
     uniforms.lift.value=vertical+(10-vertical)*t;
-    const auto=renderer.autoClear;
-    if(mix<1){
-      renderer.render(view.graph,lens);
-      renderer.autoClear=false;
-      renderer.clearDepth();
-    }
-    try{renderer.render(graph,lens)}finally{renderer.autoClear=auto}
+    renderer.render(graph,lens);
     return (lon,lat)=>{
       const [x,z]=world(lon,lat);
       point.set(x,0,z).project(lens);
       return [(point.x+1)*w/2,(1-point.y)*h/2];
     };
-  };
+  }
+  return {cameraForFrame,paint,release};
 }

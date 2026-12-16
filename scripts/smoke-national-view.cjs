@@ -19,6 +19,23 @@ async function session(browser,touch=false,reduce=false){
   context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
   await context.addInitScript(()=>{
     const seen=window.scaleLog=[];
+    // Sample the actual blend sent to WebGL. Merely observing the start
+    // and end DOM states missed an entire skipped arrival on cold startup.
+    const weights=window.scaleWeights={intro:[],outward:[],inward:[]};
+    const gl=WebGL2RenderingContext.prototype,tracked=new WeakSet();
+    const locate=gl.getUniformLocation,send=gl.uniform1f;
+    gl.getUniformLocation=function(program,name){
+      const location=locate.call(this,program,name);
+      if(location&&name==='visibility')tracked.add(location);
+      return location;
+    };
+    gl.uniform1f=function(location,value){
+      if(tracked.has(location)){
+        const stage=weights[this.canvas.parentElement?.dataset.scaleView];
+        if(stage)stage.push([value,this.canvas.dataset.shade]);
+      }
+      return send.call(this,location,value);
+    };
     new MutationObserver(records=>{
       for(const {target} of records){
         if(target.id==='ha-scene'&&seen.at(-1)!==target.dataset.scaleView)seen.push(target.dataset.scaleView);
@@ -107,6 +124,19 @@ async function check(browser,touch,reduce){
     assert.equal(after.depth,start.depth);
     const steps=(await log(page)).slice(before);
     assert.deepEqual(steps,reduce?['national','regional']:['outward','national','inward','regional']);
+    if(!reduce){
+      for(const [name,frames] of Object.entries(await page.evaluate(()=>window.scaleWeights))){
+        const values=frames.map(f=>f[0]);
+        const samples=values.filter(x=>x>0&&x<1);
+        assert.ok(samples.length>=6,name+' skipped the overlap');
+        assert.ok(frames.every(f=>f[1]==='detail'),name+' used incomplete relief');
+        const ascending=name==='outward';
+        const stops=[ascending?0:1,...values,ascending?1:0];
+        const steps=stops.slice(1).map((w,i)=>(ascending?1:-1)*(w-stops[i]));
+        assert.ok(steps.every(s=>s>=0&&s<.20),name+' blend discontinuity '+steps);
+        console.log(name,samples.length,'mixed frames, max step',Math.max(...steps).toFixed(3));
+      }
+    }
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     if(reduce){
       await cross(page,cdp,true,true);
@@ -170,6 +200,29 @@ async function recovery(browser,flat){
   }finally{await context.close()}
 }
 
+async function lateShade(browser){
+  const {context,errors}=await session(browser,true);
+  let resume;
+  const delayed=new Promise(resolve=>{resume=resolve});
+  try{
+    const page=await context.newPage();
+    await page.setViewportSize({width:556,height:1187});
+    await page.route('**/tiles/atlas-shade-*.webp',async route=>{
+      await delayed;
+      await route.continue();
+    });
+    await page.goto(new URL(home,base).href,{waitUntil:'domcontentloaded'});
+    await page.waitForSelector(ready+' '+map+'[data-shade=base]');
+    await phase(page,'regional');
+    assert.ok(!(await log(page)).includes('intro'));
+    resume();
+    await page.waitForSelector(map+'[data-shade=detail]');
+    assert.ok(!(await log(page)).includes('intro'));
+    assert.deepEqual(errors,[]);
+    console.log('556 × 1187 late hillshade kept the regional camera');
+  }finally{resume();await context.close()}
+}
+
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
@@ -177,7 +230,10 @@ async function recovery(browser,flat){
     await check(browser,true,false);
     await check(browser,false,true);
     await recovery(browser,true);
-    if(base.startsWith('http'))await recovery(browser,false);
+    if(base.startsWith('http')){
+      await recovery(browser,false);
+      await lateShade(browser);
+    }
     await deepLink(browser,home+'&range=shaluli',scene+'[data-range=shaluli] [data-geography-label]');
     await deepLink(browser,'#topic=ranges&article=what-is-hengduan','#ha-column-body');
     console.log('Fresh range and article links bypassed the national intro.');
