@@ -203,7 +203,7 @@
 }
 
 /* Keep the map and reading panel in the same mobile workspace, above the controls. */
-#hengduan-atlas :is(.mobile-map-tools,.mobile-map-switch){display:none}
+#hengduan-atlas :is(.mobile-map-tools,.mobile-map-switch,.mobile-context-tools){display:none}
 @media(max-width:760px), (pointer:coarse) and (max-height:530px){
   #hengduan-atlas:is([data-view=story],[data-view=places]){
     height:100dvh;min-height:0;overflow:hidden;
@@ -245,7 +245,7 @@
   }
   #hengduan-atlas #ha-map-view .atlas .reading-header:has(.reading-cover:not([hidden])){border-radius:0}
   #hengduan-atlas #ha-map-view:not([data-mobile-view=reading]) .panel{display:none}
-  #hengduan-atlas #ha-map-view[data-mobile-view=reading] :is(.scene,.mobile-map-tools){visibility:hidden}
+  #hengduan-atlas #ha-map-view[data-mobile-view=reading] :is(.scene,.mobile-map-tools,.mobile-context-tools){visibility:hidden}
   #hengduan-atlas .mobile-map-tools{
     grid-area:3/1;display:block;position:relative;z-index:2;
     background:#1d332a;color:#f7ead1;border-top:1px solid #526e5c;
@@ -266,8 +266,11 @@
     top:auto;right:0;bottom:100%;margin:0 0 6px;
   }
   #hengduan-atlas .mobile-context-tools:has(>:not([hidden])){
+    /* Chapter controls cover the lower map without resizing its drawing buffer. */
+    grid-area:2/1/3/-1;align-self:end;position:relative;z-index:2;background:var(--paper);
+    max-height:max(60%,100% - 96px);overflow-y:auto;overscroll-behavior:contain;
     display:flex;align-items:center;justify-content:center;padding:3px 8px;
-    border-bottom:1px solid #526e5c;
+    border-bottom:1px solid var(--rule);
   }
   #hengduan-atlas .mobile-context-tools .map-facts:not([hidden]){
     display:flex;align-items:center;justify-content:center;gap:8px;

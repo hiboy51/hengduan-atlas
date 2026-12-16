@@ -64,23 +64,31 @@ function drawChapterField(story,projected,width,height){
   }).join('');
   sectionInk.setAttribute('d',commands);
   if(!cut) drawFlowArrows(projected);
+  const marks=cut?section.marks.map(m=>projected(...m.point)):track.map(point=>projected(...point));
+  // On a short landscape map the two ridge names can meet over the valley.
+  // Spread their captions, retaining the leader lines on the measured crests.
+  const separation=marks[2][0]-marks[0][0];
+  const spread=clamp((88-Math.abs(separation))/2,0,24)*Math.sign(separation);
   const occupied=[];
   for(const i of [1,0,2]){
     const node=fieldLabels[i];
     const above=cut?i!==1:i===1;
-    const [x,y]=projected(...(cut?section.marks[i].point:track[i]));
+    const [x,y]=marks[i];
     const value=cut?Math.round(section.marks[i].height/100)*100+' 米':'';
     const active=cut||state.river==='all'||state.river===String(i);
     const text=caption[i]+(value?'\n约 '+value:'');
     if(node.textContent!==text) node.textContent=text;
     node.className=(above?'north':'south')+(active?'':' muted');
     node.style.setProperty('--point',cut?(i===1?'#99e1e1':'#ffdaa1'):riverColors[i]);
-    const dx=cut?0:[-30,0,32][i];
+    const dx=cut?(i-1)*spread:[-30,0,32][i];
     const cx=clamp(x+dx,43,width-43);
-    const length=i===2&&!cut?84:38;
-    const cy=y+(above?-1:1)*(length+(cut?22:11));
+    const halfLabel=cut?22:11;
+    const margin=halfLabel+4;
+    const room=(above?y:height-y)-halfLabel-margin;
+    const length=Math.min(i===2&&!cut?84:38,Math.max(6,room));
+    const cy=y+(above?-1:1)*(length+halfLabel);
     const collision=occupied.some(p=>Math.abs(cx-p[0])<83&&Math.abs(cy-p[1])<50);
-    node.hidden=x<1||x>=width||cy<30||cy>height-30||collision;
+    node.hidden=x<1||x>=width||cy<margin||cy>height-margin||collision;
     if(node.hidden) continue;
     occupied.push([cx,cy]);
     node.style.transform='translate3d('+cx+'px,'+cy+'px,0) translate(-50%,-50%)';

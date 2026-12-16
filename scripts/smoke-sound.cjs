@@ -10,7 +10,7 @@ async function check(browser,width,url){
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>{
-    window.probe={players:[],tones:0,pending:0};
+    window.probe={players:[],starts:[],pending:0};
     window.OfflineAudioContext=class extends OfflineAudioContext{
       async startRendering(){
         probe.pending++;
@@ -30,7 +30,11 @@ async function check(browser,width,url){
         probe.players.push(node);
         return node;
       }
-      createOscillator(){probe.tones++;return super.createOscillator()}
+      createOscillator(){
+        const node=super.createOscillator(),start=node.start.bind(node);
+        node.start=when=>{probe.starts.push(when);start(when)};
+        return node;
+      }
     };
   });
   const open=()=>page.locator('#ha-sound-toggle').click();
@@ -44,7 +48,7 @@ async function check(browser,width,url){
     assert.equal(await button.getAttribute('aria-haspopup'),'dialog');
     const url=page.url();
     // Finish the previous control's queued feedback before opening the panel.
-    const tones=await page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.tones),30)));
+    const tones=await page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.starts.length),30)));
     const on=await page.locator('#ha-sound [aria-checked=true]').count();
     assert.ok(on>0);
     await button.click();
@@ -57,7 +61,7 @@ async function check(browser,width,url){
     assert.ok(await muteAll.isDisabled());
     assert.equal(await button.getAttribute('aria-label'),'声音设置');
     await page.waitForFunction(()=>probe.ctx.state==='suspended');
-    assert.equal(await page.evaluate(()=>probe.tones),tones);
+    assert.equal(await page.evaluate(()=>probe.starts.length),tones);
     assert.equal(page.url(),url);
   };
   const visibility=hidden=>page.evaluate(hidden=>{
@@ -138,7 +142,7 @@ async function check(browser,width,url){
       });
       fs.writeFileSync('dist/river.pcm',Buffer.from(pcm,'base64'));
     }
-    const count=()=>page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.tones),30)));
+    const count=()=>page.evaluate(()=>new Promise(resolve=>setTimeout(()=>resolve(probe.starts.length),30)));
     const checkFeedback=async(action,tones,label)=>{
       const before=await count();
       await action();
@@ -280,6 +284,23 @@ async function check(browser,width,url){
       return a.offset===0&&b.offset>0&&c.offset!==b.offset&&a.buffer===b.buffer&&b.buffer===c.buffer;
     }),'a muted visit should resume its existing score');
     await mute();
+    // Tap the actual map marker. Its navigation sound replaces the button
+    // sound, and every component of that one cue must share an onset.
+    await open();await cue();await close();
+    for(const [group,id,layers] of [['gongga','zimei',4],['jiuzhai','five-flower',3],['jiuzhai','jiuzhai-panda',3]]){
+      const hash='#group='+group;
+      await page.evaluate(h=>location.hash=h,hash);
+      const marker=page.locator('.group-marker[data-group-marker="'+id+'"]');
+      await marker.waitFor({state:'visible'});
+      const before=await count();
+      if(mobile)await marker.tap();else await marker.click();
+      await page.waitForFunction(h=>location.hash!==h,hash);
+      // Include late starts through the full tail of the old vista sound.
+      await page.waitForTimeout(700);
+      const starts=await page.evaluate(n=>probe.starts.slice(n),before);
+      assert.equal(starts.length,layers,id+' must only play its destination cue');
+      assert.equal(new Set(starts).size,1,id+' must have a single onset');
+    }
     assert.deepEqual(errors,[]);
     console.log(width,stats);
   }finally{await page.close()}

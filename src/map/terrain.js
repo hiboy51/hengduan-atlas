@@ -185,7 +185,7 @@ function flatAtlasPixel(data,index,z,rise,run){
   data[index+3]=255;
 }
 const flatPaper=[222,219,194];
-function mapFallback(canvas,area,model,range){
+function mapFallback(canvas,area,model,range,bottomInset){
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
   const key=model?'atlasRelief':'relief';
@@ -223,8 +223,9 @@ function mapFallback(canvas,area,model,range){
     }
     dest.putImageData(img,0,0);area[key]=image;
   }
-  const scale=Math.min(canvas.width/image.width,canvas.height/image.height);
-  const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(canvas.height-h)/2;
+  const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
+  const scale=Math.min(canvas.width/image.width,height/image.height);
+  const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(height-h)/2;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   if(model){
     // Composite the province lines through the geographic mask before
@@ -890,8 +891,9 @@ function researchExtentRelief(){
 }
 function updateCameraProjection(view,pose,width,height,detail,options,exaggeration){
   const camera3d=view.camera,orbit=view.orbit;
-  const aspect=width/height;
-  view.scale=terrainCameraScale(width,height,options.modelScale);
+  const visibleHeight=Math.max(1,height-options.bottomInset);
+  const aspect=width/visibleHeight;
+  view.scale=terrainCameraScale(width,visibleHeight,options.modelScale);
   const move=options.moveCamera||!view.projection;
   const x=move?region.x0+(region.x1-region.x0)*pose.u:orbit.target.x;
   const z=move?region.z0+(region.z1-region.z0)*pose.v:orbit.target.z;
@@ -950,13 +952,16 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   }
   const clipBand=Math.round(Math.log2(Math.max(distance,1))*8);
   const projection=view.projection;
-  if(!projection||projection.aspect!==aspect||projection.model!==options.model||projection.clipBand!==clipBand){
+  if(!projection||projection.aspect!==aspect||projection.crop!==visibleHeight/height||projection.model!==options.model||projection.clipBand!==clipBand){
     const clipDistance=2**(clipBand/8);
     camera3d.aspect=aspect;
     camera3d.near=Math.max(.035,clipDistance/520);
     camera3d.far=clipDistance+4300;
-    camera3d.updateProjectionMatrix();
-    view.projection={aspect,model:options.model,clipBand};
+    // Keep the top of the frustum anchored and extend its bottom behind
+    // the dock. The terrain and all projected annotations share this lens.
+    if(visibleHeight<height) camera3d.setViewOffset(width,visibleHeight,0,0,width,height);
+    else camera3d.clearViewOffset();
+    view.projection={aspect,crop:visibleHeight/height,model:options.model,clipBand};
   }
   camera3d.updateMatrixWorld();
   orbit.minDistance=view.scale/view.maxZoom;
@@ -1021,7 +1026,7 @@ function drawTerrain(canvas,camera,options={}){
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    const project=mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange]);
+    const project=mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange],options.bottomInset);
     nationalView.flat();
     return project;
   }

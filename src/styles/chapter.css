@@ -39,7 +39,13 @@
   display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,34%);gap:0 12px;padding:1px 12px 3px;
 }
 #hengduan-atlas.folio .mobile-context-tools .map-facts :is(.chapter-foot,.river-key){grid-column:1/-1}
-#hengduan-atlas.folio .mobile-context-tools .map-facts .chapter-foot{min-height:34px}
+#hengduan-atlas.folio .mobile-context-tools .map-facts .chapter-foot{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  #hengduan-atlas.folio .mobile-context-tools:has(>:not([hidden])){
+    animation:chapter-reveal .32s ease-out;
+  }
+  @keyframes chapter-reveal{from{opacity:0}}
+}
 #hengduan-atlas.folio .mobile-context-tools .map-facts .river-key{margin:0}
 #hengduan-atlas.folio .mobile-context-tools .map-facts .level-control:not([hidden]){font-size:.78rem;gap:8px;flex-wrap:wrap}
 #hengduan-atlas.folio .mobile-context-tools .map-facts #ha-level{width:auto;accent-color:var(--rust)}
@@ -62,4 +68,12 @@
     grid-column:1/-1;
   }
   #hengduan-atlas.folio .mobile-context-tools .map-facts #ha-profile{height:54px}
+}
+/* The instruments share one line on a short, wide screen. */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:530px) and (min-width:560px){
+  #hengduan-atlas.folio .mobile-context-tools .map-facts:not([hidden]){
+    grid-template-columns:minmax(0,1fr) 21% minmax(0,1.3fr);
+  }
+  #hengduan-atlas.folio .mobile-context-tools .map-facts .chapter-foot{grid-column:3;flex-wrap:nowrap}
+  #hengduan-atlas.folio .mobile-context-tools .map-facts .river-key{grid-column:1/3}
 }

@@ -244,6 +244,7 @@ function terrainSourceText(area,real=false){
   const camera={u:startU,v:startV,zoom:startZoom,yaw:startYaw,angle:overviewAngle};
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   let flight;
+  const chapterFrame={inset:0};
   let frame;
   let nextPose=false;
   const overviewVertical=2.5;
@@ -348,7 +349,8 @@ function terrainSourceText(area,real=false){
       vertical=targetVertical;
       flight=null;
     }else{
-      flight={from:{...camera},to:target,start:performance.now(),duration,geographic,fromVertical:vertical,toVertical:targetVertical};
+      flight={from:{...camera},to:target,start:performance.now(),duration,geographic,
+        fromVertical:vertical,toVertical:targetVertical,fromInset:chapterFrame.inset};
     }
     queueRender();
   }
@@ -1048,6 +1050,11 @@ function positionReadingPanel(top){
   pendingPanelScroll=null;
 }
 function setMobileView(view){
+  // History may be saved after the reader switches to the map. Capture the
+  // last visible paragraph before display:none makes scrollTop read as zero.
+  if(view==='map'&&compactSection.matches&&mapView.dataset.mobileView==='reading'&&readingPanel.clientHeight){
+    pendingPanelScroll=readingPanel.scrollTop;
+  }
   mapView.dataset.mobileView=view;
   const reading=compactSection.matches&&view==='reading';
   scene.inert=reading;
@@ -1925,7 +1932,9 @@ function renderReferencePreview(){
     const node=root.querySelector(id);
     if(node.textContent!==value) node.textContent=value;
   }
+  const chapterDock=root.querySelector('.mobile-context-tools');
   function draw(moveCamera,cameraInMotion){
+    const chapterInset=chapterFrame.inset;
     const story=state.mode==='story'?state.story:state.place?places[state.place][5]:null;
     const place=state.place && places[state.place];
     const group=selectedGroup();
@@ -1952,7 +1961,7 @@ function renderReferencePreview(){
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
       model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
-      lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,
+      lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,bottomInset:chapterInset,
       overlay:state.mode==='story'?chapters[story][6]:place?.[1]==='ice'?'glacier':null,
       amount:state.amount,
       selectedRiver:state.river,
@@ -2026,7 +2035,7 @@ function renderReferencePreview(){
     setReadout('#ha-grid',model?(detail===region?'主区网格约 2.2 公里':terrainSourceText(detail))+(canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):' · 2D 坡影'):terrainSourceText(core||detail)+(canvas.dataset.mode==='relief'?' · 2D 坡影':'')+opticalLabel);
     const [longitude,latitude]=coords(region.x0+(region.x1-region.x0)*camera.u,region.z0+(region.z1-region.z0)*camera.v);
     setReadout('#ha-reading',latitude.toFixed(3)+'° N · '+longitude.toFixed(3)+'° E'+(!model&&canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):''));
-    if(!fieldLayer.hidden) drawChapterField(story,projected,canvas.clientWidth,canvas.clientHeight);
+    if(!fieldLayer.hidden) drawChapterField(story,projected,canvas.clientWidth,canvas.clientHeight-chapterInset);
     if(state.mode==='story'&&story==='relief'){
       const chart=root.querySelector('#ha-profile');
       const key=[detail.id,state.amount,chart.clientWidth,chart.clientHeight].join('|');
@@ -2236,6 +2245,16 @@ function renderReferencePreview(){
       nationalView.advance(now);
       const flying=Boolean(flight);
       const moveCamera=flying||nextPose;
+      // Frame only what is visible above the dock. A new flight starts at the
+      // last rendered crop, including when a reader switches chapters mid-zoom.
+      const inset=chapterFacts.hidden||!compactSection.matches?0:chapterDock.offsetHeight;
+      const width=canvas.clientWidth,height=canvas.clientHeight;
+      if(width!==chapterFrame.width||height!==chapterFrame.height){
+        // A portrait dock can be taller than the new landscape canvas.
+        // Never fit the new viewport through a crop in the old coordinates.
+        Object.assign(chapterFrame,{width,height,inset,insetFlight:null});
+        if(flight) flight.fromInset=inset;
+      }
       let controlsMoved=false;
       if(flight){
         const t=advanceMapTween(flight,now,flight.duration,82);
@@ -2255,9 +2274,14 @@ function renderReferencePreview(){
         if(!flight.departureFirstFrame&&((flight.departureCutoff&&camera.zoom<=flight.departureCutoff)||(flight.departureLatest&&t>=flight.departureLatest))) flight.departure=null;
         flight.departureFirstFrame=false;
         vertical=flight.fromVertical+(flight.toVertical-flight.fromVertical)*ease;
+        chapterFrame.inset=flight.fromInset+(inset-flight.fromInset)*ease;
+        chapterFrame.insetFlight=null;
         if(t===1) flight=null;
-      }else if(!nextPose){
-        controlsMoved=advanceOrbit(now);
+      }else{
+        // A pinch can cancel the camera flight before the dock has settled.
+        // Finish just the framing, leaving heading and zoom under finger control.
+        updateTerrainMix(chapterFrame,'inset',inset);
+        if(!nextPose) controlsMoved=advanceOrbit(now);
       }
       nextPose=false;
       if(flight||controlsMoved) holdMapLabels();
@@ -2266,17 +2290,19 @@ function renderReferencePreview(){
       if(!scene.inert) markMapStartup();
       frame=undefined;
       const view=rendererCache.get(canvas);
-      if(nationalView.locked()||flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.ridgeMixFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
+      if(nationalView.locked()||flight||chapterFrame.insetFlight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.ridgeMixFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
       if(flying&&!flight) saveNavigationSnapshot();
       else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });
   }
   root.querySelector('.map-help').addEventListener('toggle',queueRender);
-  new ResizeObserver(()=>{
+  const mapResize=new ResizeObserver(()=>{
     mapLabelMeasures=new WeakMap();
     labelLayoutReady=false;
     queueRender();
-  }).observe(scene);
+  });
+  mapResize.observe(scene);
+  mapResize.observe(chapterDock);
   initializePlaceLocator();
   syncMobileControls();
   /* @include src/connections.js */

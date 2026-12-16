@@ -43,7 +43,56 @@ async function check(browser){
     await page.goto(base);
     const canvas=await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode=webgl]');
     await page.addStyleTag({content:'html{font-size:150%!important}'});
+    // Sample the click itself as well as rendered frames. Checking only the
+    // destination misses the old one-frame stretch of the outgoing terrain.
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await canvas.evaluate(c=>{
+      const sample=()=>{
+        const {x,y,width,height}=c.getBoundingClientRect();
+        return [x,y,width,height,c.width,c.height,Number(c.dataset.cameraZoom)];
+      };
+      const frames=window.chapterFrames=[sample()];
+      document.querySelector('[data-story=relief]').addEventListener('click',()=>frames.push(sample()),{once:true});
+      function observe(){
+        frames.push(sample());
+        if(window.chapterFrames)requestAnimationFrame(observe);
+      }
+      requestAnimationFrame(observe);
+    });
     await tap('[data-story=relief]');
+    await page.waitForFunction(()=>{
+      const saved=history.state?.atlas;
+      return saved?.route==='#story=relief'&&saved.camera.zoom>2&&
+        Math.abs(saved.camera.zoom-window.chapterFrames.at(-1).at(-1))<.001;
+    });
+    const frames=await page.evaluate(()=>{
+      const frames=window.chapterFrames;
+      delete window.chapterFrames;
+      return frames;
+    });
+    for(const f of frames)assert.deepEqual(f.slice(0,6),frames[0].slice(0,6),'chapter changed canvas during flight');
+    assert.ok(frames.some(f=>f[6]>frames[0][6]&&f[6]<frames.at(-1)[6]),'missing intermediate camera frames');
+    // The old portrait dock can be taller than the whole landscape map.
+    // It must never be reused to fit or save a one-pixel-high camera.
+    const large=await page.addStyleTag({content:'html{font-size:200%!important}'});
+    await page.waitForFunction(()=>document.querySelector('.mobile-context-tools').offsetHeight>222);
+    await page.waitForTimeout(500);
+    await page.setViewportSize({width:844,height:390});
+    await large.evaluate(el=>el.textContent='html{font-size:100%!important}');
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('#ha-scene>canvas');
+      return c.clientWidth>700&&Math.abs(c.width/c.clientWidth-c.height/c.clientHeight)<.01&&
+        document.querySelectorAll('.chapter-field span:not([hidden])').length===3;
+    });
+    assert.ok(Number(await canvas.getAttribute('data-camera-zoom'))<4,'rotation corrupted chapter zoom');
+    await page.setViewportSize({width:568,height:320});
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('#ha-scene>canvas');
+      return c.clientWidth===568&&Math.abs(c.width/c.clientWidth-c.height/c.clientHeight)<.01&&
+        document.querySelectorAll('.chapter-field span:not([hidden])').length===3;
+    });
+    await large.evaluate(el=>el.remove());
+    await page.emulateMedia({reducedMotion:'reduce'});
     await resize(short);
     const chart=await page.locator('#ha-profile').boundingBox();
     assert(chart.width>width*.85&&chart.height>=50,'Narrow profile should have its own row');
@@ -60,7 +109,15 @@ async function check(browser){
     const value=await slider.inputValue();
     const latitude=await page.locator('#ha-level-name').textContent();
     await resize(full);
+    await tap('button[data-mobile-view=reading]');
+    const panel=page.locator('#ha-reading-panel');
+    const scroll=await panel.evaluate(p=>{p.scrollTop=225;return p.scrollTop});
+    assert.ok(scroll>0);
+    await tap('button[data-mobile-view=map]');
     await returnFrom('gongga','relief');
+    await tap('button[data-mobile-view=reading]');
+    assert.equal(await panel.evaluate(p=>p.scrollTop),scroll,'return to the same paragraph after a detour');
+    await tap('button[data-mobile-view=map]');
     assert.equal(await slider.inputValue(),value);
     assert.equal(await page.locator('#ha-level-name').textContent(),latitude);
     await tap('[data-story=rivers]');
