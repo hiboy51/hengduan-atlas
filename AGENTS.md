@@ -9,7 +9,9 @@
 
 ## 快速迭代模式
 
-默认只做本地 Debug 构建、验证与 Git 提交，提供本机预览链接。用 `python3 scripts/debug.py` 启动或 `python3 scripts/debug.py --build-only` 更新已有服务。未经用户明确要求发布，不执行推送、远端工作流或公网部署。
+默认只做本地 Debug 构建、验证与 Git 提交，提供本机预览链接。用 `python3 scripts/debug.py` 启动或 `python3 scripts/debug.py --build-only` 更新已有服务。
+
+用户需要远程评测时，按[远程测试](docs/release-workflow.md#远程测试)直接上传已校验的候选网页版。下次首次使用花生壳时新认领独立测试资源，以后复用测试地址。测试与正式资源分开，遵守用户指定的访问范围。未经用户明确授权正式发布，不推送主仓库、不触发远端发布工作流、不更新正式站。
 
 按 [Git 开发、验收与发布](docs/release-workflow.md) 管理三类任务。常规修复、数据导入更新、功能开发分别使用 `codex/fix/`、`codex/data/`、`codex/feature/` 短分支。需要合版时才用 `codex/release/版本号`，列出全部类型并合并检查。自动检查、用户验收与发布授权分别记录。
 
