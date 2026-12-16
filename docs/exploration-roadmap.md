@@ -6,6 +6,7 @@
 
 | 类型 | 任务与分支 | 下一步与验收依据 | 状态 |
 |---|---|---|---|
+| 开发协作 · [分级调度](../AGENTS.md#图集的分级调度) | `codex/feature/agent-dispatch` | 核对跨项目读取、分档、独立审查及授权边界 | 本地规则，未改地图版本 |
 | 常规迭代 · 修复 | [探索配乐和触感](music-review.md) · `codex/fix/exploration-sound` | 任意位置切入、跨缝、快速连点、后台与关闭后接续，手机和桌面回归 | 本机调试通过，待听审 |
 | 常规迭代 · 修复 | [首访加载与转场边缘](national-view-027.md) · `codex/fix/national-opening` | 加载完成再播、去掉高亮引线和标签，复核转场中间帧 | 本地调试通过，待验收 |
 | 常规迭代 · 修复 | [首访与双向缩放](national-view-027.md) · `codex/fix/national-transition` | 556 × 1187 慢网、离线和网页逐帧复测。过渡中山影保持稳定 | 合入 rc2 |
@@ -22,6 +23,12 @@
 | Features · 功能开发 | [三类 Git 工作流](release-workflow.md) · `codex/feature/git-workflow` | 首次正式发布前复核累计提交和远端原工作流 | 本地整合，未同步 |
 
 **本地评测**　[0.27.0-rc4](../dist/candidates/0.27.0-rc4/index.html) 与 [新旧声音对照](../dist/auditions/0.27.0-rc4/index.html) 待听审。[0.27.0-rc3](../dist/candidates/0.27.0-rc3/index.html) 按三类累计范围合版，[重看开场](../dist/candidates/0.27.0-rc3/index.html#story=overview&intro=1) 不用清除浏览器记录。旧版 [0.27.0-rc2](../dist/candidates/0.27.0-rc2/index.html) 从本版合版分支按修复、数据、功能三类出包，待人工验收。[0.27.0-rc1](../dist/candidates/0.27.0-rc1/index.html) 在合版分支汇入旧版未发布改动和全国视野，合并检查修复、数据和功能，按首访与边缘反馈继续修订。[0.26.0-rc3](../dist/candidates/0.26.0-rc3/index.html) 调整桌面山河返回控件。全国区位提案已进入 0.27。0.26.0-rc2 在 rc1 上修正山河聚焦，保留两版[同机位对照](../dist/focus-026/index.html)。0.26.0-rc1 在 `codex/release/0.26.0` 保留 0.25.0 的修复和数据，合入地图美术。0.25.0-rc1 可对照。新旧两版都需 OPPO 真机补测，验收结果和发布指令分别记录。
+
+## 协作规则 · 跨会话分级调度
+
+- **本轮原计划**　全局规则按判断难度和风险选择档位，按工作量分批。图集补充资料搜集、来源核实、创作、工程和独立终审的分工，交付简报记录实际派发情况。核对项目外、仓库根目录与子目录的规则加载范围。
+- **本轮追加**　无。保留图集原有 Git 例外、本地调试与发布授权边界。RC4 文件和标签不变。
+- **后续计划**　下次多 Agent 迭代复核分工、档位与独立验收记录。产品事项仍按 RC4 后续计划推进。
 
 ## 0.27.0-rc4 · 探索时的音乐和音效
 
