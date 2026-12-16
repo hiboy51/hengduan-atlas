@@ -48,6 +48,7 @@
     if (!isPlaceReading() || root.dataset.journal === 'open' || size === root.dataset.sheet) return;
     root.dataset.sheet = size;
     sync();
+    uiMotion.sheet(panel,size==='full');
     root.dispatchEvent(new CustomEvent('atlas-sheet-change', {bubbles:true,detail:{byButton}}));
   }
 

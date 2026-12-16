@@ -40,12 +40,6 @@
 }
 #hengduan-atlas.folio .mobile-context-tools .map-facts :is(.chapter-foot,.river-key){grid-column:1/-1}
 #hengduan-atlas.folio .mobile-context-tools .map-facts .chapter-foot{min-height:44px}
-@media(prefers-reduced-motion:no-preference){
-  #hengduan-atlas.folio .mobile-context-tools:has(>:not([hidden])){
-    animation:chapter-reveal .32s ease-out;
-  }
-  @keyframes chapter-reveal{from{opacity:0}}
-}
 #hengduan-atlas.folio .mobile-context-tools .map-facts .river-key{margin:0}
 #hengduan-atlas.folio .mobile-context-tools .map-facts .level-control:not([hidden]){font-size:.78rem;gap:8px;flex-wrap:wrap}
 #hengduan-atlas.folio .mobile-context-tools .map-facts #ha-level{width:auto;accent-color:var(--rust)}

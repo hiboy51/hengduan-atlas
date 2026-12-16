@@ -22,8 +22,9 @@
 #hengduan-atlas .continue-trip button:hover{background:#e7ecde}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
  #hengduan-atlas[data-journal] #ha-map-view .atlas{grid-template-rows:0 minmax(0,1fr) auto minmax(0,48%);padding:0;gap:0}
- #hengduan-atlas[data-journal] #ha-map-view .atlas #ha-column-view{grid-area:4/1}
- #hengduan-atlas[data-journal][data-long-read] #ha-map-view .atlas #ha-column-view{grid-area:1/1/5/2}
+ #hengduan-atlas[data-journal] #ha-map-view .atlas #ha-column-view{grid-area:4/1/5/-1}
+ #hengduan-atlas[data-journal] #ha-map-view .atlas .mobile-map-tools{grid-column:1/-1}
+ #hengduan-atlas[data-journal][data-long-read] #ha-map-view .atlas #ha-column-view{grid-area:1/1/5/-1}
  #hengduan-atlas .journal-tools button:last-child{display:block}
  #hengduan-atlas #ha-column-view .column-width{padding:14px 17px}
  #hengduan-atlas #ha-column-view h1{font-size:1.6rem}

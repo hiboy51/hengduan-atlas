@@ -15,6 +15,7 @@ journalIndex.addEventListener('click',()=>openColumn(columnTopic));
 journalExpand.addEventListener('click',()=>{
   root.toggleAttribute('data-long-read');
   syncJournalSize();
+  uiMotion.sheet(columnView,root.hasAttribute('data-long-read'));
   scheduleNavigationSnapshot();
 });
 journalTools.append(journalBack,journalIndex,journalExpand);

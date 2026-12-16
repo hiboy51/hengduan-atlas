@@ -150,8 +150,13 @@ function updateRiverReading(){
   link.textContent='到'+name+'看'+channels[index].name+' →';
   if(figure) unit.append(figure);
   unit.append(text,link);
-  if(story) story.replaceWith(unit);
-  else host.prepend(unit);
+  if(story){
+    story.replaceWith(unit);
+    if(!navigationInProgress){
+      uiMotion.stop();
+      uiMotion.reveal(readingPanel.inert?example:unit,'river',4,165);
+    }
+  }else host.prepend(unit);
 }
 
 // Attach the arrows to actual river segments, including the northbound

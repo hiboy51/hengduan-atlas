@@ -140,6 +140,7 @@
 #hengduan-atlas.folio .atlas #ha-reading-panel .reading-titles .tag:not(:empty){display:block}
 
 /* Photo index on entry, compact filters while browsing. */
+#atlas-explore .explore-scroll{container:explore-list / inline-size}
 #hengduan-atlas.folio #atlas-explore .category-size{grid-area:2/3;font:500 12px/1.5 system-ui;font-variant-numeric:tabular-nums;color:#50665c}
 #hengduan-atlas.folio #atlas-explore.explore-browsing .category-size{display:none}
 #hengduan-atlas.folio #atlas-explore:not(.explore-browsing) .explore-types{gap:14px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -165,7 +166,10 @@
  #hengduan-atlas.folio #atlas-explore header{padding:10px 0}
 }
 #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 2px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(19%,3.2rem)),1fr));gap:0 2px;
+}
+@container explore-list (max-width:16rem){
+  #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button{
   overflow-wrap:anywhere;

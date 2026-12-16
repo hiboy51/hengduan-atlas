@@ -43,6 +43,7 @@ case "$suite" in
     ;;
   national-view) run national-view ;;
   sound) run sound ;;
+  ui-motion) run ui-motion ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion

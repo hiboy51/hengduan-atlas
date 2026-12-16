@@ -102,6 +102,7 @@ function navigateAtlas(apply,replace=false){
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
   const previous=atlasRoute();
+  const previousPage=uiMotion.key();
   const previousSound=soundDestination();
   if(!exploreDialog.open&&previous.startsWith('#view=places')){
     lastExplore={query:placeQuery.value,kind:category.value,browse:true,scroll:0};
@@ -130,6 +131,7 @@ function navigateAtlas(apply,replace=false){
   }else{
     saveNavigationSnapshot();
   }
+  uiMotion.changed(previousPage);
 }
 
 function returnToOverview(){
@@ -156,7 +158,9 @@ function atlasBack(){
   }
 }
 
-function restoreAtlasLocation(snapshot){
+function restoreAtlasLocation(snapshot,initial=false){
+  const previousPage=initial?null:uiMotion.key();
+  const back=snapshot?.depth<navigationDepth;
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
   const validSnapshot=snapshot?.route===location.hash;
@@ -253,6 +257,7 @@ function restoreAtlasLocation(snapshot){
   labelReturnButtons();
   restoreExplore(validSnapshot?snapshot.explore:null);
   if(!validSnapshot) saveNavigationSnapshot();
+  if(!initial) uiMotion.changed(previousPage,back);
 }
 
 function initializeAtlasNavigation(){
@@ -262,7 +267,7 @@ function initializeAtlasNavigation(){
   root.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   root.querySelector('.panel').addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   stopList.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
-  if(location.hash||history.state?.atlas) restoreAtlasLocation(history.state?.atlas);
+  if(location.hash||history.state?.atlas) restoreAtlasLocation(history.state?.atlas,true);
   else {
     renderDetails();
     labelReturnButtons();
