@@ -691,31 +691,45 @@ function overviewVectorHeight(area,x,z){
   return d*(u+v-1)+b*(1-v)+c*(1-u);
 }
 
-// Request the extra relief only after the first interactive frame. The
-// geographic grid, labels and profile remain usable without this texture.
+// An automatic arrival needs a finished destination behind the cover. Normal
+// visits still defer the optional shade until after the first interactive frame.
 function atlasShade(view,options){
   if(!options.modelBlend) return 0;
+  // Pin the visible surface for manual flights, including an image decoded
+  // halfway through the flight. Resume its fade only on the regional map.
+  if(nationalView.active()){
+    view.shadeStart=null;
+    return view.shadeWeight??0;
+  }
+  if(view.nextShade){
+    view.shadeTexture=view.nextShade;
+    view.nextShade=null;
+    view.shadeWeight=root.hasAttribute('data-atlas-loading')?1:0;
+    view.shadeStart=null;
+  }
   if(view.shadeTexture){
-    const blend=motion.matches?1:clamp((performance.now()-view.shadeStart)/360,0,1);
-    view.shadeFading=blend<1;
-    return blend;
+    const now=performance.now();
+    view.shadeStart??=now-view.shadeWeight*420;
+    view.shadeWeight=motion.matches?1:clamp((now-view.shadeStart)/420,0,1);
+    view.shadeFading=view.shadeWeight<1;
+    return view.shadeWeight;
   }
   // A satellite deep link can briefly show the base map while imagery loads.
-  if(options.model&&!options.warmSatellite&&!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
+  if(options.model&&!options.warmSatellite&&!view.shadeRequested&&
+      (nationalView.preparing()||!root.hasAttribute('data-atlas-loading'))){
     view.shadeRequested=true;
     const image=new Image();
     image.fetchPriority='low';
     image.decoding='async';
-    image.onload=()=>{
+    image.src=scene.dataset.shade;
+    image.decode().then(()=>{
       const texture=new T.Texture(image);
       texture.flipY=false;
       texture.minFilter=T.LinearMipmapLinearFilter;
       texture.needsUpdate=true;
-      view.shadeTexture=texture;
-      view.shadeStart=performance.now();
+      view.nextShade=texture;
       queueRender();
-    };
-    image.src=scene.dataset.shade;
+    }).catch(()=>{view.shadeFailed=true;queueRender()});
   }
   return 0;
 }
@@ -1019,6 +1033,9 @@ function drawTerrain(canvas,camera,options={}){
   }
   const exaggeration=options.exaggeration;
   const distance=updateCameraProjection(view,camera,w,h,detail,options,exaggeration);
+  // The captured regional layer keeps its native frustum. Annotations use
+  // the same temporary lens as the terrain they move across.
+  view.drawCamera=nationalView.cameraForFrame(view,w,h);
   const progress=clamp((zoom-106)/38,0,1);
   const candidate=options.coreId&&detail.id===demSource[options.coreId].parent&&progress>0&&terrainLayerReady(options.coreId)?getArea(options.coreId):null;
   const core=candidate&&getOptical(view,candidate)?candidate:null;
@@ -1043,15 +1060,15 @@ function drawTerrain(canvas,camera,options={}){
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
     const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
     point.set(x,y,z);
-    if(cameraSpace.copy(point).applyMatrix4(view.camera.matrixWorldInverse).z>=0){
+    if(cameraSpace.copy(point).applyMatrix4(view.drawCamera.matrixWorldInverse).z>=0){
       // A point behind the eye is not a visible pin. Keep its homogeneous
       // screen coordinates so a crossing sightline can end at the viewport.
       const hidden=[-10000,-10000],depth=-cameraSpace.z;
-      const lens=view.camera.projectionMatrix.elements;
+      const lens=view.drawCamera.projectionMatrix.elements;
       hidden.clip=[(.5*depth+.5*cameraSpace.x*lens[0])*w,(.5*depth-.5*cameraSpace.y*lens[5])*h,depth];
       return hidden;
     }
-    point.project(view.camera);
+    point.project(view.drawCamera);
     return [(.5+.5*point.x)*w,(.5-.5*point.y)*h];
   };
 }

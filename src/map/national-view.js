@@ -60,10 +60,14 @@ const nationalView=(()=>{
       el.style.top=b+'px';
     }
   }
+  function cameraForFrame(view,w,h){
+    if(!active())return view.camera;
+    layer.surface??=nationalSurface(layer.image,layer.height);
+    return layer.surface.cameraForFrame(view,amount,w,h);
+  }
   function render(view){
     if(!active())return false;
-    if(!layer.paint)layer.paint=nationalSurface(layer.image,layer.height);
-    place(layer.paint(view,amount,canvas.clientWidth,canvas.clientHeight));
+    place(layer.surface.paint(view,amount,canvas.clientWidth,canvas.clientHeight));
     return true;
   }
   function flat(){
@@ -92,6 +96,14 @@ const nationalView=(()=>{
     }
     place((lon,lat)=>[(x+(lon-60)*width/88)*canvas.clientWidth/w,(y+(60-lat)*height/60)*canvas.clientHeight/h]);
   }
+  function updateInk(){
+    const near=1-fade(.004,.105,amount);
+    scene.style.setProperty('--near-opacity',near);
+    scene.style.setProperty('--near-caption',1-fade(.15,.43,amount));
+    scene.style.setProperty('--far-caption',fade(.43,.76,amount));
+    scene.style.setProperty('--map-vignette',1-fade(.06,.55,amount));
+    scene.toggleAttribute('data-far-map',near===0);
+  }
   function display(phase){
     mode=scene.dataset.scaleView=phase;
     labels.hidden=!active();
@@ -101,26 +113,32 @@ const nationalView=(()=>{
     if(view)view.orbit.enabled=!active()&&!draining;
     root.toggleAttribute('data-scale-flight',locked());
     canvas.setAttribute('aria-label',active()?'全国地势。横断山脉位于青藏高原东南缘。放大或按加号返回横断山区。':originalDescription);
-    if(active())scene.style.setProperty('--near-opacity',1-fade(0,.14,amount));
-    else scene.style.removeProperty('--near-opacity');
+    updateInk();
   }
   function finish(out){
     tween=null;
     amount=out?1:0;
     display(out?'national':'regional');
+    layer?.surface?.release();
     if(!out)labelLayoutReady=false;
     queueRender();
   }
   function start(phase){
     const view=rendererCache.get(canvas);
-    if(view)clearOrbitDamping(view);
+    if(view){
+      const eye=view.camera.position.clone(),aim=view.orbit.target.clone();
+      clearOrbitDamping(view);
+      view.camera.position.copy(eye);
+      view.orbit.target.copy(aim);
+      view.camera.lookAt(aim);
+    }
     draining=touches.size>0;
     const out=phase==='outward';
     if(phase==='inward')restorePose();
     if(motion.matches||!view)return finish(out);
     const intro=phase==='intro';
     amount=out?0:1;
-    tween={start:performance.now(),out,hold:intro?650:0,duration:intro?1550:1080};
+    tween={out,hold:intro?550:0,elapsed:0,duration:intro?1650:1350};
     display(phase);
     queueRender();
   }
@@ -128,16 +146,31 @@ const nationalView=(()=>{
     if(!active())return;
     if(!eligible()||flight){returnPose=null;return finish(false)}
     if(!tween)return;
-    const f=clamp((now-tween.start-tween.hold)/tween.duration,0,1);
+    // Use rendered frames as the clock. A cold shader upload, a delayed GPU
+    // or a backgrounded tab must never skip the transition in one step.
+    const delta=Math.max(0,now-(tween.last??now));
+    tween.last=now;
+    if(tween.hold>0){
+      tween.hold=Math.max(0,tween.hold-delta);
+    }else{
+      tween.elapsed+=Math.min(delta,52);
+    }
+    const f=Math.min(1,tween.elapsed/tween.duration);
     if(f>=1||motion.matches)return finish(tween.out);
-    const ease=f*f*f*(10+f*(-15+6*f));
+    const ease=f*f*(3-2*f);
     amount=tween.out?ease:1-ease;
-    scene.style.setProperty('--near-opacity',1-fade(0,.14,amount));
+    updateInk();
+  }
+  function waiting(){
+    const view=rendererCache.get(canvas);
+    return first&&eligible()&&view&&!motion.matches&&!view.shadeFailed&&
+      (!layer||!view.shadeTexture||view.shadeFading);
   }
   function opening(){
     clearTimeout(deadline);
-    if(!first||!eligible()||!layer||motion.matches||!rendererCache.get(canvas))return false;
+    const ready=first&&eligible()&&layer&&!motion.matches&&rendererCache.get(canvas)?.shadeTexture;
     first=false;
+    if(!ready)return false;
     try{localStorage.setItem(startup.key,'1')}catch{return false}
     start('intro');
     return true;
@@ -146,7 +179,7 @@ const nationalView=(()=>{
     display('regional');
     if(!first)return;
     // A slow or unavailable optional file must never strand the cover.
-    deadline=setTimeout(()=>{first=false;queueRender()},1100);
+    deadline=setTimeout(()=>{first=false;queueRender()},2100);
     load().then(data=>{
       if(!data)first=false;
       queueRender();
@@ -173,6 +206,6 @@ const nationalView=(()=>{
     });
   }
   /* @include src/map/national-input.js */
-  return {init,opening,waiting:()=>first&&!layer,active,locked,advance,render,flat,
+  return {init,opening,waiting,preparing:()=>first,cameraForFrame,active,locked,advance,render,flat,
     bearing:view=>northCompassBearing(view)*(1-amount)};
 })();

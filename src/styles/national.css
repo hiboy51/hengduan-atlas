@@ -4,15 +4,18 @@
 #hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional]){
   background:#e8e4cd;
 }
+#hengduan-atlas #ha-scene[data-scale-view]::after{opacity:var(--map-vignette,1)}
 #hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional])
 :is(.range-labels,.map-discovery,.atlas-labels,.river-traces,.pins,.map-status,.map-brand){
-  opacity:var(--near-opacity,0);pointer-events:none;visibility:hidden;
+  opacity:var(--near-opacity,0);pointer-events:none
 }
+#hengduan-atlas #ha-scene[data-far-map]
+:is(.range-labels,.map-discovery,.atlas-labels,.river-traces,.pins,.map-status,.map-brand){visibility:hidden}
 #hengduan-atlas #ha-scene[data-scale-view]:is([data-scale-view=intro],[data-scale-view=national],[data-scale-view=outward],[data-scale-view=inward])
- .map-intro:not([hidden])>span{visibility:hidden}
+ .map-intro:not([hidden])>span{opacity:var(--near-caption)}
 #hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional]) .map-intro::after{
   content:"横断山脉在青藏高原的东南缘";grid-area:1/1;align-self:center;
-  font-size:clamp(14px,4vw,18px);color:var(--ink);letter-spacing:.04em
+  opacity:var(--far-caption);font-size:clamp(14px,4vw,18px);color:var(--ink);letter-spacing:.04em
 }
 #hengduan-atlas .national-labels{
   position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;
