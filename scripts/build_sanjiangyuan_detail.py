@@ -18,19 +18,20 @@ from extend_detail_tiles import crop_grid
 LAYER = "sanjiangyuan-group.js"
 SCENES = "https://earth-search.aws.element84.com/v1/search?"
 # Broader native-resolution lake tiles preserve context along both shorelines.
-EXTENT_KM = {"zhaling": 15, "eling": 15}
+EXTENT_KM = {"zhaling": 15, "eling": 15, "sanjiang-maduo": 5}
 
 
 def data(member, cache):
     key, position = member["id"], member["point"]
-    stored = cache/(key+".json")
+    center = (97.2481, 33.0219) if key == "zhimenda" else position
+    size = EXTENT_KM.get(key, 4.2)
+    stored = cache/(f"{key}-{center[0]}-{center[1]}-{size}.json")
     if stored.exists():
         print("Cached",key,flush=True)
         dem, photo = json.loads(stored.read_bytes())
         dem["parent"] = member["area"]
         return key, dem, photo
-    size = EXTENT_KM.get(key, 4.2)
-    dem = crop_grid(area_bounds(position,(size,size)))
+    dem = crop_grid(area_bounds(center,(size,size)))
     dem.update(parent=member["area"],label=member["label"])
     box = dem["bounds"]
     # Candidates ranked by scene cloud first; the actual crop, including its
@@ -38,7 +39,7 @@ def data(member, cache):
     query = {"collections":"sentinel-2-l2a", "bbox":",".join(map(str,box)),
              "datetime":"2025-06-01T00:00:00Z/2025-10-15T23:59:59Z",
              "sortby":"+properties.eo:cloud_cover", "limit":44}
-    features = json.loads(get(SCENES+urlencode(query),cache/(key+"-stac.json")).read_bytes())["features"]
+    features = json.loads(get(SCENES+urlencode(query),stored.with_suffix(".stac.json")).read_bytes())["features"]
     with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif",
                       GDAL_HTTP_TIMEOUT="24", GDAL_HTTP_MAX_RETRY="1"):
         for item in features:
@@ -52,7 +53,9 @@ def data(member, cache):
                                    height=241, resampling=Resampling.nearest) as image:
                         classes = image.read(1)
                 obscured = np.isin(classes,[1,3,8,9,10])
-                if (classes==0).any() or obscured.mean()>.035 or obscured[108:133,108:133].mean()>.03:
+                col = round((position[0]-box[0])/(box[2]-box[0])*240)
+                row = round((box[3]-position[1])/(box[3]-box[1])*240)
+                if (classes==0).any() or obscured.mean()>.035 or obscured[row-12:row+13,col-12:col+13].mean()>.03:
                     print("Reject",key,scene,"missing",float((classes==0).mean()),"cloud/shadow",float(obscured.mean()),flush=True)
                     continue
                 if key in EXTENT_KM and (classes==11).mean()>.015:

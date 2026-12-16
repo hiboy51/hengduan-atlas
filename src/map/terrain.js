@@ -886,7 +886,7 @@ function researchExtentRelief(locator=false){
   const x0=Math.min(...xs)-98,x1=Math.max(...xs)+98,z0=Math.min(...zs)-120,z1=Math.max(...zs)+120;
   const step=4,w=Math.ceil((x1-x0)/step),h=Math.ceil((z1-z0)/step);
   const sample=Float32Array.from({length:w*h},(_,i)=>backgroundElevation(x0+i%w*(x1-x0)/(w-1),z0+Math.floor(i/w)*(z1-z0)/(h-1)));
-  const area={id,w,h,step,sample,x0,x1,z0,z1};
+  const area={id,w,h,step:step*1000,label:'区域底图',sample,x0,x1,z0,z1};
   areaCache.set(id,area);
   return area;
 }
@@ -1029,6 +1029,8 @@ function drawTerrain(canvas,camera,options={}){
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
     const locator=options.model&&options.focus&&state.placeContext;
     const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
+    canvas.dataset.terrain=relief.id;
+    canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery='';
     const project=mapFallback(canvas,relief,options.model,mountainRanges[options.focusRange],options.bottomInset);
     nationalView.flat();
     return project;

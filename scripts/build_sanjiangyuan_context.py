@@ -35,6 +35,7 @@ def bounds_for(member):
         return [97.48, 34.74, 97.92, 35.13]
     size = (27, 27)
     if key == "zhimenda":
+        lon, lat = 97.2481, 33.0219  # Keep the verified window with the river south of its centre.
         size = (19.5, 19.5)  # swath edge to the southeast
     elif key == "sanjiang-zaduo":
         # Exclude an isolated SCL no-data pixel at 95.24031 E, 32.96279 N.

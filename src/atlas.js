@@ -1944,6 +1944,36 @@ function renderReferencePreview(){
     const node=root.querySelector(id);
     if(node.textContent!==value) node.textContent=value;
   }
+  // A viewpoint can show two different passes. An inset can also sit on
+  // a different product. Credit the textures actually drawn, once per change.
+  function secondaryCredits(primary,stationId,surroundId){
+    const node=root.querySelector('#ha-secondary-credit');
+    const key=[primary?.source,stationId,surroundId].join('|');
+    if(node.dataset.layers===key) return;
+    node.dataset.layers=key;
+    node.replaceChildren();
+    for(const [label,id] of [['站位影像',stationId],['外围影像',surroundId]]){
+      const image=satelliteData[id];
+      if(!image?.source||(!image.acquired&&!image.mosaic)) continue;
+      if(label==='外围影像'&&image.source===primary?.source&&image.sources?.length===primary?.sources?.length) continue;
+      const year=image.acquired?.slice(0,4);
+      const title=year?'Sentinel-2 L2A':image.mosaic==='eox-2016'?'EOX':'NASA Blue Marble';
+      const date=image.acquired||(image.mosaic==='eox-2016'?'2016 年合成':'2004 年 7 月合成');
+      if(node.hasChildNodes()) node.append('。');
+      node.append(label+' ');
+      for(const [i,href] of (image.sources?.length?image.sources:[image.source]).entries()){
+        const a=document.createElement('a');
+        a.href=href;
+        a.textContent=i?' · 图幅 '+(i+1):title;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        node.append(a);
+      }
+      node.append(' · '+date+' · 约 '+image.step+' 米');
+      if(year) node.append('（Contains modified Copernicus Sentinel data '+year+'，已裁切与重采样）');
+    }
+    node.hidden=!node.hasChildNodes();
+  }
   const chapterDock=root.querySelector('.mobile-context-tools');
   function draw(moveCamera,cameraInMotion){
     const chapterInset=chapterFrame.inset;
@@ -1970,7 +2000,6 @@ function renderReferencePreview(){
     scene.dataset.groupMember=group?state.groupMember||'':'';
     scene.dataset.satellite=String(!model);
     scene.dataset.scenic=String(scenic);
-    root.querySelector('#ha-satellite-credit').hidden=model;
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
       model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
@@ -1992,15 +2021,22 @@ function renderReferencePreview(){
       updateSectionMap(projected,canvas.clientWidth,canvas.clientHeight);
     }
     const rendered=rendererCache.get(canvas);
-    const detail=rendered?.detail||region;
+    const flat=canvas.dataset.mode==='relief';
+    const detail=rendered?.detail||areaCache.get(canvas.dataset.terrain)||region;
     const core=rendered?.core;
+    root.querySelector('#ha-satellite-credit').hidden=model||flat;
     const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
+      :flat?'二维地形':canvas.dataset.imagery==='close-sanjiangyuan-group'?'源区总图'
       :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'聚落局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
     setReadout('#ha-map-kind',mapKind);
     const glo90=detail.source==='copernicus-glo90';
     root.querySelector('#ha-core-credit').hidden=!(core||detail.source==='copernicus-glo30');
     root.querySelector('#ha-context-credit').hidden=!glo90;
     const currentImagery=satelliteData[core?.id||canvas.dataset.imagery];
+    const stationId=canvas.dataset.stationImagery;
+    const surroundId=core&&canvas.dataset.imagery?.startsWith('close-')?canvas.dataset.imagery:'';
+    secondaryCredits(currentImagery,stationId,surroundId);
+    setReadout('#ha-primary-caption',stationId?'目标区影像':'卫星影像');
     const coreDate=currentImagery?.acquired;
     const coreSceneCredit=root.querySelector('#ha-core-scene-credit');
     coreSceneCredit.hidden=!coreDate;
@@ -2036,21 +2072,23 @@ function renderReferencePreview(){
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
     const regionalMosaic=currentImagery?.mosaic==='blue-marble-2004-07';
     const eox=closeupVisible&&!coreDate&&!regionalMosaic;
-    root.querySelector('#ha-closeup-credit').hidden=model||!eox;
-    const imageryCredit=coreDate?'卫星影像 · Sentinel-2 · '+coreDate:eox?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
+    const hasEox=eox||[stationId,surroundId].some(id=>satelliteData[id]?.mosaic==='eox-2016');
+    root.querySelector('#ha-closeup-credit').hidden=model||!hasEox;
+    const imageryCredit=coreDate?(stationId?'目标区':'卫星影像')+' · Sentinel-2 · '+coreDate:eox?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
     const elevationCredit=glo90?(core?'高程 · Copernicus GLO-30 / GLO-90':'高程 · Copernicus GLO-90'):
       (core||detail.source==='copernicus-glo30')?'高程 · Copernicus GLO-30 / Mapzen Terrain Tiles':'高程 · Mapzen Terrain Tiles';
     setReadout('#ha-map-credit',nationalView.active()?'地势 · NOAA / Mapzen　 国界示意 · Natural Earth / 天地图':
-      model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':imageryCredit+'　 '+elevationCredit);
+      model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':flat?elevationCredit:imageryCredit+'　 '+elevationCredit);
     setReadout('#ha-reading-credit',root.querySelector('#ha-map-credit').textContent);
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
     // Only identify the image actually in view. A late tile or a regional
     // fallback must not inherit the preceding close-up's date or resolution.
-    const imageDate=coreDate||(regionalMosaic?'2004-07 合成':'');
+    const imageDate=coreDate||(regionalMosaic?'2004-07 合成':eox?'2016 合成':'');
+    const photoLabel=stationId?'目标区影像':'影像';
     setReadout('#ha-image-scale',!model&&imageDate&&opticalScale&&canvas.dataset.mode==='webgl'
-      ?imageDate+' · 影像约 '+opticalScale+' 米':'');
+      ?imageDate+' · '+photoLabel+'约 '+opticalScale+' 米':'');
     const wantsPhoto=!model;
-    const opticalLabel=opticalScale?' · 影像约 '+opticalScale+' 米':wantsPhoto&&canvas.dataset.mode==='webgl'?' · 正在准备影像':'';
+    const opticalLabel=opticalScale?' · '+photoLabel+'约 '+opticalScale+' 米':wantsPhoto&&canvas.dataset.mode==='webgl'?' · 正在准备影像':'';
     setReadout('#ha-grid',model?(detail===region?'主区网格约 2.2 公里':terrainSourceText(detail))+(canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):' · 2D 坡影'):terrainSourceText(core||detail)+(canvas.dataset.mode==='relief'?' · 2D 坡影':'')+opticalLabel);
     const [longitude,latitude]=coords(region.x0+(region.x1-region.x0)*camera.u,region.z0+(region.z1-region.z0)*camera.v);
     setReadout('#ha-reading',latitude.toFixed(3)+'° N · '+longitude.toFixed(3)+'° E'+(!model&&canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):''));

@@ -13,6 +13,11 @@ const scenarios = [
   ['jiuzhai-core','#group=jiuzhai&member=jiuzhai-five-color&detail=1','close-jiuzhai','core-jiuzhai-five-color'],
   ['lijiang','#place=old-lijiang','close-lijiang'],
   ['black-dragon','#place=lijiang-black-dragon','close-yulong-group',null,'close-lijiang'],
+  ['maobiliang','#place=maobiliang','close-siguniang',null,'close-jiajin'],
+  ['yuzixi','#place=yuzixi','close-yala',null,'close-xindu'],
+  ['ge-di-la-mu','#place=ge-di-la-mu','close-yala',null,'close-xindu'],
+  ['minor-rock','#place=minor-rock','close-gongga-group',null,'close-xindu'],
+  ['juli-platform','#place=juli-platform','close-gongga-group',null,'close-xindu-group'],
   ['gongga','#group=gongga','close-gongga-group'],
   ['meili','#place=kawagebo','close-meili']
 ];
@@ -55,6 +60,14 @@ async function main(){
           await page.goto(url.href,{waitUntil:'commit',timeout});
           await waitForLayers(page,imagery,core,station);
           assert.deepEqual(errors,[],name+' failed to render all satellite layers');
+          if(station){
+            const credit=page.locator('#ha-secondary-credit');
+            assert.match(await credit.textContent(),/站位影像 .+ · \d{4}.* · 约 \d+ 米/,name);
+            assert.ok(await credit.locator('a').count(),name+' station source');
+            assert.equal(await page.locator('#ha-primary-caption').textContent(),'目标区影像');
+          }else{
+            assert.doesNotMatch(await page.locator('#ha-secondary-credit').textContent(),/站位影像/);
+          }
           const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
           await shot('');
           if(name==='siguniang'){

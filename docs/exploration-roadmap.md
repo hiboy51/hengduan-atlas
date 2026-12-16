@@ -6,8 +6,8 @@
 
 | 类型 | 任务与分支 | 下一步与验收依据 | 状态 |
 |---|---|---|---|
-| 常规迭代 · 修复 | 全站定位与返回 · `codex/fix/landmark-locators` | 以 RC5 为基线，逐项核对聚落、成员和独立地标入口、定位与回程 | 排查中 |
-| 数据导入更新 | 源区中景与蓝月谷 · `codex/data/sanjiang-context` | 核对原始卫星场景、范围、地形与缩放层级，合入 0.27.0-rc6 | 排查中 |
+| 常规迭代 · 修复 | 全站定位与返回 · `codex/fix/landmark-locators` | 以 RC5 为基线，逐项核对聚落、成员和独立地标入口、定位与回程 | 已合版，待验收 |
+| 数据导入更新 | 源区中景与蓝月谷 · `codex/data/sanjiang-context` | 核对原始卫星场景、范围、地形与缩放层级，合入 0.27.0-rc6 | 已合版，待验收 |
 | 常规迭代 · 修复 | 章节地图对齐与聚落反馈 · `codex/fix/chapter-alignment` | 逐帧量测画布与地理锚点，检查地势剖面、切江和聚落单点起音 | 本机调试通过，待验收 |
 | 开发协作 · [分级调度](../AGENTS.md#图集的分级调度) | `codex/feature/agent-dispatch` | 核对跨项目读取、分档、独立审查及授权边界 | 本地规则，未改地图版本 |
 | 常规迭代 · 修复 | [探索配乐和触感](music-review.md) · `codex/fix/exploration-sound` | 任意位置切入、跨缝、快速连点、后台与关闭后接续，手机和桌面回归 | 本机调试通过，待听审 |
@@ -25,7 +25,16 @@
 | Features · 功能开发 | [雪岭晨光](morning-relief-026.md) · `codex/feature/morning-relief` | 三章同图、两端标注与卫星往返，手机户外可读性待验 | 本地测试 |
 | Features · 功能开发 | [三类 Git 工作流](release-workflow.md) · `codex/feature/git-workflow` | 首次正式发布前复核累计提交和远端原工作流 | 本地整合，未同步 |
 
-**本地评测**　[0.27.0-rc5](../dist/candidates/0.27.0-rc5/index.html) 待验收。上一版 [0.27.0-rc4](../dist/candidates/0.27.0-rc4/index.html) 与 [新旧声音对照](../dist/auditions/0.27.0-rc4/index.html) 待听审。[0.27.0-rc3](../dist/candidates/0.27.0-rc3/index.html) 按三类累计范围合版，[重看开场](../dist/candidates/0.27.0-rc3/index.html#story=overview&intro=1) 不用清除浏览器记录。旧版 [0.27.0-rc2](../dist/candidates/0.27.0-rc2/index.html) 从本版合版分支按修复、数据、功能三类出包，待人工验收。[0.27.0-rc1](../dist/candidates/0.27.0-rc1/index.html) 在合版分支汇入旧版未发布改动和全国视野，合并检查修复、数据和功能，按首访与边缘反馈继续修订。[0.26.0-rc3](../dist/candidates/0.26.0-rc3/index.html) 调整桌面山河返回控件。全国区位提案已进入 0.27。0.26.0-rc2 在 rc1 上修正山河聚焦，保留两版[同机位对照](../dist/focus-026/index.html)。0.26.0-rc1 在 `codex/release/0.26.0` 保留 0.25.0 的修复和数据，合入地图美术。0.25.0-rc1 可对照。新旧两版都需 OPPO 真机补测，验收结果和发布指令分别记录。
+**本地评测**　[0.27.0-rc6](../dist/candidates/0.27.0-rc6/index.html) 待验收。[0.27.0-rc5](../dist/candidates/0.27.0-rc5/index.html) 保留对照。 [0.27.0-rc4](../dist/candidates/0.27.0-rc4/index.html) 与 [新旧声音对照](../dist/auditions/0.27.0-rc4/index.html) 待听审。[0.27.0-rc3](../dist/candidates/0.27.0-rc3/index.html) 按三类累计范围合版，[重看开场](../dist/candidates/0.27.0-rc3/index.html#story=overview&intro=1) 不用清除浏览器记录。旧版 [0.27.0-rc2](../dist/candidates/0.27.0-rc2/index.html) 从本版合版分支按修复、数据、功能三类出包，待人工验收。[0.27.0-rc1](../dist/candidates/0.27.0-rc1/index.html) 在合版分支汇入旧版未发布改动和全国视野，合并检查修复、数据和功能，按首访与边缘反馈继续修订。[0.26.0-rc3](../dist/candidates/0.26.0-rc3/index.html) 调整桌面山河返回控件。全国区位提案已进入 0.27。0.26.0-rc2 在 rc1 上修正山河聚焦，保留两版[同机位对照](../dist/focus-026/index.html)。0.26.0-rc1 在 `codex/release/0.26.0` 保留 0.25.0 的修复和数据，合入地图美术。0.25.0-rc1 可对照。新旧两版都需 OPPO 真机补测，验收结果和发布指令分别记录。
+
+## 0.27.0-rc6 · 聚落和单点的全局位置与影像
+
+[三江源](../dist/candidates/0.27.0-rc6/index.html#group=sanjiangyuan) · [直门达河段](../dist/candidates/0.27.0-rc6/index.html#group=sanjiangyuan&member=zhimenda&detail=1) · [蓝月谷](../dist/candidates/0.27.0-rc6/index.html#group=yulong&member=blue-moon-valley&detail=1) · [逐点清单](../dist/coverage-audit/README.md) · [图幅与落点依据](sanjiang-imagery.md)
+
+- **本轮原计划**　RC5 将全局位置限于独立地标和部分组内近景，三江源又单独走区域镜头。现为整组、普通成员、观景关系与独立地标共用定位和回程。从组内点普通地标一次到近景，查看全局一次，飞回一次，恢复原朝向、缩放与地图中心。扩大定位小图与二维地形的覆盖。三江源总图约 464 米，七处各接入约 30 米中景与 10 米近景。蓝月谷补 10 米近景。三处仅作观景方向的组内入口保留站位与目标，不虚构高清单点。
+- **本轮追加**　补四处观景的站位图幅，区分站位、目标区及不同来源的外围影像，补记两幅 2016 年合成图。核对 174 幅近景，按街区、河面和冰舌改正玛多、直门达与大贡巴的标记，重新提取网格海拔。保留玛多向西看两湖、沿通天河向下游看直门达的已有关系，不新增推测的站址或推荐。
+- **验证范围**　合版浏览器逐项走通桌面 1378 × 900 和触屏模拟 390 × 844 的 17 个聚落、97 条成员入口及 133 个独立地标，各 247 次往返。两类入口存在重合。避让的标签另走目录点按。最终调整后针对变化地点、320 像素大字号、二维降级和跨图幅署名另测。复查可用 `node scripts/audit_atlas_coverage.cjs --pixels` 和 `node scripts/smoke-all-locators.cjs 本地网页地址 both all`。候选检查以该版清单为准。远程测试仅更新独立花生壳资源，未获正式发布授权。
+- **后续计划**　先补 OPPO 真机的触控、低速下切景和全局返回，再按实图核查亮雪及暗谷细节。地标更新继续检查针位、影像层级与双向返回。
 
 ## 0.27.0-rc5 · 远程验收
 

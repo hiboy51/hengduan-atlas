@@ -142,13 +142,14 @@ const travelGroups = {
         "kind": "site",
         "categories": ["town"],
         "point": [
-          98.3343125,
-          34.781552
+          98.2120195,
+          34.916923
         ],
         "overviewPriority": true,
         "section": "黄河源区",
-        "source": "https://www.openstreetmap.org/node/244081292",
-        "note": "从玛多县城往西，先到鄂陵湖，再往西是扎陵湖。",
+        "source": "https://www.openstreetmap.org/node/8759257195",
+        "positionLabel": "玛查理镇街区",
+        "note": "玛多县城在玛查理镇。沿黄河向西追溯，先到鄂陵湖，再到扎陵湖。",
         "detailCore": true
       },
       {
@@ -209,7 +210,7 @@ const travelGroups = {
         "overviewPriority": true,
         "section": "长江源区",
         "source": "https://www.openstreetmap.org/way/67334553",
-        "note": "G215 在曲麻莱跨过通天河。顺河往东南，才到下游的直门达监测断面。",
+        "note": "G215 在曲麻莱跨过通天河。沿通天河向东南看，下游是直门达河段。",
         "detailCore": true
       },
       {
@@ -221,12 +222,13 @@ const travelGroups = {
         "mapLabel": "直门达河段",
         "kind": "site",
         "point": [
-          97.2481,
-          33.0219
+          97.2374,
+          33.0117
         ],
         "section": "长江源区",
-        "source": "https://www.cqsses.org.cn/upload/20250708/86371af5918b1a.pdf#page=20",
-        "note": "从曲麻莱通天河大桥沿江而下，河道转向东南。这里标出的是直门达监测断面。",
+        "positionLabel": "河段代表点",
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SLS_20250924_0_L2A",
+        "note": "直门达河段，通天河沿山脚向东南流。顺着黄褐色的水面看，河道在桥下转向南。",
         "detailCore": true
       },
       {

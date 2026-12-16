@@ -70,8 +70,15 @@ async function reading(p){
     },null,{timeout});
     for(const id of ['sanjiang-maduo','zhaling','eling','tongtian-bridge','zhimenda','sanjiang-zaduo','sanjiang-angsai']){
      await p.evaluate(key=>location.hash='group=sanjiangyuan&member='+key+'&detail=1',id);
-     await p.waitForFunction(key=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-'+key,id,{timeout});
+     await p.waitForFunction(key=>{
+      const c=document.querySelector('#ha-scene > canvas');
+      return c?.dataset.core==='core-'+key&&c.dataset.imagery==='close-context-'+key;
+     },id,{timeout});
+     assert.ok(await p.locator('.place-locator').isVisible(),id+' locator');
+     assert.ok(await p.locator('.closeup-anchor').isVisible(),id+' close-up pin');
     }
+    await ready(p,'#group=yulong&member=blue-moon-valley&detail=1');
+    await p.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-blue-moon-valley',null,{timeout});
     for(const [id,name] of [['dangling','党岭村'],['seda','色达 · 喇荣五明佛学院']]){
      await ready(p,'#place='+id);
      await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-'+k,id,{timeout});
