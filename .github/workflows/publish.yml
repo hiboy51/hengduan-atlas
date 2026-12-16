@@ -7,8 +7,13 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      candidate:
+        description: '正式发布填写候选编号，例如 0.25.0-rc1。两项都留空只运行测试'
+        type: string
+        required: false
+        default: ''
       accepted_sha:
-        description: '正式发布填写已验收的 40 位 main 提交号，留空只运行测试'
+        description: '正式发布同时填写已验收的 40 位 main 提交号'
         type: string
         required: false
         default: ''
@@ -24,24 +29,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     outputs:
+      publish: ${{ steps.gate.outputs.publish }}
       index_digest: ${{ steps.release.outputs.index_digest }}
       tile: ${{ steps.release.outputs.tile }}
       tile_digest: ${{ steps.release.outputs.tile_digest }}
       runtime: ${{ steps.release.outputs.runtime }}
       runtime_digest: ${{ steps.release.outputs.runtime_digest }}
     steps:
-      - name: Verify the accepted revision
-        if: github.event_name == 'workflow_dispatch' && inputs.accepted_sha != ''
-        env:
-          ACCEPTED_SHA: ${{ inputs.accepted_sha }}
-        run: |
-          if [[ "$GITHUB_REF" != refs/heads/main || "$ACCEPTED_SHA" != "$GITHUB_SHA" ]]; then
-            echo "::error::The accepted commit must match the selected main revision."
-            exit 1
-          fi
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          # Only a release needs the annotated candidate tag and remote main.
+          fetch-depth: ${{ inputs.accepted_sha != '' && '0' || '1' }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -50,9 +49,20 @@ jobs:
           node-version: '24'
       - name: Build and check the atlas
         run: |
+          python scripts/test_candidate.py
           python scripts/build.py
           python scripts/build.py --streaming
           python scripts/check.py --web dist/web/index.html
+      - name: Match the accepted tag, main commit and offline build
+        id: gate
+        if: github.event_name == 'workflow_dispatch' && (inputs.accepted_sha != '' || inputs.candidate != '')
+        env:
+          RC_VERSION: ${{ inputs.candidate }}
+          ACCEPTED_SHA: ${{ inputs.accepted_sha }}
+        run: |
+          set -euo pipefail
+          python scripts/check_dispatch.py
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
       - name: Bundle the exact build for browser checks
         run: tar -cf "$RUNNER_TEMP/atlas-browser-input.tar" -C dist index.html web
       - name: Store browser check input
@@ -64,7 +74,7 @@ jobs:
           compression-level: 1
           retention-days: 2
       - name: Record release checksums
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha
+        if: steps.gate.outputs.publish == 'true'
         id: release
         working-directory: dist/web
         run: |
@@ -81,18 +91,18 @@ jobs:
           runtime_digest=$(sha256sum "$runtime" | cut -d ' ' -f 1)
           printf 'index_digest=%s\ntile=%s\ntile_digest=%s\nruntime=%s\nruntime_digest=%s\n' "$index_digest" "$tile" "$tile_digest" "$runtime" "$runtime_digest" >> "$GITHUB_OUTPUT"
       - name: Package the Pages site
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha
+        if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/web
       - name: Package the Drop mirror
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha
+        if: steps.gate.outputs.publish == 'true'
         run: |
           (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
           unzip -tq dist/hengduan-atlas.zip
           python scripts/check-release.py --archive dist/hengduan-atlas.zip
       - name: Store the Drop mirror bundle
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha
+        if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: drop-site
@@ -204,7 +214,7 @@ jobs:
           retention-days: 5
 
   pages:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
     needs: [build, browser-checks]
     runs-on: ubuntu-latest
     permissions:
@@ -242,7 +252,7 @@ jobs:
           exit 1
 
   drop:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha && vars.DROP_RESOURCE_ID != ''
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true' && vars.DROP_RESOURCE_ID != ''
     needs: [build, browser-checks]
     runs-on: ubuntu-latest
     environment: drop

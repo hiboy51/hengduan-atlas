@@ -16,9 +16,9 @@
 
   // Count the decoded HTTP response body. The build knows its exact size even
   // when a host applies transfer compression or omits Content-Length.
-  async function download(path,report){
+  async function download(path,report,signal){
     const backdrop=/^tiles\/(regional|overview-context)-/.test(path);
-    const response=await fetch(path,{priority:backdrop?'low':'auto'});
+    const response=await fetch(path,{priority:backdrop?'low':'auto',signal});
     if(!response.ok) throw new Error('Map data '+response.status);
     if(!response.body||typeof TransformStream!=='function') return response;
     let loaded=0;
@@ -30,7 +30,7 @@
       }
     })));
   }
-  window.atlasDownloadTile=(path,report)=>download(path,report).then(response=>response.json());
+  window.atlasDownloadTile=(path,report,signal)=>download(path,report,signal).then(response=>response.json());
 
   async function readOverview(){
     const response=await download(url,loaded=>{
@@ -82,9 +82,9 @@
   const index=Object.hasOwn(groupLinks,group)?groupLinks[group]:
     (Object.hasOwn(closeupLinks,place)?closeupLinks[place]:null);
   if(index===null) return;
-  const early=window.atlasInitialLayer={bundle:layers[index],loaded:0};
+  const early=window.atlasInitialLayer={bundle:layers[index],loaded:0,controller:new AbortController()};
   early.response=window.atlasDownloadTile(early.bundle,bytes=>{
     early.loaded=bytes;
     early.report?.(bytes);
-  }).catch(()=>null);
+  },early.controller.signal).catch(()=>null);
 })();

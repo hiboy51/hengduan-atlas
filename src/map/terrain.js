@@ -207,7 +207,7 @@ const ridgeColorBounds=opticalBounds(overviewReliefData);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
-    detailShade:null,shadeBlend:0,chapterWash:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
   };
@@ -596,7 +596,7 @@ function terrainLayerReady(id){
     asset.height=height;
     if(isLocalTile(id)) satelliteData[id].image=image;
     else reliefLight[id]=light;
-  });
+  },isLocalTile(id));
   return false;
 }
 function overviewScene(){return ridgeMapScene()&&!state.ridge;}
@@ -657,6 +657,20 @@ function atlasShade(view,model){
   return 0;
 }
 
+// Only ease texture filtering during a local flight that's missing frames.
+// Reuse the previous approach's timings for the first frame of its return.
+// A gesture, reduced motion or a settled camera always uses full filtering.
+function localFlightFilter(view){
+  if(!flight?.localApproach) return 0;
+  const now=performance.now();
+  if(flight.lastDraw!==undefined){
+    const interval=Math.min(120,now-flight.lastDraw);
+    view.motionGap=(view.motionGap??interval)*.7+interval*.3;
+  }
+  flight.lastDraw=now;
+  if(view.motionGap>50) flight.travelLod=true;
+  return Number(Boolean(flight.travelLod));
+}
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
   view.shadeFading=false;
@@ -678,13 +692,14 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   const focusTone=range?[...range.rgb,1]:noClip;
   const corePhoto=core?getOptical(view,core):null;
   const planes=terrainClipPlanes(view.camera,exaggeration);
+  const travelLod=localFlightFilter(view);
   function display(area,clipArea){
     const tile=getMesh(view,area);
     const backdrop=area===context;
     selectTerrainBlocks(tile,planes);
     if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
-      detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,
+      detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
@@ -899,8 +914,12 @@ function drawTerrain(canvas,camera,options={}){
   if(view&&options.warmSatellite&&options.area?.startsWith('close-')&&terrainLayerReady(options.area)){
     getOptical(view,{id:options.area});
   }
-  const widePhoto=needsPhoto?getOptical(view,getOverviewContext()):null;
-  const regionalPhoto=needsPhoto&&zoom>=8?getOptical(view,region):null;
+  // Fetch the two shared backdrops after the chosen valley on a cold visit.
+  // Cached textures stay visible and failed foreground requests fall back.
+  const parent=needsPhoto&&options.area?.startsWith('close-')?demSource[options.area]:null;
+  const waitForParent=parent?.bundle&&!parent.height&&!pendingSceneLayers.get(parent.bundle)?.failed;
+  const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
+  const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
   const detail=options.departureArea?getArea(options.departureArea):
     options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);

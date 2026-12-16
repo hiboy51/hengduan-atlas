@@ -825,10 +825,11 @@ function prepareRangeMarkers(){
     for(const id of rangeOrder){
       rangeLabels.append(makeRangeButton(id,'map'));
     }
-    for(const [name,lon,lat] of overviewRiverLabels){
+    for(const [name,lon,lat,widePoint] of overviewRiverLabels){
       const river=principalRivers.find(([,riverName])=>riverName===name);
       const label=document.createElement(river?'button':'span');
       label.className='range-context map-river overview-river';
+      if(widePoint) wideRiverAnchors.set(label,uv(...widePoint));
       label.textContent=name;
       if(river){
         label.type='button';
@@ -974,7 +975,8 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
-    const coords=uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
+    const wideAnchor=!compactSection.matches&&wideRiverAnchors.get(node);
+    const coords=wideAnchor||uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
     const [x,y]=projected(...coords);
     const secondaryRiver=reduceRiverLabels&&node.dataset.inlandTributary==='true';
     const margin=node.hidden?6:0;
@@ -1860,7 +1862,7 @@ function renderReferencePreview(){
       if(chapter){
         pair[0].setAttribute('stroke-width',selection===id?'5.5':'3.8');
         pair[1].setAttribute('stroke-width',selection===id?'3.35':'2.2');
-        for(const path of pair) path.style.opacity=active?'1':'.32';
+        for(const path of pair) path.style.opacity=active?'1':'.55';
       }
       if(atlas){
         pair[0].setAttribute('stroke-width',selection===id?'6.0':'3.3');
@@ -1925,6 +1927,11 @@ function renderReferencePreview(){
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
     const targetCore=scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
+    const stationArea=scenic?currentViewpoint()?.stationArea:null;
+    const local=state.mode==='places'&&!state.placeContext;
+    // The original valley can still be on screen while pulling back to its
+    // regional locator. Do not cancel and immediately restart it each frame.
+    retireLocalLayers(local||!model?state.area:null,local||!model?targetCore:null,stationArea);
     scene.dataset.model=String(model);
     scene.dataset.range=state.ridge||'';
     scene.dataset.group=group?state.group:'';
@@ -1934,7 +1941,7 @@ function renderReferencePreview(){
     root.querySelector('#ha-satellite-credit').hidden=model;
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
-      model,scenic,extent:overviewScene()&&state.extent,stationArea:scenic?currentViewpoint()?.stationArea:null,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
+      model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
       lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,
       overlay:state.mode==='story'?chapters[story][6]:place?.[1]==='ice'?'glacier':null,
       amount:state.amount,
@@ -1943,7 +1950,6 @@ function renderReferencePreview(){
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
-    const local=state.mode==='places'&&!state.placeContext;
     const loadingArea=state.ridge?state.area:local&&targetZoom>=5?state.area:null;
     followLayer(loadingArea,local&&targetZoom>106?targetCore:null);
     drawGroupMarkers(projected);

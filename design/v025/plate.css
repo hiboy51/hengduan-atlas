@@ -1,0 +1,25 @@
+/* Keep the original C paper tabs and their hit boxes. Unify the river ink on
+   the overview. The three colour keys still apply in the river chapter. */
+#hengduan-atlas:is([data-edition="1"],[data-edition="2"]) .river-traces>g:last-child path{
+  stroke-linejoin:round;stroke-linecap:round;
+}
+#hengduan-atlas:is([data-edition="1"],[data-edition="2"]) .river-traces>g:last-child path[stroke-width="3.3"]{
+  stroke:#103c50;stroke-opacity:.73;stroke-width:2.75;
+}
+#hengduan-atlas[data-edition="1"] .river-traces>g:last-child path[stroke-width="1.65"]{
+  stroke:#b1f1f6;stroke-width:1.3;
+}
+#hengduan-atlas[data-edition="2"] .river-traces>g:last-child path[stroke-width="1.65"]{
+  stroke:#9cddec;stroke-width:1.2;
+}
+#hengduan-atlas:is([data-edition="1"],[data-edition="2"]) .scene[data-model=true]::after{
+  background:linear-gradient(180deg,#17394a28,transparent 19%,transparent 87%,#0a2c393a);
+}
+#hengduan-atlas[data-edition="2"] #ha-scene .range-labels .range-marker:not(:hover,:active,[aria-pressed=true]){
+  background:#f5edda;color:#132f3b;box-shadow:0 2px 4px #001d36a3;
+}
+#hengduan-atlas[data-edition="2"] #ha-scene .range-labels .overview-river:not(:hover,:active,[aria-pressed=true]){
+  background:#0c263b;color:#c7f6ff;box-shadow:0 0 0 1px #90e2ee5c,0 2px 4px #001d36a3;
+}
+#hengduan-atlas[data-unlettered][data-view=story][data-chapter=overview] .scene[data-range=""]
+:is(.range-labels,.atlas-labels,.map-discovery,.river-traces){visibility:hidden}

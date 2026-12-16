@@ -24,6 +24,7 @@ const terrainFragment=`
     uniform lowp sampler2D detailShade;
     uniform float shadeBlend;
     uniform float chapterWash;
+    uniform float travelLod;
     uniform float contour;
     uniform float distanceHint;
     uniform float activeHeight;
@@ -108,7 +109,16 @@ const terrainFragment=`
       float weight=opticalPatchWeight(point,bounds,feather);
       if(weight==0.0||amount<=0.0) return underlay;
       float edge=1.0-weight;
-      vec3 detail=textureGrad(imagery,uv,dx*exp2(.85*edge),dy*exp2(.85*edge)).rgb;
+      vec3 detail;
+      if(travelLod>0.5){
+        // Select a trilinear mip from the projected pixel footprint. Keep
+        // the full mesh, source imagery, seam grading and canvas resolution.
+        vec2 texels=vec2(textureSize(imagery,0));
+        float span=max(length(dx*texels),length(dy*texels));
+        detail=textureLod(imagery,uv,log2(max(span,.001))+.85*edge).rgb;
+      }else{
+        detail=textureGrad(imagery,uv,dx*exp2(.85*edge),dy*exp2(.85*edge)).rgb;
+      }
       // In the overlap, match the coarse colour of both co-registered views.
       // Low-pass correction is gradually removed before the full-detail centre.
       vec3 low=opticalLowPass(imagery,uv,bounds,clamp(feather*.13,.24,2.8));
