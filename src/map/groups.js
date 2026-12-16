@@ -22,13 +22,13 @@ function groupMemberPoint(member){return geographicPlaces[member.place]||member.
 function groupDetailCore(member){
   if(!member) return null;
   const id='core-'+(member.place||member.id);
-  return demSource[id]?.parent===selectedGroup()?.area?id:null;
+  return demSource[id]?.parent===(member.area||selectedGroup()?.area)?id:null;
 }
 // A point in a local group uses the landmark viewer even without a finer DEM.
-// Regional overviews and sightlines need their surrounding labels.
+// The scale of the parent group does not apply to its individual landmarks.
 function groupCloseup(){
   const member=state.groupDetail&&selectedGroupMember();
-  return member&&!member.target&&!selectedGroup().regionalScale?member:null;
+  return member&&!member.target?member:null;
 }
 function selectedGroup(){return state.mode==='places'&&landmarkGroups[state.group]||null;}
 function selectedGroupMember(){return selectedGroup()?.members.find(member=>member.id===state.groupMember)||null;}
@@ -202,7 +202,7 @@ function groupPose(id,member,detail,direction,from=null){
     if(groupCloseup()?.kind==='lake') return lakePose(member.place||member.id,point,member.detailZoom??242,from);
     const hasCore=Boolean(groupDetailCore(member));
     const detailZoom=hasCore?member.detailZoom??localFraming[member.place||member.id]??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
-    return {values:[...uv(...point),detailZoom,yaw],angle:group.regionalScale?composition.angle:from?clamp(from.angle,35,50):Math.min(angle,42)};
+    return {values:[...uv(...point),detailZoom,yaw],angle:member.detailAngle??(from?clamp(from.angle,35,50):Math.min(angle,42))};
   }
   if(member.kind==='viewpoint'&&member.target){
     const target=group.members.find(item=>item.id===member.target);
@@ -231,7 +231,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
   Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,
-    placeContext:false,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:group.area});
+    placeContext:false,locatorPose:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
@@ -425,7 +425,7 @@ function groupMarkerSlots(x,y,w,h,spread){
 }
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
-  groupOverlay.hidden=!group||!projected||Boolean(groupCloseup());
+  groupOverlay.hidden=!group||!projected||state.placeContext||Boolean(groupCloseup());
   if(groupOverlay.hidden) return;
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();

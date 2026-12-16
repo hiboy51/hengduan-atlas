@@ -646,7 +646,7 @@ function getOptical(view,area){
 }
 function satelliteScene(){
   if(state.mode!=='places') return false;
-  if(state.group&&!groupCloseup()) return true;
+  if(state.group&&!groupCloseup()) return !state.placeContext;
   return Boolean(state.place||state.group)&&camera.zoom>=5;
 }
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
@@ -877,10 +877,11 @@ function fitMapPoints(points,center,yaw,pitch,preferredZoom,{model=false,area='r
   }
   return scale/distance;
 }
-function researchExtentRelief(){
-  const id='research-extent';
+function researchExtentRelief(locator=false){
+  const id=locator?'locator-extent':'research-extent';
   if(areaCache.has(id)) return areaCache.get(id);
-  const points=researchAreaAnchors.map(([, ,point])=>world(...point));
+  const [wLon,sLat,eLon,nLat]=satelliteData.regional.bounds;
+  const points=locator?[world(wLon,nLat),world(eLon,sLat)]:researchAreaAnchors.map(([, ,point])=>world(...point));
   const xs=points.map(([x])=>x),zs=points.map(([,z])=>z);
   const x0=Math.min(...xs)-98,x1=Math.max(...xs)+98,z0=Math.min(...zs)-120,z1=Math.max(...zs)+120;
   const step=4,w=Math.ceil((x1-x0)/step),h=Math.ceil((z1-z0)/step);
@@ -1026,7 +1027,9 @@ function drawTerrain(canvas,camera,options={}){
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    const project=mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange],options.bottomInset);
+    const locator=options.model&&options.focus&&state.placeContext;
+    const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
+    const project=mapFallback(canvas,relief,options.model,mountainRanges[options.focusRange],options.bottomInset);
     nationalView.flat();
     return project;
   }
