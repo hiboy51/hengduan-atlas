@@ -134,7 +134,13 @@ const nationalView=(()=>{
     draining=touches.size>0;
     const out=phase==='outward';
     if(phase==='inward')restorePose();
-    if(motion.matches||!view)return finish(out);
+    if(motion.matches||!view){
+      // Publish the destination in the frame that draws its hit area.
+      // A direct switch has no earlier blend frame to position the target.
+      tween={out,instant:true};
+      queueRender();
+      return;
+    }
     const intro=phase==='intro';
     amount=out?0:1;
     tween={out,hold:intro?550:0,elapsed:0,duration:intro?1650:1350};
@@ -142,9 +148,10 @@ const nationalView=(()=>{
     queueRender();
   }
   function advance(now){
-    if(!active())return;
+    if(!active()&&!tween)return;
     if(!eligible()||flight){returnPose=null;return finish(false)}
     if(!tween||root.hasAttribute('data-atlas-loading'))return;
+    if(tween.instant)return finish(tween.out);
     // Use rendered frames as the clock. A cold shader upload, a delayed GPU
     // or a backgrounded tab must never skip the transition in one step.
     const delta=Math.max(0,now-(tween.last??now));

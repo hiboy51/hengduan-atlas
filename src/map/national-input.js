@@ -14,7 +14,7 @@ function cancelPending(){
 function reset(){
   cancelPending();
   wheel=pinch=null;
-  if(active()){restorePose();finish(false)}
+  if(active()||locked()){restorePose();finish(false)}
 }
 function restorePose(){
   if(returnPose){
