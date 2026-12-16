@@ -1,16 +1,20 @@
-/* The simulated relief is coloured in the shader. Keep the original treatment
-   on the fallback canvas, and leave all satellite scenes untouched. */
-#hengduan-atlas.folio .scene[data-model=true] > canvas[data-mode=webgl]{filter:none}
+/* The 3D and 2D renderers both supply the final atlas colours. */
+#hengduan-atlas.folio .scene[data-model=true] > canvas[data-mode]{filter:none}
 #hengduan-atlas.folio .scene[data-model=true]::after{
-  background:linear-gradient(#102d2b29,transparent 12%,transparent 87%,#102d2b36);
+  background:linear-gradient(#17394a28,transparent 19%,transparent 87%,#0a2c393a);
   box-shadow:none;
+}
+#hengduan-atlas.folio .scene[data-model=true] #ha-grid{
+  color:#fff9e9;text-shadow:0 1px 2px #112d33,0 0 4px #112d33;
+  -webkit-text-stroke:1.5px #152f32;paint-order:stroke fill;
 }
 
 /* Regional names orient the reader from a distance. */
 #hengduan-atlas.folio .scene[data-model=true] .atlas-labels span{
   letter-spacing:.24em;
   color:#fff6d9;
-  text-shadow:0 1px 2px #152f28,0 0 4px #152f28,0 0 9px #152f28;
+  text-shadow:0 1px 2px #152f28,0 0 4px #152f28,0 0 8px #152f28;
+  -webkit-text-stroke:1.6px #193733;paint-order:stroke fill;
 }
 
 /* Only destinations take a direction mark. A river repeated for orientation

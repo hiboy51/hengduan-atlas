@@ -163,23 +163,50 @@ function drawProfile(canvas,amount){
     canvas.setAttribute('aria-label','自西向东，'+profile.marks.map((p,i)=>['沙鲁里山','雅砻江谷','大雪山'][i]+'约'+Math.round(p.height/100)*100+'米').join('，'));
   }
 }
+// The 2D atlas has no GPU or extra texture. Each elevation stop contains a
+// shaded RGB triplet followed by the RGB triplet of its sunlit slope.
+const flatTints=[
+  [0,44,98,99,111,176,153],[3200,41,73,91,195,214,166],
+  [4380,58,87,114,255,207,139],[5120,115,154,181,255,227,179],
+  [5900,175,210,222,255,252,238]
+];
+function flatAtlasPixel(data,index,z,rise,run){
+  const sun=clamp(.51+1.92*(.77*rise+.57*run),0,1);
+  let j=1;
+  while(j<flatTints.length-1&&z>flatTints[j][0]) j++;
+  const a=flatTints[j-1],b=flatTints[j];
+  const fraction=clamp((z-a[0])/(b[0]-a[0]),0,1);
+  for(let k=1;k<=3;k++){
+    const shadow=a[k]+fraction*(b[k]-a[k]);
+    const bright=a[k+3]+fraction*(b[k+3]-a[k+3]);
+    data[index+k-1]=shadow+sun*(bright-shadow);
+  }
+  data[index+3]=255;
+}
 function mapFallback(canvas,area,model){
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
-  let image=area.relief;
+  const key=model?'atlasRelief':'relief';
+  let image=area[key];
   if(!image){
     image=document.createElement('canvas');
     image.width=area.w;image.height=area.h;
     const dest=image.getContext('2d');
     const img=dest.createImageData(area.w,area.h);
+    const dx=2000*(area.x1-area.x0)/(area.w-1),dy=2000*(area.z1-area.z0)/(area.h-1);
     for(let row=0;row<area.h;row++) for(let col=0;col<area.w;col++){
       const i=row*area.w+col,z=area.sample[i];
       const a=area.sample[i-Math.min(col,1)],b=area.sample[i+Math.min(area.w-col-1,1)];
+      if(model){
+        const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
+        flatAtlasPixel(img.data,i*4,z,(b-a)/dx,(south-north)/dy);
+        continue;
+      }
       const shadow=Math.max(.53,Math.min(1.3,1+(b-a)/(area.step*1.5)));
       const t=Math.max(0,Math.min(1,(z-950)/5400));
       img.data.set([Math.round((49+179*t)*shadow),Math.round((92+143*t)*shadow),Math.round((75+154*t)*shadow),255],i*4);
     }
-    dest.putImageData(img,0,0);area.relief=image;
+    dest.putImageData(img,0,0);area[key]=image;
   }
   const scale=Math.min(canvas.width/image.width,canvas.height/image.height);
   const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(canvas.height-h)/2;
@@ -631,14 +658,15 @@ function overviewVectorHeight(area,x,z){
 
 // Request the extra relief only after the first interactive frame. The
 // geographic grid, labels and profile remain usable without this texture.
-function atlasShade(view,model){
-  if(!model) return 0;
+function atlasShade(view,options){
+  if(!options.modelBlend) return 0;
   if(view.shadeTexture){
     const blend=motion.matches?1:clamp((performance.now()-view.shadeStart)/360,0,1);
     view.shadeFading=blend<1;
     return blend;
   }
-  if(!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
+  // A satellite deep link can briefly show the base map while imagery loads.
+  if(options.model&&!options.warmSatellite&&!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
     view.shadeRequested=true;
     const image=new Image();
     image.fetchPriority='low';
@@ -660,7 +688,7 @@ function atlasShade(view,model){
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
   view.shadeFading=false;
-  const shadeBlend=atlasShade(view,options.modelBlend>0);
+  const shadeBlend=atlasShade(view,options);
   view.renderer.domElement.dataset.shade=shadeBlend>0?'detail':'base';
   const showPhoto=(options.satellite||options.modelBlend<1)&&!options.scan;
   const context=getOverviewContext();

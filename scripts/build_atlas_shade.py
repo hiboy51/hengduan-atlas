@@ -134,23 +134,42 @@ def blur(array, radius):
     return array.astype(np.float32)
 
 
-def shade(height):
-    """Store a signed illumination residual, keeping low frequencies on the 3D mesh."""
-    west,south,east,north = BBOX
-    rows, cols = height.shape
-    dx = 111320 * np.cos(np.radians(np.linspace(north, south, rows)))[:, None] * (east-west) / (cols-1)
-    dy = 111320 * (north-south) / (rows-1)
-    slope_y, slope_x = np.gradient(height)
-    # Sun from NW, reflected light on the opposite slope. Vectors use south-positive Y.
-    slope_x = slope_x / dx
-    slope_y = slope_y / dy
-    light = (.81*slope_x + .55*slope_y + .44) / np.sqrt(1 + slope_x**2 + slope_y**2)
-    local = light - .72 * blur(light, 3)
-    ridge = np.tanh((height - blur(height, 4)) / 285)
-    values = (128 + 153 * (local - .12) + 38 * ridge).clip(0, 255).astype('uint8')
+def shade(h):
+    """Pack eight-way shading, crest prominence and a colour ramp for the map."""
+    # Angular horizon in eight azimuths. The NW quadrant also occludes direct light.
+    rows, cols = h.shape
+    west, south, east, north = BBOX
+    dx = (111320*np.cos(np.radians(np.linspace(north,south,rows)))[:,None]*(east-west)/(cols-1)).astype('f4')
+    dy = 111320*(north-south)/(rows-1)
+    edge = np.pad(h, 48, mode='reflect')
+    occlusion = np.zeros_like(h)
+    cast = np.zeros_like(h)
+    for x,y in [(-1,-1),(0,-1),(1,-1),(1,0),(1,1),(0,1),(-1,1),(-1,0)]:
+        sky = np.zeros_like(h)
+        length = np.hypot(x*dx, y*dy)
+        for step in (1,2,3,5,8,13,21,32,48):
+            i,j = 48+y*step,48+x*step
+            sky = np.maximum(sky, (edge[i:i+rows,j:j+cols]-h)/(length*step))
+        occlusion += np.arctan(sky)/8
+        if x == -1 and y in (-1,0):
+            cast += np.clip((sky-.165)/.23,0,1)*(.75 if y else .25)
+    def sun(plane):
+        sy,sx = np.gradient(plane)
+        p,q = sx/dx,sy/dy
+        return (.77*p + .57*q + .28)/np.sqrt(1 + p*p + q*q)
+    # Local rock faces and a second, softer source for the overall ridgeline.
+    ridge = np.tanh((h - blur(h,8))/365)
+    value = .51 + .84*(sun(h)-.28) + .50*(sun(blur(h,3))-.28) - .20*cast
+    value += .085*ridge + .49*(.10-occlusion)
+    # WebP subsamples chroma. Put fine relief in luma, reserving colour
+    # differences for broad ridge shape and elevation tint. The two
+    # differences are never used for readings, geometry or contours.
+    light = .17 + .66 * np.clip(value, 0, 1)
+    channels = np.stack((light + .14 * ridge, light, light + .36 * (h / 7200 - .5)), axis=-1)
+    values = (channels * 255).round().clip(0, 255).astype('uint8')
     output = Path(__file__).resolve().parents[1] / 'data/terrain/atlas-shade.webp'
-    Image.fromarray(values).save(output, 'WEBP', quality=81, method=6)
-    print(output, output.stat().st_size)
+    Image.fromarray(values).save(output, 'WEBP', quality=78, method=6)
+    print(output, output.stat().st_size, hashlib.sha256(output.read_bytes()).hexdigest())
 
 
 if __name__ == '__main__':

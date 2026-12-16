@@ -21,7 +21,7 @@ const terrainFragment=`
     uniform vec4 clipArea;
     uniform vec4 tint;
     uniform float exaggeration;
-    uniform lowp sampler2D detailShade;
+    uniform highp sampler2D detailShade;
     uniform float shadeBlend;
     uniform float chapterWash;
     uniform float contour;
@@ -146,38 +146,55 @@ const terrainFragment=`
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
           rangeWeight*=mix(1.0,.39,smoothstep(.10,.25,distance(hue,rangeColor)));
         }
-        // Elevation sets the paper colour. Warm NW light and cool reflected
-        // light retain relief even where the seven range washes overlap.
-        vec3 normal=normalize(vec3(-grad.x*exaggeration,1.0,-grad.y*exaggeration));
-        vec3 light=normalize(vec3(-.80,.57,-.53));
-        float sun=dot(normal,light);
-        float crest=regionalMask*(relief.a-.49);
-        vec3 paper=mix(vec3(.105,.260,.252),vec3(.30,.45,.38),smoothstep(.2,2.7,model.y));
-        paper=mix(paper,vec3(.575,.618,.509),smoothstep(2.3,3.95,model.y));
-        paper=mix(paper,vec3(.765,.704,.609),smoothstep(3.8,4.8,model.y));
-        float alpine=smoothstep(4.65,5.65,model.y);
-        paper=mix(paper,vec3(.975,.956,.86),alpine);
-        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
-        float wash=rangeWeight*(focusTone.a>0.0?.69:.43)*(1.0-.78*alpine);
-        wash*=mix(1.0,.18,chapterWash);
-        vec3 base=mix(paper,pigment,wash);
-        float shade=smoothstep(-.58,.85,sun);
-        vec3 shadow=base*vec3(.47,.57,.62)+vec3(.025,.045,.054);
-        vec3 lit=base*vec3(1.095,1.07,1.015)+vec3(.047,.04,.037);
-        modelColor=mix(shadow,lit,shade)+crest*vec3(.235,.225,.19);
-        // Retire the contour at scales too small to distinguish adjacent lines.
-        float contourZ=model.y*.8;
-        float footprint=max(.002,fwidth(contourZ));
-        float ink=1.0-smoothstep(.0,footprint*.95,abs(fract(contourZ+.5)-.5));
-        ink*=(1.0-smoothstep(.09,.29,footprint))*smoothstep(.3,1.2,model.y);
-        modelColor=mix(modelColor,vec3(.16,.24,.195),.13*ink);
-        modelColor=mix(vec3(.10,.245,.26),modelColor,smoothstep(.01,.12,model.y));
+        // North-west light is fixed to the ground, including during a turn.
+        // The first frame and the optional detail share a single palette.
+        float rim=min(edge.x,edge.y);
+        float interior=smoothstep(.0,.108,rim);
+        float sun=dot(normalize(vec3(grad,1.0)),vec3(.77,.57,.28));
+        float crest=clamp(1.47*(relief.a-.47),-1.,1.)*regionalMask;
+        float exposure=.49+mix(.25,1.43,interior)*(sun-.28)+.14*crest;
+        float h=model.y;
         if(shadeBlend>0.0){
           vec2 size=vec2(textureSize(detailShade,0));
-          float rock=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).r-.502;
-          float reliefWeight=shadeBlend*regionalMask;
-          modelColor+=rock*reliefWeight*vec3(.49,.452,.393);
+          vec3 field=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).rgb;
+          // Only the colour ramp uses the low-frequency height tint. Profile
+          // readings and the surface itself always come from the original DEM.
+          float amount=shadeBlend*interior;
+          exposure=mix(exposure,(field.g-.17)/.66,amount);
+          crest=mix(crest,clamp((field.r-field.g)/.14,-1.,1.),amount);
+          h=mix(h,7.2*clamp(.5+(field.b-field.g)/.36,0.,1.),.76*amount);
         }
+        float gain=mix(1.13,1.35,interior*shadeBlend);
+        float light=clamp(.50+gain*(exposure-.47),0.,1.);
+        float high=smoothstep(3.18,4.78,h);
+        float rock=smoothstep(4.18,5.58,h);
+        float peak=smoothstep(5.0,5.75,h);
+
+        // Jade valley, cool reflected sky on the shaded flanks, ivory summits.
+        vec3 shadow=mix(vec3(.12,.315,.323),vec3(.18,.31,.39),smoothstep(.7,3.35,h));
+        shadow=mix(shadow,vec3(.305,.415,.516),high);
+        shadow=mix(shadow,vec3(.61,.753,.827),rock);
+        vec3 lit=mix(vec3(.37,.66,.565),vec3(.684,.758,.561),smoothstep(.36,3.25,h));
+        lit=mix(lit,vec3(.946,.803,.629),high);
+        lit=mix(lit,vec3(1.,.987,.936),rock);
+        modelColor=mix(shadow,lit,smoothstep(.148,.84,light));
+        modelColor+=vec3(.213,.211,.197)*(light-.47);
+        modelColor+=vec3(.031,.036,.045)*smoothstep(2.3,4.9,h);
+        modelColor=mix(modelColor,vec3(.643,.779,.763),.14*(1.-smoothstep(.7,2.15,h)));
+
+        // Warm light on exposed upper crests only. Keep white paper in reserve
+        // on the highest faces and leave the gold profile line distinct.
+        float glint=smoothstep(.46,.78,light)*smoothstep(-.08,.49,crest);
+        glint*=smoothstep(3.45,4.55,h)*(1.-.72*peak)*interior;
+        modelColor=mix(modelColor,vec3(1.,.754,.403),glint*.84);
+        modelColor=mix(modelColor,vec3(1.,.981,.91),peak*smoothstep(.17,.74,light)*.59);
+        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
+        float wash=rangeWeight*(focusTone.a>0.0?.57:.105)*(1.-peak)*(1.-chapterWash);
+        modelColor=mix(modelColor,modelColor*mix(vec3(1.),pigment,.64)+pigment*.24,wash);
+        float veil=clamp((depth/distanceHint-.89)*.36,0.,.31);
+        float fade=1.-smoothstep(-.11,.105,rim);
+        modelColor=mix(modelColor,vec3(.89,.865,.738),fade*.61);
+        modelColor=mix(modelColor,vec3(.96,.911,.78),veil);
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);

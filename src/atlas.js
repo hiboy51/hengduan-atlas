@@ -1829,7 +1829,7 @@ function renderReferencePreview(){
   const ridgeRiverGroup=document.createElementNS(svgNS,'g');
   riverTraces.append(chapterRiverGroup,ridgeRiverGroup);
   const ridgeRiverPaths=principalRivers.map(([id],index)=>({
-    id,...riverOverlayPaths(ridgeRiverPalette[index],principalRiverPaths[id],ridgeRiverGroup)
+    id,color:ridgeRiverPalette[index],...riverOverlayPaths('#b1f1f6',principalRiverPaths[id],ridgeRiverGroup)
   }));
   function riverChoice(id,name){
     const label=document.createElement('button');
@@ -1855,17 +1855,22 @@ function renderReferencePreview(){
     riverTraces.setAttribute('viewBox','0 0 '+width+' '+height);
     const paths=atlas?ridgeRiverPaths:riverPaths;
     const selection=atlas?state.indexRiver:state.river;
-    paths.forEach(({id,pair,data})=>{
+    paths.forEach(({id,pair,data,color})=>{
       const active=selection===null||selection==='all'||selection===id;
       if(chapter){
         pair[0].setAttribute('stroke-width',selection===id?'5.5':'3.8');
         pair[1].setAttribute('stroke-width',selection===id?'3.35':'2.2');
-        for(const path of pair) path.style.opacity=active?'1':'.32';
+        pair[0].style.opacity=active?'1':'.78';
+        pair[1].style.opacity=active?'1':'.68';
       }
       if(atlas){
-        pair[0].setAttribute('stroke-width',selection===id?'6.0':'3.3');
-        pair[1].setAttribute('stroke-width',selection===id?'3.15':'1.65');
-        for(const path of pair) path.style.opacity=active?'1':'.40';
+        const chosen=selection===id;
+        pair[0].setAttribute('stroke',chosen?'#102532':'#103c50');
+        pair[1].setAttribute('stroke',chosen?color:'#b1f1f6');
+        pair[0].setAttribute('stroke-width',chosen?'6.0':'2.8');
+        pair[1].setAttribute('stroke-width',chosen?'3.15':'1.3');
+        pair[0].style.opacity=chosen?'1':active?'.78':'.42';
+        pair[1].style.opacity=active?'1':'.49';
       }
       let commands='';
       for(const points of data){
