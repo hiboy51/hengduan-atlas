@@ -6,6 +6,8 @@
 
 | 类型 | 任务与分支 | 下一步与验收依据 | 状态 |
 |---|---|---|---|
+| 数据导入更新 | [全国地势](nation-dem.md) · `codex/data/national-relief` | 重建网格、核对来源和范围。海陆及横断区位为示意 | 合入 0.27 |
+| Features · 功能开发 | [全国与横断](national-view-027.md) · `codex/feature/national-view` | 首访、复访、双向越界、深链接、回退和加载失败 | 本地测试 |
 | 常规迭代 · 修复 | [区域边缘与山河聚焦](relief-focus-026.md) · `codex/fix/relief-focus` | 同机位核对边缘、岭带与原路回退。rc3 复核地图两侧工具与窄屏避让 | 本地测试 |
 | 常规迭代 · 修复 | [聚落返回与慢网](return-025.md) · `codex/fix/group-return` | 低速网络改选、共享图层和失败恢复已复测。返回仍需真机对比 | 部分改善 |
 | 常规迭代 · 修复 | 章节与三江入口 · `codex/fix/chapter-layout` | 检查宽屏与窄屏的地名、剖面拖动和阅读回退 | 本机复测通过 |
@@ -15,7 +17,7 @@
 | Features · 功能开发 | [雪岭晨光](morning-relief-026.md) · `codex/feature/morning-relief` | 三章同图、两端标注与卫星往返，手机户外可读性待验 | 本地测试 |
 | Features · 功能开发 | [三类 Git 工作流](release-workflow.md) · `codex/feature/git-workflow` | 首次正式发布前复核累计提交和远端原工作流 | 本地整合，未同步 |
 
-**本地评测**　[0.26.0-rc3](../dist/candidates/0.26.0-rc3/index.html) 调整桌面山河返回控件。全国区位为讨论提案。0.26.0-rc2 在 rc1 上修正山河聚焦，保留两版[同机位对照](../dist/focus-026/index.html)。0.26.0-rc1 在 `codex/release/0.26.0` 保留 0.25.0 的修复和数据，合入地图美术。0.25.0-rc1 可对照。新旧两版都需 OPPO 真机补测，验收结果和发布指令分别记录。
+**本地评测**　[0.27.0-rc1](../dist/candidates/0.27.0-rc1/index.html) 在合版分支汇入旧版未发布改动和全国视野，合并检查修复、数据和功能，待人工验收。[0.26.0-rc3](../dist/candidates/0.26.0-rc3/index.html) 调整桌面山河返回控件。全国区位提案已进入 0.27。0.26.0-rc2 在 rc1 上修正山河聚焦，保留两版[同机位对照](../dist/focus-026/index.html)。0.26.0-rc1 在 `codex/release/0.26.0` 保留 0.25.0 的修复和数据，合入地图美术。0.25.0-rc1 可对照。新旧两版都需 OPPO 真机补测，验收结果和发布指令分别记录。
 
 ## 历史计划与迭代记录
 

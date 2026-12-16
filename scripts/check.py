@@ -24,6 +24,9 @@ def read_literal(relative_path):
 
 def check_data():
     shade_directory = PROJECT / 'data/terrain'
+    national = (shade_directory / 'national-view.bin').read_bytes()
+    assert hashlib.sha256(national).hexdigest() == '9c6143c4de388d976ba64330df003bca23a842f28c37faa0ae9ca8529e354aa8'
+    assert national[221*151:221*151+4] == b'RIFF'
     shade = json.loads((shade_directory / 'atlas-shade.json').read_text())
     assert shade['bounds'] == read_literal('data/terrain/ridge-colors.js')['bounds']
     assert hashlib.sha256((shade_directory / 'atlas-shade.webp').read_bytes()).hexdigest() == shade['sha256']

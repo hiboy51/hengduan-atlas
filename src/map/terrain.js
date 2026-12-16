@@ -998,7 +998,9 @@ function drawTerrain(canvas,camera,options={}){
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    return mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange]);
+    const project=mapFallback(canvas,options.extent?researchExtentRelief():detail,options.model,mountainRanges[options.focusRange]);
+    nationalView.flat();
+    return project;
   }
   canvas.dataset.mode='webgl';
   // A deep link can deliver the close-up well before the wide basemap.
@@ -1033,7 +1035,7 @@ function drawTerrain(canvas,camera,options={}){
   view.vectors.scale.y=exaggeration;
   const count=updateProvinceLayer(view,detail,options.modelBlend,exaggeration,distance);
   if(canvas.dataset.provinceLines!==String(count)) canvas.dataset.provinceLines=String(count);
-  view.renderer.render(view.graph,view.camera);
+  if(!nationalView.render(view)) view.renderer.render(view.graph,view.camera);
   const point=new T.Vector3();
   const cameraSpace=new T.Vector3();
   return (u,v)=>{

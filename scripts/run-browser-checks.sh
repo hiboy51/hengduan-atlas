@@ -41,6 +41,7 @@ case "$suite" in
     run relief-focus
     run geography-index
     ;;
+  national-view) run national-view ;;
   terrain)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion

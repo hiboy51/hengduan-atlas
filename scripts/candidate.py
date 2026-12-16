@@ -121,6 +121,8 @@ def freeze(version, target, branch, sha, lanes, suites):
         run(sys.executable, 'scripts/debug.py', '--destination', str(web), '--check', *suites)
         shutil.copyfile(ROOT / 'dist' / 'index.html', stage / 'index.html')
         offline_checks = ['trails', 'chapters'] if 'chapters' in suites else ['trails']
+        if 'national-view' in suites:
+            offline_checks.append('national-view')
         for check in offline_checks:
             run('node', f'scripts/smoke-{check}.cjs', (stage / 'index.html').as_uri())
         record = {'version': version, 'sha': sha, 'branch': branch, 'lanes': lanes,
