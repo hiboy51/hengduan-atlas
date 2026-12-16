@@ -2,6 +2,74 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
+// Block selected transfers before the headers. Observe the signal handed
+// to fetch, then deliberately deliver a stale failure after revisiting.
+async function checkSwitch(browser,width){
+  const mobile=width<760;
+  const page=await browser.newPage({viewport:{width,height:800},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  try{
+    await page.addInitScript(()=>{
+      const native=window.fetch, jobs=window.tileJobs={};
+      window.fetch=async(path,options)=>{
+        const id=String(path).match(/tiles\/(.+)-[0-9a-f]{12}\.json$/)?.[1];
+        if(id){
+          const item={signal:options?.signal};
+          const count=(jobs[id]??=[]).push(item);
+          if(count===1&&['close-gongga','core-gongga','close-jiuzhai','core-five-flower-lake',
+                         'close-xindu-group','close-lijiang'].includes(id)){
+            await new Promise(resolve=>{item.release=resolve});
+            if(item.signal?.aborted) throw new Error('Old response');
+          }
+        }
+        return native(path,options);
+      };
+    });
+    const change=id=>page.evaluate(id=>location.hash='place='+id,id);
+    const started=id=>page.waitForFunction(id=>window.tileJobs[id]?.length,id);
+    await page.goto(new URL('#place=gongga',base).href,{waitUntil:'commit'});
+    await started('core-gongga');
+    await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
+    await change('five-flower-lake');
+    await started('core-five-flower-lake');
+    await page.waitForFunction(()=>tileJobs['close-gongga'][0].signal?.aborted&&tileJobs['core-gongga'][0].signal?.aborted);
+    await change('long-lake');
+    await started('core-long-lake');
+    await page.waitForFunction(()=>tileJobs['core-five-flower-lake'][0].signal?.aborted);
+    await change('five-flower-lake');
+    await page.waitForFunction(()=>tileJobs['core-five-flower-lake'].length===2);
+    assert.deepEqual(await page.evaluate(()=>[
+      tileJobs['close-jiuzhai'].length,tileJobs['close-jiuzhai'][0].signal.aborted,
+      !!tileJobs['overview-context'],!!tileJobs.regional
+    ]),[1,false,false,false]);
+    await page.evaluate(()=>Object.values(tileJobs).flat().forEach(job=>job.release?.()));
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('#ha-scene>canvas').dataset;
+      return c.imagery==='close-jiuzhai'&&c.core==='core-five-flower-lake';
+    });
+    assert.equal(await page.evaluate(()=>tileJobs['close-gongga'].length),1);
+    assert.ok(await page.locator('#ha-layer-load').isHidden());
+    // Both the mountain and the observer's foreground must survive a redraw.
+    for(const [place,area,station] of [
+      ['juli-platform','close-gongga-group','close-xindu-group'],
+      ['lijiang-black-dragon','close-yulong-group','close-lijiang']
+    ]){
+      await change(place);
+      await started(station);
+      await page.waitForFunction(area=>document.querySelector('#ha-scene>canvas').dataset.imagery===area,area);
+      await page.setViewportSize({width,height:790});
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      assert.deepEqual(await page.evaluate(([area,station])=>[area,station].map(id=>
+        [tileJobs[id].length,tileJobs[id][0].signal.aborted]),[area,station]),[[1,false],[1,false]]);
+      await page.evaluate(id=>tileJobs[id][0].release(),station);
+      await page.waitForFunction(station=>document.querySelector('#ha-scene>canvas').dataset.stationImagery===station,station);
+      await page.setViewportSize({width,height:800});
+    }
+    assert.deepEqual(errors,[]);
+    console.log(width,'abandoned deep link, shared valley, delayed backdrops, same-tile revisit and paired viewpoints passed');
+  }finally{await page.close()}
+}
 async function check(browser,width){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:800},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -76,6 +144,7 @@ async function check(browser,width){
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
     for(const width of [320,761])await check(browser,width);
+    for(const width of [390,1378])await checkSwitch(browser,width);
     const page=await browser.newPage();
     await page.route('**/tiles/overview-*.bin',route=>route.abort(),{times:1});
     await page.goto(new URL('#group=bipeng',base).href);

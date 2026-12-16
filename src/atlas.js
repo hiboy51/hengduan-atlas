@@ -1925,6 +1925,11 @@ function renderReferencePreview(){
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
     const targetCore=scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
+    const stationArea=scenic?currentViewpoint()?.stationArea:null;
+    const local=state.mode==='places'&&!state.placeContext;
+    // The original valley can still be on screen while pulling back to its
+    // regional locator. Do not cancel and immediately restart it each frame.
+    retireLocalLayers(local||!model?state.area:null,local||!model?targetCore:null,stationArea);
     scene.dataset.model=String(model);
     scene.dataset.range=state.ridge||'';
     scene.dataset.group=group?state.group:'';
@@ -1934,7 +1939,7 @@ function renderReferencePreview(){
     root.querySelector('#ha-satellite-credit').hidden=model;
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
-      model,scenic,extent:overviewScene()&&state.extent,stationArea:scenic?currentViewpoint()?.stationArea:null,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
+      model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
       lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,
       overlay:state.mode==='story'?chapters[story][6]:place?.[1]==='ice'?'glacier':null,
       amount:state.amount,
@@ -1943,7 +1948,6 @@ function renderReferencePreview(){
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
-    const local=state.mode==='places'&&!state.placeContext;
     const loadingArea=state.ridge?state.area:local&&targetZoom>=5?state.area:null;
     followLayer(loadingArea,local&&targetZoom>106?targetCore:null);
     drawGroupMarkers(projected);
