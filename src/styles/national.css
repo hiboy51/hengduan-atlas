@@ -2,7 +2,7 @@
    rectangle with the regional terrain and keeps the mobile caption height. */
 #hengduan-atlas[data-scale-flight]{cursor:progress;user-select:none}
 #hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional]){
-  background:#e8e4cd;
+  background:#f4f0de;
 }
 #hengduan-atlas #ha-scene[data-scale-view]::after{opacity:var(--map-vignette,1)}
 #hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional])
@@ -41,16 +41,16 @@
   font-weight:500;color:#e8f4e5;letter-spacing:.38em;text-shadow:0 1px 3px #143733;-webkit-text-stroke:0
 }
 #hengduan-atlas .national-target{
-  position:absolute;left:calc(var(--focus-x) - var(--focus-size)*.40);top:calc(var(--focus-y) + var(--focus-size)*.57 + 12px);
-  transform:translateX(-86%);border:0;border-radius:4px;box-shadow:0 2px 8px #132b2852;
+  position:absolute;left:calc(var(--focus-x) - var(--focus-size)*.63);top:calc(var(--focus-y) + var(--focus-size)*.83 + 12px);
+  transform:translateX(-100%);border:0;border-radius:4px;box-shadow:0 2px 8px #132b2852;
   padding:0 14px;min-height:44px;white-space:nowrap;letter-spacing:.08em;
   background:var(--jade);color:var(--on-night);font:700 clamp(15px,2.2cqw,20px)/1.2 var(--serif)
 }
 #hengduan-atlas .national-target:not(:disabled){cursor:pointer;pointer-events:auto}
 #hengduan-atlas .national-target:disabled{opacity:1}
 #hengduan-atlas .national-target::before{
-  content:"";position:absolute;right:14%;bottom:100%;height:calc(var(--focus-size)*.56 + 14px);transform-origin:bottom;
-  transform:rotate(29deg);width:2px;background:var(--rust);box-shadow:0 0 2px #fff9dd
+  content:"";position:absolute;right:9%;bottom:100%;height:calc(var(--focus-size)*.97 + 12px);transform-origin:bottom;
+  transform:rotate(37deg);width:2px;background:var(--rust);box-shadow:0 0 2px #fff9dd
 }
 #hengduan-atlas .national-target::after{content:" ›";color:var(--brass)}
 #hengduan-atlas .national-target:hover{background:#2d5148}

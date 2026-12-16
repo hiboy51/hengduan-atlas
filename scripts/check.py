@@ -25,7 +25,12 @@ def read_literal(relative_path):
 def check_data():
     shade_directory = PROJECT / 'data/terrain'
     national = (shade_directory / 'national-view.bin').read_bytes()
-    assert hashlib.sha256(national).hexdigest() == '9c6143c4de388d976ba64330df003bca23a842f28c37faa0ae9ca8529e354aa8'
+    assert hashlib.sha256(national).hexdigest() == 'ed8931b2d7ac3ecc5f2273c5151bb92e2aac8d3196dcd392ba418307b0822538'
+    linework = (shade_directory / 'national-lines.json').read_bytes()
+    assert hashlib.sha256(linework).hexdigest() == '9d20bbf62b8db7cea301f92743b929555109fbc5b4b302717cbdbf467855f59a'
+    lines = json.loads(linework)
+    assert len(lines['maritime']) == 10 and all(p[0] != p[-1] for p in lines['maritime'])
+    assert len(lines['coast']) == 3 and len(lines['islets']) == 100
     assert national[221*151:221*151+4] == b'RIFF'
     shade = json.loads((shade_directory / 'atlas-shade.json').read_text())
     assert shade['bounds'] == read_literal('data/terrain/ridge-colors.js')['bounds']
@@ -336,8 +341,10 @@ def check_page(page, runtime=None):
     assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
     assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
     assert 'id="ha-scene"' in page
-    assert '__ATLAS_SHADE__' not in page
+    assert '__ATLAS_SHADE__' not in page and '__ATLAS_NATIONAL__' not in page
     if runtime is None:
+        national, = re.findall(r'data-national="data:application/octet-stream;base64,([^"]+)"', page)
+        assert b64decode(national, validate=True) == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
         encoded, = re.findall(r'data-shade="data:image/webp;base64,([^"]+)"', page)
         assert b64decode(encoded, validate=True) == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
     assert not re.search(r"/\* @include(?:-line)? ", page + (runtime or "")), "An include marker was not expanded."
@@ -437,9 +444,11 @@ def check_streaming_build(index):
     for key, original in originals.items():
         plate, = [path for path in plates if path.startswith(f"tiles/plate-{key}-")]
         assert (index.parent / plate).read_bytes() == b64decode(original["src"].split(",")[1])
+    national, = re.findall(r'data-national="(tiles/national-view-[0-9a-f]{12}\.bin)"', page)
+    assert (index.parent / national).read_bytes() == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
     shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)
     assert (index.parent / shade).read_bytes() == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
-    for name in photo_paths | plates | {shade}:
+    for name in photo_paths | plates | {shade, national}:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")

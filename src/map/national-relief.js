@@ -45,21 +45,15 @@ function nationalSurface(image,samples){
       uniform float visibility,focus;
       out vec4 result;
       void main(){
-        vec2 ll=vec2(60.,0.)+xy*vec2(88.,60.);
-        vec2 edge=min(xy,1.-xy);
-        float sheet=smoothstep(.002,.127,edge.x)*smoothstep(.003,.112,edge.y);
-        float border=length((ll-vec2(104.,32.))/vec2(44.,29.));
-        sheet*=1.-smoothstep(.75,1.22,border);
-        vec3 paper=vec3(.91,.895,.805);
+        // The plate already follows the land and coast. Match its paper
+        // exactly, including the area outside the finite texture.
         vec3 land=texture(plate,xy).rgb;
         vec2 maskUV=(ground-maskBounds.xy)/(maskBounds.zw-maskBounds.xy);
         float wash=texture(regionMask,maskUV).r;
-        vec3 shade=mix(land,vec3(dot(land,vec3(.27,.62,.11))),.21)*vec3(.90,.94,.96);
         vec3 accent=land*vec3(1.29,.77,.49)+vec3(.16,.04,.01);
-        vec3 zone=mix(shade,accent,wash);
+        vec3 zone=mix(land,accent,wash);
         zone=mix(zone,vec3(1.,.87,.52),.86*(1.-smoothstep(.03,.27,abs(wash-.52))));
-        land=mix(land,zone,focus);
-        vec3 farColor=mix(paper,land,sheet);
+        vec3 farColor=mix(land,zone,focus);
         // Reproject the completed regional drawing at its true terrain
         // coordinates. Fade its edges first as surrounding land enters.
         vec2 uv=arrival.xy/max(.001,arrival.w)*.5+.5;
@@ -79,13 +73,13 @@ function nationalSurface(image,samples){
   graph.add(new T.Mesh(geometry,material));
   const lens=new T.PerspectiveCamera(terrainFov*180/Math.PI,1,1,65000);
   const point=new T.Vector3();
-  const [cx,cz]=world(104.3,30);
+  const [cx,cz]=world(104.3,28.9);
   function cameraForFrame(view,t,w,h){
     const {camera:near,orbit}=view;
     const start=near.position.clone().sub(orbit.target);
     const distance=start.length();
     const caption=mapIntro.offsetHeight;
-    const fit=Math.max(6810*h/w,5890*h/Math.max(h*.65,h-caption))/(2*Math.tan(terrainFov/2));
+    const fit=Math.max(6810*h/w,6320*h/Math.max(h*.65,h-caption))/(2*Math.tan(terrainFov/2));
     const radius=distance*(fit/distance)**t;
     const pitch= Math.acos(clamp(start.y/distance,-1,1))*(1-t);
     const yaw=Math.atan2(start.x,start.z)*(1-t);

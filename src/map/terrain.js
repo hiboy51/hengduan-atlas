@@ -1024,6 +1024,12 @@ function drawTerrain(canvas,camera,options={}){
   options.modelScale=updateTerrainMix(view,'modelScale',options.model&&!options.focus?1:0);
   canvas.dataset.modelBlend=options.modelBlend.toFixed(3);
   view.maxZoom=maxZoom;
+  // During cold startup there is no visible regional canvas to refresh.
+  // Decode first, then submit just one fully shaded destination frame.
+  if(nationalView.waiting()&&!view.nextShade&&!view.shadeTexture){
+    atlasShade(view,options);
+    return;
+  }
   const limitedDevice=(navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4;
   const ratio=Math.min(devicePixelRatio||1,limitedDevice?1.25:window.innerWidth<=760?1.55:1.85);
   if(view.size[0]!==w||view.size[1]!==h||view.size[2]!==ratio){

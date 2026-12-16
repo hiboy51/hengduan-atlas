@@ -36,11 +36,12 @@ const nationalView=(()=>{
     });
     startup.request=null;
     loading=request.then(async data=>{
-      if(!data||data.byteLength!==288837)throw Error('incomplete relief');
+      if(!data||data.byteLength<=221*151+12)throw Error('incomplete relief');
       const height=new Uint8Array(data,0,221*151);
       const image=new Image();
       const url=URL.createObjectURL(new Blob([data.slice(height.length)],{type:'image/webp'}));
       try{image.src=url;await image.decode()}finally{URL.revokeObjectURL(url)}
+      if(image.naturalWidth!==1761||image.naturalHeight!==1201)throw Error('unexpected terrain dimensions');
       layer={height,image};
       return layer;
     }).catch(()=>null).finally(()=>{loading=null});
@@ -74,10 +75,10 @@ const nationalView=(()=>{
     if(!active())return;
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
     const inset=mapIntro.offsetHeight*h/canvas.clientHeight;
-    const scale=Math.min(w/6810,(h-inset)/5890);
+    const scale=Math.min(w/6810,(h-inset)/6320);
     const width=scale*longitudeScale*88,height=scale*latitudeScale*60;
-    const x=(w-width)/2,y=(h-height+inset)/2;
-    ctx.fillStyle='#e8e4ce';
+    const x=w/2-width*44.3/88,y=(h+inset)/2-height*31.1/60;
+    ctx.fillStyle='#f4f0de';
     ctx.fillRect(0,0,w,h);
     ctx.drawImage(layer.image,x,y,width,height);
     ctx.beginPath();
@@ -88,12 +89,6 @@ const nationalView=(()=>{
     ctx.strokeStyle='#ffe597';
     ctx.lineWidth=1.5*w/canvas.clientWidth;
     ctx.stroke();
-    for(const axis of [0,1]){
-      const wash=axis?ctx.createLinearGradient(0,y,0,y+height):ctx.createLinearGradient(x,0,x+width,0);
-      for(const [stop,alpha] of [[0,1],[.12,0],[.88,0],[1,1]])wash.addColorStop(stop,'rgba(232,228,206,'+alpha+')');
-      ctx.fillStyle=wash;
-      ctx.fillRect(0,0,w,h);
-    }
     place((lon,lat)=>[(x+(lon-60)*width/88)*canvas.clientWidth/w,(y+(60-lat)*height/60)*canvas.clientHeight/h]);
   }
   function updateInk(){
@@ -107,6 +102,8 @@ const nationalView=(()=>{
   function display(phase){
     mode=scene.dataset.scaleView=phase;
     labels.hidden=!active();
+    rangeLabels.inert=active();
+    pinHost.inert=active();
     target.disabled=mode!=='national';
     compass.disabled=active();
     const view=rendererCache.get(canvas);

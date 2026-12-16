@@ -2013,7 +2013,7 @@ function renderReferencePreview(){
     root.querySelector('#ha-closeup-credit').hidden=model||!closeupVisible||Boolean(currentImagery?.acquired);
     const imageryCredit=coreDate?'卫星影像 · Sentinel-2 · '+coreDate:closeupVisible?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
     const elevationCredit=(core||detail.source==='copernicus-glo30')?'高程 · Copernicus GLO-30 / Mapzen Terrain Tiles':'高程 · Mapzen Terrain Tiles';
-    setReadout('#ha-map-credit',nationalView.active()?'全国地势 · NOAA ETOPO1 / Mapzen　 横断山区范围示意':
+    setReadout('#ha-map-credit',nationalView.active()?'地势 · NOAA / Mapzen　 国界示意 · Natural Earth / 天地图':
       model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':imageryCredit+'　 '+elevationCredit);
     setReadout('#ha-reading-credit',root.querySelector('#ha-map-credit').textContent);
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
@@ -2054,6 +2054,12 @@ function renderReferencePreview(){
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
         closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
       }
+    }
+    // The underlying map selection is frozen while travelling between
+    // scales. Carry visible labels with the lens, keeping their offsets.
+    if(nationalView.active()&&labelLayoutReady){
+      if(!scene.hasAttribute('data-far-map'))moveMapLabels(projected);
+      return;
     }
     const bandChanged=updateLabelZoomBands(camera.zoom);
     const now=performance.now();
@@ -2111,7 +2117,7 @@ function renderReferencePreview(){
   }
   function advanceOrbit(now){
     const view=rendererCache.get(canvas);
-    if(!view||nationalView.active()) return false;
+    if(!view?.projection||nationalView.active()) return false;
     const orbit=view.orbit;
     const damping=orbit.dampingFactor;
     const elapsed=view.controlTime?now-view.controlTime:1000/60;
