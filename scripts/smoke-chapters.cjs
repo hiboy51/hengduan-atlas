@@ -18,10 +18,13 @@ async function test(browser,width,flat=false){
     const canvas=await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode='+(flat?'relief':'webgl')+']');
     if(!flat&&!blockShade)await page.waitForSelector('#ha-scene>canvas[data-shade=detail]');
     const click=async selector=>mobile?page.locator(selector).tap():page.locator(selector).click();
+    if(width===320)await page.addStyleTag({content:'html{font-size:150%!important}'});
+    const home=await canvas.boundingBox();
     const chapter=async name=>{
       await click('[data-story='+name+']');
       await page.waitForFunction(key=>location.hash==='#story='+key,name);
       await page.waitForSelector('.chapter-field:not([hidden]) path[d]',{state:'attached'});
+      assert.deepEqual(await canvas.boundingBox(),home,name+' must not resize or move the map');
     };
     const checkControls=()=>page.locator('.map-facts').evaluate(el=>{
       const {left,right}=el.getBoundingClientRect();
@@ -38,7 +41,6 @@ async function test(browser,width,flat=false){
       await page.goBack();
       await page.waitForFunction(story=>location.hash==='#story='+story&&!document.querySelector('.chapter-field').hidden,story);
     };
-    if(width===320)await page.addStyleTag({content:'html{font-size:150%!important}'});
     await chapter('relief');
     assert.ok(await checkControls(),'The profile must not cover the latitude slider');
     const readings=await page.evaluate(()=>{
@@ -62,6 +64,7 @@ async function test(browser,width,flat=false){
     assert.match(await page.locator('#ha-example').textContent(),/74 公里/);
     for(const [i,[place,subject,sea]] of [['bing','丙中洛','安达曼海'],['salt','云岭乡','南海'],['yangtze-first-bend','石鼓','东海']].entries()){
       await click('[data-flow="'+i+'"]');
+      assert.deepEqual(await canvas.boundingBox(),home,'Selecting a river must keep the canvas fixed');
       assert.ok(await checkControls(),'River controls must remain reachable at '+width);
       assert.ok((await page.locator('#ha-example').textContent()).includes(sea));
       assert.ok((await page.locator('.river-scene figcaption').textContent()).includes(subject));
@@ -79,6 +82,7 @@ async function test(browser,width,flat=false){
     assert.ok(await page.locator('.chapter-jump').isHidden());
     await click('[data-story=overview]');
     await page.locator('.chapter-field').waitFor({state:'hidden'});
+    assert.deepEqual(await canvas.boundingBox(),home);
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     if(blockShade)assert.equal(await canvas.getAttribute('data-shade'),'base');
     assert.deepEqual(errors,[]);

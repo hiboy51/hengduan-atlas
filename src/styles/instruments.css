@@ -87,7 +87,6 @@
 #hengduan-atlas.folio .mobile-camera-tools .compass i:after{background:var(--paper)}
 #hengduan-atlas.folio .mobile-context-tools :is(.map-facts,.level-control,.river-control){color:var(--ink)}
 #hengduan-atlas.folio .mobile-context-tools .level-control input{accent-color:var(--rust)}
-#hengduan-atlas.folio .mobile-context-tools:has(>:not([hidden])){border-color:var(--rule)}
 #hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-help summary{
   background:none;display:flex;align-items:center;justify-content:center;
 }
