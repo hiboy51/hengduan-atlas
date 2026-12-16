@@ -19,6 +19,25 @@ function pigment(canvas){
   return {shaluli:shaluli/(w*h),daxue:daxue/(w*h)};
 }
 
+// Both desktop rails share the same treatment, even when a narrow window
+// puts the layer key close to the camera controls.
+async function checkRails(page){
+  const styles=await page.locator(back).evaluate(button=>{
+    const strip=button.closest('.map-key-strip'),tools=document.querySelector('.camera-actions');
+    const left=strip.getBoundingClientRect(),right=tools.getBoundingClientRect();
+    const appearance=el=>{
+      const s=getComputedStyle(el);
+      return [s.backgroundColor,s.borderRadius,s.boxShadow];
+    };
+    return {left:appearance(strip),right:appearance(tools),gap:right.left-left.right,
+      aligned:left.top===right.top&&left.height===right.height,
+      readable:getComputedStyle(button).color===getComputedStyle(tools).color,
+      kind:document.querySelector('#ha-map-kind').getBoundingClientRect().width};
+  });
+  assert.deepEqual(styles.left,styles.right,'map rails have different surfaces');
+  assert.ok(styles.aligned&&styles.readable&&styles.gap>=8&&styles.kind>0,JSON.stringify(styles));
+}
+
 async function check(browser,width,height){
   const touch=width<=760;
   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'});
@@ -54,6 +73,8 @@ async function check(browser,width,height){
       await click('button.range-marker[data-mountain='+range+']');
       await ready(home+'&range='+range);
       assert.deepEqual(await canvas.boundingBox(),original);
+      if(touch)assert.ok(await page.locator('.map-intro '+back).isVisible());
+      else await checkRails(page);
       const field=await canvas.evaluate(pigment);
       console.log(width,range,'pigment fraction',before[range].toFixed(4),'→',field[range].toFixed(4));
       assert.ok(field[range]>before[range]+.008,'missing ridge pigment');
@@ -71,6 +92,15 @@ async function check(browser,width,height){
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     await page.goto(base+'?direct'+home+'&river=40');
     await ready(home+'&river=40');
+    if(!touch){
+      await page.setViewportSize({width:1172,height:1187});
+      await checkRails(page);
+      await page.addStyleTag({content:'html{font-size:150%!important}'});
+      for(const width of [901,900,761]){
+        await page.setViewportSize({width,height:840});
+        await checkRails(page);
+      }
+    }
     const historyLength=await page.evaluate(()=>history.length);
     await exit();
     assert.equal(await page.evaluate(()=>history.length),historyLength);

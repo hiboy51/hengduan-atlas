@@ -5,13 +5,44 @@
   --brass:#f3cd89;
   --instrument:#133a33ed;
 }
+#hengduan-atlas.folio .map-key-strip:has([data-nav-overview]),
 #hengduan-atlas.folio .atlas :is(.camera-actions,.viewpoint-controls,.saddle-controls){
   gap:0;border:none;border-radius:5px;background:var(--instrument);
   color:var(--on-night);box-shadow:0 2px 9px #081a1929;
 }
+#hengduan-atlas.folio .atlas .map-key-strip [data-nav-overview],
 #hengduan-atlas.folio .atlas .camera-actions :is(button,summary),
 #hengduan-atlas.folio .scene :is(.viewpoint-controls,.saddle-controls) button{
   background:transparent;color:var(--on-night);border:0;box-shadow:none;border-radius:3px;
+}
+/* On the map, keep the return action and the passive layer key in one rail.
+   In the mobile heading and reading panel the same button sits on paper. */
+#hengduan-atlas .map-key-strip{display:contents}
+#hengduan-atlas.folio .map-key-strip:has([data-nav-overview]){
+  display:inline-flex;align-items:center;vertical-align:top;
+}
+#hengduan-atlas.folio .map-key-strip [data-nav-overview]{
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:5px 13px;
+  font:700 .8125rem/1.25 system-ui,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto;
+}
+#hengduan-atlas.folio .map-key-strip [data-nav-overview]::before{
+  content:"";width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;
+  transform:translateX(2px) rotate(45deg);
+}
+#hengduan-atlas.folio .map-key-strip:has([data-nav-overview]) small{
+  position:relative;margin:0;background:none;font-weight:500;color:#e1e9da;
+}
+#hengduan-atlas.folio .map-key-strip:has([data-nav-overview]) small::before{
+  content:"";position:absolute;left:0;top:50%;height:18px;transform:translateY(-50%);
+  border-left:1px solid #fff8e65c;
+}
+#hengduan-atlas.folio .map-key-strip:has([data-nav-overview]) + #ha-grid{margin-top:6px}
+/* In a split desktop layout the map can be as narrow as 360px.
+   Keep the fullscreen glyph and its accessible label at the same target size. */
+@media(min-width:761px) and (max-width:900px){
+  #hengduan-atlas.folio .scene:has(> .camera-actions) .map-brand{left:12px}
+  #hengduan-atlas.folio .scene > .camera-actions{right:12px}
+  #hengduan-atlas.folio .scene > .camera-actions .map-fullscreen-label{display:none}
 }
 #hengduan-atlas.folio .scene .camera-actions .compass{background:none}
 #hengduan-atlas.folio .scene .camera-actions .map-fullscreen-toggle{background:transparent;border:none}
@@ -109,6 +140,7 @@
   content:"";position:absolute;bottom:-4px;height:3px;width:44px;border-radius:4px 4px 0 0;background:currentColor;
 }
 #hengduan-atlas.folio .mobile-map-switch svg{display:block;flex:none;width:21px;height:21px}
+#hengduan-atlas.folio .atlas .map-key-strip [data-nav-overview]:focus-visible,
 #hengduan-atlas.folio .atlas :is(.mobile-map-switch,.mobile-camera-tools,.camera-actions) :is(button,summary):focus-visible{
   outline:2px solid currentColor;outline-offset:-4px;
 }
@@ -145,9 +177,12 @@
 #hengduan-atlas.folio .atlas .sheet-handle{color:var(--ink);border:0;background:var(--paper)}
 #hengduan-atlas.folio .atlas .sheet-handle:before{background:var(--rust)}
 @media(hover:hover){
+  #hengduan-atlas.folio .atlas .map-key-strip [data-nav-overview]:hover,
   #hengduan-atlas.folio .atlas .scene .camera-actions :is(button,summary):hover{background-color:#ffffff18}
   #hengduan-atlas.folio .atlas .panel .context-navigation button:not([hidden]):hover{text-decoration:underline;text-underline-offset:4px}
 }
+#hengduan-atlas.folio .atlas .map-key-strip [data-nav-overview]:active,
+#hengduan-atlas.folio .atlas .scene .camera-actions :is(button,summary):active{background-color:#ffffff2b}
 #hengduan-atlas.folio .scene .viewpoint-marker b{
   background:var(--paper);border-radius:2px;color:var(--ink);font-family:var(--serif);
 }

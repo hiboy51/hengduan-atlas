@@ -90,12 +90,15 @@
     <div class="map-heading">
       <p class="map-intro"><span>三条大江在横断山脉并肩南下，<br>为何最终流向三片海？</span><span class="range-caption"></span></p>
       <div class="map-brand">
-        <small id="ha-layer-load" hidden>
-          <b role="status"></b><span aria-hidden="true"></span>
-          <progress max="100" aria-label="图层载入进度"></progress>
-          <button type="button" hidden>重试</button>
-        </small>
-        <small id="ha-map-kind">模拟地形</small><span id="ha-image-scale"></span><div id="ha-grid"></div>
+        <div class="map-key-strip">
+          <small id="ha-layer-load" hidden>
+            <b role="status"></b><span aria-hidden="true"></span>
+            <progress max="100" aria-label="图层载入进度"></progress>
+            <button type="button" hidden>重试</button>
+          </small>
+          <small id="ha-map-kind">模拟地形</small><span id="ha-image-scale"></span>
+        </div>
+        <div id="ha-grid"></div>
       </div>
     </div>
     <button type="button" class="place-locator" hidden>

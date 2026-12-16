@@ -7,7 +7,7 @@ let overviewDepth=null;
 let fromArticle=false;
 const mapReturn=root.querySelector('[data-place-return]');
 const overviewReturn=root.querySelector('[data-nav-overview]');
-const mapKey=scene.querySelector('.map-brand');
+const mapKey=scene.querySelector('.map-key-strip');
 const columnReturn=root.querySelector('#ha-column-return');
 
 function geographicFocus(){
@@ -21,9 +21,9 @@ function syncOverviewReturn(){
   // only makes sense when going back one step leads somewhere else.
   mapReturn.hidden=!contextual||(focus&&(!navigationDepth||overviewDepth===navigationDepth-1));
   overviewReturn.hidden=!contextual;
-  overviewReturn.textContent=focus?'‹ 回总览':'山系总览';
   const onMap=focus&&!(compactSection.matches&&mapView.dataset.mobileView==='reading');
   const target=onMap?(compactSection.matches?mapIntro:mapKey):mapReturn.parentElement;
+  overviewReturn.textContent=target===mapKey?'回总览':focus?'‹ 回总览':'山系总览';
   if(overviewReturn.parentElement===target) return;
   if(target===mapIntro) mapIntro.append(overviewReturn);
   else if(target===mapKey) mapKey.prepend(overviewReturn);

@@ -66,13 +66,11 @@
 }
 /* Return from a geographic focus within the map, below the chapter rail.
    Keep the original lead in the grid so switching never resizes the canvas. */
-#hengduan-atlas #ha-scene [data-nav-overview]{
+#hengduan-atlas #ha-scene .map-intro [data-nav-overview]{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:0 12px;white-space:nowrap;pointer-events:auto;
   font:650 clamp(14px,.9rem,17px)/1.2 system-ui,sans-serif;
   color:var(--rust);border:0;background:none;cursor:pointer;
-}
-#hengduan-atlas #ha-scene .map-intro [data-nav-overview]{
   position:absolute;left:0;top:50%;transform:translateY(-50%);width:88px;
 }
 #hengduan-atlas #ha-scene .map-intro [data-nav-overview]::after{
@@ -92,17 +90,8 @@
   #hengduan-atlas #ha-scene .range-caption small{display:block}
   #hengduan-atlas #ha-scene .range-caption small::before{content:none}
 }
-#hengduan-atlas #ha-scene .map-brand [data-nav-overview]{
-  margin-right:8px;vertical-align:middle;border-radius:3px;
-  background:var(--paper);box-shadow:0 1px 4px #081a1938;
-}
-#hengduan-atlas #ha-scene .map-brand:has([data-nav-overview]) small{vertical-align:middle;margin-bottom:0}
-#hengduan-atlas #ha-scene .map-brand:has([data-nav-overview]) #ha-grid{margin-top:5px}
-@media(min-width:761px) and (max-width:900px){
-  #hengduan-atlas #ha-scene .map-brand:has([data-nav-overview]) [data-nav-overview]{display:flex;margin-bottom:5px}
-}
 @media(hover:hover){
-  #hengduan-atlas #ha-scene [data-nav-overview]:hover{text-decoration:underline;text-underline-offset:4px}
+  #hengduan-atlas #ha-scene .map-intro [data-nav-overview]:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(pointer:coarse) and (min-width:600px) and (max-height:530px){
   #hengduan-atlas #ha-scene .map-intro{min-height:44px}
