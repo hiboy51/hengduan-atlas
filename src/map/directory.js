@@ -47,12 +47,15 @@ function atlasSearchRank(name,terms,query){
 }
 
 /* @include content/exploration-trails.js */
+function lakeTerms(kinds){
+  return kinds.includes('lake')?['湖泊']:[];
+}
 function memberCategories(member){
   return [...new Set([member.kind,...(member.categories||[]),...(member.kind==='lake'?['site']:[])])];
 }
 
 const localPlaceTerms=Object.fromEntries(Object.entries(places).map(([id,[name]])=>[
-  id,[name,landmarkGeography[id]?.[0],...(catalogAdditions[id]?.aliases||[]),...(extraAliases[id]||[])].filter(Boolean).map(atlasSearchText)
+  id,[name,landmarkGeography[id]?.[0],...(catalogAdditions[id]?.aliases||[]),...(extraAliases[id]||[]),...lakeTerms(landmarkCategories[id])].filter(Boolean).map(atlasSearchText)
 ]));
 // A member that already has a standalone destination still needs its shorter map name.
 for(const group of Object.values(landmarkGroups)){
@@ -72,7 +75,7 @@ const groupDirectoryEntries=Object.entries(landmarkGroups).map(([id,group])=>({
 // standalone catalogue or putting every summit in the all-landmarks feed.
 const groupDirectoryMembers=groupDirectoryEntries.flatMap(({id,group})=>
   group.members.filter(member=>!member.place).map(member=>({
-    id,group,member,terms:[member.label,...(member.aliases||[])].map(atlasSearchText)
+    id,group,member,terms:[member.label,...(member.aliases||[]),...lakeTerms(memberCategories(member))].map(atlasSearchText)
   })));
 const groupedDirectoryPlaces=new Set(groupDirectoryEntries.flatMap(({group})=>
   group.members.map(member=>member.place).filter(Boolean)));

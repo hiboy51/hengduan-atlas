@@ -11,7 +11,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist' / 'candidates'
-SUITES = {'feature': ['exploration', 'trails'], 'data': ['trails', 'basin-framing']}
+SUITES = {'feature': ['exploration', 'trails', 'chapters'], 'data': ['trails', 'basin-framing']}
 
 
 def run(*args):
@@ -61,11 +61,13 @@ def main():
         web = stage / 'web'
         run(sys.executable, 'scripts/debug.py', '--destination', str(web), '--check', *suites)
         shutil.copyfile(ROOT / 'dist' / 'index.html', stage / 'index.html')
-        run('node', 'scripts/smoke-trails.cjs', (stage / 'index.html').as_uri())
+        offline_checks = ['trails', 'chapters'] if 'chapters' in suites else ['trails']
+        for check in offline_checks:
+            run('node', f'scripts/smoke-{check}.cjs', (stage / 'index.html').as_uri())
         if source() != sha:
             raise SystemExit('检查期间版本变更，请重新构建')
         record = {'version': args.version, 'sha': sha, 'lane': args.lane, 'webChecks': suites,
-                  'offlineChecks': ['trails'], 'files': digests(stage)}
+                  'offlineChecks': offline_checks, 'files': digests(stage)}
         (stage / 'manifest.json').write_text(json.dumps(record, indent=2) + '\n')
         stage.rename(target)
     print(target / 'index.html', sha, '待人工验收')

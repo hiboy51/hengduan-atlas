@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from overview_pack import overview_pack, story_photographs
+from overview_pack import asset, overview_pack, story_photographs
 
 PROJECT = Path(__file__).resolve().parents[1]
 ENTRY = PROJECT / "src/index.html"
@@ -119,7 +119,12 @@ def streaming_assets(destination):
     return overrides, locations
 
 
-def include_preview(page):
+def include_preview(page, destination=None):
+    shade = (PROJECT / "data/terrain/atlas-shade.webp").read_bytes()
+    url = (asset(destination, "atlas-shade", "webp", shade) if destination else
+           "data:image/webp;base64," + b64encode(shade).decode("ascii"))
+    page = page.replace("__ATLAS_SHADE__", url)
+
     marker = "<!-- @web-atlas-preview -->"
     if marker not in page:
         raise ValueError("Cannot locate the atlas startup preview")
@@ -172,7 +177,7 @@ def streaming_page(destination):
     # The HTML shell and interactive runtime start downloading in parallel.
     preload = f'<link rel="preload" as="script" href="tiles/{filename}">'
     page = page.replace("</title></head>", "</title>" + preload + startup + "</head>", 1)
-    return include_preview(page)
+    return include_preview(page, destination)
 
 
 def main():

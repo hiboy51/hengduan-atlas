@@ -23,6 +23,10 @@ def read_literal(relative_path):
 
 
 def check_data():
+    shade_directory = PROJECT / 'data/terrain'
+    shade = json.loads((shade_directory / 'atlas-shade.json').read_text())
+    assert shade['bounds'] == read_literal('data/terrain/ridge-colors.js')['bounds']
+    assert hashlib.sha256((shade_directory / 'atlas-shade.webp').read_bytes()).hexdigest() == shade['sha256']
     catalog = (PROJECT / "content/catalog.js").read_text(encoding="utf-8")
     base_types = dict(re.findall(r"^\s*(\w+):\['[^']+','(site|peak|lake|ice|pass|viewpoint|town)'", catalog, re.M))
     base_places = set(base_types)
@@ -329,6 +333,10 @@ def check_page(page, runtime=None):
     assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
     assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
     assert 'id="ha-scene"' in page
+    assert '__ATLAS_SHADE__' not in page
+    if runtime is None:
+        encoded, = re.findall(r'data-shade="data:image/webp;base64,([^"]+)"', page)
+        assert b64decode(encoded, validate=True) == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
     assert not re.search(r"/\* @include(?:-line)? ", page + (runtime or "")), "An include marker was not expanded."
     node = shutil.which("node")
     if node:
@@ -426,7 +434,9 @@ def check_streaming_build(index):
     for key, original in originals.items():
         plate, = [path for path in plates if path.startswith(f"tiles/plate-{key}-")]
         assert (index.parent / plate).read_bytes() == b64decode(original["src"].split(",")[1])
-    for name in photo_paths | plates:
+    shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)
+    assert (index.parent / shade).read_bytes() == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
+    for name in photo_paths | plates | {shade}:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")

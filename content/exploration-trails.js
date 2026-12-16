@@ -8,7 +8,7 @@ const travelTrails=[
     ['其他走法','moshi xinduqiao muge luding-bridge'],['沿线延伸','siguniang-town yala balang-pass yajiageng']]],
   ['赏秋','赏秋名胜 秋景 彩林 红叶',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color zoige-flower-lake longwang-hai panyang-lake qisehai muge hulu-hai pearl luorong shuangqiao huanglong-five-color jiaju zhonglu xinduqiao jiagenba hailuo']]],
-  ['雪山名胜','雪山',[
+  ['雪山名胜','川西雪山',[
     ['','gongga siguniang genie yang xian xianuo yala chola xuebaoding zhongshan edgar riwuqie reddomain daddomain xiaogongga jiazi longshan siguniang-da siguniang-er siguniang-san']]],
   ['观雪山','观雪山点位 看雪山',[
     ['望贡嘎','juli-platform zimei-pass yaha-pass minor-rock lengga zesangla'],
@@ -16,7 +16,7 @@ const travelTrails=[
     ['看山区域','pearl chonggu-temple luorong siguniang-changping tagong yala-youcuo genie-eye']]],
   ['高原草甸','草甸 草原',[
     ['谷底草甸','luorong siguniang-changping chonggu'],['高地草场','genie-eye tagong zesangla']]],
-  ['海子','湖泊 川西海子',[
+  ['海子','川西海子',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake genie-eye milk yading-five-color pearl']]]
 ].map(([title,aliases,parts])=>{
   const stops=new Map();

@@ -23,7 +23,7 @@ def release(root):
         if not digests[name].startswith(Path(name).stem.rsplit('-', 1)[1]):
             raise ValueError(f'Hash mismatch in local build: {name}')
     sample = ['index.html', runtime, *sorted(n for n in assets if n.endswith('.bin'))]
-    for prefix in ['core-yala', 'close-jiuzhai', 'photo-five-flower-lake']:
+    for prefix in ['atlas-shade', 'core-yala', 'close-jiuzhai', 'photo-five-flower-lake']:
         path, = [name for name in assets if re.fullmatch(f'tiles/{prefix}-[a-f0-9]{{12}}[.](json|webp)', name)]
         sample.append(path)
     return digests, sample

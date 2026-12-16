@@ -130,21 +130,11 @@ function sceneElevation(detail,core,weight,x,z){
     ?overviewVectorHeight(getOverviewContext(),x,z)*1000:currentElevation(detail,x,z);
   return triangleHeight(detail,x,z)+coreHeightDelta(core,detail,x,z)*weight;
 }
-function profileFor(area,amount){
-  const margin=area===region?.08:.07;
-  const z=area.z0+(area.z1-area.z0)*(.18+amount*.64);
-  const x0=area.x0+(area.x1-area.x0)*margin,x1=area.x1-(area.x1-area.x0)*margin;
-  const samples=Array.from({length:151},(_,i)=>{
-    const x=x0+(x1-x0)*i/150;
-    return [x,currentElevation(area,x,z)*.001,z];
-  });
-  return samples;
-}
-function drawProfile(canvas,area,amount){
-  const samples=profileFor(area,amount);
-  const values=samples.map(point=>point[1]*1000);
-  const min=Math.floor(Math.min(...values)/100)*100,max=Math.ceil(Math.max(...values)/100)*100;
-  if(!canvas) return [min,max];
+function drawProfile(canvas,amount){
+  const profile=profileAt(amount);
+  const values=profile.values.map(point=>point.height);
+  // Keep the vertical scale fixed as the reader moves the transect.
+  const min=0,max=7600;
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w&&h){
     const d=Math.min(devicePixelRatio||1,2);
@@ -156,12 +146,22 @@ function drawProfile(canvas,area,amount){
     ctx.beginPath();
     values.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));
     ctx.lineTo(w-9,h-7);ctx.lineTo(9,h-7);ctx.closePath();
-    ctx.fillStyle='#477978';ctx.fill();
+    const paper=compactSection.matches;
+    const shade=ctx.createLinearGradient(0,0,0,h);
+    shade.addColorStop(0,paper?'#d8ad68':'#d1ac75');
+    shade.addColorStop(1,paper?'#40796b':'#2c645e');
+    ctx.fillStyle=shade;ctx.fill();
     ctx.beginPath();
     values.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));
-    ctx.strokeStyle='#f4c592';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.strokeStyle=paper?'#1f5147':'#ffe0a3';ctx.lineWidth=1.25;ctx.stroke();
+    profile.marks.forEach((mark,index)=>{
+      const x=px(profile.values.indexOf(mark)),y=py(mark.height);
+      ctx.fillStyle=index===1?'#93e1ee':'#ffda94';
+      ctx.strokeStyle='#183835';
+      ctx.beginPath();ctx.arc(x,y,paper?2.35:3.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+    });
+    canvas.setAttribute('aria-label','自西向东，'+profile.marks.map((p,i)=>['沙鲁里山','雅砻江谷','大雪山'][i]+'约'+Math.round(p.height/100)*100+'米').join('，'));
   }
-  return [min,max];
 }
 function mapFallback(canvas,area,model){
   const ctx=canvas.getContext('2d');
@@ -207,7 +207,7 @@ const ridgeColorBounds=opticalBounds(overviewReliefData);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
-    exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    detailShade:null,shadeBlend:0,chapterWash:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,focusAxis:noClip,focusTone:noClip
   };
@@ -629,8 +629,39 @@ function overviewVectorHeight(area,x,z){
   return d*(u+v-1)+b*(1-v)+c*(1-u);
 }
 
+// Request the extra relief only after the first interactive frame. The
+// geographic grid, labels and profile remain usable without this texture.
+function atlasShade(view,model){
+  if(!model) return 0;
+  if(view.shadeTexture){
+    const blend=motion.matches?1:clamp((performance.now()-view.shadeStart)/360,0,1);
+    view.shadeFading=blend<1;
+    return blend;
+  }
+  if(!view.shadeRequested&&!root.hasAttribute('data-atlas-loading')){
+    view.shadeRequested=true;
+    const image=new Image();
+    image.fetchPriority='low';
+    image.decoding='async';
+    image.onload=()=>{
+      const texture=new T.Texture(image);
+      texture.flipY=false;
+      texture.minFilter=T.LinearMipmapLinearFilter;
+      texture.needsUpdate=true;
+      view.shadeTexture=texture;
+      view.shadeStart=performance.now();
+      queueRender();
+    };
+    image.src=scene.dataset.shade;
+  }
+  return 0;
+}
+
 function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPhoto,closePhoto,options,exaggeration,distance){
   const rootTile=getBaseTerrainTextures(view);
+  view.shadeFading=false;
+  const shadeBlend=atlasShade(view,options.modelBlend>0);
+  view.renderer.domElement.dataset.shade=shadeBlend>0?'detail':'base';
   const showPhoto=(options.satellite||options.modelBlend<1)&&!options.scan;
   const context=getOverviewContext();
   const closeAsset=satelliteData[detail.id];
@@ -653,6 +684,8 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
     selectTerrainBlocks(tile,planes);
     if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
+      detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,
+      chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
       contour:options.lines?(detail===region?.5:.2):0,
@@ -935,7 +968,7 @@ function renderTerrainVectors(view,detail,zoom,options,core,coreWeight){
   const vectorTerrain=options.model?getOverviewContext():detail;
   const hasLakes=detail!==region||zoom>=3.5;
   const vectorWeight=Math.round(coreWeight*12)/12;
-  const key=[detail.id,core?.id,vectorWeight,hasLakes,options.overlay,options.selectedRiver,options.model,options.focusRange,options.indexRiver,options.overlay==='cut'?options.amount:''].join('|');
+  const key=[detail.id,core?.id,vectorWeight,hasLakes,options.overlay,options.selectedRiver,options.model,options.focusRange,options.indexRiver].join('|');
   if(view.overlayKey===key) return;
   for(const item of [...view.vectors.children]){
     item.geometry.dispose();
@@ -1016,9 +1049,6 @@ function renderTerrainVectors(view,detail,zoom,options,core,coreWeight){
   for(const [id,parts] of Object.entries(localWater)){
     if(!id.endsWith('-lake')||detail===region&&zoom<3.5) continue;
     for(const part of parts) geographicLine(part,[.48,.85,.86,1],detail===region?.08:.035);
-  }
-  if(options.overlay==='cut'){
-    line(profileFor(detail,options.amount??.5).map(([x,y,z])=>[x,y+.13,z]),[1,.65,.33,1]);
   }
   if(options.overlay==='glacier'){
     for(const glacier of Object.values(iceSource)){

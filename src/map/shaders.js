@@ -21,6 +21,9 @@ const terrainFragment=`
     uniform vec4 clipArea;
     uniform vec4 tint;
     uniform float exaggeration;
+    uniform lowp sampler2D detailShade;
+    uniform float shadeBlend;
+    uniform float chapterWash;
     uniform float contour;
     uniform float distanceHint;
     uniform float activeHeight;
@@ -143,25 +146,38 @@ const terrainFragment=`
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
           rangeWeight*=mix(1.0,.39,smoothstep(.10,.25,distance(hue,rangeColor)));
         }
+        // Elevation sets the paper colour. Warm NW light and cool reflected
+        // light retain relief even where the seven range washes overlap.
         vec3 normal=normalize(vec3(-grad.x*exaggeration,1.0,-grad.y*exaggeration));
-        vec3 keyLight=normalize(vec3(-.83,.48,-.28));
-        vec3 fillLight=normalize(vec3(.35,.80,.48));
-        float sun=max(0.0,dot(normal,keyLight));
-        float fill=max(0.0,dot(normal,fillLight));
-        // Keep ridge colours on a shared, softly lit relief. This branch
-        // stays separate from the optical imagery during a camera flight.
-        vec3 lowland=vec3(.21,.34,.33);
-        vec3 midland=vec3(.43,.51,.46);
-        vec3 highland=vec3(.78,.73,.61);
-        vec3 base=mix(lowland,midland,smoothstep(.38,3.25,model.y));
-        base=mix(base,highland,smoothstep(2.75,5.95,model.y));
-        float crest=smoothstep(.22,.81,relief.a);
-        base*=mix(1.0,mix(.87,1.12,crest),regionalMask);
-        base=mix(base,vec3(.15,.29,.31),1.0-smoothstep(.0,.08,model.y));
-        float ridgeTint=rangeWeight*(focusTone.a>0.0?.78:.64);
-        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.24);
-        vec3 reliefColor=mix(base,pigment,ridgeTint)*(.68+.40*sun+.10*fill);
-        modelColor=reliefColor+mix(vec3(.012,.033,.037),vec3(.068,.049,.020),sun);
+        vec3 light=normalize(vec3(-.80,.57,-.53));
+        float sun=dot(normal,light);
+        float crest=regionalMask*(relief.a-.49);
+        vec3 paper=mix(vec3(.105,.260,.252),vec3(.30,.45,.38),smoothstep(.2,2.7,model.y));
+        paper=mix(paper,vec3(.575,.618,.509),smoothstep(2.3,3.95,model.y));
+        paper=mix(paper,vec3(.765,.704,.609),smoothstep(3.8,4.8,model.y));
+        float alpine=smoothstep(4.65,5.65,model.y);
+        paper=mix(paper,vec3(.975,.956,.86),alpine);
+        vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
+        float wash=rangeWeight*(focusTone.a>0.0?.69:.43)*(1.0-.78*alpine);
+        wash*=mix(1.0,.18,chapterWash);
+        vec3 base=mix(paper,pigment,wash);
+        float shade=smoothstep(-.58,.85,sun);
+        vec3 shadow=base*vec3(.47,.57,.62)+vec3(.025,.045,.054);
+        vec3 lit=base*vec3(1.095,1.07,1.015)+vec3(.047,.04,.037);
+        modelColor=mix(shadow,lit,shade)+crest*vec3(.235,.225,.19);
+        // Retire the contour at scales too small to distinguish adjacent lines.
+        float contourZ=model.y*.8;
+        float footprint=max(.002,fwidth(contourZ));
+        float ink=1.0-smoothstep(.0,footprint*.95,abs(fract(contourZ+.5)-.5));
+        ink*=(1.0-smoothstep(.09,.29,footprint))*smoothstep(.3,1.2,model.y);
+        modelColor=mix(modelColor,vec3(.16,.24,.195),.13*ink);
+        modelColor=mix(vec3(.10,.245,.26),modelColor,smoothstep(.01,.12,model.y));
+        if(shadeBlend>0.0){
+          vec2 size=vec2(textureSize(detailShade,0));
+          float rock=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).r-.502;
+          float reliefWeight=shadeBlend*regionalMask;
+          modelColor+=rock*reliefWeight*vec3(.49,.452,.393);
+        }
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);

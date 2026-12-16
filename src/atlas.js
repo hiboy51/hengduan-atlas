@@ -96,30 +96,10 @@ function startAtlas(opening){
   const action = root.querySelector('#ha-action');
   const range = root.querySelector('#ha-level');
   const rangeLabel = root.querySelector('.level-control');
-  const riverSelect = root.querySelector('#ha-river');
-  const riverLabel = root.querySelector('.river-control');
-  function syncSceneControls(story){
-    const isSection=story==='relief',isRiver=story==='rivers';
-    root.querySelector('.map-facts').hidden=!isSection&&!isRiver;
-    rangeLabel.hidden=!isSection;
-    root.querySelector('#ha-profile').hidden=!isSection;
-    riverLabel.hidden=!isRiver;
-    example.hidden=!isSection;
-    if(isSection){
-      root.querySelector('#ha-level-name').textContent='剖面位置';
-      range.value=state.amount*100;
-      example.textContent=amountText('relief',state.amount,state.river,state.area);
-    }
-    if(isRiver) riverSelect.value=state.river;
-  }
   range.addEventListener('input',()=>{
     state.amount=Number(range.value)/100;
-    syncSceneControls(state.mode==='story'?state.story:places[state.place][5]);
-    queueRender();
-  });
-  riverSelect.addEventListener('change',()=>{
-    state.river=riverSelect.value;
-    syncSceneControls(state.mode==='story'?state.story:places[state.place][5]);
+    syncChapter();
+    scheduleNavigationSnapshot();
     queueRender();
   });
 /* @include content/catalog.js *//* @include-line content/extra-landmarks.js */
@@ -139,13 +119,7 @@ const principalRivers=[["367","岷江","长江上游支流，大渡河在乐山�
 const ridgeRiverPalette=['#efd0ff','#88daff','#a6e679','#ffd063','#4fe8d3','#81aaff'];
 /* @include-line data/vectors/principal-rivers.js */
 const researchAreaAnchors=[["北缘","昌都—德格—马尔康—若尔盖",[102.96,33.58],"若尔盖"],["西缘","类乌齐—察隅—腾冲",[98.5,25.02],"腾冲"],["南缘","保山—南涧—攀枝花—寻甸以北",[101.72,26.58],"攀枝花"],["东缘","文县—北川—都江堰—天全—永善—会泽以西",[103.62,31.0],"都江堰"]];
-/* @include content/sources.js */function sceneCaption(story,amount,riverId){
-  if(story==='relief') return '剖切位置 · '+Math.round(amount*100)+'%（示意区间）';
-  if(story==='climate') return '高度带 · '+['河谷','山地森林','高山植被','冰雪带'][Math.min(3,Math.floor(amount*4))]+'（概念示意）';
-  if(story==='ice') return '冰川末端 · '+(amount<.5?'阶段一':'阶段二')+'（概念示意）';
-  if(story==='rivers'&&riverId!=='all') return ['怒江','澜沧江','金沙江'][Number(riverId)]+' · 示意河道';
-  return chapters[story][3];
-}
+/* @include content/sources.js */
 function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 
 /* @include-line data/terrain/elevation.js */
@@ -247,8 +221,8 @@ function placeCamera(id){
   return [places[id][2],places[id][3],zoom,original?.[1]??.34];
 }
 chapters.overview[7]=[...uv(100.32,29.71),1.11,0];
-chapters.relief[7]=[...uv(100.0,28.58),1.7,.07];
-chapters.rivers[7]=[...uv(99.58,28.1),2.18,.04];
+chapters.relief[7]=[...uv(100.62,29.60),2.42,0];
+chapters.rivers[7]=[...uv(99.20,27.95),2.44,0];
 chapters.climate[7]=placeCamera('gongga');
 chapters.life[7]=placeCamera('milk');
 chapters.people[7]=[...uv(98.86,28.87),2.9,.12];
@@ -264,16 +238,6 @@ chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高
 function terrainSourceText(area,real=false){
   return area.label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
-function amountText(story,amount,selectedRiver,areaId){
-  if(story==='relief'){
-    const [min,max]=drawProfile(null,getArea(areaId||'regional'),amount);
-    return '剖面海拔约 '+min.toLocaleString('zh-CN')+'–'+max.toLocaleString('zh-CN')+' 米';
-  }
-  if(story==='climate') return '高亮海拔 '+Math.round((1.8+amount*3.7)*1000).toLocaleString('zh-CN')+' 米';
-  if(story==='rivers'&&selectedRiver!=='all') return channels[Number(selectedRiver)].name+' · 河流中心线';
-  return chapters[story][3];
-}
-
   const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
   const [startU,startV,startZoom,startYaw]=chapters.overview[7];
   const overviewAngle=72;
@@ -1162,7 +1126,7 @@ function renderPlaceFacts(place){
   addConnections(place);
 }
 const readingCover=root.querySelector('.reading-cover');
-const chapterCovers={overview:null,relief:'river'};
+const chapterCovers={overview:null,relief:'gongga'};
 let currentCover;
 
 function updateOverviewPlate(){
@@ -1255,7 +1219,7 @@ function renderAtlasArticle(story,place){
     landmark.append(visit);
 
     const narrative=document.createElement('div');
-    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓转向，沿着弯曲的河谷向东流。它是长江的上游，江水最终流入东海。</p></section>';
+    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。</p></section>';
     guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
     guide.querySelector('p').textContent='在雅砻江和大渡河之间，找到大雪山的主峰贡嘎。翻到东坡，高处的积雪压实成冰，沿海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
     const scope=document.createElement('details');
@@ -1567,7 +1531,7 @@ function renderReferencePreview(){
   previewPin.textContent=candidate.name;
   pinHost.append(previewPin);
   action.textContent='打开地标目录';
-  syncSceneControls(null);
+  syncChapter();
 }
 
 /* @include src/sound.js */
@@ -1626,7 +1590,7 @@ function renderReferencePreview(){
       appendRangeReading(reading,state.ridge);
       const [spotName]=rangeKeySpot(entry);
       action.textContent=rangeLandmarks[spotName]?'进入'+spotName+'卫星近景':'聚焦'+spotName;
-      syncSceneControls(null);
+      syncChapter();
       return;
     }
     if(state.mode==='story'){
@@ -1637,7 +1601,11 @@ function renderReferencePreview(){
       description.textContent=article.lead;
       renderAtlasArticle(state.story,null);
       action.textContent=state.story==='overview'?'继续阅读三江并流':cta;
-      syncSceneControls(state.story);
+      syncChapter();
+      if(state.story==='rivers'){
+        action.hidden=true;
+        updateRiverReading();
+      }
       if(overviewScene()&&!state.extent){
         const representative=['gongga','siguniang','kawagebo','milk','tiger'];
         for(const id of [...representative,...Object.keys(places).filter(id=>!representative.includes(id))]){
@@ -1655,7 +1623,7 @@ function renderReferencePreview(){
         pinHost.append(closeupAnchor);
       }
       renderGroupReading();
-      syncSceneControls(null);
+      syncChapter();
       return;
     }
     if(state.preview){
@@ -1673,7 +1641,7 @@ function renderReferencePreview(){
       description.textContent='可按山峰、湖泊、冰川等类别浏览，也可以直接搜地名。';
       renderAtlasArticle(null,null);
       action.textContent='回到地图导览';
-      syncSceneControls(null);
+      syncChapter();
       return;
     }
     const [name,,,,body,related]=places[state.place];
@@ -1684,7 +1652,7 @@ function renderReferencePreview(){
     const article=placeArticle(state.place);
     action.hidden=!!placeConnections[state.place]||!article;
     if(article)action.textContent='专题 · '+columnLibrary[article[0]].articles.find(a=>a.id===article[1]).title;
-    syncSceneControls(null);
+    syncChapter();
   }
   function showStory(key){
     if(!['overview','relief','rivers'].includes(key)){
@@ -1844,7 +1812,6 @@ function renderReferencePreview(){
   });
 
   const riverTraces=root.querySelector('.river-traces');
-  const riverKey=root.querySelector('.river-key');
   const riverColors=['#55cbff','#55f3c3','#ffc460'];
   const svgNS='http://www.w3.org/2000/svg';
   function riverOverlayPaths(color,segments,group){
@@ -1858,30 +1825,43 @@ function renderReferencePreview(){
     return {pair,data:segments.map(points=>points.map(point=>uv(...point)))};
   }
   const chapterRiverGroup=document.createElementNS(svgNS,'g');
+  /* @include src/map/chapter.js */
   const ridgeRiverGroup=document.createElementNS(svgNS,'g');
   riverTraces.append(chapterRiverGroup,ridgeRiverGroup);
   const ridgeRiverPaths=principalRivers.map(([id],index)=>({
     id,...riverOverlayPaths(ridgeRiverPalette[index],principalRiverPaths[id],ridgeRiverGroup)
   }));
-  const riverPaths=channels.map(({name},id)=>{
-    const label=document.createElement('span');
-    label.style.setProperty('--river-color',riverColors[id]);
+  function riverChoice(id,name){
+    const label=document.createElement('button');
+    label.type='button';
+    label.dataset.flow=id;
     label.textContent=name;
-    riverKey.append(label);
-    return {label,id:String(id),...riverOverlayPaths(riverColors[id],waterSource.filter(entry=>entry.id===id).map(entry=>entry.coords),chapterRiverGroup)};
+    label.addEventListener('click',()=>chooseRiver(id));
+    chapterKey.append(label);
+    return label;
+  }
+  riverChoice('all','三江');
+  const riverPaths=channels.map(({name},id)=>{
+    const label=riverChoice(String(id),name);
+    label.style.setProperty('--river-color',riverColors[id]);
+    return {id:String(id),...riverOverlayPaths(riverColors[id],parallels[id],chapterRiverGroup)};
   });
   function drawRiverTraces(chapter,atlas,projected,width,height){
     riverTraces.toggleAttribute('hidden',!chapter&&!atlas);
     chapterRiverGroup.style.display=chapter?'':'none';
     ridgeRiverGroup.style.display=atlas?'':'none';
-    riverKey.hidden=!chapter;
+
     if(!chapter&&!atlas) return;
     riverTraces.setAttribute('viewBox','0 0 '+width+' '+height);
     const paths=atlas?ridgeRiverPaths:riverPaths;
     const selection=atlas?state.indexRiver:state.river;
-    paths.forEach(({id,label,pair,data})=>{
+    paths.forEach(({id,pair,data})=>{
       const active=selection===null||selection==='all'||selection===id;
-      if(label) label.style.opacity=active?'1':'.58';
+      if(chapter){
+        pair[0].setAttribute('stroke-width',selection===id?'5.5':'3.8');
+        pair[1].setAttribute('stroke-width',selection===id?'3.35':'2.2');
+        for(const path of pair) path.style.opacity=active?'1':'.32';
+      }
       if(atlas){
         pair[0].setAttribute('stroke-width',selection===id?'6.0':'3.3');
         pair[1].setAttribute('stroke-width',selection===id?'3.15':'1.65');
@@ -1900,10 +1880,11 @@ function renderReferencePreview(){
         }
       }
       for(const path of pair){
-        path.setAttribute('d',active||atlas?commands:'');
+        path.setAttribute('d',commands);
       }
     });
   }
+  addFlowArrows();
   const mobileControlSlots=[
     ['.place-locator','.mobile-camera-tools'],
     ['.group-return','.mobile-camera-tools'],
@@ -2028,11 +2009,12 @@ function renderReferencePreview(){
     setReadout('#ha-grid',model?(detail===region?'主区网格约 2.2 公里':terrainSourceText(detail))+(canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):' · 2D 坡影'):terrainSourceText(core||detail)+(canvas.dataset.mode==='relief'?' · 2D 坡影':'')+opticalLabel);
     const [longitude,latitude]=coords(region.x0+(region.x1-region.x0)*camera.u,region.z0+(region.z1-region.z0)*camera.v);
     setReadout('#ha-reading',latitude.toFixed(3)+'° N · '+longitude.toFixed(3)+'° E'+(!model&&canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):''));
+    if(!fieldLayer.hidden) drawChapterField(story,projected,canvas.clientWidth,canvas.clientHeight);
     if(state.mode==='story'&&story==='relief'){
       const chart=root.querySelector('#ha-profile');
       const key=[detail.id,state.amount,chart.clientWidth,chart.clientHeight].join('|');
       if(lastProfile!==key){
-        drawProfile(chart,detail,state.amount);
+        drawProfile(chart,state.amount);
         lastProfile=key;
       }
     }else lastProfile='';
@@ -2176,6 +2158,7 @@ function renderReferencePreview(){
     for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
     delete window.atlasOpeningState;
+    requestAnimationFrame(()=>requestAnimationFrame(queueRender));
   }
   let mapStartupMeasured=false;
   function markMapStartup(){
@@ -2251,7 +2234,7 @@ function renderReferencePreview(){
       if(!scene.inert) markMapStartup();
       frame=undefined;
       const view=rendererCache.get(canvas);
-      if(flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.elevationHandoff) queueRender();
+      if(flight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
       if(flying&&!flight) saveNavigationSnapshot();
       else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });

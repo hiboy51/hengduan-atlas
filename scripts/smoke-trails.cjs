@@ -30,6 +30,10 @@ async function check(browser,width){
       await input.fill(term);
       assert.equal(await rows.first().getAttribute('data-destination'),id,term);
     }
+    await input.fill('湖泊');
+    await row('lugu').waitFor();
+    await input.fill('雪山');
+    await row('yulong').filter({hasText:'扇子陡'}).waitFor();
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
     assert.equal(await rows.count(),26);
