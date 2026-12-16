@@ -27,4 +27,4 @@
 - 本地 320、390、1280 像素实走样式切换、净图、剖面、选江、山签和回退。每次验证地形画面确有变化、三江入口在场、地图画布没有重建。真实手机屏幕的日光可读性、暗部细节和帧率待验。
 - 下一轮根据审图结果确定一种常用画法。先解决山脊形态、河道与字的主次，再决定是否需要试验沿谷斜望的开场构图。保留手势空间和快速进入近景的路径。
 
-本地构建后执行 `python3 design/v025/build.py`，再用 `node design/v025/check.cjs` 复验和出图。若需从源高程重算绘制数据，先准备[原始切片缓存](../scripts/build_atlas_shade.py)，在有 NumPy 与 Pillow 的环境运行 `python3 design/v025/field.py`。已入库的绘制数据可直接使用。
+0.26 已更新默认地图。复看这版试印需保留 `dist/candidates/0.25.0-rc1/index.html`，或在 0.25.0-rc1 原提交构建离线页后使用该文件。执行 `python3 design/v025/build.py`，再用 `node design/v025/check.cjs` 复验和出图。若需从源高程重算绘制数据，先准备[原始切片缓存](../scripts/build_atlas_shade.py)，在有 NumPy 与 Pillow 的环境运行 `python3 design/v025/field.py`。已入库的绘制数据可直接使用。

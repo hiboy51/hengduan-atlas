@@ -29,11 +29,15 @@ python3 scripts/check.py
 
 [0.20 取景记录](docs/framing-020.md) · [首次飞入与影像复核](docs/render-020.md)
 
+## 0.26 本地评测
+
+总览、地势、三江并流已采用[雪岭晨光](docs/morning-relief-026.md)。运行 `python3 scripts/debug.py --check morning-relief chapters paper-labels`，可在本机验证精细山影加载、山系与卫星近景往返、章节实拍和纸签触达。测试结束自动关闭服务。
+
 ## 0.25 本地评测
 
 [返回与慢网测量](docs/return-025.md) · [实拍来源](docs/photos-025.md) · [叠溪地理关系](docs/diexi-025.md) · [首页地图美术专项](docs/relief-art-025.md)
 
-执行 `python3 scripts/build.py` 后用 `python3 design/v025/build.py` 生成独立[山影试印](dist/relief-025/index.html)。总览、地势和三江并流均可切换设色，离线可用。正式图集不加载试印数据。已生成的离线页可用 `node scripts/smoke-chapter-touch.cjs` 检查手机大字号、视口变化和连续触摸。
+保留 0.25.0-rc1 离线页时，可用 `python3 design/v025/build.py` 复原当时的独立[山影试印](dist/relief-025/index.html)。总览、地势和三江并流均可切换设色，离线可用。正式图集不加载试印数据。已生成的离线页可用 `node scripts/smoke-chapter-touch.cjs` 检查手机大字号、视口变化和连续触摸。
 
 ## Git 开发与测试版
 
