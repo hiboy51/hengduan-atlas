@@ -103,7 +103,7 @@ python3 scripts/build_landmark_elevations.py
 
 - 新都桥用真实卫星中景串起六处村镇与观景高地，甲根坝、瓦泽村、居里寺垭口观景平台另有局部高清影像。其余三个地点复用现有近景。
 - 若尔盖中景使用同日 Sentinel-2 图幅，六处地标可下探至 10 米影像。
-- 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。它使用区域级卫星影像与约 900 米采样的真实 DEM，不称为高清近景。
+- 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。源区总图为 2004 年 7 月 NASA Blue Marble 合成影像，约 464 米像元、900 米地形网格。[七处中景](docs/sanjiang-imagery.md)采用与各自近景同次过境的 Sentinel-2，约 30 米影像、90 米网格。单点核心使用约 10 米影像、30 米网格。
 - 党岭村和色达喇荣五明佛学院各有 Sentinel-2 10 米核心影像。党岭不是葫芦海，喇荣沟点位不等于色达县城。
 - 对应图层的生成脚本位于 `scripts/build_xindu_group.py`、`scripts/build_zoige_group_tiles.py`、`scripts/build_sanjiangyuan_group.py` 和 `scripts/build_dangling_seda_tiles.py`。更新图层或坐标后，运行 `python3 scripts/build_landmark_elevations.py` 重新采样。
 

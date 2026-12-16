@@ -54,7 +54,7 @@ def satellite():
     tile=img.resize((round(box[2]-box[0]),round(box[3]-box[1])),Image.Resampling.BILINEAR,box=box)
     result=BytesIO();tile.save(result,'WEBP',quality=90,method=4)
     return {"bounds":BOUNDS,"w":tile.width,"h":tile.height,"step":original['step'],
-            "source":"https://cloudless.eox.at/documentation/product-list","mosaic":"eox-2016",
+            "source":"https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/","mosaic":"blue-marble-2004-07",
             "image":"data:image/webp;base64,"+b64encode(result.getvalue()).decode()}
 
 

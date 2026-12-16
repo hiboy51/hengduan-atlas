@@ -135,6 +135,9 @@ const travelGroups = {
     "members": [
       {
         "id": "sanjiang-maduo",
+        "area": "close-context-sanjiang-maduo",
+        "detailAngle": 53,
+        "detailZoom": 270,
         "label": "玛多县城",
         "kind": "site",
         "categories": ["town"],
@@ -150,6 +153,7 @@ const travelGroups = {
       },
       {
         "id": "zhaling",
+        "area": "close-context-zhaling",
         "label": "扎陵湖",
         "kind": "lake",
         "point": [
@@ -171,6 +175,7 @@ const travelGroups = {
       },
       {
         "id": "eling",
+        "area": "close-context-eling",
         "label": "鄂陵湖",
         "kind": "lake",
         "point": [
@@ -191,6 +196,9 @@ const travelGroups = {
       },
       {
         "id": "tongtian-bridge",
+        "area": "close-context-tongtian-bridge",
+        "detailAngle": 44,
+        "detailZoom": 285,
         "label": "曲麻莱通天河大桥",
         "mapLabel": "通天河大桥",
         "kind": "site",
@@ -206,6 +214,9 @@ const travelGroups = {
       },
       {
         "id": "zhimenda",
+        "area": "close-context-zhimenda",
+        "detailAngle": 42,
+        "detailZoom": 245,
         "label": "通天河 · 直门达河段",
         "mapLabel": "直门达河段",
         "kind": "site",
@@ -220,6 +231,9 @@ const travelGroups = {
       },
       {
         "id": "sanjiang-zaduo",
+        "area": "close-context-sanjiang-zaduo",
+        "detailAngle": 48,
+        "detailZoom": 255,
         "label": "杂多县城",
         "kind": "site",
         "categories": ["town"],
@@ -235,6 +249,9 @@ const travelGroups = {
       },
       {
         "id": "sanjiang-angsai",
+        "area": "close-context-sanjiang-angsai",
+        "detailAngle": 39,
+        "detailZoom": 244,
         "label": "昂赛乡 · 扎曲河谷",
         "mapLabel": "昂赛乡",
         "kind": "site",
@@ -628,6 +645,9 @@ const travelGroups = {
       },
       {
         "id": "blue-moon-valley",
+        "detailCore": true,
+        "detailZoom": 320,
+        "detailAngle": 52,
         "label": "蓝月谷",
         "kind": "site",
         "point": [

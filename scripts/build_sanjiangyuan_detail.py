@@ -15,7 +15,6 @@ from build_detail_tiles import SENTINEL_ITEMS, SENTINEL_SCENES, area_bounds, cro
 from check import read_literal
 from extend_detail_tiles import crop_grid
 
-PARENT = "close-sanjiangyuan-group"
 LAYER = "sanjiangyuan-group.js"
 SCENES = "https://earth-search.aws.element84.com/v1/search?"
 # Broader native-resolution lake tiles preserve context along both shorelines.
@@ -27,10 +26,12 @@ def data(member, cache):
     stored = cache/(key+".json")
     if stored.exists():
         print("Cached",key,flush=True)
-        return key, *json.loads(stored.read_bytes())
+        dem, photo = json.loads(stored.read_bytes())
+        dem["parent"] = member["area"]
+        return key, dem, photo
     size = EXTENT_KM.get(key, 4.2)
     dem = crop_grid(area_bounds(position,(size,size)))
-    dem.update(parent=PARENT,label=member["label"])
+    dem.update(parent=member["area"],label=member["label"])
     box = dem["bounds"]
     # Candidates ranked by scene cloud first; the actual crop, including its
     # centre, independently screens clouds, missing coverage and lake ice.
