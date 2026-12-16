@@ -224,8 +224,17 @@ function mapFallback(canvas,area,model,range,bottomInset){
     dest.putImageData(img,0,0);area[key]=image;
   }
   const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
-  const scale=Math.min(canvas.width/image.width,height/image.height);
-  const w=image.width*scale,h=image.height*scale,x=(canvas.width-w)/2,y=(height-h)/2;
+  const focus=range&&rangeSegment();
+  const scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
+  const w=image.width*scale,h=image.height*scale;
+  let x=(canvas.width-w)/2,y=(height-h)/2;
+  if(focus){
+    // Crop the relief, rivers and labels in the same geographic frame.
+    const [,lon,lat]=range.anchors.find(([name])=>name===focus.anchor);
+    const [gx,gz]=world(lon,lat);
+    if(w>canvas.width) x=clamp(canvas.width/2-w*(gx-area.x0)/(area.x1-area.x0),canvas.width-w,0);
+    if(h>height) y=clamp(height/2-h*(gz-area.z0)/(area.z1-area.z0),height-h,0);
+  }
   ctx.clearRect(0,0,canvas.width,canvas.height);
   if(model){
     // Composite the province lines through the geographic mask before

@@ -64,6 +64,14 @@
   --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 10'%3E%3Cpath fill='none' stroke='black' stroke-width='1.5' d='m1 1 4 4-4 4'/%3E%3C/svg%3E") right 4px center/5px 9px no-repeat;
   -webkit-mask:var(--arrow);mask:var(--arrow);
 }
+#hengduan-atlas #ha-scene .range-labels .map-anchor[aria-current=location]{
+  background:#fff2cd;color:#14372e;text-shadow:none;pointer-events:none;
+  border-radius:3px;box-shadow:0 1px 5px #0e2b2550;font-weight:700;
+  padding:5px 9px;min-height:0;
+}
+#hengduan-atlas #ha-scene .range-labels .map-anchor[aria-current=location]::before{
+  display:none;
+}
 /* Return from a geographic focus within the map, below the chapter rail.
    Keep the original lead in the grid so switching never resizes the canvas. */
 #hengduan-atlas #ha-scene .map-intro [data-nav-overview]{

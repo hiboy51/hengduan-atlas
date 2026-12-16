@@ -39,6 +39,7 @@ case "$suite" in
   relief-focus)
     node scripts/check-atlas-mask.cjs
     run relief-focus
+    run range-segment
     run geography-index
     ;;
   national-view) run national-view ;;

@@ -240,7 +240,7 @@ chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高
 function terrainSourceText(area,real=false){
   return area.label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
-  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
+  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,rangeSegment:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
   const [startU,startV,startZoom,startYaw]=chapters.overview[7];
   const overviewAngle=72;
   const camera={u:startU,v:startV,zoom:startZoom,yaw:startYaw,angle:overviewAngle};
@@ -770,9 +770,13 @@ function makeRangeButton(id,kind){
   });
   return node;
 }
-function selectRiversForRange(id){
+function rangeSegment(){
+  const focus=mountainRanges[state.ridge]?.focus;
+  return focus&&state.rangeSegment===focus.id?focus:null;
+}
+function selectRiversForRange(id,center){
   const entry=mountainRanges[id];
-  const [lon,lat]=entry.center;
+  const [lon,lat]=center||entry.center;
   const names=new Map();
   for(const key of entry.waters){
     const riverName=riverNames[key];
@@ -787,8 +791,9 @@ function selectRiversForRange(id){
 }
 function appendRangeReading(host,id){
   const entry=mountainRanges[id];
-  appendGeographyGuide(host,true);
-  for(const [name,copy] of entry.sections){
+  const focus=rangeSegment();
+  if(!focus) appendGeographyGuide(host,true);
+  for(const [name,copy] of (focus||entry).sections){
     const section=document.createElement('section');
     section.className='article-passage';
     const heading=document.createElement('h2');
@@ -814,11 +819,12 @@ function prepareRangeMarkers(){
   labelLayoutReady=false;
   mapIntro.hidden=!ridgeMapScene()||state.extent;
   const range=mountainRanges[state.ridge];
+  const focus=rangeSegment();
   const river=principalRivers.find(([key])=>key===state.indexRiver);
-  rangeCaption.textContent=range?range.name:river?.[1]||'';
+  rangeCaption.textContent=focus?.name||range?.name||river?.[1]||'';
   if(range){
     const segment=document.createElement('small');
-    segment.textContent=range.segment.replace(/^横断七脉 · /,'');
+    segment.textContent=focus?.caption||range.segment.replace(/^横断七脉 · /,'');
     rangeCaption.append(segment);
   }
   syncOverviewReturn();
@@ -856,18 +862,23 @@ function prepareRangeMarkers(){
     }
   }else if(state.ridge){
     const id=state.ridge,entry=mountainRanges[id];
-    const keySpot=rangeKeySpot(entry);
-    const locations=[keySpot,...entry.anchors.filter(anchor=>anchor!==keySpot),...selectRiversForRange(id)];
+    const keySpot=focus?entry.anchors.find(([name])=>name===focus.anchor):rangeKeySpot(entry);
+    const locations=[keySpot,...entry.anchors.filter(anchor=>anchor!==keySpot),...selectRiversForRange(id,focus&&keySpot.slice(1,3))];
     for(const [name,lon,lat,type] of locations){
       if(activeLabels.some(item=>item.label===name||
         (item.anchor||item.place)===rangeLandmarks[name])) continue;
-      const isPeak=type==='peak'||type==='range'||(type==='site'&&rangeLandmarks[name]);
-      const node=document.createElement(isPeak?'button':'span');
-      node.className=isPeak?'range-context map-anchor':type==='river'?'range-context map-river focus-river':'range-context';
+      const selected=name===focus?.anchor;
+      const interactive=Boolean(rangeLandmarks[name])||(!selected&&name===entry.focus?.anchor);
+      const node=document.createElement(interactive?'button':'span');
+      node.className=interactive?'range-context map-anchor':type==='river'?'range-context map-river focus-river':'range-context';
       node.textContent=name;
       node.dataset.longitude=lon;
       node.dataset.latitude=lat;
-      if(isPeak){
+      if(selected){
+        node.classList.add('map-anchor');
+        node.setAttribute('aria-current','location');
+        node.textContent=focus.name;
+      }else if(interactive){
         node.type='button';
         node.style.setProperty('--range-tone',entry.color);
         node.dataset.primary=String(name===keySpot[0]);
@@ -1079,15 +1090,19 @@ function scrollToMapOnMobile(){
   setMobileView('map');
   if(compactSection.matches&&atlasScrollTop()) scrollAtlasTo(0);
 }
-function showMountainRange(id){
+function showMountainRange(id,segmentId=null){
   if(!Object.hasOwn(mountainRanges,id)) return;
-  if(!navigationInProgress) return navigateAtlas(()=>showMountainRange(id));
+  if(!navigationInProgress) return navigateAtlas(()=>showMountainRange(id,segmentId));
+  const entry=mountainRanges[id];
+  const anchor=segmentId&&entry.focus?.id===segmentId&&entry.anchors.find(([name])=>name===entry.focus.anchor);
+  const yaw=state.ridge===id?camera.yaw:entry.center[3];
   openMap();
   clearLandmarkGroup();
   state.preview=null;
   state.mode='story';
   state.story='overview';
   state.ridge=id;
+  state.rangeSegment=anchor?segmentId:null;
   state.area=demSource['range-'+id]?'range-'+id:id==='qionglai'?'siguniang':'regional';
   if(state.area.startsWith('range-')) terrainLayerReady(state.area);
   state.extent=false;
@@ -1095,7 +1110,8 @@ function showMountainRange(id){
   state.place=null;
   state.river='all';
   renderDetails();
-  frameMap(rangePosition(id));
+  if(anchor) fly([...uv(anchor[1],anchor[2]),8.4,yaw],!root.hasAttribute('data-atlas-loading'),57,900,true);
+  else frameMap(rangePosition(id));
   scrollToMapOnMobile();
 }
 function rangeKeySpot(entry){
@@ -1110,12 +1126,13 @@ const rangeLandmarks={
   '四姑娘山 · 幺妹峰':'siguniang','双桥沟':'shuangqiao','白马雪山 · 扎拉雀尼':'baima'
 };
 function focusRangeSpot(id,anchor=rangeKeySpot(mountainRanges[id])){
-  const [name,lon,lat]=anchor;
+  const [name]=anchor;
   if(rangeLandmarks[name]){
     showPlace(rangeLandmarks[name]);
     return;
   }
-  fly([...uv(lon,lat),4.8,mountainRanges[id].center[3]-.18],true,52);
+  const focus=mountainRanges[id].focus;
+  if(name===focus?.anchor) showMountainRange(id,focus.id);
 }
 
 function renderPlaceFacts(place){
@@ -1598,9 +1615,10 @@ function renderReferencePreview(){
     if(!overviewScene()) setRidgeSection(false);
     if(state.ridge){
       const entry=mountainRanges[state.ridge];
-      tag.textContent=entry.segment;
-      setGeographicText(title,entry.name);
-      description.textContent=entry.lead;
+      const focus=rangeSegment();
+      tag.textContent=focus?focus.parent+' · '+focus.caption:entry.segment;
+      setGeographicText(title,(focus||entry).name);
+      description.textContent=(focus||entry).lead;
       const reading=root.querySelector('#ha-knowledge');
       reading.hidden=false;
       reading.replaceChildren();
