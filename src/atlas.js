@@ -246,6 +246,7 @@ function terrainSourceText(area,real=false){
   const camera={u:startU,v:startV,zoom:startZoom,yaw:startYaw,angle:overviewAngle};
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   let flight;
+  /* @include src/ui-motion.js */
   const chapterFrame={inset:0};
   let frame;
   let nextPose=false;
@@ -1050,7 +1051,7 @@ function updateLabelZoomBands(zoom){
   else if(zoom<2.78) wideRegionLabels=true;
   return previous!==overviewPinTier||wide!==wideRegionLabels;
 }
-const mobileViewButtons=[...root.querySelectorAll('[data-mobile-view]')];
+const mobileViewButtons=[...root.querySelectorAll('.mobile-map-switch button[data-mobile-view]')];
 const mobileReadingButton=mobileViewButtons.find(button=>button.dataset.mobileView==='reading');
 const readingPanel=root.querySelector('#ha-reading-panel');
 // A hidden mobile panel has no scroll box. Apply its destination when shown.
@@ -1064,6 +1065,7 @@ function positionReadingPanel(top){
   pendingPanelScroll=null;
 }
 function setMobileView(view){
+  const changed=mapView.dataset.mobileView!==view;
   // History may be saved after the reader switches to the map. Capture the
   // last visible paragraph before display:none makes scrollTop read as zero.
   if(view==='map'&&compactSection.matches&&mapView.dataset.mobileView==='reading'&&readingPanel.clientHeight){
@@ -1079,6 +1081,7 @@ function setMobileView(view){
   }
   syncFullscreen();
   if(pendingPanelScroll!==null&&(reading||!compactSection.matches))positionReadingPanel(pendingPanelScroll);
+  if(changed&&compactSection.matches&&!navigationInProgress) uiMotion.page(!reading);
 }
 for(const button of mobileViewButtons){
   button.addEventListener('click',()=>{

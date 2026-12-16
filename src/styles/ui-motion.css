@@ -1,0 +1,32 @@
+#hengduan-atlas.folio :is(.column-nav,.mobile-map-switch,.rail,.explore-types) :is(a,button){
+  -webkit-tap-highlight-color:transparent;
+}
+/* Keep tabs and map tools stationary, including on multi-line topic bars. */
+@media (prefers-reduced-motion:no-preference){
+  #hengduan-atlas.folio :is(.rail,.mobile-map-switch,.modes,.river-key,.viewpoint-controls,.saddle-controls,.section-tools) button,
+  #hengduan-atlas.folio .column-nav [data-column],
+  #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button{
+    transition:color .14s ease-out,background-color .14s ease-out,border-color .14s ease-out,box-shadow .14s ease-out;
+  }
+  #hengduan-atlas.folio .atlas :is(.rail,.mobile-map-switch) button{position:relative}
+  #hengduan-atlas.folio .atlas :is(.rail,.mobile-map-switch) button::after{
+    content:"";position:absolute;left:calc(50% - 22px);width:44px;height:3px;
+    background:var(--rust);border-radius:4px 4px 0 0;
+    opacity:0;transform:scaleX(.25);
+    transition:opacity .13s ease-out,transform .18s cubic-bezier(.2,.72,.24,1);
+  }
+  #hengduan-atlas.folio .atlas :is(.rail,.mobile-map-switch) button[aria-pressed=true]::after{
+    opacity:1;transform:scaleX(1);
+  }
+  #hengduan-atlas.folio .atlas .rail button::after{bottom:0}
+  #hengduan-atlas.folio .atlas .mobile-map-switch button::after{bottom:-4px}
+}
+/* End an in-flight selection transition as soon as the setting changes. */
+@media (prefers-reduced-motion:reduce){
+  #hengduan-atlas.folio :is(.rail,.mobile-map-switch,.modes,.river-key,.viewpoint-controls,.saddle-controls,.section-tools) button,
+  #hengduan-atlas.folio .atlas :is(.rail,.mobile-map-switch) button::after,
+  #hengduan-atlas.folio .column-nav [data-column],
+  #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button{
+    transition:none;
+  }
+}

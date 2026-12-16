@@ -96,6 +96,7 @@ function restoreExplore(saved){
   if(!saved||mapView.hidden){
     if(exploreDialog.open){
       if(!freshExplore) lastExplore=exploreSnapshot();
+      uiMotion.stop();
       exploreDialog.close();
       composing=false;
     }
@@ -109,7 +110,10 @@ function restoreExplore(saved){
   exploreKind=saved.kind;
   exploreBrowse=saved.browse;
   renderExplore();
-  if(!exploreDialog.open) exploreDialog.showModal();
+  if(!exploreDialog.open){
+    exploreDialog.showModal();
+    uiMotion.explore();
+  }
   exploreTrigger.setAttribute('aria-expanded','true');
   exploreScroll.scrollTop=saved.scroll;
 }
@@ -203,6 +207,7 @@ for(const {title} of travelTrails){
     exploreInput.value=title;
     exploreKind='all';
     renderExplore();
+    uiMotion.category(false);
     exploreReset.focus({preventScroll:true});
     scheduleNavigationSnapshot();
   });
@@ -242,9 +247,11 @@ for(const [kind,label] of Object.entries(exploreLabels)){
   name.textContent=label;
   button.append(name);
   button.addEventListener('click',()=>{
+    const change=exploreKind!==kind||!exploreBrowse;
     exploreKind=kind;
     exploreBrowse=true;
     renderExplore();
+    if(change) uiMotion.category(false);
     scheduleNavigationSnapshot();
   });
   exploreTypes.append(button);
@@ -276,6 +283,7 @@ exploreInput.addEventListener('compositionend',()=>{
 });
 exploreInput.addEventListener('input',event=>{
   if(composing||event.isComposing) return;
+  uiMotion.stop();
   renderExplore();
   scheduleNavigationSnapshot();
 });
@@ -290,6 +298,7 @@ exploreReset.addEventListener('click',()=>{
   exploreKind='all';
   exploreInput.value='';
   renderExplore();
+  uiMotion.category(!exploreBrowse);
   scheduleNavigationSnapshot();
 });
 exploreDialog.querySelector('form').addEventListener('submit',event=>{
