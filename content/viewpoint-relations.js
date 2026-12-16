@@ -46,6 +46,7 @@ const viewpointRelations={
     "angle": 26
   },
   "maobiliang": {
+    "stationArea": "close-jiajin",
     "label": "猫鼻梁",
     "area": "close-siguniang",
     "explanation": "从猫鼻梁向北偏东望，幺妹峰在四座山峰的最北端。沿山脊往南，依次是三峰、二峰和大峰。",
@@ -97,6 +98,7 @@ const viewpointRelations={
     "zoom": 55
   },
   "yuzixi": {
+    "stationArea": "close-xindu",
     "label": "鱼子西",
     "area": "close-yala",
     "explanation": "从鱼子西向北偏东望，雅拉峰前横着一道较低的山脊。郑钰霖的照片里，峰顶和山脚各有一层云。",
@@ -108,6 +110,7 @@ const viewpointRelations={
     "regional": true
   },
   "ge-di-la-mu": {
+    "stationArea": "close-xindu",
     "label": "格底拉姆",
     "area": "close-yala",
     "explanation": "从格底拉姆向北偏东望，雅拉与雅姆雪山并排出现。陈子卓的照片里，两座雪峰之间的山脊向下凹。",
@@ -119,6 +122,7 @@ const viewpointRelations={
     "regional": true
   },
   "minor-rock": {
+    "stationArea": "close-xindu",
     "label": "黑石城",
     "area": "close-gongga-group",
     "explanation": "黑石城与贡嘎隔着一片起伏山地。从观景台往东南，远处的高峰是贡嘎主峰。",

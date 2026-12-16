@@ -62,7 +62,7 @@ def landmark_photo_runtime(destination=None):
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
-EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "dangling-seda.js", "western-sichuan.js")
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js")
 
 
 def streaming_assets(destination):
@@ -165,6 +165,8 @@ def streaming_page(destination):
                   "siguniang": "close-siguniang", "yading": "close-yading"}
     travel_groups = json.loads((PROJECT / "content/travel-groups.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
     group_areas.update({key: group["area"] for key, group in travel_groups.items()})
+    group_areas.update({key + "/" + member["id"]: member["area"]
+                        for key, group in travel_groups.items() for member in group["members"] if member.get("area")})
     group_tiles = {key: locations[area] for key, area in group_areas.items()}
     # Share long hashed URLs across places and groups in the same valley.
     urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))

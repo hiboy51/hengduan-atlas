@@ -141,7 +141,7 @@ def check_data():
     group_entries = {"gongga": read_literal("content/gongga-group.js"),
                      **read_literal("content/other-peak-groups.js"),
                      **read_literal("content/travel-groups.js")}
-    group_points = {m["id"]: (m["point"], group["area"]) for group in group_entries.values()
+    group_points = {m["id"]: (m["point"], m.get("area", group["area"])) for group in group_entries.values()
                     for m in group["members"] if not m.get("place")}
     jiuzhai_cores = read_literal("data/terrain/jiuzhai-detail.js")
     jiuzhai_photos = read_literal("data/imagery/jiuzhai-detail.js")
@@ -223,6 +223,17 @@ def check_data():
         for member in members:
             point = coordinates.get(member.get("place"), member.get("point"))
             assert point, f"Missing coordinate for {member}"
+            if not member.get("place") and not member.get("target"):
+                assert "core-" + member["id"] in core_elevations, f"Missing regular member core: {member['id']}"
+            if "area" in member:
+                name = member["area"]
+                middle, optical = elevations[name], imagery[name]
+                assert middle["bounds"] == optical["bounds"] and contains(middle["bounds"], point), name
+                assert middle["step"] <= 150 and optical["step"] <= 75, name
+                assert len(b64decode(middle["height"], validate=True)) == 2 * middle["w"] * middle["h"], name
+                assert optical["acquired"] == core_imagery["core-" + member["id"]]["acquired"], name
+                assert optical["source"].startswith("https://") and optical["footprint"] == "scl", name
+                assert optical["image"].startswith("data:image/webp;base64,"), name
             lo, la = point
             assert west < lo < east and south < la < north, f"Group member outside scene: {member}"
             assert member["kind"] in allowed_types
