@@ -116,6 +116,7 @@ jobs:
           - saddles
           - exploration
           - west-sichuan
+          - loading
           - map-labels
           - satellite-seams
           - groups-mobile-slow-return

@@ -53,6 +53,7 @@ case "$suite" in
   satellite-seams) run satellite-seams ;;
   terrain-blocks) run terrain-blocks ;;
   group-render) node scripts/measure-group-render.cjs "$base" ;;
+  loading) run loading ;;
   startup) node scripts/measure-startup.cjs "$base" ;;
   returns) node scripts/measure-return.cjs "$base" ;;
   mobile-viewport) run mobile-viewport ;;

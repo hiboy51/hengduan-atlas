@@ -9,6 +9,7 @@ const longitudeScale=111.32*Math.cos(29.1*Math.PI/180);
 const world=(lon,lat)=>[(lon-100.5)*longitudeScale,(29.1-lat)*latitudeScale];
 const coords=(x,z)=>[100.5+x/longitudeScale,29.1-z/latitudeScale];
 function decodeLayerBytes(encoded){
+  if(encoded instanceof Uint8Array) return encoded;
   if(Uint8Array.fromBase64) return Uint8Array.fromBase64(encoded);
   const binary=atob(encoded),bytes=new Uint8Array(binary.length);
   for(let i=0;i<bytes.length;i++) bytes[i]=binary.charCodeAt(i);
@@ -30,7 +31,6 @@ function getArea(id){
 }
 const region=getArea('regional');
 /* @include-line data/terrain/context.js */
-/* @include-line data/vectors/overview-rivers.js */
 function getOverviewContext(){
   const id='overview-context';
   if(areaCache.has(id)) return areaCache.get(id);
@@ -390,7 +390,16 @@ function getMesh(view,area){
   // Up to two corner triangles can have two split edges; reserve one fan vertex each.
   const size=w*h+added+(added?2:0);
   const coreDeltas=parent?new Float32Array(size*3):null;
-  const surface=(x,z)=>parent?triangleHeight(parent,x,z):meshHeight(area,x,z);
+  // Adjacent slopes use the same heights. Sample each grid point once,
+  // including the parent triangle used by the core's height difference.
+  const heights=axisX?null:new Float64Array(w*h);
+  const deltas=parent?new Float64Array(w*h):null;
+  if(heights) for(let row=0;row<h;row++) for(let col=0;col<w;col++){
+    const x=area.x0+col*area.dx,z=area.z0+row*area.dz,i=row*w+col;
+    const y=parent?triangleHeight(parent,x,z):meshHeight(area,x,z);
+    heights[i]=y;
+    if(parent) deltas[i]=(area.sample[i]-y)*terrainEdgeWeight(area,x,z,coreFeather(area));
+  }
   const vertices=new Float32Array(size*5);
   const sampled=[0,0,0];
   const baseAt=(x,z)=>meshValues(base,baseAxes,baseVertices,x,z,sampled);
@@ -408,9 +417,9 @@ function getMesh(view,area){
       const edge=base?(parent?0:terrainEdgeWeight(area,x,z,patchFeather(area))):1;
       const outer=row===0||row===h-1||col===0||col===w-1;
       if(edge<1) baseAt(x,z);
-      const y=base&&outer?sampled[0]:surface(x,z)*.001;
-      let dx=edge?(surface(x+area.dx,z)-surface(x-area.dx,z))*.0005/area.dx:0;
-      let dz=edge?(surface(x,z+area.dz)-surface(x,z-area.dz))*.0005/area.dz:0;
+      const y=base&&outer?sampled[0]:heights[offset]*.001;
+      let dx=edge?(heights[col===w-1?offset:offset+1]-heights[col?offset-1:offset])*.0005/area.dx:0;
+      let dz=edge?(heights[row===h-1?offset:offset+w]-heights[row?offset-w:offset])*.0005/area.dz:0;
       if(edge<1){
         dx=dx*edge+sampled[1]*(1-edge);
         dz=dz*edge+sampled[2]*(1-edge);
@@ -418,11 +427,10 @@ function getMesh(view,area){
       vertices[v]=x; vertices[v+1]=y; vertices[v+2]=z;
       vertices[v+3]=dx; vertices[v+4]=dz;
       if(parent){
-        const delta=coreHeightDelta(area,parent,x,z)*.001;
-        const deltaX=(coreHeightDelta(area,parent,x+area.dx,z)-coreHeightDelta(area,parent,x-area.dx,z))*.0005/area.dx;
-        const deltaZ=(coreHeightDelta(area,parent,x,z+area.dz)-coreHeightDelta(area,parent,x,z-area.dz))*.0005/area.dz;
         const d=offset*3;
-        coreDeltas[d]=delta; coreDeltas[d+1]=deltaX; coreDeltas[d+2]=deltaZ;
+        coreDeltas[d]=deltas[offset]*.001;
+        coreDeltas[d+1]=((col===w-1?0:deltas[offset+1])-(col?deltas[offset-1]:0))*.0005/area.dx;
+        coreDeltas[d+2]=((row===h-1?0:deltas[offset+w])-(row?deltas[offset-w]:0))*.0005/area.dz;
       }
     }
   }
@@ -501,6 +509,16 @@ function getMesh(view,area){
   return tile;
 }
 function isLocalTile(id){return id.startsWith('close-')||id.startsWith('core-');}
+// Reserve the first texture upload for the approaching landmark. A far
+// relief view cannot show optical imagery yet. Once close enough, keep a
+// wide fallback if the local tile is unavailable or has not arrived.
+function deferBackdrop(view,area){
+  if(!flight) return false;
+  if(area===region) return true;
+  if(area.id!=='overview-context'||!state.area||!isLocalTile(state.area)) return false;
+  const destination=view.images.get(state.area);
+  return camera.zoom<5||Boolean(destination&&(destination.texture||!destination.settled));
+}
 function getOptical(view,area){
   const imagery=satelliteData[area.id];
   if(!imagery?.image){
@@ -526,9 +544,7 @@ function getOptical(view,area){
       queueRender();
     };
     const upload=()=>{
-      // Avoid draining the GPU queue for backdrops while flying to an
-      // already decoded close-up. Keep a wide fallback on a slow connection.
-      if(flight&&(area===region||(area.id==='overview-context'&&view.images.get(state.area)?.texture))){
+      if(deferBackdrop(view,area)){
         entry.pending=upload;
         return;
       }
@@ -554,7 +570,7 @@ function getOptical(view,area){
     image.src=satelliteData[area.id].image;
   }
   const entry=view.images.get(area.id);
-  if(entry.pending&&!flight&&!view.uploadScheduled){
+  if(entry.pending&&!view.uploadScheduled&&!deferBackdrop(view,area)){
     const upload=entry.pending;
     entry.pending=null;
     view.uploadScheduled=true;
@@ -571,32 +587,7 @@ function satelliteScene(){
   return Boolean(state.place||state.group)&&camera.zoom>=5;
 }
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
-const pendingSceneLayers=new Map();
-function requestSceneLayer(bundle,install){
-  if(pendingSceneLayers.has(bundle)) return;
-  pendingSceneLayers.set(bundle,'loading');
-  const download=()=>fetch(bundle).then(response=>{
-    if(!response.ok) throw new Error('Map layer '+response.status);
-    return response.json();
-  });
-  const early=window.atlasInitialLayer;
-  if(early?.bundle===bundle) delete window.atlasInitialLayer;
-  const response=early?.bundle===bundle?early.response.then(payload=>payload??download()):download();
-  response.then(payload=>{
-    install(payload);
-    pendingSceneLayers.delete(bundle);
-    queueRender();
-  }).catch(()=>{
-    pendingSceneLayers.set(bundle,'failed');
-    queueRender();
-  });
-}
-window.addEventListener('online',()=>{
-  for(const [bundle,status] of pendingSceneLayers){
-    if(status==='failed') pendingSceneLayers.delete(bundle);
-  }
-  queueRender();
-});
+/* @include src/map/load-indicator.js */
 function terrainLayerReady(id){
   const asset=demSource[id];
   if(asset?.height) return true;

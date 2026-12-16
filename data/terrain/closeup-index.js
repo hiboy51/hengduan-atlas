@@ -124,5 +124,8 @@ const closeupForPlace={
   "longwang-hai":"close-bipeng",
   "panyang-lake":"close-bipeng",
   "arrow-bamboo":"close-jiuzhai",
-  "dagu-tear-lake":"close-dagu"
+  "dagu-tear-lake":"close-dagu",
+  "daofu":"close-daofu",
+  "luhuo":"close-luhuo",
+  "barkam":"close-barkam"
 };

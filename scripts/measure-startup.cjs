@@ -14,11 +14,11 @@ if (!Number.isInteger(runs) || runs < 1 || !Number.isFinite(mbps) || mbps <= 0 |
 }
 
 const routes = {overview: '#story=overview', yala: '#place=yala'};
-const metrics = ['htmlBytes', 'interactiveBytes', 'htmlEndMs', 'mapVisibleMs', 'mapInteractiveMs', 'satelliteReadyMs', 'satelliteVisibleMs'];
+const metrics = ['htmlBytes', 'interactiveBytes', 'htmlEndMs', 'mapVisibleMs', 'mapInteractiveMs', 'satelliteReadyMs', 'satelliteVisibleMs', 'coreVisibleMs'];
 
 function captureStartup() {
   // Older builds revealed the map and controls together after the initial draw.
-  const fallback = {ready: null, satellite: null, visible: null, error: null};
+  const fallback = {ready: null, satellite: null, visible: null, core: null, error: null};
   window.atlasStartupFallback = fallback;
   addEventListener('error', event => {
     if (event.error) fallback.error = event.error.message;
@@ -39,9 +39,12 @@ function captureStartup() {
         (!canvas.hasAttribute('data-model-blend') || canvas.dataset.modelBlend === '0.000')) {
       fallback.visible = performance.now();
     }
+    if (fallback.core === null && fallback.visible !== null && canvas.dataset.core === 'core-yala') {
+      fallback.core = performance.now();
+    }
   }).observe(document, {
     subtree: true, childList: true, attributes: true,
-    attributeFilter: ['data-atlas-loading', 'data-mode', 'data-imagery', 'data-model-blend'],
+    attributeFilter: ['data-atlas-loading', 'data-mode', 'data-imagery', 'data-core', 'data-model-blend'],
   });
 }
 
@@ -68,7 +71,7 @@ async function measure(browser, hash) {
       return marks('atlas-map-interactive') ? marks('atlas-map-visible') : fallback.ready !== null;
     }, null, {timeout});
     if (hash === routes.yala) {
-      await page.waitForFunction(() => window.atlasStartupFallback.visible !== null, null, {timeout});
+      await page.waitForFunction(() => window.atlasStartupFallback.core !== null, null, {timeout});
     }
     const measured = await page.evaluate(() => {
       const nav = performance.getEntriesByType('navigation')[0];
@@ -86,6 +89,7 @@ async function measure(browser, hash) {
         mapInteractiveMs: Math.round(readyAt),
         satelliteReadyMs: fallback.satellite === null ? null : Math.round(fallback.satellite),
         satelliteVisibleMs: fallback.visible === null ? null : Math.round(fallback.visible),
+        coreVisibleMs: fallback.core === null ? null : Math.round(fallback.core),
         source: visible !== undefined && interactive !== undefined ? 'app marks' : 'initial canvas reveal',
       };
     });

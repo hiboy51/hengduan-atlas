@@ -1,5 +1,5 @@
 
-(() => {
+function startAtlas(opening){
   const root = document.getElementById('hengduan-atlas');
   const canvas = root.querySelector('canvas');
   const scene = root.querySelector('.scene');
@@ -225,6 +225,7 @@ const sceneForPlace={
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
+  daofu:215,luhuo:202,barkam:228,
   danba:232,'siguniang-town':242,'garze-town':189,tangke:235,bamei:225,kangding:220,
   yajiang:250,daocheng:196,songpan:254,chuanzhusi:222,'shangrila-town':242,'yading-village':263,
   'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
@@ -287,8 +288,8 @@ function amountText(story,amount,selectedRiver,areaId){
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
     'arrow-bamboo':{zoom:420,maxZoom:540,angle:50,valley:'rize'},
     honghaizi:{zoom:425,maxZoom:540,angle:53},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
-    lenggacuo:{zoom:585,maxZoom:670,angle:55},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
-    'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:480,maxZoom:590,angle:51},
+    lenggacuo:{zoom:910,maxZoom:1080,angle:59},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
+    'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:840,maxZoom:1000,angle:58},
     'dagu-tear-lake':{zoom:565,maxZoom:670,angle:54},
     'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
     'jiuzhai-shuzheng':shuzhengFraming,'jiuzhai-rhinoceros':shuzhengFraming,
@@ -1776,9 +1777,10 @@ function renderReferencePreview(){
       if(change&&flight){
         if(!flight.zoomArc) shapeLandmarkFlight(distance);
         retainDeparture(departure);
-        const incoming=relation?.core||detailCoreId();
-        if(incoming&&values[2]>=106) terrainLayerReady(incoming);
       }
+      // Start the high-resolution crop alongside its parent on first entry too.
+      const incoming=relation?.core||detailCoreId();
+      if(incoming&&values[2]>106) terrainLayerReady(incoming);
     }
     updatePlaceLocator();
     scheduleNavigationSnapshot();
@@ -1965,7 +1967,7 @@ function renderReferencePreview(){
     const departure=flight?.departure;
     const scenic=Boolean(state.groupDirection||state.placeRelation&&!state.placeContext);
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
-    const coreId=departure?departure.core:scenic?(currentViewpoint()?.core||groupScenicCore):
+    const targetCore=scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
     scene.dataset.model=String(model);
     scene.dataset.range=state.ridge||'';
@@ -1982,8 +1984,12 @@ function renderReferencePreview(){
       amount:state.amount,
       selectedRiver:state.river,
       focus:place?[place[2],place[3]]:localPoint?uv(...groupMemberPoint(localPoint)):undefined,
-      coreId
+      coreId:departure?departure.core:targetCore
     });
+    const targetZoom=flight?.to.zoom??camera.zoom;
+    const local=state.mode==='places'&&!state.placeContext;
+    const loadingArea=state.ridge?state.area:local&&targetZoom>=5?state.area:null;
+    followLayer(loadingArea,local&&targetZoom>106?targetCore:null);
     drawGroupMarkers(projected);
     const saddleDisplayed=drawSaddle(projected,model);
     if(!projected){viewpointGraphic.hidden=true;return;}
@@ -2070,6 +2076,7 @@ function renderReferencePreview(){
       const [x,y]=projected(u,v);
       closeupAnchor.hidden=relationDisplayed||x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
       if(!closeupAnchor.hidden){
+        closeupAnchor.classList.toggle('small-water',!state.placeContext&&['lenggacuo','panyang-lake'].includes(state.place||localPoint?.id));
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
         closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
       }
@@ -2193,6 +2200,7 @@ function renderReferencePreview(){
     if(!root.hasAttribute('data-atlas-loading')) return;
     for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
+    delete window.atlasOpeningState;
   }
   let mapStartupMeasured=false;
   function markMapStartup(){
@@ -2288,4 +2296,17 @@ function renderReferencePreview(){
   /* @include src/sheet.js */
   if(mapView.hidden) finishAtlasStartup();
   queueRender();
-})();
+}
+
+if(window.atlasOpening){
+  window.atlasOpening.then(data=>{
+    delete window.atlasOpening;
+    if(!data) return;
+    document.getElementById('ha-atlas-style').textContent=data.css;
+    delete data.css;
+    startAtlas(data);
+  }).catch(error=>{
+    window.atlasOpeningFailed();
+    console.error(error);
+  });
+}else startAtlas();

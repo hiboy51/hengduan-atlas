@@ -49,16 +49,34 @@
 
 唐克镇原片仅 612 × 612 像素，可留作 2012 年街景记录。亚丁村的拍摄时间未核实。八美镇照片已在无登录会话里核对街名和路牌，未取得转载许可，不随离线包分发。
 
+## 第二批 · 鲜水河两座县城与梭磨河谷
+
+首轮暂缓的 10 个候选中，本批接入 3 处。图钉均为街区代表点。每处新增同一次过境的 25 米中景和 10 米核心图，原图和分类记录见[影像复核表](../data/imagery/scene-review.json)。三地六幅的场景分类中，云、云影、缺测和坏像元均为零。炉霍图幅有两个像元的部分可见光波段为零，保留了原值。
+
+| 地点与定位 | 经纬度 · WGS84 | 取景与后续去向 | 采集日期 |
+| --- | --- | --- | --- |
+| [道孚县城](https://www.openstreetmap.org/node/6416739698) | 101.1235983, 30.9790912 | 从[八美方向](https://www.luhuo.gov.cn/lylx/article/451133)到道孚，先认[城南河弯](https://www.openstreetmap.org/way/49249794)，再看北岸街巷向山沟延伸。[鲜水河道孚县鲜水镇与龟陇段报告第 84 页](https://files.gzz.gov.cn/upload/file/1/zhengwen/2f95209ef13c495a91ffb5a9a3a4ecbd.pdf#page=84)给出炉霍至道孚的水系关系。 | [2026-09-28](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPQ_20260928_0_L2A) |
+| [炉霍县城](https://www.openstreetmap.org/node/6416739697) | 100.6747598, 31.3995412 | 沿[达曲](https://www.openstreetmap.org/way/151572921)向东，和南下的[泥曲](https://www.openstreetmap.org/way/151572934)汇合后称[鲜水河](https://www.openstreetmap.org/way/45847770)。交汇点约为东经 100.68685°、北纬 31.40371°，在县城图钉东北。[四川日报](https://sc.people.com.cn/n2/2024/0929/c411269-40994151.html)与[县内线路](https://www.luhuo.gov.cn/lylx/article/451133)说明两河关系与中转用途，沿川藏北线可到甘孜县城看雅砻江滩地。 | [2025-05-11](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_1_L2A) |
+| [马尔康城区](https://www.openstreetmap.org/node/5199491967) | 102.2176981, 31.904321 | 在[梭磨河](https://www.maerkang.gov.cn/maerkang/c100053/202108/579afc6350144560b39264d0ae4eee12.shtml)找狭窄的两岸街区。核对了[过河点](https://www.openstreetmap.org/way/435684706)与[河道走向](https://www.openstreetmap.org/way/1233521498)，不为小桥命名。[大渡河水系资料第 1 页](https://lssswj.leshan.gov.cn/sswj/hhxx/202402/8f815ff1a34649e09be7c5b28ceb7720/files/73572affeb554f5f957df8a3ac0d4a92.pdf#page=1)支持从大金川甲居段向上游看马尔康，再对照下游丹巴汇流处。 | [2026-05-05](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48STA_20260505_1_L2A) |
+
+### 照片与海拔
+
+- 道孚的[俯瞰照片](https://commons.wikimedia.org/wiki/File:Dawu,_Garz%C3%AA,_Sichuan,_China,_Center,_N_30.979593_E101.119229_-_panoramio.jpg)由 Johannes Geiger 摄于 2011 年 1 月，按 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 分发缩图。原题明确给出城区中心坐标，城南河弯、北岸的多道山脊与影像相合。照片定位在城南较远处，仅作地点照。未用仅标道孚县的乡村民居或室内照。[县概述](https://www.gzdf.gov.cn/daofu/c102747/202106/06123279b4d6438a944ddb145cf14233.shtml)的 3,007 米和[县情资料](https://www.gzdf.gov.cn/dqgk/article/450622)的 2,960 米未标明同一取样点。图中采用 30 米地形网格所给的图钉处约 2,970 米。
+- 炉霍的[红屋顶与山坡](https://sj.scpo.cn/detail/123936)在未登录浏览器核到轩视界单图 123936。原帖标注炉霍县城，按 RM 管理，未见公开的个人署名和拍摄日。只保留出处文字链接，未作本地图像。镇区采用[炉霍县政府标注的新都镇约 3,250 米](https://www.luhuo.gov.cn/gsgg/article/451117)，另有[全州规划第 18 页](https://files.gzz.gov.cn/upload/file/zhengwen/e947cbda9e66438494723322629420b0.pdf#page=18)相印证。图钉处的网格值约 3,170 米，两者取样口径不同。
+- 马尔康的[城区照片](https://commons.wikimedia.org/wiki/File:Maerkang_City.jpg)由 Philippe Semanaz 摄于 2006 年 10 月，按 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) 分发缩图。临河楼房与山脚的相对位置可辨，不据旧照认定今天的单座桥梁。另查的干木鸟村、昌列寺远景均未采用。图钉处 30 米地形网格海拔约 2,620 米。
+- 三地均未指定摄影机位或承诺即时补给。八美原来前往塔公草原的入口移到墨石公园，便于比较草地上石林、草丘的轮廓。八美直接保留墨石公园和道孚县城两个方向。相隔数十公里的镇区不做同画面聚落。
+
+### 第二批路径核验
+
+本地按需版和离线单文件分别用 360 × 760 触屏模拟（页面根字号 150%）和 1378 × 900 桌面检查。选「聚居地」，用“鲜水镇”的拼音进入道孚，沿炉霍、甘孜县城到雅江，再读垭口专题，点回剪子弯山看盘山公路。返回正文的滚动位置分别恢复至 1,099 和 536 像素，重新打开「探索」保留原分类与拼音，逐级返回恢复炉霍与道孚镜头。另从马尔康城区深链进入丹巴。检查了三地来源、地标图幅、图钉、海拔口径、照片署名和外链。未在 OPPO 真机验证。未把首屏加载时间与这里的浏览器操作测试混算。
+
 ## 暂缓增加的地点
 
 这些坐标供复核选点。下轮先确认聚居地、景区与现有图钉的关系，再补充相匹配的照片和实际可观察的景物。
 
 | 地点 | 经度，纬度 | 暂缓理由 | 初查依据 |
 | --- | --- | --- | --- |
-| [道孚县城](https://www.openstreetmap.org/node/6416739698) | 101.1235983, 30.9790912 | 需核实民居集中区和对应地点照，县城图钉无法定位单栋民居。 | [道孚民居](https://www.gzdf.gov.cn/dfmj/article/270167) |
-| [炉霍县城](https://www.openstreetmap.org/node/6416739697) | 100.6747598, 31.3995412 | 可串起川藏北线，待补能辨认河谷、街区的照片和本地观察点。 | [炉霍交通线](https://www.luhuo.gov.cn/lylx/article/451133) |
 | [色达县城](https://www.openstreetmap.org/node/1644082638) | 100.3343515, 32.2700548 | 县城和东南的喇荣沟位置不同。旧佛学院照片不能挪作县城图。 | [色达县城规划](https://www.gzzsdxrmzf.gov.cn/kjgh/article/283338) |
-| [马尔康城区](https://www.openstreetmap.org/node/5199491967) | 102.2176981, 31.904321 | 梭磨河谷适合比较两岸的街区与桥梁，待核具体过河点和照片。 | [梭磨河](https://www.maerkang.gov.cn/maerkang/c100053/202108/579afc6350144560b39264d0ae4eee12.shtml) |
 | [德格县城](https://www.openstreetmap.org/node/4459939890) | 98.5806748, 31.8089043 | 老城和德格印经院距离较近，先考察从印经院看老城的方式。 | [德格国土空间规划](https://www.dege.gov.cn/kjgh/article/605737) |
 | [泸定县城](https://www.openstreetmap.org/node/7099954571) | 102.2314418, 29.9145514 | 与泸定桥位置接近，优先在桥的说明里补充城镇关系。 | [泸定县沿革](https://www.luding.gov.cn/lsyg/article/682783) |
 | [漳扎村](https://www.openstreetmap.org/node/11286336967) | 103.8516033, 33.3011479 | 目前核到的是漳扎村。镇区、沟口与村落应分别定位。 | [漳扎镇概况](https://www.jzg.gov.cn/jzgrmzf/c100131/202104/2ae1f08460744ea79f145b482ea8f5c0.shtml) |

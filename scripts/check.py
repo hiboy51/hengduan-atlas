@@ -2,6 +2,7 @@
 
 import argparse
 from base64 import b64decode
+import gzip
 import hashlib
 import json
 from urllib.parse import urlsplit
@@ -11,7 +12,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build import ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, expand
+from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, expand
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -333,23 +334,69 @@ def check_page(page, runtime=None):
         print("Skipped JavaScript syntax validation because Node.js is unavailable.")
 
 
+def check_overview(index, page):
+    # Verify the smaller first transfer against the uncompressed fallback and
+    # the original atlas, independently of the JS unpacker.
+    manifest = json.loads(re.search(r"const pack=(\{[^;]+\});", page)[1])
+    def load(key):
+        path, expected = manifest[key]
+        match = re.fullmatch(r"tiles/overview(?:-raw)?-([a-f0-9]{12})\.bin", path)
+        assert match
+        data = (index.parent / path).read_bytes()
+        assert len(data) == expected and hashlib.sha256(data).hexdigest().startswith(match[1])
+        return data
+    raw, packed = load('raw'), load('gzip')
+    assert gzip.decompress(packed) == raw
+    offset = 4 + int.from_bytes(raw[:4], 'little')
+    info = json.loads(raw[4:offset])
+    assert info['css'] == expand(ENTRY).split('<style>', 1)[1].split('</style>', 1)[0]
+    layers = {}
+    for key, length, n in info['planes']:
+        restored = bytearray(length)
+        for i in range(n):
+            restored[i::n] = raw[offset:offset + length//n]
+            offset += length//n
+        layers[key] = restored
+    assert offset == len(raw)
+    if 'crop' in info:
+        start, stride, width, rows = info['crop']
+        layers['region'] = b''.join(layers['context'][i:i+width] for i in range(start, start+rows*stride, stride))
+    for key, source, route in [('context', 'context', ['height']), ('ridge', 'ridge-colors', ['height']),
+                                ('region', 'elevation', ['regional', 'height']), ('light', 'relief-light', ['regional'])]:
+        value = read_literal(f'data/terrain/{source}.js')
+        for name in route:
+            value = value[name]
+        assert layers[key] == b64decode(value), f'Changed {key} pixels'
+    for key, source in [('principalRiverPaths', 'principal-rivers'), ('waterSource', 'three-rivers'),
+                        ('localWater', 'local-water'), ('rangeWater', 'range-water')]:
+        assert info[key] == read_literal(f'data/vectors/{source}.js'), f'Changed {key}'
+    return len(packed), len(raw)
+
+
 def check_streaming_build(index):
     page = index.read_text(encoding="utf-8")
-    assert index.stat().st_size <= 200 * 1024, "The initial HTML shell exceeds 200 KiB."
+    assert index.stat().st_size <= 80 * 1024, "The initial HTML shell exceeds 80 KiB."
     assert 'class="atlas-startup-image"' in page, "Missing inline startup map preview."
     entry = re.search(r'<script defer src="(tiles/atlas-([0-9a-f]{12})\.js)"></script>', page)
     assert entry, "Missing hashed, relative runtime URL."
     runtime = (index.parent / entry[1]).read_bytes()
     assert hashlib.sha256(runtime).hexdigest().startswith(entry[2]), "Runtime digest mismatch."
-    assert runtime and len(runtime) + index.stat().st_size <= 5 * 1024 * 1024, "Overview startup exceeds 5 MiB."
+    packed, legacy = check_overview(index, page)
+    common = len(runtime) + index.stat().st_size
+    assert runtime and common + packed <= 2700 * 1024, "Compressed overview exceeds 2700 KiB."
+    assert common + legacy <= 4 * 1024 * 1024, "Fallback overview exceeds 4 MiB."
+    print(f'Overview verified against source. First transfer {common+packed:,} bytes, fallback {common+legacy:,} bytes.')
     check_page(page, runtime.decode("utf-8"))
     page += runtime.decode("utf-8")
     bundles = set(re.findall(r'"bundle"\s*:\s*"([^"]+)"', page))
     assert bundles, "The web build must reference on-demand tiles."
+    sizes = dict(re.findall(r'"bundle":"([^"]+)","bytes":(\d+)', page))
+    assert set(sizes) == bundles, 'Missing byte counts for map progress.'
     for bundle in sorted(bundles):
         name = re.fullmatch(r"tiles/([a-z0-9-]+)-([0-9a-f]{12})\.json", bundle)
         assert name, f"Invalid or non-relative tile path: {bundle}"
         payload = (index.parent / bundle).read_bytes()
+        assert len(payload) == int(sizes[bundle]), bundle
         assert hashlib.sha256(payload).hexdigest().startswith(name[2]), f"Tile digest mismatch: {bundle}"
         layers = json.loads(payload)
         if name[1].startswith(("core-", "close-")):
@@ -362,7 +409,13 @@ def check_streaming_build(index):
         assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
     photo_paths = set(re.findall(r'"src":"(tiles/photo-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
     assert len(photo_paths) == len(json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8")))
-    for name in photo_paths:
+    plates = set(re.findall(r'"src":"(tiles/plate-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
+    originals = read_literal("data/imagery/photographs.js")
+    assert len(plates) == len(originals)
+    for key, original in originals.items():
+        plate, = [path for path in plates if path.startswith(f"tiles/plate-{key}-")]
+        assert (index.parent / plate).read_bytes() == b64decode(original["src"].split(",")[1])
+    for name in photo_paths | plates:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")
@@ -373,7 +426,7 @@ if __name__ == "__main__":
     parser.add_argument("--web", type=Path, help="Also validate the generated web entry page and its referenced tiles.")
     args = parser.parse_args()
     check_data()
-    check_page(expand(ENTRY))
+    check_page(include_preview(expand(ENTRY)))
     print("Offline HTML build validated.")
     if args.web:
         check_streaming_build(args.web)

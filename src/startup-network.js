@@ -1,22 +1,90 @@
 (() => {
-  addEventListener('error', event => {
-    if (!(event.target instanceof HTMLScriptElement) || !event.target.defer ||
-        !/\/tiles\/atlas-[0-9a-f]{12}\.js$/.test(new URL(event.target.src).pathname)) return;
-    const status = document.querySelector('.atlas-loading-status');
-    if (status) status.textContent = '互动地图未能加载，请刷新页面重试。';
-  }, true);
-  const closeupLinks = ATLAS_CLOSEUP_LINKS;
-  const groupLinks = ATLAS_GROUP_LINKS;
-  const route = new URLSearchParams(location.hash.slice(1));
-  const place = route.get('place');
-  const group = route.get('group');
-  if (route.has('topic')) return;
-  const layers = ATLAS_LAYER_URLS;
-  const index = Object.hasOwn(groupLinks,group) ? groupLinks[group] :
-    (Object.hasOwn(closeupLinks,place) ? closeupLinks[place] : null);
-  if (index === null) return;
-  const bundle = layers[index];
-  // Share the in-flight response with the atlas, including when HTTP caching is disabled.
-  const response = fetch(bundle).then(result => result.ok ? result.json() : null).catch(() => null);
-  window.atlasInitialLayer = { bundle, response };
+  const pack=ATLAS_OVERVIEW_PACK;
+  const zipped=typeof DecompressionStream==='function';
+  const [url,total]=zipped?pack.gzip:pack.raw;
+  const state=window.atlasOpeningState={};
+  window.atlasOpeningFailed=()=>{
+    state.failed=true;
+    state.paint?.();
+  };
+  addEventListener('error',event=>{
+    if(event.target instanceof HTMLScriptElement&&event.target.defer&&
+       /\/tiles\/atlas-[0-9a-f]{12}\.js$/.test(new URL(event.target.src).pathname)){
+      window.atlasOpeningFailed();
+    }
+  },true);
+
+  // Count the decoded HTTP response body. The build knows its exact size even
+  // when a host applies transfer compression or omits Content-Length.
+  async function download(path,report){
+    const backdrop=/^tiles\/(regional|overview-context)-/.test(path);
+    const response=await fetch(path,{priority:backdrop?'low':'auto'});
+    if(!response.ok) throw new Error('Map data '+response.status);
+    if(!response.body||typeof TransformStream!=='function') return response;
+    let loaded=0;
+    return new Response(response.body.pipeThrough(new TransformStream({
+      transform(chunk,controller){
+        loaded+=chunk.byteLength;
+        report(loaded);
+        controller.enqueue(chunk);
+      }
+    })));
+  }
+  window.atlasDownloadTile=(path,report)=>download(path,report).then(response=>response.json());
+
+  async function readOverview(){
+    const response=await download(url,loaded=>{
+      const percent=Math.min(99,Math.floor(100*loaded/total));
+      if(state.percent!==percent){
+        state.percent=percent;
+        state.paint?.();
+      }
+    });
+    const bytes=await (zipped?new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response).arrayBuffer();
+    if(bytes.byteLength!==pack.raw[1]) throw new Error('Incomplete overview');
+    const size=new DataView(bytes).getUint32(0,true);
+    const data=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,size)));
+    let offset=4+size;
+    for(const [key,length,channels] of data.planes){
+      const source=new Uint8Array(bytes,offset,length);
+      const result=new Uint8Array(length);
+      for(let i=0,j=0;i<channels;i++){
+        for(let k=i;k<length;k+=channels) result[k]=source[j++];
+      }
+      data[key]=result;
+      offset+=length;
+    }
+    if(offset!==bytes.byteLength) throw new Error('Invalid overview');
+    if(data.crop){
+      const [start,stride,width,rows]=data.crop;
+      data.region=new Uint8Array(width*rows);
+      for(let i=0,at=start;i<rows;i++,at+=stride){
+        data.region.set(data.context.subarray(at,at+width),i*width);
+      }
+    }
+    state.ready=true;
+    state.paint?.();
+    return data;
+  }
+  // Start alongside the deferred script. Never wait for a landmark to display
+  // the interactive map, and never execute downloaded data as code.
+  window.atlasOpening=readOverview().catch(error=>{
+    window.atlasOpeningFailed();
+    console.error(error);
+    return null;
+  });
+  const closeupLinks=ATLAS_CLOSEUP_LINKS;
+  const groupLinks=ATLAS_GROUP_LINKS;
+  const route=new URLSearchParams(location.hash.slice(1));
+  if(route.has('topic')) return;
+  const place=route.get('place'),group=route.get('group');
+  const layers=ATLAS_LAYER_URLS;
+  const index=Object.hasOwn(groupLinks,group)?groupLinks[group]:
+    (Object.hasOwn(closeupLinks,place)?closeupLinks[place]:null);
+  if(index===null) return;
+  const early=window.atlasInitialLayer={bundle:layers[index],loaded:0};
+  early.response=window.atlasDownloadTile(early.bundle,bytes=>{
+    early.loaded=bytes;
+    early.report?.(bytes);
+  }).catch(()=>null);
 })();

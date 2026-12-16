@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from overview_pack import overview_pack, story_photographs
+
 PROJECT = Path(__file__).resolve().parents[1]
 ENTRY = PROJECT / "src/index.html"
 OUTPUT = PROJECT / "dist/index.html"
@@ -64,7 +66,7 @@ EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.
 
 
 def streaming_assets(destination):
-    """Keep overview rasters inline and package local layers for on-demand delivery."""
+    """Separate the regional overview from layers needed only after navigation."""
     specifications = (
         ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js", "travel-group-elevation.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "height"),
         ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js", "travel-group-satellite.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "image"),
@@ -87,7 +89,7 @@ def streaming_assets(destination):
 
     assets = destination / "tiles"
     assets.mkdir(parents=True, exist_ok=True)
-    locations = {}
+    locations, sizes = {}, {}
     for name, fields in bundles.items():
         if name in {"overview-context", "regional"}:
             required = {"image"}
@@ -102,6 +104,7 @@ def streaming_assets(destination):
         filename = f"{name}-{version}.json"
         (assets / filename).write_bytes(payload)
         locations[name] = "tiles/" + filename
+        sizes[name] = len(payload)
 
     overrides = {
         light_file: light_declaration + "=" + json.dumps(light, separators=(",", ":")) + ";\n"
@@ -111,8 +114,18 @@ def streaming_assets(destination):
             photo_basemap = name in {"overview-context", "regional"}
             if name in locations and (path.parent.name == "imagery") == photo_basemap:
                 entry["bundle"] = locations[name]
+                entry["bytes"] = sizes[name]
         overrides[path] = declaration + "=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";\n"
     return overrides, locations
+
+
+def include_preview(page):
+    marker = "<!-- @web-atlas-preview -->"
+    if marker not in page:
+        raise ValueError("Cannot locate the atlas startup preview")
+    encoded = b64encode((PROJECT / "src/preview-overview.webp").read_bytes()).decode("ascii")
+    return page.replace(marker, '<img class="atlas-startup-image" alt="横断山脉地形总览预览" '
+                        f'width="440" height="440" src="data:image/webp;base64,{encoded}">')
 
 
 def streaming_page(destination):
@@ -120,6 +133,13 @@ def streaming_page(destination):
     overrides[PHOTO_SCRIPT] = landmark_photo_runtime(destination)
     vendor = PROJECT / "vendor/three-runtime.js"
     app = PROJECT / "src/atlas.js"
+    page = expand(ENTRY, overrides={vendor: "__ATLAS_WEB_VENDOR__", app: "__ATLAS_WEB_APP__"})
+    # The first style is the interactive atlas. The cover styles stay inline.
+    before, css = page.split("<style>", 1)
+    css, after = css.split("</style>", 1)
+    page = before + '<style id="ha-atlas-style"></style>' + after
+    pack = overview_pack(destination, overrides, css)
+    overrides[PROJECT / "data/imagery/photographs.js"] = story_photographs(destination)
     executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
     digest = hashlib.sha256(executable).hexdigest()[:12]
     filename = f"atlas-{digest}.js"
@@ -140,14 +160,11 @@ def streaming_page(destination):
     def links(routes):
         return json.dumps({key: indices[url] for key, url in routes.items()}, separators=(",", ":"))
     startup = ((PROJECT / "src/startup-network.js").read_text()
+               .replace("ATLAS_OVERVIEW_PACK", json.dumps(pack, separators=(",", ":")))
                .replace("ATLAS_LAYER_URLS", json.dumps(urls, separators=(",", ":")))
                .replace("ATLAS_CLOSEUP_LINKS", links(targets))
                .replace("ATLAS_GROUP_LINKS", links(group_tiles)))
     startup = "<script>" + startup + "</script>"
-    # This first request is independent of the parser and starts only on valid close-up links.
-    overrides[vendor] = "__ATLAS_WEB_VENDOR__"
-    overrides[app] = "__ATLAS_WEB_APP__"
-    page = expand(ENTRY, overrides=overrides)
     pair = r"<script>__ATLAS_WEB_VENDOR__</script>\s*<script>__ATLAS_WEB_APP__</script>"
     page, substitutions = re.subn(pair, f'<script defer src="tiles/{filename}"></script>', page)
     if substitutions != 1:
@@ -155,14 +172,7 @@ def streaming_page(destination):
     # The HTML shell and interactive runtime start downloading in parallel.
     preload = f'<link rel="preload" as="script" href="tiles/{filename}">'
     page = page.replace("</title></head>", "</title>" + preload + startup + "</head>", 1)
-    preview = PROJECT / "src/preview-overview.webp"
-    marker = "<!-- @web-atlas-preview -->"
-    if marker not in page:
-        raise ValueError("Cannot locate the atlas startup preview")
-    encoded = b64encode(preview.read_bytes()).decode("ascii")
-    page = page.replace(marker, '<img class="atlas-startup-image" alt="横断山脉地形总览预览" '
-                        f'width="440" height="440" src="data:image/webp;base64,{encoded}">')
-    return page
+    return include_preview(page)
 
 
 def main():
@@ -172,7 +182,7 @@ def main():
     args = parser.parse_args()
     output = args.output or (PROJECT / "dist/web/index.html" if args.streaming else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
-    result = streaming_page(output.parent) if args.streaming else expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()})
+    result = streaming_page(output.parent) if args.streaming else include_preview(expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()}))
     output.write_bytes(result.encode("utf-8"))
     # Keep the art review separate. The production atlas never requests these files.
     if args.streaming:

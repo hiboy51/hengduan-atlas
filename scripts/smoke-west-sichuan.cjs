@@ -11,7 +11,7 @@ const destinations={
   'huanglong-pools':'huanglong-five-color','tagong-basin':'muya-stupa',
   'danba-valley':'danba','songpan-valley':'chuanzhusi','muge-lakes':'qisehai',bipeng:'panyang-lake'
 };
-const allNew='danba siguniang-town garze-town tangke bamei kangding yajiang daocheng songpan chuanzhusi shangrila-town yading-village tagong-monastery muya-stupa honghaizi qisehai huanglong-five-color zhengyan-pools huanglong-temple longzhucuo lenggacuo yala-youcuo hulu-hai cuopu-lake longwang-hai panyang-lake arrow-bamboo dagu-tear-lake'.split(' ');
+const allNew='daofu luhuo barkam danba siguniang-town garze-town tangke bamei kangding yajiang daocheng songpan chuanzhusi shangrila-town yading-village tagong-monastery muya-stupa honghaizi qisehai huanglong-five-color zhengyan-pools huanglong-temple longzhucuo lenggacuo yala-youcuo hulu-hai cuopu-lake longwang-hai panyang-lake arrow-bamboo dagu-tear-lake'.split(' ');
 
 async function check(browser,width){
   const mobile=width<760;
@@ -54,6 +54,14 @@ async function check(browser,width){
       await activate('.group-return');
       await overview();
       assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),original,group+' camera');
+    }
+    for(const [origin,target] of [['bamei','daofu'],['jiaju','barkam']]){
+      await page.evaluate(id=>{location.hash='place='+id},origin);
+      await settled(origin);
+      if(mobile)await activate('button[data-mobile-view=reading]');
+      await activate('#ha-place-facts [data-trip-target="'+target+'"]');
+      await settled(target);
+      if(mobile)await activate('button[data-mobile-view=map]');
     }
     if(process.env.ATLAS_CHECK_ALL_WEST){
       for(const id of allNew){

@@ -16,13 +16,13 @@ def release(root):
     runtime, = re.findall(rb'<script defer src="(tiles/atlas-[a-f0-9]{12}\.js)"', entry)
     runtime = runtime.decode()
     assets = {name.decode() for name in re.findall(
-        rb'"(tiles/[a-z0-9-]+-[a-f0-9]{12}\.(?:json|webp))"', (root / runtime).read_bytes())}
+        rb'"(tiles/[a-z0-9-]+-[a-f0-9]{12}\.(?:json|webp|bin))"', entry + (root / runtime).read_bytes())}
     names = {'index.html', runtime, *assets}
     digests = {name: sha256((root / name).read_bytes()).hexdigest() for name in sorted(names)}
     for name in names - {'index.html'}:
         if not digests[name].startswith(Path(name).stem.rsplit('-', 1)[1]):
             raise ValueError(f'Hash mismatch in local build: {name}')
-    sample = ['index.html', runtime]
+    sample = ['index.html', runtime, *sorted(n for n in assets if n.endswith('.bin'))]
     for prefix in ['core-yala', 'close-jiuzhai', 'photo-five-flower-lake']:
         path, = [name for name in assets if re.fullmatch(f'tiles/{prefix}-[a-f0-9]{{12}}[.](json|webp)', name)]
         sample.append(path)

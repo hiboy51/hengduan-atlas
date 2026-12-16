@@ -38,6 +38,7 @@ for(const {name,terms} of exploreEntries){
 
 for(const [query,target] of [
   ['五花海','five-flower-lake'],['Wǔ Huā Hǎi','five-flower-lake'],['WHH','five-flower-lake'],
+  ['daofu','daofu'],['xianshuizhen','daofu'],['luhuo','luhuo'],['niqu','luhuo'],['maerkang','barkam'],['suomohe','barkam'],
   ['GGS','gongga'],['muya gongga','gongga'],['chang hai','long-lake'],
   ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda'],
   ['jiaotongshuniu','chuanzhusi'],['lenggacuo','lenggacuo'],['日瓦','shangrila-town'],['松州古城','songpan'],

@@ -12,5 +12,6 @@ const publishedLandmarkElevations={
   "napa":{"metres":3266,"label":"湿地海拔","source":"上海市杨浦区政府·迪庆文旅报道","url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20260907/512889.html","approximate":true},
   "tiger":{"metres":1800,"label":"该处江面海拔","source":"迪庆州人民政府·上虎跳金沙江面","url":"https://www.diqing.gov.cn/xwzx/xsqkx/202105/20210503_66176.html","approximate":true},
   "zheduo-pass":{"metres":4298,"label":"垭口海拔","source":"四川日报·折多山实地报道","url":"https://ganzi.scol.com.cn/xsztc/202610/83351028.html","approximate":true},
-  "jiajin-pass":{"metres":4114,"label":"垭口海拔","source":"国防部网站·夹金山实地报道","url":"https://www.mod.gov.cn/gfbw/gfjy_index/16487940.html","approximate":true}
+  "jiajin-pass":{"metres":4114,"label":"垭口海拔","source":"国防部网站·夹金山实地报道","url":"https://www.mod.gov.cn/gfbw/gfjy_index/16487940.html","approximate":true},
+  "luhuo":{"metres":3250,"label":"新都镇海拔","source":"炉霍县人民政府","url":"https://www.luhuo.gov.cn/gsgg/article/451117","approximate":true}
 };

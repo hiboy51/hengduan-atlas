@@ -101,6 +101,11 @@ async function check(browser,width){
     assert.equal(await page.locator('#atlas-explore [data-kind=lake]').getAttribute('aria-pressed'),'true');
     await click('#atlas-explore [data-dismiss]');
     assert.ok(await canvas.evaluate(c=>document.querySelector('#ha-scene>canvas')===c));
+    for(const [id,zoom,angle] of [['lenggacuo',910,59],['panyang-lake',840,58]]){
+      await route('#place='+id);
+      await checkView(id,zoom,angle);
+      assert.ok(await page.locator('.closeup-anchor').evaluate(node=>node.offsetWidth<=7));
+    }
     assert.deepEqual(errors,[]);
     console.log(width+'px: group focus, Shuzheng, Yading, Tiger, Zechawa, article return and search passed');
   }finally{await page.close()}

@@ -109,6 +109,13 @@ const terrainFragment=`
       // In the overlap, match the coarse colour of both co-registered views.
       // Low-pass correction is gradually removed before the full-detail centre.
       vec3 low=opticalLowPass(imagery,uv,bounds,clamp(feather*.13,.24,2.8));
+      // Fully covered pixels depend only on this image. Avoid tiny differences
+      // in mix/pow rounding when hidden backdrop samples have been skipped.
+      if(weight==1.0&&amount==1.0){
+        coarse=low;
+        coverage=1.0;
+        return detail;
+      }
       float correction=(1.0-smoothstep(.43,.98,weight))*.84*coverage;
       float difference=abs(luma(low)-luma(coarse));
       vec3 adjusted=detail+clamp(coarse-low,vec3(-.53),vec3(.53))*correction;

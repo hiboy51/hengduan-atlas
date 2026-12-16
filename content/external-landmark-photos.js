@@ -43,5 +43,6 @@ const landmarkExternalPhotos={
   "honghaizi":[{"role":"place","title":"红海子岸边的草地、弯道和远处的雪山","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/479162"}],
   "qisehai":[{"role":"place","title":"从题有七色海的岸边望向湖面（2017 年 2 月）","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/400845"}],
   "lenggacuo":[{"role":"place","title":"冷嘎措湖面的贡嘎雪峰倒影（与观景点同图）","source":"田相和 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105344742968.jpg"}],
-  "dagu-tear-lake":[{"role":"place","title":"俯看泪湖与岸边的栈道（2025 年图集第 1 图）","source":"胥辉 · 澎湃新闻","url":"https://imgpai.thepaper.cn/newpai/image/1754990498067_zb41Qh_1754990785935.jpg?x-oss-process=image/resize,w_1024"}]
+  "dagu-tear-lake":[{"role":"place","title":"俯看泪湖与岸边的栈道（2025 年图集第 1 图）","source":"胥辉 · 澎湃新闻","url":"https://imgpai.thepaper.cn/newpai/image/1754990498067_zb41Qh_1754990785935.jpg?x-oss-process=image/resize,w_1024"}],
+  "luhuo":[{"role":"place","title":"炉霍县城，红屋顶从谷底排到山坡上","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/123936"}]
 };

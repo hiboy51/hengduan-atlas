@@ -46,4 +46,5 @@ const atlasPinyin={
   章:'zhang',竹:'zhu',箭:'jian',红:'hong',羊:'yang',艳:'yan',芦:'lu',葫:'hu',进:'jin',阿:'a',
   入:'ru',商:'shang',宿:'su',枢:'shu',纽:'niu',给:'ji',补:'bu',贸:'mao',食:'shi',
   两:'liang',望:'wang',片:'pian',
+  梭:'suo',泥:'ni',霍:'huo',鲜:'xian',
 };

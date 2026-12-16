@@ -12,6 +12,7 @@
 /* @include src/styles/sound.css */
 /* @include src/styles/cartography.css */
 </style>
+<style>/* @include src/styles/cover.css */</style>
 <header class="head">
   <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span>
     <button type="button" id="ha-sound-toggle" aria-label="声音设置" aria-haspopup="dialog" aria-controls="ha-sound" title="声音设置" inert>
@@ -30,9 +31,23 @@
 <div class="map-fullscreen-rescue"></div>
 <main id="ha-map-view" data-mobile-view="map">
 <div class="atlas-startup">
-  <!-- @web-atlas-preview -->
-  <p class="atlas-loading-status" role="status">正在准备地图…</p>
-  <noscript><style>#hengduan-atlas .atlas-loading-status{display:none}</style><p>此地图需要启用 JavaScript。</p></noscript>
+  <div class="atlas-frontispiece">
+    <!-- @web-atlas-preview -->
+    <!-- 怒江、澜沧江、金沙江。按 preview-build.py 的图幅简化自 principal-rivers.js。 -->
+    <svg viewBox="0 0 440 440" aria-hidden="true" fill="none">
+      <path stroke="#ffdb9f" stroke-opacity=".9" stroke-width=".9" stroke-linejoin="round" d="M63 177l5 0 0 4 1 4 6 2 3 0 3 3 3 0 5 4 4 1 4 6 1 4 2 2 2 4-1 4 6 7 1 4 5 1 9 6 2 7 6 9 1 5 4 5 3 2 4 3 1 10 3 2 2 18 4 2 5 7 0 0-1 1 1 3 0 5 7 10-1 6 3 10 0 4 1 37 0 4-2 2 1 9-1 3-1 9 3 22-1 8-1 2 0 10 1 4M-8 140l11-1 8 4 4 7 4 2 4-1 4 0 2-2 1 0 2 1 20 6 5 15 4 7 2-1M79 100l2 3 1 7 3 4 1 5 5 5-1 2 1 6-2 3 2 4-1 6 1 2 4 1 4 4-1 4 1 7 8 7 4 9 3 1 10 9 3 4 0 3 6 13 3 0 6 9 0 4 4 7 0 3 2 1 7 9-2 7 2 4 2 12 8 15 0 9 3 6-1 5 6 8 1 5 0 2-2 2 1 5-1 1 4 11 0 5 2 2 1 3-1 6 2 7-2 6 1 2-1 6-2 3 2 3-1 21 2 9 4 8 1 5 4 3-1 4 0 3-1 1-1-1 0 3 9 12 2 0 5 3M-8 44l3 1 1 6 13 4 8 1 2 2 2 4 7 3 7 6 10-1 3 3 3 1 5 4 0 2 5 10 5 2 4 0 2 4 3 1 0 3 4 0M151 114l2 5 13 12-5 6-4-4-2 0-1 7 4 3 5 6-1 6 8 8-3 3 2 9 1 1 1 16 2 5 1 7-2 5-1 8 2 5 1 12 2 5 1 13-1 6 1 9 2 4 0 7 5 7 0 2 5 4 1 3M190 295l-1 3 3 9-1 6 2 4 2 1 2 7 4 7 0 3 7 6 6 9 1 7 4-4 1-5-1-6 9-9-3-8 5-8 0-8 6 0 2 8-1 9 4 3-1 3 1 6-2 4-3 0 3 3-2 5 1 4-1 6-3 2 3 19-2 5 2 4 4 0 3 1 8 1 2-1 3 2 4-5 6-4 14-2 2-4-1 0 0-3 3-3 5-1 2 2 2-1 4-1 6 10-2 9 1 1-3 4-1 7 2 1 6-1 3 0 3-6 5-6 4-1 3-3 7-4 3 2-1 4 3 2 9-7 4 1 1-1 0-6 2-1 1-3-3-13-4-5-1-6 2-5-1-8 3-6 1 2 6-2 5-8 3-1-1-2 8-6 2-5 1-5 2-2-2 1-1-3-2-1 0-4 4-3 1-3 4-1 3 3 7-6-4-10 3-7"/>
+      <path stroke="#ffedc95e" stroke-width=".48" stroke-dasharray="2 3" d="M216.6 0V440M0 199.5H440"/>
+    </svg>
+    <small>30° N</small>
+  </div>
+  <div class="atlas-title"><span>山河探索图集</span><strong>穿行横断</strong></div>
+  <div class="atlas-load">
+    <progress class="atlas-loading-progress" max="100" aria-label="地图载入进度"></progress>
+    <span class="atlas-loading-percent" aria-hidden="true"></span>
+    <p class="atlas-loading-status" role="status">正在展开地图</p>
+    <button type="button" class="atlas-loading-retry" hidden>重新加载</button>
+    <noscript><style>#hengduan-atlas .atlas-load :is(progress,p){display:none}</style>此地图需要启用 JavaScript。</noscript>
+  </div>
 </div>
 <script>/* @include-line src/preview-startup.js */</script>
 <div class="atlas" inert>
@@ -74,6 +89,11 @@
     <div class="map-heading">
       <p class="map-intro"><span>三条大江在横断山脉并肩南下，<br>为何最终流向三片海？</span><span class="range-caption"></span></p>
       <div class="map-brand">
+        <small id="ha-layer-load" hidden>
+          <b role="status"></b><span aria-hidden="true"></span>
+          <progress max="100" aria-label="图层载入进度"></progress>
+          <button type="button" hidden>重试</button>
+        </small>
         <small id="ha-map-kind">模拟地形</small><span id="ha-image-scale"></span><div id="ha-grid"></div>
       </div>
     </div>

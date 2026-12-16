@@ -226,3 +226,18 @@
 #hengduan-atlas.folio .panel .paired-photos li+li{border-top:1px solid var(--rule)}
 #hengduan-atlas.folio .panel .paired-photos a{border:0;border-radius:0;background:none;padding:11px 0;gap:4px 10px;color:var(--rust);font-size:.94rem;font-weight:600}
 #hengduan-atlas.folio .panel .paired-photos small{color:#476056;font-weight:400;font-size:.78rem}
+
+/* The map key doubles as the progress meter. Only retry captures a tap. */
+#hengduan-atlas.folio .scene #ha-layer-load:not([hidden]){position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:clamp(12px,.8rem,16px);letter-spacing:.025em;line-height:1.5;color:#fff7de}
+#ha-layer-load:not([hidden])~:is(#ha-map-kind,#ha-image-scale,#ha-grid){display:none!important}
+#ha-layer-load b{font-weight:600}
+#ha-layer-load span{color:#ffda96;font-variant-numeric:tabular-nums}
+#ha-layer-load span:empty{display:none}
+#ha-layer-load progress{appearance:none;position:absolute;bottom:0;left:0;width:100%;height:3px;border:0;background:#ffffff45;color:#ffcf77}
+#ha-layer-load progress::-webkit-progress-bar{background:none}
+#ha-layer-load progress::-webkit-progress-value{background:#ffcf77}
+#ha-layer-load progress::-moz-progress-bar{background:#ffcf77}
+#hengduan-atlas.folio #ha-layer-load button{pointer-events:auto;min-height:44px;min-width:48px;background:#f9e4b8;color:#203632;border:0;border-radius:2px;cursor:pointer;font-size:14px}
+@media(min-width:761px) and (max-width:1000px){
+  #hengduan-atlas.folio .scene:has(.camera-actions) .map-brand:has(#ha-layer-load:not([hidden])){top:74px}
+}
