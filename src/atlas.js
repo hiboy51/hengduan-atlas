@@ -825,10 +825,11 @@ function prepareRangeMarkers(){
     for(const id of rangeOrder){
       rangeLabels.append(makeRangeButton(id,'map'));
     }
-    for(const [name,lon,lat] of overviewRiverLabels){
+    for(const [name,lon,lat,widePoint] of overviewRiverLabels){
       const river=principalRivers.find(([,riverName])=>riverName===name);
       const label=document.createElement(river?'button':'span');
       label.className='range-context map-river overview-river';
+      if(widePoint) wideRiverAnchors.set(label,uv(...widePoint));
       label.textContent=name;
       if(river){
         label.type='button';
@@ -974,7 +975,8 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
-    const coords=uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
+    const wideAnchor=!compactSection.matches&&wideRiverAnchors.get(node);
+    const coords=wideAnchor||uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
     const [x,y]=projected(...coords);
     const secondaryRiver=reduceRiverLabels&&node.dataset.inlandTributary==='true';
     const margin=node.hidden?6:0;
@@ -1860,7 +1862,7 @@ function renderReferencePreview(){
       if(chapter){
         pair[0].setAttribute('stroke-width',selection===id?'5.5':'3.8');
         pair[1].setAttribute('stroke-width',selection===id?'3.35':'2.2');
-        for(const path of pair) path.style.opacity=active?'1':'.32';
+        for(const path of pair) path.style.opacity=active?'1':'.55';
       }
       if(atlas){
         pair[0].setAttribute('stroke-width',selection===id?'6.0':'3.3');

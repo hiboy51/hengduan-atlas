@@ -92,14 +92,16 @@ async function check(browser,width,height){
     await checkAnnotations(page,'.range-labels span.focus-river');
     await page.locator('[data-geography-label=genie-south]').waitFor();
     await back();
-    const river=page.locator('button.overview-river[aria-label="聚焦金沙江"]');
-    await activate(river);
-    await settled(home+'&river=15');
-    // Collision avoidance may hide this label in the closer framing.
-    assert.equal(await river.getAttribute('aria-pressed'),'true');
-    assert.equal(await river.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(163, 61, 28)');
-    await back();
-    assert.equal(await river.getAttribute('aria-pressed'),'false');
+    for(const [riverName,id] of [['怒江','146'],['澜沧江','40'],['金沙江','15']]){
+      const river=page.locator('button.overview-river[aria-label="聚焦'+riverName+'"]');
+      await activate(river);
+      await settled(home+'&river='+id);
+      // Collision avoidance may hide this label in the closer framing.
+      assert.equal(await river.getAttribute('aria-pressed'),'true');
+      assert.equal(await river.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(163, 61, 28)');
+      await back();
+      assert.equal(await river.getAttribute('aria-pressed'),'false');
+    }
     assert.deepEqual(errors,[]);
     console.log(width+'px: paper labels, tap targets, plain annotations and river selection passed');
   }finally{await page.close()}
@@ -107,6 +109,6 @@ async function check(browser,width,height){
 
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  try{for(const size of [[844,390],[320,700],[390,844],[1378,900]])await check(browser,...size)}
+  try{for(const size of [[844,390],[320,700],[390,844],[1280,841],[1378,900]])await check(browser,...size)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
