@@ -691,6 +691,15 @@ function overviewVectorHeight(area,x,z){
   return d*(u+v-1)+b*(1-v)+c*(1-u);
 }
 
+async function loadAtlasShade(){
+  const image=new Image();
+  image.fetchPriority='low';
+  image.decoding='async';
+  image.src=root.dataset.shade;
+  await image.decode();
+  return image;
+}
+
 // An automatic arrival needs a finished destination behind the cover. Normal
 // visits still defer the optional shade until after the first interactive frame.
 function atlasShade(view,options){
@@ -718,11 +727,11 @@ function atlasShade(view,options){
   if(options.model&&!options.warmSatellite&&!view.shadeRequested&&
       (nationalView.preparing()||!root.hasAttribute('data-atlas-loading'))){
     view.shadeRequested=true;
-    const image=new Image();
-    image.fetchPriority='low';
-    image.decoding='async';
-    image.src=scene.dataset.shade;
-    image.decode().then(()=>{
+    const opening=window.atlasNational;
+    const decoded=opening.shade||loadAtlasShade();
+    opening.shade=null;
+    decoded.then(image=>{
+      if(!image)throw Error('Hillshade unavailable');
       const texture=new T.Texture(image);
       texture.flipY=false;
       texture.minFilter=T.LinearMipmapLinearFilter;

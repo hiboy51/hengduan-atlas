@@ -16,7 +16,9 @@ function nationalSurface(image,samples){
   const texture=new T.Texture(image);
   texture.minFilter=T.LinearMipmapLinearFilter;
   texture.needsUpdate=true;
+  const overscan=1.75;
   const uniforms={plate:{value:texture},regionMask:{value:null},maskBounds:{value:null},
+    surroundings:{value:texture},bounds:{value:areaBounds(getOverviewContext())},
     regional:{value:texture},nearProjection:{value:null},nearLift:{value:1},
     visibility:{value:1},lift:{value:1},focus:{value:1}};
   const material=new T.RawShaderMaterial({
@@ -40,8 +42,8 @@ function nationalSurface(image,samples){
       precision highp float;
       in vec2 xy,ground;
       in vec4 arrival;
-      uniform sampler2D plate,regionMask,regional;
-      uniform vec4 maskBounds;
+      uniform sampler2D plate,regionMask,regional,surroundings;
+      uniform vec4 maskBounds,bounds;
       uniform float visibility,focus;
       out vec4 result;
       void main(){
@@ -54,19 +56,27 @@ function nationalSurface(image,samples){
         vec3 zone=mix(land,accent,wash);
         zone=mix(zone,vec3(1.,.87,.52),.86*(1.-smoothstep(.03,.27,abs(wash-.52))));
         vec3 farColor=mix(land,zone,focus);
-        // Reproject the completed regional drawing at its true terrain
-        // coordinates. Fade its edges first as surrounding land enters.
-        vec2 uv=arrival.xy/max(.001,arrival.w)*.5+.5;
-        vec2 d=abs(uv-.5)*2.;
-        // Match the regional paper wash outside the atlas mask, so that
-        // the dissolve follows the valleys instead of the viewport sides.
+        if(visibility>=1.){result=vec4(farColor,1.);return;}
+        // The border belongs to the national plate. Let it recede with
+        // that plate, even outside the extent of the regional terrain.
         float outer=(1.-wash)*(1.-smoothstep(.0,.90,visibility));
-        farColor=mix(farColor,vec3(.626,.666,.616)+.14*land,outer);
-        float rim=length(d*d);
-        float feather=smoothstep(0.,max(.001,1.22*sqrt(visibility)),1.-max(d.x,d.y));
-        float weight=(1.-visibility)*feather*(1.-smoothstep(.37,1.15,rim)*smoothstep(0.,.15,visibility));
-        vec3 local=texture(regional,uv).rgb;
-        result=vec4(mix(farColor,local,weight),1.);
+        vec3 paper=vec3(.626,.666,.616)+.14*mix(vec3(.56,.65,.54),land,smoothstep(.0,.3,visibility));
+        farColor=mix(farColor,paper,outer);
+
+        // Both captures share the same eye. Blend to the country on the
+        // wider footprint, beyond the screen edges of the arriving view.
+        vec2 p=arrival.xy/max(.001,arrival.w);
+        vec4 wide=texture(surroundings,.5+p*(.5/${overscan}));
+        vec2 margin=min(ground-bounds.xy,bounds.zw-ground);
+        float extent=smoothstep(5.,180.,min(margin.x,margin.y));
+        float apron=1.-smoothstep(mix(1.42,.30,smoothstep(0.,.22,visibility)),${overscan}-.05,length(p));
+        vec3 nearby=mix(farColor,wide.rgb,extent*apron*wide.a);
+        // Only the sampling resolution changes across this inner seam.
+        // Restore the native image all the way to its corners on landing.
+        vec2 inside=max(vec2(0.),1.-p*p);
+        float detail=smoothstep(0.,max(.00001,1.22*sqrt(visibility)),inside.x*inside.y);
+        vec3 local=texture(regional,.5+.5*p).rgb;
+        result=vec4(mix(mix(nearby,local,detail),farColor,visibility),1.);
       }`
   });
   const graph=new T.Scene();
@@ -98,11 +108,44 @@ function nationalSurface(image,samples){
   }
   // Keep a GPU-only colour attachment for the short flight. Reproject it
   // onto the 3D relief instead of redrawing the full 616 × 557 mesh per frame.
-  let cached,projection;
+  let cached,surroundings,projection;
   function release(){
     cached?.dispose();
-    cached=projection=null;
-    uniforms.regional.value=texture;
+    surroundings?.dispose();
+    cached=surroundings=projection=null;
+    uniforms.regional.value=uniforms.surroundings.value=texture;
+  }
+  function capture(renderer,w,h){
+    const frame=new T.DataTexture(null,w,h,T.RGBAFormat);
+    frame.source.dataReady=false;
+    frame.minFilter=frame.magFilter=T.LinearFilter;
+    frame.needsUpdate=true;
+    renderer.copyFramebufferToTexture(frame);
+    return frame;
+  }
+  function captureSurroundings(view,width,height){
+    const {renderer,camera:near}=view;
+    const wide=near.clone();
+    for(const i of [0,5,8,9])wide.projectionMatrix.elements[i]/=overscan;
+    const tiles=[...view.terrain.values()].filter(tile=>tile.mesh.visible);
+    const select=camera=>{
+      const planes=terrainClipPlanes(camera,vertical);
+      for(const tile of tiles)selectTerrainBlocks(tile,planes);
+    };
+    // A single low resolution pass on the existing drawing buffer. Never
+    // resize the canvas or trade away pixels in the native destination.
+    const scale=Math.min(.75,768/Math.max(width,height));
+    const w=Math.max(1,Math.floor(width*scale)),h=Math.max(1,Math.floor(height*scale));
+    const ratio=renderer.getPixelRatio();
+    try{
+      select(wide);
+      renderer.setViewport(0,0,w/ratio,h/ratio);
+      renderer.render(view.graph,wide);
+      return capture(renderer,w,h);
+    }finally{
+      renderer.setViewport(0,0,view.size[0],view.size[1]);
+      select(near);
+    }
   }
   function paint(view,t,w,h){
     const {renderer,camera:near}=view;
@@ -111,16 +154,13 @@ function nationalSurface(image,samples){
     if(locked()&&(!projection?.equals(matrix)||cached.image.width!==width||cached.image.height!==height)){
       const ready=mode==='intro'&&!cached;
       release();
-      // Framebuffer-sized allocation with no JS-side pixel buffer or readback.
-      cached=new T.DataTexture(null,width,height,T.RGBAFormat);
-      cached.source.dataReady=false;
-      cached.minFilter=cached.magFilter=T.LinearFilter;
-      cached.needsUpdate=true;
       if(!ready)renderer.render(view.graph,near);
-      renderer.copyFramebufferToTexture(cached);
+      cached=capture(renderer,width,height);
+      surroundings=captureSurroundings(view,width,height);
       projection=matrix;
     }
     uniforms.regional.value=cached||texture;
+    uniforms.surroundings.value=surroundings||texture;
     uniforms.nearProjection.value=matrix;
     uniforms.nearLift.value=vertical;
     uniforms.regionMask.value=view.mask.texture;

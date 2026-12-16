@@ -3,6 +3,8 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 const home='#story=overview',scene='#ha-scene',map=scene+'>canvas';
+const replay=home+'&intro=1',introKey='hengduan.nationalIntro.v1';
+const introMark=page=>page.evaluate(key=>localStorage.getItem(key),introKey);
 const ready='#hengduan-atlas:not([data-atlas-loading])';
 const phase=(page,name)=>page.waitForFunction(expected=>
   document.querySelector('#ha-scene')?.dataset.scaleView===expected,name);
@@ -17,7 +19,7 @@ async function session(browser,touch=false,reduce=false){
   });
   const errors=[];
   context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
-  await context.addInitScript(()=>{
+  await context.addInitScript(key=>{
     const seen=window.scaleLog=[];
     // Sample the actual blend sent to WebGL. Merely observing the start
     // and end DOM states missed an entire skipped arrival on cold startup.
@@ -33,6 +35,10 @@ async function session(browser,touch=false,reduce=false){
       if(tracked.has(location)){
         const stage=weights[this.canvas.parentElement?.dataset.scaleView];
         if(stage)stage.push([value,this.canvas.dataset.shade]);
+        if(stage===weights.intro&&window.sampleLanding){
+          if(localStorage.getItem(key))window.markedDuringIntro=true;
+          if(value<.01)queueMicrotask(()=>window.sampleLanding(this.canvas));
+        }
       }
       return send.call(this,location,value);
     };
@@ -41,7 +47,7 @@ async function session(browser,touch=false,reduce=false){
         if(target.id==='ha-scene'&&seen.at(-1)!==target.dataset.scaleView)seen.push(target.dataset.scaleView);
       }
     }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-scale-view']});
-  });
+  },introKey);
   context.setDefaultTimeout(30000);
   return {context,errors};
 }
@@ -49,14 +55,37 @@ async function session(browser,touch=false,reduce=false){
 async function openHome(context,hash,intro){
   const page=await context.newPage();
   await page.goto(new URL(hash,base).href,{waitUntil:'domcontentloaded'});
+  await checkHome(page,intro);
+  return page;
+}
+
+async function checkHome(page,intro){
   await page.waitForSelector(ready+' '+map+'[data-mode=webgl]');
-  if(intro)await page.waitForFunction(()=>window.scaleLog.includes('intro'));
-  await phase(page,'regional');
   await page.waitForFunction(()=>performance.getEntriesByName('atlas-map-interactive').length>0);
+  await phase(page,'regional');
   const steps=await log(page);
   assert.equal(steps.filter(s=>s==='intro').length,+intro,'unexpected opening '+steps);
+  if(intro)assert.equal(await page.locator(map).getAttribute('data-shade'),'detail');
   assert.equal(new URL(page.url()).hash,home);
-  return page;
+}
+
+async function checkHighlight(page){
+  const target=page.locator('.national-target');
+  assert.equal(await target.getAttribute('aria-label'),'回到横断山区');
+  assert.equal((await target.textContent()).trim(),'');
+  assert.ok(await target.evaluate(button=>['::before','::after'].every(pseudo=>
+    ['none','normal'].includes(getComputedStyle(button,pseudo).content)
+  )),'highlight still has a leader or caption');
+  assert.ok(await target.evaluate(button=>{
+    const css=getComputedStyle(button),box=button.getBoundingClientRect();
+    const bounds=button.parentElement.getBoundingClientRect();
+    const x=bounds.left+parseFloat(css.getPropertyValue('--focus-x'));
+    const y=bounds.top+parseFloat(css.getPropertyValue('--focus-y'));
+    return css.backgroundColor==='rgba(0, 0, 0, 0)'&&box.width>=44&&box.height>=44&&
+      Math.hypot(box.left+box.width/2-x,box.top+box.height/2-y)<1;
+  }),'return hit area must be transparent and centered on the highlight');
+  assert.ok(await target.isEnabled());
+  return target;
 }
 
 async function target(page){
@@ -103,11 +132,13 @@ async function check(browser,touch,reduce){
   const {context,errors}=await session(browser,touch,reduce);
   try{
     const page=await openHome(context,touch?home:'',!reduce);
+    assert.equal(await introMark(page),reduce?null:'1');
     const canvas=await page.locator(map).elementHandle();
     const cdp=touch?await context.newCDPSession(page):null;
     const start=await page.evaluate(()=>history.state.atlas);
     const before=(await log(page)).length;
     await cross(page,cdp,true,reduce);
+    await checkHighlight(page);
     assert.ok(await page.locator('.compass').isDisabled());
     if(!touch){
       await page.locator('#ha-reading-panel h1, #ha-reading-panel h2').first().click();
@@ -150,8 +181,10 @@ async function check(browser,touch,reduce){
     await page.close();
     if(!reduce){
       // A fresh tab shares localStorage, but has no previous history snapshot.
-      await openHome(context,touch?'':home,false);
+      const second=await openHome(context,touch?'':home,false);
+      await second.close();
     }
+    if(!touch)await openHome(context,replay,!reduce);
     assert.deepEqual(errors,[]);
     console.log(touch?'pinch':'wheel',reduce?'reduced motion and chapter reset':'intro once and locked return',steps);
   }finally{await context.close()}
@@ -186,18 +219,75 @@ async function recovery(browser,flat){
     await page.waitForSelector(ready+' '+map);
     await phase(page,'regional');
     assert.ok(!(await log(page)).includes('intro'));
+    assert.equal(await introMark(page),null);
     if(!flat){
       assert.equal(failed,1);
       await page.unroute(resource);
     }
     await page.locator(map).press('-');
     await phase(page,'national');
-    await page.locator('.national-target').click();
+    const highlight=await checkHighlight(page);
+    await highlight.click();
     await phase(page,'regional');
     assert.equal(new URL(page.url()).hash,home);
+    if(!flat){
+      // A successful manual round trip never consumed the missed opening.
+      assert.equal(await introMark(page),null);
+      await page.reload({waitUntil:'domcontentloaded'});
+      await checkHome(page,true);
+      assert.equal(await introMark(page),'1');
+    }
     assert.deepEqual(errors,[]);
-    console.log(flat?'2D direct switch':'Failed optional file and manual retry','passed');
+    console.log(flat?'2D direct switch':'Failed national layer, manual retry and first intro on reload','passed');
   }finally{await context.close()}
+}
+
+async function blockedStorage(browser){
+  const {context,errors}=await session(browser,true);
+  try{
+    await context.addInitScript(()=>Object.defineProperty(window,'localStorage',{
+      get(){throw new DOMException('Storage unavailable','SecurityError')}
+    }));
+    const page=await openHome(context,home,true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await checkHome(page,false);
+    assert.deepEqual(errors,[]);
+    console.log('Blocked localStorage still plays once in this tab');
+  }finally{await context.close()}
+}
+
+// Check the actual pixels at the end of the 556px flight. RC2 had a straight
+// frame inside the canvas even when its GPU weights changed continuously.
+function watchLanding(){
+  const probe=document.createElement('canvas');
+  const ctx=probe.getContext('2d',{willReadFrequently:true});
+  window.landings=[];
+  window.sampleLanding=canvas=>{
+    const {width:w,height:h}=canvas;
+    probe.width=w;
+    probe.height=h;
+    ctx.drawImage(canvas,0,0);
+    const pixels=ctx.getImageData(0,0,w,h).data;
+    // The median signed step across a whole line ignores isolated mountain ridges.
+    function edge(size,length,normal,tangent){
+      const row=new Int16Array(length);
+      let peak=0;
+      for(let i=Math.floor(size*.87);i<size-9;i++){
+        for(let c=0;c<3;c++){
+          let p=normal*i+c;
+          for(let j=0;j<length;j++,p+=tangent)row[j]=pixels[p+9*normal]-pixels[p];
+          row.sort();
+          peak=Math.max(peak,Math.abs(row[length>>1]));
+        }
+      }
+      return peak;
+    }
+    window.landings.push([edge(h,w,w*4,4),edge(w,h,4,w*4)]);
+  };
+  window.progressLog=[];
+  const meter=document.querySelector('.atlas-loading-progress');
+  new MutationObserver(()=>window.progressLog.push(meter.value))
+    .observe(meter,{attributes:true,attributeFilter:['value']});
 }
 
 async function lateShade(browser){
@@ -207,19 +297,36 @@ async function lateShade(browser){
   try{
     const page=await context.newPage();
     await page.setViewportSize({width:556,height:1187});
-    await page.route('**/tiles/atlas-shade-*.webp',async route=>{
+    const shade='**/tiles/atlas-shade-*.webp';
+    await page.route(shade,async route=>{
       await delayed;
       await route.continue();
     });
+    const requested=page.waitForRequest(shade);
     await page.goto(new URL(home,base).href,{waitUntil:'domcontentloaded'});
-    await page.waitForSelector(ready+' '+map+'[data-shade=base]');
-    await phase(page,'regional');
+    await requested;
+    // Hold the actual response beyond RC2's 2100 ms cancellation deadline.
+    await page.waitForTimeout(2350);
+    const meter=page.locator('[data-atlas-loading] .atlas-loading-progress');
+    assert.ok(await meter.isVisible(),'cover disappeared while waiting for hillshade');
+    const value=await meter.getAttribute('value');
+    assert.match(value,/^\d{1,2}$/,'missing or premature progress '+value);
+    assert.equal(await page.locator('.atlas-loading-percent').textContent(),value+'%');
     assert.ok(!(await log(page)).includes('intro'));
+    assert.equal(await introMark(page),null);
+    await page.evaluate(watchLanding);
     resume();
-    await page.waitForSelector(map+'[data-shade=detail]');
-    assert.ok(!(await log(page)).includes('intro'));
+    await checkHome(page,true);
+    assert.ok(await page.evaluate(()=>window.scaleWeights.intro.length>0&&
+      window.scaleWeights.intro.every(([,shade])=>shade==='detail')&&!window.markedDuringIntro),
+      'intro used unfinished relief or was marked as seen before the last frame');
+    assert.equal(await introMark(page),'1');
+    const [scores,progress]=await page.evaluate(()=>[landings,progressLog]);
+    assert.ok(scores.length&&Math.max(...scores.flat())<9,'straight edge during arrival '+JSON.stringify(scores));
+    assert.ok(progress.at(-1)===100&&progress.every((v,i)=>!i||v>=progress[i-1]),'opening progress '+progress);
     assert.deepEqual(errors,[]);
-    console.log('556 × 1187 late hillshade kept the regional camera');
+    console.log('Arrival edges',scores,'progress after release',progress);
+    console.log('556 × 1187 delayed hillshade waited at '+value+'%, then completed the opening once');
   }finally{resume();await context.close()}
 }
 
@@ -230,6 +337,7 @@ async function lateShade(browser){
     await check(browser,true,false);
     await check(browser,false,true);
     await recovery(browser,true);
+    await blockedStorage(browser);
     if(base.startsWith('http')){
       await recovery(browser,false);
       await lateShade(browser);
