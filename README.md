@@ -29,11 +29,15 @@ python3 scripts/check.py
 
 [0.20 取景记录](docs/framing-020.md) · [首次飞入与影像复核](docs/render-020.md)
 
+## Git 开发与测试版
+
+按[开发计划](docs/exploration-roadmap.md)从本地 `main` 开短分支。常规修复用 `codex/fix/问题`，数据导入更新用 `codex/data/批次`，新功能用 `codex/feature/主题`。单项可以独立交付，多项合版才建 `codex/release/版本号`。详见 [Git 开发、验收与发布](docs/release-workflow.md)。
+
+任务分支运行 `python3 scripts/candidate.py 0.25.0-rc1 --plan` 预览检查范围，去掉 `--plan` 后生成本地候选和带注释的 Git 标签。合版时显式列出所含类型，例如 `python3 scripts/candidate.py 0.25.0-rc1 fix data feature`。用 `verify` 复核候选，用 `python3 scripts/test_candidate.py` 在临时仓库回归流程。编号仅作示例。
+
 ## 正式发布
 
-功能与数据更新共用[测试版、验收与正式发布流程](docs/release-workflow.md)。本地候选用 `python3 scripts/candidate.py 0.24-rc1 feature` 构建，常规更新改用 `data`。每个编号只生成一次。
-
-推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。收到明确发布指令后，手动选择 main 并填写已验收的完整提交号。检查通过才部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
+验收后仍等明确发布指令。获授权后只快进 `main` 至验收提交，运行 `python3 scripts/candidate.py 0.25.0-rc1 preflight`，确认本地候选匹配后再同步。新工作流同步后，推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。正式发布需手动选择 main 并同时填写候选编号和 40 位提交号。检查通过才部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
 
 花生壳 Drop 使用同一次构建的 ZIP。构建时对照首页引用的地图程序和图片逐一检查包内文件。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
