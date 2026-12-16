@@ -44,7 +44,15 @@ async function session(browser,touch=false,reduce=false){
     };
     new MutationObserver(records=>{
       for(const {target} of records){
-        if(target.id==='ha-scene'&&seen.at(-1)!==target.dataset.scaleView)seen.push(target.dataset.scaleView);
+        if(target.id!=='ha-scene'||seen.at(-1)===target.dataset.scaleView)continue;
+        seen.push(target.dataset.scaleView);
+        if(target.dataset.scaleView==='national'){
+          // A later locator query can miss an unpositioned first frame.
+          const button=target.querySelector('.national-target');
+          const css=getComputedStyle(button),box=button.getBoundingClientRect();
+          window.nationalHitReady=Boolean(css.getPropertyValue('--focus-x')&&css.getPropertyValue('--focus-y')&&
+            box.width>=44&&box.height>=44&&!button.disabled);
+        }
       }
     }).observe(document,{subtree:true,attributes:true,attributeFilter:['data-scale-view']});
   },introKey);
@@ -70,6 +78,7 @@ async function checkHome(page,intro){
 }
 
 async function checkHighlight(page){
+  assert.ok(await page.evaluate(()=>window.nationalHitReady),'national highlight must be positioned on its first frame');
   const target=page.locator('.national-target');
   assert.equal(await target.getAttribute('aria-label'),'回到横断山区');
   assert.equal((await target.textContent()).trim(),'');
