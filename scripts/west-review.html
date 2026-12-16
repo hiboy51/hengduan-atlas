@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>川西点位校对 · 穿行横断</title>
+<style>
+:root{--ink:#153832;--red:#a3361b;--muted:#516861;--paper:#faf7ed;--line:#cdcaba;--gold:#f1c984;font:16px/1.6 system-ui,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body:has(dialog[open]){overflow:hidden}
+a{color:var(--red);text-underline-offset:.22em}
+button,input,select{min-height:42px;font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{padding:6px 12px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #da7a31;outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding-block:14px}
+header strong,.serif,h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+header strong{font-size:1.25rem;letter-spacing:.1em}
+header span,.sub,figcaption,small{font-size:.84rem;color:var(--muted)}
+.wrap{width:min(1280px,92%);margin:auto}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;background:var(--ink);color:var(--paper)}
+.intro{padding:clamp(24px,4vw,56px)}
+h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.25;margin:.2em 0 .32em;letter-spacing:.04em}
+.intro p{max-width:34em;color:#e7ecdf}
+.kicker{font-weight:700;color:var(--gold);font-size:.82rem;letter-spacing:.18em}
+.cover{position:relative;min-height:190px}
+.cover img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cover figcaption{position:absolute;bottom:0;left:0;right:0;padding:40px 14px 10px;color:white;background:linear-gradient(transparent,#001819da);text-align:right;margin:0}
+.cover a{color:inherit}
+nav,.tools,.modes,.legend,.rowhead,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+nav{padding:18px 0 12px;gap:4px}
+nav button{font-weight:650;border-bottom:3px solid transparent}
+nav button[aria-pressed=true],.modes button[aria-pressed=true]{background:var(--ink);color:white}
+nav button:hover{border-color:var(--red)}
+button b{font-variant-numeric:tabular-nums;font-size:.85em;margin-left:7px;font-weight:400}
+.tools{border-block:1px solid var(--line);padding:12px 0}
+input,select{background:#fffdf6;border:1px solid #b4b9aa;padding:7px 11px;max-width:100%;border-radius:2px}
+input{flex:1 1 14rem;cursor:text;min-width:0}
+#clear{color:var(--red)}.tools a{font-size:.9rem;margin-left:auto}
+#lead{padding:13px 0 3px}
+#counts{font-size:.92rem;color:var(--muted);margin-bottom:20px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.entry{text-align:left;border-top:2px solid var(--ink);padding:0 0 10px;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.entry:hover h3{color:var(--red)}
+.entry:hover .images{outline:2px solid var(--red)}
+.rowhead{justify-content:space-between;margin:11px 0}
+h3{font-size:1.32rem;line-height:1.35}
+.flag{font-size:.82rem;color:var(--muted);font-weight:700}
+.flag.hot{color:var(--red)}
+.images{display:flex;height:clamp(135px,13vw,198px);gap:2px;background:#eee9da;overflow:hidden}
+.images img{width:50%;height:100%;object-fit:cover}
+.images img:first-child{object-position:20% 52%}
+.entry .sub{display:flex;justify-content:space-between;gap:.3rem;padding:.5rem 0}
+.entry p{margin-bottom:8px}
+.next{font-size:.85rem;color:var(--red);margin-top:auto;font-weight:600}
+footer{border-top:1px solid var(--line);margin:32px 0;padding:18px 0 38px;color:var(--muted);font-size:.9rem}
+dialog{width:min(1050px,96%);max-width:none;border:0;max-height:94dvh;background:var(--paper);color:inherit;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#102c28c9}
+.bar{position:sticky;top:0;background:var(--ink);color:white;padding:8px 20px;z-index:1;justify-content:space-between}
+.bar button{font-size:1.1rem}
+h2{font-size:1.6rem;line-height:1.35;flex:1}
+.detail{padding:20px 28px 28px}
+.note{margin:10px 0 18px;padding:0 12px;border-left:3px solid var(--red);font-size:1.08rem}
+.pair{display:grid;grid-template-columns:1fr 3.3fr;gap:12px;align-items:start}
+.pair img{width:100%;display:block}
+legend{padding:0}
+figcaption{margin:5px 0 8px;overflow-wrap:anywhere}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.detail h3{border-top:1px solid var(--line);padding:14px 0 6px;margin-top:15px}
+.photo{max-width:100%;max-height:360px;object-fit:contain;display:block}
+.detail p,.detail a{overflow-wrap:anywhere}
+.detail p{margin:5px 0}
+.detail .jump{display:inline-block;background:var(--red);color:white;padding:8px 15px;margin-top:8px;text-decoration:none}
+#empty{padding:2rem 0}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.images{height:175px}}
+@media(max-width:720px){
+ .hero{display:block;position:relative}.cover{position:absolute;inset:0}.cover img{opacity:.42}
+ .intro{position:relative;padding:18px 18px 48px;z-index:1;pointer-events:none;background:linear-gradient(120deg,#10332ede,transparent)}
+ .intro p{font-size:.9rem}.cover figcaption{font-size:.75rem;z-index:2;padding:10px;text-align:left}
+ header span{font-size:.74rem}header strong{font-size:1rem}
+ nav button{font-size:.9rem;padding:5px 8px}.tools{gap:6px}.tools input{flex-basis:100%}select{font-size:.9rem}
+ .tools button{padding:5px}.tools a{font-size:.84rem}
+ .split{display:block}.pair{grid-template-columns:1fr 2fr;gap:6px}.detail{padding:14px}
+ .bar{padding:6px 12px}h2{font-size:1.25rem}
+}
+@media(max-width:610px){#cards{grid-template-columns:1fr;gap:16px}.images{height:clamp(145px,44vw,230px)}}
+</style>
+<main class="wrap">
+<header><strong>穿行横断</strong><span>本地审阅　／　川西 · 2026.12.16</span></header>
+<section class="hero">
+<div class="intro"><div class="kicker">甘孜 · 阿坝　／　七类观察</div><h1>川西点位校对</h1>
+<p>七类主题共 90 个入口，落在 89 个位置。点开条目，对照手机与桌面地图、实拍、正文和下一站。</p></div>
+<figure class="cover"><img src="../../data/imagery/landmark-photos/hulu-hai.webp" alt="山壁下，葫芦海边的落叶松已经转黄">
+<figcaption>党岭 · 葫芦海　<a href="https://commons.wikimedia.org/wiki/File:Larix_potaninii_trees_Huluhai.jpg">rduta on Flickr</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 版面裁切</figcaption></figure>
+</section>
+<nav id="tabs" aria-label="按主题筛选"></nav>
+<div class="tools">
+<input id="query" type="search" placeholder="搜地名、景物、相关文章或审校意见" aria-label="检索校对表">
+<select id="filter" aria-label="按问题筛选">
+<option value="">全部情况</option><option>先修</option><option>补强</option><option>保留</option><option>仅外链</option><option>缺实拍</option>
+<option>无文字推荐</option><option>仅按距离列出</option><option>有专题入口</option><option>有正文回看</option><option>仅组内</option><option>有雪峰视线</option><option>环线主样本</option></select>
+<button id="clear">重置</button><a href="west.csv" download>导出全表 ↓</a></div>
+<p id="lead"></p><p id="counts" role="status"></p>
+<section id="cards"></section><p hidden id="empty">没有符合条件的条目。可重置筛选后再查。</p>
+<footer>每个点按可独立打开的入口计。同一入口可属多个主题。冷嘎措湖面与湖畔望峰共用位置，分别检查。默认构图取自离线深链接，实际从地图进入时可能继承上一次朝向。照片原图与分类来源需联网查看。<br>
+<a href="../index.html#story=overview" target="_blank" rel="noopener">打开地图总览</a>　·　<a href="west.csv">逐点记录</a>　·　<a href="pixels/index.html" target="_blank" rel="noopener">全站卫星原片对照</a></footer>
+</main>
+<dialog aria-labelledby="name"><div class="bar"><h2 id="name"></h2><button id="close" autofocus>关闭 ×</button></div><div class="detail" id="detail"></div></dialog>
+<script>
+const {rows,labels,order}=/*DATA*/;
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(rows.map(e=>[e.id,e]));
+const intro={
+ all:'共 128 个点位，含 93 个目录地标和 35 个仅在组内展开的地点。下方先列需要优先复核的画面和内容。',
+ any:'先列 21 处优先修正项。下一站只计写明观察理由的文字链接，专题只计详情中的直达按钮。',
+ large:'以七日大环线为主样本，另列康北等对照路段和关联地点。新龙、色达县城待补。顺序用于核查资料，不作行车指引。',
+ small:'以五日小环线为主样本。巴朗山与八郎生都分开，主峰与景区入口分开。别线和延伸排在后面。',
+ autumn:'有赏秋资料的地点与周边林带。照片季节、卫星拍摄月和地面变色时间分开核对。海螺沟的赏秋位置在冰舌下方的谷坡。',
+ snow:'9 座有独立近景的具名山峰，另有 11 座同组辨峰参照。先核峰顶与山脊能否认出，再看配图。',
+ view:'11 处能对准具名雪峰，其中 2 处可离线看对应观景照。另有 7 处可看山的区域，尚无定向镜头。',
+ meadow:'从谷底溪流、山脊草地或湖周草甸确认地物。花湖湿地与整个若尔盖草原不因有草地而一并归入。',
+ lake:'26 个湖泊入口，树正群海计一个。九寨五彩池是海子，黄龙五彩池为钙华池群。格聂之眼的定位圈几乎与湖面等大。',
+ other:'保留未归入七类的周边点，便于检查现有去向和分类边界。折多山观雪台朝向山肩，法螺观景台朝向河弯。',
+ groups:'14 张聚落总图另计。打开条目可查看两端截图和各成员，不与单点重复计数。'
+};
+const tabs={any:'七类合计',...labels,other:'其他点位',groups:'聚落',all:'所有点位'};
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(url,text,cls='')=>'<a target="_blank" rel="noopener" class="'+cls+'" href="'+esc(url)+'">'+esc(text)+'</a>';
+const map=(hash,text,cls)=>link('../index.html'+hash,text,cls);
+const title=e=>e.id==='jiuzhai-five-color'?'九寨沟 · 五彩池':e.name;
+const place=id=>byId[id]?map(byId[id].hash,title(byId[id])):esc(id);
+const photo=p=>'../../data/imagery/landmark-photos/'+p.asset+'.webp';
+const isGroup=e=>e.role==='聚落';
+function matches(e,t){
+ if(isGroup(e))return t==='groups';
+ return t==='all'||(t==='any'?e.tags.length:t==='other'?!e.tags.length:e.tags.includes(t));
+}
+function pass(e,q){
+ if(!q)return true;
+ if(q==='无文字推荐')return !isGroup(e)&&!e.links.length;
+ if(q==='仅按距离列出')return !!e.nearby.length;
+ if(q==='有专题入口')return !!e.article;
+ if(q==='有正文回看')return !!e.inbound.length;
+ if(q==='有雪峰视线')return e.tags.includes('view')&&!!e.distance;
+ if(q==='环线主样本')return ['large','small'].includes(tab)?e.routes[tab]==='主样本':Object.values(e.routes).includes('主样本');
+ return [e.role,e.priority,e.photo].includes(q);
+}
+let tab='any';
+for(const [key,t] of Object.entries(tabs)){
+ const b=document.createElement('button');b.dataset.key=key;
+ b.innerHTML=esc(t)+'<b>'+rows.filter(e=>matches(e,key)).length+'</b>';
+ b.onclick=()=>{tab=key; $('filter').value='';draw()};$('tabs').append(b);
+}
+const flag=e=>'<span class="flag '+(e.priority==='先修'?'hot':'')+'">'+esc(e.priority)+'</span>';
+const describe=e=>e.routes[tab]||(tab==='view'?(e.distance?'已定向':'看山区域'):e.role);
+function draw(){
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.dataset.key===tab));
+ const query=$('query').value.trim().toLowerCase();
+ const list=rows.filter(e=>matches(e,tab)&&pass(e,$('filter').value)&&
+   [e.name,e.id,e.body,e.review,e.aim,...e.labels,...e.tags.map(k=>labels[k]),e.article?.title,...e.inbound.map(a=>a.title),...e.refs.map(r=>r.basis),...e.local.map(p=>p.caption)].join(' ').toLowerCase().includes(query));
+ if(order[tab])list.sort((a,b)=>order[tab].indexOf(a.id)-order[tab].indexOf(b.id));
+ else if(tab==='all'||tab==='any')list.sort((a,b)=>['先修','补强','保留'].indexOf(a.priority)-['先修','补强','保留'].indexOf(b.priority));
+ const count=fn=>list.filter(fn).length;
+ $('lead').textContent=intro[tab];
+ $('counts').textContent=tab==='groups'?list.length+' 个聚落':list.length+' 个入口　·　'+count(e=>e.local.length)+' 处有内嵌照　·　'+count(e=>e.photo==='仅外链')+' 处仅外链　·　'+count(e=>e.photo==='缺实拍')+' 处缺实拍　·　'+count(e=>e.links.length)+' 处有下一站　·　'+count(e=>e.article)+' 处直达专题';
+ $('empty').hidden=list.length>0;
+ $('cards').replaceChildren(...list.map(e=>{
+   const b=document.createElement('button');b.className='entry';b.setAttribute('aria-haspopup','dialog');
+   b.innerHTML='<div class="rowhead"><h3>'+esc(title(e))+'</h3>'+flag(e)+'</div><div class="images"><img alt="" loading="lazy" src="1378/'+e.id+'.jpg"><img alt="" loading="lazy" src="'+(e.local.length?photo(e.local[0]):'390/'+e.id+'.jpg')+'"></div>'+
+   '<div class="sub"><span>'+describe(e)+' · '+e.kind+'</span><span>'+(e.local.length?'实拍 · '+esc(e.local[0].author):isGroup(e)?'手机与桌面':e.photo+' · 双屏对照')+'</span></div>'+
+   '<p>'+esc(e.review)+'</p><span class="next">'+(isGroup(e)?e.members.length+' 个组内地标':e.links.length+' 条去向 · '+(e.article?'可读专题':'无直达专题'))+'　查看原图与记录 ↗</span>';
+   b.onclick=()=>openDetail(e);return b;
+ }));
+}
+const modal=document.querySelector('dialog');
+function openDetail(e){
+ $('name').textContent=title(e);
+ const screen=(w,i)=>'<figure><a target="_blank" rel="noopener" href="'+w+'/'+e.id+'.jpg"><img src="'+w+'/'+e.id+'.jpg" alt="'+title(e)+(i?'桌面':'手机')+'全屏截图"></a><figcaption>'+w+' 像素宽 · 俯角 '+e.camera[i].angle.toFixed(1)+'° · 缩放值 '+e.camera[i].zoom.toFixed(1)+'</figcaption></figure>';
+ const roles={place:'地点照',observation:'观景照',both:'地点与观景'};
+ const site=e.local.map(p=>'<figure><a target="_blank" rel="noopener" href="'+photo(p)+'"><img class="photo" src="'+photo(p)+'" alt="'+esc(p.alt)+'"></a><figcaption>'+roles[p.role]+' · '+esc(p.caption)+'<br>'+link(p.url,p.author)+' · '+link(p.licenseUrl,p.license)+(p.crop?' · 已裁切':' · 缩图')+'</figcaption></figure>').join('');
+ const more=e.external.map(p=>'<p>'+link(p.url,roles[p.role]+' ↗ '+p.label)+'</p>').join('');
+ const nav=e.links.map(([id,v])=>'<p>'+map(byId[id].hash,v)+' <small>'+esc(title(byId[id]))+'</small></p>').join('');
+ const read=e.article?map(e.article.hash,e.article.title):'详情没有直达专栏的按钮。';
+ const back=e.inbound.map(a=>'<p>'+map(a.hash+'&section='+a.section,a.title+' · 第 '+a.section+' 段')+'<br><small>'+esc(a.label)+'　'+esc(a.cue)+'</small></p>').join('');
+ const where=(e.aim?'<p>视线指向 '+esc(e.aim)+'　'+esc(e.distance)+'</p>':'');
+ const tags=e.tags.map(k=>labels[k]+(e.routes[k]?' · '+e.routes[k]:'')).join('　／　');
+ const stats=e.pixel?'<p>'+link('pixels/'+e.pixel.id+'.webp','打开当前核心区卫星原片')+' · '+link(e.pixel.origin,'影像来源')+'</p><p class="sub">标记周围约一公里内，极亮像素 '+e.pixel.targetBright+'%，极暗像素 '+e.pixel.targetBlack+'%。'+(e.pixel.check?'全图或标记附近需复看'+esc(e.pixel.check)+'，这些数值不能单独判断清晰度。':'')+'</p>':'';
+ const details=isGroup(e)?'<h3>聚落内的地标</h3>'+e.members.map(place).join('　'):'<h3>沿地图继续</h3>'+(nav||'无专门编写的下一站。')+
+ (e.nearby.length?'<p class="sub">另有按直线距离展开的同类列表　'+e.nearby.map(p=>map(p.hash,p.name)).join('、')+'</p>':'')+
+ (e.groups.length?'<p>所在聚落　'+e.groups.map(place).join('、')+'</p>':'')+'<h3>从地点读文章</h3><p>'+read+'</p><h3>从正文回看这里</h3>'+(back||'没有直接指向这里的段落观察。');
+ $('detail').innerHTML='<div class="sub">'+flag(e)+'　'+e.role+' · '+esc(e.labels.join(' / '))+'　'+esc(tags)+'</div><p class="note">'+esc(e.review)+'</p>'+
+   '<div class="pair">'+screen(390,0)+screen(1378,1)+'</div><div class="split"><div>'+
+   '<h3>地图实测</h3><p>'+e.kind+' · '+esc(e.stamp||'未显示单一日期')+'</p><p class="sub">'+esc(e.grid)+'<br>手机栏名　'+esc(e.rail)+'</p>'+where+stats+
+   map(e.hash,'打开离线地图 ↗','jump')+'<h3>现版文字</h3><p>'+esc(e.body)+'</p>'+details+
+   '</div><div>'+(isGroup(e)?'':'<h3>'+esc(e.photo)+'</h3>'+site+more+(site||more?'':'<p>没有地点照或观景照记录。</p>'))+
+   '<h3>分类依据</h3>'+(e.refs.map(r=>'<p>'+esc(r.basis)+' '+link(r.source,'资料 ↗')+'</p>').join('')||(isGroup(e)?'聚落总图单列。':'作为周边对照保留，未列入七类。'))+
+   '<p class="sub">项目键　'+e.id+(e.point?'<br>地图参考位置　'+e.point.map(x=>x.toFixed(5)+'°').join('，'):'')+'</p></div></div>';
+ modal.showModal();modal.scrollTop=0;
+}
+$('query').oninput=draw;$('filter').onchange=draw;
+$('clear').onclick=()=>{tab='all';$('query').value='';$('filter').value='';draw()};
+$('close').onclick=()=>modal.close();
+modal.onclick=ev=>{if(ev.target===modal)modal.close()};
+draw();
+</script>
+</html>

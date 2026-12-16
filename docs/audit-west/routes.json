@@ -1,0 +1,274 @@
+[
+  {
+    "id": "kangding",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大环首站、小环翻折多山后的康定。老城图钉落在两河交汇的街区。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "honghaizi",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环康定至鱼子西段的红海子，省道绕过这片湖。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "yuzixi",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环红海子与新都桥之间的观景高地。镜头从营地望雅拉。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "xinduqiao",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大环在新都桥转向雅江。小环的省文旅厅版本经塔公、新都桥到木格措。",
+    "source": "https://ent.scol.com.cn/wh/202508/83097927.html"
+  },
+  {
+    "id": "yajiang",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环新都桥与理塘之间的县城。河谷街区与西面的翻岭旧路分开看。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "letong",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环理塘站的勒通古镇。只标老街区，县城全貌另作核对。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "litang-monastery",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环理塘站的长青春科尔寺。山脚下是古镇所在的盆地。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "shangrila-town",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环亚丁段的香格里拉镇，又称日瓦。与云南香格里拉市分开。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "garze-town",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环新龙段的备选停留地。取雅砻江北岸的甘孜县城。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "daofu",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环从色达到墨石公园一段。图钉给出道孚县城，民居博物馆仍缺单点。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "moshi",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大环道孚至丹巴段，小环省文旅厅版甲居至塔公段。单独看石林与草丘的分界。",
+    "source": "https://ent.scol.com.cn/wh/202508/83097927.html"
+  },
+  {
+    "id": "jiaju",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大小环线均点名甲居，图钉在大金川一侧谷坡，与丹巴县城分列。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "danba",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大环从墨石公园到丹巴，小环从中路到丹巴。两河汇合处是县城。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "shuangqiao",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大小环线都点名四姑娘山双桥沟。取沟谷，幺妹峰和沟内各湖另归景物。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "wenchuan",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环进山段途经映秀。项目键名虽为 wenchuan，落点是映秀镇。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "maobiliang",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环巴朗山与双桥沟之间的观景台，隔谷看幺妹峰。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "zhonglu",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环小金至丹巴县城一段的中路藏寨，与甲居分属两侧河谷。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "bamei",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环从雅拉雪山景区经惠远寺到八美镇。镇区与东南侧的墨石公园分开看。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "tagong",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环八美以南的塔公。省文旅厅版明确列出塔公草原，寺院和金塔另在组内。",
+    "source": "https://ent.scol.com.cn/wh/202508/83097927.html"
+  },
+  {
+    "id": "balang-shengdu",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环塔公一带的八郎生都观景台，与进山段的巴朗山分开。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "zheduo-pass",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "小环八郎生都至康定段的山口。大环仅康北别线提到此处，七日版走红海子。",
+    "source": "https://cbgc.scol.com.cn/news/6273025"
+  },
+  {
+    "id": "moxi",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环红石滩至海螺沟之间的磨西古镇。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "hailuo",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环磨西至泸定段的海螺沟。图中观察冰川，沟口和游客中心另计。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "muge",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环省文旅厅版从新都桥转到木格措。取主湖，七色海留在湖群内。",
+    "source": "https://ent.scol.com.cn/wh/202508/83097927.html"
+  },
+  {
+    "id": "luding-bridge",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环康定规划版列出的泸定桥。图上看铁索桥，不替代整个泸定县城。",
+    "source": "https://www.kangding.gov.cn/kdfdzdgknrghjhfzgh/article/488086"
+  },
+  {
+    "id": "barkam",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环康北别线由马尔康转往甘孜，在城区沿梭磨河看狭窄的谷地。",
+    "source": "https://cbgc.scol.com.cn/news/6273025"
+  },
+  {
+    "id": "luhuo",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环北段对照，取川藏北线色达至甘孜之间的炉霍。七日版未点名此站。",
+    "source": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202012/t20201213_919276.html"
+  },
+  {
+    "id": "daocheng",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环延伸，理塘至日瓦之间的稻城县城。与香格里拉镇、亚丁村分列。",
+    "source": "https://scnongye.scol.com.cn/web/detail.aspx?id=47316"
+  },
+  {
+    "id": "yading-village",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环延伸，进入亚丁山谷后看村落和坡地。村址只代表亚丁村。",
+    "source": "https://www.daocheng.gov.cn/jczwgkzwdt/article/618601"
+  },
+  {
+    "id": "seda",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环延伸，只看喇荣沟内的佛学院。色达县城和翁达镇均缺独立点。",
+    "source": "https://www.gzzsdxrmzf.gov.cn/seda/c103068/202005/164592834550404f96cbd78c34470c27.shtml"
+  },
+  {
+    "id": "jianziwan-pass",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环延伸，在雅江西侧观察旧公路翻岭。垭口和天路十八弯观景台不可混用。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82616960.html"
+  },
+  {
+    "id": "siguniang-town",
+    "categories": [
+      "large",
+      "small"
+    ],
+    "basis": "大小环线延伸，双桥沟一带的集散镇。镇上看沃日河谷，沟里看山壁。",
+    "source": "https://abazhou.gov.cn/abazhou/c101955/202012/d9372433aa7c4da0952d4f9f5db7b629.shtml"
+  },
+  {
+    "id": "yala",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环延伸，借雅拉雪山主峰认方向。山顶图钉不能作为雅拉雪山景区入口。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  }
+]
