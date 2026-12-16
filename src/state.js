@@ -16,14 +16,16 @@ function geographicFocus(){
 
 function syncOverviewReturn(){
   const focus=geographicFocus();
+  const segment=rangeSegment();
   const contextual=focus||state.place||state.preview||state.group;
   // The reading panel and the map use one control. A distinct back button
   // only makes sense when going back one step leads somewhere else.
-  mapReturn.hidden=!contextual||(focus&&(!navigationDepth||overviewDepth===navigationDepth-1));
+  mapReturn.hidden=!!segment||!contextual||(focus&&(!navigationDepth||overviewDepth===navigationDepth-1));
   overviewReturn.hidden=!contextual;
   const onMap=focus&&!(compactSection.matches&&mapView.dataset.mobileView==='reading');
   const target=onMap?(compactSection.matches?mapIntro:mapKey):mapReturn.parentElement;
-  overviewReturn.textContent=target===mapKey?'回总览':focus?'‹ 回总览':'山系总览';
+  const parent=segment?'回'+segment.parent:'回总览';
+  overviewReturn.textContent=target===mapKey?parent:focus?'‹ '+parent:'山系总览';
   if(overviewReturn.parentElement===target) return;
   if(target===mapIntro) mapIntro.append(overviewReturn);
   else if(target===mapKey) mapKey.prepend(overviewReturn);
@@ -56,13 +58,14 @@ function atlasRoute(){
   }else{
     route.set('story',state.story);
     if(state.ridge) route.set('range',state.ridge);
+    if(rangeSegment()) route.set('segment',state.rangeSegment);
     if(state.indexRiver) route.set('river',state.indexRiver);
   }
   return '#'+route.toString();
 }
 
 function mapSceneKey(map){
-  if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.indexRiver,Boolean(map.extent)]);
+  if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.ridge&&map.rangeSegment,map.indexRiver,Boolean(map.extent)]);
   if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),Boolean(map.placeContext)]);
   if(map.place) return JSON.stringify(['place',map.place,Boolean(map.placeContext),Boolean(map.placeRelation),map.passView]);
   if(map.preview) return JSON.stringify(['preview',map.preview.id]);
@@ -134,6 +137,13 @@ function navigateAtlas(apply,replace=false){
 
 function returnToOverview(){
   if(!geographicFocus()) return showStory('overview');
+  if(rangeSegment()){
+    if(navigationDepth>0){
+      saveNavigationSnapshot();
+      return atlasBack();
+    }
+    return navigateAtlas(()=>showMountainRange(state.ridge),true);
+  }
   const steps=navigationDepth-overviewDepth;
   if(Number.isInteger(overviewDepth)&&overviewDepth>=0&&steps>0&&steps<history.length){
     saveNavigationSnapshot();
@@ -206,7 +216,7 @@ function restoreAtlasLocation(snapshot){
     }else if(route.get('view')==='places'){
       showPlace(null);
     }else if(mountain&&Object.hasOwn(mountainRanges,mountain)){
-      showMountainRange(mountain);
+      showMountainRange(mountain,route.get('segment'));
     }else if(river&&principalRivers.some(item=>item[0]===river)){
       highlightNamedRiver(river,principalRivers.find(item=>item[0]===river)[3]);
     }else{
