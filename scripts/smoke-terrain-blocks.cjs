@@ -6,6 +6,7 @@ const base=process.argv[2]||'http://127.0.0.1:8875/web/';
 const scenes=[
   ['#story=overview'],
   ['#story=overview&range=shaluli','range-shaluli'],
+  ['#group=genie-south','close-genie-south'],
   ['#group=zoige','close-zoige-group'],
   ['#group=zoige&member=zoige-observation','close-zoige-group'],
   ['#place=five-flower-lake','close-jiuzhai','core-five-flower-lake'],
@@ -21,7 +22,7 @@ async function compare(browser,width,height){
   await page.route('**/tiles/atlas-*.js',async route=>{
     const response=await route.fetch();
     const source=await response.text();
-    const shortcuts=['if(rounded>=1.26*feather && edge>=feather) return 1.0;','if(covered) return underlay;'];
+    const shortcuts=['if(edge>=1.38*feather) return 1.0;','if(covered) return underlay;','if(!covered)'];
     for(const statement of shortcuts) assert.ok(source.includes(statement),'Missing shader shortcut: '+statement);
     const body=source.replace('selectTerrainBlocks(tile,planes);',`
       const shader=window.drawAll?window.fullBlend:terrainFragment;
@@ -38,7 +39,8 @@ async function compare(browser,width,height){
     `).replace('function prepareGroupFlight(){',`
       window.terrainReady=()=>{
         const view=rendererCache.get(canvas);
-        return !flight&&!nextPose&&frame===undefined&&
+        return !flight&&!nextPose&&frame===undefined&&!view.rimMixFlight&&
+          (!view.detail?.rim?.image||!satelliteScene()||view.rimMix===1)&&
           (!satelliteScene()||(view.images.get('overview-context')?.texture&&
             (camera.zoom<8||view.images.get('regional')?.texture)));
       };

@@ -3,6 +3,8 @@ const rendererCache=new WeakMap();
 const areaForStory={climate:'gongga',ice:'gongga',life:'yading'};
 const areaForPlace={tiger:'tiger',bing:'bing',gongga:'gongga',hailuo:'gongga',siguniang:'siguniang',kawagebo:'meili',mingyong:'meili',milk:'yading',yulong:'tiger',baishui:'tiger'};
 /* @include-line data/terrain/closeup-index.js */
+/* @include-line data/terrain/satellite-rims.js */
+/* @include-line data/imagery/satellite-rims.js */
 const terrainFov=.7;
 const latitudeScale=111.32;
 const longitudeScale=111.32*Math.cos(29.1*Math.PI/180);
@@ -15,6 +17,12 @@ function decodeLayerBytes(encoded){
   for(let i=0;i<bytes.length;i++) bytes[i]=binary.charCodeAt(i);
   return bytes;
 }
+function regularGrid(id,spec,sample){
+  const {w,h}=spec;
+  const [west,south,east,north]=spec.bounds;
+  const [x0,z0]=world(west,north),[x1,z1]=world(east,south);
+  return {id,w,h,sample,x0,z0,x1,z1,dx:(x1-x0)/(w-1),dz:(z1-z0)/(h-1)};
+}
 function getArea(id){
   if(!areaCache.has(id)){
     const spec=demSource[id];
@@ -23,9 +31,17 @@ function getArea(id){
     const sample=new Int16Array(spec.w*spec.h);
     const view=new DataView(bytes.buffer);
     for(let index=0;index<sample.length;index++) sample[index]=view.getInt16(index*2,true);
-    const [west,south,east,north]=spec.bounds;
-    const [x0,z0]=world(west,north),[x1,z1]=world(east,south);
-    areaCache.set(id,{...spec,id,sample,x0,z0,x1,z1,dx:(x1-x0)/(spec.w-1),dz:(z1-z0)/(spec.h-1)});
+    const area={...spec,...regularGrid(id,spec,sample)};
+    const outer=satelliteRims[id];
+    if(outer){
+      // The intermediate DEM carries no satellite colour or landmark readings.
+      // Keep the inner boundary on its full-resolution triangles.
+      const elevation=Int16Array.from(decodeLayerBytes(outer.grid),v=>outer.base+v*outer.unit);
+      const rim=area.rim=regularGrid('rim-'+id,outer,elevation);
+      rim.feather=.92*Math.min(area.x0-rim.x0,rim.x1-area.x1,area.z0-rim.z0,rim.z1-area.z1);
+      rim.image=rimImagery[id];
+    }
+    areaCache.set(id,area);
   }
   return areaCache.get(id);
 }
@@ -60,11 +76,14 @@ function metres(area,x,z){
 }
 function inArea(area,x,z){return x>=area.x0&&x<=area.x1&&z>=area.z0&&z<=area.z1;}
 function terrainEdgeWeight(area,x,z,width){
-  const t=clamp(Math.min(x-area.x0,area.x1-x,z-area.z0,area.z1-z)/width,0,1);
+  const u=clamp(Math.min(x-area.x0,area.x1-x)/width,0,1);
+  const v=clamp(Math.min(z-area.z0,area.z1-z)/width,0,1);
+  if(area.rim||area.feather) return u*u*(3-2*u)*v*v*(3-2*v);
+  const t=Math.min(u,v);
   return t*t*(3-2*t);
 }
 function patchFeather(area){
-  return clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.19,2.6,10);
+  return area.feather??clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.19,2.6,10);
 }
 function coreFeather(area){
   return clamp(Math.min(area.x1-area.x0,area.z1-area.z0)*.28,.65,2.1);
@@ -74,7 +93,9 @@ function meshHeight(area,x,z){
   if(area===region) return value;
   const blend=terrainEdgeWeight(area,x,z,patchFeather(area));
   // Attach to the exact rendered parent triangles, not a separate bilinear DEM.
-  return blend===1?value:value*blend+overviewVectorHeight(getOverviewContext(),x,z)*1000*(1-blend);
+  if(blend===1) return value;
+  const base=area.rim?triangleHeight(area.rim,x,z):overviewVectorHeight(getOverviewContext(),x,z)*1000;
+  return value*blend+base*(1-blend);
 }
 /* @include src/map/shaders.js */const channels=[
   {name:'怒江',color:[.39,.79,.98,1]},
@@ -110,6 +131,7 @@ function backgroundElevation(x,z){
   return inArea(region,x,z)?metres(region,x,z):overviewVectorHeight(getOverviewContext(),x,z)*1000;
 }
 function currentElevation(area,x,z){
+  if(area.rim&&!inArea(area,x,z)&&inArea(area.rim,x,z)) return triangleHeight(area.rim,x,z);
   return inArea(area,x,z)?meshHeight(area,x,z):backgroundElevation(x,z);
 }
 function triangleHeight(area,x,z){
@@ -126,7 +148,7 @@ function coreHeightDelta(area,parent,x,z){
   return weight?(metres(area,x,z)-triangleHeight(parent,x,z))*weight:0;
 }
 function sceneElevation(detail,core,weight,x,z){
-  if(!core||!inArea(core,x,z)) return detail!==region&&!inArea(detail,x,z)
+  if(!core||!inArea(core,x,z)) return detail!==region&&!inArea(detail.rim||detail,x,z)
     ?overviewVectorHeight(getOverviewContext(),x,z)*1000:currentElevation(detail,x,z);
   return triangleHeight(detail,x,z)+coreHeightDelta(core,detail,x,z)*weight;
 }
@@ -279,6 +301,7 @@ const ridgeColorBounds=opticalBounds(overviewReliefData);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
+    rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
     detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,ridgeBounds:noClip,focusTone:noClip
@@ -453,7 +476,7 @@ function getMesh(view,area){
   if(view.terrain.has(area.id)) return view.terrain.get(area.id);
   const {w,h,axisX,axisZ,sample}=area;
   const parent=area.parent?getArea(area.parent):null;
-  const base=axisX||area===region?null:parent||getOverviewContext();
+  const base=axisX||area===region?null:parent||area.rim||getOverviewContext();
   const baseTile=base?getMesh(view,base):null;
   const baseAxes=baseTile?.axes;
   const baseVertices=baseTile?.vertices;
@@ -569,12 +592,13 @@ function getMesh(view,area){
     const localIds=[...view.terrain.keys()].filter(isLocalTile);
     if(localIds.length>4){
       const id=localIds.find(id=>id!==area.id&&id!==base?.id&&id!==view.detail?.id&&id!==view.core?.id);
-      const old=view.terrain.get(id);
-      if(old){
+      for(const key of [id,'rim-'+id]){
+        const old=view.terrain.get(key);
+        if(!old) continue;
         view.ground.remove(old.mesh);
         old.mesh.geometry.dispose();
         old.material.dispose();
-        view.terrain.delete(id);
+        view.terrain.delete(key);
       }
     }
   }
@@ -592,7 +616,7 @@ function deferBackdrop(view,area){
   return camera.zoom<5||Boolean(destination&&(destination.texture||!destination.settled));
 }
 function getOptical(view,area){
-  const imagery=satelliteData[area.id];
+  const imagery=area.image?area:satelliteData[area.id];
   if(!imagery?.image){
     if(imagery?.bundle) requestSceneLayer(imagery.bundle,({image})=>{
       if(typeof image!=='string') throw new Error('Incomplete satellite layer');
@@ -607,8 +631,13 @@ function getOptical(view,area){
     view.images.set(area.id,entry);
     const finish=()=>{
       entry.settled=true;
-      const local=[...view.images.entries()].filter(([id,item])=>isLocalTile(id)&&id!==area.id&&id!==state.area&&item.settled);
-      if(local.length>=4){
+      const outer=area.id.startsWith('rim-');
+      const local=[...view.images.entries()].filter(([id,item])=>{
+        if(!item.settled||id===area.id) return false;
+        if(outer) return id.startsWith('rim-')&&id!=='rim-'+state.area&&id!==view.detail?.rim?.id;
+        return isLocalTile(id)&&id!==state.area;
+      });
+      if(local.length>=(outer?2:4)){
         const [id,old]=local[0];
         old.texture?.dispose();
         view.images.delete(id);
@@ -639,7 +668,7 @@ function getOptical(view,area){
       upload();
     },{once:true});
     image.addEventListener('error',finish,{once:true});
-    image.src=satelliteData[area.id].image;
+    image.src=imagery.image;
   }
   const entry=view.images.get(area.id);
   if(entry.pending&&!view.uploadScheduled&&!deferBackdrop(view,area)){
@@ -663,9 +692,11 @@ function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
 function terrainLayerReady(id){
   const asset=demSource[id];
   if(asset?.height) return true;
-  if(asset?.bundle) requestSceneLayer(asset.bundle,({height,image,light})=>{
+  if(asset?.bundle) requestSceneLayer(asset.bundle,({height,image,light,rim,rimImage})=>{
     if(typeof height!=='string'||typeof (isLocalTile(id)?image:light)!=='string') throw new Error('Incomplete terrain bundle');
     asset.height=height;
+    if(rim) satelliteRims[id]=rim;
+    if(rimImage) rimImagery[id]=rimImage;
     if(isLocalTile(id)) satelliteData[id].image=image;
     else reliefLight[id]=light;
   },isLocalTile(id));
@@ -794,11 +825,20 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   const amount=updateTerrainMix(view,'ridgeMix',range?1:0);
   const focusTone=amount&&mask.range?[...mask.range.rgb,amount]:noClip;
   const corePhoto=core?getOptical(view,core):null;
+  const rim=detail.rim;
+  const rimPhoto=showPhoto&&rim?.image?getOptical(view,rim):null;
+  if(view.rim!==rim){
+    view.rim=rim;
+    view.rimMix=0;
+    view.rimMixFlight=null;
+  }
+  const rimMix=updateTerrainMix(view,'rimMix',Number(!!rimPhoto));
+  view.renderer.domElement.dataset.rimImagery=rimPhoto?detail.id:'';
   const planes=terrainClipPlanes(view.camera,exaggeration);
   const travelLod=localFlightFilter(view);
   function display(area,clipArea){
     const tile=getMesh(view,area);
-    const backdrop=area===context;
+    const backdrop=area===context||area===detail.rim;
     selectTerrainBlocks(tile,planes);
     if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
@@ -813,6 +853,7 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
       atlasMask:mask.texture,maskBounds:mask.bounds,ridgeBounds:mask.ridgeBounds,
       lighting:tile.light||rootTile.light,baseLighting:rootTile.light,overviewRelief:rootTile.overviewRelief,ridgeColorBounds,
       baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds:widePhoto?wideOpticalBounds:noClip,baseOpticalBounds,
+      rimOptical:rimPhoto,rimBounds:rimPhoto?areaBounds(rim):noClip,rimFeather:rim?.feather||0,rimMix:rimPhoto?rimMix:0,
       closeOptical:closePhoto,closeOpticalBounds:closePhoto?opticalBounds(closeAsset):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
       stationOptical:stationPhoto,stationOpticalBounds:stationPhoto?opticalBounds(stationAsset):noClip,hasStationOptical:Number(Boolean(stationPhoto)),
       coreOptical:corePhoto,
@@ -826,7 +867,8 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   // rasterization otherwise quantize the shared edge differently and can
   // leave a dotted one-pixel gap at oblique angles.
   const clipBounds=(tile,guard)=>[tile.x0+guard,tile.z0+guard,tile.x1-guard,tile.z1-guard];
-  display(context,detail===region?noClip:clipBounds(detail,.065));
+  display(context,detail===region?noClip:clipBounds(detail.rim||detail,.065));
+  if(detail.rim) display(detail.rim,clipBounds(detail,.065));
   if(detail!==region) display(detail,core?clipBounds(core,.018):noClip);
   if(core) display(core,noClip);
 }
@@ -1039,7 +1081,7 @@ function drawTerrain(canvas,camera,options={}){
     const locator=options.model&&options.focus&&state.placeContext;
     const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
     canvas.dataset.terrain=relief.id;
-    canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery='';
+    canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery=canvas.dataset.rimImagery='';
     const project=mapFallback(canvas,relief,options.model,mountainRanges[options.focusRange],options.bottomInset);
     nationalView.flat();
     return project;

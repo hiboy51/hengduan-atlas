@@ -2093,7 +2093,7 @@ function renderReferencePreview(){
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
     const regionalMosaic=currentImagery?.mosaic==='blue-marble-2004-07';
     const eox=closeupVisible&&!coreDate&&!regionalMosaic;
-    const hasEox=eox||[stationId,surroundId].some(id=>satelliteData[id]?.mosaic==='eox-2016');
+    const hasEox=eox||canvas.dataset.rimImagery||[stationId,surroundId].some(id=>satelliteData[id]?.mosaic==='eox-2016');
     root.querySelector('#ha-closeup-credit').hidden=model||!hasEox;
     const imageryCredit=coreDate?(stationId?'目标区':'卫星影像')+' · Sentinel-2 · '+coreDate:eox?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
     const elevationCredit=glo90?(core?'高程 · Copernicus GLO-30 / GLO-90':'高程 · Copernicus GLO-90'):
@@ -2381,7 +2381,7 @@ function renderReferencePreview(){
       if(!scene.inert) markMapStartup();
       frame=undefined;
       const view=rendererCache.get(canvas);
-      if(nationalView.locked()||flight||chapterFrame.insetFlight||controlsMoved||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.ridgeMixFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
+      if(nationalView.locked()||flight||chapterFrame.insetFlight||controlsMoved||view?.rimMixFlight||view?.coreRevealFlight||view?.modelBlendFlight||view?.modelScaleFlight||view?.ridgeMixFlight||view?.shadeFading||view?.elevationHandoff) queueRender();
       if(flying&&!flight) saveNavigationSnapshot();
       else if(moveCamera||controlsMoved) scheduleNavigationSnapshot();
     });

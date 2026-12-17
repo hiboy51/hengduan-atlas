@@ -87,6 +87,14 @@ def streaming_assets(destination):
                 elif field == "height" and name in light and name != "regional":
                     bundles[name] = {"height": entry.pop("height"), "light": light.pop(name)}
 
+    # Keep the intermediate DEM in the existing close-up request. The overview
+    # and the HD cores do not need a second copy of these grids.
+    rim_file = PROJECT / "data/terrain/satellite-rims.js"
+    rims = json.loads(rim_file.read_text().split("=", 1)[1].strip().removesuffix(";"))
+    image_file = PROJECT / "data/imagery/satellite-rims.js"
+    outer_images = json.loads(image_file.read_text().split("=", 1)[1].strip().removesuffix(";"))
+    if not outer_images.keys() <= rims.keys() <= bundles.keys():
+        raise ValueError("Unmapped satellite terrain")
     assets = destination / "tiles"
     assets.mkdir(parents=True, exist_ok=True)
     locations, sizes = {}, {}
@@ -99,6 +107,10 @@ def streaming_assets(destination):
             required = {"height", "light"}
         if set(fields) != required:
             raise ValueError(f"Incomplete streaming bundle: {name}")
+        if name in rims:
+            fields["rim"] = rims[name]
+        if name in outer_images:
+            fields["rimImage"] = outer_images[name]
         payload = json.dumps(fields, separators=(",", ":")).encode()
         version = hashlib.sha256(payload).hexdigest()[:12]
         filename = f"{name}-{version}.json"
@@ -107,6 +119,8 @@ def streaming_assets(destination):
         sizes[name] = len(payload)
 
     overrides = {
+        rim_file: "const satelliteRims={};",
+        image_file: "const rimImagery={};",
         light_file: light_declaration + "=" + json.dumps(light, separators=(",", ":")) + ";\n"
     }
     for path, (declaration, entries) in files.items():

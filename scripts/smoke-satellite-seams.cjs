@@ -9,6 +9,8 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const captures = process.argv[3];
 const timeout = 30000;
 const scenarios = [
+  ['genie-south','#group=genie-south','close-genie-south'],
+  ['zoige','#group=zoige','close-zoige-group'],
   ['siguniang','#group=siguniang','close-siguniang'],
   ['jiuzhai-core','#group=jiuzhai&member=jiuzhai-five-color&detail=1','close-jiuzhai','core-jiuzhai-five-color'],
   ['lijiang','#place=old-lijiang','close-lijiang'],
@@ -26,6 +28,20 @@ const waitForLayers=(page,imagery,core,station)=>page.waitForFunction(({imagery,
   return canvas?.dataset.mode==='webgl'&&canvas.dataset.imagery===imagery&&canvas.dataset.modelBlend==='0.000'&&
     (!core||canvas.dataset.core===core)&&(!station||canvas.dataset.stationImagery===station);
 },{imagery,core,station},{timeout});
+
+// Check the framebuffer, not the CSS backdrop. Even a partially uncovered
+// multisample pixel can form a dotted line along the parent tile's cutout.
+async function checkCoverage(scene,label){
+  const gaps=await scene.locator(':scope > canvas').evaluate(canvas=>{
+    const gl=canvas.getContext('webgl2');
+    const pixels=new Uint8Array(canvas.width*canvas.height*4);
+    gl.readPixels(0,0,canvas.width,canvas.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    let total=0;
+    for(let i=3;i<pixels.length;i+=4) if(pixels[i]!==255) total++;
+    return total;
+  });
+  assert.equal(gaps,0,label+' incomplete terrain coverage');
+}
 
 async function main(){
   if(captures) fs.mkdirSync(captures,{recursive:true});
@@ -60,6 +76,13 @@ async function main(){
           await page.goto(url.href,{waitUntil:'commit',timeout});
           await waitForLayers(page,imagery,core,station);
           assert.deepEqual(errors,[],name+' failed to render all satellite layers');
+          if(name==='genie-south'||name==='siguniang'){
+            await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.rimImagery===id,imagery,{timeout});
+            assert.equal(await page.locator('#ha-closeup-credit').getAttribute('hidden'),null);
+          }
+          if(name==='zoige') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
+          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core'].includes(name);
+          if(inspect) await checkCoverage(scene,name);
           if(station){
             const credit=page.locator('#ha-secondary-credit');
             assert.match(await credit.textContent(),/站位影像 .+ · \d{4}.* · 约 \d+ 米/,name);
@@ -70,7 +93,7 @@ async function main(){
           }
           const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
           await shot('');
-          if(name==='siguniang'){
+          if(name==='siguniang'||name==='genie-south'){
             const canvas=scene.locator(':scope > canvas');
             const {x,y,width,height}=await canvas.boundingBox();
             const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);
@@ -92,6 +115,7 @@ async function main(){
             },heading,{timeout});
             await waitForLayers(page,imagery,core,station);
             assert.deepEqual(errors,[],name+' failed under rotation');
+            await checkCoverage(scene,name+' rotated');
             await shot('-rotated');
           }
           console.log(viewport.width,name,'satellite layers verified');

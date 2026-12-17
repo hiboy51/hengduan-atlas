@@ -79,6 +79,26 @@ def check_data():
     assert set(group_dem) == set(group_photo)
     elevations.update({key: value for key, value in group_dem.items() if key.startswith("close-")})
     imagery.update({key: value for key, value in group_photo.items() if key.startswith("close-")})
+    rims = read_literal("data/terrain/satellite-rims.js")
+    assert "close-genie-south" in rims
+    outer_images = read_literal("data/imagery/satellite-rims.js")
+    review = json.loads((PROJECT / "data/imagery/satellite-rims.json").read_text())
+    assert review["layer"] == "s2cloudless" and review["year"] == 2016
+    assert outer_images.keys() == review["tiles"].keys() <= rims.keys()
+    for key, encoded in outer_images.items():
+        entry = review["tiles"][key]
+        assert entry["bounds"] == rims[key]["bounds"], key
+        prefix, payload = encoded.split(",", 1)
+        assert prefix == "data:image/webp;base64", key
+        assert hashlib.sha256(b64decode(payload, validate=True)).hexdigest() == entry["sha256"], key
+    for key, rim in rims.items():
+        assert key.startswith("close-") and key in elevations, key
+        west, south, east, north = elevations[key]["bounds"]
+        left, bottom, right, top = rim["bounds"]
+        assert left < west < east < right and bottom < south < north < top, key
+        assert 1 <= rim["unit"] <= 32 and min(rim["w"], rim["h"]) >= 2, key
+        heights = b64decode(rim["grid"], validate=True)
+        assert len(heights) == rim["w"] * rim["h"] and 0 <= rim["base"] <= rim["base"] + rim["unit"] * max(heights) < 9000, key
     assert base_places <= set(index), "An original landmark lost its closeup."
     allowed_types = {"site", "peak", "lake", "ice", "pass", "viewpoint", "town"}
     primary_types = {**base_types, **{key: entry["type"] for key, entry in extra.items()}}
@@ -434,6 +454,8 @@ def check_streaming_build(index):
     assert bundles, "The web build must reference on-demand tiles."
     sizes = dict(re.findall(r'"bundle":"([^"]+)","bytes":(\d+)', page))
     assert set(sizes) == bundles, 'Missing byte counts for map progress.'
+    rims = read_literal("data/terrain/satellite-rims.js")
+    outer_images = read_literal("data/imagery/satellite-rims.js")
     for bundle in sorted(bundles):
         name = re.fullmatch(r"tiles/([a-z0-9-]+)-([0-9a-f]{12})\.json", bundle)
         assert name, f"Invalid or non-relative tile path: {bundle}"
@@ -441,6 +463,10 @@ def check_streaming_build(index):
         assert len(payload) == int(sizes[bundle]), bundle
         assert hashlib.sha256(payload).hexdigest().startswith(name[2]), f"Tile digest mismatch: {bundle}"
         layers = json.loads(payload)
+        if name[1] in rims:
+            assert layers.pop("rim") == rims.pop(name[1]), f"Wrong intermediate DEM: {bundle}"
+        if name[1] in outer_images:
+            assert layers.pop("rimImage") == outer_images.pop(name[1]), f"Wrong intermediate image: {bundle}"
         if name[1].startswith(("core-", "close-")):
             expected = {"image", "height"}
         elif name[1] in {"overview-context", "regional"}:
@@ -449,6 +475,7 @@ def check_streaming_build(index):
             expected = {"height", "light"}
         assert set(layers) == expected, f"Wrong layer fields: {bundle}"
         assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
+    assert not rims and not outer_images, "Unbundled satellite surround"
     photo_paths = set(re.findall(r'"src":"(tiles/photo-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
     assert len(photo_paths) == len(json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8")))
     plates = set(re.findall(r'"src":"(tiles/plate-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
