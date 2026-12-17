@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {checkMapClick} = require('./check-interaction.cjs');
+const {checkMapClick,checkReadingClick} = require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -85,7 +85,7 @@ async function checkLargeMobileText(browser) {
       await page.waitForFunction(() => !document.fullscreenElement && document.querySelector('.map-fullscreen-toggle').textContent === '全屏地图');
       await fs.click();
       await page.waitForFunction(() => !!document.fullscreenElement);
-      await page.locator('[data-mobile-view=reading]').click();
+      await checkReadingClick(page);
       await page.locator('.map-fullscreen-rescue .map-fullscreen-toggle').waitFor({state: 'visible', timeout});
       assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
       if (viewport.width === 390) {
@@ -107,7 +107,7 @@ async function checkLargeMobileText(browser) {
       const hint=await page.locator('.mobile-camera-tools .map-help p').boundingBox();
       assert.ok(hint&&hint.x>=0&&hint.y>=0&&hint.x+hint.width<=viewport.width+1,'Help stays inside the viewport');
       await page.locator('.mobile-camera-tools .map-help summary').click();
-      await page.locator('[data-mobile-view=reading]').click();
+      await checkReadingClick(page);
       await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
       await page.locator('[data-mobile-view=map]').click();
       await page.locator('#ha-scene > canvas').waitFor({state: 'visible', timeout});
@@ -181,7 +181,7 @@ async function checkFullscreenNavigation(page, mobile) {
     throw error;
   }
   if (mobile) {
-    await page.locator('[data-mobile-view=reading]').click();
+    await checkReadingClick(page);
     await assertActive('Chapter reading', true);
     await page.locator('#ha-reading-credit').click();
     await page.locator('#ha-attribution[open]').waitFor();
@@ -362,7 +362,7 @@ async function checkViewpointScenes(browser) {
         await together.click();
         await graphic.waitFor({state:'visible', timeout});
         assert.equal(new URL(page.url()).hash, '#place=' + id);
-        if (mobile) await page.locator('[data-mobile-view=reading]').click();
+        if (mobile) await checkReadingClick(page);
         await page.getByText('沿观景方向的地形示意，不是现场实景。').waitFor({state:'visible',timeout});
         await page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}).click();
         assert.equal(new URL(page.url()).hash,'#place=yala');
@@ -414,7 +414,7 @@ async function checkSatelliteDirectoryShortcuts(browser) {
     const mobile=viewport.width<760;
     const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
     try{
-      const openReading=async()=>{if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});};
+      const openReading=async()=>{if(mobile) await checkReadingClick(page,timeout);};
       const explore=page.locator('#atlas-explore');
       const trigger=page.locator('.head [data-mode=places]');
       for(const [hash,category] of fixtures){
@@ -459,7 +459,7 @@ async function checkFullGeographyGuide(browser) {
     try{
       await page.goto(new URL('?overview-guide=full#story=overview',base).href,{waitUntil:'commit',timeout});
       await page.locator('#hengduan-atlas:not([data-atlas-loading])').waitFor({timeout});
-      if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});
+      if(mobile) await checkReadingClick(page,timeout);
       const guide=page.locator('#ha-river-guide .geography-guide');
       await guide.waitFor({timeout});
       assert.equal(await page.locator('#ha-river-guide .geography-guide').count(),1);
@@ -469,7 +469,7 @@ async function checkFullGeographyGuide(browser) {
       assert.ok(await guide.evaluate(node=>node.scrollWidth<=node.clientWidth+1),'Full guide must fit the viewport');
       await guide.getByRole('button',{name:'怒江',exact:true}).click({timeout});
       await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('river')==='146',null,{timeout});
-      if(mobile) await page.locator('[data-mobile-view=reading]').click({timeout});
+      if(mobile) await checkReadingClick(page,timeout);
       await guide.locator('.range-index-link').last().click({timeout});
       await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('range')==='gaoligong',null,{timeout});
       console.log('Verified all 7 ranges and 6 rivers directly visible and usable at '+viewport.width+' px.');
@@ -514,7 +514,7 @@ async function smoke() {
         milestones.visibleMs=Date.now()-start;
       }finally{console.log('Yala closeup',JSON.stringify(milestones));}
       if (mobile) {
-        await page.locator('[data-mobile-view=reading]').click();
+        await checkReadingClick(page);
         await page.locator('#ha-reading-panel').waitFor({state: 'visible', timeout});
         await page.locator('[data-mobile-view=map]').click();
         await canvas.waitFor({state: 'visible', timeout});

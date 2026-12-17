@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -59,8 +60,8 @@ async function expectSelected(page, member) {
 
 async function tapReadingIfNeeded(page, target) {
   if (!(await target.isVisible())) {
-    const reading = page.locator('[data-mobile-view=reading]');
-    if (await reading.isVisible()) await reading.click({timeout});
+    const reading = page.locator('button[data-mobile-view=reading]');
+    if (await reading.isVisible()) await checkReadingClick(page,timeout);
   }
   await target.waitFor({state: 'visible', timeout});
 }

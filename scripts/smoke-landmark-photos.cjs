@@ -3,6 +3,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
 const photos=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/imagery/landmark-photos.json'),'utf8'));
 const referenceData=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/external-landmark-photos.js'),'utf8').split('const landmarkExternalPhotos=',2)[1].trim().replace(/;$/,''));
@@ -52,7 +53,7 @@ async function checkPhoto(page,id,offline=false){
       await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
       if(mobile){
         assert.equal(fetched.length,0,'Hidden overview must not request photos');
-        await page.locator('button[data-mobile-view=reading]').click();
+        await checkReadingClick(page);
       }
       const panorama=page.locator('.reading-header .plate img');
       await panorama.evaluate(img=>img.decode());

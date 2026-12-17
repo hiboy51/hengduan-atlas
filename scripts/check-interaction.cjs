@@ -33,4 +33,16 @@ async function checkMapClick(button, label, verify, responseBudget = 30000) {
   }
 }
 
-module.exports={checkMapClick};
+// The atlas can set data-mobile-view on the map container too. Always
+// exercise the button and verify that the reading panel is usable.
+async function checkReadingClick(page,responseBudget=30000){
+  const reading=page.locator('button[data-mobile-view=reading]');
+  await checkMapClick(reading,'open reading panel',budget=>page.waitForFunction(()=>{
+    const button=document.querySelector('button[data-mobile-view=reading]');
+    const panel=document.querySelector('#ha-reading-panel');
+    return button?.getAttribute('aria-pressed')==='true'&&panel&&!panel.inert&&
+      panel.clientWidth>0&&panel.clientHeight>0&&getComputedStyle(panel).visibility==='visible';
+  },null,{polling:80,timeout:budget}),responseBudget);
+}
+
+module.exports={checkMapClick,checkReadingClick};

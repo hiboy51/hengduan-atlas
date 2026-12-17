@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 30000;
 const data = file => {
@@ -26,7 +27,7 @@ async function checkExtent(browser, viewport, flat=false) {
     await page.waitForFunction(mode=>document.querySelector('#ha-scene > canvas')?.dataset.mode===mode,flat?'relief':'webgl',{timeout});
     // WebGL is initialized before the national opening releases pointer input.
     await page.locator('#hengduan-atlas:not([data-atlas-loading]):not([data-scale-flight]) #ha-scene[data-scale-view=regional]').waitFor({state:'visible',timeout});
-    if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
+    if(mobile) await checkReadingClick(page,timeout);
     const toggleExtent=async()=>{
       const scope=page.locator('details').filter({has:page.locator('.extent-button')});
       if(!await scope.evaluate(node=>node.open)) await scope.locator('summary').click({timeout});
@@ -73,7 +74,7 @@ async function checkExtent(browser, viewport, flat=false) {
     for(const [name,left,top,right,bottom] of boxes.after){
       assert.ok(left>=0&&top>=0&&right<=boxes.w&&bottom<=boxes.h,name+' is clipped');
     }
-    if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
+    if(mobile) await checkReadingClick(page,timeout);
     await toggleExtent();
     assert.equal(await page.locator('.extent-label').count(),0);
     console.log('Extent enter, landing and exit:',viewport.width,viewport.height,flat?'2D':'3D');

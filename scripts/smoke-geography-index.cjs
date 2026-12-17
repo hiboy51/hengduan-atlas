@@ -1,6 +1,6 @@
 // Verify the overview cues for all seven ranges and six rivers.
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {checkMapClick}=require('./check-interaction.cjs');
+const {checkMapClick,checkReadingClick}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const cases={
@@ -11,8 +11,8 @@ const hasGroup={range:new Set(['minshan','qionglai','daxue','shaluli','nu']),riv
 const timeout=20000;
 async function readIfNeeded(page,control){
   if(!await control.isVisible()){
-    const reading=page.locator('[data-mobile-view=reading]');
-    if(await reading.isVisible()) await reading.click({timeout});
+    const reading=page.locator('button[data-mobile-view=reading]');
+    if(await reading.isVisible()) await checkReadingClick(page,timeout);
   }
 }
 // A settled screenshot misses a layout change in the frame before the zoom.
