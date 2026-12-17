@@ -36,10 +36,15 @@ async function test(browser,width,flat=false){
     });
     const visit=async(id,story)=>{
       await click('.chapter-jump');
-      await page.waitForFunction(id=>location.hash==='#place='+id,id);
-      await page.waitForFunction(()=>document.querySelector('.chapter-field').hidden);
-      await page.goBack();
-      await page.waitForFunction(story=>location.hash==='#story='+story&&!document.querySelector('.chapter-field').hidden,story);
+      await page.waitForFunction(id=>location.hash==='#place='+id&&document.querySelector('.chapter-field').hidden,
+        id,{polling:100});
+      await page.goBack({waitUntil:'commit'});
+      await page.waitForFunction(story=>{
+        const hash='#story='+story, target=history.state?.atlas;
+        const view=document.querySelector('#ha-scene > canvas').dataset;
+        return location.hash===hash&&target?.route===hash&&!document.querySelector('.chapter-field').hidden&&
+          view.cameraZoom===target.camera.zoom.toFixed(3)&&view.cameraPitch===target.camera.angle.toFixed(3);
+      },story,{polling:100});
     };
     await chapter('relief');
     assert.ok(await checkControls(),'The profile must not cover the latitude slider');

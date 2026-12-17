@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Print the real command expansion for the coverage contract, without launching Chromium.
+if [[ ${1:-} == --list ]]; then
+  shift
+  node() { printf '%s\n' "$*"; }
+fi
 suite=${1:?Expected browser suite name}
 base=${2:-http://127.0.0.1:8765/web/}
 cd "$(dirname "$0")/.."
@@ -21,17 +26,23 @@ case "$suite" in
     run exploration
     run web
     ;;
+  navigation-reference-*) run web "${suite#navigation-}" ;;
   navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
   exploration) node scripts/check-pinyin.cjs; run exploration ;;
   trails) run trails ;;
   chapters) run chapters; run chapter-touch ;;
   west-sichuan) run west-sichuan ;;
+  flight-*)
+    [[ $suite =~ ^flight-(desktop|mobile)-([1-9][0-9]*)-of-([1-9][0-9]*)$ ]] || exit 2
+    run group-motion "${BASH_REMATCH[2]}/${BASH_REMATCH[3]}" "${BASH_REMATCH[1]}"
+    ;;
   group-motion-mobile-*) run group-motion "${suite##*-}/3" mobile ;;
   group-motion-desktop-*) run group-motion "${suite##*-}/5" desktop ;;
   group-motion-*) run group-motion "${suite#group-motion-}/4" ;;
   groups-mobile) run groups mobile ;;
   groups-desktop) run groups desktop ;;
-  groups-desktop-links) run groups desktop links ;;
+  groups-desktop-links|groups-desktop-controls|groups-desktop-marker) run groups desktop "${suite#groups-desktop-}" ;;
+  groups-mobile-links|groups-mobile-controls|groups-mobile-marker-normal) run groups mobile "${suite#groups-mobile-}" ;;
   # Give the two animated cold starts their own fresh browser and timing.
   groups-desktop-details) run groups desktop marker; run groups desktop controls ;;
   groups-mobile-slow-return) run groups mobile marker ;;
@@ -45,24 +56,27 @@ case "$suite" in
   national-view) run national-view ;;
   sound) run sound ;;
   ui-motion) run ui-motion ;;
-  terrain)
+  transitions-*) run map-transitions "${suite#transitions-}" ;;
+  terrain|terrain-entry)
     node scripts/check-map-motion-clock.cjs
     run reduced-motion
     run lake-entry
-    run map-transitions
+    if [[ $suite == terrain ]]; then run map-transitions; fi
     ;;
   map-labels) run map-labels; run paper-labels; run dense-groups ;;
   basin-framing) run basin-framing ;;
   paper-labels) run paper-labels ;;
   extents) for size in desktop mobile short flat; do run map-framing "extent-$size"; done ;;
   extent-*) run map-framing "$suite" ;;
-  scenic-desktop)
+  scenic-views-desktop) run map-framing scenic-desktop ;;
+  scenic-desktop|sightlines)
     node scripts/check-sightline.cjs
     run sightline
-    run map-framing "$suite"
+    if [[ $suite == scenic-desktop ]]; then run map-framing "$suite"; fi
     ;;
   scenic-*) run map-framing "$suite" ;;
   satellite-seams) run satellite-seams ;;
+  satellite-seams-desktop|satellite-seams-mobile) run satellite-seams "--${suite#satellite-seams-}" ;;
   terrain-blocks) run terrain-blocks ;;
   group-render) node scripts/measure-group-render.cjs "$base" ;;
   loading) run loading ;;
@@ -72,6 +86,11 @@ case "$suite" in
   saddles) run saddles mobile; run saddles desktop ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
+  layout-mobile) run mobile-canvas; run mobile-viewport ;;
+  layout-typography) run typography ;;
+  layout-geography) run geography-index ;;
+  content-photos) run landmark-photos ;;
+  content-atlas) run landmark-elevations; run added-atlas-landmarks; run genie-south ;;
   layout)
     run mobile-canvas
     run mobile-viewport

@@ -6,7 +6,9 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
-const captures = process.argv[3];
+const device = process.argv[3]?.startsWith('--') ? process.argv[3].slice(2) : 'both';
+assert.ok(['desktop', 'mobile', 'both'].includes(device), 'Unknown satellite viewport');
+const captures = device === 'both' ? process.argv[3] : process.argv[4];
 const timeout = 30000;
 const scenarios = [
   ['genie-south','#group=genie-south','close-genie-south'],
@@ -49,6 +51,7 @@ async function main(){
   try{
     for(const viewport of [{width:1378,height:930},{width:320,height:750}]){
       const mobile=viewport.width<=760;
+      if(device!=='both' && device!==(mobile?'mobile':'desktop')) continue;
       const page=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));

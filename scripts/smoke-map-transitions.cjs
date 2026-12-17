@@ -17,7 +17,8 @@ async function inspectFrames(page) {
       const data = {
         blend: Number(canvas.dataset.modelBlend), model: scene.dataset.model === 'true',
         readout: readout.textContent,
-        heading: compass.style.transform, url: location.hash,
+        heading: compass.style.transform, zoom: canvas.dataset.cameraZoom,
+        pitch: canvas.dataset.cameraPitch, url: location.hash,
       };
       const previous = frames.at(-1);
       if (!previous || Object.keys(data).some(key => previous[key] !== data[key])) frames.push({...data, at: performance.now()});
@@ -25,7 +26,7 @@ async function inspectFrames(page) {
     sample();
     const observer = new MutationObserver(sample);
     observer.observe(scene, {attributes: true, attributeFilter: ['data-model']});
-    observer.observe(canvas, {attributes: true, attributeFilter: ['data-model-blend']});
+    observer.observe(canvas, {attributes: true, attributeFilter: ['data-model-blend', 'data-camera-zoom', 'data-camera-pitch']});
     observer.observe(readout, {childList: true});
     observer.observe(compass, {attributes: true, attributeFilter: ['style']});
     window.mapTransitionTrace = {observer, frames};
@@ -36,13 +37,17 @@ const getFrames = page => page.evaluate(() => window.mapTransitionTrace.frames);
 const pose = page => page.evaluate(() => [
   document.querySelector('#ha-reading').textContent,
   document.querySelector('.compass i').style.transform,
+  document.querySelector('#ha-scene > canvas').dataset.cameraZoom,
+  document.querySelector('#ha-scene > canvas').dataset.cameraPitch,
 ]);
 
 async function waitPose(page, expected) {
-  await page.waitForFunction(([readout, heading]) =>
+  await page.waitForFunction(([readout, heading, zoom, pitch]) =>
     document.querySelector('#ha-reading').textContent === readout &&
-    document.querySelector('.compass i').style.transform === heading,
-  expected, {timeout});
+    document.querySelector('.compass i').style.transform === heading &&
+    document.querySelector('#ha-scene > canvas').dataset.cameraZoom === zoom &&
+    document.querySelector('#ha-scene > canvas').dataset.cameraPitch === pitch,
+  expected, {timeout, polling: 100});
 }
 
 async function waitBasemap(page, model) {
@@ -52,7 +57,7 @@ async function waitBasemap(page, model) {
     const boundaries = Number(canvas.dataset.provinceLines);
     return scene.dataset.model === String(model) && canvas.dataset.modelBlend === (model ? '1.000' : '0.000') &&
       (model ? boundaries > 0 : boundaries === 0);
-  }, model, {timeout}).catch(async error => {
+  }, model, {timeout, polling: 100}).catch(async error => {
     const rendered = await page.evaluate(() => {
       const scene = document.querySelector('#ha-scene');
       const canvas = scene?.querySelector('canvas');
@@ -60,7 +65,7 @@ async function waitBasemap(page, model) {
         boundaries: canvas?.dataset.provinceLines, core: canvas?.dataset.core,
         frames: window.mapTransitionTrace?.frames.slice(-6)};
     }).catch(() => null);
-    console.error('Basemap did not settle', {expectedModel: model, rendered});
+    console.error('Basemap did not settle', JSON.stringify({expectedModel: model, rendered}));
     throw error;
   });
   const pixels=await page.locator('#ha-scene > canvas').evaluate(canvas=>{
@@ -76,8 +81,13 @@ async function waitBasemap(page, model) {
 async function waitSettled(page, route){
   await page.waitForFunction(route => {
     const latest=window.mapTransitionTrace.frames.at(-1);
-    return latest?.url===route&&performance.now()-latest.at>=240;
-  }, route, {timeout});
+    const target=history.state?.atlas;
+    // A single software-rendered frame can itself take longer than the quiet
+    // interval. Only start counting quiet time on the rendered destination.
+    return latest?.url===route&&target?.route===route&&
+      latest.zoom===target.camera.zoom.toFixed(3)&&latest.pitch===target.camera.angle.toFixed(3)&&
+      performance.now()-latest.at>=240;
+  }, route, {timeout, polling: 100});
 }
 
 async function assertMovement(page, {blend, reduced = false, route}) {
@@ -100,8 +110,8 @@ async function check(browser, viewport, reduced = false) {
   });
   try {
     await page.goto(new URL('#place=yala', base).href, {waitUntil: 'commit', timeout});
-    await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.core === 'core-yala',
-      null, {timeout});
+    await page.waitForFunction(() => document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene > canvas')?.dataset.core === 'core-yala',
+      null, {timeout, polling: 100});
     await waitBasemap(page, false);
     if (mobile && !reduced) {
       await page.getByRole('button', {name: '全屏地图', exact: true}).tap({timeout});
@@ -161,7 +171,7 @@ async function check(browser, viewport, reduced = false) {
       await activate(page.locator('[data-mobile-view=map]'));
       await waitPose(page, overview);
       const frames = await getFrames(page);
-      assert.equal(new Set(frames.map(frame => frame.readout + frame.heading)).size, 1,
+      assert.equal(new Set(frames.map(frame => JSON.stringify([frame.readout, frame.heading, frame.zoom, frame.pitch]))).size, 1,
         'A reading pane toggle must not change the camera');
       assert.ok(frames.every(frame => frame.blend === 1), 'A reading pane toggle must not blend basemaps');
     }
@@ -216,7 +226,7 @@ async function checkDirectLandmarkFlight(browser){
     const end=angle((await pose(page))[1]);
     const frames=await getFrames(page);
     const angles=frames.map(f=>angle(f.heading)).filter(Number.isFinite);
-    assert.ok(angles.length>=5,'Expected several rendered poses during the flight');
+    assert.ok(new Set(angles).size>=5,'Expected several rendered headings during the flight: '+angles);
     assert.ok(angles.every(a=>a>=Math.min(start,end)-.15&&a<=Math.max(start,end)+.15),
       'A direct flight should not swing past the destination heading or briefly turn north');
     assert.ok(frames.some(f=>f.model),'A far HD-to-HD flight should include a wide view: '+JSON.stringify(frames.slice(-12)));
@@ -225,13 +235,19 @@ async function checkDirectLandmarkFlight(browser){
 }
 
 (async () => {
+  const suite = process.argv[3] || 'all';
+  assert.ok(['all', 'mobile', 'desktop', 'history'].includes(suite), 'Unknown map transition suite: ' + suite);
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
-    await check(browser, {width: 390, height: 844});
-    await check(browser, {width: 1378, height: 950});
-    await check(browser, {width: 390, height: 844}, true);
-    await checkFarHistory(browser);
-    await checkDirectLandmarkFlight(browser);
+    if (suite === 'all' || suite === 'mobile') {
+      await check(browser, {width: 390, height: 844});
+      await check(browser, {width: 390, height: 844}, true);
+    }
+    if (suite === 'all' || suite === 'desktop') await check(browser, {width: 1378, height: 950});
+    if (suite === 'all' || suite === 'history') {
+      await checkFarHistory(browser);
+      await checkDirectLandmarkFlight(browser);
+    }
   } finally {
     await browser.close();
   }

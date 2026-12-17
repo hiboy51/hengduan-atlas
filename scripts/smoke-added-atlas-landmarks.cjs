@@ -66,14 +66,16 @@ async function reading(p){
     await p.waitForFunction(()=>{
      const s=document.querySelector('#ha-scene'),o=s.querySelector('.group-overlay');
      return s.dataset.scenic==='true'&&!o.hidden&&getComputedStyle(o.querySelector('line')).visibility==='visible'&&
-       ['zoige-observation','zoige-yellow-river-bend'].every(id=>!o.querySelector('[data-group-marker="'+id+'"]')?.hidden);
-    },null,{timeout});
+       ['zoige-observation','zoige-yellow-river-bend'].every(id=>o.querySelector('[data-group-marker="'+id+'"]')?.hidden===false);
+    },null,{timeout,polling:100});
     for(const id of ['sanjiang-maduo','zhaling','eling','tongtian-bridge','zhimenda','sanjiang-zaduo','sanjiang-angsai']){
-     await p.evaluate(key=>location.hash='group=sanjiangyuan&member='+key+'&detail=1',id);
-     await p.waitForFunction(key=>{
+     const hash='#group=sanjiangyuan&member='+id+'&detail=1';
+     await p.evaluate(hash=>{location.hash=hash;},hash);
+     await p.waitForFunction(({hash,key})=>{
       const c=document.querySelector('#ha-scene > canvas');
-      return c?.dataset.core==='core-'+key&&c.dataset.imagery==='close-context-'+key;
-     },id,{timeout}).catch(async error=>{
+      return location.hash===hash&&history.state?.atlas?.route===hash&&
+        c?.dataset.core==='core-'+key&&c.dataset.imagery==='close-context-'+key;
+     },{hash,key:id},{timeout,polling:100}).catch(async error=>{
       const state=await p.evaluate(key=>{
        const c=document.querySelector('#ha-scene > canvas');
        const {mode,terrain,core,imagery}=c?.dataset||{};

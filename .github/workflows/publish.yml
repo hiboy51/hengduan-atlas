@@ -22,13 +22,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: atlas-${{ github.ref }}
-  cancel-in-progress: false
+  # An ordinary test, even on main, must never queue behind or evict a release.
+  group: atlas-${{ github.ref }}-${{ (inputs.candidate != '' || inputs.accepted_sha != '') && 'release' || 'test' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
       publish: ${{ steps.gate.outputs.publish }}
       index_digest: ${{ steps.release.outputs.index_digest }}
       tile: ${{ steps.release.outputs.tile }}
@@ -47,6 +50,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Check browser coverage and plan jobs
+        id: plan
+        run: |
+          python scripts/test_browser_matrix.py
+          echo "matrix=$(python scripts/browser_matrix.py)" >> "$GITHUB_OUTPUT"
       - name: Build and check the atlas
         run: |
           python scripts/test_candidate.py
@@ -64,12 +72,26 @@ jobs:
           python scripts/check_dispatch.py
           echo 'publish=true' >> "$GITHUB_OUTPUT"
       - name: Bundle the exact build for browser checks
-        run: tar -cf "$RUNNER_TEMP/atlas-browser-input.tar" -C dist index.html web
+        run: |
+          # Only these small source files are read by the checks. No per-job
+          # repository checkout or package resolution, and no offline HTML here.
+          npm install --no-audit --no-fund --ignore-scripts --no-save --package-lock=false playwright@1.65.1
+          tar -cf "$RUNNER_TEMP/atlas-browser-input.tar" dist/web scripts/*.cjs scripts/run-browser-checks.sh \
+            content src data/imagery/landmark-photos.json data/terrain/landmark-elevations.js \
+            node_modules/playwright node_modules/playwright-core
       - name: Store browser check input
         uses: actions/upload-artifact@v4
         with:
           name: atlas-browser-input
           path: ${{ runner.temp }}/atlas-browser-input.tar
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 2
+      - name: Store the offline file for its browser check
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-offline
+          path: dist/index.html
           if-no-files-found: error
           compression-level: 1
           retention-days: 2
@@ -96,70 +118,41 @@ jobs:
     name: Browser checks / ${{ matrix.suite }}
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix:
-        suite:
-          - group-motion-desktop-1
-          - group-motion-desktop-2
-          - group-motion-desktop-3
-          - group-motion-desktop-4
-          - group-motion-desktop-5
-          - group-motion-mobile-1
-          - group-motion-mobile-2
-          - group-motion-mobile-3
-          - groups-desktop-links
-          - groups-desktop-details
-          - terrain
-          - navigation-desktop
-          - navigation-reference
-          - navigation-mobile
-          - groups-mobile
-          - content
-          - layout
-          - basin-framing
-          - scenic-desktop
-          - extents
-          - saddles
-          - exploration
-          - trails
-          - chapters
-          - west-sichuan
-          - loading
-          - map-labels
-          - satellite-seams
-          - groups-mobile-slow-return
-          - scenic-mobile
+      matrix: ${{ fromJSON(needs.build.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+          package-manager-cache: false
       - uses: actions/download-artifact@v4
         with:
           name: atlas-browser-input
           path: ${{ runner.temp }}
       - name: Restore the validated build
-        run: |
-          mkdir -p dist
-          tar -xf "$RUNNER_TEMP/atlas-browser-input.tar" -C dist
+        run: tar -xf "$RUNNER_TEMP/atlas-browser-input.tar"
+      - uses: actions/download-artifact@v4
+        if: matrix.suite == 'content-photos'
+        with:
+          name: atlas-offline
+          path: dist
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install Chromium for the browser check
-        run: |
-          npm install --no-save --package-lock=false playwright@1.65.1
-          npx --no-install playwright install --with-deps --only-shell chromium
+        timeout-minutes: 4
+        run: node node_modules/playwright/cli.js install --with-deps --only-shell chromium
       - name: Test the atlas over HTTP
+        timeout-minutes: 18
         env:
           SUITE: ${{ matrix.suite }}
         run: |
           set -euo pipefail
           logs="$RUNNER_TEMP/atlas-browser-logs"
           mkdir -p "$logs"
+          echo "CPU: $(nproc), $(uname -m), ${ImageOS:-unknown} ${ImageVersion:-unknown}"
           python -u -m http.server 8765 --bind 127.0.0.1 --directory dist > "$logs/http.log" 2>&1 &
           server_pid=$!
           (
@@ -173,7 +166,10 @@ jobs:
           sample_pid=$!
           trap 'kill "$server_pid" "$sample_pid" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
-          bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 | tee "$logs/browser.log"
+          # Preserve Playwright's actionability trace for failures, without
+          # flooding the console or turning errors into successful retries.
+          DEBUG=pw:api DEBUG_COLORS=0 bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 |
+            tee "$logs/browser.log" | sed -u '/pw:api/d'
       - name: Report individual browser checks
         if: always()
         env:
@@ -191,7 +187,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: atlas-browser-logs-${{ matrix.suite }}
+          name: atlas-browser-logs-${{ matrix.suite }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/atlas-browser-logs
           if-no-files-found: ignore
           retention-days: 5

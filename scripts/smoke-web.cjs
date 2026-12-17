@@ -127,6 +127,37 @@ async function checkLargeMobileText(browser) {
   }
 }
 
+async function waitForOverviewFrame(page, fullscreen) {
+  const deadline = performance.now() + timeout;
+  // The room for the terrain changes on fullscreen entry. The DOM and route
+  // can update before SwiftShader presents even the preceding overview.
+  const pending = await page.waitForFunction(fullscreen => {
+    const scene = document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene');
+    const canvas = scene?.querySelector(':scope > canvas');
+    const target = history.state?.atlas;
+    if (!canvas || location.hash !== '#story=overview' || target?.route !== location.hash ||
+        Boolean(document.fullscreenElement) !== fullscreen || scene.dataset.model !== 'true' ||
+        canvas.dataset.modelBlend !== '1.000' || canvas.width !== canvas.clientWidth ||
+        canvas.height !== canvas.clientHeight || canvas.dataset.cameraZoom !== target.camera.zoom.toFixed(3) ||
+        canvas.dataset.cameraPitch !== target.camera.angle.toFixed(3)) return false;
+    const gl = canvas.getContext('webgl2');
+    const sync = gl?.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!sync) throw new Error('Could not track the rendered overview before fullscreen navigation');
+    gl.flush();
+    return {gl, sync};
+  }, fullscreen, {timeout, polling: 100});
+  try {
+    await page.waitForFunction(({gl, sync}) => {
+      const status = gl.clientWaitSync(sync, 0, 0);
+      if (status === gl.WAIT_FAILED || gl.isContextLost()) throw new Error('Overview GPU fence failed');
+      return status === gl.ALREADY_SIGNALED || status === gl.CONDITION_SATISFIED;
+    }, pending, {polling: 100, timeout: Math.max(1, deadline - performance.now())});
+  } finally {
+    await pending.evaluate(({gl, sync}) => gl.deleteSync(sync));
+    await pending.dispose();
+  }
+}
+
 async function checkFullscreenNavigation(page, mobile) {
   const fs = page.getByRole('button', {name: '退出全屏', exact: true});
   const rescue = page.locator('.map-fullscreen-rescue button');
@@ -136,12 +167,38 @@ async function checkFullscreenNavigation(page, mobile) {
     await fs.waitFor({state: 'visible', timeout});
     assert.equal(await rescue.count(), Number(parked), step + ': exit position');
   };
-  await page.getByRole('button', {name: '全屏地图', exact: true}).click();
-  await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas');
-  for (const story of ['relief', 'rivers', 'overview']) {
-    await page.locator('[data-story=' + story + ']').click();
-    assert.equal(new URL(page.url()).hash, '#story=' + story);
-    await assertActive(story);
+  // Exercise native actionability and require the effect within the same
+  // deadline. A second rAF from the fullscreen WebGL resize is unnecessary.
+  const inputBudget = 30000;
+  let stage = 'overview frame';
+  try {
+    await waitForOverviewFrame(page, false);
+    stage = 'enter fullscreen';
+    const deadline = performance.now() + inputBudget;
+    await page.getByRole('button', {name: '全屏地图', exact: true}).click({timeout: inputBudget});
+    await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas',
+      null, {polling: 100, timeout: Math.max(1, deadline - performance.now())});
+    stage = 'fullscreen overview frame';
+    await waitForOverviewFrame(page, true);
+    for (const story of ['relief', 'rivers', 'overview']) {
+      stage = story;
+      await page.locator('[data-story=' + story + ']').click({timeout: inputBudget});
+      assert.equal(new URL(page.url()).hash, '#story=' + story);
+      await assertActive(story);
+    }
+  } catch (error) {
+    const state = await page.evaluate(stage => {
+      const button = document.querySelector(['relief', 'rivers', 'overview'].includes(stage)
+        ? '[data-story=' + stage + ']' : '.map-fullscreen-toggle');
+      const rect = button?.getBoundingClientRect();
+      const hit = rect && document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+      return {route: location.hash, fullscreen: document.fullscreenElement?.id,
+        button: button?.getAttribute('aria-label') || button?.textContent, inert: !!button?.closest('[inert]'),
+        rect: rect?.toJSON(), hit: hit?.outerHTML.slice(0, 160),
+        layers: {...document.querySelector('#ha-scene > canvas')?.dataset}};
+    }, stage).catch(() => null);
+    console.error('Fullscreen navigation failed', JSON.stringify({stage, state}));
+    throw error;
   }
   if (mobile) {
     await page.locator('[data-mobile-view=reading]').click();
@@ -437,7 +494,7 @@ async function checkFullGeographyGuide(browser) {
 
 async function smoke() {
   const suite=process.argv[3]||'all';
-  assert.ok(['all','mobile','desktop','reference'].includes(suite));
+  assert.ok(['all','mobile','desktop','reference','reference-startup','reference-views','reference-directory'].includes(suite));
   const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
   try {
     for (const viewport of [{width: 390, height: 844}, {width: 1378, height: 950}]) {
@@ -446,9 +503,9 @@ async function smoke() {
       const page = await browser.newPage({viewport, hasTouch: mobile, reducedMotion: 'reduce'});
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(new URL('#story=overview', base).href);
+      await page.goto(new URL('#story=overview', base).href, {waitUntil: 'commit', timeout});
       const canvas = page.locator('#ha-scene > canvas');
-      await canvas.waitFor({state: 'visible', timeout});
+      await page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-scene > canvas[data-mode=webgl]').waitFor({state: 'visible', timeout});
       if (!mobile) {
         assert.ok(await page.locator('#ha-scene .camera-actions > .compass + .map-fullscreen').count());
         await checkDesktopGestures(page);
@@ -462,13 +519,13 @@ async function smoke() {
           page.waitForResponse(response =>
             new URL(response.url()).pathname.includes('/tiles/close-yala-') && response.ok(),
             {timeout:remaining()}).then(()=>{milestones.responseMs=Date.now()-start;}),
-          page.goto(new URL('#place=yala',base).href,{timeout:remaining()})
+          page.goto(new URL('#place=yala',base).href,{waitUntil:'commit',timeout:remaining()})
             .then(()=>{milestones.routeMs=Date.now()-start;})
         ]);
         await page.waitForFunction(() => {
           const map = document.querySelector('#ha-scene > canvas');
           return map.dataset.mode === 'webgl' && map.dataset.imagery === 'close-yala' && map.clientHeight > 180;
-        }, {}, {timeout:remaining()});
+        }, {}, {polling:100,timeout:remaining()});
         milestones.visibleMs=Date.now()-start;
       }finally{console.log('Yala closeup',JSON.stringify(milestones));}
       if (mobile) {
@@ -507,7 +564,7 @@ async function smoke() {
       await page.waitForFunction(() => {
         const scene = document.querySelector('#ha-scene');
         return scene.dataset.placeScope === 'region' && scene.dataset.model === 'true';
-      }, {}, {timeout});
+      }, {}, {polling:100,timeout});
       if (mobile) await page.evaluate(() => { delete document.fullscreenEnabled; });
       await page.locator('.modes [data-mode=story]').click();
       await checkFullscreenNavigation(page, mobile);
@@ -515,13 +572,19 @@ async function smoke() {
       console.log(`Verified atlas navigation, fullscreen and satellite imagery at ${viewport.width} × ${viewport.height}.`);
       await page.close();
     }
-    if(suite==='desktop'||suite==='mobile')return;
-    await checkLargeMobileText(browser);
-    await checkStartup(browser);
-    await checkViewpointScenes(browser);
-    await checkObservationCoverage(browser);
-    await checkSatelliteDirectoryShortcuts(browser);
-    await checkFullGeographyGuide(browser);
+    const reference = suite === 'all' || suite === 'reference';
+    if (reference || suite === 'reference-startup') {
+      await checkLargeMobileText(browser);
+      await checkStartup(browser);
+    }
+    if (reference || suite === 'reference-views') {
+      await checkViewpointScenes(browser);
+      await checkObservationCoverage(browser);
+    }
+    if (reference || suite === 'reference-directory') {
+      await checkSatelliteDirectoryShortcuts(browser);
+      await checkFullGeographyGuide(browser);
+    }
   } finally {
     await browser.close();
   }
