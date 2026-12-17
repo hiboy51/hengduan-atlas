@@ -73,7 +73,18 @@ async function reading(p){
      await p.waitForFunction(key=>{
       const c=document.querySelector('#ha-scene > canvas');
       return c?.dataset.core==='core-'+key&&c.dataset.imagery==='close-context-'+key;
-     },id,{timeout});
+     },id,{timeout}).catch(async error=>{
+      const state=await p.evaluate(key=>{
+       const c=document.querySelector('#ha-scene > canvas');
+       const {mode,terrain,core,imagery}=c?.dataset||{};
+       const layers=performance.getEntriesByType('resource')
+        .filter(r=>['core-','close-context-'].some(prefix=>r.name.includes('/tiles/'+prefix+key+'-')))
+        .map(r=>[r.name.split('/').pop(),Math.round(r.responseEnd)]);
+       return {hash:location.hash,mode,terrain,core,imagery,layers};
+      },id).catch(()=>null);
+      console.error('Source area layers did not settle',{width,id,state,errors});
+      throw error;
+     });
      assert.ok(await p.locator('.place-locator').isVisible(),id+' locator');
      assert.ok(await p.locator('.closeup-anchor').isVisible(),id+' close-up pin');
     }

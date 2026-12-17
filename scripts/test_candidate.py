@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 from pathlib import Path
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,27 @@ else:
 
 VERSION = '0.25.0-rc1'
 BRANCH = 'codex/release/0.25.0'
+
+
+class ReleaseAssetTests(unittest.TestCase):
+    def test_match_exact_key_and_reject_ambiguous_versions(self):
+        release = runpy.run_path(str(Path(__file__).with_name('check-release.py')))
+        digests = {'index.html': 'home', 'tiles/atlas-012345abcdef.js': 'runtime',
+                   'tiles/core-yala-youcuo-27791d7ec79f.json': 'lake',
+                   'tiles/core-yala-aa95cf4135b4.json': 'peak'}
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'outputs'
+            release['write_outputs'](target, digests)
+            self.assertEqual(dict(line.split('=', 1) for line in target.read_text().splitlines()), {
+                'index_digest': 'home', 'runtime': 'tiles/atlas-012345abcdef.js',
+                'runtime_digest': 'runtime', 'tile': 'tiles/core-yala-aa95cf4135b4.json',
+                'tile_digest': 'peak'})
+            digests['tiles/core-yala-bbbbbbbbbbbb.json'] = 'old'
+            with self.assertRaisesRegex(ValueError, 'core-yala'):
+                release['write_outputs'](target, digests)
+            del digests['tiles/core-yala-bbbbbbbbbbbb.json'], digests['tiles/core-yala-aa95cf4135b4.json']
+            with self.assertRaisesRegex(ValueError, 'core-yala'):
+                release['write_outputs'](target, digests)
 
 
 class CandidateTests(unittest.TestCase):

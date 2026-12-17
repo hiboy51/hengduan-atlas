@@ -73,34 +73,17 @@ jobs:
           if-no-files-found: error
           compression-level: 1
           retention-days: 2
-      - name: Record release checksums
-        if: steps.gate.outputs.publish == 'true'
+      - name: Verify the site archive and record referenced checksums
         id: release
-        working-directory: dist/web
         run: |
-          tiles=(tiles/core-yala-*.json)
-          tile="${tiles[0]}"
-          test "${#tiles[@]}" -eq 1
-          test -f "$tile"
-          index_digest=$(sha256sum index.html | cut -d ' ' -f 1)
-          tile_digest=$(sha256sum "$tile" | cut -d ' ' -f 1)
-          runtime_files=(tiles/atlas-*.js)
-          test "${#runtime_files[@]}" -eq 1
-          runtime="${runtime_files[0]}"
-          test -f "$runtime"
-          runtime_digest=$(sha256sum "$runtime" | cut -d ' ' -f 1)
-          printf 'index_digest=%s\ntile=%s\ntile_digest=%s\nruntime=%s\nruntime_digest=%s\n' "$index_digest" "$tile" "$tile_digest" "$runtime" "$runtime_digest" >> "$GITHUB_OUTPUT"
+          (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
+          unzip -tq dist/hengduan-atlas.zip
+          python scripts/check-release.py --archive dist/hengduan-atlas.zip --github-output "$GITHUB_OUTPUT"
       - name: Package the Pages site
         if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/web
-      - name: Package the Drop mirror
-        if: steps.gate.outputs.publish == 'true'
-        run: |
-          (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
-          unzip -tq dist/hengduan-atlas.zip
-          python scripts/check-release.py --archive dist/hengduan-atlas.zip
       - name: Store the Drop mirror bundle
         if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-artifact@v4
