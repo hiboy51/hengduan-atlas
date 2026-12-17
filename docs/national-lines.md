@@ -7,7 +7,15 @@
 - **陆地与岛屿**　[Natural Earth 1:1000 万 Countries (China POV)](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) 5.1.1，采用[中国视角版本](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)。按 CH1 的外缘合并中国大陆、港澳与各岛屿，台湾岛、海南岛分别保留完整外环。Natural Earth 为[公有领域数据](https://www.naturalearthdata.com/about/terms-of-use/)。
 - **海上标记**　[国家地理信息公共服务平台“天地图”](https://cloudcenter.tianditu.gov.cn/administrativeDivision/) 的 2024 年 5 月数据，经 [JayMuShui 整理](https://github.com/JayMuShui/chinese-global-compliant-geodata/tree/main/src/geojson/countries/as/chn/global)。取 chn-level-1.json 第 41 个要素中的十条独立线段，保留东海段。包装方的 [MIT 许可](https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/main/LICENSE) [单独留存](LICENSE-tianditu-pack.txt)。未使用 Natural Earth 5.1.0 的九条南海线段替代全部十段。
 - **补充岛礁定位**　[国家海洋局公布的地理坐标](https://www.mfa.gov.cn/diaoyudao/chn/xwdt/201209/t20120915_8523866.htm) 第 1、37 项对应钓鱼岛与赤尾屿。[《2017 年南海航行状况研究报告》](https://info.shmtu.edu.cn/_upload/article/files/da/f7/3d13acd241db9cf595f7d21ee92a/0de7b4e2-7307-4fe8-a4b6-2adf3e606a9b.pdf#page=7) 记载东沙岛位置。黄岩岛采用[政府公布的第 1 号领海基点](https://www.mfa.gov.cn/ziliao_674904/1179_674909/202411/t20241110_11524120.shtml)，仅作岛礁位置示意，不绘制领海基线。曾母暗沙位置取[中国大百科全书出版社《军事环境》卷第 1041 页的主礁坐标](https://js.bkzx.cn/item/50m127657qnk)。
-- **公开发布前待核**　此版本用作本地交互测试，未经逐段标准样图核对或成图审核。未核实天地图上游数据的独立公开再分发条款，打包方的 MIT 声明仅说明该项目自身许可。对外发布前应对照[自然资源部《公开地图内容表示规范》第三、五至七条](https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313585504979937.pdf)复核原始来源和实际显示，包括陆地国界符号、岛礁、海上断续线及全图南缘，不沿用输入数据的审图号。
+- **引用范围**　海上断续线引自天地图（[www.tianditu.gov.cn](https://www.tianditu.gov.cn/)），经 JayMuShui 整理。按平台[版权声明](https://www.tianditu.gov.cn/about/copyright)注明来源和网站，离线与网页同时保留整理方许可。图集只在全国地势图中展示处理后的线条，没有在网页包中提供上游行政区划包。整理方的 MIT 许可不替代原始权利人的声明。
+
+## 0.28 发布复核 · 2026-12-17
+
+以[外交部公布的竖版中国地图](https://www.mfa.gov.cn/web/ziliao_674904/zgdt/202607/t20260722_11989560.shtml)和[《公开地图内容表示规范》第三、五至七条](https://www.fmprc.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/dtdmxgfl/202303/P020230313585504979937.pdf)为参考，核看 390 × 844 与 1350 × 1080 两种视口的全国视野。大陆陆界与海岸分别设色，海南岛、台湾岛和南海岛礁保留。10 条海上标记独立绘制，最南段到北纬 3.408°，图幅延伸到曾母暗沙以南。钓鱼岛与赤尾屿使用两个独立点。小屏点符号较细，不用于精确判读。
+
+另以整理版省级要素和海上线段交叉检查。对简化后陆界的 587 段逐段检查端点及四分点，共 2349 个取样位置。按图集使用的平面比例，最近省级外环距离的中位数为 0.0135°，最大值约 0.159°。海上各段按原顺序逐一核对，原始折点到对应简化线的最大距离约 0.0023°。上述数值用于检查缩尺差异，不能衡量实际国界位置误差。
+
+本次是工程和版面核对，未取得本图单独的审图号，不沿用参考图的审图号。未取得对上游行政区划原始数据另行分发的独立授权。
 
 ## 重建与校验
 
