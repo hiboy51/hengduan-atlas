@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path');
 const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/travel-groups.js'),'utf8')
   .replace(/^const travelGroups\s*=\s*/,'').trim().replace(/;$/,''));
 const {launchAtlasBrowser}=require('./atlas-browser.cjs'),assert=require('node:assert/strict');
+const {checkMapClick,checkReadingClick}=require('./check-interaction.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const timeout=23000;
 const groups=[
@@ -16,8 +17,8 @@ async function ready(p,hash){
   await p.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
 }
 async function reading(p){
-  const open=p.locator('[data-mobile-view=reading]');
-  if(await open.isVisible()&&await open.getAttribute('aria-pressed')!=='true')await open.click({timeout});
+  const open=p.locator('button[data-mobile-view=reading]');
+  if(await open.isVisible()&&await open.getAttribute('aria-pressed')!=='true')await checkReadingClick(p,timeout);
 }
 // The core can resolve before the surrounding scene is even requested.
 // Count each target download or layer only once. Nothing else, including a
@@ -75,7 +76,7 @@ async function checkSourceLayers(page,width,id,hash,errors){
     for(const [id,area,title,member,high] of groups){
      const hash='#group='+id;
      await ready(p,hash);
-     await p.waitForFunction(area=>document.querySelector('#ha-scene > canvas')?.dataset.imagery===area,area,{timeout});
+     await p.waitForFunction(area=>document.querySelector('#ha-scene > canvas')?.dataset.imagery===area,area,{timeout,polling:100});
      await p.locator('[data-group-marker]:visible').first().waitFor({timeout});
      const visible=await p.locator('[data-group-marker]:visible').count();
      assert.ok(visible>=2,id+' did not frame multiple group labels at '+width+'px');
@@ -97,16 +98,29 @@ async function checkSourceLayers(page,width,id,hash,errors){
        return s.dataset.scenic==='true'&&c.dataset.imagery==='close-gongga-group'&&c.dataset.stationImagery==='close-xindu-group'&&
          !g.hidden&&getComputedStyle(g.querySelector('line')).visibility==='visible'&&
          [...g.querySelectorAll('.viewpoint-marker')].every(node=>!node.hidden);
-      },null,{timeout});
-      await p.getByRole('button',{name:'查看观景点',exact:true}).click({timeout});
-      await p.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-juli-platform',null,{timeout});
+      },null,{timeout,polling:100});
+      // This reverses the station and subject layers. Verify the switch
+      // back to Xindu before timing the independently decoded HD texture.
+      const station=p.getByRole('button',{name:'查看观景点',exact:true});
+      await checkMapClick(station,'Juli station view',budget=>p.waitForFunction(area=>{
+        const scene=document.querySelector('#ha-scene');
+        const layer=scene.querySelector('canvas').dataset;
+        return location.hash==='#place=juli-platform'&&
+          scene.querySelector('.viewpoint-controls button:last-child')?.getAttribute('aria-pressed')==='true'&&
+          scene.querySelector('.viewpoint-graphic').hidden&&layer.terrain===area&&layer.imagery===area;
+      },area,{timeout:budget,polling:100}),timeout);
+      await p.waitForFunction(area=>{
+        const layer=document.querySelector('#ha-scene > canvas').dataset;
+        return location.hash==='#place=juli-platform'&&layer.core==='core-juli-platform'&&
+          layer.terrain===area&&layer.imagery===area;
+      },area,{timeout,polling:100});
       await p.goBack({waitUntil:'commit',timeout});
       await p.waitForURL('**/#group=xindu',{timeout});
      }else if(high){
       await p.waitForURL('**/'+target,{timeout});
-      await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core===k,high,{timeout});
+      await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core===k,high,{timeout,polling:100});
       await p.goBack({waitUntil:'commit',timeout});
-      await p.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
+      await p.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout,polling:100});
      }
     }
     await ready(p,'#group=zoige&member=zoige-observation');
@@ -122,10 +136,10 @@ async function checkSourceLayers(page,width,id,hash,errors){
      assert.ok(await p.locator('.closeup-anchor').isVisible(),id+' close-up pin');
     }
     await ready(p,'#group=yulong&member=blue-moon-valley&detail=1');
-    await p.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-blue-moon-valley',null,{timeout});
+    await p.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-blue-moon-valley',null,{timeout,polling:100});
     for(const [id,name] of [['dangling','党岭村'],['seda','色达 · 喇荣五明佛学院']]){
      await ready(p,'#place='+id);
-     await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-'+k,id,{timeout});
+     await p.waitForFunction(k=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-'+k,id,{timeout,polling:100});
      await reading(p);
      assert.equal(await p.locator('#ha-title').textContent(),name);
      assert.match(await p.locator('#ha-place-facts .summit-elevation').textContent(),/约.*米/);
