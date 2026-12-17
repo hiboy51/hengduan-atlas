@@ -158,7 +158,23 @@ jobs:
           python-version: '3.12'
       - name: Install Chromium for the browser check
         timeout-minutes: 4
-        run: node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+        run: |
+          set -euo pipefail
+          # Playwright's install-deps runs apt-get update through sudo. Use
+          # only the runner's signed Ubuntu sources for this step: a vendor
+          # repository returning 403 should not block Chromium or CJK fonts.
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          config=$(sudo mktemp /etc/apt/apt.conf.d/99atlas-XXXXXXXX)
+          trap 'sudo unlink "$config"' EXIT
+          sudo tee "$config" >/dev/null <<'APT'
+          Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";
+          Dir::Etc::sourceparts "-";
+          Acquire::Retries "2";
+          APT
+          node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+          if ! command -v xauth >/dev/null; then
+            sudo apt-get install -y --no-install-recommends xauth
+          fi
       - name: Test the atlas over HTTP
         timeout-minutes: 18
         env:

@@ -22,7 +22,7 @@ async function probe(browser){
 
 async function launchAtlasBrowser(){
   if(process.env.ATLAS_RENDERER==='mesa'){
-    let browser;
+    let browser,timer;
     try{
       browser=await chromium.launch({
         ignoreDefaultArgs:['--enable-unsafe-swiftshader'],
@@ -30,7 +30,10 @@ async function launchAtlasBrowser(){
         args:['--enable-gpu','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=gl'],
         timeout:15000,
       });
-      const renderer=await probe(browser);
+      const renderer=await Promise.race([
+        probe(browser),
+        new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('WebGL2 probe timed out')),15000)}),
+      ]);
       if(!/llvmpipe/i.test(renderer)||/swiftshader/i.test(renderer))throw new Error('Unexpected renderer: '+renderer);
       console.log('WebGL2 driver:',renderer);
       return browser;
@@ -38,7 +41,7 @@ async function launchAtlasBrowser(){
       // Capability fallback only. A failed atlas test never changes drivers.
       if(browser)await browser.close();
       console.warn('Mesa probe failed, using SwiftShader:',error.message);
-    }
+    }finally{clearTimeout(timer)}
   }
   return chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 }
