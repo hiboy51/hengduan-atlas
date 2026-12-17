@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const device = process.argv[3]?.startsWith('--') ? process.argv[3].slice(2) : 'both';
@@ -47,7 +47,7 @@ async function checkCoverage(scene,label){
 
 async function main(){
   if(captures) fs.mkdirSync(captures,{recursive:true});
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     for(const viewport of [{width:1378,height:930},{width:320,height:750}]){
       const mobile=viewport.width<=760;

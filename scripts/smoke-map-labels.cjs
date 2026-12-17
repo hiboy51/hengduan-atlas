@@ -1,6 +1,6 @@
 // Continuous camera movement should not defer landmark visibility until the gesture ends.
 const assert = require('node:assert/strict');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 
 async function startAt(page, zoom) {
@@ -62,7 +62,7 @@ async function checkPinch(browser) {
 }
 
 async function main() {
-  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await launchAtlasBrowser();
   try {
     {
       const page = await browser.newPage({viewport:{width:1250,height:900}, reducedMotion:'reduce'});

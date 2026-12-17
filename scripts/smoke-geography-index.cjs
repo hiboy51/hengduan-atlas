@@ -1,5 +1,5 @@
 // Verify the overview cues for all seven ranges and six rivers.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkMapClick}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
@@ -89,7 +89,7 @@ async function checkRangeFlight(browser,width,height){
   }finally{await page.close()}
 }
 (async()=>{
- const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const b=await launchAtlasBrowser();
  try{
   await checkRangeFlight(b,596,1187);
   await checkRangeFlight(b,1378,900);

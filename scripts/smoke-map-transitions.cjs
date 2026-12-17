@@ -1,6 +1,6 @@
 // Camera and basemap regression against a local web build or a published URL.
 const assert = require('node:assert/strict');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -239,7 +239,7 @@ async function checkDirectLandmarkFlight(browser){
 (async () => {
   const suite = process.argv[3] || 'all';
   assert.ok(['all', 'mobile', 'desktop', 'history'].includes(suite), 'Unknown map transition suite: ' + suite);
-  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await launchAtlasBrowser();
   try {
     if (suite === 'all' || suite === 'mobile') {
       await check(browser, {width: 390, height: 844});

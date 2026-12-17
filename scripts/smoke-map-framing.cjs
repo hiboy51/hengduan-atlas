@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 30000;
 const data = file => {
@@ -96,22 +96,23 @@ async function gotoScenic(page,hash,{area,stationArea,label},group){
         (member?scene.dataset.groupMember===member:scene.querySelector('[data-kind=站位] b')?.textContent==='观景点 · '+label)&&
         scene.dataset.scenic==='true';
       const now=performance.now();
-      if(now-progress.last>idle)throw new Error('Scenic view stalled at '+hash+' '+JSON.stringify(progress.ms));
-      if(!selected)return false;
-      const stages={
-        selected,
-        camera:view.cameraZoom===snapshot.camera.zoom.toFixed(3)&&view.cameraPitch===snapshot.camera.angle.toFixed(3),
-        terrain:view.terrain===area,
-        imagery:view.imagery===area,
-        satellite:view.modelBlend==='0.000',
-      };
-      if(stationArea)stages.station=view.stationImagery===stationArea;
+      const stages={selected};
+      if(selected){
+        stages.camera=view.cameraZoom===snapshot.camera.zoom.toFixed(3)&&view.cameraPitch===snapshot.camera.angle.toFixed(3);
+        stages.terrain=view.terrain===area;
+        stages.imagery=view.imagery===area;
+        stages.satellite=view.modelBlend==='0.000';
+        if(stationArea)stages.station=view.stationImagery===stationArea;
+      }
       for(const [stage,ready] of Object.entries(stages)){
         if(ready&&!Object.hasOwn(progress.ms,stage)){
           progress.ms[stage]=Math.round(now-progress.start);
           progress.last=now;
         }
       }
+      // A long first frame may already contain the complete destination.
+      // Consume newly observed milestones before checking for a stall.
+      if(now-progress.last>idle)throw new Error('Scenic view stalled at '+hash+' '+JSON.stringify(progress.ms));
       return Object.values(stages).every(Boolean);
     },{hash,area,stationArea,label,member:group?.id,progress,idle:timeout},{timeout:timeout*2,polling:120});
   } catch(error) {
@@ -200,7 +201,7 @@ async function checkScenic(browser,viewport){
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try {
     const cases={
       'extent-desktop':()=>checkExtent(browser,{width:1378,height:900}),

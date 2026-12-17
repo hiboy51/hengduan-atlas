@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkMapClick} = require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
@@ -389,6 +389,7 @@ async function checkObservationCoverage(browser) {
     try{
       for(const [place,subject] of Object.entries(places)){
         const page=await context.newPage();
+        console.log('Checking observation',viewport.width,place,subject);
         await page.goto(new URL('?scenic='+place+'#place='+place,base).href,{waitUntil:'commit',timeout});
         await page.waitForFunction(()=>document.querySelector('#ha-scene')?.dataset.scenic==='true'&&
           document.querySelector('#ha-scene canvas')?.dataset.imagery?.startsWith('close-'),null,{timeout});
@@ -479,7 +480,7 @@ async function checkFullGeographyGuide(browser) {
 async function smoke() {
   const suite=process.argv[3]||'all';
   assert.ok(['all','mobile','desktop','reference','reference-startup','reference-views','reference-directory'].includes(suite));
-  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await launchAtlasBrowser();
   try {
     for (const viewport of [{width: 390, height: 844}, {width: 1378, height: 950}]) {
       const mobile = viewport.width < 760;

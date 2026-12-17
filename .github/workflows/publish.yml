@@ -183,7 +183,7 @@ jobs:
           curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
           # Preserve Playwright's actionability trace for failures, without
           # flooding the console or turning errors into successful retries.
-          DEBUG=pw:api DEBUG_COLORS=0 bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 |
+          ATLAS_RENDERER=mesa DEBUG=pw:api DEBUG_COLORS=0 xvfb-run -a bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 |
             tee "$logs/browser.log" | sed -u '/pw:api/d'
       - name: Report individual browser checks
         if: always()

@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const catalog=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/travel-groups.js'),'utf8')
   .replace(/^const travelGroups\s*=\s*/,'').trim().replace(/;$/,''));
-const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs'),assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const timeout=23000;
 const groups=[
@@ -67,7 +67,7 @@ async function checkSourceLayers(page,width,id,hash,errors){
   }finally{await progress.dispose();}
 }
 (async()=>{
-  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await launchAtlasBrowser();
   try{
    for(const width of [320,1378]){
     const p=await b.newPage({viewport:{width,height:840},hasTouch:width===320,isMobile:width===320,reducedMotion:'reduce'});

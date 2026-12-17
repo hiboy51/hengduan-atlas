@@ -1,5 +1,5 @@
 // Pause the real responses halfway. No timers fake a byte count on the page.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 // Block selected transfers before the headers. Observe the signal handed
@@ -141,7 +141,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     for(const width of [320,761])await check(browser,width);
     for(const width of [390,1378])await checkSwitch(browser,width);

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const input=fs.readFileSync(path.join(__dirname,'../content/saddle-data.js'),'utf8');
 const saddles=JSON.parse(input.slice(input.indexOf('=')+1).trim().replace(/;$/,''));
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
@@ -92,7 +92,7 @@ async function testSaddles(browser,viewport){
   }finally{await page.close();}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     // Only one active page per software renderer. Competing WebGL pages can
     // stall animation callbacks and hide a valid page behind another viewport.

@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8875/web/';
 
@@ -140,7 +140,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const width of [360,1378])await check(browser,width)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

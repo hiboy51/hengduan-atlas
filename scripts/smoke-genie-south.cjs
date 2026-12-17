@@ -1,6 +1,6 @@
 // Test the Genyen south group against an HTTP streaming build.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const group='genie-south';
 const area='close-'+group;
@@ -21,7 +21,7 @@ async function reading(page){
   if(await control.isVisible()) await control.click({timeout});
 }
 (async()=>{
-  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await launchAtlasBrowser();
   try{
     for(const width of [320,1378]){
       const page=await b.newPage({viewport:{width,height:880},hasTouch:width===320,isMobile:width===320,reducedMotion:'reduce'});

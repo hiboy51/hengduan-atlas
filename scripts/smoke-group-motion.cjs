@@ -1,6 +1,6 @@
 // Exercise marker handlers with animation enabled, including markers hidden by label collisions.
 // Run locally against a streaming build. Optional third argument selects a group or a CI shard, e.g. 1/4. Fourth argument optionally selects mobile or desktop.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8875/web/';
 const timeout=30000;
@@ -12,23 +12,29 @@ async function waitForMotion(page,label,group){
   try{
     const result=await page.waitForFunction(({progress,group,idle})=>{
       const probe=motionProbe(),now=performance.now();
-      // Only judge a stuck tween against an observed frame. Wall time spent
-      // *after* a lone frame at elapsed=0 is not evidence of a redraw loop.
-      // The Playwright deadline also bounds a completely missing next frame.
-      const sampled=window.lastMemberFrame;
-      const observed=group?now:sampled?.number>1?sampled.at:progress.last;
-      if(observed-progress.last>idle && !(probe.elapsed>progress.elapsed) &&
-          (group || !window.memberResult)){
-        throw new Error('No camera progress at '+progress.elapsed+' ms');
-      }
       if(group){
         const hash='#group='+group;
-        if(location.hash!==hash||history.state?.atlas?.route!==hash||probe.group!==group||probe.member)return false;
+        if(location.hash!==hash||history.state?.atlas?.route!==hash||probe.group!==group||probe.member){
+          if(now-progress.last>idle)throw new Error('Group route did not reach '+hash);
+          return false;
+        }
         if(!probe.moving)return probe;
+        // Overview and back have no member sampler. Observe at most one
+        // outstanding RAF, scoped to this flight, independently of polling.
+        if(!progress.pending){
+          progress.pending=true;
+          requestAnimationFrame(()=>{
+            progress.pending=false;
+            progress.frame={at:performance.now(),number:(progress.frame?.number||0)+1};
+          });
+        }
       }else if(window.memberResult)return window.memberResult;
+      const sampled=group?progress.frame:window.lastMemberFrame;
       if(probe.elapsed>progress.elapsed){
         progress.elapsed=probe.elapsed;
         progress.last=now;
+      }else if(sampled?.number>1&&sampled.at-progress.last>idle){
+        throw new Error('No camera progress at '+progress.elapsed+' ms');
       }
       return false;
     },{progress,group,idle:timeout},{polling:100,timeout:timeout*2});
@@ -36,10 +42,10 @@ async function waitForMotion(page,label,group){
     await result.dispose();
     return value;
   }catch(error){
-    const state=await Promise.race([page.evaluate(()=>({
-      frame:window.lastMemberFrame,elapsed:motionProbe().elapsed,
+    const state=await Promise.race([page.evaluate(({progress,group})=>({
+      frame:group?progress.frame:window.lastMemberFrame,elapsed:motionProbe().elapsed,
       layers:{...document.querySelector('#ha-scene canvas')?.dataset}
-    })).catch(()=>null),new Promise(resolve=>setTimeout(resolve,2000,null))]);
+    }),{progress,group}).catch(()=>null),new Promise(resolve=>setTimeout(resolve,2000,null))]);
     console.error('Group motion failed during',label,page.url(),JSON.stringify(state));
     throw error;
   }finally{await progress.dispose()}
@@ -144,7 +150,7 @@ async function walk(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   const widths={mobile:[390],desktop:[1378],both:[390,1378]};
   try{for(const width of widths[process.argv[4]||"both"])await walk(browser,width)}
   finally{await browser.close()}

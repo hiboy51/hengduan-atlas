@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -782,7 +782,7 @@ async function withPage(browser, viewport, label, run) {
 }
 
 async function main() {
-  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await launchAtlasBrowser();
   try {
     const viewports = [];
     if (device !== 'desktop') viewports.push({width: 320, height: 700});
