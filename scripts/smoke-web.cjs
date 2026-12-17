@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
+const {checkMapClick} = require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -127,39 +128,6 @@ async function checkLargeMobileText(browser) {
   }
 }
 
-// Keep Playwright's native visibility, stability and hit testing. SwiftShader
-// can spend >30 s painting the previous map before it can dispatch an input.
-// Count that separately from the real pointer-to-result deadline.
-async function checkMapClick(page, button, label, verify) {
-  const started=performance.now();
-  const input=await button.evaluateHandle(node=>{
-    const trace={downs:0,clicks:0}, controller=new AbortController();
-    node.addEventListener('pointerdown',event=>{
-      if(event.isTrusted){trace.downs++;trace.start=event.timeStamp;}
-    },{capture:true,signal:controller.signal});
-    node.addEventListener('click',event=>{
-      if(event.isTrusted)trace.clicks++;
-    },{capture:true,signal:controller.signal});
-    return {trace,controller};
-  },undefined,{timeout});
-  try {
-    await button.click({timeout:60000});
-    const trace=await input.evaluate(t=>t.trace);
-    assert.equal(trace.downs,1,label+' requires one trusted pointerdown');
-    assert.equal(trace.clicks,1,label+' requires one trusted click');
-    const elapsed=()=>input.evaluate(t=>performance.now()-t.trace.start);
-    const remaining=30000-await elapsed();
-    assert.ok(remaining>0,label+' input exceeded 30 s');
-    await verify(remaining);
-    const response=await elapsed();
-    console.log(label,'pointer to result',Math.round(response),'ms, with preparation',Math.round(performance.now()-started),'ms');
-    assert.ok(response>=0&&response<=30000,label+' response exceeded 30 s');
-  } finally {
-    await input.evaluate(t=>t.controller.abort());
-    await input.dispose();
-  }
-}
-
 async function waitForOverviewFrame(page, fullscreen) {
   await page.waitForFunction(fullscreen => {
     const scene = document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene');
@@ -186,14 +154,14 @@ async function checkFullscreenNavigation(page, mobile) {
   try {
     await waitForOverviewFrame(page, false);
     stage = 'enter fullscreen';
-    await checkMapClick(page, page.getByRole('button', {name: '全屏地图', exact: true}), stage,
+    await checkMapClick(page.getByRole('button', {name: '全屏地图', exact: true}), stage,
       budget => page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas',
         null, {polling: 100, timeout: budget}));
     stage = 'fullscreen overview frame';
     await waitForOverviewFrame(page, true);
     for (const story of ['relief', 'rivers', 'overview']) {
       stage = story;
-      await checkMapClick(page, page.locator('[data-story=' + story + ']'), story, async () => {
+      await checkMapClick(page.locator('[data-story=' + story + ']'), story, async () => {
         assert.equal(new URL(page.url()).hash, '#story=' + story);
         await assertActive(story);
       });
@@ -582,7 +550,7 @@ async function smoke() {
         return scene.dataset.placeScope === 'region' && scene.dataset.model === 'true';
       }, {}, {polling:100,timeout});
       if (mobile) await page.evaluate(() => { delete document.fullscreenEnabled; });
-      await checkMapClick(page, page.locator('.modes [data-mode=story]'), 'regional to guide',
+      await checkMapClick(page.locator('.modes [data-mode=story]'), 'regional to guide',
         budget => page.waitForURL(url=>url.hash==='#story=overview', {waitUntil:'commit', timeout:budget}));
       await checkFullscreenNavigation(page, mobile);
       assert.deepEqual(errors, []);

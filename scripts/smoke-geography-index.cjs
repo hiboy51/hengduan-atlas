@@ -1,5 +1,6 @@
 // Verify the overview cues for all seven ranges and six rivers.
 const {chromium}=require('playwright');
+const {checkMapClick}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const cases={
@@ -104,7 +105,12 @@ async function checkRangeFlight(browser,width,height){
     for(const id of ids){
      const route='#story=overview&'+type+'='+id;
      await p.evaluate(hash=>{location.hash=hash;},route);
-    await p.waitForFunction(h=>location.hash===h&&history.state?.atlas?.route===h,route,{polling:100,timeout});
+     await p.waitForFunction(h=>{
+       const target=history.state?.atlas;
+       const view=document.querySelector('#ha-scene > canvas').dataset;
+       return location.hash===h&&target?.route===h&&view.cameraZoom===target.camera.zoom.toFixed(3)&&
+         view.cameraPitch===target.camera.angle.toFixed(3);
+     },route,{polling:100,timeout});
      const cue=hasGroup[type].has(id) ? '[data-geography-kind=group]' : '[data-geography-label]';
      await p.locator(cue+':visible').first().waitFor({timeout});
      assert.deepEqual(await mapRect(),initial,width+'px: '+route+' changed the map bounds');
@@ -113,7 +119,6 @@ async function checkRangeFlight(browser,width,height){
    for(const [river,place,toHash] of [['146','ugong','#place=ugong'],['15','yulong','#group=yulong']]){
     const selector=p.locator('.range-river-toggle[data-river='+JSON.stringify(river)+']').first();
     await readIfNeeded(p,selector);
-    await selector.click({timeout});
     const riverHash='#story=overview&river='+river;
     const label=p.locator('[data-geography-label='+JSON.stringify(place)+']');
     const waitForRiverMap=()=>p.waitForFunction(({riverHash,place})=>{
@@ -125,10 +130,12 @@ async function checkRangeFlight(browser,width,height){
         pin?.checkVisibility({visibilityProperty:true})&&
         pin.offsetWidth>0&&pin.offsetHeight>0;
     },{riverHash,place},{polling:100,timeout});
+    await checkMapClick(selector,riverHash,
+      budget=>p.waitForURL(url=>url.hash===riverHash,{waitUntil:'commit',timeout:budget}),timeout);
     await waitForRiverMap();
     const position=await label.boundingBox();
-    await label.click({timeout});
-    await p.waitForURL(url=>url.hash===toHash,{waitUntil:'commit',timeout});
+    await checkMapClick(label,toHash,
+      budget=>p.waitForURL(url=>url.hash===toHash,{waitUntil:'commit',timeout:budget}),timeout);
     await p.goBack({waitUntil:'commit',timeout});
     await waitForRiverMap();
     const restored=await label.boundingBox();
