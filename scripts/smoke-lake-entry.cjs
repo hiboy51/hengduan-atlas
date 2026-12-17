@@ -20,9 +20,25 @@ async function turnMap(page,canvas,mobile){
   }
   await page.waitForFunction(()=>Math.abs(history.state.atlas.camera.yaw)>.15,null,{timeout:8000});
 }
+async function checkLake(page,id,yaw){
+  const {width}=page.viewportSize();
+  const scene=page.locator('#ha-scene');
+  await page.waitForFunction(id=>document.querySelector('#ha-scene canvas').dataset.core==='core-'+id,id);
+  await scene.locator('.closeup-anchor').waitFor();
+  assert.equal(await scene.locator('.group-overlay').isVisible(),false);
+  const camera=await page.evaluate(()=>history.state.atlas.camera);
+  assert.equal(camera.zoom,520);
+  assert.equal(camera.angle,50);
+  const rendered=scene.locator('canvas').first();
+  assert.equal(await rendered.getAttribute('data-camera-zoom'),camera.zoom.toFixed(3));
+  assert.equal(await rendered.getAttribute('data-camera-pitch'),camera.angle.toFixed(3));
+  assert.ok(Math.abs(camera.yaw-yaw)<.001,`${width} ${id} expected yaw ${yaw}, got ${camera.yaw}`);
+}
 async function check(browser,width){
   const mobile=width<760;
-  const page=await browser.newPage({viewport:{width,height:mobile?844:900},hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+  const freshPage=()=>browser.newPage({viewport:{width,height:mobile?844:900},hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+  const page=await freshPage();
+  const selections=[['five-flower','five-flower-lake','五花海'],['jiuzhai-panda','jiuzhai-panda','熊猫海']];
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   try{
@@ -35,19 +51,6 @@ async function check(browser,width){
       const tab=page.locator('button[data-mobile-view=map]');
       if(mobile&&await tab.getAttribute('aria-pressed')==='false')await tab.click();
     };
-    const checkLake=async(id,yaw)=>{
-      await page.waitForFunction(id=>document.querySelector('#ha-scene canvas').dataset.core==='core-'+id,id);
-      await scene.locator('.closeup-anchor').waitFor();
-      assert.equal(await scene.locator('.group-overlay').isVisible(),false);
-      const camera=await pose();
-      assert.equal(camera.zoom,520);
-      assert.equal(camera.angle,50);
-      const rendered=scene.locator('canvas').first();
-      assert.equal(await rendered.getAttribute('data-camera-zoom'),camera.zoom.toFixed(3));
-      assert.equal(await rendered.getAttribute('data-camera-pitch'),camera.angle.toFixed(3));
-      assert.ok(Math.abs(camera.yaw-yaw)<.001,`${width} ${id} expected yaw ${yaw}, got ${camera.yaw}`);
-    };
-    const selections=[['five-flower','five-flower-lake','五花海'],['jiuzhai-panda','jiuzhai-panda','熊猫海']];
     const enter=async([marker,id,name],rotated=false)=>{
       const pin=page.locator('[data-group-marker='+marker+']');
       if(await pin.isVisible()) await pin.click();
@@ -60,7 +63,7 @@ async function check(browser,width){
       // The last drag can precede its debounced history write. Use the pose saved on click.
       const from=await page.evaluate(()=>history.state.atlas.map.groupReturn.camera);
       if(rotated)assert.ok(Math.abs(from.yaw)>.15);
-      await checkLake(id,rotated?from.yaw:0);
+      await checkLake(page,id,rotated?from.yaw:0);
       return from;
     };
     const returnToGroup=async origin=>{
@@ -91,23 +94,30 @@ async function check(browser,width){
     for(const [,id] of [panda,flower]){
       if(mobile)await page.click('button[data-mobile-view=reading]');
       await page.locator('#ha-place-facts [data-trip-target='+id+']').click();
-      await checkLake(id,turned.yaw);
+      await checkLake(page,id,turned.yaw);
       assert.ok(await canvas.evaluate(el=>el===document.querySelector('#ha-scene canvas')));
     }
-    for(const [,id] of selections){
-      const hash=id==='five-flower-lake'?'#place='+id:'#group=jiuzhai&member='+id+'&detail=1';
-      await page.goto('about:blank'); // Exercise a fresh share entry, not an in-page hash change.
-      await page.goto(new URL(hash,base).href,{waitUntil:'domcontentloaded'});
-      await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
-      await checkLake(id,0);
-      // An entry zoom above the usual limit must survive the first manual orbit.
-      const entry=await pose();
-      await turnMap(page,scene.locator('canvas').first(),mobile);
-      assert.ok(Math.abs((await pose()).zoom-entry.zoom)<.001);
-    }
-    assert.deepEqual(errors,[]);
-    console.log('Jiuzhai framing, locator, group return, rotated lake links and shared views passed at',width);
   }finally{await page.close()}
+
+  // Each shared link must start with an empty history and no old GPU scene.
+  // Navigating an active WebGL tab through about:blank can stall its unload.
+  for(const [,id] of selections){
+    const hash=id==='five-flower-lake'?'#place='+id:'#group=jiuzhai&member='+id+'&detail=1';
+    const shared=await freshPage();
+    shared.on('pageerror',error=>errors.push(error.message));
+    try{
+      await shared.goto(new URL(hash,base).href,{waitUntil:'domcontentloaded'});
+      await shared.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
+      await checkLake(shared,id,0);
+      // An entry zoom above the usual limit must survive the first manual orbit.
+      const zoom=()=>shared.evaluate(()=>history.state.atlas.camera.zoom);
+      const entry=await zoom();
+      await turnMap(shared,shared.locator('#ha-scene > canvas'),mobile);
+      assert.ok(Math.abs((await zoom())-entry)<.001);
+    }finally{await shared.close()}
+  }
+  assert.deepEqual(errors,[]);
+  console.log('Jiuzhai framing, locator, group return, rotated lake links and shared views passed at',width);
 }
 (async()=>{
   const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});

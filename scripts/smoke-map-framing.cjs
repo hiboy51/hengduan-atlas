@@ -23,7 +23,9 @@ async function checkExtent(browser, viewport, flat=false) {
       };
     });
     await page.goto(new URL('#story=overview',base).href,{waitUntil:'commit',timeout});
-    await page.waitForFunction(mode=>document.querySelector('#ha-scene > canvas').dataset.mode===mode,flat?'relief':'webgl',{timeout});
+    await page.waitForFunction(mode=>document.querySelector('#ha-scene > canvas')?.dataset.mode===mode,flat?'relief':'webgl',{timeout});
+    // WebGL is initialized before the national opening releases pointer input.
+    await page.locator('#hengduan-atlas:not([data-atlas-loading]):not([data-scale-flight]) #ha-scene[data-scale-view=regional]').waitFor({state:'visible',timeout});
     if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
     const toggleExtent=async()=>{
       const scope=page.locator('details').filter({has:page.locator('.extent-button')});

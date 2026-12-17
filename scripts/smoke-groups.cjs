@@ -1,6 +1,8 @@
 // Terrain-group regression against a local streaming build or a public URL.
 // node scripts/smoke-groups.cjs http://127.0.0.1:8765/web/
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const {chromium} = require('playwright');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
@@ -16,6 +18,8 @@ const linkedMembers = {
   meili: ['feilai', 'feilai'], yulong: ['tiger', 'tiger'], jiuzhai: ['five-flower', 'five-flower-lake'],
   'genie-south': ['genie', 'genie'], xindu: ['xinduqiao','xinduqiao'],
 };
+const travelSource=fs.readFileSync(path.join(__dirname,'../content/travel-groups.js'),'utf8');
+const travelGroups=JSON.parse(travelSource.slice(travelSource.indexOf('=')+1).trim().replace(/;$/, ''));
 
 async function openRoute(page, hash) {
   const target = new URL(hash, base);
@@ -184,7 +188,10 @@ async function checkGroupSearch(page) {
   const search = page.locator('#ha-place-query');
   await search.waitFor({timeout});
   assert.equal(await page.locator('.group-directory').count(), 0, 'Separate group directory should be removed');
-  assert.equal(await page.locator('.stop-list a[data-directory-group]').count(), Object.keys(linkedMembers).length+2);
+  const expectedGroups=['yala','gongga','siguniang','yading',...Object.keys(travelGroups)];
+  const listedGroups=await page.locator('.stop-list a[data-directory-group]').evaluateAll(
+    links=>links.map(link=>link.dataset.directoryGroup));
+  assert.deepEqual(listedGroups.sort(),expectedGroups.sort(),'Every published group should appear once');
   assert.equal(await page.locator('.stop-list button[data-place="yaha-pass"]').count(), 0, 'Do not duplicate a group member while browsing');
   await search.fill('雅哈', {timeout});
   assert.equal(await page.locator('.stop-list button[data-place="yaha-pass"]').count(), 1, 'Direct search still finds the actual landmark');
@@ -350,9 +357,10 @@ async function checkExpandedYading(page) {
   const detail=page.locator('#ha-action');
   await tapReadingIfNeeded(page,detail);
   assert.equal(await page.locator('#ha-title').textContent(),'冲古寺');
-  assert.equal(await detail.textContent(),'局部近看');
+  assert.equal(await detail.textContent(),'进入高清近景');
   await detail.click({timeout});
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
+  await page.waitForSelector('#ha-scene > canvas[data-core=core-chonggu-temple]',{timeout});
   await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).first().click({timeout});
   await expectRoute(page,'yading','chonggu-temple');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
@@ -397,7 +405,11 @@ async function checkSiguniangValleys(page){
   assert.match(await elevation.textContent(),/花海子湿地海拔/);
   await showMap(page);
   await page.waitForURL('**#group=siguniang&member=siguniang-haizi&detail=1',{timeout});
-  await page.waitForFunction(()=>document.querySelector('#ha-map-kind').textContent==='卫星近景'&&document.querySelector('#ha-scene canvas').dataset.imagery==='close-siguniang',null,{timeout});
+  await page.waitForFunction(()=>{
+    const view=document.querySelector('#ha-scene canvas').dataset;
+    return document.querySelector('#ha-map-kind').textContent==='高清卫星近景'&&
+      view.imagery==='close-siguniang'&&view.core==='core-siguniang-haizi';
+  },null,{timeout});
   await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
   await expectRoute(page,'siguniang');
 }
@@ -414,7 +426,7 @@ async function checkJiuzhai(page){
   await tapReadingIfNeeded(page,reading);
   assert.deepEqual(await page.locator('.group-elevation-section h2').allTextContents(),['树正沟','诺日朗交汇处','日则沟','则查洼沟']);
   const labels=page.locator('.group-elevation-section dt a');
-  assert.equal(await labels.count(),11);
+  assert.deepEqual(await labels.allTextContents(),travelGroups.jiuzhai.members.map(member=>member.label));
   await labels.filter({hasText:'五彩池'}).click({timeout});
   await expectRoute(page,'jiuzhai','jiuzhai-five-color');
   const elevation=page.locator('.summit-elevation');
@@ -535,7 +547,8 @@ async function checkPeakReading(page) {
   assert.equal(await page.locator('#ha-title').textContent(),'三峰');
   assert.equal(await elevation.locator('strong').textContent(),'5355 米');
   assert.match(await elevation.locator('a').getAttribute('href'),/sgnsgeopark/);
-  assert.match(await page.locator('#ha-description').textContent(),/花岗岩/);
+  const description=page.locator('#ha-description');
+  assert.match(await description.textContent(),/幺妹峰南面.*鞍部.*峰顶相距约\s*2\.9\s*公里/);
   assert.ok(await elevation.evaluate(node=>Boolean(node.compareDocumentPosition(document.querySelector('#ha-description'))&Node.DOCUMENT_POSITION_FOLLOWING)),
     'A landmark’s elevation must come before the explanation');
   assert.doesNotMatch(await page.locator('#ha-reading-panel').innerText(),/暂不在地图|未核对|本站不提供/);
@@ -545,6 +558,11 @@ async function checkPeakReading(page) {
   assert.equal(await sources.locator('a').first().isVisible(),false,'Sources should not compete with the reading');
   await sources.locator('summary').click({timeout});
   assert.ok(await sources.getByRole('link',{name:'三峰资料'}).isVisible(),'Sources should remain accessible');
+  await showMap(page);
+  await memberControl(page,'siguniang-er').click({timeout});
+  await expectRoute(page,'siguniang','siguniang-er');
+  await tapReadingIfNeeded(page,description);
+  assert.match(await description.textContent(),/二峰.*石英岩和石英砂岩.*三峰的花岗岩/);
   await openRoute(page, '#group=siguniang');
   await ensureReady(page);
   const summary=page.locator('.group-elevations[aria-label="四座山峰地标与海拔"]');
