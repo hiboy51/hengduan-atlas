@@ -352,6 +352,8 @@ def check_page(page, runtime=None):
     assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
     assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
     assert 'id="ha-scene"' in page
+    assert '引自天地图' in page and 'https://www.tianditu.gov.cn/' in page, 'Missing national map source credit.'
+    assert (PROJECT / 'docs/LICENSE-tianditu-pack.txt').read_text().strip() in page, 'Missing linework license.'
     assert '__ATLAS_SHADE__' not in page and '__ATLAS_NATIONAL__' not in page
     if runtime is None:
         national, = re.findall(r'data-national="data:application/octet-stream;base64,([^"]+)"', page)
