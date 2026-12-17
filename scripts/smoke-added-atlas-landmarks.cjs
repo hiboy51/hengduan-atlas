@@ -19,6 +19,53 @@ async function reading(p){
   const open=p.locator('[data-mobile-view=reading]');
   if(await open.isVisible()&&await open.getAttribute('aria-pressed')!=='true')await open.click({timeout});
 }
+// The core can resolve before the surrounding scene is even requested.
+// Count each target download or layer only once. Nothing else, including a
+// redraw of the regional fallback, can renew the original idle deadline.
+async function checkSourceLayers(page,width,id,hash,errors){
+  const progress=await page.evaluateHandle(hash=>{
+    const start=performance.now();
+    location.hash=hash;
+    return {start,last:start,ms:{}};
+  },hash);
+  try{
+    await page.waitForFunction(({hash,id,progress,timeout})=>{
+      const now=performance.now();
+      const selected=location.hash===hash&&history.state?.atlas?.route===hash;
+      const {core,imagery}=document.querySelector('#ha-scene > canvas')?.dataset||{};
+      const mark=(name,at)=>{
+        if(!Object.hasOwn(progress.ms,name)){
+          progress.ms[name]=Math.round(at-progress.start);
+          progress.last=Math.max(progress.last,at);
+        }
+      };
+      // Process completion timestamps before judging an overdue poll. A
+      // blocked renderer can report two downloads on a single callback.
+      if(selected){
+        const responses=performance.getEntriesByType('resource')
+          .filter(r=>r.startTime>=progress.start&&r.responseEnd&&r.responseStatus>=200&&r.responseStatus<300)
+          .sort((a,b)=>a.responseEnd-b.responseEnd);
+        for(const r of responses){
+          if(r.responseEnd-progress.last>timeout)break;
+          const tile=r.name.match(/\/tiles\/(core|close-context)-([\w-]+)-[0-9a-f]{12}\.json$/);
+          if(tile?.[2]===id)mark(tile[1]+'-response',r.responseEnd);
+        }
+      }
+      if(now-progress.last>timeout)throw new Error('No target layer progress for '+id);
+      if(!selected)return false;
+      if(core==='core-'+id)mark('core',now);
+      if(imagery==='close-context-'+id)mark('imagery',now);
+      return core==='core-'+id&&imagery==='close-context-'+id;
+    },{hash,id,progress,timeout},{timeout:timeout*2,polling:100});
+    console.log(width,id,'target layers (ms)',await progress.evaluate(p=>p.ms));
+  }catch(error){
+    const state=await Promise.race([progress.evaluate(p=>({hash:location.hash,route:history.state?.atlas?.route,
+      layers:{...document.querySelector('#ha-scene > canvas')?.dataset},ms:p.ms})).catch(()=>null),
+      new Promise(resolve=>setTimeout(resolve,2000,null))]);
+    console.error('Source area layers did not settle',JSON.stringify({width,id,state,errors}));
+    throw error;
+  }finally{await progress.dispose();}
+}
 (async()=>{
   const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   try{
@@ -70,23 +117,7 @@ async function reading(p){
     },null,{timeout,polling:100});
     for(const id of ['sanjiang-maduo','zhaling','eling','tongtian-bridge','zhimenda','sanjiang-zaduo','sanjiang-angsai']){
      const hash='#group=sanjiangyuan&member='+id+'&detail=1';
-     await p.evaluate(hash=>{location.hash=hash;},hash);
-     await p.waitForFunction(({hash,key})=>{
-      const c=document.querySelector('#ha-scene > canvas');
-      return location.hash===hash&&history.state?.atlas?.route===hash&&
-        c?.dataset.core==='core-'+key&&c.dataset.imagery==='close-context-'+key;
-     },{hash,key:id},{timeout,polling:100}).catch(async error=>{
-      const state=await p.evaluate(key=>{
-       const c=document.querySelector('#ha-scene > canvas');
-       const {mode,terrain,core,imagery}=c?.dataset||{};
-       const layers=performance.getEntriesByType('resource')
-        .filter(r=>['core-','close-context-'].some(prefix=>r.name.includes('/tiles/'+prefix+key+'-')))
-        .map(r=>[r.name.split('/').pop(),Math.round(r.responseEnd)]);
-       return {hash:location.hash,mode,terrain,core,imagery,layers};
-      },id).catch(()=>null);
-      console.error('Source area layers did not settle',{width,id,state,errors});
-      throw error;
-     });
+     await checkSourceLayers(p,width,id,hash,errors);
      assert.ok(await p.locator('.place-locator').isVisible(),id+' locator');
      assert.ok(await p.locator('.closeup-anchor').isVisible(),id+' close-up pin');
     }

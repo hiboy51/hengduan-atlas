@@ -8,16 +8,17 @@ const timeout=30000;
 // The map clock is clamped on long frames. Only a larger tween time counts as
 // progress. Polling the clock separately also bounds a missing next RAF.
 async function waitForMotion(page,label,group){
-  const progress=await page.evaluateHandle(()=>({elapsed:0,frames:0,last:performance.now()}));
+  const progress=await page.evaluateHandle(()=>({elapsed:0,last:performance.now()}));
   try{
     const result=await page.waitForFunction(({progress,group,idle})=>{
       const probe=motionProbe(),now=performance.now();
-      // A single software-rendered frame can take over 30 s. During entry,
-      // distinguish no submitted frame from a map that keeps drawing but
-      // has stopped moving. Entry used to be an unbounded page.evaluate.
-      const frames=window.memberFrames;
-      if(now-progress.last>idle && (group || frames>progress.frames) &&
-          !(probe.elapsed>progress.elapsed) && (group || !window.memberResult)){
+      // Only judge a stuck tween against an observed frame. Wall time spent
+      // *after* a lone frame at elapsed=0 is not evidence of a redraw loop.
+      // The Playwright deadline also bounds a completely missing next frame.
+      const sampled=window.lastMemberFrame;
+      const observed=group?now:sampled?.number>1?sampled.at:progress.last;
+      if(observed-progress.last>idle && !(probe.elapsed>progress.elapsed) &&
+          (group || !window.memberResult)){
         throw new Error('No camera progress at '+progress.elapsed+' ms');
       }
       if(group){
@@ -27,7 +28,6 @@ async function waitForMotion(page,label,group){
       }else if(window.memberResult)return window.memberResult;
       if(probe.elapsed>progress.elapsed){
         progress.elapsed=probe.elapsed;
-        progress.frames=frames;
         progress.last=now;
       }
       return false;
@@ -36,7 +36,11 @@ async function waitForMotion(page,label,group){
     await result.dispose();
     return value;
   }catch(error){
-    console.error('Group motion failed during',label,page.url());
+    const state=await Promise.race([page.evaluate(()=>({
+      frame:window.lastMemberFrame,elapsed:motionProbe().elapsed,
+      layers:{...document.querySelector('#ha-scene canvas')?.dataset}
+    })).catch(()=>null),new Promise(resolve=>setTimeout(resolve,2000,null))]);
+    console.error('Group motion failed during',label,page.url(),JSON.stringify(state));
     throw error;
   }finally{await progress.dispose()}
 }
@@ -97,12 +101,12 @@ async function walk(browser,width){
           const initial=geometry();
           let shifted=false;
           window.memberResult=null;
-          window.memberFrames=0;
+          window.lastMemberFrame=null;
           document.querySelector('[data-group-marker="'+id+'"]').click();
           const start=motionProbe(),height=[];
           const sample=()=>{
-            window.memberFrames++;
             const frame=motionProbe();
+            window.lastMemberFrame={at:performance.now(),number:height.length+1,elapsed:frame.elapsed};
             height.push(frame.focus);
             if(geometry()!==initial) shifted=true;
             if(frame.moving)return requestAnimationFrame(sample);
