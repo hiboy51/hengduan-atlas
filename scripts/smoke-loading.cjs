@@ -62,8 +62,17 @@ async function checkSwitch(browser,width){
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       assert.deepEqual(await page.evaluate(([area,station])=>[area,station].map(id=>
         [tileJobs[id].length,tileJobs[id][0].signal.aborted]),[area,station]),[[1,false],[1,false]]);
-      await page.evaluate(id=>tileJobs[id][0].release(),station);
-      await page.waitForFunction(station=>document.querySelector('#ha-scene>canvas').dataset.stationImagery===station,station);
+      // Release the actual held request once. Require its own successful
+      // response before checking that both optical layers survived the redraw.
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>new URL(r.url()).pathname.match(/\/tiles\/(.+)-[a-f0-9]{12}\.json$/)?.[1]===station),
+        page.evaluate(id=>tileJobs[id][0].release(),station)
+      ]);
+      assert.ok(response.ok(),station+' HTTP '+response.status());
+      await page.waitForFunction(({area,station})=>{
+        const frame=document.querySelector('#ha-scene>canvas').dataset;
+        return frame.imagery===area&&frame.stationImagery===station;
+      },{area,station},{timeout:30000,polling:100});
       await page.setViewportSize({width,height:800});
     }
     assert.deepEqual(errors,[]);

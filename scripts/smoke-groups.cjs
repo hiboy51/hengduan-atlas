@@ -71,6 +71,28 @@ async function showMap(page){
   if(await map.isVisible()&&await map.getAttribute('aria-pressed')!=='true') await map.click({timeout});
 }
 
+// A same-document browser traversal can commit the URL before popstate
+// restores the atlas and before the subsequent WebGL draw updates #ha-scene.
+async function traverseGroup(page,method,group,member=null){
+  await page.evaluate(()=>{
+    window.atlasTraversal=null;
+    addEventListener('popstate',event=>{
+      const atlas=event.state?.atlas;
+      window.atlasTraversal={
+        trusted:event.isTrusted,route:atlas?.route,group:atlas?.map.group,
+        member:atlas?.map.groupMember||null,resetHidden:document.querySelector('[data-group-reset]').hidden
+      };
+    },{once:true});
+  });
+  await page[method]({waitUntil:'commit',timeout});
+  const actual=await page.waitForFunction(()=>window.atlasTraversal,null,{timeout,polling:100});
+  const restored=await actual.jsonValue();
+  await actual.dispose();
+  assert.deepEqual(restored,{trusted:true,route:new URL(page.url()).hash,group,member,resetHidden:!member},
+    method+' to '+group+'/'+member+' restored the wrong history entry');
+  await expectRoute(page,group,member);
+}
+
 async function checkGroup(page, group, member, place, full = false) {
   await openRoute(page, '#group=' + group);
   await ensureReady(page);
@@ -116,11 +138,15 @@ async function checkGroup(page, group, member, place, full = false) {
   assert.equal(await buttons.and(page.locator('[aria-pressed=true]')).count(), 0, group + ' retained a selected member');
 
   // Test browser history, not only the in-app back shortcut.
-  await page.goBack({waitUntil: 'commit', timeout});
-  await expectRoute(page, group, first);
+  await page.waitForFunction(({canvas,terrain})=>{
+    const snapshot=history.state?.atlas, frame=canvas.dataset;
+    return snapshot?.route===location.hash&&canvas===document.querySelector('#ha-scene > canvas')&&
+      frame.terrain===terrain&&frame.imagery===terrain&&frame.modelBlend==='0.000'&&
+      frame.cameraZoom===snapshot.camera.zoom.toFixed(3)&&frame.cameraPitch===snapshot.camera.angle.toFixed(3);
+  },{canvas,terrain},{timeout,polling:100});
+  await traverseGroup(page,'goBack',group,first);
   await expectSelected(page, first);
-  await page.goForward({waitUntil: 'commit', timeout});
-  await expectRoute(page, group);
+  await traverseGroup(page,'goForward',group);
   assert.equal(await whole.getAttribute('hidden') !== null, true);
   if (full) assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
 
