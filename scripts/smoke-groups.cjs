@@ -591,17 +591,34 @@ async function loadYahaSightline(page) {
   console.log('Yaha cold sightline ready in', Date.now() - start, 'ms');
 }
 
-async function openYahaDetail(page, activate) {
+async function openYahaDetail(page, mobile) {
   const route = '#place=yaha-pass&view=photo';
   const errors = [];
   const onError = error => errors.push(error.message);
   page.on('pageerror', onError);
-  let phase = 'one-click navigation';
+  let phase = 'cold marker actionability';
   const start = Date.now();
   try {
-    await activate(page.locator('[data-group-marker=yaha]'));
-    // The click must work immediately, even when software rendering spends
-    // multiple seconds on each intermediate pose before showing the HD tile.
+    const marker = page.locator('[data-group-marker=yaha]');
+    // Playwright may wait several cold frames for the button to settle before
+    // dispatching input. Time the real pointer separately, including touch-up.
+    await marker.evaluate(button => {
+      const input = window.yahaInput = {};
+      button.addEventListener('pointerdown', event => {
+        if (event.isTrusted) input.start = event.timeStamp;
+      }, {once: true});
+      button.addEventListener('click', event => {
+        if (event.isTrusted) {
+          input.route = location.hash;
+          input.elapsed = performance.now() - input.start;
+        }
+      }, {once: true});
+    });
+    await marker[mobile ? 'tap' : 'click']({timeout: coldNavigationTimeout});
+    phase = 'one-click navigation';
+    const input = await page.evaluate(() => window.yahaInput);
+    assert.equal(input.route, route, 'One trusted click must open Yaha');
+    assert.ok(input.elapsed >= 0 && input.elapsed <= timeout, 'Yaha input to route: '+input.elapsed+' ms');
     await page.waitForURL(url => url.hash === route, {timeout, waitUntil: 'commit'});
     const navigated = Date.now();
     phase = 'first HD frame';
@@ -609,10 +626,11 @@ async function openYahaDetail(page, activate) {
       document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass',
       route, {polling: 120, timeout: coldNavigationTimeout});
     assert.deepEqual(errors, [], 'Unexpected application errors entering Yaha');
-    console.log('Yaha activation to route', navigated - start, 'ms, route to HD', Date.now() - navigated, 'ms');
+    console.log('Yaha input to route', Math.round(input.elapsed), 'ms, action including preparation',
+      navigated - start, 'ms, then HD', Date.now() - navigated, 'ms');
   } catch (error) {
     const rendered = await page.evaluate(() => ({
-      route: location.hash, canvas: {...document.querySelector('#ha-scene > canvas')?.dataset},
+      route: location.hash, input: window.yahaInput, canvas: {...document.querySelector('#ha-scene > canvas')?.dataset},
     })).catch(() => null);
     console.error('Yaha detail failed at', phase, {rendered, errors});
     throw error;
@@ -638,7 +656,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
     const savedPitch=await page.evaluate(()=>history.state.atlas.camera.angle);
     assert.ok(Math.abs(savedPitch-pitch)<.01,'Yaha settled camera and history differ: '+pitch+' vs '+savedPitch);
     // Yaha has already been focused; the next marker tap should open its detail.
-    await openYahaDetail(page, activate);
+    await openYahaDetail(page, mobile);
     const initial = await readPose();
     assert.equal(initial[1], expected[1], 'A close-up opened from the group must keep the current heading');
     assert.notDeepEqual(initial, expected, 'Landmark detail must have a distinct camera');
@@ -648,6 +666,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
       const readout = scene.querySelector('#ha-reading');
       const compass = document.querySelector('.compass i');
       window.returnSamples = [];
+      const motion = window.returnMotion = {zoom: Number(canvas.dataset.cameraZoom), last: 0};
       const observer = new MutationObserver(() => {
         if (scene.dataset.group !== 'gongga') return;
         const sample = [readout.textContent, compass.style.transform, canvas.dataset.core,
@@ -655,6 +674,11 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
         const last = window.returnSamples.at(-1);
         if (last && sample.every((value,i)=>last[i]===value)) return;
         window.returnSamples.push(sample);
+        const zoom = Number(canvas.dataset.cameraZoom);
+        if (zoom < motion.zoom) {
+          motion.zoom = zoom;
+          motion.last = performance.now();
+        }
       });
       observer.observe(scene, {attributes: true, attributeFilter: ['data-group']});
       observer.observe(canvas, {attributes: true, attributeFilter: ['data-core', 'data-camera-zoom', 'data-camera-pitch']});
@@ -677,12 +701,19 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
     });
     await activate(page.locator('[data-place-group]').filter({visible: true}).first());
     await expectRoute(page, 'gongga', 'yaha');
-    await page.waitForFunction(expected => {
+    // Keep the 20 s stall limit. A long, visibly advancing pullback can span
+    // several such intervals on software WebGL. Repainting cannot renew it.
+    const start = await page.evaluate(() => performance.now());
+    await page.waitForFunction(({expected, start, idle}) => {
       const scene = document.querySelector('#ha-scene');
-      return scene.querySelector('canvas').dataset.core === '' &&
+      if (performance.now() - Math.max(start, window.returnMotion.last) > idle) {
+        throw new Error('Yaha return stalled: '+JSON.stringify(window.returnSamples.slice(-6)));
+      }
+      return location.hash === '#group=gongga&member=yaha' &&
+        scene.querySelector('canvas').dataset.core === '' &&
         scene.querySelector('#ha-reading').textContent === expected[0] &&
         document.querySelector('.compass i').style.transform === expected[1];
-    }, expected, {timeout}).catch(async error => {
+    }, {expected, start, idle: timeout}, {polling: 150, timeout: coldNavigationTimeout}).catch(async error => {
       const rendered = await page.evaluate(() => {
         const scene = document.querySelector('#ha-scene');
         return {route: location.hash, core: scene?.querySelector('canvas')?.dataset.core,
@@ -690,7 +721,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
           bearing: document.querySelector('.compass i')?.style.transform,
           samples: window.returnSamples?.slice(-6)};
       }).catch(() => null);
-      console.error('Yaha return did not settle', {expected, rendered});
+      console.error('Yaha return did not settle', JSON.stringify({expected, rendered}));
       throw error;
     });
     assert.equal(new URL(page.url()).hash, '#group=gongga&member=yaha');
@@ -711,7 +742,7 @@ async function checkFreshMarkerLink(browser, viewport) {
   // A cold document load gets its own deadline; interaction timeouts stay unchanged.
   try {
     await loadYahaSightline(page);
-    await openYahaDetail(page, marker => mobile ? marker.tap({timeout}) : marker.click({timeout}));
+    await openYahaDetail(page, mobile);
   } finally {
     await page.close();
   }

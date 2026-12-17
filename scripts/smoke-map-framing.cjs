@@ -82,13 +82,25 @@ async function checkExtent(browser, viewport, flat=false) {
 
 async function gotoScenic(page,hash,{area,stationArea,label},group){
   await page.evaluate(hash=>location.hash=hash,hash);
-  await page.waitForFunction(({hash,area,stationArea,label,member})=>{
+  // Selection and the first fully rendered pair of tiles are separate events.
+  // Poll the DOM independently of expensive software WebGL frames.
+  const ready=({hash,area,stationArea,label,member,tiles})=>{
     const scene=document.querySelector('#ha-scene'),c=scene.querySelector('canvas');
-    return location.hash===hash&&history.state?.atlas?.route===hash&&
-      (member?scene.dataset.groupMember===member:scene.querySelector('[data-kind=站位] b').textContent==='观景点 · '+label)&&
-      scene.dataset.scenic==='true'&&c.dataset.imagery===area&&
-      (!stationArea||c.dataset.stationImagery===stationArea)&&c.dataset.modelBlend==='0.000';
-  },{hash,area,stationArea,label,member:group?.id},{timeout});
+    const selected=location.hash===hash&&history.state?.atlas?.route===hash&&
+      (member?scene.dataset.groupMember===member:scene.querySelector('[data-kind=站位] b')?.textContent==='观景点 · '+label)&&
+      scene.dataset.scenic==='true';
+    return selected&&(!tiles||(c.dataset.imagery===area&&
+      (!stationArea||c.dataset.stationImagery===stationArea)&&c.dataset.modelBlend==='0.000'));
+  };
+  for(const tiles of [false,true]){
+    await page.waitForFunction(ready,{hash,area,stationArea,label,member:group?.id,tiles},
+      {timeout,polling:120}).catch(async error=>{
+        const actual=await page.evaluate(()=>({hash:location.hash,
+          layers:{...document.querySelector('#ha-scene > canvas')?.dataset}})).catch(()=>null);
+        console.error('Scenic view timed out',{hash,phase:tiles?'layers':'selection',area,stationArea,actual});
+        throw error;
+      });
+  }
   const result=await page.evaluate(({group})=>{
     const scene=document.querySelector('#ha-scene');
     const overlay=scene.querySelector(group?'.group-overlay':'.viewpoint-graphic');
