@@ -127,35 +127,50 @@ async function checkLargeMobileText(browser) {
   }
 }
 
+// Keep Playwright's native visibility, stability and hit testing. SwiftShader
+// can spend >30 s painting the previous map before it can dispatch an input.
+// Count that separately from the real pointer-to-result deadline.
+async function checkMapClick(page, button, label, verify) {
+  const started=performance.now();
+  const input=await button.evaluateHandle(node=>{
+    const trace={downs:0,clicks:0}, controller=new AbortController();
+    node.addEventListener('pointerdown',event=>{
+      if(event.isTrusted){trace.downs++;trace.start=event.timeStamp;}
+    },{capture:true,signal:controller.signal});
+    node.addEventListener('click',event=>{
+      if(event.isTrusted)trace.clicks++;
+    },{capture:true,signal:controller.signal});
+    return {trace,controller};
+  },undefined,{timeout});
+  try {
+    await button.click({timeout:60000});
+    const trace=await input.evaluate(t=>t.trace);
+    assert.equal(trace.downs,1,label+' requires one trusted pointerdown');
+    assert.equal(trace.clicks,1,label+' requires one trusted click');
+    const elapsed=()=>input.evaluate(t=>performance.now()-t.trace.start);
+    const remaining=30000-await elapsed();
+    assert.ok(remaining>0,label+' input exceeded 30 s');
+    await verify(remaining);
+    const response=await elapsed();
+    console.log(label,'pointer to result',Math.round(response),'ms, with preparation',Math.round(performance.now()-started),'ms');
+    assert.ok(response>=0&&response<=30000,label+' response exceeded 30 s');
+  } finally {
+    await input.evaluate(t=>t.controller.abort());
+    await input.dispose();
+  }
+}
+
 async function waitForOverviewFrame(page, fullscreen) {
-  const deadline = performance.now() + timeout;
-  // The room for the terrain changes on fullscreen entry. The DOM and route
-  // can update before SwiftShader presents even the preceding overview.
-  const pending = await page.waitForFunction(fullscreen => {
+  await page.waitForFunction(fullscreen => {
     const scene = document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene');
     const canvas = scene?.querySelector(':scope > canvas');
     const target = history.state?.atlas;
-    if (!canvas || location.hash !== '#story=overview' || target?.route !== location.hash ||
-        Boolean(document.fullscreenElement) !== fullscreen || scene.dataset.model !== 'true' ||
-        canvas.dataset.modelBlend !== '1.000' || canvas.width !== canvas.clientWidth ||
-        canvas.height !== canvas.clientHeight || canvas.dataset.cameraZoom !== target.camera.zoom.toFixed(3) ||
-        canvas.dataset.cameraPitch !== target.camera.angle.toFixed(3)) return false;
-    const gl = canvas.getContext('webgl2');
-    const sync = gl?.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    if (!sync) throw new Error('Could not track the rendered overview before fullscreen navigation');
-    gl.flush();
-    return {gl, sync};
+    return canvas && location.hash === '#story=overview' && target?.route === location.hash &&
+      Boolean(document.fullscreenElement) === fullscreen && scene.dataset.model === 'true' &&
+      canvas.dataset.modelBlend === '1.000' && canvas.width === canvas.clientWidth &&
+      canvas.height === canvas.clientHeight && canvas.dataset.cameraZoom === target.camera.zoom.toFixed(3) &&
+      canvas.dataset.cameraPitch === target.camera.angle.toFixed(3);
   }, fullscreen, {timeout, polling: 100});
-  try {
-    await page.waitForFunction(({gl, sync}) => {
-      const status = gl.clientWaitSync(sync, 0, 0);
-      if (status === gl.WAIT_FAILED || gl.isContextLost()) throw new Error('Overview GPU fence failed');
-      return status === gl.ALREADY_SIGNALED || status === gl.CONDITION_SATISFIED;
-    }, pending, {polling: 100, timeout: Math.max(1, deadline - performance.now())});
-  } finally {
-    await pending.evaluate(({gl, sync}) => gl.deleteSync(sync));
-    await pending.dispose();
-  }
 }
 
 async function checkFullscreenNavigation(page, mobile) {
@@ -167,24 +182,21 @@ async function checkFullscreenNavigation(page, mobile) {
     await fs.waitFor({state: 'visible', timeout});
     assert.equal(await rescue.count(), Number(parked), step + ': exit position');
   };
-  // Exercise native actionability and require the effect within the same
-  // deadline. A second rAF from the fullscreen WebGL resize is unnecessary.
-  const inputBudget = 30000;
   let stage = 'overview frame';
   try {
     await waitForOverviewFrame(page, false);
     stage = 'enter fullscreen';
-    const deadline = performance.now() + inputBudget;
-    await page.getByRole('button', {name: '全屏地图', exact: true}).click({timeout: inputBudget});
-    await page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas',
-      null, {polling: 100, timeout: Math.max(1, deadline - performance.now())});
+    await checkMapClick(page, page.getByRole('button', {name: '全屏地图', exact: true}), stage,
+      budget => page.waitForFunction(() => document.fullscreenElement?.id === 'hengduan-atlas',
+        null, {polling: 100, timeout: budget}));
     stage = 'fullscreen overview frame';
     await waitForOverviewFrame(page, true);
     for (const story of ['relief', 'rivers', 'overview']) {
       stage = story;
-      await page.locator('[data-story=' + story + ']').click({timeout: inputBudget});
-      assert.equal(new URL(page.url()).hash, '#story=' + story);
-      await assertActive(story);
+      await checkMapClick(page, page.locator('[data-story=' + story + ']'), story, async () => {
+        assert.equal(new URL(page.url()).hash, '#story=' + story);
+        await assertActive(story);
+      });
     }
   } catch (error) {
     const state = await page.evaluate(stage => {
@@ -403,9 +415,12 @@ async function checkObservationCoverage(browser) {
   };
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
     const mobile=viewport.width<760;
-    const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+    // These are independent document loads, each with its own query. Keep
+    // the same browser cache but don't navigate on a retiring WebGL surface.
+    const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
     try{
       for(const [place,subject] of Object.entries(places)){
+        const page=await context.newPage();
         await page.goto(new URL('?scenic='+place+'#place='+place,base).href,{waitUntil:'commit',timeout});
         await page.waitForFunction(()=>document.querySelector('#ha-scene')?.dataset.scenic==='true'&&
           document.querySelector('#ha-scene canvas')?.dataset.imagery?.startsWith('close-'),null,{timeout});
@@ -414,9 +429,10 @@ async function checkObservationCoverage(browser) {
         assert.ok((await label.textContent()).includes(subject),place+' did not frame its subject');
         const pose=await page.evaluate(()=>history.state.atlas.camera);
         assert.ok(pose.angle<=32||['bing','yangtze-first-bend','nuorilang-lookout'].includes(place),place+' opened from overhead');
+        await page.close();
       }
       console.log('Verified 14 observation subjects at '+viewport.width+' px.');
-    }finally{await page.close();}
+    }finally{await context.close();}
   }
 }
 
@@ -566,7 +582,8 @@ async function smoke() {
         return scene.dataset.placeScope === 'region' && scene.dataset.model === 'true';
       }, {}, {polling:100,timeout});
       if (mobile) await page.evaluate(() => { delete document.fullscreenEnabled; });
-      await page.locator('.modes [data-mode=story]').click();
+      await checkMapClick(page, page.locator('.modes [data-mode=story]'), 'regional to guide',
+        budget => page.waitForURL(url=>url.hash==='#story=overview', {waitUntil:'commit', timeout:budget}));
       await checkFullscreenNavigation(page, mobile);
       assert.deepEqual(errors, []);
       console.log(`Verified atlas navigation, fullscreen and satellite imagery at ${viewport.width} × ${viewport.height}.`);

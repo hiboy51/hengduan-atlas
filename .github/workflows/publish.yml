@@ -22,8 +22,9 @@ permissions:
   contents: read
 
 concurrency:
-  # An ordinary test, even on main, must never queue behind or evict a release.
-  group: atlas-${{ github.ref }}-${{ (inputs.candidate != '' || inputs.accepted_sha != '') && 'release' || 'test' }}
+  # Only a matching, verified release can supersede an automatic push.
+  # A pull request or an empty manual dispatch cannot cancel another run on main.
+  group: ${{ github.event_name == 'push' && format('atlas-push-{0}', github.sha) || format('atlas-{0}-{1}', github.ref, (inputs.candidate != '' || inputs.accepted_sha != '') && 'release' || 'test') }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -113,6 +114,20 @@ jobs:
           name: drop-site
           path: dist/hengduan-atlas.zip
           if-no-files-found: error
+
+  supersede-push:
+    # Use the push's exact concurrency key only AFTER checking the RC, SHA,
+    # main and build. No actions:write token and no cross-SHA cancellation.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    concurrency:
+      group: atlas-push-${{ github.sha }}
+      cancel-in-progress: true
+    steps:
+      - run: echo 'The release runs the complete browser matrix for this same main commit.'
 
   browser-checks:
     name: Browser checks / ${{ matrix.suite }}

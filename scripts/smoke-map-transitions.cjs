@@ -196,12 +196,14 @@ async function checkFarHistory(browser) {
       await waitCore(id);
     };
     const waitCore = id => page.waitForFunction(id => location.hash === '#place=' + id &&
-      document.querySelector('#ha-scene > canvas').dataset.core === 'core-' + id, id, {timeout});
+      document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-' + id, id, {timeout, polling: 100});
     await jumpTo('yala');
+    const yala = await pose(page);
     await jumpTo('kawagebo');
     await inspectFrames(page);
     await page.goBack({waitUntil: 'commit', timeout});
     await waitCore('yala');
+    await waitPose(page, yala);
     assert.ok((await getFrames(page)).some(frame => frame.model),
       'A long HD-to-HD history navigation must pull back to an overview');
     console.log('Verified wide establishing phase between far-away HD landmarks');
@@ -215,13 +217,13 @@ async function checkDirectLandmarkFlight(browser){
   const angle=text=>Number(text.match(/rotate\((-?[\d.]+)deg\)/)?.[1]);
   try{
     await page.goto(new URL('#place=yala',base).href,{waitUntil:'commit',timeout});
-    await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas').dataset.core==='core-yala',null,{timeout});
+    await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas')?.dataset.core==='core-yala',null,{timeout,polling:100});
     const start=angle((await pose(page))[1]);
     await inspectFrames(page);
     // Same-document point-to-point navigation (not a page refresh or a jump to north).
     await page.evaluate(()=>location.hash='#place=kawagebo');
     await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas').dataset.core==='core-kawagebo'&&
-      document.querySelector('.compass i').style.transform==='rotate(61.879deg)',null,{timeout});
+      document.querySelector('.compass i').style.transform==='rotate(61.879deg)',null,{timeout,polling:100});
     await waitSettled(page,'#place=kawagebo');
     const end=angle((await pose(page))[1]);
     const frames=await getFrames(page);

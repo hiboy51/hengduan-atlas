@@ -8,11 +8,18 @@ const timeout=30000;
 // The map clock is clamped on long frames. Only a larger tween time counts as
 // progress. Polling the clock separately also bounds a missing next RAF.
 async function waitForMotion(page,label,group){
-  const progress=await page.evaluateHandle(()=>({elapsed:0,last:performance.now()}));
+  const progress=await page.evaluateHandle(()=>({elapsed:0,frames:0,last:performance.now()}));
   try{
     const result=await page.waitForFunction(({progress,group,idle})=>{
       const probe=motionProbe(),now=performance.now();
-      if(now-progress.last>idle)throw new Error('No camera progress at '+progress.elapsed+' ms');
+      // A single software-rendered frame can take over 30 s. During entry,
+      // distinguish no submitted frame from a map that keeps drawing but
+      // has stopped moving. Entry used to be an unbounded page.evaluate.
+      const frames=window.memberFrames;
+      if(now-progress.last>idle && (group || frames>progress.frames) &&
+          !(probe.elapsed>progress.elapsed) && (group || !window.memberResult)){
+        throw new Error('No camera progress at '+progress.elapsed+' ms');
+      }
       if(group){
         const hash='#group='+group;
         if(location.hash!==hash||history.state?.atlas?.route!==hash||probe.group!==group||probe.member)return false;
@@ -20,6 +27,7 @@ async function waitForMotion(page,label,group){
       }else if(window.memberResult)return window.memberResult;
       if(probe.elapsed>progress.elapsed){
         progress.elapsed=probe.elapsed;
+        progress.frames=frames;
         progress.last=now;
       }
       return false;
@@ -89,9 +97,11 @@ async function walk(browser,width){
           const initial=geometry();
           let shifted=false;
           window.memberResult=null;
+          window.memberFrames=0;
           document.querySelector('[data-group-marker="'+id+'"]').click();
           const start=motionProbe(),height=[];
           const sample=()=>{
+            window.memberFrames++;
             const frame=motionProbe();
             height.push(frame.focus);
             if(geometry()!==initial) shifted=true;
