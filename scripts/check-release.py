@@ -1,6 +1,7 @@
 """Check the exact public atlas package and probe matching files on one or more hosts."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -59,15 +60,21 @@ def check_archive(path, digests):
         print(f'Archive matches all {len(names)} files.')
 
 
-def check_host(base, digests, sample):
-    for name in sample:
+def check_hosts(sites, digests, sample):
+    def check(base, name):
         url = urljoin(base.rstrip('/') + '/', '' if name == 'index.html' else name)
         request = Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'Hengduan-Atlas-Release'})
         with urlopen(request, timeout=30) as response:
             digest = sha256(response.read()).hexdigest()
         if digest != digests[name]:
             raise ValueError(f'Published file differs from build: {url} ({digest[:12]})')
-        print(base, name, digest[:12], flush=True)
+        return base, name, digest[:12]
+
+    # Interleave sites. Require every digest and propagate any failed request.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pending = [pool.submit(check, site, name) for name in sample for site in sites]
+        for result in pending:
+            print(*result.result(), flush=True)
 
 
 if __name__ == '__main__':
@@ -84,5 +91,5 @@ if __name__ == '__main__':
         check_archive(args.archive, digests)
     if args.github_output:
         write_outputs(args.github_output, digests)
-    for site in args.sites:
-        check_host(site, digests, sample)
+    if args.sites:
+        check_hosts(args.sites, digests, sample)

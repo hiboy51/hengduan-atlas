@@ -1,7 +1,7 @@
-"""GitHub browser jobs. Split at fresh-page boundaries, never inside a round trip."""
+"""Optional full local RC regression. Split at fresh-page boundaries, never inside a round trip."""
 import json
 
-# The old 1–5 and 1–3 local shortcuts keep their original meaning. CI supplies
+# The old 1–5 and 1–3 local shortcuts keep their original meaning. The full plan supplies
 # both numbers so changing the parallelism cannot silently leave a gap.
 FLIGHTS = {'desktop': 8, 'mobile': 4}
 SUITES = [

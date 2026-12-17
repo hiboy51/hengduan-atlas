@@ -21,6 +21,7 @@ run() {
 }
 
 case "$suite" in
+  release-smoke) run release ;;
   navigation)
     node scripts/check-pinyin.cjs
     run exploration

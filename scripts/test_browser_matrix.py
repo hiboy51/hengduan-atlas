@@ -1,11 +1,14 @@
-"""Compare the executable CI plan with the browser coverage in v0.28.1."""
+"""Compare the optional full RC plan with the browser coverage in v0.28.1."""
 from collections import Counter
 from pathlib import Path
 import re
 import subprocess
 import unittest
 
-from browser_matrix import SUITES
+if __package__:
+    from .browser_matrix import SUITES
+else:
+    from browser_matrix import SUITES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,6 +80,9 @@ def commands(suite):
 
 
 class BrowserMatrix(unittest.TestCase):
+    def test_smoke_is_one_script(self):
+        self.assertEqual(list(commands('release-smoke')), ['release'])
+
     def test_all_paths_once(self):
         self.assertEqual(len(set(SUITES)), len(SUITES))
         checks = []
