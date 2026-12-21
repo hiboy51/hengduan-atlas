@@ -1,0 +1,19 @@
+轮次	候选ID	拟用名	主类	候选检索别名	川西主题候选	已有参照ID	从这里看什么	建议去向ID	下一步	首要待核项	WGS84经度	WGS84纬度	位置来源	地理依据
+1	cuopu-zhima	措普沟 · 志玛拥措	lake	志玛拥错	海子	cuopu-lake	从措普湖北岸找林间较大的小湖。	cuopu-kangzhu	向东北看康珠拉措，比较两片水面的轮廓。	确认狭窄湖湾和定位环能同时看清。	99.552412	30.501639	https://www.openstreetmap.org/way/659513898	https://www.batang.gov.cn/lyjd/article/278902
+1	cuopu-kangzhu	措普沟 · 康珠拉措	lake	康珠拉错	海子	cuopu-lake	辨认两湖中偏东北的小水面和周围的树林。	cuopu-temple	向北偏东找措普寺，看林地在哪里让出空地。	核对定位环与岸线是否重叠，并找清晰地点照。	99.554969	30.502666	https://www.openstreetmap.org/way/659513899	https://www.batang.gov.cn/lyjd/article/278902
+1	yubeng-ice-lake	雨崩冰湖	lake			yubeng	从雨崩上村一侧追到雪山下的湖盆。			补覆盖湖岸的近景，分清冰湖和圣湖。	98.745664	28.409031	https://www.openstreetmap.org/way/292590595	https://hzjl.sh.gov.cn/n1309/20230711/cf93daa80e644fb89015f7b3312b53bb.html
+1	yubeng-waterfall	雨崩神瀑	site			yubeng	从雨崩下村一侧看水流怎样落下岩壁。			辨清瀑布落点、崖壁和仰望机位。	98.7548698	28.3675839	https://www.openstreetmap.org/node/2853046704	https://hzjl.sh.gov.cn/n1309/20230711/cf93daa80e644fb89015f7b3312b53bb.html
+1	manigango	马尼干戈镇	town	马尼干戈		yulongcuo	看几条道路怎样汇入镇区，建筑沿哪条路铺开。	yulongcuo	沿国道317看新路海，找公路与湖岸最近的一段。	镇区超出雀儿山图幅，补卫星近景和细网格。	99.2024531	31.9276737	https://www.openstreetmap.org/node/583481438	https://www.dege.gov.cn/xzqh/article/156411
+1	chola-old-pass	雀儿山垭口	pass	雀儿山老垭口		chola	沿旧公路找山脊低处的鞍部，分清垭口和主峰。	jianziwan-pass	换到剪子弯山，看另一段旧路如何迂回爬坡。	用旧路轨迹和山脊剖面定位，排除同名山口与隧道口。				https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201709/t20170930_1147709.html
+2	mingyong-village	明永村	town			mingyong	从山谷里的屋舍向上找林带。	mingyong	沿山谷看明永冰川的冰舌和林缘。	核村落建成区，排除景区大门、寺院和停车场。				https://travel.yunnan.cn/system/2020/08/03/030852490.shtml
+2	sinong-glacier	斯农冰川	ice			mingyong	找卡瓦格博与邻峰之间的冰体。	mingyong	比较明永冰川和斯农冰川各自伸入哪条谷地。	对照冰川编目与同季影像，确定取样的冰面。				https://www.dili360.com/article/p5350c3da0c9a526.htm
+2	zhangde-grassland	措普沟 · 章德草原	site	章德大草原、章德大草坝	高原草甸	cuopu-lake	找巴曲绕过草坝的河弯。	cuopu-lake	沿措普沟看大湖边的树林，比较谷底开阔处和林缘。	选河弯与草坝能同框的位置。				https://www.batang.gov.cn/lyjd/article/278902
+2	maoya-grassland	理塘 · 毛垭大草原	site	毛垭草原	高原草甸	letong	找无量河流过开阔草地的一段。	letong	沿无量河往下游，在理塘城南找河滩，再看北侧的勒通古镇。	确定代表性河段，分开草场与湿地。				https://www.gzlt.gov.cn/ltxzf/c107082/202211/3ab7088fba174ec5accbcfe1c0ba2f01.shtml
+2	xingyicuo	稻城海子山 · 兴伊措	lake	兴伊错湖	海子	daocheng	看乱石间的大湖岸线，找周边零散的小水面。	sangdui-wetland	沿理亚路看桑堆湿地，比较石岸和草滩两种水边。	核定湖界与本地写法，排除巴塘的海子山姊妹湖。				https://www.daocheng.gov.cn/ttxw/article/727344
+2	sangdui-wetland	稻城 · 桑堆红草地	site	桑堆红草滩、稻城红草地	赏秋	daocheng	分辨秋天变红的水蓼和岸边黄绿相间的杨树。	daocheng	看稻城县城的谷底平地，比较湿地和街区各占哪一段。	核实湿地边界和同处秋景照，区分水蓼与树叶。				https://sichuan.scol.com.cn/ggxw/202110/58307804.html
+2	jianziwan-bends-view	雅江 · 天路十八弯观景台	viewpoint			jianziwan-pass	从平台找山坡上连续折返的公路。	jianziwan-pass	对照剪子弯山垭口，找旧路翻过山脊的位置。	核同名站位与观景照方向，区分观景台、道路与垭口。	100.8712435	29.9984679	https://www.openstreetmap.org/node/4791659468	https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml
+3	lige-peninsula	泸沽湖 · 里格半岛	site			lugu	沿三面临水的岸线找半岛与陆地相连的地方。	lige-lookout	换到里格观景台，从高处看半岛伸进湖湾的形状。	分清半岛、里格村和里格岛的标注范围。				https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf#page=97
+3	lige-lookout	泸沽湖 · 里格观景台	viewpoint			lugu	从北岸高处看里格半岛和两侧湖湾。	lige-peninsula	放大半岛，辨认它与北岸相连的窄处。	确认北岸平台与实拍方向，排除南门同景照片。				https://www.lijiang.cn/index.php?s=Home/TourismContest/index/formid/18/
+3	gemu-peak	泸沽湖 · 格姆女神山	peak			lugu	看湖边高起的山体和延伸到岸边的山脊。	lugu	拉远看泸沽湖北岸，比较山脚下的湖湾和开阔水面。	须核峰顶与单峰照片，排除索道站和洞口。				https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf#page=97
+3	lugu-dacaohai	泸沽湖 · 大草海	site			lugu	比较东侧草海中断续的水道和湖心开阔水面。	lugu-walking-bridge	在草海里找走婚桥，沿桥身辨认草丛间的水面。	核清大、小草海的分界和桥位，取水道清楚的时相。				https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27
+3	lugu-walking-bridge	泸沽湖 · 走婚桥	site			lugu	从桥身向两侧看水草之间露出的水面。			分清桥体和栈道，若无法辨桥则只作大草海图注。				https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html
