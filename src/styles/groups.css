@@ -1,13 +1,8 @@
 /* Group members are available directly on the map, with no duplicate strip. */
-#hengduan-atlas .group-return,#hengduan-atlas .group-reading-return{
-  min-height:44px;padding:4px 8px;border:1px solid #587569;border-radius:6px;
-  background:#21382c;color:#fff1d5;font-family:inherit;line-height:1.25;font-size:.78rem;font-weight:700;
-}
+#hengduan-atlas .group-return{display:none}
 #hengduan-atlas .group-marker[data-kind=viewpoint]::before{content:'◇ ';color:#eecc8e}
 #hengduan-atlas .group-marker[aria-pressed=true]{border-color:#dbb978;background:#4a583a;color:#fff5d7}
 #hengduan-atlas .group-marker:focus-visible{outline:2px solid #f4d79b;outline-offset:-2px}
-#hengduan-atlas .group-return{position:absolute;z-index:8;right:20px;bottom:77px}
-#hengduan-atlas .group-reading-return{margin:0 0 .65rem;background:#e3d4b4;color:#342c20;border-color:#9a835e}
 #hengduan-atlas .group-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 #hengduan-atlas .group-overlay svg{position:absolute;inset:0;width:100%;height:100%}
 #hengduan-atlas .group-overlay line{stroke:#ffeac2;stroke-width:2.5;stroke-dasharray:4 5;filter:drop-shadow(0 1px 2px #0c1b15)}
@@ -18,16 +13,15 @@
   font:700 12px/1.25 system-ui,sans-serif;box-shadow:0 1px 4px #10251d8c;
 }
 @media(max-width:760px), (pointer:coarse) and (max-height:530px){
-  #hengduan-atlas .mobile-camera-tools .group-return{
-    position:static;flex:1 1 auto;max-width:11em;min-width:0;margin:0 auto 0 0;
+  #hengduan-atlas:not([data-journal]) [data-mobile-view=map] .mobile-camera-tools .group-return:not([hidden]){
+    display:block;flex:1 1 auto;max-width:11em;min-width:0;margin:0 auto 0 0;
     padding:0 4px;font-size:12px;line-height:1.2;overflow-wrap:anywhere;
   }
+  #hengduan-atlas [data-mobile-view=map] .group-reading-return{display:none}
   #hengduan-atlas .mobile-camera-tools:has(.group-return:not([hidden])) .place-locator:not([hidden]){
     padding-inline:4px;gap:4px;justify-content:center;flex:1 1 auto;max-width:12em;margin:0;
   }
-  #hengduan-atlas .mobile-place-rail span{
-    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
+  #hengduan-atlas .mobile-place-rail span{min-width:0}
 }
 
 #hengduan-atlas .group-itinerary ul{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;padding:0;list-style:none}

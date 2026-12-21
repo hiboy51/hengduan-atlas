@@ -56,16 +56,16 @@ groupDirection.hidden=true;
 root.querySelector('.context-navigation').append(groupReset,groupDirection);
 
 const leaveGroupDetail=()=>state.groupDetail?openGroupDetail():returnToLandmarkGroup();
-const groupReturnButton=modeButton('‹ 看周边地标',leaveGroupDetail);
+const groupReturnButton=modeButton('看周边地标',leaveGroupDetail);
 groupReturnButton.dataset.placeGroup='';
 groupReturnButton.className='group-return';
 groupReturnButton.hidden=true;
 scene.append(groupReturnButton);
-const groupReadingReturn=modeButton('‹ 看周边地标',leaveGroupDetail);
+const groupReadingReturn=modeButton('看周边地标',leaveGroupDetail);
 groupReadingReturn.dataset.placeGroup='';
 groupReadingReturn.className='group-reading-return';
 groupReadingReturn.hidden=true;
-root.querySelector('#ha-place-facts').after(groupReadingReturn);
+root.querySelector('.context-navigation').append(groupReadingReturn);
 
 const groupOverlay=document.createElement('div');
 groupOverlay.className='group-overlay';
@@ -102,8 +102,8 @@ function flyBackToGroup(pose,heightScale,departure){
   }else vertical=heightScale;
 }
 function returnToLandmarkGroup(){
-  if(state.groupReturn&&navigationDepth===state.groupReturn.depth+1){
-    history.back();
+  if(state.groupReturn&&backTarget?.group===state.groupReturn.id&&navigationDepth===state.groupReturn.depth+1){
+    atlasBack();
     return;
   }
   if(state.groupReturn){
@@ -143,6 +143,7 @@ function groupMemberRoute(item){
 function activateGroupMarker(item){
   const current=state.groupMember===item.id;
   if(current&&state.groupDetail) return;
+  lastGroupMember=item.id;
   const origin={id:state.group,member:state.groupMember,direction:state.groupDirection,detail:state.groupDetail,
     depth:navigationDepth,camera:{...camera},vertical};
   navigateAtlas(()=>{
@@ -248,14 +249,14 @@ function syncGroupUI(){
   groupDirection.hidden=!member?.target||state.groupDetail;
   groupDirection.setAttribute('aria-pressed',String(Boolean(state.groupDirection)));
   groupDirection.textContent=state.groupDirection?'看周边地形':'观景视角';
-  const localDetail=Boolean(group&&state.groupDetail);
-  const linked=state.mode==='places'&&state.place&&(state.groupReturn||groupLinksForPlace(state.place));
-  groupReturnButton.hidden=!localDetail&&!linked;
-  const closeup=groupCloseup();
-  const restoreFocus=localDetail&&(!closeup||state.groupReturn?.member);
-  groupReturnButton.textContent=restoreFocus?'‹ 返回原视角':state.groupReturn?'‹ 返回聚落':'‹ 看周边地标';
-  groupReadingReturn.hidden=!linked&&!closeup;
-  groupReadingReturn.textContent=groupReturnButton.textContent;
+  const origin=state.groupReturn;
+  const nearby=state.groupDetail?state.group:state.place&&(origin?.id||groupLinksForPlace(state.place)?.[0]);
+  const sameReturn=origin&&navigationDepth===origin.depth+1&&backTarget?.group===origin.id;
+  groupReturnButton.hidden=groupReadingReturn.hidden=!nearby||Boolean(sameReturn);
+  if(nearby){
+    const name=state.groupDetail&&!groupCloseup()?member.label:groupDestination(nearby);
+    groupReturnButton.textContent=groupReadingReturn.textContent='看'+name;
+  }
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
     renderedGroup=state.group;
@@ -271,6 +272,9 @@ function syncGroupUI(){
       groupMarkers.set(item.id,marker);
       groupOverlay.append(marker);
     }
+  }
+  for(const [id,marker] of groupMarkers){
+    marker.toggleAttribute('data-last-visited',!member&&id===lastGroupMember);
   }
 }
 function groupDetailText(member){
@@ -347,6 +351,8 @@ function renderGroupReading(){
       const row=document.createElement('div'),term=document.createElement('dt'),height=document.createElement('dd');
       const link=document.createElement('a');
       link.href=groupMemberRoute(item);
+      link.dataset.groupSelect=item.id;
+      link.toggleAttribute('data-last-visited',item.id===lastGroupMember);
       setGeographicText(link,item.label);
       link.addEventListener('click',event=>handleAtlasLink(event,()=>{
         activateGroupMarker(item);
@@ -354,7 +360,7 @@ function renderGroupReading(){
       }));
       term.append(link);
       height.textContent=formatLandmarkElevation(elevation);
-      height.title=elevation.label+' · '+elevation.source;
+      link.title=height.title=elevation.label+' · '+elevation.source;
       row.append(term,height);list.append(row);
     }
     placeFacts.hidden=false;

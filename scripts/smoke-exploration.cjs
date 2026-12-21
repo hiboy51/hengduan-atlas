@@ -59,8 +59,10 @@ async function check(browser,width){
       assert.ok(handle.height>=44&&handle.width>300,'The entire title strip accepts a swipe');
     }
     const resume=page.locator('#ha-reading-panel [data-explore-exit=resume]');
-    assert.equal(await resume.textContent(),'返回「WHH」搜索结果');
-    await resume.click();
+    assert.ok(await resume.isHidden());
+    const primary=page.locator('[data-primary-back]:visible');
+    assert.equal(await primary.getAttribute('aria-label'),'回搜索结果');
+    await open();
     assert.equal(await input.inputValue(),'WHH');
     if(mobile){
       const enlarged=await page.addStyleTag({content:'html{font-size:200%!important}'});
@@ -103,7 +105,7 @@ async function check(browser,width){
     await click(inline);
     await route('member=jiuzhai-panda&detail=1');
     const back=page.locator(mobile?'.mobile-place-rail [data-place-directory]':'[data-place-return]');
-    assert.match(await back.textContent(),/返回正文/);
+    assert.match(await back.textContent(),/回正文/);
     await back.click();
     await route('article=five-flower-water');
     await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,y);
@@ -141,8 +143,9 @@ async function check(browser,width){
     await click(lake);
     await route('place=five-flower-lake');
     await read();
-    assert.equal(await resume.textContent(),'继续浏览湖泊');
-    await resume.click();
+    assert.ok(await resume.isHidden());
+    assert.equal(await primary.getAttribute('aria-label'),'回地标列表');
+    await primary.click();
     assert.equal(await dialog.locator('[data-kind=lake]').getAttribute('aria-pressed'),'true');
     assert.ok(await canvas.evaluate(el=>el===document.querySelector('#ha-scene>canvas')));
     assert.deepEqual(errors,[]);

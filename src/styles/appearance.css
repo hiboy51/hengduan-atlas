@@ -135,7 +135,7 @@
 #hengduan-atlas[data-theme=dark] .atlas .scene .group-marker{
   color:var(--ink);background:var(--night);border-color:var(--brass)
 }
-#hengduan-atlas[data-theme=dark] .atlas .scene .group-marker[aria-pressed=true]{
+#hengduan-atlas[data-theme=dark] .atlas .scene .group-marker:is([aria-pressed=true],[data-last-visited]){
   color:var(--night);background:var(--brass)
 }
 #hengduan-atlas[data-theme=dark] .atlas .scene .map-facts{background:var(--instrument)}
@@ -143,9 +143,10 @@
   --col-ink:var(--ink);--col-paper:var(--paper);--col-muted:var(--muted);
   --col-accent:var(--rust);--col-line:var(--rule);color:var(--ink);background:var(--paper)
 }
+#hengduan-atlas[data-theme=dark] .panel .range-inline{color:var(--water);border-color:currentColor}
+#hengduan-atlas[data-theme=dark] .panel .range-inline:hover{background:var(--active-wash)}
 /* Photographs retain their native colour. Only the plates and their credits change. */
 #hengduan-atlas[data-theme=dark] .panel .reading-cover figcaption,
-#hengduan-atlas[data-theme=dark] .panel .group-reading-return,
 #hengduan-atlas[data-theme=dark] .panel .group-itinerary a{
   background:var(--surface);border-color:var(--rule);color:var(--ink)
 }
@@ -158,8 +159,7 @@
 #hengduan-atlas[data-theme=dark] .panel .extent-source,
 #hengduan-atlas[data-theme=dark] .attribution-sources a,
 #hengduan-atlas[data-theme=dark] #ha-column-view :is(.photo-credit a,.photo figcaption a,.column-reading-nav a,.column-outline a,.column-entry-arrow,.ice-area a),
-#hengduan-atlas[data-theme=dark] #ha-column-source a,
-#hengduan-atlas[data-theme=dark] #ha-column-return{color:var(--water)}
+#hengduan-atlas[data-theme=dark] #ha-column-source a{color:var(--water)}
 #hengduan-atlas[data-theme=dark] .atlas .panel .primary{
   background:var(--rust);color:var(--night);border-color:transparent
 }

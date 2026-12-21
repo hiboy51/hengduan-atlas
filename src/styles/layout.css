@@ -406,21 +406,31 @@
 #hengduan-atlas .context-navigation:has(button:not([hidden])){
   display:flex;
   flex-wrap:wrap;
-  gap:6px;
+  align-items:center;
+  gap:0 6px;
   margin-bottom:12px;
+}
+#hengduan-atlas .atlas .panel:has(.context-navigation > [data-primary-back]:not([hidden])){
+  padding-block-start:0;
+  scroll-padding-block-start:60px;
+}
+/* Cover the entire scrollport, including the edges of full-bleed photographs. */
+#hengduan-atlas .context-navigation:has(> [data-primary-back]:not([hidden])){
+  position:sticky;top:0;z-index:6;
+  margin-inline:calc(-1 * var(--pad,26px));
+  margin-bottom:18px;
+  padding:3px var(--pad,26px) 10px;
+  background:var(--paper);
+}
+#hengduan-atlas .context-navigation:has(> [data-primary-back]:not([hidden]))::after{
+  content:"";position:absolute;bottom:0;inset-inline:var(--pad,26px);
+  border-bottom:1px solid var(--rule);
 }
 #hengduan-atlas .atlas .panel .context-navigation button:not([hidden]){
   float:none;
   margin:0;
-  min-height:34px;
-  padding:5px 9px;
-  border:1px solid var(--atlas-line);
-  border-radius:5px;
-  background:var(--atlas-light);
-  color:var(--atlas-ink);
-  font-size:12px;
+  min-height:44px;
 }
-#hengduan-atlas .atlas .panel .context-navigation button:hover{background:var(--atlas-inset)}
 
 /* The directory and the reading view each have a distinct navigation surface. */
 #hengduan-atlas .column-library{

@@ -27,7 +27,7 @@
   #hengduan-atlas .map-heading .map-brand{position:relative;width:fit-content}
   #hengduan-atlas #ha-map-view[data-mobile-view=map] .map-intro:not([hidden]){display:grid;margin:0;pointer-events:auto}
   #hengduan-atlas .map-intro span{grid-area:1/1;align-self:center}
-  #hengduan-atlas .map-intro:has(.range-caption:not(:empty)) span:first-child{visibility:hidden}
+  #hengduan-atlas .map-intro:has(.range-caption:not(:empty)) span:first-of-type{visibility:hidden}
   #hengduan-atlas[data-view=story] .head .modes button[data-mode=columns]{display:block}
   #hengduan-atlas[data-chapter=overview] .atlas .panel{display:flex;flex-direction:column}
   #hengduan-atlas[data-chapter=overview] #ha-map-view[data-mobile-view=map] .atlas .panel{display:none}

@@ -447,7 +447,7 @@ async function checkSatelliteDirectoryShortcuts(browser) {
       await page.locator('[data-directory-member=zhongshan]').click({timeout});
       await openReading();
       const exits=page.locator('#ha-reading-panel .exploration-exit');
-      await exits.getByRole('button',{name:/返回「中山峰」搜索结果/}).click({timeout});
+      await exits.getByRole('button',{name:/继续查找「中山峰」/}).click({timeout});
       assert.equal(await explore.locator('input').inputValue(),'中山峰');
       await explore.locator('[data-destination=zhongshan]').waitFor({timeout});
       await explore.locator('[data-dismiss]').click({timeout});

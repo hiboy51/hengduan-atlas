@@ -8,8 +8,9 @@ const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
 const groups=JSON.parse(readFileSync(resolve(__dirname,'../content/travel-groups.js'),'utf8')
   .replace(/^const travelGroups\s*=\s*/, '').trim().replace(/;$/,''));
 const destinations={
-  'huanglong-pools':'huanglong-five-color','tagong-basin':'muya-stupa',
-  'danba-valley':'danba','songpan-valley':'chuanzhusi','muge-lakes':'qisehai',bipeng:'panyang-lake'
+  'huanglong-pools':['huanglong-five-color','黄龙'],'tagong-basin':['muya-stupa','塔公'],
+  'danba-valley':['danba','丹巴'],'songpan-valley':['chuanzhusi','松潘'],
+  'muge-lakes':['qisehai','木格措'],bipeng:['panyang-lake','毕棚沟']
 };
 const allNew='daofu luhuo barkam danba siguniang-town garze-town tangke bamei kangding yajiang daocheng songpan chuanzhusi shangrila-town yading-village tagong-monastery muya-stupa honghaizi qisehai huanglong-five-color zhengyan-pools huanglong-temple longzhucuo lenggacuo yala-youcuo hulu-hai cuopu-lake longwang-hai panyang-lake arrow-bamboo dagu-tear-lake'.split(' ');
 
@@ -36,7 +37,7 @@ async function check(browser,width){
     await input.fill('');
     await activate('#atlas-explore [data-kind=cluster]');
     await activate('#atlas-explore [data-destination=huanglong-pools]');
-    for(const [group,place] of Object.entries(destinations)){
+    for(const [group,[place,name]] of Object.entries(destinations)){
       if(group!=='huanglong-pools')await page.evaluate(id=>{location.hash='group='+id},group);
       const overview=()=>page.waitForFunction(({group,area})=>{
         const map=document.querySelector('#ha-scene>canvas').dataset;
@@ -48,12 +49,19 @@ async function check(browser,width){
         return r.width&&document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el;
       }).map(el=>el.dataset.groupMarker));
       assert.deepEqual(visible.sort(),groups[group].members.map(m=>m.id).sort(),width+' '+group+' markers');
-      const original=await page.evaluate(()=>history.state.atlas.camera);
+      const original=await page.evaluate(()=>history.state.atlas);
       await activate('[data-group-marker="'+place+'"]');
       await settled(place);
-      await activate('.group-return');
+      assert.equal(await page.evaluate(()=>history.state.atlas.depth),original.depth+1);
+      const back='button[data-primary-back]:visible';
+      assert.equal(await page.locator(back).count(),1);
+      assert.equal(await page.locator('[data-place-group]:visible').count(),0);
+      assert.equal(await page.locator(back).innerText(),'回'+name+'周边',group+' return label');
+      await activate(back);
       await overview();
-      assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),original,group+' camera');
+      const restored=await page.evaluate(()=>history.state.atlas);
+      assert.equal(restored.depth,original.depth,group+' history depth');
+      assert.deepEqual(restored.camera,original.camera,group+' camera');
     }
     for(const [origin,target] of [['bamei','daofu'],['jiaju','barkam']]){
       await page.evaluate(id=>{location.hash='place='+id},origin);
