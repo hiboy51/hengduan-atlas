@@ -1172,6 +1172,7 @@ function renderPlaceFacts(place){
   placeFacts.prepend(...landmarkPhotos(place));
   placeFacts.append(description);
   addConnections(place);
+  addNearbyLandmarks(place);
 }
 const readingCover=root.querySelector('.reading-cover');
 const chapterCovers={overview:null,relief:'gongga'};
@@ -1799,6 +1800,7 @@ function renderReferencePreview(){
     const place=places[id];
     state.mode='places';
     state.place=id;
+    state.nearbySameKind=false;
     state.placeContext=false;
     state.locatorPose=null;
     state.passView=passViewFor(id,requestedView??(continuation?'photo':null));
@@ -2411,6 +2413,7 @@ function renderReferencePreview(){
   /* @include src/connections.js */
   /* @include src/journal.js */
   /* @include src/explore.js */
+  /* @include src/nearby.js */
   initializeAtlasNavigation();
   nationalView.init();
   /* @include src/sheet.js */

@@ -298,8 +298,10 @@ function restoreAtlasLocation(snapshot,initial=false){
         if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
         if(snapshot.sheet)root.dataset.sheet=snapshot.sheet;
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
-        // Restore the text before the first (potentially slow) terrain frame.
-        positionReadingPanel(snapshot.scroll.panel);
+        // Let the mobile sheet observer pair the title and handle before
+        // restoring the scroll offset, still ahead of the first terrain frame.
+        if(snapshot.sheet) queueMicrotask(()=>positionReadingPanel(snapshot.scroll.panel));
+        else positionReadingPanel(snapshot.scroll.panel);
         stopList.scrollTop=snapshot.scroll.list;
       }
       if(source&&!mapView.hidden&&!scene.inert&&source.key!==mapSceneKey(state)) restoreMapFlight(snapshot.camera,snapshot.vertical,source);

@@ -137,7 +137,7 @@ function matches(e,t){
 function pass(e,q){
  if(!q)return true;
  if(q==='无文字推荐')return !isGroup(e)&&!e.links.length;
- if(q==='仅按距离列出')return !!e.nearby.length;
+ if(q==='仅按距离列出')return !e.links.length&&e.nearby.length>0;
  if(q==='有专题入口')return !!e.article;
  if(q==='有正文回看')return !!e.inbound.length;
  if(q==='有雪峰视线')return e.tags.includes('view')&&!!e.distance;
@@ -185,7 +185,7 @@ function openDetail(e){
  const tags=e.tags.map(k=>labels[k]+(e.routes[k]?' · '+e.routes[k]:'')).join('　／　');
  const stats=e.pixel?'<p>'+link('pixels/'+e.pixel.id+'.webp','打开当前核心区卫星原片')+' · '+link(e.pixel.origin,'影像来源')+'</p><p class="sub">标记周围约一公里内，极亮像素 '+e.pixel.targetBright+'%，极暗像素 '+e.pixel.targetBlack+'%。'+(e.pixel.check?'全图或标记附近需复看'+esc(e.pixel.check)+'，这些数值不能单独判断清晰度。':'')+'</p>':'';
  const details=isGroup(e)?'<h3>聚落内的地标</h3>'+e.members.map(place).join('　'):'<h3>沿地图继续</h3>'+(nav||'无专门编写的下一站。')+
- (e.nearby.length?'<p class="sub">另有按直线距离展开的同类列表　'+e.nearby.map(p=>map(p.hash,p.name)).join('、')+'</p>':'')+
+ (e.nearby.length?'<p class="sub">附近地标（按直线距离）　'+e.nearby.map(p=>map(p.hash,p.name)).join('、')+'</p>':'')+
  (e.groups.length?'<p>所在聚落　'+e.groups.map(place).join('、')+'</p>':'')+'<h3>从地点读文章</h3><p>'+read+'</p><h3>从正文回看这里</h3>'+(back||'没有直接指向这里的段落观察。');
  $('detail').innerHTML='<div class="sub">'+flag(e)+'　'+e.role+' · '+esc(e.labels.join(' / '))+'　'+esc(tags)+'</div><p class="note">'+esc(e.review)+'</p>'+
    '<div class="pair">'+screen(390,0)+screen(1378,1)+'</div><div class="split"><div>'+

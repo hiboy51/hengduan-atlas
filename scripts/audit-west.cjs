@@ -104,7 +104,9 @@ async function scan(browser,width){
           return {camera:history.state.atlas.camera,kind:text(q('#ha-map-kind')),area:c.imagery,core:c.core||'',station:c.stationImagery,
             title:text(q('#ha-title')),body:text(q('#ha-description')),article:text(article),
             rail:text(q('#ha-mobile-place-type')),stamp:text(q('#ha-image-scale')),grid:text(q('#ha-grid')),
-            nearby:all('.related-places:not([hidden]) .nearby-landmark').map(el=>el.dataset.place),
+            nearby:all('.related-places .nearby-landmark').map(el=>({
+              name:text(el.querySelector('.nearby-name')),hash:el.hash
+            })),
             photos:all('#ha-place-facts .landmark-photo').map(el=>({role:el.dataset.photoKind,caption:text(el.querySelector('figcaption')),alt:el.querySelector('img').alt})),
             external:all('#ha-place-facts a[data-reference-role]').map(el=>({role:el.dataset.referenceRole,url:el.href,label:text(el.querySelector('span'))})),
             links:all('#ha-place-facts [data-trip-target]').map(el=>[el.dataset.tripTarget,text(el)]),
