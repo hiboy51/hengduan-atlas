@@ -48,13 +48,15 @@ async function check(browser,width){
     await open();
     await press(lakes);
     await search('泸沽湖','lugu');
-    assert.equal(await facts.locator('[data-trip-target]').count(),0);
+    assert.deepEqual(await facts.locator('[data-trip-target]').evaluateAll(rows=>rows.map(row=>row.dataset.tripTarget)),
+      ['lige-peninsula','lugu-dacaohai']);
+    await facts.locator('.trip-article').waitFor();
     assert.equal(await toggle.innerText(),'只看湖泊');
     assert.equal(await toggle.getAttribute('aria-pressed'),'false');
-    assert.deepEqual(await ids(),['baishuitai','haba','bitahai','blue-moon-valley']);
+    assert.deepEqual(await ids(),['lige-lookout','gemu-peak','lugu-walking-bridge','yanyuan-basin']);
     const distances=await links.locator('.nearby-distance').allTextContents();
-    assert.match(distances[0],/^西 · 直线/);
-    assert.deepEqual(distances.map(text=>Number(text.match(/[\d.]+(?=\s*公里)/)?.[0])),[77.4,79.3,79.6,83.4]);
+    assert.match(distances[0],/^西北 · 直线/);
+    assert.deepEqual(distances.map(text=>Number(text.match(/[\d.]+(?=\s*公里)/)?.[0])),[4.9,6.8,9,64.1]);
     await center(toggle);
     await capture('lugu');
     // Move away from the entry pose so reopening the lake cannot masquerade as Back.

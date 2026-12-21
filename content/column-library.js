@@ -229,6 +229,24 @@ const columnLibrary = {
         ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖", "https://m.bjnews.com.cn/detail/172831165219996.html"]
       ],
       place: 'cuopu-sisters'
+    },{
+      id: 'lugu-shores',
+      title: '泸沽湖的岸线，到了草海怎么就找不到了？',
+      summary: '从北岸的里格观景台望下去，沿着屋前的水边就能描出半岛的轮廓。到了东边的走婚桥，脚下是水，前方也是水，岸在哪里？',
+      sections: [
+        ['小丘背后还有一条窄地', '从观景台看，里格半岛尽头的小丘几乎成了一座岛。顺着山脚的屋顶往回找，两道湖湾挨得最近的地方，仍有一条窄地连着北岸。越过小丘再往远处看，两边的水面就连在了一起。'],
+        ['一条水边变成许多条', '走婚桥下的水道贴着草丛打弯。沿水道往前看，一片草丛的尽头又露出另一片水面。把视线拉远，大草海里这样的小水面有许多，水和草交错铺成了一整片湿地。']
+      ],
+      fieldPhotos: {
+        1:{key:'lige-lookout-view',caption:'里格观景台向南偏东看。小丘两侧是湖湾，近处的窄地连着北岸'},
+        2:{key:'lugu-walking-bridge',caption:'从走婚桥上望向对岸，木栏左侧露出一道水面'}
+      },
+      sources: [
+        ['宁蒗县文化和旅游局 · 里格观景台', 'https://www.lijiang.cn/index.php?s=Home/TourismContest/index/formid/18/#accordionFlush-471'],
+        ['四川省 · 泸沽湖风景名胜区总体规划（第 27 页）', 'https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27'],
+        ['四川人大网 · 走婚桥下的水草与水面', 'https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html']
+      ],
+      place: 'lugu'
     }]
   },
   life: {
@@ -283,6 +301,24 @@ const columnLibrary = {
       ],
       sources: [columnSources.mountainRoad, columnSources.tunnel],
       place: 'jianziwan-pass'
+    },{
+      id: 'banda-road',
+      title: '从邦达到七十二拐，公路在哪儿翻过山脊？',
+      summary: '邦达镇南面，公路从草地上伸向山脚。到了嘎玛沟一侧，路面却像一排排横线，叠在同一面山坡上。',
+      sections: [
+        ['先沿山脊找缺口', '从邦达镇顺旧路向南看，谷底的草地渐渐收窄，公路绕上山坡。到了业拉山口，把视线转到路的左右两边，山脊又升高了。旧路从这处低凹的鞍部越过山脊。'],
+        ['横线在两头接起来', '从山口往西南看，先挑一段长直路，跟到尽头，路面拐了个急弯，又朝来处伸去。相邻的两段路一高一低。公路横着多绕一程，就能用较缓的坡度往沟底下降。']
+      ],
+      fieldPhotos: {
+        1:{key:'yela-pass',caption:'业拉山口旁的岩脊上，透过石拱能看到另一侧的天空'},
+        2:{key:'nujiang-bends',caption:'怒江七十二拐。沿一条浅色路面看到弯头，再找折回来的下一段'}
+      },
+      sources: [
+        ['八宿县人民政府 · 业拉山与怒江七十二拐', 'https://basu.changdu.gov.cn/bsxrmzf/c100810/202005/b86ab231f4f549b9bd562f899cfb9d46.shtml'],
+        ['OpenStreetMap 贡献者 · 邦达至业拉山口的旧路', 'https://www.openstreetmap.org/way/1574057188'],
+        ['OpenStreetMap 贡献者 · 七十二拐的折返路', 'https://www.openstreetmap.org/way/1574057189']
+      ],
+      place: 'banda-town'
     },{
       id: 'salt-and-caravan-valleys',
       title: "芒康的盐田为何架在澜沧江边的陡坡上？",

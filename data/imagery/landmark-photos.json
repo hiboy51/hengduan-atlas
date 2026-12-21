@@ -50,6 +50,17 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%B7%B4%E9%83%8E%E5%B1%B1%E5%9E%AD%E5%8F%A3_-_panoramio.jpg",
     "width": 900
   },
+  "banda-town": {
+    "alt": "两侧山坡间铺展着黄绿色的草地，远处谷底可见一小片房屋",
+    "author": "Reurinkan",
+    "caption": "邦达镇的房屋聚在谷底，两旁的山坡在这里让出一片草地",
+    "height": 532,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Pomda.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pomda.jpg",
+    "width": 800
+  },
   "barkam": {
     "alt": "两山间的马尔康，一排临河楼房沿着河弯延伸。",
     "author": "Philippe Semanaz",
@@ -115,6 +126,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "title": "水色會變的藍月谷 20190928195012.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B0%B4%E8%89%B2%E6%9C%83%E8%AE%8A%E7%9A%84%E8%97%8D%E6%9C%88%E8%B0%B7_20190928195012.jpg",
+    "width": 900
+  },
+  "chola-old-pass": {
+    "alt": "两面带雪的山坡之间，公路横过左侧山壁，通向山脊低处",
+    "author": "NoGhost",
+    "caption": "从西侧看雀儿山垭口，旧路沿左侧山坡通向两山之间的低处",
+    "height": 638,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Tro La.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tro_La.jpg",
     "width": 900
   },
   "chonggu": {
@@ -280,6 +302,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "title": "Garze Town.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Garze_Town.jpg",
+    "width": 900
+  },
+  "gemu-peak": {
+    "alt": "蓝天下的格姆女神山，裸露的陡壁下是向水边倾斜的林坡",
+    "author": "Ngguls",
+    "caption": "格姆女神山的灰白岩壁横在林带上方，山脚直抵湖岸",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20260226 Gemu Goddess Mountain 06.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
     "width": 900
   },
   "genie": {
@@ -547,6 +580,28 @@
     "url": "https://commons.wikimedia.org/wiki/File:Lashihai_%E6%8B%89%E5%B8%82%E6%B5%B7,_Shuhe_Ancient_Town_%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%95%87,_Yunnan,_2009_(51990499630).jpg",
     "width": 900
   },
+  "lige-lookout-view": {
+    "alt": "树丛下方的半岛把近处湖面隔成两个弯，远处水面连成一片",
+    "author": "N509FZ",
+    "caption": "从里格观景台向南偏东看，半岛两边各有一道湖湾",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "Lugu Lake from Lige Observation Deck (20230930180236).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg",
+    "width": 900
+  },
+  "lige-peninsula": {
+    "alt": "一条狭长的陆地伸入湖中，尽头是一排屋舍和一座小丘",
+    "author": "Ngguls",
+    "caption": "里格半岛的房屋聚在小丘脚下，左下方的窄地连着湖岸",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20260226 Lugu Lake Lige Peninsula 06.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_Lige_Peninsula_06.jpg",
+    "width": 900
+  },
   "lijiang-black-dragon": {
     "alt": "黑龙潭池畔的园林与亭阁",
     "author": "madras91",
@@ -578,6 +633,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "title": "LiTangSi DaDian.JPG",
     "url": "https://commons.wikimedia.org/wiki/File:LiTangSi_DaDian.JPG",
+    "width": 900
+  },
+  "liuku": {
+    "alt": "两座桥横跨怒江，画面左侧楼房密集，右侧的街道紧靠山坡",
+    "author": "瑞丽江的河水",
+    "caption": "从六库上空沿怒江望去，近处是向阳吊桥，远处是六库怒江大桥",
+    "height": 506,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "怒江泸水段 - 航拍 - 2024-05-31 04.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E6%B3%B8%E6%B0%B4%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-05-31_04.jpg",
     "width": 900
   },
   "long-lake": {
@@ -646,6 +712,28 @@
     "url": "https://commons.wikimedia.org/wiki/File:Overlooking_Lugu_Lake.jpg",
     "width": 900
   },
+  "lugu-dacaohai": {
+    "alt": "大草海的金黄色草丛从两侧伸进水面",
+    "author": "祝鱼贵",
+    "caption": "二月的大草海，水道绕过一片片枯黄的草丛",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20260226 Caohai, Lugu Lake 03.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Caohai,_Lugu_Lake_03.jpg",
+    "width": 900
+  },
+  "lugu-walking-bridge": {
+    "alt": "游人穿过草海中的木桥，桥边是浅水和枯草",
+    "author": "祝鱼贵",
+    "caption": "走婚桥的木栏沿桥面伸向对岸，左侧露出一条水道",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "title": "20260226 Walking Marriage Bridge, Lugu Lake 04.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Walking_Marriage_Bridge,_Lugu_Lake_04.jpg",
+    "width": 900
+  },
   "luorong": {
     "alt": "洛绒牛场的草地、曲流和远处的雪山",
     "author": "Guyin Lee",
@@ -667,6 +755,17 @@
     "title": "猫鼻梁-流浪的狗狗 - panoramio.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E7%8C%AB%E9%BC%BB%E6%A2%81-%E6%B5%81%E6%B5%AA%E7%9A%84%E7%8B%97%E7%8B%97_-_panoramio.jpg",
     "width": 823
+  },
+  "maoya-grassland": {
+    "alt": "褐色的草地横贯两侧，远处是一排山顶带雪的山峰",
+    "author": "guan",
+    "caption": "从国道 318 旁看毛垭坝，草地一直铺到远山脚下",
+    "height": 603,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "318国道 甘孜藏族自治州理塘县 - panoramio (1).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:318%E5%9B%BD%E9%81%93_%E7%94%98%E5%AD%9C%E8%97%8F%E6%97%8F%E8%87%AA%E6%B2%BB%E5%B7%9E%E7%90%86%E5%A1%98%E5%8E%BF_-_panoramio_(1).jpg",
+    "width": 900
   },
   "mianzimu": {
     "alt": "云从缅茨姆峰旁掠过，露出尖顶和多道雪脊",
@@ -754,6 +853,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "title": "Napa Lake, Shangri La - 49077120652.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Napa_Lake,_Shangri_La_-_49077120652.jpg",
+    "width": 900
+  },
+  "nujiang-bends": {
+    "alt": "谷底有一带绿树，右侧山坡上的浅色公路层层折返",
+    "author": "山海风",
+    "caption": "怒江七十二拐的公路绕过一道道山脊，折回到更低的坡面",
+    "height": 600,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "title": "72拐 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:72%E6%8B%90_-_panoramio.jpg",
     "width": 900
   },
   "nuorilang": {
@@ -853,6 +963,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "title": "日乌且峰 Mt. Grosvenor.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E4%B9%8C%E4%B8%94%E5%B3%B0_Mt._Grosvenor.jpg",
+    "width": 900
+  },
+  "sangdui-wetland": {
+    "alt": "一簇簇红草之间露出水面，远处一排金黄色的树后是村屋和山坡",
+    "author": "rheins",
+    "caption": "桑堆的十月，水蓼在浅水里泛红，岸边的杨树转黄",
+    "height": 675,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "title": "桑堆红草地 - Red Grassland - 2012.10 - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%A1%91%E5%A0%86%E7%BA%A2%E8%8D%89%E5%9C%B0_-_Red_Grassland_-_2012.10_-_panoramio.jpg",
     "width": 900
   },
   "seda": {
@@ -1285,6 +1406,17 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "title": "Cn1202-03.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Cn1202-03.jpg",
+    "width": 900
+  },
+  "yela-pass": {
+    "alt": "深色山坡上竖着一排岩石，中间的拱洞透出亮光",
+    "author": "reurinkjan",
+    "caption": "业拉山口旁的岩脊上，石拱间露出一小片天空",
+    "height": 606,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "title": "Tibet ,Gama la (pass) - 3290560477.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tibet_,Gama_la_(pass)_-_3290560477.jpg",
     "width": 900
   },
   "yulongcuo": {

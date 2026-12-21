@@ -1,4 +1,29 @@
 const placeConnections = {
+  "banda-town":[["yela-pass","顺旧路向南，找公路越过业拉山脊的地方"]],
+  "yubeng-ice-lake":[["yubeng","顺山谷向东找雨崩村，看看房屋聚在哪一段缓坡上"]],
+  "yubeng-waterfall":[["yubeng-ice-lake","换到上村西北的冰湖，看陡壁脚下积水的湖盆"]],
+  "manigango":[["yulongcuo","沿国道 317 向西找新路海，看公路贴近哪一侧湖岸"]],
+  "chola-old-pass":[["chola","向东南找雀儿山主峰，比较峰顶和垭口的高度"],["jianziwan-pass","换到剪子弯山垭口，看旧路怎样绕上山脊"]],
+  "meilong-mouth":[["danba","沿小金川河向下游看丹巴县城，找大金川和小金川的汇口"]],
+  "yela-pass":[["nujiang-bends","转向西南，看七十二拐怎样沿山坡逐层下降"],["banda-town","向北看邦达镇，找公路伸进草地的地方"]],
+  "nujiang-bends":[["yela-pass","向东北找业拉山口，看折返路从哪里开始"],["jianziwan-bends-view","到雅江天路十八弯观景台，比较林间的折返路"]],
+  "liuku":[["fugong","沿怒江向北看福贡县城，比较两岸街区的宽窄"]],
+  "mingyong-village":[["mingyong","溯谷看明永冰川，找两侧林木夹住的冰舌"]],
+  "sinong-glacier":[["mingyong","越过南侧山脊，看明永冰川怎样伸进林带"]],
+  "zhangde-grassland":[["cuopu-lake","向西北看措普湖，找草坝尽头和湖岸之间的林带"]],
+  "maoya-grassland":[["letong","顺无量河看理塘城南的河滩，再往北找勒通古镇"]],
+  "xingyicuo":[["sangdui-wetland","往南看桑堆红草地，比较湖边的石滩和河谷里的草滩"]],
+  "sangdui-wetland":[["daocheng","沿河谷向东南看稻城县城，找街区铺开的平地"]],
+  "jianziwan-bends-view":[["jianziwan-pass","向西北看剪子弯山垭口，找旧路翻过山脊的地方"],["nujiang-bends","换到业拉山，找草坡上的怒江七十二拐"]],
+  "lige-peninsula":[["lige-lookout","到里格观景台，俯看半岛两侧的湖湾"],["gemu-peak","向北看格姆女神山，找林坡上方的岩壁"]],
+  "gemu-peak":[["lugu","拉远看泸沽湖，找北岸山脚下的湖湾"]],
+  "lugu-dacaohai":[["lugu-walking-bridge","向东偏北找走婚桥，近看桥边的水道"]],
+  "lugu-walking-bridge":[["lugu","向西看泸沽湖，比一比草海水道和开阔的湖面"]],
+  "lugu":[["lige-peninsula","到北岸看里格半岛，找小丘背后的窄地"],["lugu-dacaohai","向东看大草海，找水草间的弯曲水道"]],
+  "yubeng":[["yubeng-ice-lake","从上村向西北看冰湖，找山谷尽头的湖盆"],["yubeng-waterfall","从下村向西南看神瀑，找水流落下的岩壁"]],
+  "mingyong":[["mingyong-village","向东看明永村，找林带下方的屋舍"],["sinong-glacier","越过北侧的山脊，比较斯农冰川的冰面"]],
+  "fugong":[["liuku","沿怒江向南看六库，比较河弯两侧的街区"]],
+
   siguniang:[
     ['maobiliang','到猫鼻梁，隔谷辨认幺妹峰'],
     ['siguniang-changping','转到西侧，沿长坪沟看山壁']
@@ -157,7 +182,7 @@ const placeConnections = {
     ['barkam','到大金川上游的马尔康，看梭磨河两岸狭长的街区']
   ],
   barkam:[['danba','沿水系向下游，到丹巴看大金川与小金川汇合']],
-  zhonglu:[['danba','向西看丹巴县城的街道怎样沿河弯转向']],
+  zhonglu:[['danba','向西看丹巴县城的街道怎样沿河弯转向'],["meilong-mouth","沿小金川向上游看梅龙沟口，找隔河相对的两面坡"]],
   dangling:[['hulu-hai','沿村西南的山谷向上，找葫芦海曲折的湖岸']],
   'hulu-hai':[['dangling','顺谷向东北，看党岭村周围的山坡']],
   'garze-town':[
@@ -175,7 +200,7 @@ const placeConnections = {
   ],
   'seda-town':[['seda','转向东南的喇荣沟，看僧舍怎样从沟底排到山坡']],
   seda:[['seda-town','向西北看色达县城，比较谷底街区与坡上僧舍']],
-  'jianziwan-pass':[['yajiang','向东看雅江县城，找江岸和山脚间的街道']],
+  'jianziwan-pass':[['yajiang','向东看雅江县城，找江岸和山脚间的街道'],["jianziwan-bends-view","向东南到天路十八弯观景台，俯看林间的折返路"]],
   'cuopu-temple':[
     ['cuopu-lake','向西南看措普湖与岸边树林的分界'],
     ['cuopu-sisters','从措普寺往西南找树林里的姊妹湖']
@@ -203,8 +228,8 @@ const placeConnections = {
   bing:[['ugong','顺怒江到贡山县城，找河岸与山脚之间的街区']],
   ugong:[['naba','沿江向南到普拉底，看房屋聚在河谷的哪一侧']],
   naba:[['fugong','向下游看福贡县城，比较街区沿江延伸的长度']],
-  chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸']],
-  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地']],
+  chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
+  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["manigango","沿国道 317 向东看马尼干戈镇，找几条公路的交会处"]],
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
     ['lenggu','向东北找山谷里的老冷古寺'],
@@ -225,7 +250,7 @@ const placeConnections = {
     ['litang-monastery','向东北看长青春科尔寺，找镇外山坡上的屋顶'],
     ['daocheng','沿理亚路向南，看稻城县城所在的宽谷']
   ],
-  daocheng:[['shangrila-town','向南到香格里拉镇，比较两处谷底的宽窄']],
+  daocheng:[['shangrila-town','向南到香格里拉镇，比较两处谷底的宽窄'],["sangdui-wetland","向西北看桑堆红草地，找村边的浅水草滩"]],
   'shangrila-town':[['yading-village','再往南，到亚丁村看半山的田地和屋舍']],
   'yading-village':[
     ['chonggu','往东南看冲古草甸，比较山坡和谷底的平地'],
@@ -334,6 +359,16 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  'mountains-rise-rivers-cut':{2:['yanyuan-basin','看盐源盆地西南的河弯','从田地里的宽弯向西南看，找两侧山坡开始靠拢的地方。']},
+  'mountain-flood-chain':{1:['meilong-mouth','在小金川河边找梅龙沟口','先看西北侧的支沟，再隔着主河道找对岸的坡脚。']},
+  'lugu-shores':{
+    1:['lige-peninsula','从上方看里格半岛','从小丘往北看，两侧湖水之间有一条窄地通向岸边。'],
+    2:['lugu-dacaohai','沿大草海找水道','从开阔水面看向东岸，找草丛之间的窄水道。']
+  },
+  'banda-road':{
+    1:['yela-pass','到业拉山口看鞍部','顺着东西向的山脊找低处，再看南北两侧的公路。'],
+    2:['nujiang-bends','看怒江七十二拐','先找弯头，再顺着路面追到下一道弯，比较哪一段更靠近沟底。']
+  },
   'lancang-confluence':{
     1:['sanjiang-angsai','到昂赛看扎曲的河弯','沿着河道看，河弯内侧的平地怎样从一岸换到了另一岸？'],
     2:['qamdo-town','在昌都找两河交汇处','沿两条河之间的街区往南看，在街区收窄的尽头，找两条河合成一条的地方。']

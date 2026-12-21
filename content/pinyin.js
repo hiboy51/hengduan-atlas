@@ -50,4 +50,7 @@ const atlasPinyin={
   梭:'suo',泥:'ni',霍:'huo',鲜:'xian',
   人:'ren',位:'wei',卓:'zhuo',叶:'ye',埂:'geng',如:'ru',旧:'jiu',柯:'ke',梗:'geng',环:'huan',
   看:'kan',秋:'qiu',茹:'ru',赏:'shang',越:'yue',野:'ye',隧:'sui',骡:'luo',
+  业:'ye',乙:'yi',六:'liu',兴:'xing',农:'nong',十:'shi',半:'ban',堆:'dui',女:'nv',婚:'hun',
+  宁:'ning',岛:'dao',帮:'bang',库:'ku',恰:'qia',戈:'ge',拐:'guai',斯:'si',旁:'pang',无:'wu',
+  毛:'mao',沿:'yan',狮:'shi',禾:'he',蒗:'lang',走:'zou',邦:'bang',量:'liang',
 };

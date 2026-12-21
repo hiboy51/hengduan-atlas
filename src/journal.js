@@ -34,6 +34,10 @@ function displayJournal(){
   syncJournalSize();
 }
 function placeArticle(id){
+  if(['lugu','lige-peninsula','lige-lookout','gemu-peak','lugu-dacaohai','lugu-walking-bridge'].includes(id))return ['wetlands','lugu-shores'];
+  if(['banda-town','yela-pass','nujiang-bends'].includes(id))return ['people','banda-road'];
+  if(id==='yanyuan-basin')return ['ranges','mountains-rise-rivers-cut'];
+  if(id==='meilong-mouth')return ['conservation','mountain-flood-chain'];
   if(['sanjiang-angsai','qamdo-town','zhuka-village'].includes(id))return ['rivers','lancang-confluence'];
   if(['cuopu-lake','cuopu-sisters','cuopu-temple'].includes(id))return ['wetlands','cuopu-sisters'];
   if(['siguniang','siguniang-da','siguniang-er','siguniang-san','maobiliang','siguniang-changping'].includes(id))return ['ranges','siguniang-ridge'];
@@ -42,7 +46,7 @@ function placeArticle(id){
   if(['zimei-pass','yaha-pass','gongga'].includes(id))return ['climate','how-to-read-snowline'];
   if(id==='hailuo')return ['ice','hailuogou-monitoring'];
   if(['huanglong','huanglong-five-color','zhengyan-pools','jiuzhai-shuzheng','jiuzhai-five-color'].includes(id))return ['wetlands','lakes-and-pools'];
-  if(id==='yajiang')return ['people','anatomy-of-a-pass'];
+  if(['yajiang','jianziwan-bends-view'].includes(id))return ['people','anatomy-of-a-pass'];
   if(id==='jiuzhai')return ['ranges','what-is-hengduan'];
   if(id==='jiuzhai-panda')return ['wetlands','five-flower-water'];
   return columnSequence.find(([topic,key])=>columnLibrary[topic].articles.some(a=>a.id===key&&a.place===id));

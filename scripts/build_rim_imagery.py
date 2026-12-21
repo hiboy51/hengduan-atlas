@@ -23,9 +23,10 @@ OUTPUT = PROJECT / "data/imagery/satellite-rims.js"
 REVIEW = PROJECT / "data/imagery/satellite-rims.json"
 WMS = "https://tiles.maps.eox.at/wms"
 LAYER = "s2cloudless"
-# Visible cutlines in the mosaic at these two locations. Retain the base
+# Visible cutlines or cloud banks in the mosaic at these locations. Retain the base
 # image and the measured outer relief in preference to another straight edge.
-CUTLINES = {"close-zoige-group", "close-yingxiu"}
+CUTLINES = {"close-zoige-group", "close-yingxiu", "close-banda-town", "close-liuku",
+            "close-xingyicuo", "close-sangdui-wetland", "close-maoya-grassland"}
 
 
 def patch(item, fetch):
