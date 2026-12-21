@@ -95,6 +95,23 @@ const columnLibrary = {
       ],
       sources: [columnSources.gold, columnSources.drainage, columnSources.relief],
       place: 'yangtze-first-bend'
+    },{
+      id: 'lancang-confluence',
+      title: "扎曲流到哪里，才叫澜沧江？",
+      summary: "青海杂多县的昂赛乡在澜沧江源区，穿过乡里的河却叫扎曲。从这里找江水的源头和江名的起点，得往两个方向看。",
+      sections: [
+        ["从昂赛往上游", "扎曲贴着山脚，在昂赛的两片房屋之间拐出一个大弯。沿河往上游追，遇到两水相汇，该沿哪一支继续？周长进和关志华在考察澜沧江源头时，主要比较河长，也参照集水面积和水量，把源头追到了杂多县扎青乡。"],
+        ["昌都城下的两条河", "顺扎曲而下，到了西藏昌都，还能看见另一条河。1922 年出版的一本游记里，有张朝北拍的昌都全景。照片右边是扎曲，左边是从西面流来的昂曲。两河在城下汇合，从这里起叫澜沧江。再往下游，到芒康县竹卡村，公路跨过的就是这条江。"]
+      ],
+      sources: [
+        ["青海人大 · 扎曲流经昂赛乡", "https://qhrd.gov.cn/zyfb/qhrd/lnqhrd/2017n/2017nqhrdd9q/tbch_1715/201711/t20171117_52944.html"],
+        ["周长进、关志华 · 澜沧江源头考察（《地理研究》，2001 年）", "https://www.dlyj.ac.cn/CN/abstract/article/1000-0585/9274"],
+        ["康奈尔大学图书馆藏本 · 向北看昌都两河交汇处（图版 V 上图）", "https://archive.org/details/cu31924089999209/page/n58/mode/1up"],
+        ["昂曲流域概况 · 昂曲与扎曲的位置（PDF 第 45 页）", "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201912/W020191206534805296564.pdf#page=45"],
+        ["西藏自治区文化和旅游厅 · 昌都两河汇流与江名", "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html"],
+        ["昌都市生态环境局 · 竹卡村与澜沧江", "https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml"]
+      ],
+      place: 'qamdo-town'
     }]
   },
   climate: {
@@ -198,6 +215,20 @@ const columnLibrary = {
         ["《湖泊科学》· 木格措的硅藻记录（图 3）", "https://jlakes.alljournals.cn/hpkx/article/pdf/20200511#page=6"]
       ],
       place: 'muge'
+    },{
+      id: 'cuopu-sisters',
+      title: "措普湖北岸，哪两片水面是姊妹湖？",
+      summary: "从理塘沿 318 国道往巴塘走，能在海子山望见一对姊妹湖。离开国道进了措普沟，林间还藏着一对，叫志玛拥措和康珠拉措。",
+      sections: [
+        ["大湖的两头", "从措普湖流出的溪水，蜿蜒穿过南面的麦隆通草坝。湖的另一头，高山松和冷杉一直长到水边。看新华社的航拍全景，远处两山之间露出草地，近处的树林就在北岸。"],
+        ["一道窄湾伸向措普湖", "姊妹湖中，较大的一片水面向南收成一道窄湾，湾尖与措普湖只隔着一带树林。较小的一片更靠近东北边的措普寺。在航拍全景里，它只在画面最右边露出一角。"]
+      ],
+      sources: [
+        ["新华社 · 胥冰洁航拍措普湖（组图第 2 张）", "https://www.news.cn/photo/2021-10/29/c_1128009865_2.htm"],
+        ["巴塘县人民政府 · 措普湖、姊妹湖与措普寺", "https://www.batang.gov.cn/lyjd/article/278902"],
+        ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖", "https://m.bjnews.com.cn/detail/172831165219996.html"]
+      ],
+      place: 'cuopu-sisters'
     }]
   },
   life: {

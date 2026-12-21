@@ -26,12 +26,13 @@ fs.writeFileSync(out+'/all.json',JSON.stringify(idx));
 // Ganzi and Aba, including boundary passes. The Sichuan/Yunnan lake is discussed separately.
 const crops=new Set(JSON.parse(read(out+'/pixels/inventory.json')).map(p=>p.id));
 const outside=new Set(('tiger bing salt kawagebo yulong shudu mingyong baishui haba mianzimu feilai yubeng lugu bitahai napa baima gawagapu baima-pass '+
-  'yangtze-first-bend geili-pass balagezong dukzong baishuitai laomudeng ronglang-pass songzanlin benzilan old-lijiang shuhe lijiang-black-dragon lashihai dugong zhiziluo ugong naba fugong').split(' '));
+  'yangtze-first-bend geili-pass balagezong dukzong baishuitai laomudeng ronglang-pass songzanlin benzilan old-lijiang shuhe lijiang-black-dragon lashihai dugong zhiziluo ugong naba fugong zhuka-village qamdo-town').split(' '));
 const rows=idx.exploreEntries.filter(e=>e.member||e.group?!['sanjiangyuan','meili','yulong'].includes(e.id):!outside.has(e.id)).map(e=>{
   const id=e.group?'group-'+e.id:e.member?.id||e.id;
   const hash=e.group?'#group='+e.id:e.member?'#group='+e.id+'&member='+id+(e.member.target?'':'&detail=1'):'#place='+id;
   const view=idx.viewpointRelations[id];
-  const core=view?view.core||'':!e.member?.target&&crops.has(id)?'core-'+id:'';
+  const owner=idx.catalogAdditions[id]?.sharedCore||id;
+  const core=view?view.core||'':!e.member?.target&&crops.has(owner)?'core-'+owner:'';
   return {id,hash,name:e.name,kinds:e.kinds,group:e.member||e.group?e.id:null,core};
 });
 assert.equal(rows.length,new Set(rows.map(e=>e.id)).size);

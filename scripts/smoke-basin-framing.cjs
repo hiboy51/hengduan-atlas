@@ -106,6 +106,20 @@ async function check(browser,width){
       await checkView(id,zoom,angle);
       assert.ok(await page.locator('.closeup-anchor').evaluate(node=>node.offsetWidth<=38&&getComputedStyle(node).clipPath.startsWith('polygon')));
     }
+    // The two views share one physical tile. A loaded tile alone cannot prove the camera moved.
+    await route('#place=cuopu-lake');
+    const cuopu=await checkView('cuopu-lake',246,50);
+    await read();
+    await click('#ha-place-facts [data-trip-target="cuopu-sisters"]');
+    await page.waitForFunction(()=>location.hash==='#place=cuopu-sisters'&&
+      document.querySelector('#ha-scene>canvas').dataset.cameraZoom==='690.000');
+    const sisters=await checkView('cuopu-lake',690,62);
+    assert.ok(Math.hypot(sisters.u-cuopu.u,sisters.v-cuopu.v)>.0002);
+    assert.match(await page.locator('#ha-grid').textContent(),/姊妹湖/);
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#place=cuopu-lake'&&
+      document.querySelector('#ha-scene>canvas').dataset.cameraZoom==='246.000');
+    assert.deepEqual(await checkView('cuopu-lake',246,50),cuopu);
     assert.deepEqual(errors,[]);
     console.log(width+'px: group focus, Shuzheng, Yading, Tiger, Zechawa, article return and search passed');
   }finally{await page.close()}

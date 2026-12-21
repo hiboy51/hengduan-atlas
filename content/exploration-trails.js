@@ -17,7 +17,7 @@ const travelTrails=[
   ['高原草甸','草甸 草原',[
     ['谷底草甸','luorong siguniang-changping chonggu'],['高地草场','genie-eye tagong zesangla']]],
   ['海子','川西海子',[
-    ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake genie-eye milk yading-five-color pearl']]]
+    ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake cuopu-sisters genie-eye milk yading-five-color pearl']]]
 ].map(([title,aliases,parts])=>{
   const stops=new Map();
   for(const [caption,ids] of parts) for(const id of ids.split(' ')) stops.set(id,{caption,index:stops.size});

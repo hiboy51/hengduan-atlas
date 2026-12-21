@@ -176,7 +176,12 @@ def check_data():
     assert expected_group_cores <= group_dem.keys(), "Missing declared group-only close-ups."
     core_elevations.update(jiuzhai_cores)
     core_imagery.update(jiuzhai_photos)
-    assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places} | expected_jiuzhai | expected_group_cores), (
+    shared = {name: entry["sharedCore"] for name, entry in extra.items() if "sharedCore" in entry}
+    for name, owner in shared.items():
+        assert owner in places - shared.keys() and index[name] == index[owner], f"Invalid shared core: {name}"
+        tile = core_elevations["core-" + owner]
+        assert contains(tile["bounds"], points[name]), f"Landmark outside its shared core: {name}"
+    assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places - shared.keys()} | expected_jiuzhai | expected_group_cores), (
         "Every landmark needs matching high-resolution terrain and imagery."
     )
     reviewed = json.loads((PROJECT / "data/imagery/scene-review.json").read_text(encoding="utf-8"))

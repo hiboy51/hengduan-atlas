@@ -148,11 +148,13 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/dangling-seda.js */
 /* @include-line data/terrain/western-sichuan.js */
 /* @include-line data/imagery/western-sichuan.js */
+/* @include-line data/terrain/lancang-rc.js */
+/* @include-line data/imagery/lancang-rc.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
 /* @include-line data/imagery/travel-group-satellite.js */
-for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite]]){
+for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite],[lancangRcElevation,lancangRcSatellite]]){
   for(const id of Object.keys(elevation)){
     if(id.startsWith('core-')){
       detailElevation[id]=elevation[id];
@@ -163,8 +165,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
@@ -211,15 +213,19 @@ const localFraming={
   'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
   // Keep the near river bend in frame, or the settlement and both valley walls.
   tiger:225,shuangqiao:216,balagezong:257,salt:255,
-  naba:265,dugong:250,fugong:245,
+  naba:265,dugong:250,fugong:245,'zhuka-village':296,'qamdo-town':216,
   'luding-bridge':310,'dege-press':305,songzanlin:260,
   nuorilang:300,baishuitai:280,huanglong:242,moshi:255,jiaju:246,zhonglu:246
 };
+// Multiple nearby landmarks can use the same exact terrain and optical pixels.
+function placeCoreKey(id){
+  return 'core-'+(catalogAdditions[id]?.sharedCore||id);
+}
 function placeCamera(id){
   const original=sceneForPlace[id];
   const key=closeupForPlace[id];
   const nominal=original?.[0]||48;
-  const zoom=detailElevation['core-'+id]?(localFraming[id]??180):key?Math.max(53,Math.min(75,nominal*2.2)):nominal;
+  const zoom=detailElevation[placeCoreKey(id)]?(localFraming[id]??180):key?Math.max(53,Math.min(75,nominal*2.2)):nominal;
   return [places[id][2],places[id][3],zoom,original?.[1]??.34];
 }
 chapters.overview[7]=[...uv(100.32,29.71),1.11,0];
@@ -238,7 +244,8 @@ chapters.people[3]='顺着澜沧江找盐井，再看两岸哪里有平地可铺
 chapters.ice[3]='冰蓝色线条是开放街图收录的冰川轮廓。';
 chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。';
 function terrainSourceText(area,real=false){
-  return area.label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
+  const label=catalogAdditions[state.place]?.sharedCore&&area.id===placeCoreKey(state.place)?places[state.place][0]:area.label;
+  return label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
   const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,rangeSegment:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
   const [startU,startV,startZoom,startYaw]=chapters.overview[7];
@@ -263,6 +270,7 @@ function terrainSourceText(area,real=false){
     'genie-eye':{zoom:855,maxZoom:1050,angle:58},
     honghaizi:{zoom:510,maxZoom:645,angle:54},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
     lenggacuo:{zoom:730,maxZoom:930,angle:59},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
+    'cuopu-sisters':{zoom:690,maxZoom:970,angle:62},
     'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:650,maxZoom:875,angle:58},
     'dagu-tear-lake':{zoom:565,maxZoom:670,angle:54},
     'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
@@ -321,7 +329,7 @@ function terrainSourceText(area,real=false){
     return Math.max(1.12,5.8/Math.sqrt(nominal));
   }
   function detailCoreId(){
-    const id='core-'+state.place;
+    const id=placeCoreKey(state.place);
     return detailElevation[id]?.parent===state.area?id:null;
   }
   function clearOrbitDamping(view){

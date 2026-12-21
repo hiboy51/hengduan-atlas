@@ -34,6 +34,8 @@ function displayJournal(){
   syncJournalSize();
 }
 function placeArticle(id){
+  if(['sanjiang-angsai','qamdo-town','zhuka-village'].includes(id))return ['rivers','lancang-confluence'];
+  if(['cuopu-lake','cuopu-sisters','cuopu-temple'].includes(id))return ['wetlands','cuopu-sisters'];
   if(['siguniang','siguniang-da','siguniang-er','siguniang-san','maobiliang','siguniang-changping'].includes(id))return ['ranges','siguniang-ridge'];
   if(['muge','qisehai'].includes(id))return ['wetlands','muge-lakes'];
   if(['luorong','chonggu'].includes(id))return ['life','yading-meadows'];
