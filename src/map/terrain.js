@@ -1068,7 +1068,8 @@ function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
   // The same limit applies on entry and on the first manual orbit after a resize.
-  const maxZoom=options.coreId?(lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
+  const preferred=options.scenic?currentViewpoint()?.zoom:0;
+  const maxZoom=options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);

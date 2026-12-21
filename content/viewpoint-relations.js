@@ -157,5 +157,7 @@ const viewpointRelations={
     "angle": 26,
     "center": 0.78,
     "regional": true
-  }
+  },
+  "lige-lookout":{"label":"里格观景台","target":"lige-peninsula","subject":"里格半岛","explanation":"从北岸向南偏东望，半岛尽头的小丘伸进两道湖湾之间。","source":"https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg","area":"close-lugu","core":"core-lige-peninsula","angle":53,"zoom":825},
+  "jianziwan-bends-view":{"label":"天路十八弯观景台","point":[100.8800053,29.9984133],"subject":"天路十八弯","explanation":"向东看林间的弯道，公路在山坡上绕出一排发卡弯。","area":"close-jianziwan","source":"https://www.tmtpost.com/6235779.html#edit_6235787","core":"core-jianziwan-pass","angle":54,"zoom":548}
 };

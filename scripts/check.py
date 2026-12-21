@@ -437,6 +437,8 @@ def check_overview(index, page):
     for key, source in [('principalRiverPaths', 'principal-rivers'), ('waterSource', 'three-rivers'),
                         ('localWater', 'local-water'), ('rangeWater', 'range-water')]:
         assert info[key] == read_literal(f'data/vectors/{source}.js'), f'Changed {key}'
+    for key, source in [('catalogAdditions', 'extra-landmarks'), ('landmarkGeography', 'landmark-geography')]:
+        assert info[key] == read_literal(f'content/{source}.js'), f'Changed {key}'
     return len(packed), len(raw)
 
 

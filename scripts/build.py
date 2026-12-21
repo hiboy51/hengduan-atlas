@@ -62,7 +62,7 @@ def landmark_photo_runtime(destination=None):
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
-EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js")
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js")
 
 
 def streaming_assets(destination):

@@ -150,11 +150,16 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/western-sichuan.js */
 /* @include-line data/terrain/lancang-rc.js */
 /* @include-line data/imagery/lancang-rc.js */
+/* @include-line data/terrain/banda.js */
+/* @include-line data/imagery/banda.js */
+/* @include-line data/terrain/valleys.js */
+/* @include-line data/imagery/valleys.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
 /* @include-line data/imagery/travel-group-satellite.js */
-for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite],[lancangRcElevation,lancangRcSatellite]]){
+for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite],[lancangRcElevation,lancangRcSatellite],
+  [bandaElevation,bandaSatellite],[valleysElevation,valleysSatellite]]){
   for(const id of Object.keys(elevation)){
     if(id.startsWith('core-')){
       detailElevation[id]=elevation[id];
@@ -165,8 +170,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
@@ -213,6 +218,12 @@ const localFraming={
   'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
   // Keep the near river bend in frame, or the settlement and both valley walls.
   tiger:225,shuangqiao:216,balagezong:257,salt:255,
+  'banda-town':260,'yela-pass':232,'nujiang-bends':238,liuku:255,
+  'yanyuan-basin':167,'meilong-mouth':292,'chola-old-pass':255,manigango:242,
+  'zhangde-grassland':216,'maoya-grassland':176,
+  'mingyong-village':280,'sinong-glacier':192,'yubeng-waterfall':280,
+  'gemu-peak':202,'lige-lookout':300,'jianziwan-bends-view':305,
+  'lugu-dacaohai':230,
   naba:265,dugong:250,fugong:245,'zhuka-village':296,'qamdo-town':216,
   'luding-bridge':310,'dege-press':305,songzanlin:260,
   nuorilang:300,baishuitai:280,huanglong:242,moshi:255,jiaju:246,zhonglu:246
@@ -280,6 +291,9 @@ function terrainSourceText(area,real=false){
     'jiuzhai-five-color':{zoom:1050,maxZoom:1240,angle:59,valley:'zechawa'},
     milk:yadingLakes,'yading-five-color':yadingLakes,
     pearl:{zoom:510,maxZoom:610,angle:56},yulongcuo:{zoom:222,angle:49},
+    'yubeng-ice-lake':{zoom:515,maxZoom:715,angle:57},xingyicuo:{zoom:208,angle:54},
+    'lige-peninsula':{zoom:492,maxZoom:650,angle:58},'lugu-walking-bridge':{zoom:540,maxZoom:750,angle:61},
+    'sangdui-wetland':{zoom:560,maxZoom:750,angle:60},
     lugu:{zoom:144,angle:54},shudu:{zoom:216},bitahai:{zoom:198,angle:50}
   };
   function lakePose(id,point,zoom,from){
@@ -574,7 +588,7 @@ function externalPhotoReferences(references){
   section.className='external-photo-references';
   const paired=new Set(references.map(item=>item.role)).size>1;
   section.classList.toggle('paired-photos',paired);
-  heading.textContent=paired?'观景点与远山':references[0].role==='observation'?'从这里望出去':'外部实拍';
+  heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':'外部实拍';
   list.className='external-photo-list';
   for(const {role,title,source,url} of references){
     const item=document.createElement('li'),link=document.createElement('a');
@@ -1772,7 +1786,7 @@ function renderReferencePreview(){
       if(state.area.startsWith('close-')) terrainLayerReady(state.area);
       const change=previous&&previous!==id;
       const distance=change?landmarkDistance(previous,id):0;
-      if(!view&&places[id][1]==='lake'&&detailCoreId()){
+      if(!view&&(places[id][1]==='lake'||Object.hasOwn(lakeFraming,id))&&detailCoreId()){
         const lake=lakePose(id,geographicPlaces[id],values[2],continuation);
         flyToCloseup(lake.values,lake.angle,detailCoreId());
       }else fly(values,!root.hasAttribute('data-atlas-loading'),angle,change?clamp(980+distance*5,980,1750):1100,true);

@@ -26,6 +26,8 @@ function nearestLandmarks(id,sameKind){
   for(const [target] of placeConnections[id]||[]){
     seen.add(nearbyPoints.get(target).point.join(','));
   }
+  const subject=viewpointRelations[id]?.target;
+  if(subject&&nearbyPoints.has(subject))seen.add(nearbyPoints.get(subject).point.join(','));
   const candidates=[];
   for(const item of nearbyPoints.values()){
     if(sameKind&&!item.entry.kinds.includes(origin.kind)) continue;

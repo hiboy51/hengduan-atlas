@@ -52,5 +52,16 @@ const landmarkExternalPhotos={
   "qisehai":[{"role":"place","title":"秋天的七色海，岸边彩林映在水中","source":"木格措景区 · 搜狐号","url":"https://p8.itc.cn/images01/20201016/f86a4c3422394e9a96d6b7e805d9b43a.jpeg","supplement":true}],
   "xinlong":[{"role":"place","title":"新龙县城的旧照，临江的房屋挤在桥头两侧","source":"藏野驴2012 · 汽车之家","url":"https://club2.autoimg.cn/album/g13/M05/61/40/userphotos/2016/04/23/13/970_wKgH1FcbCP2ABFFvAAJ7iQhysEA483.jpg"}],
   "seda-town":[{"role":"place","title":"色达县城的夜景，格萨尔王塑像背后是连片街区（2024 年 8 月）","source":"刘国兴、胥翠、袁军 · 西部映像看四川","url":"https://q7.itc.cn/q_70/images01/20240808/2208d1cb3794463194c06a6a9900627a.jpeg"}],
-  "luhuo":[{"role":"place","title":"炉霍县城，红屋顶从谷底排到山坡上","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/123936"}]
+  "luhuo":[{"role":"place","title":"炉霍县城，红屋顶从谷底排到山坡上","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/123936"}],
+  "zhangde-grassland":[{"role":"place","title":"从空中看章德草原的河弯与远山（第 1 图）","source":"刘坤 · 新华社","url":"https://www.news.cn/photo/2021-10/29/c_1128009865.htm"}],
+  "maoya-grassland":[{"role":"place","title":"俯看毛垭大草原的河滩与水道（视频下方第 1 图）","source":"李向雨 · 四川在线","url":"https://aerial.scol.com.cn/xy/202509/83114512.html","supplement":true}],
+  "xingyicuo":[{"role":"place","title":"兴伊措湖湾与石岸（“兴伊措航拍”组图第 2 张）","source":"爱照相的车车 · 游侠客","url":"https://www.youxiake.com/gonglue/view?id=3491#:~:text=%E5%85%B4%E4%BC%8A%E6%8E%AA%E8%88%AA%E6%8B%8D"}],
+  "jianziwan-bends-view":[{"role":"place","title":"天路十八弯观景台的木栏与山下弯道","source":"Zackbug · 钛媒体","url":"https://www.tmtpost.com/6235779.html#edit_6235787"},{"role":"observation","title":"从观景台看公路如何在林间折返","source":"Zackbug · 钛媒体","url":"https://www.tmtpost.com/6235779.html#edit_6235788"}],
+  "meilong-mouth":[{"role":"place","title":"梅龙沟口与对岸的阿娘寨滑坡坡脚（图 2a，左上）","source":"Keren Dai 等 · Landslides","url":"https://link.springer.com/article/10.1007/s10346-023-02044-4/figures/2"}],
+  "yanyuan-basin":[{"role":"place","title":"盐源盆地东部，卫城镇钟鼓楼村的田野与远山（“古笮王国”村中村一节首图）","source":"谢佼 · 新华社","url":"https://www.news.cn/20260928/d396b572e73c418eb7c2e16c253a1495/c.html#D1l7BJrk5j7T6PMphsch"}],
+  "yubeng-ice-lake":[{"role":"place","title":"雨崩冰湖上方，几股细流沿岩壁落下（2010 年 9 月）","source":"Liu Linquan · Flickr","url":"https://www.flickr.com/photos/liulinquan/5450332911/"}],
+  "yubeng-waterfall":[{"role":"place","title":"雨崩神瀑从岩壁前垂下，水雾中露出经幡（2004 年 9 月）","source":"randomix · Flickr","url":"https://www.flickr.com/photos/randomix/297168893/"}],
+  "manigango":[{"role":"place","title":"马尼干戈镇旧街景，街道尽头是绿色山坡（2010 年 8 月）","source":"reurinkjan · Flickr","url":"https://www.flickr.com/photos/reurinkjan/6088267685/"}],
+  "sinong-glacier":[{"role":"place","title":"从山脊俯看斯农冰川，灰色冰舌顺谷转弯（正文第 42 图）","source":"林焱 · 搜狐号","url":"https://p4.itc.cn/q_70/images03/20220915/e76b1866b3b0480ab9fd24a7dcdc778a.jpeg"}],
+  "mingyong-village":[{"role":"place","title":"从对岸俯看明永村，田地和村舍分布在深沟旁（讲稿第 10 图）","source":"小林尚礼 · 一席","url":"https://cdn.yixi.tv/post_content_1701769759_40267396"}]
 };

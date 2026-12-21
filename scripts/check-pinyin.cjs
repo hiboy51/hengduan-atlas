@@ -43,7 +43,10 @@ for(const [query,target] of [
   ['GGS','gongga'],['muya gongga','gongga'],['chang hai','long-lake'],
   ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda'],
   ['jiaotongshuniu','chuanzhusi'],['lenggacuo','lenggacuo'],['日瓦','shangrila-town'],['松州古城','songpan'],
-  ['chuanzhusi','chuanzhusi'],['箭竹海','arrow-bamboo'],['盘羊湖','panyang-lake']
+  ['chuanzhusi','chuanzhusi'],['箭竹海','arrow-bamboo'],['盘羊湖','panyang-lake'],
+  ['bangdazhen','banda-town'],['banda','banda-town'],['怒江72拐','nujiang-bends'],['yelashankou','yela-pass'],
+  ['sinongbingchuan','sinong-glacier'],['ligeguanjingtai','lige-lookout'],['gemunvshenshan','gemu-peak'],
+  ['xingyicuo','xingyicuo'],['manigange','manigango'],['斯恰冰川','sinong-glacier']
 ]){
   const rank=entry=>atlasSearchRank(entry.name,entry.terms,atlasSearchText(query));
   const first=exploreEntries.filter(entry=>Number.isFinite(rank(entry))).sort((a,b)=>rank(a)-rank(b))[0];

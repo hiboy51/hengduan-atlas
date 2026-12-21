@@ -72,11 +72,15 @@ def overview_pack(destination, overrides, css):
     assert not lights, "Unexpected inline relief layers"
     overrides[path] = declaration + "={regional:opening.light};\n"
 
-    for filename in ("three-rivers", "principal-rivers", "range-water", "local-water"):
-        path = ROOT / "data/vectors" / (filename + ".js")
-        declaration, coordinates = literal(path, overrides)
+    # Repeated field names, sources and place names compress well alongside
+    # the vector data. The existing loader restores these before startAtlas.
+    for source in ("data/vectors/three-rivers", "data/vectors/principal-rivers",
+                   "data/vectors/range-water", "data/vectors/local-water",
+                   "content/extra-landmarks", "content/landmark-geography"):
+        path = ROOT / (source + ".js")
+        declaration, records = literal(path, overrides)
         key = declaration.split()[-1]
-        header[key] = coordinates
+        header[key] = records
         overrides[path] = f"{declaration}=opening.{key};\n"
 
     meta = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()

@@ -48,5 +48,13 @@ const landmarkExtraCategories={
   "minor-rock":["site"],
   "yangtze-first-bend":["site"],
   "nuorilang-lookout":["site"],
-  "yaha-pass":["pass"]
+  "yaha-pass":["pass"],
+  "yubeng-ice-lake":["site"],
+  "chola-old-pass":["site"],
+  "yela-pass":["site"],
+  "mingyong-village":["site"],
+  "xingyicuo":["site"],
+  "jianziwan-bends-view":["site"],
+  "lige-lookout":["site"],
+  "gemu-peak":["site"]
 };

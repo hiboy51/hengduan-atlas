@@ -17,8 +17,8 @@ async function check(browser,width){
     const rows=dialog.locator('[data-destination]');
     const row=id=>dialog.locator('[data-destination="'+id+'"]');
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
-    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',23,'qisehai'],
-      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',6,'luorong'],['海子',27,'genie-eye']]){
+    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',24,'qisehai'],
+      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',28,'genie-eye']]){
       await dialog.locator('[data-trail="'+name+'"]').click();
       assert.equal(await rows.count(),count,name);
       assert.equal(await row(id).count(),1,id);
@@ -36,7 +36,7 @@ async function check(browser,width){
     await row('yulong').filter({hasText:'扇子陡'}).waitFor();
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
-    assert.equal(await rows.count(),27);
+    assert.equal(await rows.count(),28);
     await row('cuopu-sisters').waitFor();
     await row('genie-eye').click();
     await page.waitForSelector('#ha-scene>canvas[data-core=core-genie-eye]');
