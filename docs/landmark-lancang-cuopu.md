@@ -10,7 +10,7 @@
 | [昌都城区](../dist/index.html#place=qamdo-town) · [97.181，31.1409](https://www.openstreetmap.org/node/288151892) | 约 3250 米 | [2026-10-26](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RLQ_20261026_0_L2A)。用城关镇节点，沿两河间的街区向南看[扎曲与昂曲汇合](https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html)。图钉不代替河口。 |
 | [措普沟 · 姊妹湖](../dist/index.html#place=cuopu-sisters) · [99.552412，30.501639](https://www.openstreetmap.org/way/659513898) | 约 4130 米 | [2026-10-25](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20261025_0_L2A)。用较大水面上的参考点，与措普湖共用核心图幅，独立构图。向东北越过林地可见[另一处湖面](https://www.openstreetmap.org/way/659513899)。 |
 
-定位资料 © [OpenStreetMap 贡献者，ODbL](https://www.openstreetmap.org/copyright)。海拔均取自图钉附近的 Copernicus GLO-30 高程网格，按 10 米取整。竹卡与昌都各有同日 Sentinel-2 中景及核心区，影像像元约 20 米和 10 米，高程网格约 60 米和 30 米。核心区用[仓库脚本](../scripts/build_lancang_tiles.py)生成，外围沿用 Mapzen 地形与 EOX 2016 合成影像。竹卡村西侧外围局部偏亮，不能据合成图推断当前积雪。
+定位资料 © [OpenStreetMap 贡献者，ODbL](https://www.openstreetmap.org/copyright)。昌都的地图节点仅用来定位，不采用节点的海拔标签。三处海拔均取自图钉附近的 Copernicus GLO-30 高程网格，按 10 米取整。竹卡与昌都各有同日 Sentinel-2 中景及核心区，影像像元约 20 米和 10 米，高程网格约 60 米和 30 米。核心区用[仓库脚本](../scripts/build_lancang_tiles.py)生成，外围沿用 Mapzen 地形与 EOX 2016 合成影像。竹卡村西侧外围局部偏亮，不能据合成图推断当前积雪。
 
 [巴塘县政府](https://www.batang.gov.cn/lyjd/article/278902)确认两湖的合称和名字。[实地记录](https://sichuan.scol.com.cn/ggxw/202011/57949450.html)和地图对两个名字的东西顺序不一致，未逐片命名。志玛拥措、康珠拉措和“错”字异写都能检索到这一入口。图钉海拔只指较大的水面，不能代表两片湖的共同水位。
 
