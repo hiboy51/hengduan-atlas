@@ -2,7 +2,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
 const photos=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/imagery/landmark-photos.json'),'utf8'));
 const referenceData=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/external-landmark-photos.js'),'utf8').split('const landmarkExternalPhotos=',2)[1].trim().replace(/;$/,''));
@@ -38,7 +39,7 @@ async function checkPhoto(page,id,offline=false){
   await dialog.getByRole('button',{name:'关闭大图',exact:true}).click({timeout});
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     for(const [width,height] of [[320,700],[1378,950]]){
       const mobile=width===320;
@@ -52,7 +53,7 @@ async function checkPhoto(page,id,offline=false){
       await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
       if(mobile){
         assert.equal(fetched.length,0,'Hidden overview must not request photos');
-        await page.locator('button[data-mobile-view=reading]').click();
+        await checkReadingClick(page);
       }
       const panorama=page.locator('.reading-header .plate img');
       await panorama.evaluate(img=>img.decode());

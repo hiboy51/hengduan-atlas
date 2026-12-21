@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
 const home='#story=overview';
 
@@ -108,7 +108,7 @@ async function check(browser,width,height){
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const size of [[844,390],[320,700],[390,844],[1280,841],[1378,900]])await check(browser,...size)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

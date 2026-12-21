@@ -1,6 +1,7 @@
 // Test the Genyen south group against an HTTP streaming build.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const group='genie-south';
 const area='close-'+group;
@@ -14,14 +15,14 @@ async function go(page,hash){
   await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])',{timeout});
 }
 async function core(page,id){
-  await page.waitForFunction(({canvas,id})=>document.querySelector(canvas)?.dataset.core===id,{canvas,id},{timeout});
+  await page.waitForFunction(({canvas,id})=>document.querySelector(canvas)?.dataset.core===id,{canvas,id},{timeout,polling:100});
 }
 async function reading(page){
-  const control=page.locator('[data-mobile-view=reading]');
-  if(await control.isVisible()) await control.click({timeout});
+  const control=page.locator('button[data-mobile-view=reading]');
+  if(await control.isVisible()) await checkReadingClick(page,timeout);
 }
 (async()=>{
-  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await launchAtlasBrowser();
   try{
     for(const width of [320,1378]){
       const page=await b.newPage({viewport:{width,height:880},hasTouch:width===320,isMobile:width===320,reducedMotion:'reduce'});
@@ -29,7 +30,7 @@ async function reading(page){
       page.on('pageerror',e=>errors.push(e.message));
       page.on('request',r=>requests.push(r.url()));
       await go(page,route());
-      await page.waitForFunction(({canvas,area})=>document.querySelector(canvas)?.dataset.imagery===area,{canvas,area},{timeout});
+      await page.waitForFunction(({canvas,area})=>document.querySelector(canvas)?.dataset.imagery===area,{canvas,area},{timeout,polling:100});
       assert.deepEqual(await page.locator('[data-group-marker]').evaluateAll(nodes=>nodes.map(n=>n.dataset.groupMarker)),ids);
       assert.ok(await page.locator('[data-group-marker]:visible').count()>=3,'The group should open with usable map markers.');
       const elevation=page.locator('#ha-place-facts .group-elevations');

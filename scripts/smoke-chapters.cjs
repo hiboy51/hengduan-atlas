@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve('dist/index.html')).href;
 async function test(browser,width,flat=false){
@@ -36,10 +36,15 @@ async function test(browser,width,flat=false){
     });
     const visit=async(id,story)=>{
       await click('.chapter-jump');
-      await page.waitForFunction(id=>location.hash==='#place='+id,id);
-      await page.waitForFunction(()=>document.querySelector('.chapter-field').hidden);
-      await page.goBack();
-      await page.waitForFunction(story=>location.hash==='#story='+story&&!document.querySelector('.chapter-field').hidden,story);
+      await page.waitForFunction(id=>location.hash==='#place='+id&&document.querySelector('.chapter-field').hidden,
+        id,{polling:100});
+      await page.goBack({waitUntil:'commit'});
+      await page.waitForFunction(story=>{
+        const hash='#story='+story, target=history.state?.atlas;
+        const view=document.querySelector('#ha-scene > canvas').dataset;
+        return location.hash===hash&&target?.route===hash&&!document.querySelector('.chapter-field').hidden&&
+          view.cameraZoom===target.camera.zoom.toFixed(3)&&view.cameraPitch===target.camera.angle.toFixed(3);
+      },story,{polling:100});
     };
     await chapter('relief');
     assert.ok(await checkControls(),'The profile must not cover the latitude slider');
@@ -90,7 +95,7 @@ async function test(browser,width,flat=false){
   }finally{await page.close()}
 }
 (async()=>{
-  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await launchAtlasBrowser();
   try{await test(b,390);await test(b,1378);await test(b,320,true)}
   finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

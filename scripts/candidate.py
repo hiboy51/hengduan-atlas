@@ -9,6 +9,12 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from . import browser_matrix, rc_evidence
+else:
+    import browser_matrix
+    import rc_evidence
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / 'dist' / 'candidates'
 SUITES = {
@@ -49,7 +55,7 @@ def digests(folder):
             for file in sorted(folder.rglob('*')) if file.is_file() and file != folder / 'manifest.json'}
 
 
-def plan(branch, version, requested, extra):
+def plan(branch, version, requested, extra, full=False):
     task = re.fullmatch(r'codex/(fix|data|feature)[/-].+', branch)
     if task:
         lanes = [task[1], *requested]
@@ -60,7 +66,15 @@ def plan(branch, version, requested, extra):
                          '或在对应的 codex/release/版本号 分支列出本版类型')
     lanes = list(dict.fromkeys(lanes))
     checks = [suite for lane in lanes for suite in SUITES[lane]]
-    return lanes, list(dict.fromkeys(checks + extra))
+    # Full splits the legacy content command into its photo and atlas jobs.
+    if full:
+        checks = browser_matrix.SUITES
+        extra = [name for name in extra if name != 'content']
+    return lanes, list(dict.fromkeys(['release-smoke', *checks, *extra]))
+
+
+def offline_plan(suites):
+    return ['trails'] + [s for s in ('chapters', 'national-view') if s in suites]
 
 
 def require_unreleased(version):
@@ -80,7 +94,30 @@ def tag_checksums(version, sha):
     checksums = dict(re.findall(r'^(Manifest|Offline)-SHA256: ([a-f0-9]{64})$', message, re.M))
     if len(checksums) != 2:
         raise SystemExit('候选标签缺少清单或离线页校验值')
+    receipts = re.findall(r'^RC-Plan: (.+)$', message, re.M)
+    if len(receipts) == 1:
+        checksums['Plan'] = json.loads(receipts[0])
     return checksums
+
+
+def verify_release(version, sha, checksums, web):
+    evidence = checksums.get('Plan')
+    if not isinstance(evidence, dict) or evidence.get('sha') != sha or evidence.get('version') != version:
+        raise SystemExit('缺少匹配当前提交的 RC 浏览器验收记录，请重新出候选')
+    if (not isinstance(evidence.get('branch'), str) or not evidence.get('lanes') or
+            not all(isinstance(evidence.get(k), list) and all(isinstance(v, str) for v in evidence[k])
+                    for k in ('lanes', 'webChecks', 'offlineChecks')) or
+            any(lane not in SUITES for lane in evidence['lanes'])):
+        raise SystemExit('候选检查记录不完整')
+    lanes, required = plan(evidence['branch'], version, evidence['lanes'], [])
+    if lanes != evidence['lanes']:
+        raise SystemExit('候选类型不一致')
+    suites = evidence['webChecks']
+    if 'content-photos' in suites and 'content-atlas' in suites:
+        suites = [*suites, 'content']
+    if not set(required).issubset(suites) or evidence['offlineChecks'] != offline_plan(suites):
+        raise SystemExit('缺少候选所需的浏览器检查')
+    rc_evidence.verify(evidence, web, checksums)
 
 
 def verify(version, target, preflight):
@@ -100,6 +137,7 @@ def verify(version, target, preflight):
         raise SystemExit('候选文件已改变，不能沿用验收结果')
     if preflight:
         require_unreleased(version)
+        verify_release(version, sha, expected, target / 'web')
         if source() != ('main', sha):
             raise SystemExit('本地 main 必须与验收的候选提交完全相同')
     print(version, sha, len(record['files']), '个文件校验一致',
@@ -120,19 +158,18 @@ def freeze(version, target, branch, sha, lanes, suites):
         web = stage / 'web'
         run(sys.executable, 'scripts/debug.py', '--destination', str(web), '--check', *suites)
         shutil.copyfile(ROOT / 'dist' / 'index.html', stage / 'index.html')
-        offline_checks = ['trails', 'chapters'] if 'chapters' in suites else ['trails']
-        if 'national-view' in suites:
-            offline_checks.append('national-view')
+        offline_checks = offline_plan(suites)
         for check in offline_checks:
             run('node', f'scripts/smoke-{check}.cjs', (stage / 'index.html').as_uri())
         record = {'version': version, 'sha': sha, 'branch': branch, 'lanes': lanes,
                   'webChecks': suites, 'offlineChecks': offline_checks, 'files': digests(stage)}
         manifest = stage / 'manifest.json'
-        manifest.write_text(json.dumps(record, indent=2) + '\n')
+        manifest.write_bytes(rc_evidence.manifest_bytes(record))
         if source() != (branch, sha):
             raise SystemExit('检查期间分支或版本变更，请重新构建')
         message = (f"Atlas {tag} ({', '.join(lanes)})\n\nManifest-SHA256: {digest(manifest)}\n"
-                   f"Offline-SHA256: {record['files']['index.html']}")
+                   f"Offline-SHA256: {record['files']['index.html']}\n"
+                   f"RC-Plan: {rc_evidence.receipt(record, web)}")
         git('tag', '-a', tag, sha, '-m', message)
         stage.rename(target)
     print(target / 'index.html', tag, sha, '待人工验收')
@@ -143,18 +180,19 @@ def main():
     parser.add_argument('version', help='e.g. 0.25.0-rc1')
     parser.add_argument('actions', nargs='*', metavar='fix|data|feature|verify|preflight')
     parser.add_argument('--also', nargs='+', default=[], help='Additional browser suites')
+    parser.add_argument('--full', action='store_true', help='Run all browser groups locally before freezing')
     parser.add_argument('--plan', action='store_true', help='Preview branch and checks without building')
     args = parser.parse_args()
     if not VERSION.fullmatch(args.version) and args.version not in LEGACY:
         parser.error('使用 0.25.0-rc1 这样的候选编号')
     target = OUTPUT / args.version
-    if args.actions in (['verify'], ['preflight']) and not (args.also or args.plan):
+    if args.actions in (['verify'], ['preflight']) and not (args.also or args.plan or args.full):
         verify(args.version, target, args.actions == ['preflight'])
         return
     if args.version in LEGACY or any(lane not in SUITES for lane in args.actions):
         parser.error('使用三段版本号。类型可组合，verify 或 preflight 需单独执行')
     branch, sha = (git('branch', '--show-current'), None) if args.plan else source()
-    lanes, suites = plan(branch, args.version, args.actions, args.also)
+    lanes, suites = plan(branch, args.version, args.actions, args.also, args.full)
     if args.plan:
         print(branch, '→', ' + '.join(lanes), '→', ' '.join(suites))
         return

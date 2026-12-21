@@ -45,13 +45,15 @@ python3 scripts/check.py
 
 任务分支运行 `python3 scripts/candidate.py 0.25.0-rc1 --plan` 预览检查范围，去掉 `--plan` 后生成本地候选和带注释的 Git 标签。合版时显式列出所含类型，例如 `python3 scripts/candidate.py 0.25.0-rc1 fix data feature`。用 `verify` 复核候选，用 `python3 scripts/test_candidate.py` 在临时仓库回归流程。编号仅作示例。
 
+每个 RC 都检查桌面总览和手机高清直达，再按任务类型选测。用 `--also` 加跑受影响的场景，`--full` 在本机运行原有 47 组回归。详见[检查范围与五分钟发布目标](docs/release-workflow.md#浏览器检查与耗时复核)。
+
 ## 正式发布
 
-验收后仍等明确发布指令。获授权后只快进 `main` 至验收提交，运行 `python3 scripts/candidate.py 0.25.0-rc1 preflight`，确认本地候选匹配后再同步。新工作流同步后，推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。正式发布需手动选择 main 并同时填写候选编号和 40 位提交号。检查通过才部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
+验收后仍等明确发布指令。获授权后只快进 `main` 至验收提交，运行 `python3 scripts/candidate.py 0.25.0-rc1 preflight`，确认本地候选匹配后再同步。新工作流同步后，推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。正式发布需手动选择 main 并同时填写候选编号和 40 位提交号。正式发布不重复跑浏览器。重建后核对候选的检查记录、离线页和全量网页清单，校验包内文件，通过后才并行部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
 
 花生壳 Drop 使用同一次构建的 ZIP。构建时对照首页引用的地图程序和图片逐一检查包内文件。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
-发布后可用 `python3 scripts/check-release.py --web dist/web --archive <同一次构建的站点 ZIP> <Pages 地址> <花生壳地址>` 检查压缩包和两站。先逐文件校验站点包，再从两个公开入口分别比对首页、地图程序、压缩和兼容两种总览地形包、雅拉高清核心区、九寨沟卫星图和五花海实拍。若自动同步因缺少凭据跳过，须在有权管理原站的本机用该 ZIP 更新花生壳后复核。
+发布后可用 `python3 scripts/check-release.py --web dist/web --archive <同一次构建的站点 ZIP> <Pages 地址> <花生壳地址>` 检查压缩包和两站。先逐文件校验站点包，再从两个公开入口并发比对首页、地图程序、压缩和兼容两种总览地形包、雅拉高清核心区、九寨沟卫星图和五花海实拍。若自动同步因缺少凭据跳过，须在有权管理原站的本机用该 ZIP 更新花生壳后复核。
 
 ## 首屏与加载反馈
 

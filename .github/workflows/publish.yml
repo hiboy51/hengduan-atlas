@@ -22,12 +22,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: atlas-${{ github.ref }}
-  cancel-in-progress: false
+  # Keep real deployments serialized, independent of PRs and dry runs.
+  group: >-
+    ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+        inputs.candidate != '' && inputs.accepted_sha != '' && 'atlas-release' ||
+        format('atlas-check-{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     outputs:
       publish: ${{ steps.gate.outputs.publish }}
       index_digest: ${{ steps.release.outputs.index_digest }}
@@ -47,13 +52,20 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Build and check the atlas
+      - name: Check candidate rules and browser inventory
         run: |
           python scripts/test_candidate.py
+          python scripts/test_browser_matrix.py
+          node scripts/check-pinyin.cjs
+      # A fast-forward to main is normally followed by an explicit release.
+      # Avoid a duplicate build, browser run and artifact uploads on push.
+      - name: Build and check the atlas
+        if: github.event_name != 'push'
+        run: |
           python scripts/build.py
           python scripts/build.py --streaming
           python scripts/check.py --web dist/web/index.html
-      - name: Match the accepted tag, main commit and offline build
+      - name: Match the accepted commit, RC checks and both builds
         id: gate
         if: github.event_name == 'workflow_dispatch' && (inputs.accepted_sha != '' || inputs.candidate != '')
         env:
@@ -63,22 +75,44 @@ jobs:
           set -euo pipefail
           python scripts/check_dispatch.py
           echo 'publish=true' >> "$GITHUB_OUTPUT"
-      - name: Bundle the exact build for browser checks
-        run: tar -cf "$RUNNER_TEMP/atlas-browser-input.tar" -C dist index.html web
-      - name: Store browser check input
-        uses: actions/upload-artifact@v4
-        with:
-          name: atlas-browser-input
-          path: ${{ runner.temp }}/atlas-browser-input.tar
-          if-no-files-found: error
-          compression-level: 1
-          retention-days: 2
       - name: Verify the site archive and record referenced checksums
         id: release
+        if: github.event_name != 'push'
         run: |
-          (cd dist/web && zip -qr ../hengduan-atlas.zip index.html tiles)
+          (cd dist/web && zip -q1r ../hengduan-atlas.zip index.html tiles)
           unzip -tq dist/hengduan-atlas.zip
           python scripts/check-release.py --archive dist/hengduan-atlas.zip --github-output "$GITHUB_OUTPUT"
+      - name: Prepare Chromium for a PR or explicit dry run
+        if: github.event_name != 'push' && steps.gate.outputs.publish != 'true'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          npm install --no-audit --no-fund --ignore-scripts --no-save --package-lock=false playwright@1.65.1
+          # Playwright's install-deps runs apt-get update through sudo. Use
+          # only the runner's signed Ubuntu sources for this step: a vendor
+          # repository returning 403 should not block Chromium or CJK fonts.
+          test -s /etc/apt/sources.list.d/ubuntu.sources
+          config=$(sudo mktemp /etc/apt/apt.conf.d/99atlas-XXXXXXXX)
+          trap 'sudo unlink "$config"' EXIT
+          sudo tee "$config" >/dev/null <<'APT'
+          Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";
+          Dir::Etc::sourceparts "-";
+          Acquire::Retries "2";
+          APT
+          node node_modules/playwright/cli.js install --with-deps --only-shell chromium
+          if ! command -v xauth >/dev/null; then
+            sudo apt-get install -y --no-install-recommends xauth
+          fi
+      - name: Check desktop overview and mobile HD deep link
+        if: github.event_name != 'push' && steps.gate.outputs.publish != 'true'
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist/web > "$RUNNER_TEMP/atlas-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --head --retry 3 --retry-connrefused http://127.0.0.1:8765/
+          ATLAS_RENDERER=mesa xvfb-run -a bash scripts/run-browser-checks.sh release-smoke http://127.0.0.1:8765/
       - name: Package the Pages site
         if: steps.gate.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4
@@ -89,116 +123,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: drop-site
+          compression-level: 0
           path: dist/hengduan-atlas.zip
           if-no-files-found: error
 
-  browser-checks:
-    name: Browser checks / ${{ matrix.suite }}
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        suite:
-          - group-motion-desktop-1
-          - group-motion-desktop-2
-          - group-motion-desktop-3
-          - group-motion-desktop-4
-          - group-motion-desktop-5
-          - group-motion-mobile-1
-          - group-motion-mobile-2
-          - group-motion-mobile-3
-          - groups-desktop-links
-          - groups-desktop-details
-          - terrain
-          - navigation-desktop
-          - navigation-reference
-          - navigation-mobile
-          - groups-mobile
-          - content
-          - layout
-          - basin-framing
-          - scenic-desktop
-          - extents
-          - saddles
-          - exploration
-          - trails
-          - chapters
-          - west-sichuan
-          - loading
-          - map-labels
-          - satellite-seams
-          - groups-mobile-slow-return
-          - scenic-mobile
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - uses: actions/download-artifact@v4
-        with:
-          name: atlas-browser-input
-          path: ${{ runner.temp }}
-      - name: Restore the validated build
-        run: |
-          mkdir -p dist
-          tar -xf "$RUNNER_TEMP/atlas-browser-input.tar" -C dist
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - name: Install Chromium for the browser check
-        run: |
-          npm install --no-save --package-lock=false playwright@1.65.1
-          npx --no-install playwright install --with-deps --only-shell chromium
-      - name: Test the atlas over HTTP
-        env:
-          SUITE: ${{ matrix.suite }}
-        run: |
-          set -euo pipefail
-          logs="$RUNNER_TEMP/atlas-browser-logs"
-          mkdir -p "$logs"
-          python -u -m http.server 8765 --bind 127.0.0.1 --directory dist > "$logs/http.log" 2>&1 &
-          server_pid=$!
-          (
-            while true; do
-              date -u
-              free -m
-              ps -eo pid,ppid,%cpu,rss,comm --sort=-rss | sed -n '1,12p'
-              sleep 15
-            done
-          ) > "$logs/runner-resources.log" 2>&1 &
-          sample_pid=$!
-          trap 'kill "$server_pid" "$sample_pid" 2>/dev/null || true' EXIT
-          curl --fail --silent --show-error --head --retry 4 --retry-connrefused http://127.0.0.1:8765/web/
-          bash scripts/run-browser-checks.sh "$SUITE" http://127.0.0.1:8765/web/ 2>&1 | tee "$logs/browser.log"
-      - name: Report individual browser checks
-        if: always()
-        env:
-          SUITE: ${{ matrix.suite }}
-          RESULT: ${{ job.status }}
-        run: |
-          log="$RUNNER_TEMP/atlas-browser-logs/browser.log"
-          printf '### %s · %s\n\n' "$SUITE" "$RESULT" >> "$GITHUB_STEP_SUMMARY"
-          if test -f "$log"; then
-            awk '/^== [^ ]+ ==$/{active=$2}
-                 /^Completed [^ ]+ in [0-9]+s$/{print "- " $2 " · " $4;active=""}
-                 END{if(active!="") print "- Incomplete · " active}' "$log" >> "$GITHUB_STEP_SUMMARY"
-          fi
-      - name: Keep browser failure logs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: atlas-browser-logs-${{ matrix.suite }}
-          path: ${{ runner.temp }}/atlas-browser-logs
-          if-no-files-found: ignore
-          retention-days: 5
-
   pages:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true'
-    needs: [build, browser-checks]
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -236,7 +167,7 @@ jobs:
 
   drop:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'true' && vars.DROP_RESOURCE_ID != ''
-    needs: [build, browser-checks]
+    needs: build
     runs-on: ubuntu-latest
     environment: drop
     steps:

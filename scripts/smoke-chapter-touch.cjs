@@ -1,7 +1,7 @@
 // Touch, text scaling and viewport changes in Chromium. Keep physical OPPO
 // acceptance separate from this regression test.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const base=process.argv[2]||pathToFileURL(path.resolve('dist/index.html')).href;
@@ -145,6 +145,6 @@ async function check(browser){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{await check(browser)}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

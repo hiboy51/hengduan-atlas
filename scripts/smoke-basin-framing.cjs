@@ -1,6 +1,6 @@
 // Compare a legacy group focus, actual close-ups and article returns on the same map.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
 const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
@@ -111,7 +111,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const width of [360,1378])await check(browser,width)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

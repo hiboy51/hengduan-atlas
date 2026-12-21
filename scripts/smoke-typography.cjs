@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
 const fixtures=[
   ['#place=ge-di-la-mu','格底拉姆','观景台'],
@@ -32,7 +33,7 @@ async function check(browser,viewport,large=false){
       await page.waitForFunction(({route,full})=>history.state?.atlas?.route===route&&
         document.querySelector('#ha-title').textContent.replace(/ · /g,'')===full,{route,full:phrases.join('')},{timeout});
       const reading=page.locator('button[data-mobile-view=reading]');
-      if(mobile&&await reading.getAttribute('aria-pressed')!=='true') await reading.click({timeout});
+      if(mobile&&await reading.getAttribute('aria-pressed')!=='true') await checkReadingClick(page,timeout);
       await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
       const size=await page.locator('#ha-title').evaluate(el=>{
         const heading=el.getBoundingClientRect();
@@ -66,7 +67,7 @@ async function check(browser,viewport,large=false){
   }finally{await page.close();}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     for(const [w,h,large] of [[390,844,false],[320,680,true],[1100,790,true],[1378,900,false]]){
       await check(browser,{width:w,height:h},large);

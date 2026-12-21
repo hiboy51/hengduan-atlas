@@ -2,7 +2,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 30000;
 const data = file => {
@@ -26,7 +27,7 @@ async function checkExtent(browser, viewport, flat=false) {
     await page.waitForFunction(mode=>document.querySelector('#ha-scene > canvas')?.dataset.mode===mode,flat?'relief':'webgl',{timeout});
     // WebGL is initialized before the national opening releases pointer input.
     await page.locator('#hengduan-atlas:not([data-atlas-loading]):not([data-scale-flight]) #ha-scene[data-scale-view=regional]').waitFor({state:'visible',timeout});
-    if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
+    if(mobile) await checkReadingClick(page,timeout);
     const toggleExtent=async()=>{
       const scope=page.locator('details').filter({has:page.locator('.extent-button')});
       if(!await scope.evaluate(node=>node.open)) await scope.locator('summary').click({timeout});
@@ -73,7 +74,7 @@ async function checkExtent(browser, viewport, flat=false) {
     for(const [name,left,top,right,bottom] of boxes.after){
       assert.ok(left>=0&&top>=0&&right<=boxes.w&&bottom<=boxes.h,name+' is clipped');
     }
-    if(mobile) await page.locator('button[data-mobile-view=reading]').click({timeout});
+    if(mobile) await checkReadingClick(page,timeout);
     await toggleExtent();
     assert.equal(await page.locator('.extent-label').count(),0);
     console.log('Extent enter, landing and exit:',viewport.width,viewport.height,flat?'2D':'3D');
@@ -81,25 +82,47 @@ async function checkExtent(browser, viewport, flat=false) {
 }
 
 async function gotoScenic(page,hash,{area,stationArea,label},group){
-  await page.evaluate(hash=>location.hash=hash,hash);
-  // Selection and the first fully rendered pair of tiles are separate events.
-  // Poll the DOM independently of expensive software WebGL frames.
-  const ready=({hash,area,stationArea,label,member,tiles})=>{
-    const scene=document.querySelector('#ha-scene'),c=scene.querySelector('canvas');
-    const selected=location.hash===hash&&history.state?.atlas?.route===hash&&
-      (member?scene.dataset.groupMember===member:scene.querySelector('[data-kind=站位] b')?.textContent==='观景点 · '+label)&&
-      scene.dataset.scenic==='true';
-    return selected&&(!tiles||(c.dataset.imagery===area&&
-      (!stationArea||c.dataset.stationImagery===stationArea)&&c.dataset.modelBlend==='0.000'));
-  };
-  for(const tiles of [false,true]){
-    await page.waitForFunction(ready,{hash,area,stationArea,label,member:group?.id,tiles},
-      {timeout,polling:120}).catch(async error=>{
-        const actual=await page.evaluate(()=>({hash:location.hash,
-          layers:{...document.querySelector('#ha-scene > canvas')?.dataset}})).catch(()=>null);
-        console.error('Scenic view timed out',{hash,phase:tiles?'layers':'selection',area,stationArea,actual});
-        throw error;
-      });
+  const progress=await page.evaluateHandle(hash=>{
+    const start=performance.now();
+    location.hash=hash;
+    return {start,last:start,ms:{}};
+  },hash);
+  // A shared tile can still show the previous viewpoint. Keep the two original
+  // 30 s windows as a hard cap. Only a new destination milestone resets idle.
+  try {
+    await page.waitForFunction(({hash,area,stationArea,label,member,progress,idle})=>{
+      const scene=document.querySelector('#ha-scene'),view=scene.querySelector('canvas').dataset;
+      const snapshot=history.state?.atlas;
+      const selected=location.hash===hash&&snapshot?.route===hash&&
+        (member?scene.dataset.groupMember===member:scene.querySelector('[data-kind=站位] b')?.textContent==='观景点 · '+label)&&
+        scene.dataset.scenic==='true';
+      const now=performance.now();
+      const stages={selected};
+      if(selected){
+        stages.camera=view.cameraZoom===snapshot.camera.zoom.toFixed(3)&&view.cameraPitch===snapshot.camera.angle.toFixed(3);
+        stages.terrain=view.terrain===area;
+        stages.imagery=view.imagery===area;
+        stages.satellite=view.modelBlend==='0.000';
+        if(stationArea)stages.station=view.stationImagery===stationArea;
+      }
+      for(const [stage,ready] of Object.entries(stages)){
+        if(ready&&!Object.hasOwn(progress.ms,stage)){
+          progress.ms[stage]=Math.round(now-progress.start);
+          progress.last=now;
+        }
+      }
+      // A long first frame may already contain the complete destination.
+      // Consume newly observed milestones before checking for a stall.
+      if(now-progress.last>idle)throw new Error('Scenic view stalled at '+hash+' '+JSON.stringify(progress.ms));
+      return Object.values(stages).every(Boolean);
+    },{hash,area,stationArea,label,member:group?.id,progress,idle:timeout},{timeout:timeout*2,polling:120});
+  } catch(error) {
+    const actual=await progress.evaluate(({ms})=>({ms,hash:location.hash,route:history.state?.atlas?.route,
+      layers:{...document.querySelector('#ha-scene > canvas')?.dataset}})).catch(()=>null);
+    console.error('Scenic view did not settle',JSON.stringify({hash,area,stationArea,actual}));
+    throw error;
+  } finally {
+    await progress.dispose();
   }
   const result=await page.evaluate(({group})=>{
     const scene=document.querySelector('#ha-scene');
@@ -152,6 +175,7 @@ async function checkScenic(browser,viewport){
     await page.goto(new URL('#view=places',base).href,{waitUntil:'commit',timeout});
     await page.locator('#ha-place-query').fill('黑龙潭',{timeout});
     await page.locator('.stop-list button[data-place=lijiang-black-dragon]').click({timeout});
+    const canvas=await page.locator('#ha-scene > canvas').elementHandle();
     await gotoScenic(page,'#place=lijiang-black-dragon',observations['lijiang-black-dragon']);
     await page.getByRole('button',{name:'查看观景点',exact:true}).click({timeout});
     await page.waitForFunction(()=>{
@@ -171,13 +195,14 @@ async function checkScenic(browser,viewport){
       await gotoScenic(page,'#group=yala&member='+id,{area:'close-yala'},{id,target:'yala'});
       memberViews++;
     }
+    assert.ok(await canvas.evaluate(node=>node===document.querySelector('#ha-scene > canvas')),'Scenic tour replaced the map');
     assert.deepEqual(errors,[]);
     console.log('Observation point, subject and sightline:',viewport.width,Object.keys(observations).length,'standalone,',memberViews,'within groups');
   } finally { await page.close(); }
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try {
     const cases={
       'extent-desktop':()=>checkExtent(browser,{width:1378,height:900}),

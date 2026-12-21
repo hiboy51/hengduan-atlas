@@ -1,6 +1,6 @@
 // Compare the visible map rectangle and the WebGL backing store throughout a selection.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base=process.argv[2]||'http://127.0.0.1:8875/web/';
 async function check(browser,width,height,large){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
@@ -99,7 +99,7 @@ async function check(browser,width,height,large){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const args of [[390,844,false],[320,700,true],[844,390,true]])await check(browser,...args)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

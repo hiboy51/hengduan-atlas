@@ -1,5 +1,6 @@
 // Verify the overview cues for all seven ranges and six rivers.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkMapClick,checkReadingClick}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const base=new URL(process.argv[2]||'http://127.0.0.1:8813/web/');
 const cases={
@@ -10,8 +11,8 @@ const hasGroup={range:new Set(['minshan','qionglai','daxue','shaluli','nu']),riv
 const timeout=20000;
 async function readIfNeeded(page,control){
   if(!await control.isVisible()){
-    const reading=page.locator('[data-mobile-view=reading]');
-    if(await reading.isVisible()) await reading.click({timeout});
+    const reading=page.locator('button[data-mobile-view=reading]');
+    if(await reading.isVisible()) await checkReadingClick(page,timeout);
   }
 }
 // A settled screenshot misses a layout change in the frame before the zoom.
@@ -88,7 +89,7 @@ async function checkRangeFlight(browser,width,height){
   }finally{await page.close()}
 }
 (async()=>{
- const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const b=await launchAtlasBrowser();
  try{
   await checkRangeFlight(b,596,1187);
   await checkRangeFlight(b,1378,900);
@@ -104,7 +105,12 @@ async function checkRangeFlight(browser,width,height){
     for(const id of ids){
      const route='#story=overview&'+type+'='+id;
      await p.evaluate(hash=>{location.hash=hash;},route);
-     await p.waitForFunction(h=>location.hash===h&&history.state?.atlas?.route===h,route,{timeout});
+     await p.waitForFunction(h=>{
+       const target=history.state?.atlas;
+       const view=document.querySelector('#ha-scene > canvas').dataset;
+       return location.hash===h&&target?.route===h&&view.cameraZoom===target.camera.zoom.toFixed(3)&&
+         view.cameraPitch===target.camera.angle.toFixed(3);
+     },route,{polling:100,timeout});
      const cue=hasGroup[type].has(id) ? '[data-geography-kind=group]' : '[data-geography-label]';
      await p.locator(cue+':visible').first().waitFor({timeout});
      assert.deepEqual(await mapRect(),initial,width+'px: '+route+' changed the map bounds');
@@ -113,15 +119,25 @@ async function checkRangeFlight(browser,width,height){
    for(const [river,place,toHash] of [['146','ugong','#place=ugong'],['15','yulong','#group=yulong']]){
     const selector=p.locator('.range-river-toggle[data-river='+JSON.stringify(river)+']').first();
     await readIfNeeded(p,selector);
-    await selector.click({timeout});
+    const riverHash='#story=overview&river='+river;
     const label=p.locator('[data-geography-label='+JSON.stringify(place)+']');
-    await label.waitFor({state:'visible',timeout});
+    const waitForRiverMap=()=>p.waitForFunction(({riverHash,place})=>{
+      const view=document.querySelector('#ha-scene > canvas').dataset;
+      const target=history.state?.atlas;
+      const pin=document.querySelector('[data-geography-label="'+place+'"]');
+      return location.hash===riverHash&&target?.route===riverHash&&
+        view.cameraPitch===target.camera.angle.toFixed(3)&&view.cameraZoom===target.camera.zoom.toFixed(3)&&
+        pin?.checkVisibility({visibilityProperty:true})&&
+        pin.offsetWidth>0&&pin.offsetHeight>0;
+    },{riverHash,place},{polling:100,timeout});
+    await checkMapClick(selector,riverHash,
+      budget=>p.waitForURL(url=>url.hash===riverHash,{waitUntil:'commit',timeout:budget}),timeout);
+    await waitForRiverMap();
     const position=await label.boundingBox();
-    await label.click({timeout});
-    await p.waitForFunction(hash=>location.hash===hash,toHash,{timeout});
+    await checkMapClick(label,toHash,
+      budget=>p.waitForURL(url=>url.hash===toHash,{waitUntil:'commit',timeout:budget}),timeout);
     await p.goBack({waitUntil:'commit',timeout});
-    await p.waitForFunction(h=>location.hash===h,'#story=overview&river='+river,{timeout});
-    await label.waitFor({state:'visible',timeout});
+    await waitForRiverMap();
     const restored=await label.boundingBox();
     assert.ok(Math.hypot(restored.x-position.x,restored.y-position.y)<6,'History should restore the selected map and its camera.');
    }

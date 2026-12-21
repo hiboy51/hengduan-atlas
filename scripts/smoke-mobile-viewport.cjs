@@ -1,6 +1,6 @@
 // Chromium simulations, not measurements of Android system fonts or browser chrome.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base=process.argv[2]||'http://127.0.0.1:8875/web/';
 const portrait={width:390,height:844};
 
@@ -135,7 +135,7 @@ async function check(browser){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{await check(browser)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,5 +1,5 @@
 // Pause the real responses halfway. No timers fake a byte count on the page.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 // Block selected transfers before the headers. Observe the signal handed
@@ -62,8 +62,17 @@ async function checkSwitch(browser,width){
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       assert.deepEqual(await page.evaluate(([area,station])=>[area,station].map(id=>
         [tileJobs[id].length,tileJobs[id][0].signal.aborted]),[area,station]),[[1,false],[1,false]]);
-      await page.evaluate(id=>tileJobs[id][0].release(),station);
-      await page.waitForFunction(station=>document.querySelector('#ha-scene>canvas').dataset.stationImagery===station,station);
+      // Release the actual held request once. Require its own successful
+      // response before checking that both optical layers survived the redraw.
+      const [response]=await Promise.all([
+        page.waitForResponse(r=>new URL(r.url()).pathname.match(/\/tiles\/(.+)-[a-f0-9]{12}\.json$/)?.[1]===station),
+        page.evaluate(id=>tileJobs[id][0].release(),station)
+      ]);
+      assert.ok(response.ok(),station+' HTTP '+response.status());
+      await page.waitForFunction(({area,station})=>{
+        const frame=document.querySelector('#ha-scene>canvas').dataset;
+        return frame.imagery===area&&frame.stationImagery===station;
+      },{area,station},{timeout:30000,polling:100});
       await page.setViewportSize({width,height:800});
     }
     assert.deepEqual(errors,[]);
@@ -141,7 +150,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     for(const width of [320,761])await check(browser,width);
     for(const width of [390,1378])await checkSwitch(browser,width);

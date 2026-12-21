@@ -1,5 +1,7 @@
 """Exercise candidate commands with real local Git refs and a tiny fake atlas."""
 import contextlib
+import gzip
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -22,6 +24,27 @@ BRANCH = 'codex/release/0.25.0'
 
 
 class ReleaseAssetTests(unittest.TestCase):
+    def test_both_hosts_must_match_the_same_build(self):
+        check = runpy.run_path(str(Path(__file__).with_name('check-release.py')))['check_hosts']
+        sites = ['https://example.test/a/', 'https://example.test/b/']
+        digests = {k: sha256(k.encode()).hexdigest() for k in ['index.html', 'tiles/demo.js']}
+
+        def response(request, timeout):
+            path = request.full_url.split('/', 4)[4] or 'index.html'
+            return io.BytesIO(path.encode())
+
+        with patch.dict(check.__globals__, urlopen=response), contextlib.redirect_stdout(io.StringIO()):
+            check(sites, digests, list(digests))
+
+        def stale(request, timeout):
+            if request.full_url == sites[1] + 'tiles/demo.js':
+                return io.BytesIO(b'old')
+            return response(request, timeout)
+
+        with patch.dict(check.__globals__, urlopen=stale), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, 'example.test/b/tiles/demo.js'):
+                check(sites, digests, list(digests))
+
     def test_match_exact_key_and_reject_ambiguous_versions(self):
         release = runpy.run_path(str(Path(__file__).with_name('check-release.py')))
         digests = {'index.html': 'home', 'tiles/atlas-012345abcdef.js': 'runtime',
@@ -40,6 +63,19 @@ class ReleaseAssetTests(unittest.TestCase):
             del digests['tiles/core-yala-bbbbbbbbbbbb.json'], digests['tiles/core-yala-aa95cf4135b4.json']
             with self.assertRaisesRegex(ValueError, 'core-yala'):
                 release['write_outputs'](target, digests)
+
+
+def tiny_web(web, level=6, raw=b'atlas' * 200):
+    tiles = web / 'tiles'
+    tiles.mkdir(parents=True, exist_ok=True)
+    packed = gzip.compress(raw, compresslevel=level, mtime=0)
+    pack = {}
+    for key, prefix, data in [('gzip', 'overview', packed), ('raw', 'overview-raw', raw)]:
+        name = f'tiles/{prefix}-{sha256(data).hexdigest()[:12]}.bin'
+        (web / name).write_bytes(data)
+        pack[key] = [name, len(data)]
+    (web / 'index.html').write_text('const pack=' + json.dumps(pack, separators=(',', ':')) + ';')
+    (tiles / 'app.js').write_text('atlas')
 
 
 class CandidateTests(unittest.TestCase):
@@ -68,7 +104,8 @@ class CandidateTests(unittest.TestCase):
             self.checks = args[args.index('--check') + 1:]
             web = Path(args[args.index('--destination') + 1])
             web.mkdir(parents=True, exist_ok=True)
-            (web / 'index.html').write_text('web')
+            tiny_web(web)
+            tiny_web(candidate.ROOT / 'dist/web', level=1)
             (candidate.ROOT / 'dist/index.html').write_text('offline')
 
     def cli(self, *args, version=VERSION):
@@ -82,7 +119,7 @@ class CandidateTests(unittest.TestCase):
     def test_task_branch_supplies_its_checks_and_integration_needs_scope(self):
         for lane, suites in candidate.SUITES.items():
             self.assertEqual(candidate.plan('codex/' + lane + '/example', VERSION, [], []),
-                             ([lane], suites))
+                             ([lane], ['release-smoke', *suites]))
         with self.assertRaises(SystemExit):
             self.cli('--plan')
         with self.assertRaises(SystemExit):
@@ -99,7 +136,7 @@ class CandidateTests(unittest.TestCase):
         record = json.loads((self.folder / 'manifest.json').read_text())
         self.assertEqual(record['branch'], BRANCH)
         self.assertCountEqual(record['lanes'], ['fix', 'data', 'feature'])
-        self.assertCountEqual(self.checks, ['exploration', 'trails', 'chapters',
+        self.assertCountEqual(self.checks, ['release-smoke', 'exploration', 'trails', 'chapters',
                                            'basin-framing', 'content', 'map-labels'])
         self.assertEqual(record['webChecks'], list(self.checks))
         self.assertEqual(candidate.git('cat-file', '-t', 'v' + VERSION), 'tag')
@@ -133,6 +170,51 @@ class CandidateTests(unittest.TestCase):
         (candidate.ROOT / 'README.md').write_text('modified')
         with self.assertRaises(SystemExit):
             self.cli('preflight')
+
+    def test_full_is_explicit_and_covers_all_suites_once(self):
+        self.cli('fix', 'data', 'feature', '--full', '--also', 'exploration', 'content')
+        self.assertEqual(list(self.checks), ['release-smoke', *candidate.browser_matrix.SUITES])
+        candidate.git('switch', '-q', 'main')
+        self.cli('preflight')
+
+    def test_failed_browser_check_cannot_create_receipt(self):
+        def abort_browser(*args):
+            if '--check' in args:
+                raise SystemExit(1)
+        with patch.object(candidate, 'run', side_effect=abort_browser), self.assertRaises(SystemExit):
+            self.freeze()
+        self.assertEqual(candidate.git('tag', '--list'), '')
+        self.assertFalse(self.folder.exists())
+
+    def test_evidence_requires_real_plan_and_exact_web_even_across_gzip_variants(self):
+        self.freeze()
+        sha = candidate.git('rev-parse', 'HEAD')
+        web = candidate.ROOT / 'dist/web'
+        checks = candidate.tag_checksums(VERSION, sha)
+        def verify(evidence):
+            candidate.verify_release(VERSION, sha, evidence, web)
+        self.assertNotEqual((web / 'index.html').read_bytes(), (self.folder / 'web/index.html').read_bytes())
+        verify(checks)
+        with self.assertRaises(SystemExit):
+            verify({**checks, 'Plan': None})
+        for edits in [dict(webChecks=['release-smoke']), dict(offlineChecks=[]),
+                      dict(sha='0' * 40), dict(webChecks=checks['Plan']['webChecks'] + ['added'])]:
+            with self.subTest(edits=edits), self.assertRaises(SystemExit):
+                verify({**checks, 'Plan': {**checks['Plan'], **edits}})
+        for name in ['index.html', 'tiles/app.js', 'tiles/extra']:
+            file = web / name
+            before = file.read_bytes() if file.exists() else None
+            file.write_bytes((before or b'') + b'different')
+            with self.subTest(name=name), self.assertRaises(SystemExit):
+                verify(checks)
+            if before is None:
+                file.unlink()
+            else:
+                file.write_bytes(before)
+        web = web.with_name('other-build')
+        tiny_web(web, raw=b'changed terrain')
+        with self.assertRaises(SystemExit):
+            verify(checks)
 
     def test_legacy_candidate_can_only_be_verified(self):
         version = '0.24-rc1'

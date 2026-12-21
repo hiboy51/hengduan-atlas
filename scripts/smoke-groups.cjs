@@ -3,14 +3,15 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require('playwright');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkReadingClick}=require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
 const coldNavigationTimeout = 60000;
 const device = process.argv[3] || 'all';
 const section = process.argv[4] || 'all';
-assert.ok(['all', 'links', 'details', 'controls', 'marker'].includes(section), 'Unknown group test section');
+assert.ok(['all', 'links', 'details', 'controls', 'marker', 'marker-normal'].includes(section), 'Unknown group test section');
 assert.ok(['all', 'mobile', 'desktop'].includes(device), 'Expected all, mobile or desktop');
 const linkedMembers = {
   gongga: ['yaha', 'yaha-pass'], yala: ['yala', 'yala'],
@@ -30,7 +31,7 @@ async function openRoute(page, hash) {
   if (new URL(page.url()).hash === target.hash) return;
   // Only genuine cold starts need a new document.
   await page.evaluate(hash => { location.hash = hash; }, target.hash);
-  await page.waitForFunction(hash => location.hash === hash && history.state?.atlas?.route === hash, target.hash, {timeout});
+  await page.waitForFunction(hash => location.hash === hash && history.state?.atlas?.route === hash, target.hash, {timeout, polling: 120});
 }
 
 async function expectRoute(page, group, member = null) {
@@ -39,7 +40,7 @@ async function expectRoute(page, group, member = null) {
     const scene = document.querySelector('#ha-scene');
     return route.get('group') === group && route.get('member') === member &&
       scene?.dataset.group === group && (scene.dataset.groupMember || null) === member;
-  }, {group, member}, {timeout});
+  }, {group, member}, {timeout, polling: 120});
 }
 
 function memberControl(page, id) {
@@ -54,13 +55,13 @@ async function expectSelected(page, member) {
   await page.waitForFunction(id =>
     [...document.querySelectorAll('button[data-group-marker]')].some(button =>
       button.dataset.groupMarker === id && button.getAttribute('aria-pressed') === 'true' && button.getClientRects().length),
-  member, {timeout});
+  member, {timeout, polling: 120});
 }
 
 async function tapReadingIfNeeded(page, target) {
   if (!(await target.isVisible())) {
-    const reading = page.locator('[data-mobile-view=reading]');
-    if (await reading.isVisible()) await reading.click({timeout});
+    const reading = page.locator('button[data-mobile-view=reading]');
+    if (await reading.isVisible()) await checkReadingClick(page,timeout);
   }
   await target.waitFor({state: 'visible', timeout});
 }
@@ -70,12 +71,34 @@ async function showMap(page){
   if(await map.isVisible()&&await map.getAttribute('aria-pressed')!=='true') await map.click({timeout});
 }
 
+// A same-document browser traversal can commit the URL before popstate
+// restores the atlas and before the subsequent WebGL draw updates #ha-scene.
+async function traverseGroup(page,method,group,member=null){
+  await page.evaluate(()=>{
+    window.atlasTraversal=null;
+    addEventListener('popstate',event=>{
+      const atlas=event.state?.atlas;
+      window.atlasTraversal={
+        trusted:event.isTrusted,route:atlas?.route,group:atlas?.map.group,
+        member:atlas?.map.groupMember||null,resetHidden:document.querySelector('[data-group-reset]').hidden
+      };
+    },{once:true});
+  });
+  await page[method]({waitUntil:'commit',timeout});
+  const actual=await page.waitForFunction(()=>window.atlasTraversal,null,{timeout,polling:100});
+  const restored=await actual.jsonValue();
+  await actual.dispose();
+  assert.deepEqual(restored,{trusted:true,route:new URL(page.url()).hash,group,member,resetHidden:!member},
+    method+' to '+group+'/'+member+' restored the wrong history entry');
+  await expectRoute(page,group,member);
+}
+
 async function checkGroup(page, group, member, place, full = false) {
   await openRoute(page, '#group=' + group);
   await ensureReady(page);
   await expectRoute(page, group);
   const terrain = 'close-' + group + (['gongga','yulong','xindu'].includes(group) ? '-group' : '');
-  await page.waitForFunction(id => document.querySelector('#ha-scene > canvas').dataset.imagery === id, terrain, {timeout});
+  await page.waitForFunction(id => document.querySelector('#ha-scene > canvas').dataset.imagery === id, terrain, {timeout, polling: 120});
   assert.equal(await page.locator('.group-controls,.group-strip').count(), 0, 'Duplicate toolbar should be removed');
   const overviewPose = await page.evaluate(() => history.state.atlas.camera);
   const expectedSides = {gongga:275, yala:253, siguniang:162, yading:19, meili:75, yulong:245, jiuzhai:180, 'genie-south':128,xindu:155};
@@ -115,11 +138,15 @@ async function checkGroup(page, group, member, place, full = false) {
   assert.equal(await buttons.and(page.locator('[aria-pressed=true]')).count(), 0, group + ' retained a selected member');
 
   // Test browser history, not only the in-app back shortcut.
-  await page.goBack({waitUntil: 'commit', timeout});
-  await expectRoute(page, group, first);
+  await page.waitForFunction(({canvas,terrain})=>{
+    const snapshot=history.state?.atlas, frame=canvas.dataset;
+    return snapshot?.route===location.hash&&canvas===document.querySelector('#ha-scene > canvas')&&
+      frame.terrain===terrain&&frame.imagery===terrain&&frame.modelBlend==='0.000'&&
+      frame.cameraZoom===snapshot.camera.zoom.toFixed(3)&&frame.cameraPitch===snapshot.camera.angle.toFixed(3);
+  },{canvas,terrain},{timeout,polling:100});
+  await traverseGroup(page,'goBack',group,first);
   await expectSelected(page, first);
-  await page.goForward({waitUntil: 'commit', timeout});
-  await expectRoute(page, group);
+  await traverseGroup(page,'goForward',group);
   assert.equal(await whole.getAttribute('hidden') !== null, true);
   if (full) assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
 
@@ -575,15 +602,20 @@ async function loadYahaSightline(page) {
   const hash = '#group=gongga&member=yaha';
   const start = Date.now();
   await openRoute(page, hash);
-  // Check one rendered scene. Waiting for a separate animation frame per DOM
-  // predicate can stall behind a cold software renderer even after first paint.
+  // The button can appear over a provisional regional surface. Wait for its
+  // actual terrain, satellite view and camera before dispatching the first tap.
   await page.waitForFunction(hash => {
     const scene = document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene');
     const canvas = scene?.querySelector(':scope > canvas');
     const bounds = canvas?.getBoundingClientRect();
     const marker = scene?.querySelector('[data-group-marker=yaha]');
-    return location.hash === hash && scene?.dataset.group === 'gongga' &&
+    const snapshot = history.state?.atlas;
+    return location.hash === hash && snapshot?.route === hash && scene?.dataset.group === 'gongga' &&
       scene.dataset.groupMember === 'yaha' && bounds?.width > 0 && bounds.height > 0 &&
+      scene.dataset.scenic === 'true' && canvas.dataset.terrain === 'close-gongga-group' &&
+      canvas.dataset.imagery === 'close-gongga-group' && canvas.dataset.modelBlend === '0.000' &&
+      canvas.dataset.cameraZoom === snapshot.camera.zoom.toFixed(3) &&
+      canvas.dataset.cameraPitch === snapshot.camera.angle.toFixed(3) &&
       getComputedStyle(canvas).visibility === 'visible' &&
       marker?.getAttribute('aria-pressed') === 'true' && marker.title.includes('查看观景点') &&
       marker.getClientRects().length > 0;
@@ -605,7 +637,13 @@ async function openYahaDetail(page, mobile) {
     await marker.evaluate(button => {
       const input = window.yahaInput = {};
       button.addEventListener('pointerdown', event => {
-        if (event.isTrusted) input.start = event.timeStamp;
+        if (event.isTrusted) {
+          input.start = event.timeStamp;
+          input.down = performance.now();
+        }
+      }, {once: true});
+      button.addEventListener('pointerup', event => {
+        if (event.isTrusted) input.up = performance.now();
       }, {once: true});
       button.addEventListener('click', event => {
         if (event.isTrusted) {
@@ -771,7 +809,7 @@ async function withPage(browser, viewport, label, run) {
 }
 
 async function main() {
-  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']});
+  const browser = await launchAtlasBrowser();
   try {
     const viewports = [];
     if (device !== 'desktop') viewports.push({width: 320, height: 700});
@@ -784,7 +822,7 @@ async function main() {
         }
       }
       if (section === 'links') continue;
-      if (section !== 'marker') {
+      if (section !== 'marker' && section !== 'marker-normal') {
         await checkCompass(browser, viewport);
         for (const check of [checkPeakReading, checkGroupSearch, checkDirectoryRowLayout,
           checkSingleDirectorySearch, checkExpandedGongga, checkExpandedYading, checkSiguniangValleys,
@@ -794,7 +832,11 @@ async function main() {
       }
       if (section === 'controls') continue;
       const markerViewport = mobile ? {width: 390, height: 844} : viewport;
-      await checkMarkerReturn(browser, markerViewport, section === 'marker' && mobile);
+      // The standalone mobile marker test includes the 850 ms/frame delay.
+      // marker-normal isolates the same two cold starts used by mobile all.
+      const slow = section === 'marker' && mobile;
+      console.log('Checking Yaha marker at', markerViewport.width, 'px,', slow ? '850 ms/frame delay on return' : 'normal return');
+      await checkMarkerReturn(browser, markerViewport, slow);
       console.log('Verified marker focus, detail and animated camera return at ' + markerViewport.width + ' px');
       await checkFreshMarkerLink(browser, markerViewport);
       console.log('Verified cold focused Yaha link opens detail in one tap at ' + markerViewport.width + ' px');
