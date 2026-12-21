@@ -23,14 +23,10 @@ function pigment(canvas){
 // puts the layer key close to the camera controls.
 async function checkRails(page){
   const styles=await page.locator(back).evaluate(button=>{
-    const strip=button.closest('.map-key-strip'),tools=document.querySelector('.camera-actions');
+    const strip=document.querySelector('.map-key-strip'),tools=document.querySelector('.camera-actions');
     const left=strip.getBoundingClientRect(),right=tools.getBoundingClientRect();
     const kind=strip.querySelector('#ha-map-kind'),box=kind.getBoundingClientRect();
-    const divider=getComputedStyle(kind,'::before');
-    const lineX=box.left+parseFloat(divider.left);
     const range=document.createRange();
-    range.selectNodeContents(button);
-    const label=range.getBoundingClientRect();
     range.selectNodeContents(kind);
     const text=range.getBoundingClientRect();
     const appearance=el=>{
@@ -39,12 +35,12 @@ async function checkRails(page){
     };
     return {left:appearance(strip),right:appearance(tools),gap:right.left-left.right,
       aligned:left.top===right.top&&left.height===right.height,
-      readable:getComputedStyle(button).color===getComputedStyle(tools).color,
-      kind:box.width,clearance:Math.min(lineX-label.right,text.left-lineX-parseFloat(divider.borderLeftWidth)),
+      inPanel:!!button.closest('.context-navigation')&&!strip.querySelector('[data-primary-back]'),
+      kind:box.width,clearance:Math.min(text.left-left.left,left.right-text.right),
       offset:Math.abs(text.top+text.height/2-left.top-left.height/2)};
   });
   assert.deepEqual(styles.left,styles.right,'map rails have different surfaces');
-  assert.ok(styles.aligned&&styles.readable&&styles.gap>=8&&styles.kind>0,JSON.stringify(styles));
+  assert.ok(styles.aligned&&styles.inPanel&&styles.gap>=8&&styles.kind>0,JSON.stringify(styles));
   assert.ok(styles.clearance>=6&&styles.offset<=2,JSON.stringify(styles));
 }
 
@@ -65,7 +61,7 @@ async function check(browser,width,height){
     const button=page.locator(back);
     assert.ok(await button.evaluate(b=>{
       const r=b.getBoundingClientRect();
-      return b.textContent.includes('回总览')&&r.height>=44&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      return b.textContent===(history.state.atlas.depth?'回总览':'总览')&&r.height>=44&&b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
     }),'overview exit must be labelled and reachable');
     await click(back);
     await ready(home);
@@ -99,7 +95,15 @@ async function check(browser,width,height){
     if(touch)await click('button[data-mobile-view=reading]');
     await click('.range-index-link[data-mountain=nu]');
     await ready(home+'&range=nu');
-    await exit();
+    assert.equal(await page.locator(back).innerText(),'回金沙江');
+    await click(back);
+    await ready(home+'&river=15');
+    assert.equal((await snapshot()).depth,1);
+    await click('.range-index-link[data-mountain=nu]');
+    await ready(home+'&range=nu');
+    await click('button[data-story=overview]');
+    await ready(home);
+    assert.equal((await snapshot()).depth,0);
     assert.deepEqual((await snapshot()).camera,prior.camera);
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     const nu=home+'&river=146';

@@ -7,10 +7,7 @@ const journalExpand=document.createElement('button');
 const journalIndex=document.createElement('button');
 journalBack.type=journalExpand.type=journalIndex.type='button';
 journalIndex.textContent='专题目录';
-journalBack.addEventListener('click',()=>{
-  if(!navigationDepth&&state.place)showPlace(state.place);
-  else atlasBack();
-});
+journalBack.addEventListener('click',atlasBack);
 journalIndex.addEventListener('click',()=>openColumn(columnTopic));
 journalExpand.addEventListener('click',()=>{
   root.toggleAttribute('data-long-read');
@@ -34,7 +31,6 @@ function displayJournal(){
   columnView.hidden=false;
   columnView.scrollTop=0;
   journalIndex.hidden=!columnArticle;
-  journalBack.textContent=navigationDepth||history.state?.atlas?'‹ 返回来处':'‹ 查看地图';
   syncJournalSize();
 }
 function placeArticle(id){

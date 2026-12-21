@@ -34,6 +34,13 @@ async function checkLake(page,id,yaw){
   assert.equal(await rendered.getAttribute('data-camera-pitch'),camera.angle.toFixed(3));
   assert.ok(Math.abs(camera.yaw-yaw)<.001,`${width} ${id} expected yaw ${yaw}, got ${camera.yaw}`);
 }
+async function checkNearby(page,mobile){
+  // From another lake or a shared link, opening the group is a new destination.
+  const nearby=page.locator('button[data-place-group]:visible');
+  assert.equal(await nearby.count(),1);
+  assert.ok(await page.locator(mobile?'.group-return':'.group-reading-return').isVisible());
+  assert.equal(await nearby.innerText(),'看九寨沟周边');
+}
 async function check(browser,width){
   const mobile=width<760;
   const freshPage=()=>browser.newPage({viewport:{width,height:mobile?844:900},hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
@@ -67,7 +74,11 @@ async function check(browser,width){
       return from;
     };
     const returnToGroup=async origin=>{
-      await page.locator('.group-return').click();
+      const back=page.locator('button[data-primary-back]:visible');
+      assert.equal(await back.count(),1);
+      assert.equal(await page.locator('[data-place-group]:visible').count(),0);
+      assert.equal(await back.innerText(),'回九寨沟周边');
+      await back.click();
       await page.waitForFunction(()=>location.hash==='#group=jiuzhai');
       await showMap();
       await page.waitForFunction(()=>document.querySelector('#ha-scene canvas').dataset.core==='');
@@ -95,6 +106,7 @@ async function check(browser,width){
       if(mobile)await page.click('button[data-mobile-view=reading]');
       await page.locator('#ha-place-facts [data-trip-target='+id+']').click();
       await checkLake(page,id,turned.yaw);
+      await checkNearby(page,mobile);
       assert.ok(await canvas.evaluate(el=>el===document.querySelector('#ha-scene canvas')));
     }
   }finally{await page.close()}
@@ -109,6 +121,7 @@ async function check(browser,width){
       await shared.goto(new URL(hash,base).href,{waitUntil:'domcontentloaded'});
       await shared.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
       await checkLake(shared,id,0);
+      await checkNearby(shared,mobile);
       // An entry zoom above the usual limit must survive the first manual orbit.
       const zoom=()=>shared.evaluate(()=>history.state.atlas.camera.zoom);
       const entry=await zoom();

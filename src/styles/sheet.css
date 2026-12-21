@@ -6,14 +6,15 @@
   #hengduan-atlas[data-sheet]:not([data-journal="open"]) .sheet-handle:not([hidden]) {
     display:flex; align-items:center; justify-content:center; gap:.65em;
     position:sticky; top:0; z-index:4; width:100%; min-height:44px;
-    border:0; border-bottom:1px solid #bcc5b8; border-radius:0;
-    color:#345041; background:#f8f6ed; padding:.45em .5em;
-    font:600 .875rem/1.35 "PingFang SC",sans-serif;
-    cursor:pointer; touch-action:none; user-select:none;
+    border:0; border-bottom:1px solid var(--rule); border-radius:0;
+    color:var(--ink); background:var(--paper); padding:.45em .5em;
+    font:600 min(.875rem,18px)/1.35 "PingFang SC",sans-serif;
+    cursor:pointer; touch-action:none; user-select:none; -webkit-tap-highlight-color:transparent;
   }
   #hengduan-atlas .sheet-handle::before {
-    content:""; width:30px; height:4px; border-radius:2px; background:#738879;
+    content:""; width:26px; height:3px; border-radius:2px; background:var(--rust);
   }
+  #hengduan-atlas[data-sheet] #ha-reading-panel .sheet-handle:active{color:var(--rust)}
   #hengduan-atlas[data-sheet="half"]:not([data-journal="open"]) #ha-map-view[data-mobile-view="reading"] .atlas {
     grid-template: auto minmax(0,1fr) minmax(0,1fr) auto / minmax(0,1fr);
   }
@@ -39,14 +40,17 @@
   /* The place rail and masthead already provide both navigation actions. */
   #hengduan-atlas[data-sheet] .atlas .panel .context-navigation :is([data-place-return],[data-nav-overview]),
   #hengduan-atlas[data-sheet] .atlas .panel .context-navigation:not(:has(button:not([hidden],[data-place-return],[data-nav-overview]))) {display:none}
+  #hengduan-atlas[data-sheet] .panel:has(.sheet-handle:not([hidden])) .reading-header{padding-top:10px}
+  #hengduan-atlas[data-sheet] .panel .context-navigation:has(.group-reading-return:not([hidden])){
+    margin-bottom:0;justify-content:flex-end;
+  }
 }
 @media (max-width:760px) and (orientation:portrait) {
   #hengduan-atlas[data-sheet=half]:fullscreen:not([data-journal]) .map-fullscreen-rescue .map-fullscreen {
     bottom:50dvh;
   }
 }
-/* A single caption strip leaves the first photograph in view. Keep group
-   navigation above the title when a second, contextual action is present. */
+/* A single caption strip leaves the first photograph in view. */
 @media (max-width:760px), (pointer:coarse) and (max-height:530px) {
   #hengduan-atlas[data-sheet=half]:not([data-journal]) #ha-reading-panel.paired-heading {
     display:grid;
@@ -56,6 +60,7 @@
     padding-block-start:0;
   }
   #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>*{grid-column:1/-1;min-width:0}
+  #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>#ha-place-facts{grid-row:2}
   #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>.reading-header{
     grid-area:1/1;display:grid;align-items:center;position:sticky;top:0;
     z-index:5;pointer-events:none;padding-block:5px;

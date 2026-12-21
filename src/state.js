@@ -4,41 +4,88 @@ let navigationSaveTimer;
 let navigationDepth=0;
 // Sibling ranges and rivers share the overview they were opened from.
 let overviewDepth=null;
-let fromArticle=false;
+// A dialog and the article beneath it can have the same URL. Keep a small
+// description of the screen we left, never a recursive chain of snapshots.
+let backTarget=null;
+let lastGroupMember=null;
 const mapReturn=root.querySelector('[data-place-return]');
 const overviewReturn=root.querySelector('[data-nav-overview]');
-const mapKey=scene.querySelector('.map-key-strip');
-const columnReturn=root.querySelector('#ha-column-return');
-
+const contextNavigation=mapReturn.parentElement;
+const mobileReturn=root.querySelector('.mobile-place-rail [data-place-directory]');
+const mobileTopic=root.querySelector('.mobile-place-rail [data-mode=columns]');
+const narrowNavigation=matchMedia('(max-width:365px)');
+const groupNames={
+  yala:'雅拉',gongga:'贡嘎',siguniang:'四姑娘山',yading:'亚丁',zoige:'若尔盖',
+  sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
+  jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
+  'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟'
+};
+function groupDestination(id){
+  return groupNames[id]?groupNames[id]+'周边':landmarkGroups[id].title;
+}
 function geographicFocus(){
   return ridgeMapScene()&&Boolean(state.ridge||state.indexRiver);
 }
-
-function syncOverviewReturn(){
-  const focus=geographicFocus();
-  const segment=rangeSegment();
-  const contextual=focus||state.place||state.preview||state.group;
-  // The reading panel and the map use one control. A distinct back button
-  // only makes sense when going back one step leads somewhere else.
-  mapReturn.hidden=!!segment||!contextual||(focus&&(!navigationDepth||overviewDepth===navigationDepth-1));
-  overviewReturn.hidden=!contextual;
-  const onMap=focus&&!(compactSection.matches&&mapView.dataset.mobileView==='reading');
-  const target=onMap?(compactSection.matches?mapIntro:mapKey):mapReturn.parentElement;
-  const parent=segment?'回'+segment.parent:'回总览';
-  overviewReturn.textContent=target===mapKey?parent:focus?'‹ '+parent:'山系总览';
-  if(overviewReturn.parentElement===target) return;
-  if(target===mapIntro) mapIntro.append(overviewReturn);
-  else if(target===mapKey) mapKey.prepend(overviewReturn);
-  else mapReturn.after(overviewReturn);
+function navigationPlaceName(id){
+  return places[id][0].split(' · ').at(-1).replace(/观景台$/,'');
 }
-
+function currentDestination(){
+  if(exploreDialog.open) return {explore:true,name:exploreInput.value.trim()?'搜索结果':exploreBrowse?'地标列表':'探索'};
+  if(!columnView.hidden) return columnArticle?{name:'正文',article:columnArticle,section:columnSection}:{name:'专题目录',directory:true};
+  if(state.group) return {name:selectedGroupMember()?.label||groupDestination(state.group),group:state.group,member:state.groupMember};
+  if(state.place) return {name:navigationPlaceName(state.place)};
+  if(state.preview) return {name:state.preview.name};
+  if(state.mode==='places') return {name:'地标目录'};
+  if(state.ridge) return {name:rangeSegment()?.name||mountainRanges[state.ridge].name.split('—').at(-1)};
+  if(state.indexRiver) return {name:principalRivers.find(([id])=>id===state.indexRiver)[1]};
+  return {name:{overview:'总览',relief:'地势',rivers:'三江并流'}[state.story]};
+}
+function primaryLabel(){
+  if(navigationDepth){
+    if(!columnView.hidden&&backTarget?.article&&backTarget.article===columnArticle){
+      return backTarget.section?'回第'+backTarget.section+'节':'回文章';
+    }
+    return '回'+(backTarget?.name||'上一页');
+  }
+  if(!columnView.hidden) return state.place?'看'+navigationPlaceName(state.place):'地图导览';
+  if(geographicFocus()) return rangeSegment()?.parent||'总览';
+  return state.place||state.preview||state.group?'地标目录':'地图导览';
+}
+function setPrimary(button,visible){
+  button.hidden=!visible;
+  button.toggleAttribute('data-primary-back',visible);
+  if(!visible) return;
+  const text=primaryLabel();
+  let label=text;
+  if(narrowNavigation.matches){
+    label=({'回搜索结果':'回搜索','地标目录':'目录','回专题目录':'回专题','回地标目录':'回目录'})[text]||text;
+    if(label.startsWith('回')&&label.length>4) label=label.slice(1);
+  }
+  button.textContent=label;
+  button.setAttribute('aria-label',text);
+  button.toggleAttribute('data-direct',!navigationDepth);
+  button.toggleAttribute('data-directory-link',!navigationDepth&&text==='地标目录');
+}
+function syncOverviewReturn(){
+  const compact=compactSection.matches;
+  const focus=geographicFocus()&&columnView.hidden;
+  const placesView=state.mode==='places'&&columnView.hidden;
+  const onMap=focus&&compact&&mapView.dataset.mobileView!=='reading';
+  const target=onMap?mapIntro:contextNavigation;
+  if(overviewReturn.parentElement!==target) target.prepend(overviewReturn);
+  setPrimary(overviewReturn,focus);
+  setPrimary(mapReturn,placesView&&!compact);
+  setPrimary(mobileReturn,placesView&&compact);
+  mobileTopic.textContent=narrowNavigation.matches?'专题':'专题专栏';
+}
 function labelReturnButtons(){
   syncOverviewReturn();
-  const back=fromArticle?'‹ 返回正文':'‹ 返回来处';
-  root.querySelector('.mobile-place-rail [data-place-directory]').textContent=navigationDepth?back:'‹ 地标目录';
-  mapReturn.textContent=navigationDepth>0?back:state.mode==='places'?'‹ 地标目录':'‹ 山系总览';
-  columnReturn.textContent=navigationDepth>0?'‹ 返回来处':'‹ 地图导览';
+  setPrimary(journalBack,!columnView.hidden);
+  journalIndex.hidden=!columnArticle||Boolean(backTarget?.directory);
+  syncGroupUI();
+  syncExplorationExits();
 }
+narrowNavigation.addEventListener('change',labelReturnButtons);
 
 function atlasRoute(){
   const route=new URLSearchParams();
@@ -76,7 +123,7 @@ function navigationSnapshot(){
   // Automatic travel belongs to its destination. A gesture cancels the
   // flight, so snapshots then follow the reader's live camera instead.
   return {
-    route:atlasRoute(),depth:navigationDepth,overviewDepth,fromArticle,
+    route:atlasRoute(),depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:{...state},camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical,
@@ -105,6 +152,7 @@ function navigateAtlas(apply,replace=false){
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
   const previous=atlasRoute();
+  const destination=currentDestination();
   const previousPage=uiMotion.key();
   const previousSound=soundDestination();
   if(!exploreDialog.open&&previous.startsWith('#view=places')){
@@ -126,8 +174,11 @@ function navigateAtlas(apply,replace=false){
     retainDeparture(source.terrain);
   }
   if(previous!==route||(history.state?.atlas?.explore&&!exploreSnapshot())){
-    fromArticle=columnView.hidden&&previous.startsWith('#topic=')&&previous.includes('&article=');
-    if(!replace) navigationDepth++;
+    if(!replace){
+      backTarget=destination;
+      navigationDepth++;
+    }
+    if(!state.group||destination.group!==state.group) lastGroupMember=null;
     labelReturnButtons();
     if(replace) saveNavigationSnapshot();
     else history.pushState({atlas:navigationSnapshot()},'',route);
@@ -138,14 +189,7 @@ function navigateAtlas(apply,replace=false){
 }
 
 function returnToOverview(){
-  if(!geographicFocus()) return showStory('overview');
-  if(rangeSegment()){
-    if(navigationDepth>0){
-      saveNavigationSnapshot();
-      return atlasBack();
-    }
-    return navigateAtlas(()=>showMountainRange(state.ridge),true);
-  }
+  if(!columnView.hidden||!geographicFocus()) return showStory('overview');
   const steps=navigationDepth-overviewDepth;
   if(Number.isInteger(overviewDepth)&&overviewDepth>=0&&steps>0&&steps<history.length){
     saveNavigationSnapshot();
@@ -160,8 +204,15 @@ function returnToOverview(){
 
 function atlasBack(){
   if(navigationDepth>0){
+    saveNavigationSnapshot();
     history.back();
-  }else if(!mapView.hidden&&(state.preview||state.place||state.group)){
+  }else if(!columnView.hidden){
+    if(state.place) showPlace(state.place);
+    else showStory('overview');
+  }else if(geographicFocus()){
+    if(rangeSegment()) navigateAtlas(()=>showMountainRange(state.ridge),true);
+    else returnToOverview();
+  }else if(state.preview||state.place||state.group){
     showPlace(null);
   }else{
     showStory('overview');
@@ -176,7 +227,8 @@ function restoreAtlasLocation(snapshot,initial=false){
   const validSnapshot=snapshot?.route===location.hash;
   overviewReturn.disabled=false;
   overviewDepth=validSnapshot?snapshot.overviewDepth??null:null;
-  fromArticle=validSnapshot&&Boolean(snapshot.fromArticle);
+  backTarget=validSnapshot?snapshot.backTarget:null;
+  lastGroupMember=validSnapshot?snapshot.lastGroupMember:null;
   // Closing the dialog over the same route must not rebuild the map or the article.
   if(validSnapshot&&exploreDialog.open&&!snapshot.explore&&snapshot.route===atlasRoute()){
     navigationDepth=snapshot.depth;

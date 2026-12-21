@@ -19,6 +19,10 @@ const linkedMembers = {
   meili: ['feilai', 'feilai'], yulong: ['tiger', 'tiger'], jiuzhai: ['five-flower', 'five-flower-lake'],
   'genie-south': ['genie', 'genie'], xindu: ['xinduqiao','xinduqiao'],
 };
+const groupNames = {
+  gongga:'贡嘎', yala:'雅拉', siguniang:'四姑娘山', yading:'亚丁', meili:'梅里',
+  yulong:'玉龙', jiuzhai:'九寨沟', 'genie-south':'格聂', xindu:'新都桥'
+};
 const travelSource=fs.readFileSync(path.join(__dirname,'../content/travel-groups.js'),'utf8');
 const travelGroups=JSON.parse(travelSource.slice(travelSource.indexOf('=')+1).trim().replace(/;$/, ''));
 
@@ -45,6 +49,15 @@ async function expectRoute(page, group, member = null) {
 
 function memberControl(page, id) {
   return page.locator('.group-overlay button[data-group-marker=' + JSON.stringify(id) + ']').filter({visible: true});
+}
+
+async function returnToGroup(page, group, label='回'+groupNames[group]+'周边', touch=false) {
+  const back=page.locator('button[data-primary-back]:visible');
+  assert.equal(await back.count(),1,'Only one back action should be visible');
+  assert.equal(await page.locator('[data-place-group]:visible').count(),0,'Do not repeat the primary return');
+  assert.equal(await back.getAttribute('aria-label'),label);
+  assert.equal(await back.innerText(),page.viewportSize().width<=365&&label.length>4?label.slice(1):label);
+  await back[touch?'tap':'click']({timeout});
 }
 
 async function ensureReady(page) {
@@ -164,10 +177,9 @@ async function checkGroup(page, group, member, place, full = false) {
   }else{
     assert.ok(yawDistance((await page.evaluate(()=>history.state.atlas.camera)).yaw,origin.yaw)<.001,group+' spun on entry');
   }
-  const back = page.locator('[data-place-group]').filter({visible: true}).first();
-  await tapReadingIfNeeded(page, back);
-  await back.click({timeout});
+  await returnToGroup(page, group);
   await expectRoute(page, group);
+  assert.equal(await page.evaluate(()=>history.state.atlas.depth),depth);
   assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),origin);
   if (full) {
     assert.equal(await page.evaluate(() => document.fullscreenElement?.id), 'hengduan-atlas');
@@ -184,8 +196,7 @@ async function checkGroup(page, group, member, place, full = false) {
     await expectRoute(page, group, 'xiaogongga');
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), '1');
     assert.ok(await canvas.evaluate(node => document.querySelector('#ha-scene > canvas') === node));
-    const localBack = page.locator('.group-return').filter({hasText:'返回聚落'});
-    await localBack.click({timeout});
+    await returnToGroup(page, group);
     await expectRoute(page, group);
     assert.equal(new URLSearchParams(new URL(page.url()).hash.slice(1)).get('detail'), null);
     for (const viewpoint of ['yaha', 'zimei']) {
@@ -326,7 +337,7 @@ async function checkExpandedGongga(page) {
   assert.equal(await page.locator('#ha-action').isVisible(),false);
   await showMap(page);
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
-  await page.locator('.group-return').filter({hasText:'返回聚落'}).click({timeout});
+  await returnToGroup(page, 'gongga');
   await expectRoute(page,'gongga');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
 
@@ -364,7 +375,7 @@ async function checkExpandedYading(page) {
   }
   await list.getByRole('link',{name:'牛奶海',exact:true}).click({timeout});
   await page.waitForFunction(()=>location.hash==='#place=milk'&&document.querySelector('#ha-scene > canvas').dataset.core==='core-milk',null,{timeout});
-  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await returnToGroup(page, 'yading');
   await expectRoute(page,'yading');
   // The altitude list remains a direct path to labels that overlap on narrow screens.
   await tapReadingIfNeeded(page,list);
@@ -388,7 +399,7 @@ async function checkExpandedYading(page) {
   await detail.click({timeout});
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
   await page.waitForSelector('#ha-scene > canvas[data-core=core-chonggu-temple]',{timeout});
-  await page.getByRole('button',{name:'‹ 返回原视角',exact:true}).first().click({timeout});
+  await returnToGroup(page, 'yading', '回冲古寺');
   await expectRoute(page,'yading','chonggu-temple');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
 }
@@ -437,7 +448,7 @@ async function checkSiguniangValleys(page){
     return document.querySelector('#ha-map-kind').textContent==='高清卫星近景'&&
       view.imagery==='close-siguniang'&&view.core==='core-siguniang-haizi';
   },null,{timeout});
-  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await returnToGroup(page, 'siguniang');
   await expectRoute(page,'siguniang');
 }
 
@@ -462,7 +473,7 @@ async function checkJiuzhai(page){
   await showMap(page);
   await page.waitForURL('**#group=jiuzhai&member=jiuzhai-five-color&detail=1',{timeout});
   await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas').dataset.core==='core-jiuzhai-five-color',null,{timeout});
-  await page.locator('[data-place-group]').filter({visible:true}).first().click({timeout});
+  await returnToGroup(page, 'jiuzhai');
   await page.waitForURL('**#group=jiuzhai',{timeout});
   await tapReadingIfNeeded(page,reading);
   await labels.filter({hasText:'五花海'}).click({timeout});
@@ -682,7 +693,6 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
   const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'no-preference'});
   try {
     await loadYahaSightline(page);
-    const activate = control => mobile ? control.tap({timeout}) : control.click({timeout});
     // Use the map's rendered readout to verify the final pose, not history alone.
     const readPose = () => page.evaluate(() => [
       document.querySelector('#ha-reading').textContent,
@@ -737,7 +747,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
         clearTimeout(pending.get(id));pending.delete(id);cancel(id);
       };
     });
-    await activate(page.locator('[data-place-group]').filter({visible: true}).first());
+    await returnToGroup(page, 'gongga', '回雅哈垭口', mobile);
     await expectRoute(page, 'gongga', 'yaha');
     // Keep the 20 s stall limit. A long, visibly advancing pullback can span
     // several such intervals on software WebGL. Repainting cannot renew it.

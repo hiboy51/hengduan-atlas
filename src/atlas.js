@@ -1808,11 +1808,10 @@ function renderReferencePreview(){
     else frameMap(chapters.overview[7]);
   }
   mapReturn.addEventListener('click',atlasBack);
-  columnReturn.addEventListener('click',atlasBack);
-  overviewReturn.addEventListener('click',returnToOverview);
+  overviewReturn.addEventListener('click',atlasBack);
   root.querySelectorAll('[data-place-directory]').forEach(button=>button.addEventListener('click',()=>{
     const next=button.dataset.placeDirectory;
-    if(!next&&(state.place||state.preview||state.group)){atlasBack();return;}
+    if(!next){atlasBack();return;}
     navigateAtlas(()=>{
       if(next){
         category.value=next;
@@ -1822,16 +1821,15 @@ function renderReferencePreview(){
     });
     placeQuery.focus({preventScroll:true});
   }));
-  root.querySelectorAll('[data-story]').forEach(button=>button.addEventListener('click',()=>showStory(button.dataset.story)));
+  root.querySelectorAll('[data-story]').forEach(button=>button.addEventListener('click',()=>button.dataset.story==='overview'?returnToOverview():showStory(button.dataset.story)));
   root.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
     if(button.dataset.mode==='columns'){
       const article=placeArticle(state.place||selectedGroupMember()?.place||state.groupMember);
       if(!columnView.hidden)atlasBack();
       else if(article)openColumn(...article);
       else openColumn(columnTopic);
-    }else if(!columnView.hidden&&button.dataset.mode==='story')atlasBack();
-    else if(button.dataset.mode==='places') showPlace(null);
-    else showStory('overview');
+    }else if(button.dataset.mode==='places') showPlace(null);
+    else returnToOverview();
   }));
   action.addEventListener('click',()=>{
     if(state.group){if(selectedGroupMember()) openGroupDetail();else showPlace(null);return;}

@@ -53,6 +53,7 @@ saddles mobile
 saddles desktop
 check-pinyin
 exploration
+navigation
 appearance
 trails
 chapters
