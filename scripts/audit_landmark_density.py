@@ -44,6 +44,9 @@ def main():
     with (PROJECT / "docs/landmark-proposals.tsv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             key = row["候选ID"]
+            # The two disputed name-to-water assignments share one directory entry.
+            if key in positions or ("cuopu-sisters" in positions and key in {"cuopu-zhima", "cuopu-kangzhu"}):
+                continue
             if row["WGS84经度"] and row["WGS84纬度"]:
                 point = (float(row["WGS84经度"]), float(row["WGS84纬度"]))
                 report("候选参考点", key, point)

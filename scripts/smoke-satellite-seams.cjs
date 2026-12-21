@@ -11,6 +11,9 @@ assert.ok(['desktop', 'mobile', 'both'].includes(device), 'Unknown satellite vie
 const captures = device === 'both' ? process.argv[3] : process.argv[4];
 const timeout = 30000;
 const scenarios = [
+  ['cuopu-sisters','#place=cuopu-sisters','close-cuopu','core-cuopu-lake'],
+  ['zhuka-village','#place=zhuka-village','close-zhuka-village','core-zhuka-village'],
+  ['qamdo-town','#place=qamdo-town','close-qamdo-town','core-qamdo-town'],
   ['genie-south','#group=genie-south','close-genie-south'],
   ['zoige','#group=zoige','close-zoige-group'],
   ['siguniang','#group=siguniang','close-siguniang'],
@@ -84,7 +87,7 @@ async function main(){
             assert.equal(await page.locator('#ha-closeup-credit').getAttribute('hidden'),null);
           }
           if(name==='zoige') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
-          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core'].includes(name);
+          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town'].includes(name);
           if(inspect) await checkCoverage(scene,name);
           if(station){
             const credit=page.locator('#ha-secondary-credit');
@@ -96,7 +99,7 @@ async function main(){
           }
           const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
           await shot('');
-          if(name==='siguniang'||name==='genie-south'){
+          if(['siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town'].includes(name)){
             const canvas=scene.locator(':scope > canvas');
             const {x,y,width,height}=await canvas.boundingBox();
             const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);

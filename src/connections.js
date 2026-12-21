@@ -176,8 +176,33 @@ const placeConnections = {
   'seda-town':[['seda','转向东南的喇荣沟，看僧舍怎样从沟底排到山坡']],
   seda:[['seda-town','向西北看色达县城，比较谷底街区与坡上僧舍']],
   'jianziwan-pass':[['yajiang','向东看雅江县城，找江岸和山脚间的街道']],
-  'cuopu-temple':[['cuopu-lake','向西南看措普湖与岸边树林的分界']],
-  'cuopu-lake':[['cuopu-temple','越过东北岸的树林，找山脚下的措普寺']],
+  'cuopu-temple':[
+    ['cuopu-lake','向西南看措普湖与岸边树林的分界'],
+    ['cuopu-sisters','从寺院前的空地往南看，找林间的姊妹湖']
+  ],
+  'cuopu-lake':[
+    ['cuopu-sisters','移到北岸，找树林里的两片小湖'],
+    ['cuopu-temple','越过东北岸的树林，找山脚下的措普寺']
+  ],
+  'cuopu-sisters':[
+    ['cuopu-temple','向东北找措普寺，看树林在哪里让出空地'],
+    ['cuopu-lake','向南看措普湖，比较大湖与小湖的岸线']
+  ],
+  salt:[['zhuka-village','沿澜沧江上溯到竹卡村，找跨江的桥']],
+  'zhuka-village':[
+    ['qamdo-town','上溯到昌都，找扎曲与昂曲的汇流处'],
+    ['salt','顺江到芒康盐井，看晒盐台怎样架在坡上']
+  ],
+  'sanjiang-angsai':[['qamdo-town','沿扎曲往下游，到昌都看两河交汇']],
+  'qamdo-town':[
+    ['sanjiang-angsai','沿扎曲上溯到昂赛，比较上游峡谷与城中的河谷'],
+    ['zhuka-village','沿澜沧江到竹卡村，找江岸边的村落']
+  ],
+  'yangtze-first-bend':[['tiger','顺金沙江到虎跳峡，看江面怎样收进陡坡之间']],
+  kawagebo:[['mingyong','沿卡瓦格博东坡向下，找明永冰川的冰舌']],
+  bing:[['ugong','顺怒江到贡山县城，找河岸与山脚之间的街区']],
+  ugong:[['naba','沿江向南到普拉底，看房屋聚在河谷的哪一侧']],
+  naba:[['fugong','向下游看福贡县城，比较街区沿江延伸的长度']],
   chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸']],
   yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地']],
   // Follow the same valley and its opening to the grassland in the Genyen group.
@@ -309,6 +334,14 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  'lancang-confluence':{
+    1:['sanjiang-angsai','到昂赛看扎曲的河弯','沿着河道看，河弯内侧的平地怎样从一岸换到了另一岸？'],
+    2:['qamdo-town','在昌都找两河交汇处','沿两条河之间的街区往南看，在街区收窄的尽头，找两条河合成一条的地方。']
+  },
+  'cuopu-sisters':{
+    1:['cuopu-lake','沿措普湖东岸找北边的树林','南岸外是开阔的草坝，东岸的林带一路延伸到湖的北端。'],
+    2:['cuopu-sisters','在林间找姊妹湖','先找靠近大湖的那片水面，再向东北越过树林，找小得多的另一片。']
+  },
   'siguniang-ridge':{
     1:['maobiliang','到猫鼻梁看幺妹峰的方向','虚线指向照片中最左边的峰尖。沿线望过去，观景台和主峰之间还隔着山脊。'],
     2:['siguniang-changping','沿长坪沟看幺妹峰西壁','从木骡子草甸平坦的谷底向东看，找山坡突然变陡的地方。']

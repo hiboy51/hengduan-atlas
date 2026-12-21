@@ -42,6 +42,8 @@ const landmarkExternalPhotos={
   "tongtian-bridge":[{"role":"place","title":"国道 G215 曲麻莱通天河大桥航拍","source":"汽车之家 · 原帖实拍","url":"https://club2.autoimg.cn/album/g26/M09/A6/7F/userphotos/2022/08/13/22/500_ChxkjmL3sb-AAnUwAHKY1BIdUR0499.jpg"}],
   "waze":[{"role":"place","title":"瓦泽村路口的木雅白塔与街景","source":"长空雁叫 · 携程游记","url":"https://dimg04.c-ctrip.com/images/01073120008t8x9b7E5E1_W_600_0_Q90.jpg?proc=autoorient"}],
   "bamei":[{"role":"place","title":"八美中路街景与龙灯路指路牌（2019 年）","source":"阳谷悠笛 · 汽车之家","url":"https://club2.autoimg.cn/album/g27/M02/94/32/userphotos/2019/10/09/20/970_ChcCQF2d1UuASJs1AAkFj3LDkUc957.jpg"}],
+  "qamdo-town":[{"role":"place","title":"向北看枯水期的昌都，两河在城下交汇（1922 年出版，图版 V）","source":"Eric Teichman 著 · 康奈尔大学图书馆藏本","url":"https://archive.org/details/cu31924089999209/page/n58/mode/1up"}],
+  "cuopu-sisters":[{"role":"place","title":"从措普湖北面俯看，前景树林间露出几片小水面（图 602448）","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/602448"}],
   "cuopu-lake":[{"role":"place","title":"俯看措普湖与林间小湖（2021 年 10 月 24 日）","source":"胥冰洁 · 新华社","url":"https://www.news.cn/photo/2021-10/29/c_1128009865_2.htm"}],
   "honghaizi":[{"role":"place","title":"红海子岸边的草地、弯道和远处的雪山","source":"轩视界 · 四川画报社","url":"https://sj.scpo.cn/detail/479162"}],
   "lenggacuo":[{"role":"place","title":"冷嘎措湖面的贡嘎雪峰倒影（与观景点同图）","source":"田相和 · 四川在线","url":"https://imgcdn.scol.com.cn/media/2026/05/21/105344742968.jpg"}],

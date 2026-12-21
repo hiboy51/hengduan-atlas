@@ -520,6 +520,18 @@
       "original": "9f21a794d2cf67ebf8c14625579e6a97419d9deb4b1cde985e256bc7eba556a1",
       "sha256": "d5d385c21a2f45ed3d196adab4ab6630986b8744a5a068c5d6c5be16614b2486"
     },
+    "close-qamdo-town": {
+      "bounds": [
+        96.992109184591,
+        30.979147103445523,
+        97.37011303763123,
+        31.302519563221143
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "b2d01053e63a7317fa56323fd67f50a65934ac247a350dc6c95ed68c5506a077",
+      "sha256": "588381ad40292fe5509f4b30b5e8d8badd26675f11c13cb669d06a6955c17b59"
+    },
     "close-riwa": {
       "bounds": [
         100.16393285179008,
@@ -735,6 +747,18 @@
       "h": 466,
       "original": "d45f8137906700cbca31f3daa0085fb080c228508ab9b5639b12c4f40afed849",
       "sha256": "257eef7b8bad4de671c386eea67030a221670d6ddcf7df9914204e0de554b12a"
+    },
+    "close-zhuka-village": {
+      "bounds": [
+        98.16516715730992,
+        29.456647103445523,
+        98.53705506491231,
+        29.780019563221142
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "27ce925abd8d2cda3f9f8afe684201b4ff613f1b53a38cfe3adb7f520a897a07",
+      "sha256": "0702ec8dde5417531e0fee886dc1a3ee4ecb7a58b9faa8377cc80e3c36f1a61c"
     }
   }
 }

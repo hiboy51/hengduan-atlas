@@ -84,8 +84,9 @@ def sample_grids():
         return math.floor(value / 10 + 0.5) * 10
 
     elevations = {}
+    extra = literal("content/extra-landmarks.js")
     for key, point in sorted(points.items()):
-        own = "core-" + key
+        own = "core-" + extra.get(key, {}).get("sharedCore", key)
         candidates = sorted((name for name, grid in grids.items() if inside(point, grid)),
                             key=lambda name: sampling_order(name, own))
         for candidate in candidates:

@@ -115,7 +115,7 @@ const runtime = runInNewContext([
   }
   ({places,geographicPlaces,landmarkGroups,landmarkGeography,viewpointRelations,
     demSource,satelliteData,catalogAdditions,closeupForPlace,areaForPlace,detailElevation,locatorPoint,
-    groupMemberPoint,groupSelection,routeForMember,placeLocalArea,placeCamera,lakePose,passViewFor,
+    groupMemberPoint,groupSelection,routeForMember,placeLocalArea,placeCoreKey,placeCamera,lakePose,passViewFor,
     sampledLandmarkElevations,listedElevation,gridElevation})`
 ].join('\n'), {
   ...assets('data/terrain/', 'height'),
@@ -172,8 +172,9 @@ function usable(layer) {
 function nearRoute(id, point) {
   const expectedArea = runtime.closeupForPlace[id] || runtime.areaForPlace[id];
   const area = runtime.placeLocalArea(id);
-  const core = coverage('core-'+id,point);
-  const eligibleCore = runtime.detailElevation['core-'+id]?.parent === area && usable(core);
+  const coreId = runtime.placeCoreKey(id);
+  const core = coverage(coreId,point);
+  const eligibleCore = runtime.detailElevation[coreId]?.parent === area && usable(core);
   const base = coverage(area,point);
   const preferred = runtime.placeCamera(id)[2];
   const zoom = area === 'regional' ? Math.min(preferred,7.5) :

@@ -25,7 +25,7 @@ function readCatalogue(){
     const covered=bounds&&point[0]>=bounds[0]&&point[1]>=bounds[1]&&point[0]<=bounds[2]&&point[1]<=bounds[3]&&satelliteData[candidate];
     const siteArea=covered?candidate:'regional';
     const area=scenic&&viewpointRelations[place]?.area||siteArea;
-    const core='core-'+(place||id);
+    const core='core-'+(catalogAdditions[place]?.sharedCore||place||id);
     return {id,group,groupArea:group?landmarkGroups[group].area:null,memberArea:member?.area,place,route,point,area,core:!scenic&&!saddle&&(member?.detailCore||demSource[core]?.parent===area)?core:null,
       siteArea,siteCore:demSource[core]?.parent===siteArea?core:null,
       kind:member?.kind||places[place][1],mode:scenic?'direction':saddle?'saddle':'point'};
