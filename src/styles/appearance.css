@@ -1,0 +1,189 @@
+/* The same controls, content and camera are shared by the two editions. */
+#hengduan-atlas[data-theme=light] .night-art,
+#hengduan-atlas[data-theme=dark] .day-art{display:none}
+#hengduan-atlas.folio[data-theme=dark]{
+  --paper:#0c1d34;--ground:#091629;--ink:#f3f2e8;--muted:#b2c7dc;
+  --surface:#132b46;--wash:#172f4c;--active-wash:#1b3958;--rule:#395573;
+  --rust:#f1c37e;--seal:var(--rust);--water:#a6e3f1;--jade:#cee1ea;
+  --night:#091629;--on-night:#eef5f8;--instrument:#091629ed;--brass:#ffdb9f;
+  --atlas-night:var(--night);--atlas-night-raised:var(--surface);--atlas-night-line:var(--rule);
+  --map-control:var(--night);--map-ink:var(--ground);--map-line:var(--rule);
+}
+#hengduan-atlas.folio[data-theme=dark] .head{
+  background:var(--ground);box-shadow:inset 0 -1px var(--rule)
+}
+#hengduan-atlas.folio[data-theme=dark] .mast span{color:var(--brass)}
+#hengduan-atlas.folio[data-theme=dark] .mast-contours{color:var(--water);opacity:.16}
+#hengduan-atlas #ha-appearance-toggle{
+  display:grid;place-items:center;flex:none;border:0;padding:0;
+  width:44px;height:44px;color:var(--rust);background:none;border-radius:50%;
+}
+#hengduan-atlas #ha-appearance-toggle:hover{background:var(--wash)}
+#hengduan-atlas .mast #ha-sound-toggle{width:44px;height:44px}
+#hengduan-atlas .mast #ha-sound-toggle+#ha-appearance-toggle{margin-left:-10px}
+#hengduan-atlas #ha-appearance{
+  width:min(350px,94vw);max-height:90dvh;overflow:auto;
+  padding:8px 18px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);
+  box-shadow:0 14px 52px #06122147;border-radius:4px;
+}
+#ha-appearance::backdrop{background:#06152866}
+#ha-appearance form,#ha-appearance button{display:flex;align-items:center}
+#ha-appearance form{justify-content:space-between;margin-bottom:4px;gap:10px}
+#hengduan-atlas #ha-appearance h2{font:800 min(1.4rem,28px)/1.4 var(--serif);letter-spacing:.05em}
+#hengduan-atlas #ha-appearance button{
+  color:inherit;background:none;border:none;border-radius:0;min-height:48px;
+  padding:6px 0;font-size:min(1rem,20px);cursor:pointer;
+}
+#hengduan-atlas #ha-appearance form button{color:var(--rust);font-size:min(.88rem,18px);min-width:44px;justify-content:end}
+#hengduan-atlas #ha-appearance button[data-appearance]{
+  width:100%;gap:10px;min-height:60px;justify-content:start;
+  font-weight:650;padding-inline:6px;border-top:1px solid var(--rule)
+}
+#ha-appearance small{font-size:min(.85rem,16px);color:var(--muted);font-weight:450}
+#ha-appearance i{
+  flex:0 0 30px;height:30px;box-shadow:inset 0 0 0 1px #76848b88;
+  border-radius:50%;background:linear-gradient(120deg,#f9f5e9 50%,#132b46 50%);
+}
+#ha-appearance [data-appearance=light] i{
+  background:radial-gradient(circle at 67% 32%,#ac3324 13%,transparent 15%),linear-gradient(150deg,#f9f5e9 57%,#699283 58% 69%,#1b4b46 70%)
+}
+#ha-appearance [data-appearance=dark] i{
+  background:radial-gradient(circle at 64% 28%,#132b46 13%,transparent 15%),radial-gradient(circle at 57% 33%,#ffdb9f 16%,transparent 17%),linear-gradient(150deg,#132b46 57%,#77cee2 58% 69%,#24547b 70%)
+}
+#hengduan-atlas #ha-appearance button[aria-pressed=true]{color:var(--rust)}
+#ha-appearance button[aria-pressed=true]::after{
+  content:"";width:13px;height:7px;transform:rotate(-45deg) translateY(-2px);
+  border:solid currentColor;border-width:0 0 2px 2px;margin-left:auto;
+}
+#hengduan-atlas #ha-appearance button[data-appearance]:hover{background:var(--wash)}
+#hengduan-atlas #ha-appearance button:focus-visible{outline:2px solid var(--rust);outline-offset:-2px}
+@media(max-width:1130px){#hengduan-atlas.folio .mast span{display:none}}
+@media(max-width:760px),(pointer:coarse) and (max-height:530px){
+  #hengduan-atlas.folio .head .mast{gap:5px}
+  #hengduan-atlas.folio .mast .mark{width:30px;height:30px}
+  #hengduan-atlas.folio .head .mast #ha-appearance-toggle{margin-left:-5px}
+}
+@media(max-width:370px){
+  #hengduan-atlas.folio .head{gap:0;padding-inline:5px}
+  #hengduan-atlas.folio .head .mast{font-size:16px;letter-spacing:0;gap:3px}
+  #hengduan-atlas.folio .head .mast .mark{width:24px;height:24px}
+  #hengduan-atlas.folio .head .mast #ha-appearance-toggle{margin-left:-3px}
+  #hengduan-atlas.folio .head .modes{gap:0}
+  #hengduan-atlas.folio .head .modes button[data-mode]{padding-inline:3px}
+  #hengduan-atlas.folio .head .modes .search-mark{width:14px}
+}
+/* Vertical chapter title where the opening question has room alongside it. */
+@media(min-width:761px) and (min-height:531px){
+  #hengduan-atlas.folio[data-theme=light][data-chapter=overview] .reading-header{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+  }
+  #hengduan-atlas.folio[data-theme=light][data-chapter=overview] .reading-header > *{grid-column:1/-1}
+  @container opener (min-width:22rem){
+    #hengduan-atlas[data-theme=light][data-chapter=overview] .reading-titles{display:contents}
+    #hengduan-atlas.folio[data-theme=light][data-chapter=overview] #ha-reading-panel .reading-titles h1{
+      grid-area:1 / 2 / 3 / 3;align-self:center;writing-mode:vertical-rl;
+      font:900 clamp(36px,10.4cqw,48px)/1.35 var(--serif);letter-spacing:.06em;
+      inline-size:5.42em;margin:18px 0 12px 15px;padding-left:10px;
+      border-left:1px solid var(--rule);text-wrap:wrap;position:relative;
+    }
+    #hengduan-atlas[data-theme=light][data-chapter=overview] #ha-title::after{
+      content:"";display:block;width:1em;height:.45em;position:absolute;bottom:.35em;left:.38em;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 18'%3E%3Cpath d='M0 3Q5 0 10 3T20 3T30 3T42 3M0 9Q5 6 10 9T20 9T30 9T42 9M0 15Q5 12 10 15T20 15T30 15T42 15' fill='none' stroke='%23ac3324' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+    }
+    #hengduan-atlas.folio[data-theme=light][data-chapter=overview] #ha-reading-panel #ha-tag{
+      grid-area:1/1;align-self:end;margin:18px 0 0;font:700 15px/1.5 var(--serif);
+    }
+    #hengduan-atlas.folio[data-theme=light][data-chapter=overview] #ha-reading-panel .reading-header .description{
+      grid-area:2/1;align-self:start;text-wrap:balance;font-size:clamp(16px,4.4cqw,19px);line-height:1.78;
+    }
+  }
+}
+#hengduan-atlas.folio[data-theme=light] .atlas .mobile-map-switch button[aria-pressed=true]{
+  color:var(--paper);background:var(--rust)
+}
+#hengduan-atlas.folio[data-theme=light] .mobile-map-switch button[aria-pressed=true]:after{display:none}
+#hengduan-atlas.folio[data-theme=dark] .panel .plate>button,
+#hengduan-atlas.folio[data-theme=dark] #atlas-explore.explore-browsing .explore-types button[aria-pressed=true]{
+  clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px));box-shadow:none
+}
+#hengduan-atlas.folio[data-theme=dark] #atlas-explore .explore-summary{color:var(--water)}
+#hengduan-atlas.folio[data-theme=dark] #atlas-explore .explore-results button[aria-current=true]{background:var(--active-wash)}
+#hengduan-atlas.folio[data-theme=dark] .atlas .scene[data-model=true]::after{
+  background:linear-gradient(#09162950,transparent 20% 84%,#07132850)
+}
+#hengduan-atlas[data-theme=dark] #ha-scene[data-scale-view]{background:#112941}
+#hengduan-atlas[data-theme=dark] #ha-scene[data-scale-view]:not([data-scale-view=regional]){background:#285073}
+#hengduan-atlas[data-theme=dark] .national-labels>span{
+  color:#f3f2e8;-webkit-text-stroke:2px #091629;text-shadow:0 1px 3px #061527,0 0 5px #071427
+}
+#hengduan-atlas[data-theme=dark] .national-labels .ocean{color:var(--water)}
+#hengduan-atlas[data-theme=dark] #ha-scene .range-labels button.range-marker{
+  color:#fff4d7;background:#12243b;box-shadow:0 0 0 1px #e6b46a,0 2px 5px #05102099
+}
+#hengduan-atlas[data-theme=dark] #ha-scene .range-labels button.overview-river{
+  color:#c9fbff;background:#092239;box-shadow:0 0 0 1px #61c4dd,0 2px 5px #05102099
+}
+#hengduan-atlas[data-theme=dark] #ha-scene .range-labels a.geography-index-map-label{background:var(--instrument)}
+@media(hover:hover){
+  #hengduan-atlas[data-theme=dark] #ha-scene .range-labels :is(button,a):hover{
+    color:var(--brass);background:var(--surface);box-shadow:0 0 0 2px var(--brass)
+  }
+}
+#hengduan-atlas[data-theme=dark] #ha-scene .range-labels :is(button,a):is(:active,[aria-pressed=true]){
+  color:var(--night);background:var(--brass);box-shadow:0 0 0 1px var(--night)
+}
+#hengduan-atlas[data-theme=dark] .atlas .scene .group-marker{
+  color:var(--ink);background:var(--night);border-color:var(--brass)
+}
+#hengduan-atlas[data-theme=dark] .atlas .scene .group-marker[aria-pressed=true]{
+  color:var(--night);background:var(--brass)
+}
+#hengduan-atlas[data-theme=dark] .atlas .scene .map-facts{background:var(--instrument)}
+#hengduan-atlas.folio #ha-column-view{
+  --col-ink:var(--ink);--col-paper:var(--paper);--col-muted:var(--muted);
+  --col-accent:var(--rust);--col-line:var(--rule);color:var(--ink);background:var(--paper)
+}
+/* Photographs retain their native colour. Only the plates and their credits change. */
+#hengduan-atlas[data-theme=dark] .panel .reading-cover figcaption,
+#hengduan-atlas[data-theme=dark] .panel .group-reading-return,
+#hengduan-atlas[data-theme=dark] .panel .group-itinerary a{
+  background:var(--surface);border-color:var(--rule);color:var(--ink)
+}
+#hengduan-atlas[data-theme=dark] .panel :is(.photo figcaption,.group-candidate,.extent-notes),
+#hengduan-atlas[data-theme=dark] #ha-column-view .map-observation p{color:var(--muted)}
+#hengduan-atlas[data-theme=dark] .atlas .panel .featured-landmark p:last-of-type,
+#hengduan-atlas[data-theme=dark] .panel .group-references summary{color:var(--ink)}
+#hengduan-atlas[data-theme=dark] .atlas .panel .featured-landmark .tag{color:var(--rust)}
+#hengduan-atlas[data-theme=dark] .panel :is(.reading-cover,.article-references,.photo,.group-candidate) a,
+#hengduan-atlas[data-theme=dark] .panel .extent-source,
+#hengduan-atlas[data-theme=dark] .attribution-sources a,
+#hengduan-atlas[data-theme=dark] #ha-column-view :is(.photo-credit a,.photo figcaption a,.column-reading-nav a,.column-outline a,.column-entry-arrow,.ice-area a),
+#hengduan-atlas[data-theme=dark] #ha-column-source a,
+#hengduan-atlas[data-theme=dark] #ha-column-return{color:var(--water)}
+#hengduan-atlas[data-theme=dark] .atlas .panel .primary{
+  background:var(--rust);color:var(--night);border-color:transparent
+}
+#hengduan-atlas[data-theme=dark] .atlas .panel .primary:hover{background:var(--brass)}
+#hengduan-atlas[data-theme=dark] .atlas .continue-trip button:hover,
+#hengduan-atlas[data-theme=dark] #ha-column-view .column-outline a:is(:hover,[aria-current]),
+#hengduan-atlas[data-theme=dark] #ha-column-view .column-directory-list .column-entry:hover{
+  background:var(--wash);border-color:var(--rule)
+}
+#hengduan-atlas[data-theme=dark] #ha-column-view .column-nav{background:var(--surface)}
+#hengduan-atlas.folio #ha-column-view .column-nav [data-column]:is([aria-current=true],:hover){color:var(--rust)}
+#hengduan-atlas[data-theme=dark] .section-profile{background:var(--instrument);border-color:var(--rule)}
+#hengduan-atlas[data-theme=dark] .section-tools button:not([aria-pressed=true]){background:var(--surface);border-color:var(--rule)}
+#hengduan-atlas[data-theme=dark] .section-plot polygon{fill:#315977}
+#hengduan-atlas.folio[data-theme=dark] .scene .viewpoint-marker[data-kind="站位"] b{
+  color:var(--night);background:var(--water)
+}
+#hengduan-atlas[data-theme=dark] .panel :is(.viewpoint-reading,.saddle-reading){
+  background:var(--surface);border-color:var(--brass);color:var(--ink)
+}
+#hengduan-atlas[data-theme=dark] .panel :is(.viewpoint-reading,.saddle-links) a{color:var(--water)}
+#hengduan-atlas[data-theme=dark] .saddle-legend span::before{border-color:var(--saddle-ridge)}
+#hengduan-atlas[data-theme=dark] .saddle-legend .saddle-key-cross::before{border-color:var(--saddle-cross)}
+#hengduan-atlas[data-theme=dark] .saddle-profile-trace{stroke:var(--saddle-ridge)}
+#hengduan-atlas[data-theme=dark] .saddle-profile-cross{stroke:var(--saddle-cross)}
+#hengduan-atlas[data-theme=dark] .saddle-profile circle{fill:var(--saddle-ridge)}
+#hengduan-atlas[data-theme=dark] .saddle-profile circle.saddle-profile-pass{fill:var(--saddle-cross)}

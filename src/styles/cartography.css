@@ -9,6 +9,33 @@
   -webkit-text-stroke:1.5px #152f32;paint-order:stroke fill;
 }
 
+/* Keep the overview key compact so the upstream river remains visible.
+   Narrow split views retain the original placement by the camera controls. */
+@media(min-width:1001px) and (min-height:531px){
+  #hengduan-atlas.folio[data-chapter=overview] .scene[data-model=true] .map-brand{
+    background:var(--instrument);border-radius:4px;padding:7px 11px;
+  }
+  #hengduan-atlas.folio[data-chapter=overview] .map-brand #ha-map-kind{
+    padding:0;margin:0 0 2px;background:none;color:var(--brass)
+  }
+  #hengduan-atlas.folio[data-chapter=overview] .scene[data-model=true] #ha-grid{
+    font:500 11px/1.5 system-ui;font-variant-numeric:tabular-nums
+  }
+  #hengduan-atlas.folio .scene[data-model=true] .range-key{
+    padding:9px 12px;background:var(--instrument);border-radius:4px;font-weight:500
+  }
+  #hengduan-atlas.folio[data-chapter=overview] .scene[data-model=true] #ha-grid,
+  #hengduan-atlas.folio .scene[data-model=true] .range-key span{
+    color:var(--on-night);text-shadow:none;-webkit-text-stroke:0
+  }
+  #hengduan-atlas.folio .scene[data-model=true] .section-launch{
+    border:1px solid #23453a8c;border-radius:4px;background:var(--paper);color:var(--ink);font-weight:650;
+  }
+  #hengduan-atlas.folio .scene[data-model=true] .section-launch:is(:hover,[aria-expanded=true]){
+    background:var(--rust);color:var(--paper)
+  }
+}
+
 /* Regional names orient the reader from a distance. */
 #hengduan-atlas.folio .scene[data-model=true] .atlas-labels span{
   letter-spacing:.24em;

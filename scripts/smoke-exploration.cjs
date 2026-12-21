@@ -62,6 +62,16 @@ async function check(browser,width){
     assert.equal(await resume.textContent(),'返回「WHH」搜索结果');
     await resume.click();
     assert.equal(await input.inputValue(),'WHH');
+    if(mobile){
+      const enlarged=await page.addStyleTag({content:'html{font-size:200%!important}'});
+      const current=dialog.locator(lake+'[aria-current=true]');
+      assert.ok(await current.evaluate(row=>{
+        const title=row.querySelector('strong').getBoundingClientRect();
+        const note=row.querySelector('small').getBoundingClientRect();
+        return note.top>=title.bottom-1&&row.scrollWidth<=row.clientWidth+1;
+      }),'The last viewed label must not squeeze the name and caption into adjacent columns');
+      await enlarged.evaluate(style=>style.remove());
+    }
     await dialog.locator('[data-dismiss]').click();
     await dialog.waitFor({state:'hidden'});
     await click('#ha-place-facts .trip-article');

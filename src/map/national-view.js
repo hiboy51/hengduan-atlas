@@ -83,10 +83,18 @@ const nationalView=(()=>{
     ctx.fillStyle='#f4f0de';
     ctx.fillRect(0,0,w,h);
     ctx.drawImage(layer.image,x,y,width,height);
+    const night=nightTerrain();
+    if(night){
+      ctx.save();
+      ctx.globalCompositeOperation='multiply';
+      ctx.fillStyle='#2a5584';
+      ctx.fillRect(0,0,w,h);
+      ctx.restore();
+    }
     ctx.beginPath();
     for(const [lon,lat] of edgeTowns)ctx.lineTo(x+(lon-60)*width/88,y+(60-lat)*height/60);
     ctx.closePath();
-    ctx.fillStyle='rgba(208,76,26,.48)';
+    ctx.fillStyle=night?'rgba(245,164,72,.74)':'rgba(208,76,26,.48)';
     ctx.fill();
     ctx.strokeStyle='#ffe597';
     ctx.lineWidth=1.5*w/canvas.clientWidth;

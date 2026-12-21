@@ -1,4 +1,7 @@
 /* Atlas cover */
+#hengduan-atlas{--cover:#122f2d}
+#hengduan-atlas[data-theme=dark]{--cover:#091629}
+#hengduan-atlas[data-theme=dark] .atlas-frontispiece img{filter:contrast(1.28) hue-rotate(50deg)}
 html,body{margin:0}
 #hengduan-atlas[data-atlas-loading]{max-height:100dvh;overflow:hidden}
 #hengduan-atlas .atlas-startup{display:none}
@@ -6,7 +9,7 @@ html,body{margin:0}
 #hengduan-atlas[data-atlas-loading] .atlas-startup{
   position:fixed;inset:0;z-index:100;display:grid;align-content:center;overflow:hidden;
   --edge:clamp(20px,8vw,180px);--brass:#f2ca85;
-  background:#122f2d;color:#fff9e8;font:clamp(14px,.875rem,18px)/1.6 system-ui,sans-serif;
+  background:var(--cover);color:#fff9e8;font:clamp(14px,.875rem,18px)/1.6 system-ui,sans-serif;
 }
 .atlas-frontispiece{
   position:absolute;top:50%;right:0;transform:translateY(-50%);
@@ -22,7 +25,7 @@ html,body{margin:0}
 }
 .atlas-frontispiece:after{
   content:"";position:absolute;inset:-1px;
-  background:linear-gradient(#122f2d 1%,transparent 34% 66%,#122f2d 99%);
+  background:linear-gradient(var(--cover) 1%,transparent 34% 66%,var(--cover) 99%);
 }
 .atlas-title{position:relative;margin-left:var(--edge);font:800 min(7.3vw,17vh,132px)/1.25 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.12em}
 .atlas-title span{

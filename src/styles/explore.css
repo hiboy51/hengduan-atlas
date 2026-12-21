@@ -8,10 +8,10 @@
 #atlas-explore :is(header,form,.explore-summary){display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
 #atlas-explore header{padding:12px 0}
 #hengduan-atlas #atlas-explore h2{font:700 1.85rem/1.3 "Songti SC",serif;color:#233e33;margin:0}
-#hengduan-atlas #atlas-explore button{border:0;border-radius:0;background:transparent;color:#944326;min-height:44px;padding:4px;font:inherit}
+#hengduan-atlas #atlas-explore button{border:0;border-radius:0;background:transparent;color:var(--rust);min-height:44px;padding:4px;font:inherit}
 #atlas-explore form{border:1px solid #849384;background:#fffef7;padding-inline:10px}
 #atlas-explore form:focus-within{outline:2px solid #ab5033}
-#hengduan-atlas #atlas-explore input{border:none;outline:0;padding:0;min-height:46px;min-width:0;flex:1;font:inherit;color:#21382d;background:transparent}
+#hengduan-atlas #atlas-explore input{border:none;outline:0;padding:0;min-height:46px;min-width:0;flex:1;font:inherit;color:var(--ink);background:transparent}
 #atlas-explore .explore-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 0 max(20px,env(safe-area-inset-bottom))}
 #atlas-explore .explore-types{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 #hengduan-atlas #atlas-explore:not(.explore-browsing) .explore-types button{position:relative;isolation:isolate;overflow:hidden;min-height:95px;aspect-ratio:1.45;width:100%;display:flex;align-items:end;padding:10px;color:white;font:700 1.25rem/1.3 "Songti SC",serif;background:#254336}
@@ -21,13 +21,13 @@
 #atlas-explore.explore-browsing .explore-types{display:flex;flex-wrap:wrap;gap:3px;justify-content:space-between}
 #hengduan-atlas #atlas-explore.explore-browsing .explore-types button{color:#294437;font-size:.875rem;border-bottom:1px solid #bbc2b4}
 #hengduan-atlas #atlas-explore.explore-browsing button[aria-pressed=true]{background:#284637;color:white}
-#atlas-explore .explore-summary{font-size:.875rem;border-bottom:1px solid #758777;margin-block:8px}
-#hengduan-atlas #atlas-explore .explore-results button{display:grid;text-align:left;align-items:center;grid-template-columns:1fr auto;width:100%;padding:12px 2px;border-bottom:1px solid #bec7b9;color:#203b2f}
-#atlas-explore .explore-results button:after{content:'↗';grid-area:1/2/3/3;color:#994328}
+#atlas-explore .explore-summary{font-size:.875rem;border-bottom:1px solid var(--rule);margin-block:6px 0}
+#hengduan-atlas #atlas-explore .explore-results button{display:grid;text-align:left;align-items:center;grid-template-columns:1fr auto;width:100%;padding:12px 2px;border-bottom:1px solid #bec7b9;color:var(--ink)}
+#atlas-explore .explore-results button:after{content:'↗';grid-area:1/2/3/3;color:var(--rust)}
 #atlas-explore .explore-results strong{font:700 1.18rem/1.45 "Songti SC",serif}
-#atlas-explore .explore-results small{color:#58685e}
+#atlas-explore .explore-results small{color:var(--muted)}
 #atlas-explore .explore-results button:hover strong{color:#a34528}
-#atlas-explore details{font-size:.75rem;color:#53675a}
+#atlas-explore details{font-size:.75rem;color:var(--muted)}
 #atlas-explore details a{color:inherit}
 #atlas-explore summary{cursor:pointer}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
@@ -38,28 +38,35 @@
 }
 
 #hengduan-atlas .head .modes button[data-mode=places]{display:inline-flex;align-items:center;justify-content:center}
-#hengduan-atlas #atlas-explore .explore-results button[aria-current=true]{background:#e4eadf;box-shadow:inset 3px 0 #365b49;padding-inline:12px}
 #atlas-explore .explore-results button[aria-current=true]:after{content:'上次查看';font-size:.8rem}
 #atlas-explore .explore-results button{overflow-wrap:anywhere}
 
 /* A quiet end to a reading column, outside the map's gesture area. */
 #hengduan-atlas .exploration-exit:not([hidden]){
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:0 16px;border-top:1px solid #9fae9f;margin-top:18px;padding:8px 0 14px;
+  gap:0 16px;border-top:1px solid var(--rule);margin-top:18px;padding:8px 0 14px;
   grid-column:1/-1;min-width:0;
 }
 #hengduan-atlas .exploration-exit button:not([hidden]){
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  color:#234e3d;background:transparent;border:none;padding:9px 0;min-height:46px;
+  color:var(--ink);background:transparent;border:none;padding:9px 0;min-height:46px;
   text-align:left;font:600 1rem/1.55 "Songti SC",serif;overflow-wrap:anywhere;
 }
 #hengduan-atlas .exploration-exit button::after{content:'→';font-family:system-ui}
 #hengduan-atlas .exploration-exit [data-explore-exit=fresh]::after{content:'↗'}
-#hengduan-atlas .exploration-exit button:not([hidden])+button:not([hidden]){color:#93472d}
+#hengduan-atlas .exploration-exit button:not([hidden])+button:not([hidden]){color:var(--rust)}
 #hengduan-atlas .exploration-exit button:hover{text-decoration:underline;text-underline-offset:4px}
-#hengduan-atlas .exploration-exit button:focus-visible{outline:2px solid #93472d;outline-offset:2px}
-#atlas-explore .explore-trails{display:flex;flex-wrap:wrap;align-items:center;column-gap:.9rem;margin:0 0 .75rem;padding:0 0 .5rem;border-bottom:1px solid #c7c5af}
-#atlas-explore .explore-trails::before{content:"主题";font:700 .875rem/1.5 serif;letter-spacing:.1em;color:#9c4023}
-#hengduan-atlas #atlas-explore .explore-trails button{min-height:40px;padding:.25rem 0;color:#27473f;font-size:.9rem;text-decoration:underline;text-decoration-color:#879d8c;text-underline-offset:.32em}
-#hengduan-atlas #atlas-explore .explore-trails button:is(:hover,:focus-visible){color:#9c4023}
+#hengduan-atlas .exploration-exit button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+#atlas-explore .explore-trails{display:flex;flex-wrap:wrap;align-items:center;column-gap:1rem;margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid var(--rule)}
+#atlas-explore .explore-trails::before{content:"主题";font:700 .875rem/1.5 serif;letter-spacing:.1em;color:var(--rust)}
+#hengduan-atlas #atlas-explore .explore-trails button{min-height:42px;padding:.25rem 0;color:var(--ink);font-size:.9rem;text-underline-offset:.32em}
+#hengduan-atlas #atlas-explore .explore-trails button:is(:hover,:focus-visible){color:var(--rust);text-decoration:underline}
+@container explore-list (min-width:17rem){
+  #atlas-explore .explore-trails{display:grid;grid-template-columns:2.25rem repeat(12,1fr);gap:0;text-align:center}
+  #atlas-explore .explore-trails::before{
+    grid-row:1/3;writing-mode:vertical-rl;letter-spacing:.25em;border-right:1px solid var(--rule);padding-right:6px
+  }
+  #atlas-explore .explore-trails button{grid-column:span 3;white-space:nowrap}
+  #atlas-explore .explore-trails button:nth-child(-n+3){grid-column:span 4}
+}
 #atlas-explore.explore-browsing .explore-trails{display:none}

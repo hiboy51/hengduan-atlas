@@ -20,7 +20,7 @@ function nationalSurface(image,samples){
   const uniforms={plate:{value:texture},regionMask:{value:null},maskBounds:{value:null},
     surroundings:{value:texture},bounds:{value:areaBounds(getOverviewContext())},
     regional:{value:texture},nearProjection:{value:null},nearLift:{value:1},
-    visibility:{value:1},lift:{value:1},focus:{value:1}};
+    visibility:{value:1},lift:{value:1},focus:{value:1},night:{value:false}};
   const material=new T.RawShaderMaterial({
     uniforms,glslVersion:T.GLSL3,depthWrite:true,
     vertexShader:`
@@ -45,14 +45,17 @@ function nationalSurface(image,samples){
       uniform sampler2D plate,regionMask,regional,surroundings;
       uniform vec4 maskBounds,bounds;
       uniform float visibility,focus;
+      uniform bool night;
       out vec4 result;
       void main(){
         // The plate already follows the land and coast. Match its paper
         // exactly, including the area outside the finite texture.
         vec3 land=texture(plate,xy).rgb;
+        if(night)land*=vec3(.165,.333,.518);
         vec2 maskUV=(ground-maskBounds.xy)/(maskBounds.zw-maskBounds.xy);
         float wash=texture(regionMask,maskUV).r;
-        vec3 accent=land*vec3(1.29,.77,.49)+vec3(.16,.04,.01);
+        vec3 accent=night?land*vec3(1.8,1.1,.57)+vec3(.48,.22,.02)
+                         :land*vec3(1.29,.77,.49)+vec3(.16,.04,.01);
         vec3 zone=mix(land,accent,wash);
         zone=mix(zone,vec3(1.,.87,.52),.86*(1.-smoothstep(.03,.27,abs(wash-.52))));
         vec3 farColor=mix(land,zone,focus);
@@ -61,6 +64,7 @@ function nationalSurface(image,samples){
         // that plate, even outside the extent of the regional terrain.
         float outer=(1.-wash)*(1.-smoothstep(.0,.90,visibility));
         vec3 paper=vec3(.626,.666,.616)+.14*mix(vec3(.56,.65,.54),land,smoothstep(.0,.3,visibility));
+        if(night)paper=vec3(.067,.161,.255);
         farColor=mix(farColor,paper,outer);
 
         // Both captures share the same eye. Blend to the country on the
@@ -151,7 +155,8 @@ function nationalSurface(image,samples){
     const {renderer,camera:near}=view;
     const matrix=near.projectionMatrix.clone().multiply(near.matrixWorldInverse);
     const {width,height}=renderer.domElement;
-    if(locked()&&(!projection?.equals(matrix)||cached.image.width!==width||cached.image.height!==height)){
+    const night=nightTerrain();
+    if(locked()&&(uniforms.night.value!==night||!projection?.equals(matrix)||cached.image.width!==width||cached.image.height!==height)){
       const ready=mode==='intro'&&!cached;
       release();
       if(!ready)renderer.render(view.graph,near);
@@ -159,6 +164,7 @@ function nationalSurface(image,samples){
       surroundings=captureSurroundings(view,width,height);
       projection=matrix;
     }
+    uniforms.night.value=night;
     uniforms.regional.value=cached||texture;
     uniforms.surroundings.value=surroundings||texture;
     uniforms.nearProjection.value=matrix;

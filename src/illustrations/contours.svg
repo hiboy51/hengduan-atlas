@@ -1,0 +1,24 @@
+<svg class="mast-contours" viewBox="0 0 384 72" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+  <defs>
+    <path id="ha-contour" d="M-20 86C69 103 56 29 120 41S187 84 220 7 287 36 327 1 372-33 423-19"/>
+  </defs>
+  <use href="#ha-contour" x="-12" y="-36"/>
+  <use href="#ha-contour" x="-11" y="-30"/>
+  <use href="#ha-contour" x="-9" y="-24"/>
+  <use href="#ha-contour" x="-6" y="-18"/>
+  <use href="#ha-contour" x="-3" y="-12"/>
+  <use href="#ha-contour" x="-1" y="-6"/>
+  <use href="#ha-contour" stroke-width="1.6"/>
+  <use href="#ha-contour" x="2" y="6"/>
+  <use href="#ha-contour" x="5" y="12"/>
+  <use href="#ha-contour" x="10" y="18"/>
+  <use href="#ha-contour" x="16" y="24"/>
+  <use href="#ha-contour" x="23" y="30"/>
+  <use href="#ha-contour" x="31" y="36" stroke-width="1.6"/>
+  <use href="#ha-contour" x="38" y="42"/>
+  <use href="#ha-contour" x="43" y="48"/>
+  <use href="#ha-contour" x="46" y="54"/>
+  <use href="#ha-contour" x="48" y="60"/>
+  <use href="#ha-contour" x="49" y="66"/>
+  <use href="#ha-contour" x="50" y="72"/>
+</svg>

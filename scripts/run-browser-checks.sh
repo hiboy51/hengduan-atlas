@@ -22,7 +22,7 @@ case "$suite" in
     run web
     ;;
   navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
-  exploration) node scripts/check-pinyin.cjs; run exploration ;;
+  exploration) node scripts/check-pinyin.cjs; run exploration; run appearance ;;
   trails) run trails ;;
   chapters) run chapters; run chapter-touch ;;
   west-sichuan) run west-sichuan ;;

@@ -14,23 +14,38 @@
 /* @include src/styles/chapter.css */
 /* @include src/styles/national.css */
 /* @include src/styles/ui-motion.css */
+/* @include src/styles/appearance.css */
 </style>
 <style>/* @include src/styles/cover.css */</style>
 <header class="head">
-  <div class="mast"><svg class="mark" viewBox="0 0 48 43" aria-hidden="true"><circle cx="35" cy="8" r="5" fill="var(--rust)"/><path d="M1 32 15 11l4 6 5-13 18 28H1zm10-5 5-8 3 4 5-11 8 13-8-6-5 9-4-4zM2 36h39l-9 3H11Z" fill="currentColor" fill-rule="evenodd"/></svg>穿行横断 <span>山河探索图集</span>
+  /* @include-line src/illustrations/contours.svg */
+  <div class="mast">/* @include-line src/illustrations/theme-crest.svg */穿行横断 <span>山河探索图集</span>
     <button type="button" id="ha-sound-toggle" aria-label="声音设置" aria-haspopup="dialog" aria-controls="ha-sound" title="声音设置" inert>
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
         <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/><path class="sound-on" d="M16 9q2 3 0 6m3-9q5 6 0 12"/>
       </svg>
     </button>
+    <button type="button" id="ha-appearance-toggle" aria-label="切换主题" aria-haspopup="dialog" aria-controls="ha-appearance" title="切换主题" inert>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <g class="day-art"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></g>
+        <path class="night-art" d="M21 14A9.5 9.5 0 0 1 10 3a9.2 9.2 0 1 0 11 11ZM17.5 2.5V8m-2.75-2.75h5.5"/>
+      </svg>
+    </button>
   </div>
   <nav class="modes" aria-label="浏览方式" inert>
     <button type="button" data-mode="story" aria-pressed="true">地图导览</button>
-    <button type="button" data-mode="places" aria-pressed="false">探索</button>
+    <button type="button" data-mode="places" aria-pressed="false"><svg class="search-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>探索</button>
     <button type="button" data-mode="columns" aria-pressed="false">专题专栏</button>
   </nav>
   <button type="button" class="header-attribution" data-open-attribution inert>地图数据与署名</button>
 </header>
+<dialog id="ha-appearance" aria-labelledby="ha-appearance-title">
+  <form method="dialog"><h2 id="ha-appearance-title">外观主题</h2><button type="submit">关闭</button></form>
+  <button type="button" data-appearance="system"><i aria-hidden="true"></i>跟随系统</button>
+  <button type="button" data-appearance="light"><i aria-hidden="true"></i>山河长卷<small>浅色</small></button>
+  <button type="button" data-appearance="dark"><i aria-hidden="true"></i>夜航三江<small>深色</small></button>
+</dialog>
+<script>/* @include-line src/appearance.js */</script>
 <div class="map-fullscreen-rescue"></div>
 <main id="ha-map-view" data-mobile-view="map">
 <div class="atlas-startup">
@@ -56,9 +71,9 @@
 <script>/* @include-line src/preview-startup.js */</script>
 <div class="atlas" inert>
 <nav class="rail" aria-label="地图导览章节">
-  <button type="button" data-story="overview" aria-pressed="true">总览</button>
-  <button type="button" data-story="relief" aria-pressed="false">地势</button>
-  <button type="button" data-story="rivers" aria-pressed="false">三江并流</button>
+  <button type="button" data-story="overview" aria-pressed="true"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="m1 16 6-10 3 4 5-8 8 14H1zm9-6-4 6m6-9 3 2 2-2"/></svg>总览</button>
+  <button type="button" data-story="relief" aria-pressed="false"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M2 3v14h20M5 12l4-6 4 5 4-8 5 7M9 11v2m8-5v5"/></svg>地势</button>
+  <button type="button" data-story="rivers" aria-pressed="false"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 2c8 6-5 10 2 16M10 2c8 6-5 10 2 16M17 2c8 6-5 10 2 16"/></svg>三江并流</button>
 </nav>
 <nav class="mobile-place-rail" aria-label="地标导航">
   <button type="button" data-place-directory>‹ 地标目录</button>

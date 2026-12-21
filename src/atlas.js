@@ -1190,7 +1190,7 @@ function updateOverviewPlate(){
   credit.setAttribute('aria-label','摄影与原图出处 · '+credit.textContent);
   caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
   const visit=makeButton(id,'list');
-  visit.textContent='在地图上看石鼓 · 长江第一湾 →';
+  visit.textContent='在地图上看石鼓 · 长江第一湾';
   plate.append(figure,visit);
 }
 
@@ -1636,7 +1636,11 @@ function renderReferencePreview(){
       const article=atlasArticles[state.story];
       tag.textContent=label;
       title.textContent=article.title;
-      description.textContent=article.lead;
+      // Let the opening question start on its own line when both sentences fit.
+      const pause=article.lead.indexOf('。')+1;
+      if(state.story==='overview'&&pause&&pause<article.lead.length){
+        description.replaceChildren(article.lead.slice(0,pause),document.createElement('br'),article.lead.slice(pause));
+      }else description.textContent=article.lead;
       renderAtlasArticle(state.story,null);
       action.textContent=state.story==='overview'?'继续阅读三江并流':cta;
       syncChapter();
@@ -1912,10 +1916,11 @@ function renderReferencePreview(){
       }
       if(atlas){
         const chosen=selection===id;
-        pair[0].setAttribute('stroke',chosen?'#102532':'#103c50');
-        pair[1].setAttribute('stroke',chosen?color:'#b1f1f6');
-        pair[0].setAttribute('stroke-width',chosen?'6.0':'2.8');
-        pair[1].setAttribute('stroke-width',chosen?'3.15':'1.3');
+        const dark=root.dataset.theme==='dark';
+        pair[0].setAttribute('stroke',chosen?'#102532':dark?'#082336':'#103c50');
+        pair[1].setAttribute('stroke',chosen?color:dark?'#75e6fd':'#b1f1f6');
+        pair[0].setAttribute('stroke-width',chosen?'6.0':dark?'3.6':'2.8');
+        pair[1].setAttribute('stroke-width',chosen?'3.15':dark?'1.9':'1.3');
         pair[0].style.opacity=chosen?'1':active?'.78':'.42';
         pair[1].style.opacity=active?'1':'.49';
       }
@@ -2116,7 +2121,7 @@ function renderReferencePreview(){
     if(!fieldLayer.hidden) drawChapterField(story,projected,canvas.clientWidth,canvas.clientHeight-chapterInset);
     if(state.mode==='story'&&story==='relief'){
       const chart=root.querySelector('#ha-profile');
-      const key=[detail.id,state.amount,chart.clientWidth,chart.clientHeight].join('|');
+      const key=[detail.id,state.amount,chart.clientWidth,chart.clientHeight,root.dataset.theme].join('|');
       if(lastProfile!==key){
         drawProfile(chart,state.amount);
         lastProfile=key;
@@ -2281,7 +2286,7 @@ function renderReferencePreview(){
     if(!root.hasAttribute('data-atlas-loading')||nationalView.waiting()) return;
     // Keep the cover until the first national frame actually reaches the canvas.
     if(nationalView.opening())return;
-    for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas')) node.inert=false;
+    for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas,#ha-appearance-toggle')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
     delete window.atlasOpeningState;
     requestAnimationFrame(()=>requestAnimationFrame(queueRender));
@@ -2321,6 +2326,7 @@ function renderReferencePreview(){
       queueRender();
     },180);
   }
+  root.addEventListener('atlas-themechange',queueRender);
   function queueRender(){
     if(mapView.hidden||frame!==undefined) return;
     frame=requestAnimationFrame(now=>{

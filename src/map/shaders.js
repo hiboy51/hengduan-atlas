@@ -56,6 +56,7 @@ const terrainFragment=`
     uniform vec4 coreOpticalBounds;
     uniform float coreMix;
     uniform float modelScene;
+    uniform bool night;
     uniform lowp sampler2D atlasMask;
     uniform vec4 maskBounds;
     uniform vec4 ridgeBounds;
@@ -201,29 +202,39 @@ const terrainFragment=`
         float rock=smoothstep(4.18,5.58,h);
         float peak=smoothstep(5.0,5.75,h);
 
-        // Jade valley, cool reflected sky on the shaded flanks, ivory summits.
-        vec3 shadow=mix(vec3(.12,.315,.323),vec3(.18,.31,.39),smoothstep(.7,3.35,h));
-        shadow=mix(shadow,vec3(.305,.415,.516),high);
-        shadow=mix(shadow,vec3(.61,.753,.827),rock);
-        vec3 lit=mix(vec3(.37,.66,.565),vec3(.684,.758,.561),smoothstep(.36,3.25,h));
-        lit=mix(lit,vec3(.946,.803,.629),high);
-        lit=mix(lit,vec3(1.,.987,.936),rock);
-        modelColor=mix(shadow,lit,smoothstep(.148,.84,light));
-        modelColor+=vec3(.213,.211,.197)*(light-.47);
-        modelColor+=vec3(.031,.036,.045)*smoothstep(2.3,4.9,h);
-        modelColor=mix(modelColor,vec3(.643,.779,.763),.14*(1.-smoothstep(.7,2.15,h)));
-
-        // Warm light on exposed upper crests only. Keep white paper in reserve
-        // on the highest faces and leave the gold profile line distinct.
         float glint=smoothstep(.46,.78,light)*smoothstep(-.02,.51,crest);
         glint*=smoothstep(3.72,4.66,h)*(1.-.72*peak)*zone;
-        modelColor=mix(modelColor,vec3(1.,.769,.435),glint*.82);
-        modelColor=mix(modelColor,vec3(1.,.981,.91),peak*smoothstep(.17,.74,light)*.59);
+        if(night){
+          // Keep the valleys in indigo. Pick out the exposed shoulders in
+          // slate blue and reserve ice-blue light for the highest ridges.
+          vec3 shadow=mix(vec3(.05,.126,.217),vec3(.076,.184,.287),high);
+          vec3 lit=mix(vec3(.172,.342,.466),vec3(.251,.455,.586),high);
+          shadow=mix(shadow,vec3(.202,.389,.52),rock);
+          lit=mix(lit,vec3(.58,.811,.902),rock);
+          modelColor=mix(shadow,lit,smoothstep(.12,.96,light));
+          modelColor+=vec3(.094,.128,.139)*glint;
+          modelColor=mix(modelColor,vec3(.706,.895,.956),smoothstep(.44,.94,crest)*glint*.54);
+          modelColor=mix(modelColor,vec3(.85,.966,1.),peak*smoothstep(.19,.81,light)*.82);
+        }else{
+          // Jade valley, cool reflected sky on the shaded flanks, ivory summits.
+          vec3 shadow=mix(vec3(.12,.315,.323),vec3(.18,.31,.39),smoothstep(.7,3.35,h));
+          shadow=mix(shadow,vec3(.305,.415,.516),high);
+          shadow=mix(shadow,vec3(.61,.753,.827),rock);
+          vec3 lit=mix(vec3(.37,.66,.565),vec3(.684,.758,.561),smoothstep(.36,3.25,h));
+          lit=mix(lit,vec3(.946,.803,.629),high);
+          lit=mix(lit,vec3(1.,.987,.936),rock);
+          modelColor=mix(shadow,lit,smoothstep(.148,.84,light));
+          modelColor+=vec3(.213,.211,.197)*(light-.47);
+          modelColor+=vec3(.031,.036,.045)*smoothstep(2.3,4.9,h);
+          modelColor=mix(modelColor,vec3(.643,.779,.763),.14*(1.-smoothstep(.7,2.15,h)));
+          modelColor=mix(modelColor,vec3(1.,.769,.435),glint*.82);
+          modelColor=mix(modelColor,vec3(1.,.981,.91),peak*smoothstep(.17,.74,light)*.59);
+        }
         vec3 pigment=mix(rangeColor,vec3(luma(rangeColor)),.21);
         float wash=rangeWeight*.105*(1.-peak)*(1.-chapterWash)*zone;
         modelColor=mix(modelColor,modelColor*mix(vec3(1.),pigment,.64)+pigment*.24,wash);
         float veil=clamp((depth/distanceHint-.89)*.36,0.,.31);
-        modelColor=mix(modelColor,vec3(.89,.865,.738),(1.-zone)*.59);
+        modelColor=mix(modelColor,night?vec3(.067,.161,.255):vec3(.89,.865,.738),(1.-zone)*.59);
         if(focusTone.a>0.){
           // A print wash preserves the light-to-dark relief of the chosen
           // slopes. Keep snow lights legible and cool the surrounding hills.
@@ -234,7 +245,7 @@ const terrainFragment=`
           ridge+=vec3(.042,.039,.018)*spine*smoothstep(.38,.90,light);
           modelColor=mix(modelColor,mix(quiet,ridge,smoothstep(.04,.9,selected)),focusTone.a);
         }
-        modelColor=mix(modelColor,vec3(.96,.911,.78),veil);
+        modelColor=mix(modelColor,night?vec3(.179,.331,.46):vec3(.96,.911,.78),veil);
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);

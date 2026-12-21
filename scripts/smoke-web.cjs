@@ -40,21 +40,34 @@ async function checkLargeMobileText(browser) {
       });
       assert.deepEqual(await readLayoutIssues(), [], 'Mobile controls at ' + viewport.width + ' × ' + viewport.height);
       assert.equal(await page.locator('.mobile-map-switch button svg:visible').count(),2);
-      const dock=await page.evaluate(()=>{
+      const readDock=()=>page.evaluate(()=>{
         const style=selector=>getComputedStyle(document.querySelector(selector));
         const surface=selector=>[style(selector).backgroundColor,style(selector).backgroundImage];
         return {
           tools:surface('.mobile-map-tools'), tabs:surface('.mobile-map-switch'),
           header:surface('.head'), chapters:surface('.rail'), intro:surface('.map-intro'),
           chapter:style('.rail button[aria-pressed=true]').color,
-          active:style('.mobile-map-switch button[aria-pressed=true]').color
+          active:style('.mobile-map-switch button[aria-pressed=true]').color,
+          activeBackground:surface('.mobile-map-switch button[aria-pressed=true]')[0]
         };
       });
-      for(const part of ['chapters','intro','tools','tabs']){
-        assert.deepEqual(dock[part],dock.header,'Continuous atlas paper from masthead to '+part);
+      for(const colorScheme of ['dark','light']){
+        await page.emulateMedia({colorScheme});
+        await page.waitForSelector('#hengduan-atlas[data-theme='+colorScheme+']');
+        const dock=await readDock();
+        for(const part of ['intro','tools','tabs']){
+          assert.deepEqual(dock[part],dock.chapters,'Continuous atlas paper from chapters to '+part);
+        }
+        if(colorScheme==='light'){
+          assert.deepEqual(dock.chapters,dock.header,'Day masthead shares the paper background');
+          assert.equal(dock.activeBackground,dock.chapter,'Day selection uses the chapter accent as a fill');
+          assert.equal(dock.active,dock.tabs[0],'Day selection reverses the text to paper');
+        }else{
+          assert.notEqual(dock.header[0],dock.chapters[0],'Night masthead is distinct from the reading surface');
+          assert.equal(dock.active,dock.chapter,'Night selection uses the chapter accent as its text');
+        }
+        assert.notEqual(dock.active,dock.activeBackground,'Selected label remains visible');
       }
-      assert.deepEqual(dock.tools,dock.tabs,'Both rows share the same dock surface');
-      assert.equal(dock.chapter,dock.active,'Chapter and map selection use the same accent');
       assert.equal(await page.locator('.mobile-camera-tools .dock-caption:visible, .mobile-camera-tools .map-fullscreen-label:visible').count(),3);
       const compactControls=await page.locator('.mobile-camera-tools button:visible,.mobile-camera-tools summary:visible,.mobile-map-switch button:visible').evaluateAll(nodes=>
         nodes.filter(n=>n.offsetWidth<44||n.offsetHeight<44||parseFloat(getComputedStyle(n).borderTopWidth)>0).map(n=>n.outerHTML.slice(0,80)));

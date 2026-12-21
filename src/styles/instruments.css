@@ -203,5 +203,5 @@
   color:var(--on-night);background:var(--instrument);border:0;border-radius:2px;
   padding:5px 8px;font-weight:500;letter-spacing:.035em;
 }
-#hengduan-atlas.folio .atlas :is(.mobile-map-switch,.mobile-camera-tools,.rail) button:active,
-#hengduan-atlas.folio .head .modes button:active{background:var(--wash)}
+#hengduan-atlas.folio .atlas :is(.mobile-map-switch,.mobile-camera-tools,.rail) button:active{background:var(--wash)}
+#hengduan-atlas.folio .head .modes button:active{background:#ffffff20}

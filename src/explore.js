@@ -4,8 +4,13 @@ const exploreDialog=document.createElement('dialog');
 exploreDialog.id='atlas-explore';
 exploreDialog.setAttribute('aria-labelledby','explore-heading');
 exploreDialog.innerHTML=`
-  <header><h2 id="explore-heading">探索山河</h2><button type="button" data-dismiss>关闭 ×</button></header>
+  <header>
+    <h2 id="explore-heading">探索山河</h2>
+    /* @include-line src/illustrations/theme-ridge.svg */
+    <button type="button" data-dismiss>关闭<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+  </header>
   <form role="search">
+    <svg class="search-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
     <input type="search" maxlength="100" aria-label="搜索地标" enterkeyhint="search" placeholder="地名、拼音或首字母" autocomplete="off">
     <button type="button" data-clear hidden>清除</button>
   </form>

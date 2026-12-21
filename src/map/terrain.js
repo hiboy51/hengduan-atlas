@@ -152,6 +152,7 @@ function sceneElevation(detail,core,weight,x,z){
     ?overviewVectorHeight(getOverviewContext(),x,z)*1000:currentElevation(detail,x,z);
   return triangleHeight(detail,x,z)+coreHeightDelta(core,detail,x,z)*weight;
 }
+const nightTerrain=()=>root.dataset.theme==='dark';
 function drawProfile(canvas,amount){
   const profile=profileAt(amount);
   const values=profile.values.map(point=>point.height);
@@ -168,10 +169,10 @@ function drawProfile(canvas,amount){
     ctx.beginPath();
     values.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));
     ctx.lineTo(w-9,h-7);ctx.lineTo(9,h-7);ctx.closePath();
-    const paper=compactSection.matches;
+    const night=nightTerrain(),paper=compactSection.matches&&!night;
     const shade=ctx.createLinearGradient(0,0,0,h);
-    shade.addColorStop(0,paper?'#d8ad68':'#d1ac75');
-    shade.addColorStop(1,paper?'#40796b':'#2c645e');
+    shade.addColorStop(0,night?'#a6e3f1':paper?'#d8ad68':'#d1ac75');
+    shade.addColorStop(1,night?'#234869':paper?'#40796b':'#2c645e');
     ctx.fillStyle=shade;ctx.fill();
     ctx.beginPath();
     values.forEach((v,i)=>i?ctx.lineTo(px(i),py(v)):ctx.moveTo(px(i),py(v)));
@@ -193,11 +194,16 @@ const flatTints=[
   [4380,58,87,114,255,207,139],[5120,115,154,181,255,227,179],
   [5900,175,210,222,255,252,238]
 ];
-function flatAtlasPixel(data,index,z,rise,run){
+const nightTints=[
+  [0,13,32,55,44,87,119],[3200,13,32,55,44,87,119],
+  [4380,18,45,70,65,119,152],[5120,39,77,108,147,207,230],
+  [5900,52,99,133,217,246,255]
+];
+function flatAtlasPixel(data,index,z,rise,run,tints){
   const sun=clamp(.51+1.92*(.77*rise+.57*run),0,1);
   let j=1;
-  while(j<flatTints.length-1&&z>flatTints[j][0]) j++;
-  const a=flatTints[j-1],b=flatTints[j];
+  while(j<tints.length-1&&z>tints[j][0]) j++;
+  const a=tints[j-1],b=tints[j];
   const fraction=clamp((z-a[0])/(b[0]-a[0]),0,1);
   for(let k=1;k<=3;k++){
     const shadow=a[k]+fraction*(b[k]-a[k]);
@@ -206,16 +212,19 @@ function flatAtlasPixel(data,index,z,rise,run){
   }
   data[index+3]=255;
 }
-const flatPaper=[222,219,194];
 function mapFallback(canvas,area,model,range,bottomInset){
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
+  const night=nightTerrain();
+  const flatPaper=night?[17,41,65]:[222,219,194];
+  const tints=night?nightTints:flatTints;
   const key=model?'atlasRelief':'relief';
   let image=area[key];
   const mask=model?atlasMaskFor(canvas,range):null;
-  if(!image||(model&&area.lastRange!==range)){
+  if(!image||image.night!==night||(model&&area.lastRange!==range)){
     if(model) area.lastRange=range;
     image=document.createElement('canvas');
+    image.night=night;
     image.width=area.w;image.height=area.h;
     const dest=image.getContext('2d');
     const img=dest.createImageData(area.w,area.h);
@@ -223,13 +232,14 @@ function mapFallback(canvas,area,model,range,bottomInset){
     for(let row=0;row<area.h;row++) for(let col=0;col<area.w;col++){
       const i=row*area.w+col,z=area.sample[i];
       const a=area.sample[i-Math.min(col,1)],b=area.sample[i+Math.min(area.w-col-1,1)];
-      if(model){
+      if(model||night){
         const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
         const x=area.x0+col*dx/2000,y=area.z0+row*dy/2000;
-        const inside=flatMaskSample(mask.bytes,0,mask.bounds,x,y);
-        const selected=range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
+        const inside=model?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
+        const selected=model&&range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
         const shade=.18+.82*Math.max(inside,selected);
-        flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy);
+        flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy,tints);
+        if(!model) continue;
         const grey=img.data[i*4+1];
         for(let k=0;k<3;k++){
           const c=img.data[i*4+k];
@@ -301,6 +311,7 @@ const ridgeColorBounds=opticalBounds(overviewReliefData);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
+    night:false,
     rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
     detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
@@ -842,6 +853,7 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
     selectTerrainBlocks(tile,planes);
     if(!tile.mesh.visible) return;
     setUniforms(tile.material,{
+      night:nightTerrain(),
       detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),

@@ -1,4 +1,4 @@
-#hengduan-atlas #ha-sound-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;background:none;color:var(--ink);border-radius:50%}
+#hengduan-atlas #ha-sound-toggle{display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;background:none;color:var(--muted);border-radius:50%}
 #hengduan-atlas #ha-sound-toggle:is(:hover,[data-playing]){background:var(--wash);color:var(--rust)}
 #ha-sound-toggle[data-playing] .sound-off,#ha-sound-toggle:not([data-playing]) .sound-on{display:none}
 @media(max-width:1050px){#hengduan-atlas.folio .mast span{display:none}}
@@ -9,7 +9,7 @@
 #ha-sound form{float:right}
 #hengduan-atlas #ha-sound form button{color:var(--rust);font-weight:700;min-width:44px}
 #hengduan-atlas #ha-sound button[role=switch]{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border-top:1px solid var(--rule);padding:16px 0;text-align:left;font:650 1rem/1.5 system-ui}
-#ha-sound small{display:block;font:400 .8rem/1.6 system-ui;color:#476056;margin-top:3px}
+#ha-sound small{display:block;font:400 .8rem/1.6 system-ui;color:var(--muted);margin-top:3px}
 #ha-sound i{flex:none;width:40px;border-radius:20px;background:#657972;padding:3px;box-sizing:content-box}
 #ha-sound i:after{content:"";display:block;width:19px;height:19px;background:var(--paper);border-radius:50%}
 #ha-sound [aria-checked=true] i{background:var(--rust)}
@@ -20,4 +20,4 @@
 #ha-sound .music-volume input{flex:1 1 90px;min-width:0;margin:0;accent-color:var(--rust);height:44px;cursor:pointer}
 #ha-sound .music-volume span{min-width:4ch;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
 #hengduan-atlas #ha-sound #ha-mute-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:0 0 6px;border-radius:5px;background:var(--ink);color:var(--paper);font-weight:650}
-#hengduan-atlas #ha-sound #ha-mute-all:disabled{background:var(--wash);color:#60746c;cursor:default}
+#hengduan-atlas #ha-sound #ha-mute-all:disabled{background:var(--wash);color:var(--muted);cursor:default}
