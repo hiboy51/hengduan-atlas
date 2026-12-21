@@ -25,6 +25,14 @@ async function checkRails(page){
   const styles=await page.locator(back).evaluate(button=>{
     const strip=button.closest('.map-key-strip'),tools=document.querySelector('.camera-actions');
     const left=strip.getBoundingClientRect(),right=tools.getBoundingClientRect();
+    const kind=strip.querySelector('#ha-map-kind'),box=kind.getBoundingClientRect();
+    const divider=getComputedStyle(kind,'::before');
+    const lineX=box.left+parseFloat(divider.left);
+    const range=document.createRange();
+    range.selectNodeContents(button);
+    const label=range.getBoundingClientRect();
+    range.selectNodeContents(kind);
+    const text=range.getBoundingClientRect();
     const appearance=el=>{
       const s=getComputedStyle(el);
       return [s.backgroundColor,s.borderRadius,s.boxShadow];
@@ -32,10 +40,12 @@ async function checkRails(page){
     return {left:appearance(strip),right:appearance(tools),gap:right.left-left.right,
       aligned:left.top===right.top&&left.height===right.height,
       readable:getComputedStyle(button).color===getComputedStyle(tools).color,
-      kind:document.querySelector('#ha-map-kind').getBoundingClientRect().width};
+      kind:box.width,clearance:Math.min(lineX-label.right,text.left-lineX-parseFloat(divider.borderLeftWidth)),
+      offset:Math.abs(text.top+text.height/2-left.top-left.height/2)};
   });
   assert.deepEqual(styles.left,styles.right,'map rails have different surfaces');
   assert.ok(styles.aligned&&styles.readable&&styles.gap>=8&&styles.kind>0,JSON.stringify(styles));
+  assert.ok(styles.clearance>=6&&styles.offset<=2,JSON.stringify(styles));
 }
 
 async function check(browser,width,height){
@@ -69,6 +79,8 @@ async function check(browser,width,height){
     const before=await canvas.evaluate(pigment);
     const original=await canvas.boundingBox();
     const prior=await snapshot();
+    const reading=()=>page.locator('#ha-title,#ha-description').allTextContents();
+    const overview=await reading();
     for(const range of ['shaluli','daxue']){
       await click('button.range-marker[data-mountain='+range+']');
       await ready(home+'&range='+range);
@@ -90,6 +102,20 @@ async function check(browser,width,height){
     await exit();
     assert.deepEqual((await snapshot()).camera,prior.camera);
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
+    const nu=home+'&river=146';
+    // On a compact map the Nu label can be hidden by collision avoidance.
+    if(touch)await click('button[data-mobile-view=reading]');
+    await click(touch?'.range-river-toggle[data-river="146"]':'button.overview-river[aria-label="聚焦怒江"]');
+    await ready(nu);
+    if(!touch)await checkRails(page);
+    await exit();
+    assert.deepEqual((await snapshot()).camera,prior.camera);
+    if(touch)assert.equal((await snapshot()).mobileView,'reading');
+    await page.goto(base+'?nu'+nu);
+    await ready(nu);
+    assert.deepEqual(await reading(),overview,'direct Nu River link lost the overview reading');
+    if(!touch)await checkRails(page);
+    await exit();
     await page.goto(base+'?direct'+home+'&river=40');
     await ready(home+'&river=40');
     if(!touch){

@@ -222,6 +222,8 @@ function restoreAtlasLocation(snapshot,initial=false){
     }else if(mountain&&Object.hasOwn(mountainRanges,mountain)){
       showMountainRange(mountain,route.get('segment'));
     }else if(river&&principalRivers.some(item=>item[0]===river)){
+      // River focus reuses the overview. A fresh shared link has no rendered overview yet.
+      if(initial&&!validSnapshot) renderDetails();
       highlightNamedRiver(river,principalRivers.find(item=>item[0]===river)[3]);
     }else{
       const story=route.get('story');
