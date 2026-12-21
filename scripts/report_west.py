@@ -100,7 +100,7 @@ def assemble():
                            groups=group_links[key], members=[x.get('place', x['id']) for x in group.get('members', [])] if is_group else [],
                            priority=notes[key]['处置'], review=notes[key]['画面与内容校对'], point=coords.get(key),
                            **{k: m[k] for k in ('kind', 'core', 'stamp', 'grid', 'body', 'links', 'external', 'rail')},
-                           nearby=[dict(name=data['places'][k][0], hash='#place='+k) for k in m['nearby']],
+                           nearby=m['nearby'],
                            camera=[m['camera'], d['camera']], aim=aim, distance=' '.join(m['sight']), local=local,
                            photo=status, pixel=active, article=article, inbound=inbound[key]))
     assert Counter(map(tuple, expected)) == Counter(map(tuple, steps))
@@ -114,7 +114,7 @@ def save(records):
         out.writerow(['入口', '名称', '项目键', '探索现类', '审校主题', '大环线', '小环线', '处置', '对照意见',
                       '读者原文', '手机栏名', '场景', '影像标注', '地形与影像', '手机俯角', '手机缩放值', '桌面俯角',
                       '桌面缩放值', '视线目标', '直线距离', '影像提示', '实拍情况', '本地图注', '图源及许可', '外链',
-                      '下一站', '按距离列出的同类', '直达专栏', '正文回看地图', '所属聚落', '分类依据', '依据链接', '地图地址片段'])
+                      '下一站', '附近地标（按直线距离）', '直达专栏', '正文回看地图', '所属聚落', '分类依据', '依据链接', '地图地址片段'])
         for r in records:
             out.writerow([r['role'],r['name'],r['id'],'、'.join(r['labels']),'、'.join(LABELS[t] for t in r['tags']),
                           r['routes'].get('large'),r['routes'].get('small'),r['priority'],r['review'],r['body'],r['rail'],

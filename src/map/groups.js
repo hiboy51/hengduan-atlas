@@ -231,7 +231,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   // Leaving the explicit directional view restores the group's shared composition.
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
-  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,
+  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
     placeContext:false,locatorPose:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
@@ -406,7 +406,10 @@ function renderGroupReading(){
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];
   const listed=new Set();
   host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url))));
-  if(member)addConnections(member.place||member.id);
+  if(member){
+    addConnections(member.place||member.id);
+    addNearbyLandmarks(member.place||member.id);
+  }
   // The lake connection already opens the detailed shoreline from the observation view.
   action.hidden=!member||state.groupDetail||(member.id==='lengga'&&state.groupDirection);
   action.textContent=groupDetailText(member);

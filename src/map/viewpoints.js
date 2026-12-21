@@ -27,10 +27,12 @@ function surfaceDistance(first,second){
   const chord=Math.sin((lat2-lat1)/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin((lon2-lon1)/2)**2;
   return 12742*Math.asin(Math.min(1,Math.sqrt(chord)));
 }
+function straightDistanceText(km){
+  return km<.01?'不足 10 米':km<1?'约 '+Math.round(km*100)*10+' 米':
+    '约 '+Number(km.toFixed(km>=100?0:1))+' 公里';
+}
 function sightDistanceText(first,second){
-  const km=surfaceDistance(first,second);
-  return km<.01?'直线不足 10 米':km<1?'直线约 '+Math.round(km*100)*10+' 米':
-    '直线约 '+Number(km.toFixed(km>=100?0:1))+' 公里';
+  return '直线'+straightDistanceText(surfaceDistance(first,second));
 }
 function sightDistanceBadge(host){
   const badge=document.createElement('span');

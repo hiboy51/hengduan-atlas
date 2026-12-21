@@ -123,18 +123,24 @@ function restoreExplore(saved){
   exploreTrigger.setAttribute('aria-expanded','true');
   exploreScroll.scrollTop=saved.scroll;
 }
+// Both search results and nearby links open the same camera and map route.
+// Only the dialog should replace the remembered search selection.
+function openExploreDestination(entry,kind,continuation=null){
+  if(entry.member||entry.group){
+    const detail=Boolean(entry.member&&!entry.member.target);
+    openLandmarkGroup(entry.id,entry.member?.id,detail,null,detail?continuation:null);
+    return;
+  }
+  const view=kind==='pass'?'saddle':kind==='viewpoint'?'viewpoint':null;
+  const preserve=!viewpointRelations[entry.id]&&!Object.hasOwn(passSaddles,entry.id)&&entry.id!=='five-flower-lake';
+  showPlace(entry.id,preserve?{yaw:camera.yaw,angle:camera.angle}:null,view);
+}
 function visitExplore(entry){
   selectedResult=resultKey(entry);
   navigateAtlas(()=>{
     freshExplore=false;
     restoreExplore(null);
-    if(entry.member||entry.group){
-      openLandmarkGroup(entry.id,entry.member?.id,Boolean(entry.member&&!entry.member.target));
-      return;
-    }
-    const view=exploreKind==='pass'?'saddle':exploreKind==='viewpoint'?'viewpoint':null;
-    const preserve=!viewpointRelations[entry.id]&&!Object.hasOwn(passSaddles,entry.id)&&entry.id!=='five-flower-lake';
-    showPlace(entry.id,preserve?{yaw:camera.yaw,angle:camera.angle}:null,view);
+    openExploreDestination(entry,exploreKind);
   });
 }
 function renderExplore(){

@@ -148,6 +148,41 @@
 #hengduan-atlas.folio .group-elevations>div:has([data-last-visited]) dd::after{border-color:var(--rust)}
 #hengduan-atlas.folio .atlas .continue-trip button{color:var(--ink);font-weight:600;border-color:var(--rule)}
 #hengduan-atlas.folio .atlas .continue-trip button.trip-article{color:var(--rust)}
+#hengduan-atlas.folio .related-places{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;
+  margin:18px 0 8px;color:var(--ink)
+}
+#hengduan-atlas.folio .related-places h2{margin:0;text-wrap:balance}
+#hengduan-atlas.folio .related-places [data-nearby-kind]{
+  display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;
+  font:500 min(.875rem,20px)/1.5 system-ui,sans-serif;color:var(--muted)
+}
+#hengduan-atlas.folio [data-nearby-kind]::before{
+  content:"";box-sizing:border-box;display:grid;place-items:center;width:1em;height:1em;
+  border:1px solid currentColor;border-radius:3px;line-height:1
+}
+#hengduan-atlas.folio [data-nearby-kind][aria-pressed=true]::before{
+  content:"✓";color:var(--paper);background:var(--rust);border-color:var(--rust)
+}
+#hengduan-atlas.folio .nearby-landmarks{
+  grid-column:1/-1;list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)
+}
+#hengduan-atlas.folio .nearby-landmarks li{margin:0;padding:0;border-bottom:1px solid var(--rule)}
+#hengduan-atlas.folio .nearby-landmark{
+  position:relative;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:2px 10px;box-sizing:border-box;min-height:44px;padding:10px 16px 10px 0;
+  color:var(--ink);text-decoration:none;font:600 1rem/1.5 var(--serif);overflow-wrap:anywhere
+}
+#hengduan-atlas.folio .nearby-landmark::after{
+  content:"";position:absolute;right:3px;top:50%;width:6px;height:6px;transform:translateY(-50%) rotate(45deg);
+  border:solid var(--muted);border-width:1.5px 1.5px 0 0
+}
+#hengduan-atlas.folio .nearby-distance{
+  color:var(--muted);font:400 .875rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  word-break:keep-all;text-wrap:balance
+}
+#hengduan-atlas.folio .nearby-landmark:is(:hover,:focus-visible),
+#hengduan-atlas.folio .related-places [data-nearby-kind]:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--rust)}
 #hengduan-atlas.folio #ha-column-view .column-hero{background:var(--paper);color:var(--ink)}
 #hengduan-atlas.folio #ha-column-view .column-hero h1{font:800 clamp(27px,2.4vw,40px)/1.33 var(--serif);color:var(--ink)}
 #hengduan-atlas.folio #ha-column-view .column-hero .column-topic{color:var(--rust);letter-spacing:.12em}
