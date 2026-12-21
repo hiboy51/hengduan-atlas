@@ -317,7 +317,7 @@
 #hengduan-atlas.folio #atlas-explore .explore-types button[data-kind=lake] img{object-position:center 80%}
 #hengduan-atlas.folio #atlas-explore .explore-types button[data-kind=peak] img{object-position:center 16%}
 #hengduan-atlas.folio #atlas-explore .explore-types button span{grid-area:2/2}
-#hengduan-atlas.folio #atlas-explore .explore-types button:hover span{color:var(--rust)}
+#hengduan-atlas.folio #atlas-explore .explore-types button[aria-pressed=false]:hover span{color:var(--rust)}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){
  #hengduan-atlas.folio #atlas-explore .explore-types button img{height:clamp(56px,9.5dvh,112px)}
  /* Begin below the masthead. On short screens keep the search and results together. */

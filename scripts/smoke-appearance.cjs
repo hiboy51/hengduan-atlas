@@ -37,6 +37,21 @@ async function check(browser,width){
     await dialog.waitFor({state:'hidden'});
     await state(choice,theme);
   }
+  async function checkSelectedLabel(button){
+    const colors=await button.evaluate(async node=>{
+      const transitions=node.getAnimations({subtree:true}).filter(a=>a instanceof CSSTransition);
+      await Promise.allSettled(transitions.map(a=>a.finished));
+      const style=getComputedStyle(node),span=node.querySelector('span');
+      return {theme:node.closest('[data-theme]').dataset.theme,kind:node.dataset.kind,
+        pressed:node.getAttribute('aria-pressed'),hover:node.matches(':hover'),
+        label:getComputedStyle(span).color,foreground:style.color,background:style.backgroundColor};
+    });
+    const details='Selected category at '+width+' '+JSON.stringify(colors);
+    assert.equal(colors.pressed,'true',details);
+    if(!mobile)assert.ok(colors.hover,details);
+    assert.equal(colors.label,colors.foreground,details);
+    assert.notEqual(colors.label,colors.background,details);
+  }
   try{
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await ready();
@@ -99,6 +114,15 @@ async function check(browser,width){
     assert.equal(await search.inputValue(),'WHH');
     assert.equal(await lakes.getAttribute('aria-pressed'),'true');
     assert.equal(await lake.getAttribute('aria-current'),'true');
+    // Use the fixed category row so the pointer stays on the selected label.
+    const sites=page.locator('#atlas-explore [data-kind=site]');
+    await system('dark');
+    await activate(sites);
+    await checkSelectedLabel(sites);
+    await system('light');
+    await checkSelectedLabel(sites);
+    await activate(lakes);
+    await checkSelectedLabel(lakes);
     await activate(page.locator('#atlas-explore [data-dismiss]'));
     await page.locator('#atlas-explore').waitFor({state:'hidden'});
     assert.deepEqual(await scene(),before);
