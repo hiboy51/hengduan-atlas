@@ -491,9 +491,38 @@ async function check(browser,width,theme){
   }
 }
 
+// Without WebGL the canvas must still frame the valley, even at large type.
+async function checkRelief(browser){
+  const page=await browser.newPage({viewport:{width:320,height:700},isMobile:true,hasTouch:true,
+    colorScheme:'dark',reducedMotion:'reduce',offline:base.protocol==='file:'});
+  try{
+    await page.addInitScript(()=>{
+      const get=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(type,...args){
+        return type.startsWith('webgl')?null:get.call(this,type,...args);
+      };
+    });
+    await page.goto(new URL('#place=five-flower-lake',base).href,{waitUntil:'domcontentloaded'});
+    await page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode=relief]').waitFor();
+    await page.addStyleTag({content:'html{font-size:200%!important}'});
+    await page.locator('[data-locator-scale=nearby]').tap();
+    const panda=page.locator('[data-locator-neighbor=jiuzhai-panda] .locator-name');
+    await panda.waitFor();
+    const before=await page.evaluate(()=>history.state.atlas.camera);
+    assert.equal(await page.locator('[data-locator-dot]:visible').count(),3);
+    await panda.tap();
+    await page.waitForURL(/member=jiuzhai-panda&detail=1/);
+    await page.locator('[data-primary-back]:visible').tap();
+    await panda.waitFor();
+    assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),before);
+    console.log('2D relief, 320px at 200%, three independent points and return passed');
+  }finally{await page.close()}
+}
+
 (async()=>{
   const browser=await launchAtlasBrowser();
   try{
+    if(device!=='desktop') await checkRelief(browser);
     for(const width of widths[device]){
       for(const theme of ['light','dark']) await check(browser,width,theme);
     }

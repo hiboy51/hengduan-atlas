@@ -258,9 +258,20 @@ function mapFallback(canvas,area,model,range,bottomInset){
   const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
   const focus=range&&rangeSegment();
   const scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
-  const w=image.width*scale,h=image.height*scale;
+  let w=image.width*scale,h=image.height*scale;
   let x=(canvas.width-w)/2,y=(height-h)/2;
-  if(focus){
+  if(state.placeNearby){
+    // Fit the ground and pins together at the nearby camera's map scale.
+    // The full relief sheet can cover a much larger area than this valley.
+    const distance=terrainCameraScale(canvas.clientWidth,canvas.clientHeight,0)/camera.zoom;
+    const pixelsPerKm=height/(2*Math.tan(terrainFov/2)*distance);
+    const cx=region.x0+(region.x1-region.x0)*camera.u;
+    const cz=region.z0+(region.z1-region.z0)*camera.v;
+    w=(area.x1-area.x0)*pixelsPerKm;
+    h=(area.z1-area.z0)*pixelsPerKm;
+    x=canvas.width/2-(cx-area.x0)*pixelsPerKm;
+    y=height/2-(cz-area.z0)*pixelsPerKm;
+  }else if(focus){
     // Crop the relief, rivers and labels in the same geographic frame.
     const [,lon,lat]=range.anchors.find(([name])=>name===focus.anchor);
     const [gx,gz]=world(lon,lat);
