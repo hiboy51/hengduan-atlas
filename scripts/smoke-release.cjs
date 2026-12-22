@@ -26,6 +26,15 @@ async function check(browser, {width,height,hash,label}) {
       return scene.dataset.model === 'true' && canvas.dataset.modelBlend === '1.000' &&
         !!scene.querySelector('.range-marker[data-mountain=shaluli]')?.getClientRects().length;
     }, {hash,mobile}, {timeout:45000, polling:100});
+    const icons = await page.locator('head link[rel="icon"]').evaluateAll(links =>
+      Promise.all(links.map(async link => {
+        const image = new Image();
+        image.src = link.href;
+        await image.decode();
+        return [link.type, image.naturalWidth, image.naturalHeight];
+      })));
+    assert.deepEqual(icons[0], ['image/png', 32, 32]);
+    assert.equal(icons[1][0], 'image/svg+xml');
     assert.deepEqual(errors, []);
     console.log(width, label, 'WebGL ready in', Date.now()-started, 'ms');
   } finally {

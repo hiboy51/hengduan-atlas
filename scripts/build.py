@@ -134,6 +134,13 @@ def streaming_assets(destination):
 
 
 def include_preview(page, destination=None):
+    # The checked-in PNG fallback keeps builds independent of an SVG rasterizer.
+    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml")):
+        icon = (PROJECT / f"src/illustrations/favicon.{ext}").read_bytes()
+        href = (asset(destination, "favicon", ext, icon) if destination else
+                f"data:{mime};base64," + b64encode(icon).decode("ascii"))
+        page = page.replace(f"__ATLAS_ICON_{ext.upper()}__", href)
+
     shade = (PROJECT / "data/terrain/atlas-shade.webp").read_bytes()
     url = (asset(destination, "atlas-shade", "webp", shade) if destination else
            "data:image/webp;base64," + b64encode(shade).decode("ascii"))
