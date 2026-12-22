@@ -373,6 +373,17 @@ def check_data():
 
 
 def check_page(page, runtime=None):
+    head = page[:page.index("</head>")]
+    for ext, mime, size in (("png", "image/png", "32x32"), ("svg", "image/svg+xml", "any")):
+        icon = (PROJECT / f"src/illustrations/favicon.{ext}").read_bytes()
+        link = f'<link rel="icon" type="{mime}" sizes="{size}" href="'
+        url, = re.findall(re.escape(link) + r'([^"]+)"', head)
+        if runtime is None:
+            prefix = f"data:{mime};base64,"
+            assert url.startswith(prefix) and b64decode(url[len(prefix):], validate=True) == icon, ext
+        else:
+            assert url == f"tiles/favicon-{hashlib.sha256(icon).hexdigest()[:12]}.{ext}", url
+
     scripts = re.findall(r'<script\b[^>]*\bsrc\s*=\s*"([^"]+)"', page, re.I)
     assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
     assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
@@ -495,7 +506,8 @@ def check_streaming_build(index):
     assert (index.parent / national).read_bytes() == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
     shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)
     assert (index.parent / shade).read_bytes() == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
-    for name in photo_paths | plates | {shade, national}:
+    icons = set(re.findall(r'href="(tiles/favicon-[0-9a-f]{12}\.(?:png|svg))"', page))
+    for name in photo_paths | plates | {shade, national} | icons:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")

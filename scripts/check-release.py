@@ -26,7 +26,7 @@ def release(root):
     runtime, = re.findall(rb'<script defer src="(tiles/atlas-[a-f0-9]{12}\.js)"', entry)
     runtime = runtime.decode()
     assets = {name.decode() for name in re.findall(
-        rb'"(tiles/[a-z0-9-]+-[a-f0-9]{12}\.(?:json|webp|bin))"', entry + (root / runtime).read_bytes())}
+        rb'"(tiles/[a-z0-9-]+-[a-f0-9]{12}\.(?:json|webp|bin|svg|png))"', entry + (root / runtime).read_bytes())}
     names = {'index.html', runtime, *assets}
     digests = {name: sha256((root / name).read_bytes()).hexdigest() for name in sorted(names)}
     for name in names - {'index.html'}:
@@ -36,6 +36,7 @@ def release(root):
     for key, extension in [('atlas-shade', 'webp'), ('core-yala', 'json'),
                            ('close-jiuzhai', 'json'), ('photo-five-flower-lake', 'webp')]:
         sample.append(referenced_asset(assets, key, extension))
+    sample.extend(sorted(n for n in assets if n.startswith('tiles/favicon-')))
     return digests, sample
 
 
