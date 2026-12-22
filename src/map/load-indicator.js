@@ -49,9 +49,15 @@ function followLayer(area,core){
     if(layerFocus) clearLayerNotice();
     return;
   }
-  if(layerFocus?.bundle===asset.bundle) return;
+  const name=state.placeNearby?'地形':id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
+  if(layerFocus?.bundle===asset.bundle){
+    if(layerFocus.name!==name){
+      layerFocus.name=name;
+      paintLayerNotice();
+    }
+    return;
+  }
   clearLayerNotice();
-  const name=id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
   layerFocus={bundle:asset.bundle,bytes:asset.bytes,name};
   if(job.failed) return paintLayerNotice();
   noticeTimer=setTimeout(()=>{

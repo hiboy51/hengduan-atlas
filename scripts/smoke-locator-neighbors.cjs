@@ -75,7 +75,11 @@ function waitForMap(page,{id,group=null,scope='local'}){
       : place||groupDetail;
     if(!destination||saved?.route!==location.hash||scene?.dataset.placeScope!==scope||canvas?.mode!=='webgl') return false;
     if(Boolean(saved.map.placeContext)!==(scope==='region')||Boolean(saved.map.placeNearby)!==(scope==='nearby')) return false;
-    if(canvas.modelBlend!==(scope==='region'?'1.000':'0.000')) return false;
+    const model=scope!=='local';
+    if(scene.dataset.model!==String(model)||canvas.modelBlend!==(model?'1.000':'0.000')) return false;
+    if(model&&[canvas.imagery,canvas.stationImagery,canvas.rimImagery,canvas.core].some(Boolean)) return false;
+    if(scope==='nearby'&&id==='five-flower-lake'&&canvas.terrain!=='close-jiuzhai') return false;
+    if(scope==='nearby'&&id==='zhaling'&&canvas.terrain!=='close-sanjiangyuan-group') return false;
     if(scope==='local'&&!canvas.imagery?.startsWith('close-')) return false;
     if(scope==='local'&&['five-flower-lake','jiuzhai-panda','jiuzhai-mirror','jiuzhai-pearl-shoal'].includes(id)
       &&(canvas.core!=='core-'+id||canvas.imagery!=='close-jiuzhai')) return false;
@@ -232,6 +236,8 @@ async function check(browser,width,theme){
   }
 
   async function readNeighbors({id,name},required=[]){
+    assert.equal(await scene.locator('.locator-landmarks :is(svg,canvas,[class*=connector])').count(),0,
+      'The nearby landmarks must have no connecting lines');
     const current=scene.locator(focusSelector);
     const focusName=current.locator('.locator-name:visible');
     assert.match(await focusName.innerText(),new RegExp(name),id+' has the wrong focus label');
@@ -288,6 +294,38 @@ async function check(browser,width,theme){
       assert.equal(await dot.count(),1,marker.id+' should have its own projected dot');
     }
     return ids;
+  }
+
+  async function assertJiuzhaiFraming(region,nearby){
+    assert.ok(nearby.zoom>=region.zoom*3,
+      'The rendered vicinity must enlarge the global view: '+JSON.stringify({region:region.zoom,nearby:nearby.zoom}));
+    assert.ok(headingDifference(nearby.heading*Math.PI/180,0)<.001,'Default nearby framing faces north');
+    const points=await scene.evaluate((node,{dotSelector,focusSelector})=>{
+      const center=element=>{
+        const {left,top,width,height}=element.getBoundingClientRect();
+        return [left+width/2,top+height/2];
+      };
+      return {
+        focus:center(node.querySelector(focusSelector+' .locator-focus-dot')),
+        anchor:center(node.querySelector('.closeup-anchor')),
+        neighbors:Object.fromEntries([...node.querySelectorAll(dotSelector)]
+          .map(dot=>[dot.dataset.locatorDot,center(dot)])),
+      };
+    },{dotSelector,focusSelector});
+    const {focus,anchor,neighbors}=points;
+    const panda=neighbors[scenes.panda.id];
+    const pearl=neighbors['jiuzhai-pearl-shoal'];
+    const mirror=neighbors['jiuzhai-mirror'];
+    const separation=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    assert.ok(separation(focus,anchor)<1,'The focus hit target must stay on the Five Flower Lake map pin');
+    // The catalogue places Panda Lake southwest, Pearl Shoal northeast, and
+    // Mirror Lake farther east. Test the projected dots independent of labels.
+    assert.ok(panda[0]<focus[0]&&focus[0]<pearl[0]&&pearl[0]<mirror[0]&&
+      pearl[1]<focus[1]&&pearl[1]<mirror[1]&&focus[1]<panda[1],
+      'Incorrect north-up Jiuzhai landmark placement: '+JSON.stringify(points));
+    const dots=[focus,panda,pearl,mirror];
+    assert.ok(dots.every((a,i)=>dots.slice(i+1).every(b=>separation(a,b)>=18)),
+      'Jiuzhai landmark dots must be clearly separated: '+JSON.stringify(points));
   }
 
   async function changeTheme(next){
@@ -350,9 +388,11 @@ async function check(browser,width,theme){
 
     await switchScale(origin,'nearby');
     const initialNeighbors=await readNeighbors(origin,jiuzhaiNeighbors);
+    const initialNearby=await pose();
+    await assertJiuzhaiFraming(regionPose,initialNearby);
     await capture('five-flower-nearby');
     await switchScale(origin,'nearby');
-    const initialNearby=await pose();
+    await restored(initialNearby,'Re-select the nearby view');
     for(const id of ['jiuzhai-pearl-shoal','jiuzhai-mirror']){
       await visitNeighbor(origin,{id,group:'jiuzhai'},theme==='light');
       await restored(initialNearby,'Return from '+id);
@@ -374,6 +414,7 @@ async function check(browser,width,theme){
     const otherTheme=theme==='light'?'dark':'light';
     const beforeTheme=await trail();
     await changeTheme(otherTheme);
+    await waitForMap(page,{...origin,scope:'nearby'});
     await assertScope('nearby');
     await restored(nearbyPose,'Theme switch in nearby');
     assert.deepEqual(await readNeighbors(origin,jiuzhaiNeighbors),movedNeighbors);
@@ -508,6 +549,8 @@ async function checkRelief(browser){
     await page.locator('[data-locator-scale=nearby]').tap();
     const panda=page.locator('[data-locator-neighbor=jiuzhai-panda] .locator-name');
     await panda.waitFor();
+    assert.equal(await page.locator('#ha-scene').getAttribute('data-model'),'true','Nearby must use the model in 2D');
+    await page.locator('#ha-scene > canvas[data-terrain=close-jiuzhai]').waitFor();
     const before=await page.evaluate(()=>history.state.atlas.camera);
     assert.equal(await page.locator('[data-locator-dot]:visible').count(),3);
     await panda.tap();

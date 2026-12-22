@@ -317,7 +317,7 @@ function terrainSourceText(area,real=false){
     const view=rendererCache.get(canvas);
     if(!flight||!view?.detail) return;
     if(state.area.startsWith('close-')) terrainLayerReady(state.area);
-    const core=state.groupDetail?groupDetailCore(selectedGroupMember()):currentViewpoint()?.core||detailCoreId();
+    const core=currentPlaceScale()!=='local'?null:state.groupDetail?groupDetailCore(selectedGroupMember()):currentViewpoint()?.core||detailCoreId();
     if(core) terrainLayerReady(core);
     flight.duration=1100;
     smoothLocalFlight(view);
@@ -1799,7 +1799,7 @@ function renderReferencePreview(){
     // Aim for a readable separation on dense maps, then fit the farthest
     // point using the very same perspective lens as the terrain renderer.
     const closest=Math.min(...neighbors.map(({km})=>km));
-    const separation=Math.min(82,w*.22,h*.25);
+    const separation=neighbors.length===1?Math.min(165,w*.28,h*.55):Math.min(82,w*.22,h*.25);
     const preferred=terrainCameraScale(w,h,0)*2*Math.tan(terrainFov/2)*separation/(h*closest);
     const zoom=fitMapPoints(neighbors.map(({item})=>item.point),origin,0,85,Math.min(195,preferred),{
       area:state.area,vertical:overviewVertical,padX:32,padY:Math.min(64,h*.21)
@@ -1821,6 +1821,10 @@ function renderReferencePreview(){
       state.area=placeLocalArea(state.place,scale==='local'&&state.placeRelation&&currentViewpoint());
       updateViewpointUI();
       updateSaddleUI();
+    }else if(groupCloseup()){
+      // The two headwater lakes have separate close-ups but share a wider DEM.
+      const group=selectedGroup();
+      state.area=state.placeNearby&&group.regionalScale?group.area:groupCloseup().area||group.area;
     }
     updatePlaceLocator();
     const saved=poses[scale];
@@ -1835,6 +1839,16 @@ function renderReferencePreview(){
     }else{
       const local=groupPose(state.group,selectedGroupMember(),state.groupDetail,state.groupDirection);
       fly(local.values,true,local.angle,1050,true);
+    }
+    if(flight&&scale==='region'){
+      // Keep the departing relief while it is still large on screen. An
+      // immediate return to the regional DEM would flatten the whole valley.
+      const detail=rendererCache.get(canvas)?.detail;
+      if(detail&&detail!==region){
+        flight.departure={area:detail.id};
+        flight.departureCutoff=3;
+        flight.fromNearby=from==='nearby';
+      }
     }
     saveNavigationSnapshot();
   }
@@ -2117,7 +2131,7 @@ function renderReferencePreview(){
     const scenic=Boolean((state.groupDirection||state.placeRelation)&&currentPlaceScale()==='local');
     const groupLocationUV=group&&state.placeContext?uv(...groupLocation()):null;
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
-    const targetCore=scenic?(currentViewpoint()?.core||groupScenicCore):
+    const targetCore=currentPlaceScale()!=='local'?null:scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
     const stationArea=scenic?currentViewpoint()?.stationArea:null;
     const local=state.mode==='places'&&!state.placeContext;
@@ -2132,7 +2146,9 @@ function renderReferencePreview(){
     scene.dataset.scenic=String(scenic);
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
-      model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,warmSatellite:Boolean(flight?.to.zoom>=5&&state.mode==='places'&&(group||place&&!state.placeContext)),
+      model,scenic,nearby:state.placeNearby,extent:overviewScene()&&state.extent,stationArea,satellite:!model,
+      localRelief:state.placeNearby||flight?.fromNearby?clamp((camera.zoom-1.2)/3,0,1):0,
+      warmSatellite:Boolean(flight?.to.zoom>=5&&local&&!state.placeNearby&&(group||place)),
       lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,bottomInset:chapterInset,
       overlay:state.mode==='story'?chapters[story][6]:place?.[1]==='ice'?'glacier':null,
       amount:state.amount,
@@ -2141,7 +2157,7 @@ function renderReferencePreview(){
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
-    const loadingArea=state.ridge?state.area:local&&targetZoom>=5?state.area:null;
+    const loadingArea=state.ridge||state.placeNearby||local&&targetZoom>=5?state.area:null;
     followLayer(loadingArea,local&&targetZoom>106?targetCore:null);
     drawGroupMarkers(projected);
     const saddleDisplayed=drawSaddle(projected,model);
@@ -2198,7 +2214,7 @@ function renderReferencePreview(){
       canvas.dataset.cameraPitch=(Math.atan2(position.y-target.y,Math.hypot(position.x-target.x,position.z-target.z))*180/Math.PI).toFixed(3);
     }
     compass.querySelector('i').style.transform='rotate('+Number(nationalView.bearing(rendered).toFixed(3))+'deg)';
-    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||((place||groupLocationUV)&&model),projected,canvas.clientWidth,canvas.clientHeight);
+    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||((place||localPoint||groupLocationUV)&&model),projected,canvas.clientWidth,canvas.clientHeight);
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
     const regionalMosaic=currentImagery?.mosaic==='blue-marble-2004-07';
     const eox=closeupVisible&&!coreDate&&!regionalMosaic;
@@ -2208,7 +2224,7 @@ function renderReferencePreview(){
     const elevationCredit=glo90?(core?'高程 · Copernicus GLO-30 / GLO-90':'高程 · Copernicus GLO-90'):
       (core||detail.source==='copernicus-glo30')?'高程 · Copernicus GLO-30 / Mapzen Terrain Tiles':'高程 · Mapzen Terrain Tiles';
     setReadout('#ha-map-credit',nationalView.active()?'地势 · NOAA / Mapzen　 国界示意 · Natural Earth / 天地图':
-      model?'高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap':flat?elevationCredit:imageryCredit+'　 '+elevationCredit);
+      model?elevationCredit+'　 河流 · Natural Earth / OpenStreetMap':flat?elevationCredit:imageryCredit+'　 '+elevationCredit);
     setReadout('#ha-reading-credit',root.querySelector('#ha-map-credit').textContent);
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
     // Only identify the image actually in view. A late tile or a regional

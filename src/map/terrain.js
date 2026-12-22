@@ -212,15 +212,10 @@ function flatAtlasPixel(data,index,z,rise,run,tints){
   }
   data[index+3]=255;
 }
-function mapFallback(canvas,area,model,range,bottomInset){
-  const ctx=canvas.getContext('2d');
-  if(!ctx) return;
-  const night=nightTerrain();
-  const flatPaper=night?[17,41,65]:[222,219,194];
+function flatReliefImage(area,model,range,mask,night,flatPaper){
   const tints=night?nightTints:flatTints;
-  const key=model?'atlasRelief':'relief';
+  const key=state.placeNearby?'nearbyRelief':model?'atlasRelief':'relief';
   let image=area[key];
-  const mask=model?atlasMaskFor(canvas,range):null;
   if(!image||image.night!==night||(model&&area.lastRange!==range)){
     if(model) area.lastRange=range;
     image=document.createElement('canvas');
@@ -235,11 +230,16 @@ function mapFallback(canvas,area,model,range,bottomInset){
       if(model||night){
         const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
         const x=area.x0+col*dx/2000,y=area.z0+row*dy/2000;
-        const inside=model?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
+        const inside=model&&!state.placeNearby?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
         const selected=model&&range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
         const shade=.18+.82*Math.max(inside,selected);
-        flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy,tints);
+        const slope=state.placeNearby?.4:shade;
+        flatAtlasPixel(img.data,i*4,z,slope*(b-a)/dx,slope*(south-north)/dy,tints);
         if(!model) continue;
+        if(state.placeNearby&&area!==region&&area.id!=='locator-extent'){
+          const edge=Math.min(col,area.w-col-1,row,area.h-row-1);
+          img.data[i*4+3]=255*Math.min(1,edge/12);
+        }
         const grey=img.data[i*4+1];
         for(let k=0;k<3;k++){
           const c=img.data[i*4+k];
@@ -255,6 +255,15 @@ function mapFallback(canvas,area,model,range,bottomInset){
     }
     dest.putImageData(img,0,0);area[key]=image;
   }
+  return image;
+}
+function mapFallback(canvas,area,model,range,bottomInset){
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  const night=nightTerrain();
+  const flatPaper=night?[17,41,65]:[222,219,194];
+  const mask=model?atlasMaskFor(canvas,range):null;
+  const image=flatReliefImage(area,model,range,mask,night,flatPaper);
   const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
   const focus=range&&rangeSegment();
   const scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
@@ -286,7 +295,16 @@ function mapFallback(canvas,area,model,range,bottomInset){
     drawFlatProvinceLayer(ctx,area,x,y,w,h,canvas.width/canvas.clientWidth,mask);
     ctx.globalCompositeOperation='destination-over';
     ctx.drawImage(image,x,y,w,h);
-    if(x>.5||y>.5){
+    const marginX=13*w/image.width,marginY=13*h/image.height;
+    if(state.placeNearby&&area.id!=='locator-extent'&&
+        (x+marginX>0||y+marginY>0||x+w-marginX<canvas.width||y+h-marginY<height)){
+      // Fill uncovered parts of a wide or panned view in the same projection.
+      const base=researchExtentRelief(true);
+      const paper=flatReliefImage(base,true,null,mask,night,flatPaper);
+      const unit=w/(area.x1-area.x0);
+      ctx.drawImage(paper,x+(base.x0-area.x0)*unit,y+(base.z0-area.z0)*unit,
+        (base.x1-base.x0)*unit,(base.z1-base.z0)*unit);
+    }else if(!state.placeNearby&&(x>.5||y>.5)){
       const gradient=x>.5?ctx.createLinearGradient(x,0,x+w,0):ctx.createLinearGradient(0,y,0,y+h);
       gradient.addColorStop(0,'transparent');
       gradient.addColorStop(.075,'black');
@@ -324,7 +342,7 @@ function terrainMaterial(config={}){
   const values={
     night:false,
     rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
-    detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    detailShade:null,shadeBlend:0,localRelief:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,ridgeBounds:noClip,focusTone:noClip
   };
@@ -711,8 +729,10 @@ function getOptical(view,area){
   return entry.texture;
 }
 function satelliteScene(){
-  if(state.mode!=='places') return false;
-  if(state.group&&!groupCloseup()) return !state.placeContext;
+  // A locator stays on the relief map at every zoom, including during a
+  // flight between the regional and nearby frames.
+  if(state.mode!=='places'||currentPlaceScale()!=='local') return false;
+  if(state.group&&!groupCloseup()) return true;
   return Boolean(state.place||state.group)&&camera.zoom>=5;
 }
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
@@ -872,6 +892,7 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
     setUniforms(tile.material,{
       night:nightTerrain(),
       detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
+      localRelief:options.localRelief||0,
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
@@ -1086,7 +1107,7 @@ function drawTerrain(canvas,camera,options={}){
   if(!w||!h) return;
   // The same limit applies on entry and on the first manual orbit after a resize.
   const preferred=options.scenic?currentViewpoint()?.zoom:0;
-  const maxZoom=options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
+  const maxZoom=options.nearby?340:options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);
@@ -1102,13 +1123,16 @@ function drawTerrain(canvas,camera,options={}){
   const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
   const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
+  // Use the valley's elevation grid independently of its optical texture.
+  // The regional grid alone can put several lakes inside a single cell.
   const detail=options.departureArea?getArea(options.departureArea):
+    options.nearby?getArea(options.area):
     options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
   if(view) view.detail=detail;
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    const locator=options.model&&options.focus&&currentPlaceScale()!=='local';
+    const locator=options.model&&options.focus&&(state.placeContext||options.nearby&&detail===region);
     const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
     canvas.dataset.terrain=relief.id;
     canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery=canvas.dataset.rimImagery='';
@@ -1164,7 +1188,7 @@ function drawTerrain(canvas,camera,options={}){
   return (u,v)=>{
     const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
-    const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
+    const y=(groundHeight*.001+(options.satellite||options.nearby?.034:.18))*exaggeration;
     point.set(x,y,z);
     if(cameraSpace.copy(point).applyMatrix4(view.drawCamera.matrixWorldInverse).z>=0){
       // A point behind the eye is not a visible pin. Keep its homogeneous
@@ -1220,7 +1244,8 @@ function renderTerrainVectors(view,detail,zoom,options,core,coreWeight){
     }
     line(segment,color);
   }
-  function ribbon(points,color,width=options.model?.52:.041,height=.026,spacing=options.model?.85:.09){
+  const wide=options.model&&!options.nearby;
+  function ribbon(points,color,width=wide?.52:.041,height=.026,spacing=wide?.85:.09){
     const dense=[];
     for(let i=0;i<points.length-1;i++){
       const [ax,az]=world(...points[i]),[bx,bz]=world(...points[i+1]);
