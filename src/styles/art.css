@@ -188,7 +188,7 @@
 #hengduan-atlas .scene .atlas-labels{z-index:3}
 #hengduan-atlas .scene .section-marker{z-index:4}
 #hengduan-atlas .scene :is(.range-labels,.pins){z-index:5}
-#hengduan-atlas .scene :is(.map-brand,.map-discovery,.map-status,.map-facts,.compass,.place-locator){z-index:6}
+#hengduan-atlas .scene :is(.map-brand,.map-discovery,.map-status,.map-facts,.compass){z-index:6}
 #hengduan-atlas .scene .section-profile{z-index:7}
 #hengduan-atlas .scene .map-help{z-index:8}
 #hengduan-atlas[data-chapter=overview] .scene[data-range=""] .atlas-labels span{
@@ -285,12 +285,6 @@
   #hengduan-atlas .mobile-context-tools .map-facts .example{display:none}
   #hengduan-atlas .mobile-context-tools #ha-river{min-height:44px}
   #hengduan-atlas .mobile-context-tools .river-key{margin:0}
-  #hengduan-atlas .mobile-camera-tools .place-locator:not([hidden]){
-    display:flex;align-items:center;gap:8px;width:auto;min-height:44px;margin-inline-end:auto;padding:0 12px;
-    position:static;inset:auto;box-shadow:none;font-size:12px;min-width:0;text-align:start;
-  }
-  #hengduan-atlas .mobile-camera-tools .place-locator svg{width:34px;height:34px;flex:none}
-  #hengduan-atlas .mobile-camera-tools .locator-action{min-width:0;overflow-wrap:anywhere}
   #hengduan-atlas .mobile-map-switch{
     grid-area:4/1;display:grid;grid-template-columns:1fr 1fr;gap:5px;
     background:#172b23;border-top:1px solid #526e5c;
@@ -350,7 +344,7 @@
 #hengduan-atlas .map-fullscreen-status:empty{display:none}
 #hengduan-atlas:fullscreen{overflow:auto;background:var(--atlas-paper)}
 @media(max-width:760px), (pointer:coarse) and (max-height:530px){
-  #hengduan-atlas .camera-actions .map-fullscreen-status{top:auto;bottom:calc(100% + 6px)}
+  #hengduan-atlas .mobile-camera-tools .map-fullscreen-status{top:auto;bottom:calc(100% + 6px)}
 }
 @media(max-width:430px){
   #hengduan-atlas .camera-actions .map-fullscreen-label{display:none}

@@ -361,18 +361,17 @@ function createRenderer(canvas){
   orbit.listenToKeyEvents(canvas);
   const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,opticalAnisotropy,
     terrain:new Map(),images:new Map(),overlayKey:null,scale:1240,size:[],projection:null,detail:region,controlTime:0};
-  orbit.addEventListener('start',()=>{
-    if(mapView.hidden) return;
-    flight=null;
-  });
   orbit.addEventListener('change',()=>{
-    if(mapView.hidden||flight||!orbit.enabled) return;
+    if(mapView.hidden||!orbit.enabled) return;
+    // A tap on the terrain starts an orbit without moving it. Only an
+    // actual rotation, pan or zoom takes control from a travelling camera.
+    flight=null;
     const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
     // Use the destination's declared coverage while its tile is still loading.
     // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
     // The locator covers the northern headwaters beyond the main DEM.
     // Its first orbit update must not push a centred pin out of view.
-    const bounds=state.mode==='places'&&state.placeContext?satelliteData.regional.bounds:
+    const bounds=state.mode==='places'&&currentPlaceScale()!=='local'?satelliteData.regional.bounds:
       satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
     const [west,south,east,north]=bounds||demSource.regional.bounds;
     const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
@@ -395,6 +394,10 @@ function createRenderer(canvas){
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
     if(!moved) return;
+    // A pan keeps the orbit target at its old height. Remember the offset
+    // from the ground so that returning does not shift the image uphill.
+    const ground=currentElevation(view.detail,x,z)*.001+(view.elevationHandoff?.value||0);
+    pose.lift=orbit.target.y-ground*vertical;
     Object.assign(camera,pose);
     holdMapLabels();
     scheduleNavigationSnapshot();
@@ -990,9 +993,9 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
       :(currentElevation(detail,x,z)*.001+correction)*exaggeration;
     const tilt=pose.angle*Math.PI/180;
     const distance=view.scale/pose.zoom;
-    orbit.target.set(x,elevation,z);
+    orbit.target.set(x,elevation+(pose.lift||0),z);
     camera3d.position.set(x+Math.sin(pose.yaw)*Math.cos(tilt)*distance,
-      elevation+Math.sin(tilt)*distance,z+Math.cos(pose.yaw)*Math.cos(tilt)*distance);
+      orbit.target.y+Math.sin(tilt)*distance,z+Math.cos(pose.yaw)*Math.cos(tilt)*distance);
     camera3d.lookAt(orbit.target);
   }else if(switched||correction!==previous){
     // Only carry the difference between the two DEMs; orbit and pan maintain
@@ -1094,7 +1097,7 @@ function drawTerrain(canvas,camera,options={}){
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    const locator=options.model&&options.focus&&state.placeContext;
+    const locator=options.model&&options.focus&&currentPlaceScale()!=='local';
     const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
     canvas.dataset.terrain=relief.id;
     canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery=canvas.dataset.rimImagery='';

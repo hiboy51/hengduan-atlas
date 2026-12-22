@@ -14,12 +14,12 @@ async function checkLargeMobileText(browser) {
       await page.addStyleTag({content: 'html { font-size: 200% !important; }'});
       await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.mode === 'webgl');
       const readLayoutIssues = () => page.evaluate(() => {
-        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.mobile-camera-tools .compass,.mobile-camera-tools .map-help summary,.mobile-camera-tools .place-locator,.map-brand small,.map-fullscreen-toggle';
+        const selectors = '.head .mast,.head .modes button,.rail button,.mobile-map-switch button,.camera-actions .compass,.camera-actions .map-help summary,.mobile-camera-tools [data-locator-scale],.mobile-camera-tools [data-place-group],.mobile-camera-tools [data-locator-map],.map-brand small,.map-fullscreen-toggle';
         const controls = [...document.querySelectorAll(selectors)].filter(node => node.getClientRects().length);
         const rects = controls.map(node => ({node, name: node.textContent.trim(), box: node.getBoundingClientRect()}));
         const issues = [];
-        const compass = document.querySelector('.mobile-camera-tools .compass');
-        const fullscreen = document.querySelector('.mobile-camera-tools .map-fullscreen-toggle');
+        const compass = document.querySelector('.camera-actions .compass');
+        const fullscreen = document.querySelector('.camera-actions .map-fullscreen-toggle');
         if (!compass || !fullscreen || compass.nextElementSibling !== fullscreen.parentElement) {
           issues.push('Fullscreen is not next to north');
         } else {
@@ -276,7 +276,7 @@ async function checkStartup(browser) {
       const after = await page.locator('#hengduan-atlas').boundingBox();
       assert.ok(Math.abs(before.height - after.height) <= 1, 'Startup should reserve the atlas height');
       if (mobile) {
-        await page.locator('.mobile-camera-tools .map-fullscreen-toggle').waitFor();
+        await page.locator('#ha-scene .camera-actions .map-fullscreen-toggle').waitFor();
         await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
         assert.equal(yalaRequests(), 1, 'Direct landmark requests must be reused, not repeated');
       } else {

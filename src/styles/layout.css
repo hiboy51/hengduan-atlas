@@ -631,23 +631,17 @@
   pointer-events:none;
 }
 
-#hengduan-atlas .place-locator{
-  position:absolute;
-  left:22px;
-  bottom:69px;
-  z-index:4;
-  width:128px;
-  padding:3px 3px 6px;
-  border:1px solid #849d87;
-  border-radius:7px;
-  background:#182d27f5;
-  color:#fff0cf;
-  font-size:12px;
-  font-weight:700;
+#hengduan-atlas .scene .locator-controls{
+  position:absolute;left:22px;bottom:63px;z-index:7;width:max-content;min-width:128px;
+  padding-inline:1px;
 }
-#hengduan-atlas .place-locator:hover{background:#294438}
-#hengduan-atlas .place-locator svg{width:100%;display:block;pointer-events:none}
-#hengduan-atlas .place-locator text{fill:#f6e9cb;font-size:10px}
+#hengduan-atlas .scene [data-locator-map]{
+  display:block;width:100%;padding:2px 3px;border:0;border-radius:5px;background:none;
+  font-size:12px;font-weight:700;
+}
+#hengduan-atlas .scene [data-locator-map]:hover{background:#ffffff18}
+#hengduan-atlas [data-locator-map] svg{width:120px;height:97px;display:block;margin:auto;pointer-events:none}
+#hengduan-atlas [data-locator-map] text{fill:#f6e9cb;font-size:10px}
 #hengduan-atlas .locator-ranges path{fill:none;stroke:#a6aa78;stroke-width:3;stroke-linecap:round;opacity:.7}
 #hengduan-atlas .locator-rivers path{fill:none;stroke:#79c3ce;stroke-width:.85;opacity:.85}
 #hengduan-atlas .locator-dot{fill:#ffdc99;stroke:#1d3228;stroke-width:1.7}
@@ -657,10 +651,6 @@
   border-width:2px;
   background:#ffd583;
 }
-@media(max-width:760px){
-  #hengduan-atlas .place-locator{left:12px;bottom:83px;width:91px;font-size:11px}
-}
-
 #hengduan-atlas .scene[data-model=true] .atlas-labels span{
   padding:3px 6px;
   color:#fff4da;

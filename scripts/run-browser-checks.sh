@@ -31,6 +31,7 @@ case "$suite" in
   navigation-mobile|navigation-desktop|navigation-reference) run web "${suite#navigation-}" ;;
   exploration) node scripts/check-pinyin.cjs; run exploration; run navigation; run appearance ;;
   trails) run trails ;;
+  locator-neighbors) run locator-neighbors ;;
   chapters) run chapters; run chapter-touch ;;
   west-sichuan) run west-sichuan ;;
   flight-*)

@@ -55,22 +55,21 @@ groupDirection.dataset.groupDirection='';
 groupDirection.hidden=true;
 root.querySelector('.context-navigation').append(groupReset,groupDirection);
 
-const leaveGroupDetail=()=>state.groupDetail?openGroupDetail():returnToLandmarkGroup();
-const groupReturnButton=modeButton('看周边地标',leaveGroupDetail);
-groupReturnButton.dataset.placeGroup='';
-groupReturnButton.className='group-return';
-groupReturnButton.hidden=true;
-scene.append(groupReturnButton);
-const groupReadingReturn=modeButton('看周边地标',leaveGroupDetail);
-groupReadingReturn.dataset.placeGroup='';
+// Visiting the whole group is a new destination. Only the back button
+// restores an earlier member, direction, or camera.
+const groupReturnButton=scene.querySelector('.group-return');
+const groupReadingReturn=groupReturnButton.cloneNode(true);
 groupReadingReturn.className='group-reading-return';
-groupReadingReturn.hidden=true;
 root.querySelector('.context-navigation').append(groupReadingReturn);
+const groupLinks=[groupReturnButton,groupReadingReturn];
+for(const button of groupLinks){
+  button.addEventListener('click',()=>openLandmarkGroup(button.dataset.placeGroup));
+}
 
 const groupOverlay=document.createElement('div');
 groupOverlay.className='group-overlay';
 groupOverlay.hidden=true;
-groupOverlay.setAttribute('aria-label','聚落地标');
+groupOverlay.setAttribute('aria-label','群景地标');
 const groupSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');
 groupSVG.setAttribute('aria-hidden','true');
 const groupLine=document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -93,9 +92,8 @@ function groupDeparture(){
   return view?.detail&&view.detail!==region?{area:view.detail.id,core:view.core?.id}:null;
 }
 function flyBackToGroup(pose,heightScale,departure){
-  fly([pose.u,pose.v,pose.zoom,pose.yaw],true,pose.angle,1050,true);
+  flyToSavedPose(pose,heightScale);
   if(flight){
-    flight.toVertical=heightScale;
     // Keep the nearer surface while pulling back; switch once the core has faded.
     flight.departure=departure;
     flight.departureCutoff=Math.max(108,pose.zoom*1.04);
@@ -232,7 +230,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
   Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
-    placeContext:false,locatorPose:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
+    placeContext:false,placeNearby:false,locatorPoses:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
@@ -240,7 +238,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   scrollToMapOnMobile();
 }
 function clearLandmarkGroup(){
-  Object.assign(state,{group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
+  Object.assign(state,{placeContext:false,placeNearby:false,locatorPoses:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
 }
 
 function syncGroupUI(){
@@ -249,13 +247,13 @@ function syncGroupUI(){
   groupDirection.hidden=!member?.target||state.groupDetail;
   groupDirection.setAttribute('aria-pressed',String(Boolean(state.groupDirection)));
   groupDirection.textContent=state.groupDirection?'看周边地形':'观景视角';
-  const origin=state.groupReturn;
-  const nearby=state.groupDetail?state.group:state.place&&(origin?.id||groupLinksForPlace(state.place)?.[0]);
-  const sameReturn=origin&&navigationDepth===origin.depth+1&&backTarget?.group===origin.id;
-  groupReturnButton.hidden=groupReadingReturn.hidden=!nearby||Boolean(sameReturn);
-  if(nearby){
-    const name=state.groupDetail&&!groupCloseup()?member.label:groupDestination(nearby);
-    groupReturnButton.textContent=groupReadingReturn.textContent='看'+name;
+  const destination=state.groupDetail?state.group:state.place&&(state.groupReturn?.id||groupLinksForPlace(state.place)?.[0]);
+  const sameReturn=navigationDepth>0&&backTarget?.group===destination&&!backTarget?.member;
+  for(const button of groupLinks){
+    button.hidden=!destination||sameReturn;
+    if(button.hidden||button.dataset.placeGroup===destination) continue;
+    button.dataset.placeGroup=destination;
+    button.querySelector('span').textContent='欣赏'+(groupNames[destination]||landmarkGroups[destination].title)+'群景';
   }
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
@@ -315,7 +313,7 @@ function groupMemberElevation(member,group){
 function renderGroupReading(){
   const group=selectedGroup(),member=selectedGroupMember();
   if(member) setGeographicText(tag,[group.title,member.section].filter(Boolean).join(' · '));
-  else tag.textContent='地标聚落';
+  else tag.textContent='群景';
   setGeographicText(title,member?.label||group.title);
   description.textContent=member?(member.note||geoPlaceNarrative[member.place]||catalogAdditions[member.place]?.description||''):group.lead;
   renderAtlasArticle(null,null);

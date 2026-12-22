@@ -39,7 +39,7 @@ async function checkNearby(page,mobile){
   const nearby=page.locator('button[data-place-group]:visible');
   assert.equal(await nearby.count(),1);
   assert.ok(await page.locator(mobile?'.group-return':'.group-reading-return').isVisible());
-  assert.equal(await nearby.innerText(),'看九寨沟周边');
+  assert.equal(await nearby.innerText(),'欣赏九寨沟群景');
 }
 async function check(browser,width){
   const mobile=width<760;
@@ -77,7 +77,7 @@ async function check(browser,width){
       const back=page.locator('button[data-primary-back]:visible');
       assert.equal(await back.count(),1);
       assert.equal(await page.locator('[data-place-group]:visible').count(),0);
-      assert.equal(await back.innerText(),'回九寨沟周边');
+      assert.equal(await back.innerText(),'回九寨沟群景');
       await back.click();
       await page.waitForFunction(()=>location.hash==='#group=jiuzhai');
       await showMap();

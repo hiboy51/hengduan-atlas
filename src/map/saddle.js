@@ -86,15 +86,15 @@ function passViewFor(id,requested=null){
 }
 function setPassView(mode){
   const id=state.place;
-  if(!passSaddles[id]||state.passView===mode&&!state.placeContext||passViewFor(id,mode)!==mode) return;
+  if(!passSaddles[id]||state.passView===mode&&currentPlaceScale()==='local'||passViewFor(id,mode)!==mode) return;
   navigateAtlas(()=>{
     state.passView=mode;
     state.placeRelation=mode==='viewpoint';
-    setPlaceScope(false);
+    setPlaceScope();
   });
 }
 function currentSaddle(){
-  return state.mode==='places'&&state.passView==='saddle'&&!state.placeContext?passSaddles[state.place]:null;
+  return state.mode==='places'&&state.passView==='saddle'&&currentPlaceScale()==='local'?passSaddles[state.place]:null;
 }
 function saddleSide(point,center){
   const [x,z]=world(...point),[cx,cz]=world(...center);
@@ -110,7 +110,7 @@ function updateSaddleUI(){
   saddleButtons.viewpoint.hidden=!currentViewpoint();
   saddleReading.hidden=!isPass||Boolean(data&&!active);
   for(const [mode,button] of Object.entries(saddleButtons)){
-    button.setAttribute('aria-pressed',String(Boolean(data&&!state.placeContext&&mode===state.passView)));
+    button.setAttribute('aria-pressed',String(Boolean(data&&currentPlaceScale()==='local'&&mode===state.passView)));
   }
   if(!active) saddleGraphic.hidden=true;
   if(id===renderedSaddle) return;

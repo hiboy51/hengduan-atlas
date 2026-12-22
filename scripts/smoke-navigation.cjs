@@ -108,7 +108,7 @@ async function check(browser,width,height){
         if(view==='full')await press(page.locator('.sheet-handle'));
         if(view!=='map')await page.locator('#hengduan-atlas[data-sheet='+view+']').waitFor();
       }
-      const rect=await primary('回雅拉周边');
+      const rect=await primary('回雅拉群景');
       if(view==='map')mapButton=rect;
       else if(mobile)assert.deepEqual(rect,mapButton,view+' shifted the return control');
       assert.equal(await page.locator('[data-place-group]:visible').count(),0);

@@ -12,9 +12,9 @@ const viewpointButtons=['观景视角','查看观景点'].map((label,index)=>{
   button.setAttribute('aria-pressed','false');
   button.addEventListener('click',()=>{
     const together=index===0;
-    if(state.placeRelation===together&&!state.placeContext) return;
+    if(state.placeRelation===together&&currentPlaceScale()==='local') return;
     state.placeRelation=together;
-    setPlaceScope(false);
+    setPlaceScope();
   });
   viewpointControls.append(button);
   return button;
@@ -162,8 +162,8 @@ function updateViewpointUI(){
     viewpointGraphic.hidden=true;
     return;
   }
-  viewpointButtons[0].setAttribute('aria-pressed',String(!state.placeContext&&state.placeRelation===true));
-  viewpointButtons[1].setAttribute('aria-pressed',String(!state.placeContext&&state.placeRelation!==true));
+  viewpointButtons[0].setAttribute('aria-pressed',String(currentPlaceScale()==='local'&&state.placeRelation===true));
+  viewpointButtons[1].setAttribute('aria-pressed',String(currentPlaceScale()==='local'&&state.placeRelation!==true));
   viewpointLabels[0].text.textContent='观景点 · '+relation.label;
   const name=relation.subject||places[relation.target][0];
   viewpointLabels[1].text.textContent=name;
@@ -202,7 +202,7 @@ function viewpointPose(id,relation){
 }
 function drawViewpoint(projected){
   const relation=currentViewpoint();
-  const enabled=relation&&state.placeRelation===true&&!state.placeContext;
+  const enabled=relation&&state.placeRelation===true&&currentPlaceScale()==='local';
   viewpointGraphic.hidden=!enabled;
   if(!enabled) return false;
   const w=canvas.clientWidth,h=canvas.clientHeight;

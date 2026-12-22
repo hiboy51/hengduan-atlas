@@ -57,20 +57,20 @@ function tripButton([target,label]){
   button.textContent=label+' →';
   button.dataset.tripTarget=target;
   button.addEventListener('click',()=>{
-    if(!columnView.hidden&&state.place===target&&!state.placeContext){
+    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'){
       navigateAtlas(()=>{
         openMap();
         setMobileView('map');
         // Viewpoints and passes can intentionally replace the ordinary pin.
         if(closeupAnchor.hidden&&!state.placeRelation&&!state.passView){
-          setPlaceScope(false,target,null,camera);
+          setPlaceScope(target,null,camera);
         }
       });
       return;
     }
     const local=groupDirectoryMembers.find(entry=>entry.member.id===target);
     const valley=lakeFraming[state.place||groupCloseup()?.id]?.valley;
-    const from=!state.placeContext&&valley&&valley===lakeFraming[target]?.valley?camera:null;
+    const from=currentPlaceScale()==='local'&&valley&&valley===lakeFraming[target]?.valley?camera:null;
     if(local) openLandmarkGroup(local.id,target,!local.member.target,null,from);
     else showPlace(target,from,viewpointRelations[target]?'viewpoint':null);
   });

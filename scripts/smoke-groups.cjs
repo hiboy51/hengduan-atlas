@@ -51,7 +51,7 @@ function memberControl(page, id) {
   return page.locator('.group-overlay button[data-group-marker=' + JSON.stringify(id) + ']').filter({visible: true});
 }
 
-async function returnToGroup(page, group, label='回'+groupNames[group]+'周边', touch=false) {
+async function returnToGroup(page, group, label='回'+groupNames[group]+'群景', touch=false) {
   const back=page.locator('button[data-primary-back]:visible');
   assert.equal(await back.count(),1,'Only one back action should be visible');
   assert.equal(await page.locator('[data-place-group]:visible').count(),0,'Do not repeat the primary return');

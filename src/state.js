@@ -21,7 +21,7 @@ const groupNames={
   'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟'
 };
 function groupDestination(id){
-  return groupNames[id]?groupNames[id]+'周边':landmarkGroups[id].title;
+  return groupNames[id]?groupNames[id]+'群景':landmarkGroups[id].title;
 }
 function geographicFocus(){
   return ridgeMapScene()&&Boolean(state.ridge||state.indexRiver);
@@ -32,8 +32,9 @@ function navigationPlaceName(id){
 function currentDestination(){
   if(exploreDialog.open) return {explore:true,name:exploreInput.value.trim()?'搜索结果':exploreBrowse?'地标列表':'探索'};
   if(!columnView.hidden) return columnArticle?{name:'正文',article:columnArticle,section:columnSection}:{name:'专题目录',directory:true};
-  if(state.group) return {name:selectedGroupMember()?.label||groupDestination(state.group),group:state.group,member:state.groupMember};
-  if(state.place) return {name:navigationPlaceName(state.place)};
+  const scope=state.placeNearby?'附近':state.placeContext?'全局位置':'';
+  if(state.group) return {name:(selectedGroupMember()?.label||groupDestination(state.group))+scope,group:state.group,member:state.groupMember};
+  if(state.place) return {name:navigationPlaceName(state.place)+scope};
   if(state.preview) return {name:state.preview.name};
   if(state.mode==='places') return {name:'地标目录'};
   if(state.ridge) return {name:rangeSegment()?.name||mountainRanges[state.ridge].name.split('—').at(-1)};
@@ -113,20 +114,24 @@ function atlasRoute(){
 
 function mapSceneKey(map){
   if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.ridge&&map.rangeSegment,map.indexRiver,Boolean(map.extent)]);
-  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),Boolean(map.placeContext)]);
-  if(map.place) return JSON.stringify(['place',map.place,Boolean(map.placeContext),Boolean(map.placeRelation),map.passView]);
+  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),currentPlaceScale(map)]);
+  if(map.place) return JSON.stringify(['place',map.place,currentPlaceScale(map),Boolean(map.placeRelation),map.passView]);
   if(map.preview) return JSON.stringify(['preview',map.preview.id]);
   return 'directory';
 }
 
-function navigationSnapshot(){
+function currentMapPose(){
   // Automatic travel belongs to its destination. A gesture cancels the
   // flight, so snapshots then follow the reader's live camera instead.
+  return {camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical};
+}
+
+function navigationSnapshot(){
   return {
     route:atlasRoute(),depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
-    map:{...state},camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical,
+    map:{...state},...currentMapPose(),
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
     topic:columnTopic,article:columnArticle,
