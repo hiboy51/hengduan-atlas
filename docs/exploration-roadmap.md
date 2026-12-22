@@ -1,5 +1,14 @@
 # 穿行横断 · 开发计划
 
+## 欣赏九寨沟群景（2026-12-22 · Penpot 原型待验收）
+
+[底栏改前改后](../dist/geo-review/admire/sheet.png) · [近景与群景](../dist/geo-review/admire/compare.html#Near) · [试长地名](../dist/geo-review/admire/lengths.html) · [手机底栏 150%](../dist/geo-review/admire/index.html?v=ML&s=Near&scale=1.5)
+
+- **本轮原计划**　入口统一为「欣赏九寨沟群景」。手机进入后显示「九寨沟群景」，桌面保留「群景」类别和「九寨沟 · 三沟水景」标题。长箭头、下划线和当前视角的选中底色沿用上版。390 像素宽时，每一档从 60 调为 56 像素，群景点击区由 121 × 44 增至 151 × 44 像素。320 像素宽时，最长的「欣赏四姑娘山群景」与三档视角同排，点击区间隔 8 像素。放大后空间不足就让整个入口另起一行。进入群景和返回仍各点一次。
+- **本轮追加**　为带中点的长标题补充分行位置。短屏下单独排底栏。320 × 568 视口把底栏字号放到 200% 时，收窄入口内边距，熊猫海与「近景」的点击区间隔约 45 像素。修正放大后浅色选中项的字色。保留五花海与熊猫海、珍珠滩瀑布、镜海的原投影，没有新增推荐。
+- **验证范围**　17 个地标组的短名与完整标题，按六种栏宽、两种主题和四档字号验证 [1,632 个独立样例](../dist/geo-review/admire/checks/lengths.json)。默认短名 204 例均为单行。另用 [40 组手机整页原型](../dist/geo-review/admire/checks/expanded.json) 检查放大底栏、标记遮挡、群景内换主题及原路返回。Penpot 已回读 28 张主画板、20 张返回画板和 152 条连线。[网页与离线点按](../dist/geo-review/admire/checks/verify.log)共 20 组通过，覆盖桌面、四种模拟手机视口、深浅主题、21 条导航路径和六处群景往返。图集原有构建和检查通过，首页摘要未变。
+- **后续计划**　原型确认后接入实际地图，先测真实系统字号、手势和镜头，再检查加载中返回、跨地标切档与群景内跳转。此前资料待核项保留。未上传或发布。
+
 ## 群景入口与长地名（2026-12-22 · Penpot 原型待验收）
 
 [改前改后](../dist/geo-review/entry/sheet.png) · [双端明暗对照](../dist/geo-review/entry/compare.html) · [长地名与字号](../dist/geo-review/entry/lengths.html) · [点按记录](../dist/geo-review/entry/checks/verify.log) · [排版记录](../dist/geo-review/entry/checks/lengths.json)
