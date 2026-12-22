@@ -81,7 +81,7 @@ async function checkExtent(browser, viewport, flat=false) {
   } finally { await page.close(); }
 }
 
-async function gotoScenic(page,hash,{area,stationArea,label},group){
+async function gotoScenic(page,hash,{area,stationArea,label,regional},group){
   const progress=await page.evaluateHandle(hash=>{
     const start=performance.now();
     location.hash=hash;
@@ -143,6 +143,7 @@ async function gotoScenic(page,hash,{area,stationArea,label},group){
       distance:distance?.textContent,
       badgeVisible:!distance?.hidden&&complete(distance),
       reading:document.querySelector(group?'.group-map-tip':'.sight-distance-reading')?.textContent,
+      regionalNote:!group&&!document.querySelector('.viewpoint-reading small').hidden,
       w:scene.clientWidth,h:scene.clientHeight
     };
   },{group});
@@ -151,8 +152,10 @@ async function gotoScenic(page,hash,{area,stationArea,label},group){
   assert.ok(result.labels.every(Boolean),hash+' is missing a label '+JSON.stringify(result));
   assert.ok(result.points.every(([x,y])=>x>0&&x<result.w&&y>0&&y<result.h),hash+' has an offscreen endpoint');
   assert.match(result.distance,/^直线(?:约 [\d.]+ (?:米|公里)|不足 10 米)$/);
-  assert.ok(result.reading?.includes(result.distance),hash+' is missing the distance in its reading panel');
+  assert.equal(result.reading,result.distance+(regional?' · 区域地形示意':' · 地形示意'),hash);
+  assert.equal(result.regionalNote,Boolean(regional),hash+' regional imagery note');
   const expected={
+    '#place=jianziwan-bends-view':'直线约 840 米',
     '#place=lijiang-black-dragon':'直线约 24.1 公里',
     '#place=nuorilang-lookout':'直线约 70 米',
     '#group=gongga&member=yaha':'直线约 22.2 公里',

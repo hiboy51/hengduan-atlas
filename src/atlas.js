@@ -115,7 +115,7 @@ function landmarkCategoryText(id){
 }
 /* @include src/map/elevations.js */
 /* @include-line content/landmark-geography.js */
-const principalRivers=[["367","岷江","长江上游支流，大渡河在乐山汇入岷江。",[103.57,31.47]],["309","大渡河","经川西高山峡谷，在乐山汇入岷江。",[102.19,29.63]],["540","雅砻江","在攀枝花汇入金沙江；上游部分河段分隔大雪山与沙鲁里山。",[101.1,29.62]],["15","金沙江","长江上游，在宜宾与岷江汇合后，干流通常称长江。",[99.03,29.61]],["40","澜沧江","中国境内河段称澜沧江，出境后称湄公河，最终注入南海。",[98.59,28.26]],["146","怒江","出境后的河流称萨尔温江，流向安达曼海。",[98.8,27.83]]];
+const principalRivers=[["367","岷江","长江上游支流，大渡河在乐山汇入岷江。",[103.57,31.47]],["309","大渡河","经川西高山峡谷，在乐山汇入岷江。",[102.19,29.63]],["540","雅砻江","上游部分河段流经大雪山与沙鲁里山之间，在攀枝花汇入金沙江。",[101.1,29.62]],["15","金沙江","长江上游，在宜宾与岷江汇合后，干流通常称长江。",[99.03,29.61]],["40","澜沧江","出境后称湄公河，流入南海。",[98.59,28.26]],["146","怒江","出境后称萨尔温江，流入安达曼海。",[98.8,27.83]]];
 const ridgeRiverPalette=['#efd0ff','#88daff','#a6e679','#ffd063','#4fe8d3','#81aaff'];
 /* @include-line data/vectors/principal-rivers.js */
 const researchAreaAnchors=[["北缘","昌都—德格—马尔康—若尔盖",[102.96,33.58],"若尔盖"],["西缘","类乌齐—察隅—腾冲",[98.5,25.02],"腾冲"],["南缘","保山—南涧—攀枝花—寻甸以北",[101.72,26.58],"攀枝花"],["东缘","文县—北川—都江堰—天全—永善—会泽以西",[103.62,31.0],"都江堰"]];
@@ -246,8 +246,8 @@ chapters.climate[7]=placeCamera('gongga');
 chapters.life[7]=placeCamera('milk');
 chapters.people[7]=[...uv(98.86,28.87),2.9,.12];
 chapters.ice[7]=placeCamera('hailuo');
-chapters.overview[3]='拖动环绕，滚轮或双指缩放，右键或双指移动平移。点「全屏地图」可专注探索山河。';
-chapters.relief[3]='移动剖切线，比较这条真实地形剖面上的低谷与高峰。';
+chapters.overview[3]='拖动旋转，滚轮或双指缩放，右键拖动或双指平移。';
+chapters.relief[3]='移动剖切线，比较谷底和山脊的海拔。';
 chapters.rivers[3]='选一条江，顺流看它在哪里转弯。';
 chapters.climate[3]='移动滑块可高亮指定海拔。植被和雪线还会随坡向、地点及季节变化。';
 chapters.life[3]='俯视亚丁的高山谷地与湖盆。';
@@ -1284,7 +1284,7 @@ function renderAtlasArticle(story,place){
     const narrative=document.createElement('div');
     narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。</p></section>';
     guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
-    guide.querySelector('p').textContent='在雅砻江和大渡河之间，找到大雪山的主峰贡嘎。翻到东坡，高处的积雪压实成冰，沿海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
+    guide.querySelector('p').textContent='雅砻江和大渡河之间，大雪山的主峰是贡嘎。东坡高处的积雪压实成冰，顺着海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
     const scope=document.createElement('details');
     scope.innerHTML='<summary>地图范围与划分依据</summary>';
     const bounds=document.createElement('p');
@@ -1581,7 +1581,7 @@ function renderReferencePreview(){
   const candidate=state.preview;
   tag.textContent='参考定位'+(candidate.region?' / '+candidate.region:'');
   setGeographicText(title,candidate.name);
-  description.textContent='地图标出其大致位置。';
+  description.textContent='图钉标示大致位置。';
   renderAtlasArticle(null,null);
   if(candidate.source?.startsWith('https://')){
     const source=document.createElement('a');
@@ -1701,7 +1701,7 @@ function renderReferencePreview(){
     if(!state.place){
       tag.textContent='地标探索';
       title.textContent='在地图上选一处';
-      description.textContent='可按山峰、湖泊、冰川等类别浏览，也可以直接搜地名。';
+      description.textContent='按类别浏览，或搜索地名。';
       renderAtlasArticle(null,null);
       action.textContent='回到地图导览';
       syncChapter();

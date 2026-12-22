@@ -58,8 +58,8 @@ saddleReading.setAttribute('aria-label','垭口地形说明');
 const saddleTitle=saddleElement('h2');
 const saddleIntro=saddleElement('p');
 const saddleLegend=saddleElement('p','saddle-legend');
-saddleLegend.append(saddleElement('span','saddle-key-ridge','绿实线：顺山脊，两头高'),
-  saddleElement('span','saddle-key-cross','金虚线：横切山脊，两头低（不是路线）'));
+saddleLegend.append(saddleElement('span','saddle-key-ridge','绿实线沿山脊，两头高'),
+  saddleElement('span','saddle-key-cross','金虚线横切山脊，两头低'));
 const saddleProfile=saddleElement('figure','saddle-profile');
 saddleProfile.hidden=true;
 const saddleProfileSvg=saddleSvgElement('svg',{viewBox:'0 0 320 112','aria-hidden':'true'});
@@ -123,12 +123,12 @@ function updateSaddleUI(){
   saddleFoot.hidden=!data;
   if(!data){
     saddleTitle.textContent='看山口周边';
-    saddleIntro.textContent='沿山脊找两侧山肩之间的低处。间距约 30 米的高程网格难以准确分辨鞍部。';
+    saddleIntro.textContent='两侧山肩之间的低处就是鞍部。这里的高程网格间距约 30 米，难以辨清鞍部的具体位置。';
     return;
   }
-  saddleTitle.textContent='沿山脊是低处，横过山脊是高处';
-  saddleIntro.textContent='从谷底翻山，路在垭口附近越过最高处。沿山脊走到同一个地方，脚下却是两座山肩间的凹口。';
-  saddleFoot.textContent=data.offset?'剖面中心取地标旁约 '+data.offset+' 米处的地形低点。':'剖面穿过地图标出的垭口位置。';
+  saddleTitle.textContent='垭口的两条地形剖面';
+  saddleIntro.textContent='顺着山脊望去，垭口是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。';
+  saddleFoot.textContent=data.offset?'剖面中心在距图钉约 '+data.offset+' 米的鞍部低处。':'剖面穿过地图标出的垭口位置。';
   saddleCoordinate.href=catalogAdditions[id].source;
   const [pass,a,b]=saddleMarkers;
   pass.text.textContent=data.offset?'鞍部低处':'垭口 · 低处';
@@ -172,8 +172,8 @@ function updateSaddleProfile(data){
   saddleProfileSvg.append(saddleSvgElement('circle',{cx:160,cy:centerY,r:'4',class:'saddle-profile-pass'}));
   const at=(trace,i)=>Math.round(trace[i]/10)*10;
   const [ridge,cross]=traces;
-  saddleNumbers.textContent='30 米网格取样（约）：顺山脊 '+at(ridge,0)+' → '+at(ridge,20)+' → '+at(ridge,40)+
-    ' 米；横切 '+at(cross,0)+' → '+at(cross,20)+' → '+at(cross,40)+' 米。';
+  saddleNumbers.textContent='海拔取自 30 米网格，均为约值。顺山脊 '+at(ridge,0)+' → '+at(ridge,20)+' → '+at(ridge,40)+
+    ' 米。横切 '+at(cross,0)+' → '+at(cross,20)+' → '+at(cross,40)+' 米。';
   saddleProfile.hidden=false;
 }
 

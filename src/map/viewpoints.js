@@ -139,7 +139,7 @@ const viewpointReadingText=document.createElement('p');
 const viewpointReadingDistance=document.createElement('p');
 viewpointReadingDistance.className='sight-distance-reading';
 const viewpointReadingNote=document.createElement('small');
-viewpointReadingNote.textContent='沿观景方向的地形示意，不是现场实景。';
+viewpointReadingNote.textContent='近景和远景的影像分辨率不同。';
 const viewpointSource=document.createElement('a');
 viewpointSource.textContent='观景资料';
 const viewpointTarget=document.createElement('a');
@@ -173,8 +173,8 @@ function updateViewpointUI(){
     viewpointDistance.textContent=distance;
     mapLabelMeasures.delete(viewpointDistance);
   }
-  viewpointReadingDistance.textContent=distance+'，不是行走距离。';
-  viewpointReadingNote.textContent=relation.regional?'用区域地形显示观景方向，远处与近处的影像精度不同。':'沿观景方向的地形示意，不是现场实景。';
+  viewpointReadingDistance.textContent=distance+(relation.regional?' · 区域地形示意':' · 地形示意');
+  viewpointReadingNote.hidden=!relation.regional;
   viewpointTarget.hidden=!relation.target;
   if(relation.target){
     viewpointTarget.href='#'+new URLSearchParams({place:relation.target});
