@@ -51,10 +51,18 @@ function memberControl(page, id) {
   return page.locator('.group-overlay button[data-group-marker=' + JSON.stringify(id) + ']').filter({visible: true});
 }
 
-async function returnToGroup(page, group, label='回'+groupNames[group]+'群景', touch=false) {
+async function returnToGroup(page, group, {memberName, touch=false}={}) {
+  const label='回'+(memberName||groupNames[group]+'群景');
   const back=page.locator('button[data-primary-back]:visible');
   assert.equal(await back.count(),1,'Only one back action should be visible');
-  assert.equal(await page.locator('[data-place-group]:visible').count(),0,'Do not repeat the primary return');
+  const whole=page.locator('[data-place-group]:visible');
+  if(memberName){
+    assert.equal(await whole.count(),1,'A focused member and the whole group are separate destinations');
+    assert.equal(await whole.getAttribute('data-place-group'),group);
+    assert.equal(await whole.textContent(),'欣赏'+groupNames[group]+'群景');
+  }else{
+    assert.equal(await whole.count(),0,'Do not repeat the primary return');
+  }
   assert.equal(await back.getAttribute('aria-label'),label);
   assert.equal(await back.innerText(),page.viewportSize().width<=365&&label.length>4?label.slice(1):label);
   await back[touch?'tap':'click']({timeout});
@@ -396,12 +404,21 @@ async function checkExpandedYading(page) {
   await tapReadingIfNeeded(page,detail);
   assert.equal(await page.locator('#ha-title').textContent(),'冲古寺');
   assert.equal(await detail.textContent(),'进入高清近景');
+  const memberPose=await page.evaluate(()=>history.state.atlas.camera);
   await detail.click({timeout});
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
   await page.waitForSelector('#ha-scene > canvas[data-core=core-chonggu-temple]',{timeout});
-  await returnToGroup(page, 'yading', '回冲古寺');
+  const closeup=await page.evaluate(()=>history.state.atlas.camera);
+  await page.locator('[data-place-group=yading]:visible').click({timeout});
+  await expectRoute(page,'yading');
+  await page.goBack({waitUntil:'commit',timeout});
+  await expectRoute(page,'yading','chonggu-temple');
+  await page.waitForSelector('#ha-scene > canvas[data-core=core-chonggu-temple]',{timeout});
+  assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),closeup);
+  await returnToGroup(page, 'yading', {memberName:'冲古寺'});
   await expectRoute(page,'yading','chonggu-temple');
   await page.waitForFunction(()=>!new URLSearchParams(location.hash.slice(1)).has('detail'),null,{timeout});
+  assert.deepEqual(await page.evaluate(()=>history.state.atlas.camera),memberPose);
 }
 
 async function checkZesangla(page) {
@@ -747,7 +764,7 @@ async function checkMarkerReturn(browser, viewport, slow=false) {
         clearTimeout(pending.get(id));pending.delete(id);cancel(id);
       };
     });
-    await returnToGroup(page, 'gongga', '回雅哈垭口', mobile);
+    await returnToGroup(page, 'gongga', {memberName:'雅哈垭口', touch:mobile});
     await expectRoute(page, 'gongga', 'yaha');
     // Keep the 20 s stall limit. A long, visibly advancing pullback can span
     // several such intervals on software WebGL. Repainting cannot renew it.
