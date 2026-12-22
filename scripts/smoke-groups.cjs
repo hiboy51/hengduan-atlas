@@ -421,7 +421,7 @@ async function checkZesangla(page) {
   assert.match(await elevation.locator('strong').textContent(),/约 4190 米/);
   const sources=page.locator('.group-references');
   await sources.locator('summary').click({timeout});
-  assert.match(await sources.getByRole('link',{name:'观景区参考位置',exact:true}).getAttribute('href'),/trip\.com/);
+  assert.match(await sources.getByRole('link',{name:'观景区参考点',exact:true}).getAttribute('href'),/trip\.com/);
   await page.goBack({waitUntil:'commit',timeout});
   await page.waitForURL('**#view=places&category=viewpoint',{timeout});
   await result.waitFor({timeout});

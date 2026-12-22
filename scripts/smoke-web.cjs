@@ -376,7 +376,9 @@ async function checkViewpointScenes(browser) {
         await graphic.waitFor({state:'visible', timeout});
         assert.equal(new URL(page.url()).hash, '#place=' + id);
         if (mobile) await checkReadingClick(page);
-        await page.getByText('沿观景方向的地形示意，不是现场实景。').waitFor({state:'visible',timeout});
+        const caption=page.locator('.viewpoint-reading .sight-distance-reading');
+        await caption.waitFor({state:'visible',timeout});
+        assert.equal(await caption.textContent(),await graphic.locator('.sight-distance').textContent()+' · 地形示意');
         await page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}).click();
         assert.equal(new URL(page.url()).hash,'#place=yala');
       }

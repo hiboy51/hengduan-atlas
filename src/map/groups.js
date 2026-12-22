@@ -4,12 +4,12 @@
 const landmarkGroups={
   yala:{
     title:'雅拉雪山与周边',
-    lead:'云绕雅拉和八郎生都都在雅拉雪山西侧。前者离峰顶更近，后者隔着更开阔的山地。',
+    lead:'雅拉雪山西侧有两处观景台。云绕雅拉离主峰近，八郎生都与主峰之间隔着大片草甸和河谷。',
     area:'close-yala',aliases:['雅拉','亚拉','雅拉雪山','云绕雅拉','八郎生都'],
     members:[
       {id:'yala',label:'雅拉主峰',kind:'peak',place:'yala'},
-      {id:'yunrao-yala',label:'云绕雅拉',kind:'viewpoint',place:'yunrao-yala',target:'yala',note:'从这里往东看，雅拉主峰就在山谷对面。'},
-      {id:'balang-shengdu',label:'八郎生都',kind:'viewpoint',place:'balang-shengdu',target:'yala',note:'从这段山梁望向雅拉，可以看到峰顶两侧的山脊。'}
+      {id:'yunrao-yala',label:'云绕雅拉',kind:'viewpoint',place:'yunrao-yala',target:'yala',note:'向东隔谷望去，雅拉主峰高出前方的山脊。'},
+      {id:'balang-shengdu',label:'八郎生都',kind:'viewpoint',place:'balang-shengdu',target:'yala',note:'从山梁向东偏北望，雅拉主峰两侧的山脊向外展开。'}
     ],
     sources:[['观景资料','https://cbgc.scol.com.cn/news/6524208']]
   },
@@ -379,7 +379,7 @@ function renderGroupReading(){
   if(observed){
     const note=document.createElement('p');
     note.className='group-map-tip';
-    note.textContent=distance+'。'+(state.groupDirection?'画面沿观景方向取景，不是现场实景。':'虚线指向所看的景物，不是路线。');
+    note.textContent=distance+(state.groupDirection?' · 地形示意':' · 虚线表示观景方向');
     host.append(note);
   }
   if(group.itinerary?.length&&!member){
@@ -401,7 +401,7 @@ function renderGroupReading(){
   }
   const imagerySources=(satelliteData[group.area]?.sources||[]).map((href,index)=>['Sentinel-2 影像图幅 '+(index+1),href]);
   const memberSource=member?.source?[[member.label+'资料',member.source]]:[];
-  if(member?.positionSource) memberSource.push(['观景区参考位置',member.positionSource]);
+  if(member?.positionSource) memberSource.push([member.positionLabel||'参考位置',member.positionSource]);
   const heightSources=elevations.map(([item,{source,url,method}])=>[method==='grid'?source:item.label+'海拔 · '+source,url]);
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];
   const listed=new Set();
