@@ -1605,6 +1605,11 @@ function renderReferencePreview(){
     return surfaceDistance(geographicPlaces[first],geographicPlaces[second]);
   }
 
+  const shortName={yuzixi:'鱼子西',chola:'雀儿山主峰',dagu:'达古17号冰川','jiuzhai-five-color':'九寨五彩池',
+    'huanglong-five-color':'黄龙五彩池','yading-five-color':'亚丁五色海','shangrila-town':'稻城香格里拉镇'};
+  function mapPlaceName(id,name){
+    return shortName[id]||name.split(' · ').at(-1);
+  }
   function renderDetails(){
     syncExplorationExits();
     action.hidden=false;
@@ -1626,9 +1631,7 @@ function renderReferencePreview(){
     const railTitle=root.querySelector('#ha-mobile-place-type');
     const locationName=groupCloseup()?.label||state.preview?.name||
       (showingPlace&&places[state.place][0])||landmarkGroups[state.group]?.title||'全部地标';
-    const shortName={yuzixi:'鱼子西',chola:'雀儿山主峰',dagu:'达古17号冰川','jiuzhai-five-color':'九寨五彩池',
-      'huanglong-five-color':'黄龙五彩池','yading-five-color':'亚丁五色海','shangrila-town':'稻城香格里拉镇'};
-    railTitle.textContent=shortName[state.place||groupCloseup()?.id]||locationName.split(' · ').at(-1);
+    railTitle.textContent=mapPlaceName(state.place||groupCloseup()?.id,locationName);
     railTitle.title=locationName;
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
     positionReadingPanel(0);
@@ -1747,7 +1750,12 @@ function renderReferencePreview(){
   function placeRegionCamera(id){
     const point=id?geographicPlaces[id]:groupLocation();
     const [u,v]=uv(...point);
-    const cx=startU*.6+u*.4,cz=startV*.6+v*.4;
+    // Reserve both sides of an individual pin for names on narrow maps.
+    // Keep the same regional scale and the original group overview framing.
+    const individual=id||selectedGroupMember();
+    const horizontal=individual?clamp((canvas.clientWidth-390)/300,0,.6):.6;
+    const vertical=individual?clamp((canvas.clientHeight-180)/300,0,.6):.6;
+    const cx=startU*horizontal+u*(1-horizontal),cz=startV*vertical+v*(1-vertical);
     const center=coords(region.x0+(region.x1-region.x0)*cx,region.z0+(region.z1-region.z0)*cz);
     const zoom=fitMapPoints([point],center,0,82,1.04,{vertical:overviewVertical,padX:58,padY:88});
     return [cx,cz,zoom,0];
@@ -2158,7 +2166,7 @@ function renderReferencePreview(){
         previewPin.style.transform='translate3d('+Math.round(left)+'px,'+Math.round(y-previewPin.offsetHeight/2)+'px,0)';
       }
     }
-    let closeupBox;
+    let closeupPoint;
     if(state.place||localPoint||groupLocationUV){
       const [u,v]=groupLocationUV||(localPoint?uv(...groupMemberPoint(localPoint)):places[state.place].slice(2,4));
       const [x,y]=projected(u,v);
@@ -2166,7 +2174,7 @@ function renderReferencePreview(){
       if(!closeupAnchor.hidden){
         closeupAnchor.classList.toggle('small-water',!state.placeContext&&['lenggacuo','panyang-lake','genie-eye','jiuzhai-five-color'].includes(state.place||localPoint?.id));
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
-        closeupBox={left:x-8,right:x+8,top:y-8,bottom:y+8};
+        closeupPoint=[x,y];
       }
     }else if(group) closeupAnchor.hidden=true;
     // The underlying map selection is frozen while travelling between
@@ -2180,7 +2188,10 @@ function renderReferencePreview(){
     // Positions stay tied to the terrain on every frame. Re-run collision
     // checks during the gesture too, without doing repeated DOM measurements
     // on every tiny damping step. A crossed zoom band takes effect at once.
-    if(cameraInMotion&&labelLayoutReady&&(!model||!bandChanged&&now-lastLabelLayout<36)){
+    // Keep the short locator leaders and their ground points in the same frame.
+    const showNeighbors=state.placeContext&&model&&!flight&&closeupPoint&&locatorNeighbors;
+    if(locatorNeighbors) locatorNeighbors.layer.hidden=!showNeighbors;
+    if(cameraInMotion&&!showNeighbors&&labelLayoutReady&&(!model||!bandChanged&&now-lastLabelLayout<36)){
       moveMapLabels(projected);
       return;
     }
@@ -2188,7 +2199,11 @@ function renderReferencePreview(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const regionalOverview=overviewScene()&&!state.extent&&!state.indexRiver;
     const occupied=mapLabelObstacles();
-    if(closeupBox) occupied.push(closeupBox);
+    if(closeupPoint){
+      const [x,y]=closeupPoint;
+      occupied.push({left:x-8,right:x+8,top:y-8,bottom:y+8});
+      if(showNeighbors) positionLocatorNeighbors(projected,closeupPoint,w,h,occupied);
+    }
     const wasShown=button=>!button.hidden&&!button.classList.contains('occluded')&&mapLabelPlacements.has(button);
     const pins=Array.from(pinHost.querySelectorAll('button.pin')).sort((a,b)=>pinPriority(b)-pinPriority(a)||
       Number(a.dataset.overviewTier||0)-Number(b.dataset.overviewTier||0)||Number(wasShown(b))-Number(wasShown(a)));
@@ -2293,6 +2308,7 @@ function renderReferencePreview(){
     if(place===locatorPlace&&regional===locatorScope) return;
     locatorPlace=place;
     locatorScope=regional;
+    prepareLocatorNeighbors(regional&&(state.place||point?.place||point?.id));
     placeLocator.hidden=!place;
     scene.dataset.placeScope=place?(regional?'region':'local'):'';
     if(!place) return;
@@ -2428,6 +2444,7 @@ function renderReferencePreview(){
   /* @include src/journal.js */
   /* @include src/explore.js */
   /* @include src/nearby.js */
+  /* @include src/map/locator-neighbors.js */
   initializeAtlasNavigation();
   nationalView.init();
   /* @include src/sheet.js */

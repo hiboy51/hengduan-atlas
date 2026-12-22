@@ -18,16 +18,18 @@ function nearbyDirection([lng,lat],[otherLng,otherLat]){
   return ['北','东北','东','东南','南','西南','西','西北'][(Math.round(Math.atan2(east,north)*4/Math.PI)+8)%8];
 }
 
-function nearestLandmarks(id,sameKind){
+function nearestLandmarks(id,sameKind,{includeLinked=false}={}){
   const origin=nearbyPoints.get(id);
   // A lake and its viewing spot may share a pin. Don't offer that position
   // twice or repeat a destination already linked in the reading panel.
   const seen=new Set([origin.point.join(',')]);
-  for(const [target] of placeConnections[id]||[]){
-    seen.add(nearbyPoints.get(target).point.join(','));
+  if(!includeLinked){
+    for(const [target] of placeConnections[id]||[]){
+      seen.add(nearbyPoints.get(target).point.join(','));
+    }
+    const subject=viewpointRelations[id]?.target;
+    if(subject&&nearbyPoints.has(subject))seen.add(nearbyPoints.get(subject).point.join(','));
   }
-  const subject=viewpointRelations[id]?.target;
-  if(subject&&nearbyPoints.has(subject))seen.add(nearbyPoints.get(subject).point.join(','));
   const candidates=[];
   for(const item of nearbyPoints.values()){
     if(sameKind&&!item.entry.kinds.includes(origin.kind)) continue;
@@ -37,6 +39,13 @@ function nearestLandmarks(id,sameKind){
     candidates.push({item,km:surfaceDistance(origin.point,item.point)});
   }
   return candidates.sort((a,b)=>a.km-b.km).slice(0,4);
+}
+
+function nearbyLink({id,entry}){
+  const link=document.createElement('a');
+  link.href=entry.member?groupHash(entry.id,id,!entry.member.target):'#place='+id;
+  link.addEventListener('click',event=>handleAtlasLink(event,()=>openExploreDestination(entry,null,camera)));
+  return link;
 }
 
 function addNearbyLandmarks(id){
@@ -55,19 +64,17 @@ function addNearbyLandmarks(id){
   function update(){
     toggle.setAttribute('aria-pressed',String(Boolean(state.nearbySameKind)));
     list.replaceChildren();
-    for(const {item:{id:target,entry,point},km} of nearestLandmarks(id,state.nearbySameKind)){
+    for(const {item,km} of nearestLandmarks(id,state.nearbySameKind)){
       const li=document.createElement('li');
-      const link=document.createElement('a');
+      const link=nearbyLink(item);
       link.className='nearby-landmark';
-      link.dataset.nearby=target;
-      link.href=entry.member?groupHash(entry.id,target,!entry.member.target):'#place='+target;
-      link.addEventListener('click',event=>handleAtlasLink(event,()=>openExploreDestination(entry,null,camera)));
+      link.dataset.nearby=item.id;
       const name=document.createElement('span');
       name.className='nearby-name';
-      setGeographicText(name,entry.name);
+      setGeographicText(name,item.entry.name);
       const distance=document.createElement('span');
       distance.className='nearby-distance';
-      distance.textContent=nearbyDirection(origin.point,point)+' · 直线'+straightDistanceText(km);
+      distance.textContent=nearbyDirection(origin.point,item.point)+' · 直线'+straightDistanceText(km);
       link.append(name,distance);
       li.append(link);
       list.append(li);

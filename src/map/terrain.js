@@ -370,7 +370,10 @@ function createRenderer(canvas){
     const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
     // Use the destination's declared coverage while its tile is still loading.
     // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
-    const bounds=satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
+    // The locator covers the northern headwaters beyond the main DEM.
+    // Its first orbit update must not push a centred pin out of view.
+    const bounds=state.mode==='places'&&state.placeContext?satelliteData.regional.bounds:
+      satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
     const [west,south,east,north]=bounds||demSource.regional.bounds;
     const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
     const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
