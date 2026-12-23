@@ -15,6 +15,7 @@ const scenes={
   fiveFlower:{id:'five-flower-lake',name:'五花海'},
   zoige:{id:'zoige-county',group:'zoige',name:'若尔盖县城'},
   huanglong:{id:'huanglong',name:'黄龙沟'},
+  naba:{id:'naba',name:'普拉底'},
   lugu:{id:'lugu',name:'泸沽湖'},
   diexi:{id:'diexi',name:'叠溪海子'},
   pass:{id:'maerke-pass',name:'玛尔可垭口'},
@@ -25,6 +26,9 @@ const scales=['local','region'];
 const neighborSelector='[data-locator-neighbor]';
 const dotSelector='[data-locator-dot]';
 const focusSelector='.locator-focus[aria-current=location]';
+const riverSelector='.locator-river';
+const neighborLimit=6;
+const principalRiverNames={'367':'岷江','309':'大渡河','540':'雅砻江','15':'金沙江','40':'澜沧江','146':'怒江'};
 
 function readCamera(){
   const scene=document.querySelector('#ha-scene');
@@ -168,8 +172,8 @@ async function moveCamera(page,mobile,scope){
   return after;
 }
 
-async function zoomCamera(page,mobile,inward){
-  const {x,y}=await gesturePoint(page,110);
+async function zoomCamera(page,mobile,inward,point){
+  const {x,y}=point||await gesturePoint(page,110);
   // Sample actual painted frames, including both sides of each transition.
   await page.evaluate(()=>{
     const log=window.locatorFrames=[];
@@ -208,17 +212,18 @@ async function zoomCamera(page,mobile,inward){
   });
   assert.ok(frames.length>1,'Expected the gesture to change visible neighbors');
   for(const [i,ids] of frames.entries()){
-    assert.ok(ids&&ids.length<=3,'Marker layer lost or overcrowded');
+    assert.ok(ids&&ids.length<=neighborLimit,'Marker layer lost or overcrowded');
     if(!i) continue;
     const [fewer,more]=inward?[frames[i-1],ids]:[ids,frames[i-1]];
-    assert.ok(fewer.every(id=>more.includes(id)),'Marker churn at Five Flower Lake '+JSON.stringify(frames));
+    assert.ok(fewer.every(id=>more.includes(id)),'Marker churn during zoom '+JSON.stringify(frames));
   }
   return after;
 }
 
 function markerState(page){
-  return page.locator('#ha-scene').evaluate((scene,{focusSelector,neighborSelector,dotSelector})=>{
-    const map=scene.querySelector(':scope > canvas').getBoundingClientRect();
+  return page.locator('#ha-scene').evaluate((scene,{focusSelector,neighborSelector,dotSelector,riverSelector})=>{
+    const canvas=scene.querySelector(':scope > canvas');
+    const map=canvas.getBoundingClientRect();
     const shown=node=>node?.getClientRects().length>0&&getComputedStyle(node).visibility==='visible';
     const rect=node=>{
       if(!shown(node)) return null;
@@ -237,6 +242,7 @@ function markerState(page){
     };
     const focus=scene.querySelector(focusSelector);
     const layer=scene.querySelector('.locator-landmarks');
+    const interactive='a[href],button,input,select,textarea,summary,[tabindex],[role=button],[role=link],[role=menuitem]';
     return {
       focus:focus&&describe(focus,focus.querySelector('.locator-focus-dot')),
       anchor:rect(scene.querySelector('.closeup-anchor')),map,
@@ -244,15 +250,25 @@ function markerState(page){
       neighbors:[...scene.querySelectorAll(neighborSelector)].filter(shown).map(node=>({
         id:node.dataset.locatorNeighbor,...describe(node,node.querySelector(dotSelector)),
       })).sort((a,b)=>a.id.localeCompare(b.id)),
+      rivers:[...scene.querySelectorAll(riverSelector)].filter(shown).map(node=>{
+        const label=rect(node);
+        return {
+          id:node.dataset.locatorRiver,name:node.innerText.trim(),label,element:node.localName,
+          pointerEvents:getComputedStyle(node).pointerEvents,
+          keyboardTarget:node.tabIndex!==-1||node.isContentEditable||
+            Boolean(node.closest(interactive)||node.querySelector(interactive)),
+          canvasAtCenter:document.elementFromPoint(label.x,label.y)===canvas,
+        };
+      }),
     };
-  },{focusSelector,neighborSelector,dotSelector});
+  },{focusSelector,neighborSelector,dotSelector,riverSelector});
 }
 
 async function assertRegionMarkers(page,origin,expected){
   const state=await markerState(page);
-  const {focus,anchor,map,connectors,neighbors}=state;
+  const {focus,anchor,map,connectors,neighbors,rivers}=state;
   assert.equal(connectors,0,'Global landmarks have connecting lines');
-  assert.ok(neighbors.length<=3,origin.id+' has more than three visible neighbors');
+  assert.ok(neighbors.length<=neighborLimit,origin.id+' has more than six visible neighbors');
   const ids=neighbors.map(marker=>marker.id);
   assert.equal(new Set(ids).size,ids.length,origin.id+' has duplicate neighbors');
   assert.ok(!ids.includes(origin.id)&&!(origin.id==='five-flower-lake'&&ids.includes('five-flower')),
@@ -278,6 +294,24 @@ async function assertRegionMarkers(page,origin,expected){
   for(const marker of neighbors){
     if(expected) assert.ok(marker.name,marker.id+' must have a readable name');
     assert.match(marker.distance||'',/直线.*[0-9].*(?:公里|米)/,marker.id+' accessible straight-line distance');
+  }
+  const riverIds=new Set();
+  for(const [index,river] of rivers.entries()){
+    assert.ok(Object.hasOwn(principalRiverNames,river.id),origin.id+' unknown principal river '+river.id);
+    assert.ok(!riverIds.has(river.id),origin.id+' duplicate river name '+river.name);
+    riverIds.add(river.id);
+    assert.equal(river.name,principalRiverNames[river.id]);
+    assert.equal(river.element,'span',river.name+' must be plain map text');
+    assert.equal(river.pointerEvents,'none',river.name+' must pass pointer input through');
+    assert.equal(river.keyboardTarget,false,river.name+' cannot be a keyboard target');
+    assert.ok(river.label.width>0&&river.label.height>0&&within(river.label),river.name+' is outside the global map');
+    for(const marker of all){
+      assert.ok(!overlaps(river.label,marker.label)&&!overlaps(river.label,marker.point),
+        river.name+' overlaps '+marker.id);
+    }
+    for(const other of rivers.slice(index+1)){
+      assert.ok(!overlaps(river.label,other.label),river.name+' overlaps '+other.name);
+    }
   }
   return state;
 }
@@ -345,7 +379,8 @@ async function check(browser,width,theme){
       }
     }
     if(scope==='local') assert.equal(await scene.locator(
-      ':is('+neighborSelector+','+dotSelector+','+focusSelector+'):visible').count(),0,'Local landmark overlays');
+      ':is('+[neighborSelector,dotSelector,focusSelector,riverSelector].join(',')+'):visible').count(),
+      0,'Local landmark and river overlays');
   }
 
   async function switchScale(destination,scope){
@@ -396,6 +431,22 @@ async function check(browser,width,theme){
     assertMarkerPositions(await regionMarkers(),markers,label);
   }
 
+  async function clickThroughRiverLabel(rivers){
+    const river=rivers.find(river=>river.canvasAtCenter);
+    assert.ok(river,'A visible river name must let the map receive clicks at its center');
+    const before=await trail();
+    const {x,y}=river.label;
+    await scene.evaluate(node=>{
+      node.addEventListener('click',event=>{
+        window.locatorRiverHit=event.target===node.querySelector(':scope > canvas');
+      },{capture:true,once:true});
+    });
+    if(mobile) await page.touchscreen.tap(x,y);
+    else await page.mouse.click(x,y);
+    assert.equal(await page.evaluate(()=>window.locatorRiverHit),true,river.name+' intercepted the map click');
+    assert.deepEqual(await trail(),before,river.name+' click changed the route');
+  }
+
   try{
     await enter(origin);
     await assertScope('local');
@@ -406,6 +457,9 @@ async function check(browser,width,theme){
     await switchScale(origin,'region');
     const defaultRegion=await pose();
     const defaultMarkers=await regionMarkers(initialIds);
+    assert.ok(defaultMarkers.rivers.some(river=>river.name==='岷江'),'The Min River should appear near Jiuzhaigou');
+    if(!mobile) assert.equal(defaultMarkers.rivers.length,6,'All six principal rivers fit at the initial scale');
+    if(theme==='light') await clickThroughRiverLabel(defaultMarkers.rivers);
     await capture('five-flower-region');
     if(mobile){
       await press(page.locator('button[data-mobile-view=reading]'));
@@ -513,6 +567,34 @@ async function check(browser,width,theme){
     await restored(localPose,'Local tab restores the edited closeup');
 
     if(theme==='light'){
+      // Unlike Five Flower Lake, Puladi has room to reach the six-link cap.
+      // Begin on an actual label: wheel steps must still zoom when a link
+      // moves under the pointer, without activating the link.
+      await enter(scenes.naba);
+      await switchScale(scenes.naba,'region');
+      const townPose=await pose();
+      const town=await assertRegionMarkers(page,scenes.naba);
+      const zoomed=await zoomCamera(page,mobile,true,mobile?null:town.focus.label);
+      assert.ok(Math.abs(zoomed.zoom-townPose.zoom*2.5)<.002,'Zoom over map labels');
+      const valley=await assertRegionMarkers(page,scenes.naba);
+      if(!mobile) assert.equal(valley.neighbors.length,neighborLimit,'Six independent landmarks around Puladi');
+      assert.ok(valley.rivers.some(river=>river.name==='怒江'),'Keep the Nu River visible beside Puladi');
+      await capture('naba-limit');
+      const target=valley.neighbors.at(-1);
+      const before=await depart(scenes.naba,neighbor(target.id,false),target);
+      await returnToRegion(scenes.naba,before);
+      await restored(zoomed,'Returning to Puladi');
+      const returned=await assertRegionMarkers(page,scenes.naba);
+      assertMarkerPositions(returned,valley,'Returning to Puladi');
+      assert.deepEqual(returned.rivers.map(r=>r.id),valley.rivers.map(r=>r.id),'Restored river names');
+      for(const [index,{label,name}] of valley.rivers.entries()){
+        const after=returned.rivers[index].label;
+        assert.ok(Math.hypot(label.x-after.x,label.y-after.y)<1,name+' moved on return');
+      }
+      await switchScale(scenes.naba,'region');
+      await restored(townPose,'Reset at Puladi');
+      assertMarkerPositions(await assertRegionMarkers(page,scenes.naba),town,'Reset at Puladi');
+
       await enter(scenes.lugu);
       const lakePose=await pose();
       await switchScale(scenes.lugu,'region');
@@ -520,6 +602,13 @@ async function check(browser,width,theme){
       await capture('lugu-region');
       await switchScale(scenes.lugu,'local');
       await restored(lakePose,'Lugu Lake global to local');
+
+      await page.goto(new URL('#story=overview',base).href,{waitUntil:'domcontentloaded'});
+      const overviewRiver=scene.getByRole('button',{name:'聚焦金沙江',exact:true});
+      await overviewRiver.waitFor();
+      assert.equal(await scene.locator(riverSelector+':visible').count(),0,'Global river labels leaked into the overview');
+      await press(overviewRiver);
+      await page.waitForURL(url=>url.hash==='#story=overview&river=15');
 
       if(mobile){
         await page.setViewportSize({width:320,height:700});
@@ -595,6 +684,7 @@ async function checkRelief(browser){
     await page.locator('[data-locator-scale=local]:visible').tap();
     await waitForMap(page,origin);
     assert.deepEqual(await camera(),local);
+    assert.equal(await page.locator(riverSelector+':visible').count(),0,'Local 2D relief has global river labels');
     assert.deepEqual(errors,[]);
     console.log('2D relief, 320px at 200%, global focus and return passed');
   }finally{await page.close()}

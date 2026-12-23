@@ -1,5 +1,6 @@
 let locatorNeighbors=null;
 const locatorNearbyCache=new Map();
+const locatorNeighborLimit=6;
 
 function locatorImagery({id,entry,point:[lon,lat]}){
   // The link promises the satellite close-up, not a sightline or a pass profile.
@@ -67,6 +68,14 @@ function prepareLocatorNeighbors(id){
   layer.hidden=true;
   layer.setAttribute('role','group');
   layer.setAttribute('aria-label','附近地标');
+  // A moving label may cross the pointer halfway through a wheel gesture.
+  // Keep zoom on the canvas without disabling the landmark's click target.
+  layer.addEventListener('wheel',event=>{
+    if(canvas.dataset.mode!=='webgl'||event.metaKey) return;
+    const {clientX,clientY,deltaY,deltaMode,ctrlKey}=event;
+    const wheel=new WheelEvent('wheel',{clientX,clientY,deltaY,deltaMode,ctrlKey,cancelable:true});
+    if(!canvas.dispatchEvent(wheel)) event.preventDefault();
+  },{passive:false});
   const focusButton=document.createElement('button');
   focusButton.type='button';
   focusButton.className='locator-focus';
@@ -101,7 +110,9 @@ function positionLocatorNeighbors(projected,[cx,cy],width,height,occupied){
     const {node,label,dot,id,anchor}=marker;
     const primary=marker===focus;
     const old=previous.find(slot=>slot.id===id);
-    const margin=old?0:4;
+    // On a crowded phone, require more breathing room for each new link.
+    // A slight turn should not expose it for just a frame or two.
+    const margin=old?0:compact?Math.max(4,layout.length*2):4;
     const target={left:x-20,right:x+20,top:y-20,bottom:y+20};
     if(!primary){
       if(target.left<margin||target.right>width-margin||
@@ -143,9 +154,73 @@ function positionLocatorNeighbors(projected,[cx,cy],width,height,occupied){
     return false;
   }
   focus.node.hidden=!place(focus,cx,cy);
-  for(const marker of neighbors){
-    const hidden=focus.node.hidden||layout.length>=4||!place(marker,...projected(...marker.coords));
+  // In a dense valley several sites may clear the same space in consecutive
+  // frames. Give visible markers first refusal, including on history return.
+  const priority=new Map(previous.map(({id},index)=>[id,index]));
+  const rank=marker=>priority.get(marker.id)??previous.length;
+  const ordered=previous.length?[...neighbors].sort((a,b)=>rank(a)-rank(b)):neighbors;
+  for(const marker of ordered){
+    const hidden=focus.node.hidden||layout.length>=1+locatorNeighborLimit||!place(marker,...projected(...marker.coords));
     if(marker.node.hidden!==hidden) marker.node.hidden=hidden;
   }
-  if(!compact||mapView.dataset.mobileView!=='reading') state.locatorLayout=layout;
+  return layout;
+}
+
+// These names belong to the river traces, not to the landmark links or the
+// interactive overview. Try real points along the visible channel in turn.
+const locatorRivers=document.createElement('div');
+locatorRivers.className='locator-rivers';
+locatorRivers.hidden=true;
+riverTraces.after(locatorRivers);
+const locatorRiverLabels=principalRivers.map(([id,name])=>{
+  const node=document.createElement('span');
+  node.className='locator-river';
+  node.dataset.locatorRiver=id;
+  node.textContent=name;
+  locatorRivers.append(node);
+  const [,lon,lat]=overviewRiverLabels.find(([label])=>label===name);
+  return {node,id,preferred:uv(lon,lat)};
+});
+
+function positionLocatorRivers(projected,channels,width,height,occupied,layout){
+  const water=[...channels.values()].flat();
+  for(const {node,id,preferred} of locatorRiverLabels){
+    const points=channels.get(id);
+    if(!points.length){
+      node.hidden=true;
+      continue;
+    }
+    if(node.hidden&&!mapLabelMeasures.has(node)) node.hidden=false;
+    const [w,h]=labelMeasure(node);
+    const old=state.locatorLayout?.find(slot=>slot.river===id);
+    function fit({x,y,i},side,keep){
+      const left=x+[7,-w-7,-w/2,-w/2][side];
+      const top=y+[-h/2,-h/2,6,-h-6][side];
+      const right=left+w,bottom=top+h;
+      const padding=keep?6:20;
+      if(left<padding||top<padding||right>width-padding||bottom>height-padding||
+        !labelFits({left,top,right,bottom},occupied,keep?4:10)) return false;
+      // Keep lettering off the water, particularly where rivers run parallel.
+      const clear=keep?1:3;
+      if(water.some(p=>p.x>left-clear&&p.x<right+clear&&p.y>top-clear&&p.y<bottom+clear)) return false;
+      node.hidden=false;
+      node.style.transform='translate3d('+left+'px,'+top+'px,0)';
+      occupied.push({left,top,right,bottom});
+      layout.push({river:id,i,side});
+      return true;
+    }
+    const retained=old&&points.find(point=>point.i===old.i);
+    if(retained&&fit(retained,old.side,true)) continue;
+    // If blocked, slide along the same bank before trying the other side.
+    // Bias replacements away from the edge so they survive the next pan.
+    const [px,py]=retained?[retained.x,retained.y]:projected(...preferred);
+    for(const point of points){
+      const {x,y}=point;
+      const inset=Math.min(x,width-x,y,height-y);
+      point.score=Math.hypot(x-px,y-py)+3*Math.max(0,74-inset);
+    }
+    points.sort((a,b)=>a.score-b.score);
+    if(retained&&points.some(p=>Math.hypot(p.x-px,p.y-py)<80&&fit(p,old.side,false))) continue;
+    node.hidden=!points.some(point=>[0,1,2,3].some(side=>fit(point,side,false)));
+  }
 }

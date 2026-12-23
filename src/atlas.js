@@ -1975,7 +1975,7 @@ function renderReferencePreview(){
     label.style.setProperty('--river-color',riverColors[id]);
     return {id:String(id),...riverOverlayPaths(riverColors[id],parallels[id],chapterRiverGroup)};
   });
-  function drawRiverTraces(chapter,atlas,projected,width,height){
+  function drawRiverTraces(chapter,atlas,projected,width,height,locatorChannels){
     riverTraces.toggleAttribute('hidden',!chapter&&!atlas);
     chapterRiverGroup.style.display=chapter?'':'none';
     ridgeRiverGroup.style.display=atlas?'':'none';
@@ -2002,11 +2002,18 @@ function renderReferencePreview(){
         pair[0].style.opacity=chosen?'1':active?'.78':'.42';
         pair[1].style.opacity=active?'1':'.49';
       }
-      let commands='';
+      // Use the very same projected vertices for names and strokes. The index
+      // counts offscreen points too so panning never reassigns an anchor.
+      const channel=locatorChannels?.get(id);
+      let i=0,commands='';
       for(const points of data){
         let previous=null;
         for(const point of points){
           const [x,y]=projected(...point);
+          if(channel){
+            if(x>=4&&x<=width-4&&y>=4&&y<=height-4) channel.push({x,y,i});
+            i++;
+          }
           if(x===-10000){previous=null;continue;}
           const next=x.toFixed(1)+' '+y.toFixed(1);
           if(previous) commands+='L'+next;
@@ -2187,7 +2194,12 @@ function renderReferencePreview(){
       canvas.dataset.cameraPitch=(Math.atan2(position.y-target.y,Math.hypot(position.x-target.x,position.z-target.z))*180/Math.PI).toFixed(3);
     }
     compass.querySelector('i').style.transform='rotate('+Number(nationalView.bearing(rendered).toFixed(3))+'deg)';
-    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||((place||localPoint||groupLocationUV)&&model),projected,canvas.clientWidth,canvas.clientHeight);
+    const placeRelief=model&&Boolean(place||localPoint||groupLocationUV);
+    const showLocator=placeRelief&&state.placeContext&&(!flight||flight.locatorReset);
+    const locatorChannels=showLocator?new Map(principalRivers.map(([id])=>[id,[]])):null;
+    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||placeRelief,
+      projected,canvas.clientWidth,canvas.clientHeight,locatorChannels);
+    locatorRivers.hidden=!showLocator;
     const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
     const regionalMosaic=currentImagery?.mosaic==='blue-marble-2004-07';
     const eox=closeupVisible&&!coreDate&&!regionalMosaic;
@@ -2252,9 +2264,9 @@ function renderReferencePreview(){
     // checks during the gesture too, without doing repeated DOM measurements
     // on every tiny damping step. A crossed zoom band takes effect at once.
     // Reproject the independent hit targets together with their labels.
-    const showNeighbors=locatorNeighbors&&closeupPoint&&(!flight||flight.locatorReset);
+    const showNeighbors=locatorNeighbors&&closeupPoint&&showLocator;
     if(locatorNeighbors) locatorNeighbors.layer.hidden=!showNeighbors;
-    if(cameraInMotion&&!showNeighbors&&labelLayoutReady&&(!model||!bandChanged&&now-lastLabelLayout<36)){
+    if(cameraInMotion&&!showLocator&&labelLayoutReady&&(!model||!bandChanged&&now-lastLabelLayout<36)){
       moveMapLabels(projected);
       return;
     }
@@ -2262,9 +2274,10 @@ function renderReferencePreview(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const regionalOverview=overviewScene()&&!state.extent&&!state.indexRiver;
     const occupied=mapLabelObstacles();
+    let locatorLayout=[];
     if(closeupPoint){
       const [x,y]=closeupPoint;
-      if(showNeighbors) positionLocatorNeighbors(projected,closeupPoint,w,h,occupied);
+      if(showNeighbors) locatorLayout=positionLocatorNeighbors(projected,closeupPoint,w,h,occupied);
       else occupied.push({left:x-8,right:x+8,top:y-8,bottom:y+8});
     }
     const wasShown=button=>!button.hidden&&!button.classList.contains('occluded')&&mapLabelPlacements.has(button);
@@ -2304,6 +2317,10 @@ function renderReferencePreview(){
         occupied.push(box);
         placeMapLabel(button,[u,v],x,y,left,top);
       }
+    }
+    if(showLocator){
+      positionLocatorRivers(projected,locatorChannels,w,h,occupied,locatorLayout);
+      if(!compactSection.matches||mapView.dataset.mobileView!=='reading') state.locatorLayout=locatorLayout;
     }
     labelLayoutReady=true;
   }

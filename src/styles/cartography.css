@@ -100,6 +100,21 @@
   width:14px;height:14px;border:2px solid #fff0bc;background:#f5b761;
   box-shadow:inset 0 0 0 2px #773327,0 0 0 2px #773327,0 0 0 5px #ffeca45c,0 1px 7px 3px #0a1f2380;
 }
+/* Quiet lettering on the relief. The entire layer passes gestures through. */
+#hengduan-atlas .locator-rivers{
+  position:absolute;inset:0;z-index:2;pointer-events:none;user-select:none;
+  color:#205463;--river-halo:#f4f7e6db;
+}
+#hengduan-atlas[data-theme=dark] .locator-rivers{
+  color:#a9e1ed;--river-halo:#0e2939db;
+}
+#hengduan-atlas .locator-river{
+  position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;
+  font:500 clamp(12px,.8rem,16px)/1.4 system-ui,sans-serif;letter-spacing:.1em;
+  -webkit-text-stroke:2.5px var(--river-halo);paint-order:stroke fill;
+  text-shadow:0 0 3px var(--river-halo);
+}
+
 /* Regional names orient the reader from a distance. */
 #hengduan-atlas.folio .scene[data-model=true] .atlas-labels span{
   letter-spacing:.24em;
