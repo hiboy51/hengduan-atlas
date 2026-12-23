@@ -16,7 +16,7 @@ const otherPeakGroups ={
         "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "大峰在四峰最南端。向北，山脊先降到鞍部，再升到二峰。",
         "elevation": 5025,
-        "elevationSource": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -31,7 +31,7 @@ const otherPeakGroups ={
         "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "二峰的山体主要由石英岩和石英砂岩组成，与北邻三峰的花岗岩不同。",
         "elevation": 5276,
-        "elevationSource": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -46,7 +46,7 @@ const otherPeakGroups ={
         "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "三峰是幺妹峰南面最近的一座。两峰之间的山脊上有一道鞍部，峰顶相距约 2.9 公里。",
         "elevation": 5355,
-        "elevationSource": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -262,6 +262,10 @@ const otherPeakGroups ={
       [
         "自然资源部、国家林草局：2023 年山峰高程公告",
         "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
+      ],
+      [
+        "四川在线 · 亚丁三座雪峰与山下的湖泊",
+        "https://sichuan.scol.com.cn/ggxw/202511/83162124.html"
       ]
     ]
   }

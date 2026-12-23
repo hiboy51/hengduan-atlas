@@ -1,7 +1,8 @@
 """Build the offline atlas from the HTML, data, CSS, and JavaScript sources."""
 
 import argparse
-from material_dates import check_materials
+from material_replacements import check_replacements
+from material_dates import check_materials, read_literal
 from base64 import b64decode, b64encode
 import hashlib
 import json
@@ -33,6 +34,14 @@ def expand(path, stack=(), overrides=None):
         credits = {key: {k: item[k] for k in ("source", "sources", "step", "acquired") if k in item}
                    for key, item in review.items()}
         return "const rimCredits=" + json.dumps(credits, separators=(",", ":")) + ";"
+    if path == PROJECT / "content/external-landmark-photos.js":
+        # Keep the original audit evidence in the checked source file. Readers
+        # need the caption, author, capture date, role and direct link.
+        links = read_literal(path)
+        for entries in links.values():
+            for entry in entries:
+                del entry["dateEvidence"]
+        return "const landmarkExternalPhotos=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
     if path == PHOTO_SCRIPT and not (overrides and path in overrides):
         return landmark_photo_runtime()
     if overrides and path in overrides:
@@ -230,6 +239,7 @@ def main():
     parser.add_argument("--streaming", action="store_true", help="Build a web version with load-on-demand local layers.")
     args = parser.parse_args()
     check_materials()
+    check_replacements()
     output = args.output or (PROJECT / "dist/web/index.html" if args.streaming else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
     result = streaming_page(output.parent) if args.streaming else include_preview(expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()}))

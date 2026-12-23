@@ -74,7 +74,16 @@ def read_literal(path):
 def photo_date(photo, label, today):
     if not isinstance(photo.get("dateEvidence"), str) or not photo["dateEvidence"].strip():
         raise ValueError(f"{label}: missing capture date evidence")
-    return require_recent(photo.get("takenOn"), label, today)
+    taken = photo.get("takenOn")
+    if label.startswith("external/") and isinstance(taken, str) and "/" in taken:
+        # An original travel account can establish the trip dates without a day for this shot.
+        dates = taken.split("/")
+        if len(dates) != 2 or any(len(d) != 10 for d in dates) or dates[0] >= dates[1]:
+            raise ValueError(f"{label}: invalid capture interval {taken}")
+        first, _ = require_recent(dates[0], label, today)
+        _, last = require_recent(dates[1], label, today)
+        return first, last
+    return require_recent(taken, label, today)
 
 
 def photo_records():

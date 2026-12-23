@@ -25,6 +25,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
     "width": 900
   },
+  "blue-moon-valley": {
+    "alt": "蓝月谷湖面映出两侧山坡和金色的云",
+    "author": "ShuQizhe",
+    "caption": "蓝月谷，山口的云霞映在湖面上，近岸几块石头露出水面",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-21",
+    "title": "玉龙雪山蓝月谷 20260221-5.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1%E8%93%9D%E6%9C%88%E8%B0%B7_20260221-5.jpg",
+    "width": 900
+  },
   "chuanzhusi": {
     "alt": "川主寺镇的街道从山脚穿过，两旁排列着低层建筑",
     "author": "EditQ",
@@ -36,6 +49,19 @@
     "takenOn": "2023-09-13",
     "title": "川主寺镇金星路 1.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D%E4%B8%BB%E5%AF%BA%E9%95%87%E9%87%91%E6%98%9F%E8%B7%AF_1.jpg",
+    "width": 900
+  },
+  "diexi": {
+    "alt": "两山夹着狭长的叠溪海子",
+    "author": "EditQ",
+    "caption": "叠溪海子在两岸陡坡之间收窄，远处的山脚一层层伸进水里",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2023-09-11",
+    "title": "Diexi Lake 1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
     "width": 900
   },
   "dukzong": {
@@ -78,16 +104,16 @@
     "width": 900
   },
   "five-flower-lake": {
-    "alt": "五花海蓝绿色的湖水里，几根倒木交叠在一起",
-    "author": "EditQ",
-    "caption": "五花海近岸的水下倒木彼此交错，往湖心看，水面映出对岸的树林",
-    "dateEvidence": "Commons EXIF DateTimeOriginal",
-    "height": 675,
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "takenOn": "2023-09-12",
-    "title": "九寨沟五花海 3.jpg",
-    "url": "https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%AF%A8%E6%B2%9F%E4%BA%94%E8%8A%B1%E6%B5%B7_3.jpg",
+    "alt": "五花海的浅水下能看清树干和分枝",
+    "author": "Suicasmo",
+    "caption": "五花海近岸，水下的倒木斜穿过对岸树林的倒影",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 600,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2026-05-11",
+    "title": "Five Flower Lake 20260511-2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-2.jpg",
     "width": 900
   },
   "fugong": {
@@ -129,6 +155,84 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
     "width": 900
   },
+  "huanglong": {
+    "alt": "黄龙沟两侧是森林，沟头的山脊上还有积雪",
+    "author": "Yumeto",
+    "caption": "从望龙坪望向黄龙沟，深色林带之间露出一片浅色的钙华滩",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-12",
+    "title": "20250512 Huanglong seen from Wanglongping.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_seen_from_Wanglongping.jpg",
+    "width": 900
+  },
+  "huanglong-five-color": {
+    "alt": "山脚下一片浅色池埂围着蓝色池水",
+    "author": "Yumeto",
+    "caption": "五月的黄龙五彩池，蓝色的水聚在池群中央，靠外的池底大半露了出来",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-12",
+    "title": "20250512 Wucai Chi.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20250512_Wucai_Chi.jpg",
+    "width": 900
+  },
+  "huanglong-temple": {
+    "alt": "黄龙古寺院落和林木间的山坡",
+    "author": "Yumeto",
+    "caption": "黄龙古寺，院子两边的屋檐一直伸到正殿前",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-12",
+    "title": "20250512 Huanglong Si.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_Si.jpg",
+    "width": 900
+  },
+  "jiuzhai": {
+    "alt": "九寨沟景区入口广场背靠陡峭的山坡",
+    "author": "EditQ",
+    "caption": "九寨沟沟口，弧形顶棚横跨入口广场",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2023-09-12",
+    "title": "Jiuzhaigou Valley Entrance 3.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jiuzhaigou_Valley_Entrance_3.jpg",
+    "width": 900
+  },
+  "jiuzhai-five-color": {
+    "alt": "五彩池周围露出一圈灰白色的石滩",
+    "author": "Suicasmo",
+    "caption": "九寨沟五彩池，岸边的碎石伸进浅水，池心有一片深蓝",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 600,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2026-05-11",
+    "title": "Colorful Pond 20260511-1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Colorful_Pond_20260511-1.jpg",
+    "width": 900
+  },
+  "jiuzhai-mirror": {
+    "alt": "镜海的绿色水面上泛着细密的波纹",
+    "author": "Yumeto",
+    "caption": "镜海，右岸的林地伸进湖中，水面的细波把树影打散了",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-13",
+    "title": "20250513 Jing Hai.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20250513_Jing_Hai.jpg",
+    "width": 900
+  },
   "jiuzhai-panda": {
     "alt": "熊猫海的山影和两岸碎石滩",
     "author": "Suicasmo",
@@ -140,6 +244,32 @@
     "takenOn": "2026-05-11",
     "title": "Panda Lake (Jiuzhaigou).jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Panda_Lake_(Jiuzhaigou).jpg",
+    "width": 900
+  },
+  "jiuzhai-pearl-shoal": {
+    "alt": "从侧面看珍珠滩瀑布的水帘和陡坎",
+    "author": "Suicasmo",
+    "caption": "珍珠滩瀑布，几股水越过突出的崖缘，落在岸边的石块之间",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 600,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2026-05-11",
+    "title": "Pearl Shoals Waterfall 20260511-5.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pearl_Shoals_Waterfall_20260511-5.jpg",
+    "width": 900
+  },
+  "jiuzhai-rhinoceros": {
+    "alt": "犀牛海水面上横着一段长出树木的树干",
+    "author": "Suicasmo",
+    "caption": "犀牛海近岸，一排小树顺着水中的倒木长向湖心",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 600,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2026-05-11",
+    "title": "Rhino Lake 20260511-1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Rhino_Lake_20260511-1.jpg",
     "width": 900
   },
   "jiuzhai-shuzheng": {
@@ -207,6 +337,45 @@
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_Lige_Peninsula_06.jpg",
     "width": 900
   },
+  "lijiang-black-dragon": {
+    "alt": "黑龙潭水边的得月楼和白色栏杆",
+    "author": "Roller Coaster Philosophy",
+    "caption": "黑龙潭畔，得月楼的三重飞檐一层比一层窄",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 678,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "takenOn": "2026-04-01",
+    "title": "丽江黑龙潭 得月楼 2026-04-01 04.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E9%BB%91%E9%BE%99%E6%BD%AD_%E5%BE%97%E6%9C%88%E6%A5%BC_2026-04-01_04.jpg",
+    "width": 900
+  },
+  "lijiang-black-dragon-view": {
+    "alt": "从黑龙潭隔着五孔桥和得月楼望玉龙雪山",
+    "author": "Roller Coaster Philosophy",
+    "caption": "得月楼右边是五孔桥，桥拱和倒影在水面相接。云下露出玉龙雪山的积雪",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 678,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "takenOn": "2026-04-01",
+    "title": "丽江黑龙潭 得月楼 2026-04-01 06.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E9%BB%91%E9%BE%99%E6%BD%AD_%E5%BE%97%E6%9C%88%E6%A5%BC_2026-04-01_06.jpg",
+    "width": 900
+  },
+  "litang-monastery": {
+    "alt": "长青春科尔寺的金顶和山门",
+    "author": "Izeberg007",
+    "caption": "理塘长青春科尔寺，几排金顶沿着山脚铺开，背后是起伏的草坡",
+    "dateEvidence": "Commons 作者在文件说明中所记的创作日期",
+    "height": 675,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2025-09-19",
+    "title": "Litang Monastry 09-2025.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Litang_Monastry_09-2025.jpg",
+    "width": 900
+  },
   "liuku": {
     "alt": "两座桥横跨怒江，画面左侧楼房密集，右侧的街道紧靠山坡",
     "author": "瑞丽江的河水",
@@ -244,6 +413,19 @@
     "takenOn": "2026-02-05",
     "title": "Luding Bridge from the west (20260205115349).jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Luding_Bridge_from_the_west_(20260205115349).jpg",
+    "width": 900
+  },
+  "lugu": {
+    "alt": "泸沽湖里格半岛和两侧的湖湾",
+    "author": "Ngguls",
+    "caption": "俯看泸沽湖，里格半岛伸向湖心，最窄处只有一条细长的陆地",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-26",
+    "title": "20260226 Lugu Lake Lige Peninsula 02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_Lige_Peninsula_02.jpg",
     "width": 900
   },
   "lugu-dacaohai": {
@@ -285,6 +467,32 @@
     "url": "https://commons.wikimedia.org/wiki/File:Mianzimu.jpg",
     "width": 900
   },
+  "milk": {
+    "alt": "高山围绕着蓝绿色的牛奶海",
+    "author": "Izeberg007",
+    "caption": "牛奶海，湖面夹在两侧的碎石坡之间，岸边还留着积雪",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2025-09-18",
+    "title": "Yading National Park Milk Lake.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Yading_National_Park_Milk_Lake.jpg",
+    "width": 900
+  },
+  "muya-stupa": {
+    "alt": "木雅金塔正面的石阶和金色屋檐",
+    "author": "Marym1718",
+    "caption": "木雅金塔正面，金色塔顶从屋脊后面露了出来",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-10-17",
+    "title": "Muya Golden Pagoda, front view, Tagong.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_front_view,_Tagong.jpg",
+    "width": 900
+  },
   "naba": {
     "alt": "普拉底乡境内的怒江沿岸公路",
     "author": "瑞丽江的河水",
@@ -298,6 +506,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E6%99%AE%E6%8B%89%E5%BA%95%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
     "width": 900
   },
+  "napa": {
+    "alt": "从山坡俯看纳帕海的水面和滩地",
+    "author": "瑞丽江的河水",
+    "caption": "五月的纳帕海，远处的浅滩把水面分成几片，公路沿右岸山脚绕行",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-07",
+    "title": "纳帕海 - 2025-05-07 02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E7%BA%B3%E5%B8%95%E6%B5%B7_-_2025-05-07_02.jpg",
+    "width": 900
+  },
   "nuorilang": {
     "alt": "诺日朗瀑布，林间的水流越过宽阔崖缘",
     "author": "Chensiyuan",
@@ -309,6 +530,45 @@
     "takenOn": "2023-08-24",
     "title": "1 nuorilang jiuzhaigou 2023.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:1_nuorilang_jiuzhaigou_2023.jpg",
+    "width": 900
+  },
+  "old-lijiang": {
+    "alt": "丽江大研古城暮色中的街道和屋檐",
+    "author": "祝鱼贵",
+    "caption": "傍晚的丽江古城，街道两边的木楼亮起了灯",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-26",
+    "title": "20260226 Old Town of Lijiang 10.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Old_Town_of_Lijiang_10.jpg",
+    "width": 900
+  },
+  "shuangqiao": {
+    "alt": "双桥沟谷底的溪流、积雪和两侧林带",
+    "author": "Polyphys",
+    "caption": "二月的双桥沟，溪水在覆雪的石滩间拐了个弯",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2022-02-04",
+    "title": "四姑娘山双桥沟.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+    "width": 900
+  },
+  "shuhe": {
+    "alt": "束河古镇街道两侧的木楼和店铺",
+    "author": "Yumeto",
+    "caption": "束河古镇，石板路从两排木楼之间穿过",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2024-05-03",
+    "title": "20240503 Shuhe.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20240503_Shuhe.jpg",
     "width": 900
   },
   "songpan": {
@@ -374,6 +634,19 @@
     "takenOn": "2024-06-02",
     "title": "贡山县城天际线 - 航拍 - 全景 - 2024-06-02.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E5%9F%8E%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_%E5%85%A8%E6%99%AF_-_2024-06-02.jpg",
+    "width": 900
+  },
+  "zhengyan-pools": {
+    "alt": "争艳池一带的钙华彩池、栈道和两侧的森林",
+    "author": "Chensiyuan",
+    "caption": "从争艳池上空沿黄龙沟望去，弯曲的池埂把沟底分成一格格彩池",
+    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "height": 516,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2023-08-21",
+    "title": "1 huanglong aerial pano 2023.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:1_huanglong_aerial_pano_2023.jpg",
     "width": 900
   },
   "zhiziluo": {

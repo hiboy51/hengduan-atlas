@@ -1,6 +1,7 @@
 """Validate the offline build and the landmark data contracts."""
 
 import argparse
+from material_replacements import check_replacements
 from material_dates import check_materials, require_recent
 from base64 import b64decode
 import gzip
@@ -351,8 +352,8 @@ def check_data():
             link = urlsplit(entry["url"])
             assert link.scheme == "https" and link.hostname and not link.username and not link.password, id
             assert not re.search(r"(?:^|[&;])(?:xsec_token|access_token|password)=", link.query, re.I), id
-            assert entry["role"] in {"place", "observation"} and entry["title"] and entry["source"], id
-            assert entry["role"] != "observation" or id in sightings, id
+            assert entry["role"] in {"place", "observation", "both"} and entry["title"] and entry["source"], id
+            assert entry["role"] == "place" or id in sightings, id
     print(f"Validated {sum(map(len, external_photos.values()))} external photo references for {len(external_photos)} landmarks.")
     print(f"Validated {len(photos)} attributed landmark photographs.")
     dual = {place for place, kind in primary_types.items()
@@ -376,6 +377,8 @@ def check_data():
     missing_roles = []
     for id in sorted(dual):
         roles = {entry["role"] for entry in external_photos.get(id, [])}
+        if "both" in roles:
+            roles = {"place", "observation"}
         if id in photos:
             roles.add("place")
         if id + "-view" in photos or photos.get(id, {}).get("alsoObservation"):
@@ -557,6 +560,7 @@ if __name__ == "__main__":
     parser.add_argument("--web", type=Path, help="Also validate the generated web entry page and its referenced tiles.")
     args = parser.parse_args()
     check_materials()
+    check_replacements()
     check_data()
     offline = include_preview(expand(ENTRY))
     check_page(offline)

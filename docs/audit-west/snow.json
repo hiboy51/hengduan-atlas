@@ -76,16 +76,16 @@
     "categories": [
       "snow"
     ],
-    "basis": "中山峰在贡嘎主峰东北，隔着冰川谷地与主峰相望。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "basis": "从磨西镇可以同时看见中山峰、爱德嘉峰和嘉子峰。地图上，中山峰在贡嘎主峰东北。",
+    "source": "https://cbgc.scol.com.cn/news/7126088"
   },
   {
     "id": "edgar",
     "categories": [
       "snow"
     ],
-    "basis": "爱德嘉峰在嘉子峰东南、中山峰以北。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "basis": "从磨西镇眺望，爱德嘉峰与中山峰、嘉子峰同在视野内。地图上，爱德嘉峰在嘉子峰东南。",
+    "source": "https://cbgc.scol.com.cn/news/7126088"
   },
   {
     "id": "riwuqie",
@@ -93,7 +93,7 @@
       "snow"
     ],
     "basis": "日乌且峰与东北侧的嘉子峰之间有一道鞍部。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "source": "https://sichuan.scol.com.cn/ggxw/202407/82578729.html"
   },
   {
     "id": "reddomain",
@@ -101,7 +101,7 @@
       "snow"
     ],
     "basis": "从日乌且峰往西南，下一座标出的雪峰是勒多曼因。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "source": "https://news.inewsweek.cn/cover/2026-09-17/32172.shtml"
   },
   {
     "id": "daddomain",
@@ -109,15 +109,15 @@
       "snow"
     ],
     "basis": "达多曼因在勒多曼因以南、贡嘎主峰北偏西。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "source": "https://news.inewsweek.cn/cover/2026-09-17/32172.shtml"
   },
   {
     "id": "xiaogongga",
     "categories": [
       "snow"
     ],
-    "basis": "小贡嘎在贡嘎主峰以北，东南侧是嘉子峰。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260813_0_L2A"
+    "basis": "冷嘎措能看见贡嘎群峰中的小贡嘎。地图上，小贡嘎在主峰以北。",
+    "source": "https://cbgc.scol.com.cn/news/5186312"
   },
   {
     "id": "jiazi",
@@ -125,7 +125,7 @@
       "snow"
     ],
     "basis": "嘉子峰西北是小贡嘎，西南是日乌且峰。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "source": "https://sichuan.scol.com.cn/ggxw/202407/82578729.html"
   },
   {
     "id": "longshan",
@@ -133,7 +133,7 @@
       "snow"
     ],
     "basis": "龙山在贡嘎主峰东南，中山峰在主峰东北。",
-    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82618049.html"
   },
   {
     "id": "siguniang-da",
@@ -141,7 +141,7 @@
       "snow"
     ],
     "basis": "大峰位于四姑娘山四峰的最南端。单期影像只能看出拍摄时的积雪。",
-    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
+    "source": "https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09"
   },
   {
     "id": "siguniang-er",
@@ -149,7 +149,7 @@
       "snow"
     ],
     "basis": "二峰南邻大峰，北邻三峰。",
-    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
+    "source": "https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09"
   },
   {
     "id": "siguniang-san",
@@ -157,7 +157,7 @@
       "snow"
     ],
     "basis": "三峰是幺妹峰以南最近的一座，山脊在两峰间降到鞍部。",
-    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
+    "source": "https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09"
   },
   {
     "id": "juli-platform",
@@ -197,7 +197,7 @@
       "view"
     ],
     "basis": "从冷嘎措湖畔向东偏南望贡嘎，水面平静时可以看见雪峰的倒影。湖心图钉只标湖的位置。",
-    "source": "https://cbgc.scol.com.cn/news/5186312"
+    "source": "https://sichuan.scol.com.cn/ggxw/202611/83360888.html"
   },
   {
     "id": "zesangla",
@@ -245,7 +245,7 @@
       "view"
     ],
     "basis": "从猫鼻梁向北偏东，隔着河谷望幺妹峰。沿山脊往南依次是三峰、二峰和大峰。",
-    "source": "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
+    "source": "https://cbgc.scol.com.cn/news/6778293"
   },
   {
     "id": "pearl",
@@ -253,15 +253,15 @@
       "view"
     ],
     "basis": "珍珠海又称卓玛拉措，在仙乃日北侧山脚。湖面图钉只标湖的位置。",
-    "source": "https://cbgc.scol.com.cn/home/6232313"
+    "source": "https://sichuan.scol.com.cn/ggxw/202511/83162124.html"
   },
   {
     "id": "chonggu-temple",
     "categories": [
       "view"
     ],
-    "basis": "冲古寺一带能望见仙乃日。沿栈道往西南是珍珠海。",
-    "source": "https://cbgc.scol.com.cn/home/6232313"
+    "basis": "四川在线的图注明确从冲古寺看仙乃日。沿栈道向西南可到珍珠海。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202511/83162124.html"
   },
   {
     "id": "luorong",
@@ -269,7 +269,7 @@
       "view"
     ],
     "basis": "洛绒牛场在亚丁三峰之间。按地图上的位置，央迈勇在草甸西南，夏诺多吉在东偏南。",
-    "source": "https://cbgc.scol.com.cn/home/6232313"
+    "source": "https://sichuan.scol.com.cn/ggxw/202511/83162124.html"
   },
   {
     "id": "siguniang-changping",

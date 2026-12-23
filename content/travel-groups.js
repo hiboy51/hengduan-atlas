@@ -83,7 +83,7 @@ const travelGroups ={
           33.5840928
         ],
         "source": "https://www.openstreetmap.org/node/4191833410",
-        "note": "达扎寺在若尔盖县城东北部，寺院西南侧是达扎寺镇的街区。",
+        "note": "达扎寺在若尔盖县城东北部。县城所在的达扎寺镇就因这座寺院得名。",
         "detailCore": true,
         "positionLabel": "寺院图钉"
       },
@@ -110,6 +110,14 @@ const travelGroups ={
       [
         "OpenStreetMap 地物定位",
         "https://www.openstreetmap.org/copyright"
+      ],
+      [
+        "若尔盖县人民政府 · 达扎寺镇地名来历",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100131/201904/0830d8e248784e628ce6a9aa149406c8.shtml"
+      ],
+      [
+        "中国绿色时报 · 花湖与沼泽湿地",
+        "https://www.forestry.gov.cn/c/www/dfdt/694158.jhtml"
       ]
     ]
   },
@@ -163,7 +171,12 @@ const travelGroups ={
         "note": "黄河源区的两座大湖中，扎陵湖在西。源流汇合后先进入扎陵湖，再向东流入鄂陵湖。",
         "detailCore": true,
         "positionLabel": "近西南岸湖面",
-        "detailZoom": 167
+        "detailZoom": 167,
+        "elevation": 4294,
+        "elevationApproximate": true,
+        "elevationSource": "https://www.geogsci.com/EN/abstract/article/1009-637X/81513",
+        "elevationSourceLabel": "《地理学报》英文版（2026）",
+        "elevationCaption": "湖面海拔"
       },
       {
         "id": "eling",
@@ -179,7 +192,12 @@ const travelGroups ={
         "note": "鄂陵湖在扎陵湖以东，两湖之间只隔着一小段河道。黄河流出鄂陵湖后继续向东。",
         "detailCore": true,
         "positionLabel": "近西岸湖面",
-        "detailZoom": 167
+        "detailZoom": 167,
+        "elevation": 4269,
+        "elevationApproximate": true,
+        "elevationSource": "https://www.geogsci.com/EN/abstract/article/1009-637X/81513",
+        "elevationSourceLabel": "《地理学报》英文版（2026）",
+        "elevationCaption": "湖面海拔"
       },
       {
         "id": "tongtian-bridge",
@@ -265,6 +283,14 @@ const travelGroups ={
       [
         "新华网 · 通天河直门达河段",
         "https://www.news.cn/politics/20260417/6d0478ead5004baf8cf0ae11722162b2/c.html"
+      ],
+      [
+        "青海日报 · 昂赛大峡谷与扎曲河",
+        "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html"
+      ],
+      [
+        "中国绿色时报 · 三江源国家公园",
+        "https://www.forestry.gov.cn/c/www/zhzs/588200.jhtml"
       ]
     ]
   },
@@ -372,6 +398,10 @@ const travelGroups ={
       [
         "四川在线 · 从格底拉姆望雅拉与雅姆",
         "https://sichuan.scol.com.cn/ggxw/202507/83086779.html"
+      ],
+      [
+        "新都桥镇 · 瓦泽村",
+        "https://www.kangding.gov.cn/kdszf/c106911/202212/a67132a34cfc482b8d323b7f9ecccbb8.shtml"
       ]
     ]
   },
@@ -507,6 +537,10 @@ const travelGroups ={
       [
         "四川省政府 · 首批传统村落名录",
         "https://www.sc.gov.cn/10462/zfwjts/2023/4/19/c13403fe19a74f578e48d872240968eb/files/%E5%B7%9D%E5%BA%9C%E5%87%BD85%E5%8F%B7%E5%85%AC%E5%BC%80%E7%89%88.pdf#page=55"
+      ],
+      [
+        "格聂镇 · 乃干多村与然日卡村",
+        "https://weibo.com/ttarticle/p/show?id=2309405202111318589685"
       ]
     ]
   },
@@ -672,6 +706,14 @@ const travelGroups ={
       [
         "云南宣传 · 从丽江黑龙潭看玉龙",
         "https://www.ynxc.gov.cn/html/2026/jjlb_1015/3038305.html"
+      ],
+      [
+        "丽江融媒 · 上虎跳与金沙江两岸",
+        "https://www.lijiang.cn/article/144804.html"
+      ],
+      [
+        "新华社 · 金沙江与两岸雪山",
+        "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html"
       ]
     ]
   },
@@ -786,7 +828,7 @@ const travelGroups ={
         "label": "熊猫海",
         "kind": "lake",
         "section": "日则沟",
-        "note": "位于五花海上游。水位随季节升降，丰水时溢出湖堤，形成熊猫海瀑布。",
+        "note": "熊猫海在五花海上游。湖水从北侧的出口跌下，被崖壁和巨石分成几段瀑布。",
         "point": [
           103.872747,
           33.148113
@@ -805,7 +847,7 @@ const travelGroups ={
         "label": "五彩池",
         "kind": "lake",
         "section": "则查洼沟",
-        "note": "五彩池在长海北侧，隔着一段山坡，水面比长海小得多。据九寨沟景区介绍，池水主要来自地下水。",
+        "note": "五彩池在长海北侧，两处水面隔着一段山坡。据九寨沟景区介绍，长海的水从地下流入五彩池。",
         "point": [
           103.930391,
           33.04856
@@ -838,6 +880,18 @@ const travelGroups ={
       [
         "九寨沟县 · 长海与镜海",
         "https://www.jzg.gov.cn/jzgrmzf/c101368/202507/e83ce8f389d34fb4b78ef1f9f461398e.shtml"
+      ],
+      [
+        "九寨沟县 · 熊猫海瀑布",
+        "https://www.jzg.gov.cn/jzgrmzf/c100134/202501/db0ad747e5c04e348a5d76aa7c0852df.shtml"
+      ],
+      [
+        "红星新闻 · 五彩池的季节水位",
+        "https://static.cdsb.com/micropub/Articles/202304/e764b5dd15bf447426c56f95345cc40b.html"
+      ],
+      [
+        "《环境科学前沿》· 日则沟湖泊与震后水体变化",
+        "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.990185/full"
       ]
     ]
   },
@@ -883,6 +937,10 @@ const travelGroups ={
       [
         "中路藏寨",
         "https://www.openstreetmap.org/way/525755153"
+      ],
+      [
+        "丹巴县城 · 大金川与小金川汇流",
+        "https://www.peopo.org/news/834267"
       ]
     ]
   },
@@ -926,6 +984,10 @@ const travelGroups ={
       [
         "Sentinel-2 · 塔公寺与木雅金塔",
         "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20261025_1_L2A"
+      ],
+      [
+        "《旅游》· 塔公寺与木雅金塔",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24699"
       ]
     ]
   },
@@ -1022,6 +1084,14 @@ const travelGroups ={
       [
         "阿坝州地方志办公室 · 雪宝顶与黄龙",
         "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml"
+      ],
+      [
+        "《新民晚报》· 争艳池与五彩池",
+        "https://wap.xinmin.cn/content/32206142.html"
+      ],
+      [
+        "人民日报海外版 · 黄龙钙华",
+        "https://www.forestry.gov.cn/lyj/1/dfdt/20260623/677455.html"
       ]
     ]
   },

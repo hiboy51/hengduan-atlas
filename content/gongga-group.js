@@ -86,7 +86,10 @@ const GonggaGroup={
         "Mount Grosvenor"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "紧邻嘉子峰西南，两峰之间有一道鞍部。再往西南是勒多曼因。"
+      "note": "紧邻嘉子峰西南，两峰之间有一道鞍部。再往西南是勒多曼因。",
+      "elevation": 6376,
+      "elevationSource": "https://mountainity.org/mountains/mount-grosvenor/",
+      "elevationLabel": "Mountainity · 日乌且峰"
     },
     {
       "id": "reddomain",
@@ -104,7 +107,10 @@ const GonggaGroup={
         "Reddomain"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。"
+      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。",
+      "elevation": 6112,
+      "elevationSource": "https://cbgc.scol.com.cn/news/8105323",
+      "elevationLabel": "封面新闻 · 勒多曼因峰"
     },
     {
       "id": "daddomain",
@@ -122,7 +128,10 @@ const GonggaGroup={
         "Daddomain"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。"
+      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。",
+      "elevation": 6380,
+      "elevationSource": "https://news.inewsweek.cn/cover/2026-09-17/32172.shtml",
+      "elevationLabel": "《中国新闻周刊》· 贡嘎群峰"
     },
     {
       "id": "xiaogongga",
@@ -215,6 +224,10 @@ const GonggaGroup={
     [
       "川观新闻 · 爱德嘉峰",
       "https://cbgc.scol.com.cn/news/7126088"
+    ],
+    [
+      "《中国新闻周刊》· 中山峰、勒多曼因与达多曼因",
+      "https://news.inewsweek.cn/cover/2026-09-17/32172.shtml"
     ],
     [
       "贡嘎山主峰高程公告（自然资源部、国家林草局）",

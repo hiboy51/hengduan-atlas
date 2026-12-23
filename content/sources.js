@@ -6,6 +6,7 @@ const sources = {
   officialPeak: ["自然资源部、国家林草局 · 贡嘎山等九座山峰高程公告","https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"],
   overview: ["《中国科学：地球科学》· 横断山地区气候与植被区划","https://doi.org/10.1360/SSTe-2023-0110"],
   relief: ["《Earth Surface Dynamics》· 横断山区河流与地貌演变","https://esurf.copernicus.org/articles/12/783/2024/index.html"],
+  riverSystems: ["中科院青藏高原所 · 青藏高原东南缘的水系（图 1）","https://itpcas.cas.cn/new_kycg/new_kyjz/202612/t20261207_8322377.html"],
   rivers: ["云南网 · 三江并流世界自然遗产的八个片区","https://yn.yunnan.cn/system/2023/07/02/032652200.shtml"],
   climate: ["贡嘎山站 · 从海螺沟森林到冰川的野外观测","https://ggf.cern.ac.cn/content?id=49136"],
   life: ["中科院昆明植物所 · 喜马拉雅与横断山地区马先蒿的分化","https://kib.cas.cn/xwzx/kyjz/202411/t20241119_7442500.html"],

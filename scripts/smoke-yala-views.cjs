@@ -19,7 +19,13 @@ async function check(browser,width){
     const station=id==='yuzixi'?'鱼子西':'格底拉姆';
     const next=id==='yuzixi'?'ge-di-la-mu':'yuzixi';
     assert.ok((await page.locator('#ha-title').textContent()).includes(station),id);
-    assert.equal(await panel.locator('figure.landmark-photo,.external-photo-list,.external-photo-references').count(),0,id);
+    assert.equal(await panel.locator('figure.landmark-photo').count(),0,id);
+    for(const role of ['place','observation']){
+      const link=panel.locator('.external-photo-list a[data-reference-role="'+role+'"]');
+      assert.equal(await link.count(),1,id);
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.match(await link.textContent(),/20[0-9]{2}-/);
+    }
     assert.match(await view.locator('p').first().textContent(),/雅拉/);
     assert.match(await view.locator('.sight-distance-reading').textContent(),/直线.*地形示意/);
     assert.equal(await view.locator('a[href="#place=yala"]').count(),1);

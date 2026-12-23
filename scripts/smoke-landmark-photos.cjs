@@ -13,7 +13,7 @@ function content(name){
 }
 const referenceData=content('external-landmark-photos');
 const plates=content('satellite-plates');
-const groups=content('travel-groups');
+const groups={...content('travel-groups'),...content('other-peak-groups'),gongga:content('gongga-group')};
 const timeout=25000;
 const facts='#ha-place-facts';
 const figures=facts+' .landmark-photo';
@@ -141,7 +141,7 @@ async function checkCards(page,id,coverage,offline=false){
     link.getAttribute('href'),link.target,link.rel,link.dataset.referenceRole,
     link.querySelector('span')?.textContent,link.querySelector('small')?.textContent
   ])),refs.map(ref=>[ref.url,'_blank','noopener noreferrer',ref.role,ref.title,
-    (ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn]),id);
+    (ref.role==='both'?'地点与观景照':ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn.replace('/',' 至 ')]),id);
   refs.forEach((ref,i)=>coverage?.links.add(id+'/'+i));
 }
 async function checkOverview(page,mobile){
@@ -165,7 +165,7 @@ async function checkOverview(page,mobile){
   await page.locator('.plate [data-place=yangtze-first-bend]').click({timeout});
   await destination(page,'#place='+stone);
   assert.equal(new URL(page.url()).hash,'#place='+stone);
-  assert.deepEqual(referenceData[stone].map(ref=>ref.role),['place'],'Aerial photo is not a view from the observation deck');
+  assert.deepEqual(referenceData[stone].map(ref=>ref.role),['place','observation'],'Separate the aerial photo and the view from the observation deck');
   await checkCards(page,stone);
   await page.goBack({waitUntil:'commit'});
   await panorama.waitFor({state:'attached',timeout});
@@ -179,7 +179,7 @@ async function checkExternalClick(page){
   });
   await page.goto(new URL('#place='+stone,base).href,{waitUntil:'commit',timeout});
   await destination(page,'#place='+stone);
-  const link=page.locator(refSelector+' a');
+  const link=page.locator(refSelector+' a[data-reference-role="place"]');
   await link.waitFor({timeout});
   assert.equal(visits,0,'Original should not fetch before clicking');
   const [tab]=await Promise.all([page.context().waitForEvent('page',{timeout}),link.click({timeout})]);

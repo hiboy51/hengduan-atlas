@@ -593,12 +593,12 @@ function landmarkPhotos(id,member=null){
   }
   const photos=[place?photoFigure(place,'place',siteLabel):null,view?photoFigure(view,'observation','观景实拍'):null].filter(Boolean);
   const references=Object.hasOwn(landmarkExternalPhotos,id)
-    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='observation'?!view:!place))
+    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='both'?!view||!place:item.role==='observation'?!view:!place))
     :[];
   if(references.length){
     const links=externalPhotoReferences(references);
     // A station photograph alone cannot show readers which peak to look for.
-    if(references.some(item=>item.role==='observation')) photos.unshift(links);
+    if(references.some(item=>item.role!=='place')) photos.unshift(links);
     else photos.push(links);
   }
   return photos;
@@ -606,7 +606,7 @@ function landmarkPhotos(id,member=null){
 function externalPhotoReferences(references){
   const section=document.createElement('aside'),heading=document.createElement('h2'),list=document.createElement('ul');
   section.className='external-photo-references';
-  const paired=new Set(references.map(item=>item.role)).size>1;
+  const paired=references.some(item=>item.role==='both')||new Set(references.map(item=>item.role)).size>1;
   section.classList.toggle('paired-photos',paired);
   heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':'外部实拍';
   list.className='external-photo-list';
@@ -614,7 +614,7 @@ function externalPhotoReferences(references){
     const item=document.createElement('li'),link=document.createElement('a');
     const text=document.createElement('span'),meta=document.createElement('small'),arrow=document.createElement('span');
     text.textContent=title;
-    meta.textContent=(role==='observation'?'观景照':'地点照')+' · '+source+' · '+takenOn;
+    meta.textContent=(role==='both'?'地点与观景照':role==='observation'?'观景照':'地点照')+' · '+source+' · '+takenOn.replace('/',' 至 ');
     arrow.textContent='↗';
     arrow.className='external-photo-arrow';
     arrow.setAttribute('aria-hidden','true');
@@ -1517,6 +1517,12 @@ function openColumn(key,articleId,sectionId){
       // Keep the map link in place while a lazy photo or satellite plate decodes.
       photo.querySelector('img').style.aspectRatio='auto '+data.width+' / '+data.height;
       section.append(photo);
+    }
+    const reference=article.fieldReferences?.[id];
+    if(reference){
+      const [place,role]=reference;
+      const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
+      if(links?.length)section.append(externalPhotoReferences(links));
     }
     if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
     const observation=articleObservations[article.id]?.[id];

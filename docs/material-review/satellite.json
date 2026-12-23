@@ -1,0 +1,1020 @@
+{
+  "reviewed": "2026-12-23",
+  "items": [
+    {
+      "scope": "satellite/detail-satellite.js/core-songduo-pass",
+      "old": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPM_20210328_1_L2A",
+      "query": "core-songduo-pass · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPM_20230601_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPM_20230601_0_L2A"
+      ],
+      "note": "沿用上轮已替换的 Sentinel-2 原图，采集日 2023-06-01。"
+    },
+    {
+      "scope": "satellite/expanded-satellite.js/close-dege",
+      "old": "https://cloudless.eox.at/documentation/product-list",
+      "query": "close-dege · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMR_20230415_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMR_20230415_0_L2A"
+      ],
+      "note": "沿用上轮已替换的 Sentinel-2 原图，采集日 2023-04-15。"
+    },
+    {
+      "scope": "satellite/sanjiangyuan-group.js/close-sanjiangyuan-group",
+      "old": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/",
+      "query": "close-sanjiangyuan-group · 逐日 Terra MODIS 真彩色",
+      "checked": [
+        "https://worldview.earthdata.nasa.gov/?v=94,22,107,36&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "selected": [
+        "https://worldview.earthdata.nasa.gov/?v=94,22,107,36&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "note": "沿用上轮核验的 MODIS 逐日合成，采集区间 2025-11-01/2025-11-30。"
+    },
+    {
+      "scope": "satellite/satellite.js/regional",
+      "old": "b45f967:satellite.js/regional",
+      "query": "regional · 逐日 Terra MODIS 真彩色",
+      "checked": [
+        "https://worldview.earthdata.nasa.gov/?v=94,22,107,36&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "selected": [
+        "https://worldview.earthdata.nasa.gov/?v=94,22,107,36&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "note": "沿用上轮核验的 MODIS 逐日合成，采集区间 2025-11-01/2025-11-30。"
+    },
+    {
+      "scope": "satellite/satellite.js/overview-context",
+      "old": "b45f967:satellite.js/overview-context",
+      "query": "overview-context · 逐日 Terra MODIS 真彩色",
+      "checked": [
+        "https://worldview.earthdata.nasa.gov/?v=85,14,116,44&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "selected": [
+        "https://worldview.earthdata.nasa.gov/?v=85,14,116,44&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01"
+      ],
+      "note": "沿用上轮核验的 MODIS 逐日合成，采集区间 2025-11-01/2025-11-30。"
+    },
+    {
+      "scope": "satellite/satellite.js/close-lugu",
+      "old": "https://cloudless.eox.at/documentation/product-list",
+      "query": "close-lugu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "note": "沿用上轮已替换的 Sentinel-2 原图，采集日 2026-10-25。"
+    },
+    {
+      "scope": "satellite/xindu-group.js/close-xindu-group",
+      "old": "https://cloudless.eox.at/documentation/product-list",
+      "query": "close-xindu-group · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A"
+      ],
+      "note": "沿用上轮已替换的 Sentinel-2 原图，采集日 2025-04-08。"
+    },
+    {
+      "scope": "satellite/rim/close-baishuitai",
+      "old": "sha256:7e6c0453bb6d764e3f15c8bef7f2d9fb2fc76846a67e70607b251cce0a0beae0",
+      "query": "close-baishuitai · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-balagezong",
+      "old": "sha256:37370b647a0bd13079189186f4b562dd2b73846d2589ddb39e411581180313fb",
+      "query": "close-balagezong · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNM_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNM_20261025_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-balang-pass",
+      "old": "sha256:422f99b1fd79069f23f33b82df453ad5ef3a2065f2f90ae55e00a18176f45764",
+      "query": "close-balang-pass · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=102.7007464281504%2C30.739980436778858%2C103.0881424607385%2C31.081408452110033&datetime=2025-09-25T00%3A00%3A00Z%2F2025-09-25T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTV_20250925_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RUV_20250925_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批影像实测云与阴影占 1.38%，弃用外围图幅。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-bamei",
+      "old": "sha256:6cfba8e298f34bd1e81703f6ca575be2115d352399784651870303215dee04f0",
+      "query": "close-bamei · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=101.32724172988448%2C30.26246125900108%2C101.75446227011552%2C30.63076874099892&datetime=2026-10-25T00%3A00%3A00Z%2F2026-10-25T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQQ_20261025_1_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 79.318%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-barkam",
+      "old": "sha256:5cc522a76bc6d37916c70d40e6aa754a17b2a60e6db2735332775a6f92dae219",
+      "query": "close-barkam · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48STA_20260505_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48STA_20260505_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-05-05 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-batang",
+      "old": "sha256:ed5802f138e80f24104544f776e2361a8d432b3e142edd000d05e85bfa3be571",
+      "query": "close-batang · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=98.89924532698839%2C29.82152625900108%2C99.32455467301162%2C30.18983374099892&datetime=2025-05-11T00%3A00%3A00Z%2F2025-05-11T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMN_20250511_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNN_20250511_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMP_20250511_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNP_20250511_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批影像实测云与阴影占 1.968%，弃用外围图幅。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-bipeng",
+      "old": "sha256:9c665fc87abe8940e0f6abc582fc72c54d5c221358b72ee0f4bf2bf1e1b7d05f",
+      "query": "close-bipeng · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTV_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RUV_20260505_2_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTV_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RUV_20260505_2_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-05-05 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-chola",
+      "old": "sha256:101e3c3d312806c27f8f88242b17a5cd12dfbc493ce594a12249b9201ccfbc84",
+      "query": "close-chola · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SMR_20261026_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SMR_20261026_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-26 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-chola-old-pass",
+      "old": "sha256:5d2123ae35c97f4012a688e1a139da2c0ec1c80d427dc9b4fdf40fd94deea427",
+      "query": "close-chola-old-pass · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SMR_20251016_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SNR_20251016_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SMR_20251016_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SNR_20251016_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-10-16 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-eling",
+      "old": "sha256:d3d2adf56183f1f140fda3591088e79af9959c332320dd9ee7f4ac4b40828919",
+      "query": "close-context-eling · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=97.17318559621492%2C34.488472871002514%2C98.22681440378508%2C35.38152712899749&datetime=2025-09-19T00%3A00%3A00Z%2F2025-09-19T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SMU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLV_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SMV_20250919_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 77.436%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-context-sanjiang-angsai",
+      "old": "sha256:302f3dca15dd6868154db3dfb2e1b1070b460dff70a935851b3ae5bb42820c84",
+      "query": "close-context-sanjiang-angsai · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-24 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-sanjiang-maduo",
+      "old": "sha256:edf99f409492fbf063e87d35454b1dc30fa56a8500368e50fc371eecefe8c8a9",
+      "query": "close-context-sanjiang-maduo · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMU_20250913_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SLU_20250913_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMU_20250913_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SLU_20250913_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-13 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-sanjiang-zaduo",
+      "old": "sha256:a9db83675f6390592567b93614f351558a7e40e29af18da846d7a6176b5fdeec",
+      "query": "close-context-sanjiang-zaduo · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SFB_20250924_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SFB_20250924_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-24 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-tongtian-bridge",
+      "old": "sha256:74987fa2a4758248d267060fc8617077962beac18dd04e55d5c9cd62cc77fb04",
+      "query": "close-context-tongtian-bridge · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGC_20250924_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGD_20250924_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGC_20250924_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGD_20250924_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-24 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-zhaling",
+      "old": "sha256:a39ac52d103e130ee805d56fd036eaedb91a17da98ab2ad32e1a9b0da140833b",
+      "query": "close-context-zhaling · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLV_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SKU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SKV_20250919_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLV_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SKU_20250919_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SKV_20250919_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-19 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-context-zhimenda",
+      "old": "sha256:48a4cba0bee85ed8759723eccb66ae5854e5f71c89350d2ef7fe4846073867e2",
+      "query": "close-context-zhimenda · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=96.99723294069028%2C32.811666666666675%2C97.49860039264306%2C33.23166666666666&datetime=2025-09-24T00%3A00%3A00Z%2F2025-09-24T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SLS_20250924_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 77.215%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-cuopu",
+      "old": "sha256:50e126cc4b0b44262806bdc373826214431160532ad1b50f134c609be8dded84",
+      "query": "close-cuopu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20261025_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-dagu",
+      "old": "sha256:f21216d9342fcef1d23f412448f414535af0759e7641da7effae99458cc16149",
+      "query": "close-dagu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48STA_20250925_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48STA_20250925_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-09-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-danba",
+      "old": "sha256:9fbe7f6894ae80a113c2f99a557b7ed86f54c3a298b4e36bbcf674de89405238",
+      "query": "close-danba · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQQ_20260813_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQQ_20260813_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-08-13 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-dangling",
+      "old": "sha256:ed269bef219b862aae80d2e37354a99a4a556e56600df4866b1daa1171e2608d",
+      "query": "close-dangling · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=101.2216431290274%2C30.92053599233441%2C101.58891242652815%2C31.226130674332254&datetime=2025-11-09T00%3A00%3A00Z%2F2025-11-09T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQQ_20251109_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 96.24%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-daocheng",
+      "old": "sha256:7fc3017efb0d32ba5bf853288bf22eb2610a19d1c5c0f8d615d525a886215b15",
+      "query": "close-daocheng · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPN_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPN_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-daofu",
+      "old": "sha256:2ac1eb8288f181ead576109230890c85f3fead771e287185a8c3ad881c38ee81",
+      "query": "close-daofu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPQ_20260928_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQQ_20260928_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPQ_20260928_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQQ_20260928_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-09-28 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-dege",
+      "old": "sha256:d7082a22566867ca78cf9f9a847f58f74f2e309f629d49f0684713d2053474b2",
+      "query": "close-dege · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMR_20230415_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SMR_20230415_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2023-04-15 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-diexi",
+      "old": "sha256:0eb68ac6dd2932da3b7a058e06425005b1843d4ad347367ac729eea6597ddbdc",
+      "query": "close-diexi · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48SUA_20260418_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48SUA_20260418_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-04-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-dukzong",
+      "old": "sha256:69fd26470246439e217258f30ea9bb1b56a919fe0d83dec8fcc6de46258e8ddc",
+      "query": "close-dukzong · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNM_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNM_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-garze",
+      "old": "sha256:bf9f3c090ac1878e55e1a8df32fc7df7eaa2f11016f44962abca5f471666807f",
+      "query": "close-garze · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNQ_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SPR_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250630_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNQ_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SPR_20250630_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250630_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-06-30 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-genie",
+      "old": "sha256:f4bb9f58765db704d3774fbfeb112517b2860564fccc71b83fd4c50502eb49e5",
+      "query": "close-genie · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20261025_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNN_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20261025_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNN_20261025_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-genie-south",
+      "old": "sha256:f4bea5e18c15d315f01d8c01da4e2879fc6e0a4772ca41c9d4bc8a9a0a77817d",
+      "query": "close-genie-south · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20250612_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNN_20250612_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20250612_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNN_20250612_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-06-12 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-gongga",
+      "old": "sha256:65a937e923fab9b052edf787124731abd5a4d0cb1d346da54ce567ca01e8371b",
+      "query": "close-gongga · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTT_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20260123_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTT_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20260123_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-01-23 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-gongga-group",
+      "old": "sha256:eb2904661eb8037609e412b1c15dfdde1833c4626391f5a1b45b20dbb9775936",
+      "query": "close-gongga-group · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTT_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20260123_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTT_20260123_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20260123_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-01-23 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-gongga-west",
+      "old": "sha256:1eb13910a3ca17f8515769930edd1bb28f9d8fb93d6adeac124f921167f66ece",
+      "query": "close-gongga-west · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-04-08 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-jiajin",
+      "old": "sha256:3525c4d4bbbbf36a49e131052854688c7c10e0303974dab119b841e63bd91e18",
+      "query": "close-jiajin · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=102.3644033307027%2C30.58734224%2C103.1608166692973%2C31.262185759999998&datetime=2025-09-25T00%3A00%3A00Z%2F2025-09-25T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20250925_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RUU_20250925_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTV_20250925_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RUV_20250925_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批影像实测云与阴影占 8.111%，弃用外围图幅。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-jianziwan",
+      "old": "sha256:9877bcdd41c4d9150bc253e7367586806dfe470c04899089f1e4e67c75731ae8",
+      "query": "close-jianziwan · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPP_20261025_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPP_20261025_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-jiuzhai",
+      "old": "sha256:5892c1ae75210ce7dd02f7f4380b5d794859978cedfa9a47941ca09b722d4213",
+      "query": "close-jiuzhai · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVB_20260813_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUC_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVC_20260813_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVB_20260813_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUC_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVC_20260813_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-08-13 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-kangding",
+      "old": "sha256:11b8d3382c9b23e77e29007b45f91e1df5c3e775ab807aafb5eaef816a065a35",
+      "query": "close-kangding · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTU_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260505_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTU_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260505_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-05-05 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-lijiang",
+      "old": "sha256:ac51ed085a5230b3b3c4c298a10fa5f479f25f66dd3749fd825cc61f35a40074",
+      "query": "close-lijiang · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPK_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNK_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20261023_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPK_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNK_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20261023_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-23 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-litang",
+      "old": "sha256:4ef7897ae90007016cb1b5122f86ea46b7dad03f3091b192341027370a257ef3",
+      "query": "close-litang · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPP_20260928_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPP_20260928_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-09-28 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-lugu",
+      "old": "sha256:7004ebe576e1ee20523a1629fd5da5fdc0a60dcc405c008fba4dd1aac1eb3512",
+      "query": "close-lugu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-lugu-walking-bridge",
+      "old": "sha256:0be69de9c9433f5fc6b9d18b9d3804097abb05765f3e742530be9acd268bed2c",
+      "query": "close-lugu-walking-bridge · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-luhuo",
+      "old": "sha256:15e34c58ee76373690ec5e184da36c79c4f808ab74eafc04d8cc44c3fe56f53b",
+      "query": "close-luhuo · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-05-11 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-manigango",
+      "old": "sha256:7a272a72dc1316eeb779c76835639e2acbaacc7a8d4221acb69b8f8cb2624c45",
+      "query": "close-manigango · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20250511_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SNR_20250511_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-05-11 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-meilong-mouth",
+      "old": "sha256:e7962bc6028a1afb9a3f4de845e7d4eca3908fce1f4f8b3df2bc1400b0e83022",
+      "query": "close-meilong-mouth · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTV_20260418_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQQ_20260418_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTV_20260418_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQQ_20260418_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-04-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-minshan",
+      "old": "sha256:9ba17e8bc39fe8af15fb352a41a03ef3091c799c9dec898cf9cdc61b69818edf",
+      "query": "close-minshan · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVB_20260813_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SVB_20260813_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-08-13 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-moxi",
+      "old": "sha256:9f9dbae7e8e504bc631d99cd5216d3b983701f17724d192818dfcc67a665288b",
+      "query": "close-moxi · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTT_20240329_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTU_20240329_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTT_20240329_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTU_20240329_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2024-03-29 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-muge",
+      "old": "sha256:eaa3c8882840c21ba46ff4579ca8d3c14e34dccd2978c36ff848318236de3859",
+      "query": "close-muge · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-07-17 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-napa",
+      "old": "sha256:700967e5d3dbafac2a46983f7f3d7019005337a1467760aef6c951f711647a27",
+      "query": "close-napa · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNM_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNM_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-pudacuo",
+      "old": "sha256:d5d385c21a2f45ed3d196adab4ab6630986b8744a5a068c5d6c5be16614b2486",
+      "query": "close-pudacuo · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNM_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPM_20261023_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNM_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPM_20261023_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-23 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-qamdo-town",
+      "old": "sha256:588381ad40292fe5509f4b30b5e8d8badd26675f11c13cb669d06a6955c17b59",
+      "query": "close-qamdo-town · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RLQ_20261026_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RLQ_20261026_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-26 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-riwa",
+      "old": "sha256:220846ba1163602a1829da6a4e563b22faac441d88f87a5849bcfc68c093f041",
+      "query": "close-riwa · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPM_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPM_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-salt",
+      "old": "sha256:2a8480e1247ae78d6d916954dffb1cd0c1f3131ef309e3a0eec39bea73362e37",
+      "query": "close-salt · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=98.38272065160045%2C28.86310625900108%2C98.80401934839955%2C29.23141374099892&datetime=2026-10-21T00%3A00%3A00Z%2F2026-10-21T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RMM_20261021_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RMN_20261021_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 86.13%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-seda",
+      "old": "sha256:a24407a248f7a5f1a1a8b1411bbcb8794d2204d4ee76d307043f1342eedfc8e3",
+      "query": "close-seda · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=100.29406360345583%2C32.00914710344552%2C100.64454750765528%2C32.296964007665586&datetime=2025-11-07T00%3A00%3A00Z%2F2025-11-07T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SPR_20251107_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批影像实测云与阴影占 2.059%，弃用外围图幅。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-seda-town",
+      "old": "sha256:b4b8877138b776c6f5d24d88515c2bcdbfae53f934fd596cb9f8bbd6ff2ddf16",
+      "query": "close-seda-town · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SPR_20250511_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SPR_20250511_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-05-11 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-shigu",
+      "old": "sha256:d223d3d8ce0a7def91471f84d0fbaab3b4232c80a296772c46c9a6056a0481f0",
+      "query": "close-shigu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20261018_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20261018_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20261018_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-siguniang",
+      "old": "sha256:5ebed8860036a0928129590fc7b3f2f211556592c0e9b3313b641785564bb925",
+      "query": "close-siguniang · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTV_20260418_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RUV_20260418_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RTV_20260418_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48RUV_20260418_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-04-18 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-songpan",
+      "old": "sha256:1d1953984ba8eb2723a468f37cc0313ab7c8a67af9547df4126d7ea172a0de1a",
+      "query": "close-songpan · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260505_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260505_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-05-05 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-tiger",
+      "old": "sha256:64d5f4f30c3296d6c5e2da5b3828c77419f7f3e20969529161deff8b8bf7cb3c",
+      "query": "close-tiger · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20240302_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20240302_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2024-03-02 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-xindu",
+      "old": "sha256:2e0d002743945fbec0c102a9a1e9cab4cb63ef28f6a80dc8f7f8f7d2bc7916d3",
+      "query": "close-xindu · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=101.05936304000001%2C29.68324927127246%2C101.98409696%2C30.534685728727542&datetime=2025-04-08T00%3A00%3A00Z%2F2025-04-08T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPN_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTT_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPP_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48RTU_20250408_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批产品覆盖约 99.963%，未完整包住外围。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-xindu-group",
+      "old": "sha256:a07534048f3d275c52685d626b85d31be57f26be871cc9d5b0f70819368897d3",
+      "query": "close-xindu-group · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250408_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250408_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250408_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-04-08 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-xinlong",
+      "old": "sha256:af7222b63a839891d320dfe487cbb613bcf6403860afc54d518bb66cc5458fc4",
+      "query": "close-xinlong · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPQ_20250511_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-05-11 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yading",
+      "old": "sha256:33495d54bd372810d6587556f14bac301f3449582380c4b36d13ae71ac8726da",
+      "query": "close-yading · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPM_20230601_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPM_20230601_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2023-06-01 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yajiageng",
+      "old": "sha256:c28f576377bc1876e9b7c4e72a4c30390b12cd32d8c7f1fb1978a5e3c7980cb7",
+      "query": "close-yajiageng · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTU_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTT_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQN_20260505_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTU_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTT_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260505_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQN_20260505_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-05-05 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yajiang",
+      "old": "sha256:2f282cebafce3785914b00522d1df986a75339df58319bae8f1a86f8a62a8349",
+      "query": "close-yajiang · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=100.82714908048787%2C29.87331377011219%2C101.20062869728991%2C30.19668622988781&datetime=2026-09-28T00%3A00%3A00Z%2F2026-09-28T23%3A59%3A59Z&limit=100",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPP_20260928_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQP_20260928_0_L2A"
+      ],
+      "selected": [],
+      "note": "同批影像实测云与阴影占 3.195%，弃用外围图幅。已重查同日同轨，保留有日期的中景和核心。"
+    },
+    {
+      "scope": "satellite/rim/close-yala",
+      "old": "sha256:eda61d528b785ddb97b0fd8a97979ccddf5a57c79ec754eb1cda6a32b57e9057",
+      "query": "close-yala · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-07-17 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yanyuan-basin",
+      "old": "sha256:5fb8f5f84a6a0e975ed1999f29dcba197f9497f195fb014df55bdfb369cfdd9a",
+      "query": "close-yanyuan-basin · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQL_20230404_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQL_20230404_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2023-04-04 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yulong",
+      "old": "sha256:569c25ebd53d78b73ae75d5b1c76a6a00495cc3dccfdd9223c4c02997cb803f5",
+      "query": "close-yulong · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20240302_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPK_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNL_20240302_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RNK_20240302_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2024-03-02 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-yulong-group",
+      "old": "sha256:9467dc7268bf38669d47de2f3d755a9f2ec6acfb2a5f790dee4e3bd9c8de19ce",
+      "query": "close-yulong-group · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPL_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNL_20261025_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPK_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNK_20261025_1_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPL_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNL_20261025_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPK_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNK_20261025_1_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-10-25 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-zheduo",
+      "old": "sha256:257eef7b8bad4de671c386eea67030a221670d6ddcf7df9914204e0de554b12a",
+      "query": "close-zheduo · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2025-07-17 采集日期及各产品号。"
+    },
+    {
+      "scope": "satellite/rim/close-zhuka-village",
+      "old": "sha256:0702ec8dde5417531e0fee886dc1a3ee4ecb7a58b9faa8377cc80e3c36f1a61c",
+      "query": "close-zhuka-village · Sentinel-2 L2A 图幅边界与同轨过境",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMN_20260218_0_L2A"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMN_20260218_0_L2A"
+      ],
+      "note": "同批产品覆盖外围，核对 2026-02-18 采集日期及各产品号。"
+    }
+  ]
+}

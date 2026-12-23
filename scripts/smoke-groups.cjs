@@ -323,8 +323,8 @@ async function checkDirectoryRowLayout(page) {
 
 async function checkExpandedGongga(page) {
   const authored={
-    zhongshan:['中山峰','6886 米'], edgar:['爱德嘉峰','6618 米'], riwuqie:['日乌且峰','约 6290 米'],
-    reddomain:['勒多曼因','约 6020 米'], daddomain:['达多曼因','约 6340 米']
+    zhongshan:['中山峰','6886 米'], edgar:['爱德嘉峰','6618 米'], riwuqie:['日乌且峰','6376 米'],
+    reddomain:['勒多曼因','6112 米'], daddomain:['达多曼因','6380 米']
   };
   await openRoute(page, '#group=gongga');
   await ensureReady(page);

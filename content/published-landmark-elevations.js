@@ -10,5 +10,8 @@ const publishedLandmarkElevations={
   "napa":{"metres":3266,"label":"湿地海拔","source":"上海市杨浦区政府·迪庆文旅报道","url":"https://www.shyp.gov.cn/shypq/xwzx-bmdt/20260907/512889.html","approximate":true},
   "zheduo-pass":{"metres":4298,"label":"垭口海拔","source":"四川日报·折多山实地报道","url":"https://ganzi.scol.com.cn/xsztc/202610/83351028.html","approximate":true},
   "jiajin-pass":{"metres":4114,"label":"垭口海拔","source":"赣南日报 · 夹金山垭口","url":"https://www.ganzhou.gov.cn/gzszf/c100022/202609/7241663c765a4dc7a072a2b6315a768f.shtml","approximate":true},
-  "luhuo":{"metres":3250,"label":"新都镇海拔","source":"炉霍县人民政府","url":"https://www.luhuo.gov.cn/gsgg/article/451117","approximate":true}
+  "luhuo":{"metres":3250,"label":"新都镇海拔","source":"炉霍县人民政府","url":"https://www.luhuo.gov.cn/gsgg/article/451117","approximate":true},
+  "muge":{"metres":3780,"label":"湖面海拔","source":"中国旅游新闻网 · 木格措","url":"https://www.ctnews.com.cn/zt/content/2023-04/28/content_141332.html","approximate":true},
+  "pearl":{"metres":4100,"label":"湖面海拔","source":"甘孜文旅 · 珍珠海","url":"https://www.ganzitv.com/cms/a/167537519/content","approximate":true},
+  "tiger":{"metres":1769,"label":"上虎跳江面海拔","source":"丽江融媒 · 虎跳峡上段","url":"https://www.lijiang.cn/article/144804.html","approximate":true}
 };

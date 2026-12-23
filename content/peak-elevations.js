@@ -12,5 +12,6 @@ const peakElevations={
   "haba":["5396","云南省体育局 · 哈巴雪山","https://tyj.yn.gov.cn/tyzx/tycy/202310/t20231025_3417341.html",false],
   "xuebaoding":["5588","阿坝州地方志办公室","https://dfzb.abazhou.gov.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml",false],
   "baima":["5429","《生态学报》· 白马雪山高山松研究","https://ir.xtbg.ac.cn/bitstream/353005/14986/1/%E6%BB%87%E8%A5%BF%E5%8C%97%E7%99%BD%E9%A9%AC%E9%9B%AA%E5%B1%B1%E9%AB%98%E5%B1%B1%E6%9D%BE%28Pinus%20densata%29%E5%BE%84%E5%90%91%E7%94%9F%E9%95%BF%E5%AF%B9%E6%B0%94%E5%80%99%E5%9B%A0%E5%AD%90%E7%9A%84%E5%93%8D%E5%BA%94.pdf#page=3",false],
-  "gawagapu":["5128","中国科学院转载的科考报道","https://www.cas.cn/cm/202508/t20250813_5079560.shtml",false]
+  "gawagapu":["5128","中国科学院转载的科考报道","https://www.cas.cn/cm/202508/t20250813_5079560.shtml",false],
+  "mianzimu":["6054","昆明市博物馆 · 梅里雪山画展资料","https://zixun.kunming.cn/c/9251919.shtml?areaId=2738",false]
 };

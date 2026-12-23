@@ -14,10 +14,20 @@ async function check(browser,width){
     if(mobile&&await reading.getAttribute('aria-pressed')!=='true')await reading.click();
     await page.locator('#ha-reading-panel').waitFor();
   };
-  const withoutPhoto=async label=>{
+  const checkPhoto=async (label,kind)=>{
     const facts=page.locator('#ha-place-facts');
     await facts.waitFor();
-    assert.equal(await facts.locator('figure.photo,.external-photo-references,.external-photo-list').count(),0,label);
+    assert.equal(await facts.locator('figure.photo').count(),kind==='embedded'?1:0,label);
+    if(kind==='embedded'){
+      const image=facts.locator('figure.photo img');
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+      assert.ok((await image.getAttribute('alt')).includes('双桥沟'));
+    }else{
+      const links=facts.locator('.external-photo-list a[data-reference-role="'+kind+'"]');
+      assert.ok(await links.count(),label);
+      assert.ok((await links.first().textContent()).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'长坪沟'));
+    }
     assert.ok((await facts.locator('#ha-description').textContent()).trim(),label+' description');
   };
   const trip=async(id,hash)=>{
@@ -31,7 +41,7 @@ async function check(browser,width){
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await read();
     const panel=page.locator('#ha-reading-panel');
-    await withoutPhoto('siguniang');
+    await checkPhoto('siguniang','place');
     assert.match(await page.locator('#ha-title').textContent(),/幺妹峰/);
     await page.evaluate(()=>document.fonts.ready);
     await panel.locator('[data-trip-target=maobiliang]').evaluate(n=>n.scrollIntoView({block:'start'}));
@@ -40,7 +50,7 @@ async function check(browser,width){
     await trip('maobiliang','place=maobiliang');
     assert.equal(await panel.evaluate(n=>n.scrollTop),0);
     await page.locator('.viewpoint-graphic').waitFor();
-    await withoutPhoto('maobiliang');
+    await checkPhoto('maobiliang','observation');
     const view=panel.locator('.viewpoint-reading');
     await view.waitFor();
     assert.match(await page.locator('#ha-title').textContent(),/猫鼻梁/);
@@ -58,9 +68,9 @@ async function check(browser,width){
     assert.ok(previous>0||range<=1,'Exercise restoration when the panel scrolls');
     await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-reading-panel').scrollTop-y)<2,previous);
     await trip('siguniang-changping','member=siguniang-changping');
-    await withoutPhoto('siguniang-changping');
+    await checkPhoto('siguniang-changping','place');
     await trip('shuangqiao','place=shuangqiao');
-    await withoutPhoto('shuangqiao');
+    await checkPhoto('shuangqiao','embedded');
     await page.goBack();
     await route('member=siguniang-changping');
     await page.goBack();
@@ -70,7 +80,8 @@ async function check(browser,width){
     await route('article=siguniang-ridge');
     await page.locator('#ha-column-body').waitFor();
     assert.match(await page.locator('#ha-column-title').textContent(),/幺妹峰/);
-    assert.equal(await page.locator('#ha-column-body figure.photo,#ha-column-cover figure.photo').count(),0);
+    const ridge=page.locator('#ha-column-section-1 .external-photo-list a[data-reference-role=observation]');
+    assert.match(await ridge.first().textContent(),/猫鼻梁.*幺妹峰/);
     assert.equal(await page.locator('#ha-column-body [data-trip-target=maobiliang]').count(),1);
     await page.goBack();
     await route('place=siguniang');

@@ -30,7 +30,7 @@ const atlasArticles={
       ['山岭怎样分开江水','横断山区的山岭大多南北延伸，三条江顺着岭间的谷地向南流，不断把河谷切深。两江之间的山脊就是分水岭。雨水和融雪水顺着山脊两侧的坡面流进不同的河道。'],
       ['并流景观与世界遗产区','云南三江并流保护区是滇西北的一处系列世界自然遗产。八个片区分布在几列山岭上。沿澜沧江往南看，两岸的白马雪山和梅里雪山同属一个片区。再往东南，金沙江畔的哈巴雪山又是一个片区。']
     ],
-    references:['rivers','shigu','salween','mekong','yangtze']
+    references:['rivers','riverSystems','shigu','salween','mekong','yangtze']
   }
 };
 const geoPlaceNarrative={
