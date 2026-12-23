@@ -32,7 +32,7 @@ function navigationPlaceName(id){
 function currentDestination(){
   if(exploreDialog.open) return {explore:true,name:exploreInput.value.trim()?'搜索结果':exploreBrowse?'地标列表':'探索'};
   if(!columnView.hidden) return columnArticle?{name:'正文',article:columnArticle,section:columnSection}:{name:'专题目录',directory:true};
-  const scope=state.placeNearby?'附近':state.placeContext?'全局位置':'';
+  const scope=state.placeContext?'全局位置':'';
   if(state.group) return {name:(selectedGroupMember()?.label||groupDestination(state.group))+scope,group:state.group,member:state.groupMember};
   if(state.place) return {name:navigationPlaceName(state.place)+scope};
   if(state.preview) return {name:state.preview.name};
@@ -131,7 +131,7 @@ function navigationSnapshot(){
     route:atlasRoute(),depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
-    map:{...state},...currentMapPose(),
+    map:flight?.locatorReset?{...state,locatorLayout:null}:{...state},...currentMapPose(),
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
     topic:columnTopic,article:columnArticle,
@@ -229,6 +229,15 @@ function restoreAtlasLocation(snapshot,initial=false){
   const back=snapshot?.depth<navigationDepth;
   clearTimeout(navigationSaveTimer);
   const route=new URLSearchParams(location.hash.slice(1));
+  // A tab left open on the old three-scale map can reload on this version.
+  // Restore the saved close-up instead of interpreting a valley pose as one.
+  if(snapshot?.map&&Object.hasOwn(snapshot.map,'placeNearby')){
+    const {placeNearby,locatorPoses,...map}=snapshot.map;
+    const localPose=locatorPoses?.local;
+    snapshot=placeNearby&&!localPose?null:{
+      ...snapshot,map:{...map,localPose,locatorLayout:null},...(placeNearby?localPose:{})
+    };
+  }
   const validSnapshot=snapshot?.route===location.hash;
   overviewReturn.disabled=false;
   overviewDepth=validSnapshot?snapshot.overviewDepth??null:null;

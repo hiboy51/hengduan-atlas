@@ -59,6 +59,13 @@
   background:var(--locator-name-fill);box-shadow:0 2px 6px #0e292666;
   overflow-wrap:anywhere;text-wrap:balance;
 }
+#hengduan-atlas .locator-landmarks .locator-name::before{
+  content:"";position:absolute;inset:min(0px, 50% - 22px) 0;
+}
+@media(prefers-reduced-motion:no-preference){
+  #hengduan-atlas .locator-landmarks a:not([hidden]){animation:locator-appear .14s ease-out}
+}
+@keyframes locator-appear{from{opacity:0}to{opacity:1}}
 #hengduan-atlas .locator-landmarks a .locator-name{padding-right:16px}
 #hengduan-atlas .locator-landmarks a .locator-name::after{
   content:"";position:absolute;right:7px;top:calc(50% - 3px);width:5px;height:5px;
@@ -71,7 +78,7 @@
   border-color:#fff0bc;font:800 1.0625rem/1.35 var(--serif);letter-spacing:.05em;
 }
 #hengduan-atlas .locator-landmarks :is(.locator-focus-dot,.locator-neighbor-dot){
-  position:absolute;left:0;top:0;width:24px;height:24px;translate:-50% -50%;
+  position:absolute;left:0;top:0;width:40px;height:40px;translate:-50% -50%;
   border-radius:50%;pointer-events:auto;cursor:pointer;
 }
 #hengduan-atlas .locator-landmarks .locator-neighbor-dot::before{

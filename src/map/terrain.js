@@ -212,10 +212,15 @@ function flatAtlasPixel(data,index,z,rise,run,tints){
   }
   data[index+3]=255;
 }
-function flatReliefImage(area,model,range,mask,night,flatPaper){
+function mapFallback(canvas,area,model,range,bottomInset){
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  const night=nightTerrain();
+  const flatPaper=night?[17,41,65]:[222,219,194];
   const tints=night?nightTints:flatTints;
-  const key=state.placeNearby?'nearbyRelief':model?'atlasRelief':'relief';
+  const key=model?'atlasRelief':'relief';
   let image=area[key];
+  const mask=model?atlasMaskFor(canvas,range):null;
   if(!image||image.night!==night||(model&&area.lastRange!==range)){
     if(model) area.lastRange=range;
     image=document.createElement('canvas');
@@ -230,16 +235,11 @@ function flatReliefImage(area,model,range,mask,night,flatPaper){
       if(model||night){
         const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
         const x=area.x0+col*dx/2000,y=area.z0+row*dy/2000;
-        const inside=model&&!state.placeNearby?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
+        const inside=model?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
         const selected=model&&range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
         const shade=.18+.82*Math.max(inside,selected);
-        const slope=state.placeNearby?.4:shade;
-        flatAtlasPixel(img.data,i*4,z,slope*(b-a)/dx,slope*(south-north)/dy,tints);
+        flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy,tints);
         if(!model) continue;
-        if(state.placeNearby&&area!==region&&area.id!=='locator-extent'){
-          const edge=Math.min(col,area.w-col-1,row,area.h-row-1);
-          img.data[i*4+3]=255*Math.min(1,edge/12);
-        }
         const grey=img.data[i*4+1];
         for(let k=0;k<3;k++){
           const c=img.data[i*4+k];
@@ -255,32 +255,12 @@ function flatReliefImage(area,model,range,mask,night,flatPaper){
     }
     dest.putImageData(img,0,0);area[key]=image;
   }
-  return image;
-}
-function mapFallback(canvas,area,model,range,bottomInset){
-  const ctx=canvas.getContext('2d');
-  if(!ctx) return;
-  const night=nightTerrain();
-  const flatPaper=night?[17,41,65]:[222,219,194];
-  const mask=model?atlasMaskFor(canvas,range):null;
-  const image=flatReliefImage(area,model,range,mask,night,flatPaper);
   const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
   const focus=range&&rangeSegment();
   const scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
-  let w=image.width*scale,h=image.height*scale;
+  const w=image.width*scale,h=image.height*scale;
   let x=(canvas.width-w)/2,y=(height-h)/2;
-  if(state.placeNearby){
-    // Fit the ground and pins together at the nearby camera's map scale.
-    // The full relief sheet can cover a much larger area than this valley.
-    const distance=terrainCameraScale(canvas.clientWidth,canvas.clientHeight,0)/camera.zoom;
-    const pixelsPerKm=height/(2*Math.tan(terrainFov/2)*distance);
-    const cx=region.x0+(region.x1-region.x0)*camera.u;
-    const cz=region.z0+(region.z1-region.z0)*camera.v;
-    w=(area.x1-area.x0)*pixelsPerKm;
-    h=(area.z1-area.z0)*pixelsPerKm;
-    x=canvas.width/2-(cx-area.x0)*pixelsPerKm;
-    y=height/2-(cz-area.z0)*pixelsPerKm;
-  }else if(focus){
+  if(focus){
     // Crop the relief, rivers and labels in the same geographic frame.
     const [,lon,lat]=range.anchors.find(([name])=>name===focus.anchor);
     const [gx,gz]=world(lon,lat);
@@ -295,16 +275,7 @@ function mapFallback(canvas,area,model,range,bottomInset){
     drawFlatProvinceLayer(ctx,area,x,y,w,h,canvas.width/canvas.clientWidth,mask);
     ctx.globalCompositeOperation='destination-over';
     ctx.drawImage(image,x,y,w,h);
-    const marginX=13*w/image.width,marginY=13*h/image.height;
-    if(state.placeNearby&&area.id!=='locator-extent'&&
-        (x+marginX>0||y+marginY>0||x+w-marginX<canvas.width||y+h-marginY<height)){
-      // Fill uncovered parts of a wide or panned view in the same projection.
-      const base=researchExtentRelief(true);
-      const paper=flatReliefImage(base,true,null,mask,night,flatPaper);
-      const unit=w/(area.x1-area.x0);
-      ctx.drawImage(paper,x+(base.x0-area.x0)*unit,y+(base.z0-area.z0)*unit,
-        (base.x1-base.x0)*unit,(base.z1-base.z0)*unit);
-    }else if(!state.placeNearby&&(x>.5||y>.5)){
+    if(x>.5||y>.5){
       const gradient=x>.5?ctx.createLinearGradient(x,0,x+w,0):ctx.createLinearGradient(0,y,0,y+h);
       gradient.addColorStop(0,'transparent');
       gradient.addColorStop(.075,'black');
@@ -342,7 +313,7 @@ function terrainMaterial(config={}){
   const values={
     night:false,
     rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
-    detailShade:null,shadeBlend:0,localRelief:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,ridgeBounds:noClip,focusTone:noClip
   };
@@ -390,27 +361,50 @@ function createRenderer(canvas){
   orbit.listenToKeyEvents(canvas);
   const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,opticalAnisotropy,
     terrain:new Map(),images:new Map(),overlayKey:null,scale:1240,size:[],projection:null,detail:region,controlTime:0};
+  orbit.addEventListener('end',()=>{
+    if(view.locator) view.locator.remainder=1;
+  });
   orbit.addEventListener('change',()=>{
     if(mapView.hidden||!orbit.enabled) return;
     // A tap on the terrain starts an orbit without moving it. Only an
     // actual rotation, pan or zoom takes control from a travelling camera.
+    const locator=view.locator;
+    if(locator){
+      // The two events of a pinch arrive separately. Carry any clipped scale
+      // into its partner until the next frame, so a constant-span pan at a
+      // zoom stop cannot accidentally zoom in or out. Never save overshoot.
+      const requested=orbit.getDistance()*locator.remainder;
+      if(!Number.isFinite(requested)){
+        nextPose=true;
+        queueRender();
+        return;
+      }
+      const distance=clamp(requested,locator.near,locator.far);
+      locator.remainder=requested/distance;
+      if(locator.remainder!==1) queueRender();
+      viewCamera.position.sub(orbit.target).setLength(distance).add(orbit.target);
+      if(flight) vertical=flight.toVertical;
+      fitTerrainViewport(viewCamera,orbit,locator.aspect,locator,camera.zoom);
+    }else{
+      const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
+      // Use the destination's declared coverage while its tile is still loading.
+      // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
+      // The locator covers the northern headwaters beyond the main DEM.
+      // Its first orbit update must not push a centred pin out of view.
+      const bounds=state.mode==='places'&&currentPlaceScale()!=='local'?satelliteData.regional.bounds:
+        satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
+      const [west,south,east,north]=bounds||demSource.regional.bounds;
+      const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
+      const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
+      const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
+      const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
+      viewCamera.position.x+=x-orbit.target.x;
+      viewCamera.position.z+=z-orbit.target.z;
+      orbit.target.x=x;
+      orbit.target.z=z;
+    }
     flight=null;
-    const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
-    // Use the destination's declared coverage while its tile is still loading.
-    // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
-    // The locator covers the northern headwaters beyond the main DEM.
-    // Its first orbit update must not push a centred pin out of view.
-    const bounds=state.mode==='places'&&currentPlaceScale()!=='local'?satelliteData.regional.bounds:
-      satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
-    const [west,south,east,north]=bounds||demSource.regional.bounds;
-    const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
-    const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
-    const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
-    const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
-    viewCamera.position.x+=x-orbit.target.x;
-    viewCamera.position.z+=z-orbit.target.z;
-    orbit.target.x=x;
-    orbit.target.z=z;
+    const {x,z}=orbit.target;
     const delta=viewCamera.position.clone().sub(orbit.target);
     const pitch=Math.atan2(delta.y,Math.hypot(delta.x,delta.z))*180/Math.PI;
     const rawYaw=Math.atan2(delta.x,delta.z);
@@ -418,7 +412,7 @@ function createRenderer(canvas){
     const pose={
       u:(x-region.x0)/(region.x1-region.x0),
       v:(z-region.z0)/(region.z1-region.z0),
-      zoom:clamp(view.scale/Math.max(.1,delta.length()),state.extent?.24:.61,view.maxZoom),
+      zoom:locator?view.scale/delta.length():clamp(view.scale/Math.max(.1,delta.length()),state.extent?.24:.61,view.maxZoom),
       yaw,angle:clamp(pitch,12,85)
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
@@ -729,8 +723,7 @@ function getOptical(view,area){
   return entry.texture;
 }
 function satelliteScene(){
-  // A locator stays on the relief map at every zoom, including during a
-  // flight between the regional and nearby frames.
+  // Keep the locator on the relief map even on the way out of a close-up.
   if(state.mode!=='places'||currentPlaceScale()!=='local') return false;
   if(state.group&&!groupCloseup()) return true;
   return Boolean(state.place||state.group)&&camera.zoom>=5;
@@ -892,7 +885,6 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
     setUniforms(tile.material,{
       night:nightTerrain(),
       detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
-      localRelief:options.localRelief||0,
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
@@ -922,17 +914,51 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   if(detail!==region) display(detail,core?clipBounds(core,.018):noClip);
   if(core) display(core,noClip);
 }
-function fitTerrainViewport(camera3d,orbit,aspect){
+// Scale the horizontal displacement from the pin, including any manual pan.
+// Relative steps compose, so a single wheel jump and many small steps land
+// at the same point. Keep the original centre on the wide side of the stop.
+function locatorOffset(zoom,initial){
+  const ratio=clamp(zoom/initial,1,2.5);
+  return (.52+.48/ratio)/ratio;
+}
+function locatorTarget(locator,target,previousZoom,distance,sinYaw,cosYaw,sin,cos){
+  const {x,y,z,initial,aspect,offsetX,offsetZ,scale}=locator;
+  const offset=locatorOffset(scale/distance,initial);
+  const step=previousZoom?offset/locatorOffset(previousZoom,initial):1;
+  const dx=(x-target.x)*step,dz=(z-target.z)*step,dy=y-target.y;
+  // Invert the perspective projection at the pin's actual surface height.
+  // Bound its screen position after a turn, allowing the original off-centre
+  // framing of peripheral landmarks until the zoom has brought them inward.
+  const half=Math.tan(terrainFov/2);
+  const edge=t=>(t*(distance-sin*dy)+cos*dy)/(sin+t*cos);
+  const margin=half*.5;
+  const home=clamp(offsetZ*offset,edge(-.78*half),edge(.78*half));
+  const along=clamp(dx*sinYaw+dz*cosYaw,Math.min(edge(-margin),home),Math.max(edge(margin),home));
+  const depth=distance-sin*dy-cos*along;
+  const width=margin*Math.min(aspect,1.25)*depth;
+  const right=clamp(dx*cosYaw-dz*sinYaw,Math.min(-width,offsetX*offset),Math.max(width,offsetX*offset));
+  const shiftX=along*sinYaw+right*cosYaw,shiftZ=along*cosYaw-right*sinYaw;
+  // Stop at the atlas coverage along the same line toward the landmark.
+  // Clamping the two axes separately can move the pin back out on a turn.
+  const [west,north,east,south]=baseOpticalBounds;
+  const reach=(v,d,lo,hi)=>d===0?1:(v-(d>0?lo:hi))/d;
+  const k=Math.min(1,reach(x,shiftX,west,east),reach(z,shiftZ,north,south));
+  return {x:x-shiftX*k,z:z-shiftZ*k};
+}
+function fitTerrainViewport(camera3d,orbit,aspect,locator,previousZoom){
   const bounds=getOverviewContext(),target=orbit.target;
   const delta=camera3d.position.clone().sub(target);
   const yaw=Math.atan2(delta.x,delta.z);
   let angle=Math.atan2(delta.y,Math.hypot(delta.x,delta.z));
-  let distance=delta.length();
+  let distance=locator?clamp(delta.length(),locator.near,locator.far):delta.length();
+  let aim=target;
   const tangent=Math.tan(camera3d.fov*Math.PI/360);
   const sinYaw=Math.sin(yaw),cosYaw=Math.cos(yaw);
-  function coversViewport(tilt,radius){
+  function coversViewport(tilt,radius,trim=false){
+    let left=-Infinity,right=Infinity;
     const sin=Math.sin(tilt),cos=Math.cos(tilt);
-    const eyeX=target.x+sinYaw*cos*radius,eyeY=target.y+sin*radius,eyeZ=target.z+cosYaw*cos*radius;
+    if(locator) aim=locatorTarget(locator,target,previousZoom,radius,sinYaw,cosYaw,sin,cos);
+    const eyeX=aim.x+sinYaw*cos*radius,eyeY=target.y+sin*radius,eyeZ=aim.z+cosYaw*cos*radius;
     for(const side of [-1,1]) for(const edge of [-1,1]){
       const vertical=edge*tangent,horizontal=side*tangent*aspect;
       const down=sin-vertical*cos;
@@ -941,14 +967,46 @@ function fitTerrainViewport(camera3d,orbit,aspect){
       const forward=-cos-vertical*sin;
       const x=eyeX+depth*(sinYaw*forward+cosYaw*horizontal);
       const z=eyeZ+depth*(cosYaw*forward-sinYaw*horizontal);
-      if(x<bounds.x0+25||x>bounds.x1-25||z<bounds.z0+25||z>bounds.z1-25) return false;
+      if(trim){
+        const slide=(v,axis,lo,hi)=>{
+          if(Math.abs(axis)<1e-8) return;
+          const a=(lo+25-v)/axis,b=(hi-25-v)/axis;
+          left=Math.max(left,Math.min(a,b));
+          right=Math.min(right,Math.max(a,b));
+        };
+        slide(x,cosYaw,bounds.x0,bounds.x1);
+        slide(z,-sinYaw,bounds.z0,bounds.z1);
+      }else if(x<bounds.x0+25||x>bounds.x1-25||z<bounds.z0+25||z>bounds.z1-25) return false;
+    }
+    if(trim&&left<=right){
+      const shift=clamp(0,left,right);
+      aim.x+=cosYaw*shift;
+      aim.z-=sinYaw*shift;
     }
     return true;
   }
-  if(coversViewport(angle,distance)) return null;
-  const limit=85*Math.PI/180;
-  while(angle<limit&&!coversViewport(angle,distance)) angle=Math.min(limit,angle+.04);
-  for(let step=0;step<20&&!coversViewport(angle,distance);step++) distance*=.9;
+  if(coversViewport(angle,distance)){
+    if(!locator||Math.abs(aim.x-target.x)+Math.abs(aim.z-target.z)+Math.abs(distance-delta.length())<1e-8) return null;
+  }else{
+    const limit=85*Math.PI/180;
+    while(angle<limit&&!coversViewport(angle,distance)) angle=Math.min(limit,angle+.04);
+    if(locator&&!coversViewport(angle,distance)){
+      // On a wide phone the backing sheet can set the outer zoom stop.
+      // Solve distance and pan together so successive frames do not creep.
+      let far=distance;
+      distance=locator.near;
+      for(let step=0;step<16;step++){
+        const mid=(distance+far)/2;
+        if(coversViewport(angle,mid)) distance=mid;
+        else far=mid;
+      }
+      // At the closest stop on an ultrawide display, trim the pan by the
+      // smallest screen-horizontal shift. This keeps the tilt-axis limit stable.
+      if(!coversViewport(angle,distance)) coversViewport(angle,distance,true);
+    }else for(let step=0;step<20&&!coversViewport(angle,distance);step++) distance*=.9;
+  }
+  target.x=aim.x;
+  target.z=aim.z;
   const cos=Math.cos(angle);
   camera3d.position.set(target.x+sinYaw*cos*distance,target.y+Math.sin(angle)*distance,target.z+cosYaw*cos*distance);
   camera3d.lookAt(target);
@@ -1044,10 +1102,32 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     camera3d.position.sub(orbit.target).setLength(view.scale/pose.zoom).add(orbit.target);
   }
   view.projectedDetail=detail;
+  view.locator=null;
+  if(options.locatorCamera){
+    const [u0,v0,initial]=options.locatorCamera,[u,v]=options.focus;
+    const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
+    const height=inArea(region,x,z)?modelSurfaceHeight(x,z):backgroundElevation(x,z);
+    view.locator={initial,aspect,scale:view.scale,x,z,y:(height*.001+.18)*exaggeration,
+      near:view.scale/(initial*2.5),far:view.scale/(initial*.8),remainder:1,
+      offsetX:(u-u0)*(region.x1-region.x0),offsetZ:(v-v0)*(region.z1-region.z0)};
+  }
+  const locator=view.locator;
+  // Leave room for both touch events. The locator enforces its own stops.
+  orbit.minDistance=view.scale/view.maxZoom;
+  orbit.maxDistance=view.scale/(locator||options.extent?.24:options.model?1.00:.91);
+  orbit.zoomToCursor=!locator;
   // OrbitControls owns both the position and the focus point during a gesture.
   // Rendering may update the lens, but must not snap the focus to the terrain.
-  const fitted=fitTerrainViewport(camera3d,orbit,aspect);
+  // The reading sheet temporarily shortens the map. Its preview must not
+  // constrain or overwrite the camera that belongs to the full map.
+  const fitted=locator&&options.reading?null:fitTerrainViewport(camera3d,orbit,aspect,flight?null:locator,pose.zoom);
   const distance=fitted?.distance??camera3d.position.distanceTo(orbit.target);
+  if(locator&&!flight&&fitted){
+    const {x,z}=orbit.target;
+    pose.u=(x-region.x0)/(region.x1-region.x0);
+    pose.v=(z-region.z0)/(region.z1-region.z0);
+    pose.lift=orbit.target.y-(currentElevation(detail,x,z)*.001+correction)*exaggeration;
+  }
   if(fitted&&!flight){
     pose.angle=fitted.angle;
     pose.zoom=view.scale/distance;
@@ -1066,12 +1146,8 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     view.projection={aspect,crop:visibleHeight/height,model:options.model,clipBand};
   }
   camera3d.updateMatrixWorld();
-  orbit.minDistance=view.scale/view.maxZoom;
-  // Let the extent camera stay at the scale computed for the viewport. Otherwise
-  // OrbitControls zooms it back in automatically on its first post-flight frame.
-  orbit.maxDistance=view.scale/(options.extent?.24:options.model?1.00:.91);
   orbit.maxPolarAngle=(90-(options.model?47:distance>430?44:options.scenic?25:29))*Math.PI/180;
-  orbit.enableDamping=!motion.matches;
+  orbit.enableDamping=!locator&&!motion.matches;
   return distance;
 }
 function updateTerrainMix(view,key,target){
@@ -1107,7 +1183,7 @@ function drawTerrain(canvas,camera,options={}){
   if(!w||!h) return;
   // The same limit applies on entry and on the first manual orbit after a resize.
   const preferred=options.scenic?currentViewpoint()?.zoom:0;
-  const maxZoom=options.nearby?340:options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
+  const maxZoom=options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);
@@ -1123,16 +1199,13 @@ function drawTerrain(canvas,camera,options={}){
   const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
   const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
-  // Use the valley's elevation grid independently of its optical texture.
-  // The regional grid alone can put several lakes inside a single cell.
   const detail=options.departureArea?getArea(options.departureArea):
-    options.nearby?getArea(options.area):
     options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
   if(view) view.detail=detail;
   if(!view){
     const ratio=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    const locator=options.model&&options.focus&&(state.placeContext||options.nearby&&detail===region);
+    const locator=options.model&&options.focus&&state.placeContext;
     const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():detail;
     canvas.dataset.terrain=relief.id;
     canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery=canvas.dataset.rimImagery='';
@@ -1188,7 +1261,7 @@ function drawTerrain(canvas,camera,options={}){
   return (u,v)=>{
     const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
-    const y=(groundHeight*.001+(options.satellite||options.nearby?.034:.18))*exaggeration;
+    const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
     point.set(x,y,z);
     if(cameraSpace.copy(point).applyMatrix4(view.drawCamera.matrixWorldInverse).z>=0){
       // A point behind the eye is not a visible pin. Keep its homogeneous
@@ -1244,8 +1317,7 @@ function renderTerrainVectors(view,detail,zoom,options,core,coreWeight){
     }
     line(segment,color);
   }
-  const wide=options.model&&!options.nearby;
-  function ribbon(points,color,width=wide?.52:.041,height=.026,spacing=wide?.85:.09){
+  function ribbon(points,color,width=options.model?.52:.041,height=.026,spacing=options.model?.85:.09){
     const dense=[];
     for(let i=0;i<points.length-1;i++){
       const [ax,az]=world(...points[i]),[bx,bz]=world(...points[i+1]);

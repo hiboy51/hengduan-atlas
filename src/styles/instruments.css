@@ -87,7 +87,7 @@
 }
 #hengduan-atlas .locator-scales button[aria-pressed=true]{color:var(--on-scale);font-weight:700}
 #hengduan-atlas .locator-scales button[aria-pressed=true]::before{
-  content:"";position:absolute;inset:6px 1px;z-index:-1;background:var(--scale-active);border-radius:4px;
+  content:"";position:absolute;inset:6px 2px;z-index:-1;background:var(--scale-active);border-radius:4px;
 }
 #hengduan-atlas .locator-scales button[aria-pressed=false]:hover{text-decoration:underline;text-underline-offset:.22em}
 #hengduan-atlas .scene .locator-controls button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
@@ -155,7 +155,7 @@
   content:"";position:absolute;inset:4px 0;z-index:-1;border-radius:6px;background:var(--scale-track);
 }
 #hengduan-atlas .mobile-camera-tools .locator-scales button{
-  min-width:max(clamp(44px,(100cqi - 188px) / 3,56px),2em + 10px);
+  min-width:max(clamp(44px,(100cqi - 188px) / 2,68px),2em + 10px);
 }
 #hengduan-atlas .mobile-camera-tools .locator-scales button[aria-pressed=true]::before{inset-inline:2px;border-radius:5px}
 #hengduan-atlas .mobile-camera-tools [data-locator-map]{

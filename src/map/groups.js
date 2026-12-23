@@ -230,7 +230,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
   Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
-    placeContext:false,placeNearby:false,locatorPoses:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
+    placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
@@ -238,7 +238,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   scrollToMapOnMobile();
 }
 function clearLandmarkGroup(){
-  Object.assign(state,{placeContext:false,placeNearby:false,locatorPoses:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
+  Object.assign(state,{placeContext:false,localPose:null,locatorLayout:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
 }
 
 function syncGroupUI(){

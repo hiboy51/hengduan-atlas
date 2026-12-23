@@ -23,7 +23,6 @@ const terrainFragment=`
     uniform float exaggeration;
     uniform highp sampler2D detailShade;
     uniform float shadeBlend;
-    uniform float localRelief;
     uniform float chapterWash;
     uniform float travelLod;
     uniform float contour;
@@ -170,9 +169,6 @@ const terrainFragment=`
         // The study area sets the visible edge. Texture bounds only guard
         // against sampling stretched edge texels on the neighbouring mesh.
         float zone=texture(atlasMask,(model.xz-maskBounds.xy)/(maskBounds.zw-maskBounds.xy)).r;
-        // The study-area edge is a regional cue. At valley scale, reveal
-        // both sides of the valley even for sites outside the main sheet.
-        zone=mix(zone,1.,localRelief);
         float spine=0.,selected=0.;
         if(focusTone.a>0.0){
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
@@ -195,17 +191,12 @@ const terrainFragment=`
           vec3 field=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).rgb;
           // Only the colour ramp uses the low-frequency height tint. Profile
           // readings and the surface itself always come from the original DEM.
-          // At this scale the atlas-wide hillshade would obscure the finer
-          // gradients of the local elevation grid.
-          float amount=shadeBlend*interior*(1.-localRelief);
+          float amount=shadeBlend*interior;
           exposure=mix(exposure,(field.g-.17)/.66,amount);
           crest=mix(crest,clamp((field.r-field.g)/.14,-1.,1.),amount);
           h=mix(h,7.2*clamp(.5+(field.b-field.g)/.36,0.,1.),.76*amount);
         }
-        // Steep faces occupy many pixels in a valley view. Compress the
-        // slope response to retain folds on the lit and shaded flanks.
-        exposure=mix(exposure,.50+.47*(sun-.28),localRelief);
-        float gain=mix(1.13,1.35,interior*shadeBlend*(1.-localRelief));
+        float gain=mix(1.13,1.35,interior*shadeBlend);
         float light=clamp(.50+gain*(exposure-.47)*strength,0.,1.);
         float high=smoothstep(3.18,4.78,h);
         float rock=smoothstep(4.18,5.58,h);
@@ -255,16 +246,6 @@ const terrainFragment=`
           modelColor=mix(modelColor,mix(quiet,ridge,smoothstep(.04,.9,selected)),focusTone.a);
         }
         modelColor=mix(modelColor,night?vec3(.179,.331,.46):vec3(.96,.911,.78),veil);
-        if(localRelief>0.&&contextSurface<.5&&distanceHint<80.){
-          // Fine 100 m contours follow the DEM, fading before their spacing
-          // falls below a few pixels. Heights precede vertical exaggeration.
-          float level=model.y*10.;
-          float stepSize=max(fwidth(level),.0001);
-          float d=abs(fract(level+.5)-.5)/stepSize;
-          float ink=(1.-smoothstep(.12,.94,d))*(1.-smoothstep(.085,.22,stepSize));
-          float weight=localRelief*(1.-smoothstep(28.,80.,distanceHint));
-          modelColor=mix(modelColor,night?vec3(.53,.78,.89):vec3(.11,.24,.25),ink*.19*weight);
-        }
         if(modelScene>=1.0){result=vec4(modelColor,1.0);return;}
       }
       vec2 baseUV=clamp((model.xz-regionalBounds.xy)/(regionalBounds.zw-regionalBounds.xy),.001,.999);
