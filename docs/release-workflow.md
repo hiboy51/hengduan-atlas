@@ -39,7 +39,7 @@ main ─┬─ codex/fix/…       常规修复 ─┐
 - 变更已提交后运行以下命令。前三组分别在对应任务分支执行，最后一组在合版分支执行，按本次交付选一组。`--plan` 可随时预览检查范围，不构建、不写标签。
 
 ```sh
-# 修复聚落返回时的长帧，检查同类场景
+# 修复群景返回时的长帧，检查同类场景
 python3 scripts/candidate.py 0.24.1-rc1 --also groups-mobile-slow-return terrain
 
 # 川西数据批次
@@ -64,7 +64,7 @@ python3 scripts/candidate.py 0.25.0-rc1 fix data feature --also terrain west-sic
 | 推送到 main | 无 | 流程测试、检查清单和拼音，避免与紧随的正式发布重复构建 |
 | 在 main 手动指定候选及提交 | 无 | 重新构建，核对 RC 记录和全部文件，检查 ZIP，通过后并行部署 |
 
-快检在真实 WebGL 页面确认桌面总览山系加载完毕、手机直达九寨沟五彩池且高清图层就绪。采用减少动态效果设置。动效、手势、慢网、全量聚落飞行等按改动选择，不再默认每版全跑。离线版固定检查 `trails`，如选中 `chapters` 或 `national-view` 则再跑对应离线检查。
+快检在真实 WebGL 页面确认桌面总览山系加载完毕、手机直达九寨沟五彩池且高清图层就绪。采用减少动态效果设置。动效、手势、慢网、全量群景飞行等按改动选择，不再默认每版全跑。离线版固定检查 `trails`，如选中 `chapters` 或 `national-view` 则再跑对应离线检查。
 
 - 在 RC 命令加 `--also` 指定受影响的路径，例如卫星接缝用 `--also satellite-seams-desktop satellite-seams-mobile`。重构地图、全局导航或大范围交互时，可用 `--full` 在本机追加[原有 47 组](../scripts/browser_matrix.py)，用 `--plan` 先核对范围。
 - `python3 scripts/test_browser_matrix.py` 只核对分组和完整分片编号。失败时保留第一份日志，用 `python3 scripts/debug.py --check 组名` 在本机复现对应组。不要循环重跑工作流。远程纯测试须获授权，两项发布参数都留空。

@@ -7,7 +7,7 @@
   const retry=root.querySelector('.atlas-loading-retry');
   const skip=root.querySelector('.atlas-loading-skip');
   const route=new URLSearchParams(location.hash.slice(1));
-  const goal=route.has('topic')?'正在打开专题':route.has('group')?'正在展开地标组':
+  const goal=route.has('topic')?'正在打开专题':route.has('group')?'正在展开群景':
     route.has('place')||route.has('preview')?'正在定位地标':'正在展开地图';
   const state=window.atlasOpeningState;
 

@@ -14,15 +14,6 @@ const contextNavigation=mapReturn.parentElement;
 const mobileReturn=root.querySelector('.mobile-place-rail [data-place-directory]');
 const mobileTopic=root.querySelector('.mobile-place-rail [data-mode=columns]');
 const narrowNavigation=matchMedia('(max-width:365px)');
-const groupNames={
-  yala:'雅拉',gongga:'贡嘎',siguniang:'四姑娘山',yading:'亚丁',zoige:'若尔盖',
-  sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
-  jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
-  'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟'
-};
-function groupDestination(id){
-  return groupNames[id]?groupNames[id]+'群景':landmarkGroups[id].title;
-}
 function geographicFocus(){
   return ridgeMapScene()&&Boolean(state.ridge||state.indexRiver);
 }

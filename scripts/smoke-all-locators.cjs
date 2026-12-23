@@ -139,7 +139,7 @@ async function walk(browser,width){
               await toggle.click({timeout:4000});
               await settle(hash);
               const wide=await page.evaluate(()=>locatorScene());
-              expect(wide.scope==='region'&&wide.model==='true'&&wide.pin&&wide.dotInside&&wide.action==='飞回聚落','group regional position');
+              expect(wide.scope==='region'&&wide.model==='true'&&wide.pin&&wide.dotInside&&wide.action==='飞回群景','group regional position');
               await toggle.click({timeout:4000});
               await settle(hash);
               const restored=await page.evaluate(()=>locatorScene());

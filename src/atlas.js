@@ -1639,8 +1639,8 @@ function renderReferencePreview(){
     const railTitle=root.querySelector('#ha-mobile-place-type');
     const locationName=groupCloseup()?.label||state.preview?.name||
       (showingPlace&&places[state.place][0])||landmarkGroups[state.group]?.title||'全部地标';
-    railTitle.textContent=selectedGroup()&&!state.groupMember&&groupNames[state.group]
-      ?groupNames[state.group]+'群景':mapPlaceName(state.place||groupCloseup()?.id,locationName);
+    railTitle.textContent=selectedGroup()&&!state.groupMember
+      ?groupDestination(state.group):mapPlaceName(state.place||groupCloseup()?.id,locationName);
     railTitle.title=locationName;
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
     positionReadingPanel(0);
@@ -2153,7 +2153,7 @@ function renderReferencePreview(){
     root.querySelector('#ha-satellite-credit').hidden=model||flat;
     const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
       :flat?'二维地形':canvas.dataset.imagery==='close-sanjiangyuan-group'?'源区总图'
-      :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'聚落局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
+      :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'群景局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
     setReadout('#ha-map-kind',mapKind);
     const glo90=detail.source==='copernicus-glo90';
     root.querySelector('#ha-core-credit').hidden=!(core||detail.source==='copernicus-glo30');
@@ -2392,7 +2392,7 @@ function renderReferencePreview(){
     const [x,y]=locatorPoint(group?groupLocation():geographicPlaces[place]);
     locatorDot.setAttribute('cx',x);
     locatorDot.setAttribute('cy',y);
-    const back=group&&!point?'飞回聚落':group&&state.groupDirection?'飞回观景视角':'飞回卫星近景';
+    const back=group&&!point?'飞回群景':group&&state.groupDirection?'飞回观景视角':'飞回卫星近景';
     locatorAction.textContent=scale==='region'?back:'查看全局位置';
     placeLocator.setAttribute('aria-label',locatorAction.textContent+'：'+(group?(point?.label||group.title):places[place][0]));
     syncMobileControls();

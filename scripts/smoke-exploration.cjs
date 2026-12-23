@@ -26,6 +26,13 @@ async function check(browser,width){
       const count=entry.querySelector('.category-size').getBoundingClientRect();
       return image.bottom<=Math.min(label.top,count.top)&&label.right<=count.left;
     })),'The photograph and its index entry must not overlap');
+    assert.equal(await dialog.locator('[data-kind=cluster] span').innerText(),'群景');
+    const group=dialog.locator('[data-destination=jiuzhai]');
+    await click('#atlas-explore [data-kind=cluster]');
+    assert.equal(await group.locator('small').innerText(),'12 处地标');
+    await click('#atlas-explore [data-reset]');
+    await input.fill('九寨沟群景');
+    assert.equal(await group.locator('small').innerText(),'景点 · 群景');
     await input.fill('maoxian');
     await dialog.locator('[data-destination=diexi]').waitFor();
     await input.fill('九寨沟 湖泊');

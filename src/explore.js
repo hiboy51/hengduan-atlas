@@ -31,7 +31,7 @@ const exploreList=exploreDialog.querySelector('.explore-results');
 const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
-const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:'地标组'};
+const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:groupKindLabel};
 const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view',town:'garze-town',cluster:'danba'};
 let exploreKind='all';
 let exploreBrowse=false;
@@ -91,7 +91,7 @@ for(const {id,member,group,terms} of groupDirectoryMembers){
   exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:memberCategories(member),note:group.title});
 }
 for(const {id,group,terms} of groupDirectoryEntries){
-  exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:'地标组'});
+  exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:groupKindLabel});
 }
 
 function exploreSnapshot(){

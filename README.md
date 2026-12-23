@@ -22,8 +22,8 @@ python3 scripts/check.py
 只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。直接打开 `dist/index.html` 也可以浏览离线版，无需启动服务。
 
 - 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
-- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check map-labels basin-framing` 复查按需版的纸签命中、河流选中、静态地名、连续缩放、聚落双湖和沿沟取景。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
-- 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录雅拉与聚落往返、模拟慢网首屏和法螺观景台镜头。卫星近景分开记录图层选中时间与画面完成切换的时间。
+- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check map-labels basin-framing` 复查按需版的纸签命中、河流选中、静态地名、连续缩放、群景中的两处湖泊和沿沟取景。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
+- 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录进入雅拉主峰和返回贡嘎、梅里群景的耗时，模拟慢网下的首屏加载，测量法螺观景台的镜头切换。卫星近景分开记录图层选中时间与画面完成切换的时间。
 - 运行 `node design/v019/compare.cjs` 可将本轮离线图集与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
 - 构建后运行 `python3 design/v019/labels.py` 生成[地名交互试样](dist/labels/index.html)。同目录的 `atlas.html` 随页面一起保留。用 `node design/v019/labels-check.cjs` 检查离线试样。按需版先运行 `python3 scripts/build.py --streaming`，再运行 `python3 design/v019/labels.py --web dist/web`。用同一个检查脚本附上本机服务的 `/labels/` 完整地址即可复测。
 
@@ -65,7 +65,7 @@ python3 scripts/check.py
 
 启用 Playwright 和 Chromium 后，运行 `node scripts/measure-startup.cjs <网页版地址> 3`。脚本以无缓存移动视口重复测量地形扉页首次可见、总览可拖动、雅拉卫星近景和高清核心区分别到位的时间，并验证触摸拖动能旋转。默认模拟 8 Mb/s、80 ms，适合在同一台主机上做前后对照，不代表真实手机或运营商测速。
 
-运行 `python3 scripts/debug.py --check group-render` 可单独测量若尔盖聚落与法螺观景台之间的往返。脚本在两种宽度下各重复三次，记录每帧提交的三角形数量、绘制调用数和帧间隔。耗时从首帧开始绘制算到最后一帧提交，未等待显卡输出。测量时请避免同时运行其他渲染检查。
+运行 `python3 scripts/debug.py --check group-render` 可单独测量若尔盖群景与法螺观景台之间的往返。脚本在两种宽度下各重复三次，记录每帧提交的三角形数量、绘制调用数和帧间隔。耗时从首帧开始绘制算到最后一帧提交，未等待显卡输出。测量时请避免同时运行其他渲染检查。
 
 桌面端保留左键旋转、右键平移。从地图画布发起的右键按下和鼠标事件不会冒泡到页面外层，以减少与手势扩展的冲突。使用捕获阶段或浏览器级监听的扩展仍可能收到手势；如扩展支持站点排除规则，可把图集站点加入排除列表。
 
@@ -92,9 +92,9 @@ python3 scripts/check.py
 
 ## 格聂南线图层
 
-聚落的 20 米卫星中景与 5 处 10 米局部影像均取自 2025-06-12 的 Sentinel-2 影像；边缘可见少量云，已核对各地标针位未被云遮。格聂峰与老冷古寺沿用已有近景。新增高程以 30 米 Copernicus DEM 量级标注约值；格聂之眼的地标是水体，针位不是观景台。图集不是行车导航。
+群景的 20 米卫星中景与 5 处 10 米局部影像均取自 2025-06-12 的 Sentinel-2 影像；边缘可见少量云，已核对各地标针位未被云遮。格聂峰与老冷古寺沿用已有近景。新增高程以 30 米 Copernicus DEM 量级标注约值；格聂之眼的地标是水体，针位不是观景台。图集不是行车导航。
 
-如需重建聚落图层，使用安装了 NumPy、Pillow 和 Rasterio 的 Python 运行：
+如需重建群景图层，使用安装了 NumPy、Pillow 和 Rasterio 的 Python 运行：
 
 ```sh
 python3 scripts/build_genie_south_tiles.py --cache /tmp/genie-south --scene S2A_47RNP_20250612_0_L2A
@@ -119,9 +119,9 @@ python3 scripts/build_landmark_elevations.py
 
 优先采用能与地标本身对应的公布海拔。没有公布值时，取图钉坐标所在的高程网格，标为约值，并显示资料来源。冰川显示图钉处的海拔，不把一个值当作整条冰川的高度；网格采样也不替代峰顶测量。坐标或地形数据变化后，运行 `python3 scripts/build_landmark_elevations.py` 重新生成约值。
 
-## 地标聚落
+## 群景
 
-「探索 → 地标组」收录 17 组，包括贡嘎、九寨沟、黄龙和毕棚沟。先看按山脊、谷地或观景侧构图的卫星中景，点一次地图标签即可进入单点。普通地点沿用当前朝向，返回时恢复聚落镜头。城镇、村落可以从「聚居地」单独查找。搜“补给”或“交通枢纽”可找到有相应资料的镇区，图钉只标注聚居地。观景点默认从观景点所在一侧看向所观景物；可切换回观景点近景或周边地形。跨图幅的远景标为「区域观景示意」；这些构图不是地面实景，也不表示可见度或通行情况。丽江、香格里拉等行程节点单独链接，不混入梅里的同画幅观山点。
+「探索 → 群景」收录 17 组景观，包括贡嘎、九寨沟、黄龙和毕棚沟。先看按山脊、谷地或观景侧构图的卫星中景，点一次地图标签即可进入单点。普通地点沿用当前朝向，返回时恢复群景镜头。城镇、村落可以从「聚居地」单独查找。搜“补给”或“交通枢纽”可找到有相应资料的镇区，图钉只标注聚居地。观景点默认从观景点所在一侧看向所观景物；可切换回观景点近景或周边地形。跨图幅的远景标为「区域观景示意」；这些构图不是地面实景，也不表示可见度或通行情况。丽江、香格里拉等行程节点单独链接，不混入梅里的同画幅观山点。
 
 ## 地图切换
 
@@ -133,7 +133,7 @@ python3 scripts/build_landmark_elevations.py
 
 ## 高清核心区
 
-129 处目录地标和 25 处仅在聚落中出现的地点，共有 154 幅卫星核心图。接近目标时，约 10 米的 Sentinel-2 可见光影像和约 30 米的高程网格逐渐接入。外围延续中景，缩放时可能遇到不同的拍摄日期。数据署名区给出拍摄日和来源。
+图集收录 158 处目录地标，另有 44 处地点只在群景中出现。部分相邻地点共用图幅，全图集共有 195 幅卫星核心图。接近目标时，约 10 米的 Sentinel-2 可见光影像和约 30 米的高程网格逐渐接入。外围延续中景，缩放时可能遇到不同的拍摄日期。数据署名区给出拍摄日和来源。
 
 [0.21 逐图复核](docs/imagery-review-021.md)记录海螺沟参照、雪坡高光、山谷暗部和云影。第二批道孚、炉霍、马尔康的[选点与来源](docs/west-sichuan-hubs.md)单列。[地标更新办法](docs/landmark-update.md)列出选片、实拍许可、路线和桌面手机验收步骤。普通构建直接使用仓库中的素材，无需联网。影像筛选与重制另需 Pillow、NumPy 和 Rasterio。
 

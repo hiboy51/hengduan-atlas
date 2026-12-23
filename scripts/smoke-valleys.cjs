@@ -12,7 +12,7 @@ const places=fs.readFileSync(path.join(__dirname,'../docs/landmark-proposals.tsv
   .trim().split(/\r?\n/).slice(1).map(line=>line.split('\t')).filter(([,id])=>!excluded.has(id))
   .map(([,id,name,type])=>({id,name,type,kinds:scenic.has(id)?[type,'site']:[type]}));
 assert.equal(new Set(places.map(p=>p.id)).size,22);
-const labels={town:'聚居地',site:'景点',lake:'湖泊',peak:'山峰',pass:'垭口',ice:'冰川',viewpoint:'观景台',cluster:'地标组'};
+const labels={town:'聚居地',site:'景点',lake:'湖泊',peak:'山峰',pass:'垭口',ice:'冰川',viewpoint:'观景台',cluster:'群景'};
 const walks=[
   {query:'泸沽湖',kind:'lake',start:'lugu',next:'lige-peninsula',topic:'wetlands',article:'lugu-shores',target:'lugu-dacaohai'},
   {query:'邦达',kind:'town',start:'banda-town',next:'yela-pass',topic:'people',article:'banda-road',target:'nujiang-bends'}

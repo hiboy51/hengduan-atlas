@@ -253,7 +253,7 @@ function syncGroupUI(){
     button.hidden=!destination||sameReturn;
     if(button.hidden||button.dataset.placeGroup===destination) continue;
     button.dataset.placeGroup=destination;
-    button.querySelector('span').textContent='欣赏'+(groupNames[destination]||landmarkGroups[destination].title)+'群景';
+    button.querySelector('span').textContent='欣赏'+groupDestination(destination);
   }
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
@@ -313,7 +313,7 @@ function groupMemberElevation(member,group){
 function renderGroupReading(){
   const group=selectedGroup(),member=selectedGroupMember();
   if(member) setGeographicText(tag,[group.title,member.section].filter(Boolean).join(' · '));
-  else tag.textContent='群景';
+  else tag.textContent=groupKindLabel;
   setGeographicText(title,member?.label||group.title);
   description.textContent=member?(member.note||geoPlaceNarrative[member.place]||catalogAdditions[member.place]?.description||''):group.lead;
   renderAtlasArticle(null,null);

@@ -37,7 +37,7 @@ async function check(browser,width,height){
   const press=locator=>mobile?locator.tap():locator.click();
   const dialog=page.locator('#atlas-explore');
   const input=dialog.locator('input');
-  const result=dialog.locator('[data-destination=yala]').filter({hasText:/周边|聚落/});
+  const result=dialog.locator('[data-destination=yala]').filter({hasText:'雅拉雪山与周边'});
   const marker=page.locator('.group-marker[data-group-marker=balang-shengdu]');
   const back=page.locator('[data-primary-back]:visible');
   const camera=()=>page.evaluate(()=>history.state.atlas.camera);
