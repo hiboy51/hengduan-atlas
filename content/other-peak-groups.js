@@ -1,7 +1,7 @@
 const otherPeakGroups = {
   "siguniang": {
     "title": "四姑娘山 · 四峰三沟",
-    "lead": "四峰沿山脊由南向北升高。双桥沟在西，长坪沟夹在四峰西侧与对面山脊之间，海子沟在四峰东南，从山谷一直延伸到高山湖群。",
+    "lead": "四座山峰沿山脊由南向北依次升高。三条沟里，双桥沟最靠西，长坪沟夹在四峰西坡和对面的山脊之间。东南侧的海子沟一直延伸到高山湖群。",
     "area": "close-siguniang",
     "members": [
       {
@@ -14,7 +14,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "source": "https://www.peakwiki.org/en/peak.php?pid=15",
-        "note": "从南往北数，山脊上的第一座就是大峰。再往北，山脊先陷下一道鞍部，才升到二峰。",
+        "note": "大峰在四峰最南端。向北，山脊先降到鞍部，再升到二峰。",
         "elevation": 5025,
         "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
         "section": "四座山峰"
@@ -44,7 +44,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "source": "https://www.peakwiki.org/en/peak.php?pid=71",
-        "note": "三峰是幺妹峰南面最近的一座。沿两峰间的山脊看，一道鞍部把两个峰顶分开，峰顶相距约 2.9 公里。",
+        "note": "三峰是幺妹峰南面最近的一座。两峰之间的山脊上有一道鞍部，峰顶相距约 2.9 公里。",
         "elevation": 5355,
         "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
         "section": "四座山峰"
@@ -59,7 +59,7 @@ const otherPeakGroups = {
         "kind": "peak",
         "place": "siguniang",
         "source": "https://www.peakwiki.org/en/peak.php?pid=1",
-        "note": "四姑娘山主峰，也是邛崃山脉最高峰。西坡有数片悬在陡坡上的小冰川。",
+        "note": "幺妹峰是四姑娘山的主峰，也是邛崃山脉最高峰。西侧陡坡上悬着几片小冰川。",
         "elevation": 6247.8,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
         "section": "四座山峰"
@@ -71,7 +71,7 @@ const otherPeakGroups = {
         "place": "shuangqiao",
         "section": "三条沟谷",
         "overviewPriority": true,
-        "note": "三沟最西的一条。宽平的谷底和陡峭的两壁是冰川刻出的 U 形，双桥沟内还能看到从侧面高处汇入的小沟。"
+        "note": "双桥沟在三条沟的最西边。冰川把山谷刻成了 U 形，谷底宽平，两壁陡峭。几条小沟从两侧高处汇入。"
       },
       {
         "id": "siguniang-changping",
@@ -88,7 +88,7 @@ const otherPeakGroups = {
         "source": "https://www.openstreetmap.org/node/4478835190",
         "aliases": ["木骡子","木骡子草甸"],
         "positionLabel": "木骡子草甸",
-        "note": "四峰西侧的长谷。地图标在沟内的木骡子草甸，森林到这里退开，谷底变宽，可以辨认四姑娘山西侧的高陡山壁。"
+        "note": "长坪沟在四峰西侧。到了图钉所在的木骡子草甸，森林退到两旁，谷底变宽，四姑娘山西坡的陡壁就露了出来。"
       },
       {
         "id": "siguniang-haizi",
@@ -105,7 +105,7 @@ const otherPeakGroups = {
         "source": "https://www.openstreetmap.org/way/379715040",
         "aliases": ["花海子","花海子湿地"],
         "positionLabel": "花海子湿地",
-        "note": "四峰东南侧的曲折槽谷。地图标在花海子湿地；沿沟向高处看，山谷分出支沟，两侧还能找到冰川留下的湖盆。"
+        "note": "海子沟是四峰东南侧一条曲折的槽谷。从图钉所在的花海子湿地往高处看，山谷分出支沟，两侧留有冰川刻出的湖盆。"
       }
     ],
     "sources": [
@@ -172,7 +172,7 @@ const otherPeakGroups = {
         "kind": "peak",
         "place": "yang",
         "source": "https://www.peakwiki.org/peak.php?pid=202",
-        "note": "南峰，也是三座雪峰中最高的一座。尖峰与北侧仙乃日的平缓山顶不同。",
+        "note": "央迈勇是三神山的南峰，也是最高的一座。它的峰顶尖削，北面的仙乃日山顶较平缓。",
         "elevation": 6033,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
       },
@@ -186,7 +186,7 @@ const otherPeakGroups = {
         "kind": "peak",
         "place": "xianuo",
         "source": "https://www.peakwiki.org/peak.php?pid=203",
-        "note": "东峰。直立的岩层和尖削的峰顶是它的特征。",
+        "note": "夏诺多吉是三神山的东峰，岩层直立，峰顶尖削。",
         "elevation": 5951.3,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
       },
@@ -205,14 +205,14 @@ const otherPeakGroups = {
           "Luorong Pasture"
         ],
         "source": "https://www.openstreetmap.org/way/533086209",
-        "note": "三神山之间的一片高山草甸。央迈勇在西南，夏诺多吉在东偏南；谷底的溪流穿过草地。"
+        "note": "三神山之间，溪流穿过谷底的高山草甸。站在草甸上，西南是央迈勇，东偏南是夏诺多吉。"
       },
       {
         "id": "milk",
         "label": "牛奶海",
         "kind": "lake",
         "place": "milk",
-        "note": "这处冰川湖在央迈勇西北侧。东北方向的五色海隔着一段山坡，不是同一片水面。"
+        "note": "牛奶海是央迈勇西北侧的冰川湖。越过东北面的山坡，就是五色海。"
       },
       {
         "id": "yading-five-color",
@@ -226,7 +226,7 @@ const otherPeakGroups = {
         "label": "珍珠海",
         "kind": "lake",
         "place": "pearl",
-        "note": "又称卓玛拉措。湖南侧是仙乃日的北坡，向东北是冲古草甸。"
+        "note": "珍珠海又称卓玛拉措。往南是仙乃日的北坡，往东北是冲古草甸。"
       },
       {
         "id": "chonggu",

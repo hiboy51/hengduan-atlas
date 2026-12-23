@@ -1,6 +1,6 @@
 function soundDestination(){
   if(!columnView.hidden&&columnArticle)return 'article:'+columnArticle;
-  if(state.mode!=='places'||state.placeContext)return '';
+  if(state.mode!=='places'||currentPlaceScale()!=='local')return '';
   if(state.placeRelation||state.groupDirection)return 'vista:'+(state.place||state.groupMember);
   const point=state.place||groupCloseup()?.id;
   return point?'near:'+point:'';

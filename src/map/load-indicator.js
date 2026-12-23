@@ -49,9 +49,9 @@ function followLayer(area,core){
     if(layerFocus) clearLayerNotice();
     return;
   }
+  const name=id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
   if(layerFocus?.bundle===asset.bundle) return;
   clearLayerNotice();
-  const name=id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
   layerFocus={bundle:asset.bundle,bytes:asset.bytes,name};
   if(job.failed) return paintLayerNotice();
   noticeTimer=setTimeout(()=>{

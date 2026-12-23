@@ -4,12 +4,12 @@
 const landmarkGroups={
   yala:{
     title:'雅拉雪山与周边',
-    lead:'云绕雅拉和八郎生都都在雅拉雪山西侧。前者离峰顶更近，后者隔着更开阔的山地。',
+    lead:'雅拉雪山西侧有两处观景台。云绕雅拉离主峰近，八郎生都与主峰之间隔着大片草甸和河谷。',
     area:'close-yala',aliases:['雅拉','亚拉','雅拉雪山','云绕雅拉','八郎生都'],
     members:[
       {id:'yala',label:'雅拉主峰',kind:'peak',place:'yala'},
-      {id:'yunrao-yala',label:'云绕雅拉',kind:'viewpoint',place:'yunrao-yala',target:'yala',note:'从这里往东看，雅拉主峰就在山谷对面。'},
-      {id:'balang-shengdu',label:'八郎生都',kind:'viewpoint',place:'balang-shengdu',target:'yala',note:'从这段山梁望向雅拉，可以看到峰顶两侧的山脊。'}
+      {id:'yunrao-yala',label:'云绕雅拉',kind:'viewpoint',place:'yunrao-yala',target:'yala',note:'向东隔谷望去，雅拉主峰高出前方的山脊。'},
+      {id:'balang-shengdu',label:'八郎生都',kind:'viewpoint',place:'balang-shengdu',target:'yala',note:'从山梁向东偏北望，雅拉主峰两侧的山脊向外展开。'}
     ],
     sources:[['观景资料','https://cbgc.scol.com.cn/news/6524208']]
   },
@@ -55,22 +55,21 @@ groupDirection.dataset.groupDirection='';
 groupDirection.hidden=true;
 root.querySelector('.context-navigation').append(groupReset,groupDirection);
 
-const leaveGroupDetail=()=>state.groupDetail?openGroupDetail():returnToLandmarkGroup();
-const groupReturnButton=modeButton('‹ 看周边地标',leaveGroupDetail);
-groupReturnButton.dataset.placeGroup='';
-groupReturnButton.className='group-return';
-groupReturnButton.hidden=true;
-scene.append(groupReturnButton);
-const groupReadingReturn=modeButton('‹ 看周边地标',leaveGroupDetail);
-groupReadingReturn.dataset.placeGroup='';
+// Visiting the whole group is a new destination. Only the back button
+// restores an earlier member, direction, or camera.
+const groupReturnButton=scene.querySelector('.group-return');
+const groupReadingReturn=groupReturnButton.cloneNode(true);
 groupReadingReturn.className='group-reading-return';
-groupReadingReturn.hidden=true;
-root.querySelector('#ha-place-facts').after(groupReadingReturn);
+root.querySelector('.context-navigation').append(groupReadingReturn);
+const groupLinks=[groupReturnButton,groupReadingReturn];
+for(const button of groupLinks){
+  button.addEventListener('click',()=>openLandmarkGroup(button.dataset.placeGroup));
+}
 
 const groupOverlay=document.createElement('div');
 groupOverlay.className='group-overlay';
 groupOverlay.hidden=true;
-groupOverlay.setAttribute('aria-label','聚落地标');
+groupOverlay.setAttribute('aria-label','群景地标');
 const groupSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');
 groupSVG.setAttribute('aria-hidden','true');
 const groupLine=document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -93,17 +92,16 @@ function groupDeparture(){
   return view?.detail&&view.detail!==region?{area:view.detail.id,core:view.core?.id}:null;
 }
 function flyBackToGroup(pose,heightScale,departure){
-  fly([pose.u,pose.v,pose.zoom,pose.yaw],true,pose.angle,1050,true);
+  flyToSavedPose(pose,heightScale);
   if(flight){
-    flight.toVertical=heightScale;
     // Keep the nearer surface while pulling back; switch once the core has faded.
     flight.departure=departure;
     flight.departureCutoff=Math.max(108,pose.zoom*1.04);
   }else vertical=heightScale;
 }
 function returnToLandmarkGroup(){
-  if(state.groupReturn&&navigationDepth===state.groupReturn.depth+1){
-    history.back();
+  if(state.groupReturn&&backTarget?.group===state.groupReturn.id&&navigationDepth===state.groupReturn.depth+1){
+    atlasBack();
     return;
   }
   if(state.groupReturn){
@@ -143,6 +141,7 @@ function groupMemberRoute(item){
 function activateGroupMarker(item){
   const current=state.groupMember===item.id;
   if(current&&state.groupDetail) return;
+  lastGroupMember=item.id;
   const origin={id:state.group,member:state.groupMember,direction:state.groupDirection,detail:state.groupDetail,
     depth:navigationDepth,camera:{...camera},vertical};
   navigateAtlas(()=>{
@@ -230,8 +229,8 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   // Leaving the explicit directional view restores the group's shared composition.
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
-  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,
-    placeContext:false,locatorPose:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
+  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
+    placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
@@ -239,7 +238,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   scrollToMapOnMobile();
 }
 function clearLandmarkGroup(){
-  Object.assign(state,{group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
+  Object.assign(state,{placeContext:false,localPose:null,locatorLayout:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null});
 }
 
 function syncGroupUI(){
@@ -248,14 +247,14 @@ function syncGroupUI(){
   groupDirection.hidden=!member?.target||state.groupDetail;
   groupDirection.setAttribute('aria-pressed',String(Boolean(state.groupDirection)));
   groupDirection.textContent=state.groupDirection?'看周边地形':'观景视角';
-  const localDetail=Boolean(group&&state.groupDetail);
-  const linked=state.mode==='places'&&state.place&&(state.groupReturn||groupLinksForPlace(state.place));
-  groupReturnButton.hidden=!localDetail&&!linked;
-  const closeup=groupCloseup();
-  const restoreFocus=localDetail&&(!closeup||state.groupReturn?.member);
-  groupReturnButton.textContent=restoreFocus?'‹ 返回原视角':state.groupReturn?'‹ 返回聚落':'‹ 看周边地标';
-  groupReadingReturn.hidden=!linked&&!closeup;
-  groupReadingReturn.textContent=groupReturnButton.textContent;
+  const destination=state.groupDetail?state.group:state.place&&(state.groupReturn?.id||groupLinksForPlace(state.place)?.[0]);
+  const sameReturn=navigationDepth>0&&backTarget?.group===destination&&!backTarget?.member;
+  for(const button of groupLinks){
+    button.hidden=!destination||sameReturn;
+    if(button.hidden||button.dataset.placeGroup===destination) continue;
+    button.dataset.placeGroup=destination;
+    button.querySelector('span').textContent='欣赏'+groupDestination(destination);
+  }
   if(!group){groupOverlay.hidden=true;renderedGroup=null;return;}
   if(renderedGroup!==state.group){
     renderedGroup=state.group;
@@ -271,6 +270,9 @@ function syncGroupUI(){
       groupMarkers.set(item.id,marker);
       groupOverlay.append(marker);
     }
+  }
+  for(const [id,marker] of groupMarkers){
+    marker.toggleAttribute('data-last-visited',!member&&id===lastGroupMember);
   }
 }
 function groupDetailText(member){
@@ -311,7 +313,7 @@ function groupMemberElevation(member,group){
 function renderGroupReading(){
   const group=selectedGroup(),member=selectedGroupMember();
   if(member) setGeographicText(tag,[group.title,member.section].filter(Boolean).join(' · '));
-  else tag.textContent='地标聚落';
+  else tag.textContent=groupKindLabel;
   setGeographicText(title,member?.label||group.title);
   description.textContent=member?(member.note||geoPlaceNarrative[member.place]||catalogAdditions[member.place]?.description||''):group.lead;
   renderAtlasArticle(null,null);
@@ -347,6 +349,8 @@ function renderGroupReading(){
       const row=document.createElement('div'),term=document.createElement('dt'),height=document.createElement('dd');
       const link=document.createElement('a');
       link.href=groupMemberRoute(item);
+      link.dataset.groupSelect=item.id;
+      link.toggleAttribute('data-last-visited',item.id===lastGroupMember);
       setGeographicText(link,item.label);
       link.addEventListener('click',event=>handleAtlasLink(event,()=>{
         activateGroupMarker(item);
@@ -354,7 +358,7 @@ function renderGroupReading(){
       }));
       term.append(link);
       height.textContent=formatLandmarkElevation(elevation);
-      height.title=elevation.label+' · '+elevation.source;
+      link.title=height.title=elevation.label+' · '+elevation.source;
       row.append(term,height);list.append(row);
     }
     placeFacts.hidden=false;
@@ -373,7 +377,7 @@ function renderGroupReading(){
   if(observed){
     const note=document.createElement('p');
     note.className='group-map-tip';
-    note.textContent=distance+'。'+(state.groupDirection?'画面沿观景方向取景，不是现场实景。':'虚线指向所看的景物，不是路线。');
+    note.textContent=distance+(state.groupDirection?' · 地形示意':' · 虚线表示观景方向');
     host.append(note);
   }
   if(group.itinerary?.length&&!member){
@@ -395,15 +399,28 @@ function renderGroupReading(){
   }
   const imagerySources=(satelliteData[group.area]?.sources||[]).map((href,index)=>['Sentinel-2 影像图幅 '+(index+1),href]);
   const memberSource=member?.source?[[member.label+'资料',member.source]]:[];
-  if(member?.positionSource) memberSource.push(['观景区参考位置',member.positionSource]);
+  if(member?.positionSource) memberSource.push([member.positionLabel||'参考位置',member.positionSource]);
   const heightSources=elevations.map(([item,{source,url,method}])=>[method==='grid'?source:item.label+'海拔 · '+source,url]);
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];
   const listed=new Set();
   host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url))));
-  if(member)addConnections(member.place||member.id);
+  if(member){
+    addConnections(member.place||member.id);
+    addNearbyLandmarks(member.place||member.id);
+  }
   // The lake connection already opens the detailed shoreline from the observation view.
   action.hidden=!member||state.groupDetail||(member.id==='lengga'&&state.groupDirection);
   action.textContent=groupDetailText(member);
+}
+// A detour through another group rebuilds the satellite marker buttons.
+// Seed their former placements on arrival, before testing collisions again.
+function restoreGroupSlots(slots){
+  for(const [id,slot] of slots){
+    const node=groupMarkers.get(id);
+    if(!node) continue;
+    if(slot) markerSlots.set(node,slot);
+    else markerSlots.delete(node);
+  }
 }
 function groupMarkerSlots(x,y,w,h,spread){
   if(!spread) return [

@@ -115,7 +115,7 @@ const runtime = runInNewContext([
   }
   ({places,geographicPlaces,landmarkGroups,landmarkGeography,viewpointRelations,
     demSource,satelliteData,catalogAdditions,closeupForPlace,areaForPlace,detailElevation,locatorPoint,
-    groupMemberPoint,groupSelection,routeForMember,placeLocalArea,placeCamera,lakePose,passViewFor,
+    groupMemberPoint,groupSelection,routeForMember,placeLocalArea,placeCoreKey,placeCamera,lakePose,passViewFor,
     sampledLandmarkElevations,listedElevation,gridElevation})`
 ].join('\n'), {
   ...assets('data/terrain/', 'height'),
@@ -172,8 +172,9 @@ function usable(layer) {
 function nearRoute(id, point) {
   const expectedArea = runtime.closeupForPlace[id] || runtime.areaForPlace[id];
   const area = runtime.placeLocalArea(id);
-  const core = coverage('core-'+id,point);
-  const eligibleCore = runtime.detailElevation['core-'+id]?.parent === area && usable(core);
+  const coreId = runtime.placeCoreKey(id);
+  const core = coverage(coreId,point);
+  const eligibleCore = runtime.detailElevation[coreId]?.parent === area && usable(core);
   const base = coverage(area,point);
   const preferred = runtime.placeCamera(id)[2];
   const zoom = area === 'regional' ? Math.min(preferred,7.5) :
@@ -386,16 +387,16 @@ const unavailable = placesRows.filter(p=>!p.near.eligibleCore||!usable(p.near.ba
 const layerFindings = layerRows.filter(l=>l.findings.length);
 const outsideStation = placesRows.filter(p=>p.scenic&&!p.scenic.stationLayer.optical?.contains);
 const groupTable = [
-  '| 聚落 | 组中景 | 光学约米/像素 | DEM 约米 | 成员 | 独立中景 |',
+  '| 群景 | 组中景 | 光学约米/像素 | DEM 约米 | 成员 | 独立中景 |',
   '| --- | --- | ---: | ---: | ---: | ---: |',
   ...groups.map(g=>`| ${g.label} | \`${g.area.id}\` | ${step(g.area)} | ${g.area.terrain?.step||'—'} | ${g.members.length} | ${g.members.filter(m=>m.groupArea.id!==m.memberArea.id).length} |`)
 ];
 write('README.md',[
   '# 图集地理覆盖与卫星图层清单',
   '',
-  `本轮包括 ${groups.length} 个聚落、${memberRows.length} 条组成员记录和 ${placesRows.length} 个独立地标路由。组成员与独立地标可能指向同一处。`,
+  `本轮包括 ${groups.length} 组群景、${memberRows.length} 条组成员记录和 ${placesRows.length} 个独立地标路由。组成员与独立地标可能指向同一处。`,
   '',
-  '- [聚落中景表](groups.csv)、[组成员表](members.csv)、[独立地标表](places.csv)、[逐幅影像与地形表](layers.csv)、[完整数据](inventory.json)。',
+  '- [群景中景表](groups.csv)、[组成员表](members.csv)、[独立地标表](places.csv)、[逐幅影像与地形表](layers.csv)、[完整数据](inventory.json)。',
   '- 用 `node scripts/audit_atlas_coverage.cjs` 重新生成。近景以图层可用、相机到达时为准，实际加载与视域衔接需看桌面和手机成品。',
   '- 表中同时记录组总览中景、成员单独中景或独立站位图层和约 10 米光学核心。光学像元、DEM 网格和图钉海拔按各自来源列出。部分站位海拔来自公开资料，网格值在地标位置采样并标为约值。',
   '- 影像测量核对实际 WebP 文件头、图幅地理范围、拍摄日期和已有像素质量记录。云雪与阴影只保留源文件有记录的字段，实际纹理宜打开成图复核。',

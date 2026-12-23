@@ -120,16 +120,16 @@ const intro={
  meadow:'从谷底溪流、山脊草地或湖周草甸确认地物。花湖湿地与整个若尔盖草原不因有草地而一并归入。',
  lake:'26 个湖泊入口，树正群海计一个。九寨五彩池是海子，黄龙五彩池为钙华池群。格聂之眼的定位圈几乎与湖面等大。',
  other:'保留未归入七类的周边点，便于检查现有去向和分类边界。折多山观雪台朝向山肩，法螺观景台朝向河弯。',
- groups:'14 张聚落总图另计。打开条目可查看两端截图和各成员，不与单点重复计数。'
+ groups:'14 张群景总图另计。打开条目可查看两端截图和各成员，不与单点重复计数。'
 };
-const tabs={any:'七类合计',...labels,other:'其他点位',groups:'聚落',all:'所有点位'};
+const tabs={any:'七类合计',...labels,other:'其他点位',groups:'群景',all:'所有点位'};
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(url,text,cls='')=>'<a target="_blank" rel="noopener" class="'+cls+'" href="'+esc(url)+'">'+esc(text)+'</a>';
 const map=(hash,text,cls)=>link('../index.html'+hash,text,cls);
 const title=e=>e.id==='jiuzhai-five-color'?'九寨沟 · 五彩池':e.name;
 const place=id=>byId[id]?map(byId[id].hash,title(byId[id])):esc(id);
 const photo=p=>'../../data/imagery/landmark-photos/'+p.asset+'.webp';
-const isGroup=e=>e.role==='聚落';
+const isGroup=e=>e.id.startsWith('group-');
 function matches(e,t){
  if(isGroup(e))return t==='groups';
  return t==='all'||(t==='any'?e.tags.length:t==='other'?!e.tags.length:e.tags.includes(t));
@@ -137,7 +137,7 @@ function matches(e,t){
 function pass(e,q){
  if(!q)return true;
  if(q==='无文字推荐')return !isGroup(e)&&!e.links.length;
- if(q==='仅按距离列出')return !!e.nearby.length;
+ if(q==='仅按距离列出')return !e.links.length&&e.nearby.length>0;
  if(q==='有专题入口')return !!e.article;
  if(q==='有正文回看')return !!e.inbound.length;
  if(q==='有雪峰视线')return e.tags.includes('view')&&!!e.distance;
@@ -161,7 +161,7 @@ function draw(){
  else if(tab==='all'||tab==='any')list.sort((a,b)=>['先修','补强','保留'].indexOf(a.priority)-['先修','补强','保留'].indexOf(b.priority));
  const count=fn=>list.filter(fn).length;
  $('lead').textContent=intro[tab];
- $('counts').textContent=tab==='groups'?list.length+' 个聚落':list.length+' 个入口　·　'+count(e=>e.local.length)+' 处有内嵌照　·　'+count(e=>e.photo==='仅外链')+' 处仅外链　·　'+count(e=>e.photo==='缺实拍')+' 处缺实拍　·　'+count(e=>e.links.length)+' 处有下一站　·　'+count(e=>e.article)+' 处直达专题';
+ $('counts').textContent=tab==='groups'?list.length+' 组群景':list.length+' 个入口　·　'+count(e=>e.local.length)+' 处有内嵌照　·　'+count(e=>e.photo==='仅外链')+' 处仅外链　·　'+count(e=>e.photo==='缺实拍')+' 处缺实拍　·　'+count(e=>e.links.length)+' 处有下一站　·　'+count(e=>e.article)+' 处直达专题';
  $('empty').hidden=list.length>0;
  $('cards').replaceChildren(...list.map(e=>{
    const b=document.createElement('button');b.className='entry';b.setAttribute('aria-haspopup','dialog');
@@ -184,15 +184,15 @@ function openDetail(e){
  const where=(e.aim?'<p>视线指向 '+esc(e.aim)+'　'+esc(e.distance)+'</p>':'');
  const tags=e.tags.map(k=>labels[k]+(e.routes[k]?' · '+e.routes[k]:'')).join('　／　');
  const stats=e.pixel?'<p>'+link('pixels/'+e.pixel.id+'.webp','打开当前核心区卫星原片')+' · '+link(e.pixel.origin,'影像来源')+'</p><p class="sub">标记周围约一公里内，极亮像素 '+e.pixel.targetBright+'%，极暗像素 '+e.pixel.targetBlack+'%。'+(e.pixel.check?'全图或标记附近需复看'+esc(e.pixel.check)+'，这些数值不能单独判断清晰度。':'')+'</p>':'';
- const details=isGroup(e)?'<h3>聚落内的地标</h3>'+e.members.map(place).join('　'):'<h3>沿地图继续</h3>'+(nav||'无专门编写的下一站。')+
- (e.nearby.length?'<p class="sub">另有按直线距离展开的同类列表　'+e.nearby.map(p=>map(p.hash,p.name)).join('、')+'</p>':'')+
- (e.groups.length?'<p>所在聚落　'+e.groups.map(place).join('、')+'</p>':'')+'<h3>从地点读文章</h3><p>'+read+'</p><h3>从正文回看这里</h3>'+(back||'没有直接指向这里的段落观察。');
+ const details=isGroup(e)?'<h3>群景中的地标</h3>'+e.members.map(place).join('　'):'<h3>沿地图继续</h3>'+(nav||'无专门编写的下一站。')+
+ (e.nearby.length?'<p class="sub">附近地标（按直线距离）　'+e.nearby.map(p=>map(p.hash,p.name)).join('、')+'</p>':'')+
+ (e.groups.length?'<p>所在群景　'+e.groups.map(place).join('、')+'</p>':'')+'<h3>从地点读文章</h3><p>'+read+'</p><h3>从正文回看这里</h3>'+(back||'没有直接指向这里的段落观察。');
  $('detail').innerHTML='<div class="sub">'+flag(e)+'　'+e.role+' · '+esc(e.labels.join(' / '))+'　'+esc(tags)+'</div><p class="note">'+esc(e.review)+'</p>'+
    '<div class="pair">'+screen(390,0)+screen(1378,1)+'</div><div class="split"><div>'+
    '<h3>地图实测</h3><p>'+e.kind+' · '+esc(e.stamp||'未显示单一日期')+'</p><p class="sub">'+esc(e.grid)+'<br>手机栏名　'+esc(e.rail)+'</p>'+where+stats+
    map(e.hash,'打开离线地图 ↗','jump')+'<h3>现版文字</h3><p>'+esc(e.body)+'</p>'+details+
    '</div><div>'+(isGroup(e)?'':'<h3>'+esc(e.photo)+'</h3>'+site+more+(site||more?'':'<p>没有地点照或观景照记录。</p>'))+
-   '<h3>分类依据</h3>'+(e.refs.map(r=>'<p>'+esc(r.basis)+' '+link(r.source,'资料 ↗')+'</p>').join('')||(isGroup(e)?'聚落总图单列。':'作为周边对照保留，未列入七类。'))+
+   '<h3>分类依据</h3>'+(e.refs.map(r=>'<p>'+esc(r.basis)+' '+link(r.source,'资料 ↗')+'</p>').join('')||(isGroup(e)?'群景总图单列。':'作为周边对照保留，未列入七类。'))+
    '<p class="sub">项目键　'+e.id+(e.point?'<br>地图参考位置　'+e.point.map(x=>x.toFixed(5)+'°').join('，'):'')+'</p></div></div>';
  modal.showModal();modal.scrollTop=0;
 }

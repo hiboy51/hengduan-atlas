@@ -106,8 +106,78 @@ async function check(browser,width){
       await checkView(id,zoom,angle);
       assert.ok(await page.locator('.closeup-anchor').evaluate(node=>node.offsetWidth<=38&&getComputedStyle(node).clipPath.startsWith('polygon')));
     }
+    // The two views share one physical tile. A loaded tile alone cannot prove the camera moved.
+    await route('#place=cuopu-lake');
+    const cuopu=await checkView('cuopu-lake',246,50);
+    await read();
+    await click('#ha-place-facts [data-trip-target="cuopu-sisters"]');
+    await page.waitForFunction(()=>location.hash==='#place=cuopu-sisters'&&
+      document.querySelector('#ha-scene>canvas').dataset.cameraZoom==='690.000');
+    const sisters=await checkView('cuopu-lake',690,62);
+    assert.ok(Math.hypot(sisters.u-cuopu.u,sisters.v-cuopu.v)>.0002);
+    assert.match(await page.locator('#ha-grid').textContent(),/姊妹湖/);
+    // A short pan should survive the article jump. A long one must not strand the pin offscreen.
+    const pin=page.locator('.closeup-anchor');
+    const cdp=mobile?await page.context().newCDPSession(page):null;
+    for(const offscreen of [false,true]){
+      if(mobile&&await page.locator('button[data-mobile-view=map]').getAttribute('aria-pressed')!=='true')
+        await click('button[data-mobile-view=map]');
+      const before=await pose();
+      const box=await canvas.boundingBox();
+      const x=ratio=>box.x+box.width*ratio,y=box.y+box.height/2;
+      const end=offscreen ? .12 : .73;
+      if(mobile){
+        const touch=(type,r)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:r?
+          [{id:1,x:x(r),y:y-40},{id:2,x:x(r),y:y+40}]:[]});
+        await touch('touchStart',.85);
+        for(let i=1;i<=5;i++)await touch('touchMove',.85+(end-.85)*i/5);
+        await touch('touchEnd');
+      }else{
+        await page.mouse.move(x(.85),y);
+        await page.mouse.down({button:'right'});
+        await page.mouse.move(x(end),y,{steps:5});
+        await page.mouse.up({button:'right'});
+      }
+      await page.waitForFunction(before=>Math.hypot(history.state.atlas.camera.u-before.u,
+        history.state.atlas.camera.v-before.v)>.00004,before);
+      if(offscreen)await page.locator('.closeup-anchor[hidden]').waitFor({state:'attached'});
+      else await pin.waitFor();
+      await read();
+      await click('#ha-place-facts .trip-article');
+      await article.waitFor();
+      const panned=await pose();
+      if(mobile)await click('.journal-tools button:last-child');
+      const link=article.locator('#ha-column-section-2 [data-trip-target=cuopu-sisters]');
+      await link.scrollIntoViewIfNeeded();
+      const savedScroll=await article.evaluate(node=>node.scrollTop);
+      assert.ok(savedScroll>0,'Need a scrolled article for the return test');
+      await activate(link);
+      await page.waitForFunction(()=>location.hash==='#place=cuopu-sisters');
+      const returned=await pose();
+      if(offscreen){
+        assert.notDeepEqual(returned,panned,width+'px: article kept the pin offscreen');
+        assert.ok(Math.abs(returned.yaw-panned.yaw)<.001,'Refocus changed the incoming bearing');
+      }else assert.deepEqual(returned,panned,'Visible pin should keep the reader’s camera');
+      await pin.waitFor();
+      assert.ok(await pin.evaluate(node=>{
+        const r=node.getBoundingClientRect();
+        return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===document.querySelector('#ha-scene>canvas');
+      }),'The pin must land on unobstructed terrain');
+      await click(mobile?'.mobile-place-rail [data-place-directory]':'[data-place-return]');
+      await article.waitFor();
+      await page.waitForFunction(y=>location.hash.includes('article=cuopu-sisters')&&
+        Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,savedScroll);
+      await click('.journal-tools [data-primary-back]');
+      await page.waitForFunction(()=>location.hash==='#place=cuopu-sisters');
+      assert.deepEqual(await pose(),panned,'Second back should restore the panned camera');
+      console.log(width+'px: Cuopu Sisters '+(offscreen?'refocused':'kept camera')+', restored scroll '+savedScroll+'px and pan');
+    }
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#place=cuopu-lake'&&
+      document.querySelector('#ha-scene>canvas').dataset.cameraZoom==='246.000');
+    assert.deepEqual(await checkView('cuopu-lake',246,50),cuopu);
     assert.deepEqual(errors,[]);
-    console.log(width+'px: group focus, Shuzheng, Yading, Tiger, Zechawa, article return and search passed');
+    console.log(width+'px: group focus, Shuzheng, Yading, Tiger, Zechawa, article return, search and Cuopu Sisters refocus passed');
   }finally{await page.close()}
 }
 (async()=>{

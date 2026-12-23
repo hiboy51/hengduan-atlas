@@ -67,7 +67,12 @@ async function check(browser,width,height){
       const selected=await state();
       assert.equal(selected.depth,start.depth+1);
       assert.equal(selected.camera.yaw,start.camera.yaw);
-      await activate(page.locator('.group-return'));
+      const back=page.locator('button[data-primary-back]:visible');
+      assert.equal(await back.count(),1);
+      assert.equal(await page.locator('[data-place-group]:visible').count(),0);
+      assert.equal(await back.getAttribute('aria-label'),'回九寨沟群景');
+      assert.equal(await back.innerText(),width<=365?'九寨沟群景':'回九寨沟群景');
+      await activate(back);
       await overview();
       assert.deepEqual(await state(),start);
       assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));

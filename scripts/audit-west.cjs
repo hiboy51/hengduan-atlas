@@ -26,12 +26,13 @@ fs.writeFileSync(out+'/all.json',JSON.stringify(idx));
 // Ganzi and Aba, including boundary passes. The Sichuan/Yunnan lake is discussed separately.
 const crops=new Set(JSON.parse(read(out+'/pixels/inventory.json')).map(p=>p.id));
 const outside=new Set(('tiger bing salt kawagebo yulong shudu mingyong baishui haba mianzimu feilai yubeng lugu bitahai napa baima gawagapu baima-pass '+
-  'yangtze-first-bend geili-pass balagezong dukzong baishuitai laomudeng ronglang-pass songzanlin benzilan old-lijiang shuhe lijiang-black-dragon lashihai dugong zhiziluo ugong naba fugong').split(' '));
+  'yangtze-first-bend geili-pass balagezong dukzong baishuitai laomudeng ronglang-pass songzanlin benzilan old-lijiang shuhe lijiang-black-dragon lashihai dugong zhiziluo ugong naba fugong zhuka-village qamdo-town').split(' '));
 const rows=idx.exploreEntries.filter(e=>e.member||e.group?!['sanjiangyuan','meili','yulong'].includes(e.id):!outside.has(e.id)).map(e=>{
   const id=e.group?'group-'+e.id:e.member?.id||e.id;
   const hash=e.group?'#group='+e.id:e.member?'#group='+e.id+'&member='+id+(e.member.target?'':'&detail=1'):'#place='+id;
   const view=idx.viewpointRelations[id];
-  const core=view?view.core||'':!e.member?.target&&crops.has(id)?'core-'+id:'';
+  const owner=idx.catalogAdditions[id]?.sharedCore||id;
+  const core=view?view.core||'':!e.member?.target&&crops.has(owner)?'core-'+owner:'';
   return {id,hash,name:e.name,kinds:e.kinds,group:e.member||e.group?e.id:null,core};
 });
 assert.equal(rows.length,new Set(rows.map(e=>e.id)).size);
@@ -103,7 +104,9 @@ async function scan(browser,width){
           return {camera:history.state.atlas.camera,kind:text(q('#ha-map-kind')),area:c.imagery,core:c.core||'',station:c.stationImagery,
             title:text(q('#ha-title')),body:text(q('#ha-description')),article:text(article),
             rail:text(q('#ha-mobile-place-type')),stamp:text(q('#ha-image-scale')),grid:text(q('#ha-grid')),
-            nearby:all('.related-places:not([hidden]) .nearby-landmark').map(el=>el.dataset.place),
+            nearby:all('.related-places .nearby-landmark').map(el=>({
+              name:text(el.querySelector('.nearby-name')),hash:el.hash
+            })),
             photos:all('#ha-place-facts .landmark-photo').map(el=>({role:el.dataset.photoKind,caption:text(el.querySelector('figcaption')),alt:el.querySelector('img').alt})),
             external:all('#ha-place-facts a[data-reference-role]').map(el=>({role:el.dataset.referenceRole,url:el.href,label:text(el.querySelector('span'))})),
             links:all('#ha-place-facts [data-trip-target]').map(el=>[el.dataset.tripTarget,text(el)]),

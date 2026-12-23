@@ -100,6 +100,18 @@
       "original": "454a41a30c907daaf0b9e2ec0b0c8f90bd4c3efe781858250a07704a72579a8e",
       "sha256": "101e3c3d312806c27f8f88242b17a5cd12dfbc493ce594a12249b9201ccfbc84"
     },
+    "close-chola-old-pass": {
+      "bounds": [
+        98.73380409028651,
+        31.77831377011219,
+        99.11508479860238,
+        32.10168622988781
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "f7f6608a9884fb5f81ea76da6ddf4cd5e37336de29ae42590582b4da0d80a48a",
+      "sha256": "5d2123ae35c97f4012a688e1a139da2c0ec1c80d427dc9b4fdf40fd94deea427"
+    },
     "close-context-eling": {
       "bounds": [
         97.17318559621492,
@@ -448,6 +460,18 @@
       "original": "4d744cde0717c8bc50791b1467908591ebc3f129eba3a788c4006dbb3950641f",
       "sha256": "7004ebe576e1ee20523a1629fd5da5fdc0a60dcc405c008fba4dd1aac1eb3512"
     },
+    "close-lugu-walking-bridge": {
+      "bounds": [
+        100.69323467658978,
+        27.551091547889968,
+        101.05843199007688,
+        27.875019563221144
+      ],
+      "w": 409,
+      "h": 410,
+      "original": "3792877b04132acd97abae0f4bf436fa47bfdf62b362f0f8e82a189dc6767109",
+      "sha256": "0be69de9c9433f5fc6b9d18b9d3804097abb05765f3e742530be9acd268bed2c"
+    },
     "close-luhuo": {
       "bounds": [
         100.48537440282189,
@@ -459,6 +483,30 @@
       "h": 421,
       "original": "cc95b1e92d75261399c55371a4ef397db55e9e79ae81bad4927d397d6adef7de",
       "sha256": "15e34c58ee76373690ec5e184da36c79c4f808ab74eafc04d8cc44c3fe56f53b"
+    },
+    "close-manigango": {
+      "bounds": [
+        99.01187653375187,
+        31.766091547889967,
+        99.39312346624813,
+        32.08946400766559
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "d057e12138e0651b84ebbaa75bf6fff626f7fe20a2eb40b77e7708179e51a73a",
+      "sha256": "7a272a72dc1316eeb779c76835639e2acbaacc7a8d4221acb69b8f8cb2624c45"
+    },
+    "close-meilong-mouth": {
+      "bounds": [
+        101.83481828106557,
+        30.821091547889967,
+        102.21240394115667,
+        31.144464007665587
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "1c9961f869df3e66d2db05f7c9cb66cdf3cc3a9e3817b69c1342fa27aa251f8b",
+      "sha256": "e7962bc6028a1afb9a3f4de845e7d4eca3908fce1f4f8b3df2bc1400b0e83022"
     },
     "close-minshan": {
       "bounds": [
@@ -519,6 +567,18 @@
       "h": 631,
       "original": "9f21a794d2cf67ebf8c14625579e6a97419d9deb4b1cde985e256bc7eba556a1",
       "sha256": "d5d385c21a2f45ed3d196adab4ab6630986b8744a5a068c5d6c5be16614b2486"
+    },
+    "close-qamdo-town": {
+      "bounds": [
+        96.992109184591,
+        30.979147103445523,
+        97.37011303763123,
+        31.302519563221143
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "b2d01053e63a7317fa56323fd67f50a65934ac247a350dc6c95ed68c5506a077",
+      "sha256": "588381ad40292fe5509f4b30b5e8d8badd26675f11c13cb669d06a6955c17b59"
     },
     "close-riwa": {
       "bounds": [
@@ -700,6 +760,18 @@
       "original": "177e83966187b889268ca9bcfa4902eb05da15c5907745a1d1841415ebee04a7",
       "sha256": "eda61d528b785ddb97b0fd8a97979ccddf5a57c79ec754eb1cda6a32b57e9057"
     },
+    "close-yanyuan-basin": {
+      "bounds": [
+        101.17770954060805,
+        27.27331377011219,
+        101.54229045939195,
+        27.59668622988781
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "abf08024ad24ac514c7ae33ecffd5dea723a09a3131c6d43b159b9aec02066d1",
+      "sha256": "5fb8f5f84a6a0e975ed1999f29dcba197f9497f195fb014df55bdfb369cfdd9a"
+    },
     "close-yulong": {
       "bounds": [
         99.96748559646878,
@@ -735,6 +807,18 @@
       "h": 466,
       "original": "d45f8137906700cbca31f3daa0085fb080c228508ab9b5639b12c4f40afed849",
       "sha256": "257eef7b8bad4de671c386eea67030a221670d6ddcf7df9914204e0de554b12a"
+    },
+    "close-zhuka-village": {
+      "bounds": [
+        98.16516715730992,
+        29.456647103445523,
+        98.53705506491231,
+        29.780019563221142
+      ],
+      "w": 409,
+      "h": 409,
+      "original": "27ce925abd8d2cda3f9f8afe684201b4ff613f1b53a38cfe3adb7f520a897a07",
+      "sha256": "0702ec8dde5417531e0fee886dc1a3ee4ecb7a58b9faa8377cc80e3c36f1a61c"
     }
   }
 }

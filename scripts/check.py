@@ -176,7 +176,12 @@ def check_data():
     assert expected_group_cores <= group_dem.keys(), "Missing declared group-only close-ups."
     core_elevations.update(jiuzhai_cores)
     core_imagery.update(jiuzhai_photos)
-    assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places} | expected_jiuzhai | expected_group_cores), (
+    shared = {name: entry["sharedCore"] for name, entry in extra.items() if "sharedCore" in entry}
+    for name, owner in shared.items():
+        assert owner in places - shared.keys() and index[name] == index[owner], f"Invalid shared core: {name}"
+        tile = core_elevations["core-" + owner]
+        assert contains(tile["bounds"], points[name]), f"Landmark outside its shared core: {name}"
+    assert set(core_elevations) == set(core_imagery) == ({"core-" + name for name in places - shared.keys()} | expected_jiuzhai | expected_group_cores), (
         "Every landmark needs matching high-resolution terrain and imagery."
     )
     reviewed = json.loads((PROJECT / "data/imagery/scene-review.json").read_text(encoding="utf-8"))
@@ -368,6 +373,17 @@ def check_data():
 
 
 def check_page(page, runtime=None):
+    head = page[:page.index("</head>")]
+    for ext, mime, size in (("png", "image/png", "32x32"), ("svg", "image/svg+xml", "any")):
+        icon = (PROJECT / f"src/illustrations/favicon.{ext}").read_bytes()
+        link = f'<link rel="icon" type="{mime}" sizes="{size}" href="'
+        url, = re.findall(re.escape(link) + r'([^"]+)"', head)
+        if runtime is None:
+            prefix = f"data:{mime};base64,"
+            assert url.startswith(prefix) and b64decode(url[len(prefix):], validate=True) == icon, ext
+        else:
+            assert url == f"tiles/favicon-{hashlib.sha256(icon).hexdigest()[:12]}.{ext}", url
+
     scripts = re.findall(r'<script\b[^>]*\bsrc\s*=\s*"([^"]+)"', page, re.I)
     assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
     assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
@@ -432,6 +448,8 @@ def check_overview(index, page):
     for key, source in [('principalRiverPaths', 'principal-rivers'), ('waterSource', 'three-rivers'),
                         ('localWater', 'local-water'), ('rangeWater', 'range-water')]:
         assert info[key] == read_literal(f'data/vectors/{source}.js'), f'Changed {key}'
+    for key, source in [('catalogAdditions', 'extra-landmarks'), ('landmarkGeography', 'landmark-geography')]:
+        assert info[key] == read_literal(f'content/{source}.js'), f'Changed {key}'
     return len(packed), len(raw)
 
 
@@ -488,7 +506,8 @@ def check_streaming_build(index):
     assert (index.parent / national).read_bytes() == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
     shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)
     assert (index.parent / shade).read_bytes() == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
-    for name in photo_paths | plates | {shade, national}:
+    icons = set(re.findall(r'href="(tiles/favicon-[0-9a-f]{12}\.(?:png|svg))"', page))
+    for name in photo_paths | plates | {shade, national} | icons:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")

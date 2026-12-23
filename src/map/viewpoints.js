@@ -12,9 +12,9 @@ const viewpointButtons=['观景视角','查看观景点'].map((label,index)=>{
   button.setAttribute('aria-pressed','false');
   button.addEventListener('click',()=>{
     const together=index===0;
-    if(state.placeRelation===together&&!state.placeContext) return;
+    if(state.placeRelation===together&&currentPlaceScale()==='local') return;
     state.placeRelation=together;
-    setPlaceScope(false);
+    setPlaceScope();
   });
   viewpointControls.append(button);
   return button;
@@ -27,10 +27,12 @@ function surfaceDistance(first,second){
   const chord=Math.sin((lat2-lat1)/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin((lon2-lon1)/2)**2;
   return 12742*Math.asin(Math.min(1,Math.sqrt(chord)));
 }
+function straightDistanceText(km){
+  return km<.01?'不足 10 米':km<1?'约 '+Math.round(km*100)*10+' 米':
+    '约 '+Number(km.toFixed(km>=100?0:1))+' 公里';
+}
 function sightDistanceText(first,second){
-  const km=surfaceDistance(first,second);
-  return km<.01?'直线不足 10 米':km<1?'直线约 '+Math.round(km*100)*10+' 米':
-    '直线约 '+Number(km.toFixed(km>=100?0:1))+' 公里';
+  return '直线'+straightDistanceText(surfaceDistance(first,second));
 }
 function sightDistanceBadge(host){
   const badge=document.createElement('span');
@@ -137,7 +139,7 @@ const viewpointReadingText=document.createElement('p');
 const viewpointReadingDistance=document.createElement('p');
 viewpointReadingDistance.className='sight-distance-reading';
 const viewpointReadingNote=document.createElement('small');
-viewpointReadingNote.textContent='沿观景方向的地形示意，不是现场实景。';
+viewpointReadingNote.textContent='近景和远景的影像分辨率不同。';
 const viewpointSource=document.createElement('a');
 viewpointSource.textContent='观景资料';
 const viewpointTarget=document.createElement('a');
@@ -160,8 +162,8 @@ function updateViewpointUI(){
     viewpointGraphic.hidden=true;
     return;
   }
-  viewpointButtons[0].setAttribute('aria-pressed',String(!state.placeContext&&state.placeRelation===true));
-  viewpointButtons[1].setAttribute('aria-pressed',String(!state.placeContext&&state.placeRelation!==true));
+  viewpointButtons[0].setAttribute('aria-pressed',String(currentPlaceScale()==='local'&&state.placeRelation===true));
+  viewpointButtons[1].setAttribute('aria-pressed',String(currentPlaceScale()==='local'&&state.placeRelation!==true));
   viewpointLabels[0].text.textContent='观景点 · '+relation.label;
   const name=relation.subject||places[relation.target][0];
   viewpointLabels[1].text.textContent=name;
@@ -171,8 +173,8 @@ function updateViewpointUI(){
     viewpointDistance.textContent=distance;
     mapLabelMeasures.delete(viewpointDistance);
   }
-  viewpointReadingDistance.textContent=distance+'，不是行走距离。';
-  viewpointReadingNote.textContent=relation.regional?'用区域地形显示观景方向，远处与近处的影像精度不同。':'沿观景方向的地形示意，不是现场实景。';
+  viewpointReadingDistance.textContent=distance+(relation.regional?' · 区域地形示意':' · 地形示意');
+  viewpointReadingNote.hidden=!relation.regional;
   viewpointTarget.hidden=!relation.target;
   if(relation.target){
     viewpointTarget.href='#'+new URLSearchParams({place:relation.target});
@@ -200,7 +202,7 @@ function viewpointPose(id,relation){
 }
 function drawViewpoint(projected){
   const relation=currentViewpoint();
-  const enabled=relation&&state.placeRelation===true&&!state.placeContext;
+  const enabled=relation&&state.placeRelation===true&&currentPlaceScale()==='local';
   viewpointGraphic.hidden=!enabled;
   if(!enabled) return false;
   const w=canvas.clientWidth,h=canvas.clientHeight;

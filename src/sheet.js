@@ -36,7 +36,7 @@
     panel.classList.toggle('paired-heading',
       Boolean(facts.firstElementChild?.matches('.landmark-photo')) &&
       panel.querySelector('#ha-title').textContent.length <= 10 &&
-      !panel.querySelector('.context-navigation button:not([hidden],[data-place-return],[data-nav-overview])'));
+      !panel.querySelector('.context-navigation button:not([hidden],[data-place-return],[data-nav-overview],.group-reading-return)'));
     if (scene.inert !== full) scene.inert = full;
     handle.hidden = false;
     handle.setAttribute('aria-expanded', String(full));

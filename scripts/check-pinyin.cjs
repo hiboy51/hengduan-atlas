@@ -37,12 +37,17 @@ for(const {name,terms} of exploreEntries){
 }
 
 for(const [query,target] of [
+  ['zhimayongcuo','cuopu-sisters'],['康珠拉错','cuopu-sisters'],['zhukacun','zhuka-village'],['changdu','qamdo-town'],
+  ['九寨沟群景','jiuzhai'],['jiuzhaigouqunjing','jiuzhai'],['jzgqj','jiuzhai'],
   ['五花海','five-flower-lake'],['Wǔ Huā Hǎi','five-flower-lake'],['WHH','five-flower-lake'],
   ['daofu','daofu'],['xianshuizhen','daofu'],['luhuo','luhuo'],['niqu','luhuo'],['maerkang','barkam'],['suomohe','barkam'],
   ['GGS','gongga'],['muya gongga','gongga'],['chang hai','long-lake'],
   ['xinduqiao','xinduqiao'],['sunzhongshanfeng','zhongshan'],['xmh','jiuzhai-panda'],
   ['jiaotongshuniu','chuanzhusi'],['lenggacuo','lenggacuo'],['日瓦','shangrila-town'],['松州古城','songpan'],
-  ['chuanzhusi','chuanzhusi'],['箭竹海','arrow-bamboo'],['盘羊湖','panyang-lake']
+  ['chuanzhusi','chuanzhusi'],['箭竹海','arrow-bamboo'],['盘羊湖','panyang-lake'],
+  ['bangdazhen','banda-town'],['banda','banda-town'],['怒江72拐','nujiang-bends'],['yelashankou','yela-pass'],
+  ['sinongbingchuan','sinong-glacier'],['ligeguanjingtai','lige-lookout'],['gemunvshenshan','gemu-peak'],
+  ['xingyicuo','xingyicuo'],['manigange','manigango'],['斯恰冰川','sinong-glacier']
 ]){
   const rank=entry=>atlasSearchRank(entry.name,entry.terms,atlasSearchText(query));
   const first=exploreEntries.filter(entry=>Number.isFinite(rank(entry))).sort((a,b)=>rank(a)-rank(b))[0];

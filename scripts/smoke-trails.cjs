@@ -17,15 +17,15 @@ async function check(browser,width){
     const rows=dialog.locator('[data-destination]');
     const row=id=>dialog.locator('[data-destination="'+id+'"]');
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
-    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',23,'qisehai'],
-      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',6,'luorong'],['海子',26,'genie-eye']]){
+    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',24,'qisehai'],
+      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',28,'genie-eye']]){
       await dialog.locator('[data-trail="'+name+'"]').click();
       assert.equal(await rows.count(),count,name);
       assert.equal(await row(id).count(),1,id);
       assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       await dialog.locator('[data-reset]').click();
     }
-    for(const [term,id] of [['seda','seda-town'],['mul uo zi','siguniang-changping'],['野人海','muge'],['卓玛拉措','pearl'],
+    for(const [term,id] of [['zhimayongcuo','cuopu-sisters'],['康珠拉错','cuopu-sisters'],['seda','seda-town'],['mul uo zi','siguniang-changping'],['野人海','muge'],['卓玛拉措','pearl'],
       ['chuanxidahuanxian','kangding'],['红石公园','yajiageng'],['shangqiu','jiuzhai-shuzheng']]){
       await input.fill(term);
       assert.equal(await rows.first().getAttribute('data-destination'),id,term);
@@ -36,7 +36,8 @@ async function check(browser,width){
     await row('yulong').filter({hasText:'扇子陡'}).waitFor();
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
-    assert.equal(await rows.count(),26);
+    assert.equal(await rows.count(),28);
+    await row('cuopu-sisters').waitFor();
     await row('genie-eye').click();
     await page.waitForSelector('#ha-scene>canvas[data-core=core-genie-eye]');
     await open();

@@ -25,7 +25,7 @@ function readCatalogue(){
     const covered=bounds&&point[0]>=bounds[0]&&point[1]>=bounds[1]&&point[0]<=bounds[2]&&point[1]<=bounds[3]&&satelliteData[candidate];
     const siteArea=covered?candidate:'regional';
     const area=scenic&&viewpointRelations[place]?.area||siteArea;
-    const core='core-'+(place||id);
+    const core='core-'+(catalogAdditions[place]?.sharedCore||place||id);
     return {id,group,groupArea:group?landmarkGroups[group].area:null,memberArea:member?.area,place,route,point,area,core:!scenic&&!saddle&&(member?.detailCore||demSource[core]?.parent===area)?core:null,
       siteArea,siteCore:demSource[core]?.parent===siteArea?core:null,
       kind:member?.kind||places[place][1],mode:scenic?'direction':saddle?'saddle':'point'};
@@ -43,6 +43,7 @@ function readScene(){
   return {route:atlasRoute(),camera:{...camera},moving:!!flight,scope:scene.dataset.placeScope,
     scenic:scene.dataset.scenic==='true',locator:shown('.place-locator'),action:find('.locator-action').textContent,
     dot:[x,y],dotInside:x-r>=svg.x&&y-r>=svg.y&&x+r<=svg.x+svg.width&&y+r<=svg.y+svg.height,
+    groupFocus:shown('[data-locator-group][aria-current=location]'),
     pin:shown('.closeup-anchor'),groupOverlay:shown('.group-overlay'),direction:shown('.viewpoint-graphic')||shown('.group-overlay line'),
     saddle:shown('.saddle-graphic'),imagery:canvas.dataset.imagery,core:canvas.dataset.core,model:scene.dataset.model,
     webgl:canvas.dataset.mode==='webgl',kind:find('#ha-map-kind').textContent};
@@ -139,7 +140,7 @@ async function walk(browser,width){
               await toggle.click({timeout:4000});
               await settle(hash);
               const wide=await page.evaluate(()=>locatorScene());
-              expect(wide.scope==='region'&&wide.model==='true'&&wide.pin&&wide.dotInside&&wide.action==='飞回聚落','group regional position');
+              expect(wide.scope==='region'&&wide.model==='true'&&!wide.pin&&wide.groupFocus&&wide.dotInside&&wide.action==='飞回群景','group regional position');
               await toggle.click({timeout:4000});
               await settle(hash);
               const restored=await page.evaluate(()=>locatorScene());

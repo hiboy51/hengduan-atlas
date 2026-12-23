@@ -1,7 +1,7 @@
 const GonggaGroup= {
   "title": "贡嘎群峰",
   "area": "close-gongga-group",
-  "lead": "贡嘎主峰东面是龙山和中山峰一带，向北还有嘉子峰、日乌且峰等独立峰顶。子梅垭口和雅哈垭口分别从西南、西北望向主峰。",
+  "lead": "贡嘎主峰东南是龙山，东北是中山峰，再往北还有嘉子峰和日乌且峰。从西南的子梅垭口和西北的雅哈垭口，都能望见主峰。",
   "members": [
     {
       "id": "lengga",
@@ -65,7 +65,7 @@ const GonggaGroup= {
         "Mount Edgar"
       ],
       "source": "https://www.peakwiki.org/peak.php?pid=163",
-      "note": "在嘉子峰东南、中山峰以北，属于贡嘎主峰北侧的雪峰。",
+      "note": "爱德嘉峰在嘉子峰东南、中山峰以北。三座雪峰都在贡嘎主峰北面。",
       "elevation": 6618,
       "elevationSource": "https://publications.americanalpineclub.org/articles/12200935200/Asia-China-Daxue-Shan-Mt-Edgar-6618m-West-Face",
       "elevationLabel": "美国高山杂志 · 登山记录"
@@ -107,7 +107,7 @@ const GonggaGroup= {
         "Reddomain"
       ],
       "source": "https://www.peakwiki.org/peak.php?pid=164",
-      "note": "位于日乌且峰西南、达多曼因以北，与主峰之间还隔着几段高山山脊。",
+      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。",
       "elevation": 6112,
       "elevationSource": "https://publications.americanalpineclub.org/articles/12200038800/Asia-China-Gongka-Mountains-Mt-Reddomain-First-Ascent",
       "elevationLabel": "美国高山杂志 · 登山记录"
@@ -128,7 +128,7 @@ const GonggaGroup= {
         "Daddomain"
       ],
       "source": "https://www.peakwiki.org/peak.php?pid=165",
-      "note": "位于贡嘎主峰北偏西。主峰与勒多曼因之间，达多曼因是较高的一座。",
+      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。",
       "elevation": 6380,
       "elevationSource": "https://publications.americanalpineclub.org/articles/12201234202/Daddomain-6380m-Ame-ni-mo-Makezu",
       "elevationLabel": "美国高山杂志 · 登山记录"
@@ -155,7 +155,7 @@ const GonggaGroup= {
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095632",
-      "note": "在小贡嘎东南侧，属于贡嘎主峰以北的峰群。"
+      "note": "嘉子峰在贡嘎主峰以北、小贡嘎的东南侧。"
     },
     {
       "id": "longshan",
@@ -167,7 +167,7 @@ const GonggaGroup= {
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095630",
-      "note": "在贡嘎主峰东南侧，而小贡嘎与嘉子峰都在主峰以北。"
+      "note": "龙山在贡嘎主峰东南侧。小贡嘎和嘉子峰都在主峰以北。"
     },
     {
       "id": "zimei",

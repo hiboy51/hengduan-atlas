@@ -31,7 +31,7 @@ const exploreList=exploreDialog.querySelector('.explore-results');
 const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
-const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:'地标组'};
+const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:groupKindLabel};
 const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view',town:'garze-town',cluster:'danba'};
 let exploreKind='all';
 let exploreBrowse=false;
@@ -63,11 +63,12 @@ function syncExplorationExits(){
   placeExit.hidden=!(state.mode==='places'&&(state.place||state.group||state.preview));
   const query=lastExplore?.query.trim();
   const shortQuery=query&&Array.from(query).length>14?Array.from(query).slice(0,13).join('')+'…':query;
-  const label=query?'返回「'+shortQuery+'」搜索结果':lastExplore?.browse?
+  const label=query?'继续查找「'+shortQuery+'」':lastExplore?.browse?
     '继续浏览'+(lastExplore.kind==='all'?'全部地标':exploreLabels[lastExplore.kind]):'';
   for(const nav of [placeExit,articleExit]){
     const resume=nav.firstElementChild;
-    resume.hidden=!label;
+    // The primary action already restores these results, including scroll.
+    resume.hidden=!label||Boolean(backTarget?.explore);
     resume.title=query||'';
     resume.textContent=label;
   }
@@ -90,7 +91,7 @@ for(const {id,member,group,terms} of groupDirectoryMembers){
   exploreEntries.push({id,member,name:member.label,terms:[...terms,atlasSearchText(group.title),atlasSearchText(member.section)],kinds:memberCategories(member),note:group.title});
 }
 for(const {id,group,terms} of groupDirectoryEntries){
-  exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:'地标组'});
+  exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:groupKindLabel});
 }
 
 function exploreSnapshot(){
@@ -122,18 +123,24 @@ function restoreExplore(saved){
   exploreTrigger.setAttribute('aria-expanded','true');
   exploreScroll.scrollTop=saved.scroll;
 }
+// Both search results and nearby links open the same camera and map route.
+// Only the dialog should replace the remembered search selection.
+function openExploreDestination(entry,kind,continuation=null){
+  if(entry.member||entry.group){
+    const detail=Boolean(entry.member&&!entry.member.target);
+    openLandmarkGroup(entry.id,entry.member?.id,detail,null,detail?continuation:null);
+    return;
+  }
+  const view=kind==='pass'?'saddle':kind==='viewpoint'?'viewpoint':null;
+  const preserve=!viewpointRelations[entry.id]&&!Object.hasOwn(passSaddles,entry.id)&&entry.id!=='five-flower-lake';
+  showPlace(entry.id,preserve?{yaw:camera.yaw,angle:camera.angle}:null,view);
+}
 function visitExplore(entry){
   selectedResult=resultKey(entry);
   navigateAtlas(()=>{
     freshExplore=false;
     restoreExplore(null);
-    if(entry.member||entry.group){
-      openLandmarkGroup(entry.id,entry.member?.id,Boolean(entry.member&&!entry.member.target));
-      return;
-    }
-    const view=exploreKind==='pass'?'saddle':exploreKind==='viewpoint'?'viewpoint':null;
-    const preserve=!viewpointRelations[entry.id]&&!Object.hasOwn(passSaddles,entry.id)&&entry.id!=='five-flower-lake';
-    showPlace(entry.id,preserve?{yaw:camera.yaw,angle:camera.angle}:null,view);
+    openExploreDestination(entry,exploreKind);
   });
 }
 function renderExplore(){

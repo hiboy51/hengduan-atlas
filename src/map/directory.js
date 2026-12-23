@@ -68,8 +68,18 @@ for(const [value,[label]] of Object.entries(types)){
   category.add(new Option(label,value));
 }
 
+const groupKindLabel='群景';
+const groupNames={
+  yala:'雅拉',gongga:'贡嘎',siguniang:'四姑娘山',yading:'亚丁',zoige:'若尔盖',
+  sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
+  jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
+  'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟'
+};
+function groupDestination(id){
+  return groupNames[id]?groupNames[id]+groupKindLabel:landmarkGroups[id].title;
+}
 const groupDirectoryEntries=Object.entries(landmarkGroups).map(([id,group])=>({
-  id,group,terms:[group.title,...group.aliases].map(atlasSearchText)
+  id,group,terms:[group.title,groupDestination(id),...group.aliases].map(atlasSearchText)
 }));
 // Shared-terrain members can be found by name without duplicating the
 // standalone catalogue or putting every summit in the all-landmarks feed.
@@ -89,7 +99,7 @@ function groupDirectoryLink(id,group,member=null){
   setGeographicText(label,member?.label||group.title);
   const type=document.createElement('span');
   type.className='place-result-type';
-  type.textContent=member?types[member.kind][0]+' · '+group.title:'景点 · 地标组';
+  type.textContent=member?types[member.kind][0]+' · '+group.title:'景点 · '+groupKindLabel;
   link.append(label,type);
   link.addEventListener('click',event=>handleAtlasLink(event,()=>openLandmarkGroup(id,member?.id)));
   return link;

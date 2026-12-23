@@ -1,6 +1,7 @@
 // Offline search readings for the atlas vocabulary. Keep names, group labels and aliases covered.
 // Use extraAliases for alternate place-name readings. These values do not change displayed names.
 const atlasPinyin={
+  姊:'zi',志:'zhi',拥:'yong',昌:'chang',关:'guan',
   茂:'mao',处:'chu',座:'zuo',条:'tiao',汇:'hui',点:'dian',的:'de',落:'luo',
   一:'yi',丁:'ding',三:'san',上:'shang',下:'xia',不:'bu',与:'yu',且:'qie',丙:'bing',
   东:'dong',中:'zhong',丹:'dan',主:'zhu',丽:'li',乃:'nai',之:'zhi',乌:'wu',九:'jiu',
@@ -49,4 +50,7 @@ const atlasPinyin={
   梭:'suo',泥:'ni',霍:'huo',鲜:'xian',
   人:'ren',位:'wei',卓:'zhuo',叶:'ye',埂:'geng',如:'ru',旧:'jiu',柯:'ke',梗:'geng',环:'huan',
   看:'kan',秋:'qiu',茹:'ru',赏:'shang',越:'yue',野:'ye',隧:'sui',骡:'luo',
+  业:'ye',乙:'yi',六:'liu',兴:'xing',农:'nong',十:'shi',半:'ban',堆:'dui',女:'nv',婚:'hun',
+  宁:'ning',岛:'dao',帮:'bang',库:'ku',恰:'qia',戈:'ge',拐:'guai',斯:'si',旁:'pang',无:'wu',
+  毛:'mao',沿:'yan',狮:'shi',禾:'he',蒗:'lang',走:'zou',邦:'bang',量:'liang',
 };

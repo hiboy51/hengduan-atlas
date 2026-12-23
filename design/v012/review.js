@@ -1,7 +1,7 @@
 const scenes={
   home:['首页','story=overview'],guide:['七脉六江','story=overview','guide'],
   terrain:['地势设色','story=relief'],rivers:['三江并流','story=rivers'],
-  group:['聚落探索','group=gongga'],peak:['贡嘎山','place=gongga','read'],
+  group:['群景探索','group=gongga'],peak:['贡嘎山','place=gongga','read'],
   lake:['五花海','place=five-flower-lake','read'],view:['雅哈望贡嘎','place=yaha-pass'],
   article:['冰川专题','topic=climate&article=how-to-read-snowline','article'],
   water:['湖泊专题','topic=wetlands&article=five-flower-water','article'],

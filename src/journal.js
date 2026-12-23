@@ -7,10 +7,7 @@ const journalExpand=document.createElement('button');
 const journalIndex=document.createElement('button');
 journalBack.type=journalExpand.type=journalIndex.type='button';
 journalIndex.textContent='专题目录';
-journalBack.addEventListener('click',()=>{
-  if(!navigationDepth&&state.place)showPlace(state.place);
-  else atlasBack();
-});
+journalBack.addEventListener('click',atlasBack);
 journalIndex.addEventListener('click',()=>openColumn(columnTopic));
 journalExpand.addEventListener('click',()=>{
   root.toggleAttribute('data-long-read');
@@ -34,17 +31,22 @@ function displayJournal(){
   columnView.hidden=false;
   columnView.scrollTop=0;
   journalIndex.hidden=!columnArticle;
-  journalBack.textContent=navigationDepth||history.state?.atlas?'‹ 返回来处':'‹ 查看地图';
   syncJournalSize();
 }
 function placeArticle(id){
+  if(['lugu','lige-peninsula','lige-lookout','gemu-peak','lugu-dacaohai','lugu-walking-bridge'].includes(id))return ['wetlands','lugu-shores'];
+  if(['banda-town','yela-pass','nujiang-bends'].includes(id))return ['people','banda-road'];
+  if(id==='yanyuan-basin')return ['ranges','mountains-rise-rivers-cut'];
+  if(id==='meilong-mouth')return ['conservation','mountain-flood-chain'];
+  if(['sanjiang-angsai','qamdo-town','zhuka-village'].includes(id))return ['rivers','lancang-confluence'];
+  if(['cuopu-lake','cuopu-sisters','cuopu-temple'].includes(id))return ['wetlands','cuopu-sisters'];
   if(['siguniang','siguniang-da','siguniang-er','siguniang-san','maobiliang','siguniang-changping'].includes(id))return ['ranges','siguniang-ridge'];
   if(['muge','qisehai'].includes(id))return ['wetlands','muge-lakes'];
   if(['luorong','chonggu'].includes(id))return ['life','yading-meadows'];
   if(['zimei-pass','yaha-pass','gongga'].includes(id))return ['climate','how-to-read-snowline'];
   if(id==='hailuo')return ['ice','hailuogou-monitoring'];
   if(['huanglong','huanglong-five-color','zhengyan-pools','jiuzhai-shuzheng','jiuzhai-five-color'].includes(id))return ['wetlands','lakes-and-pools'];
-  if(id==='yajiang')return ['people','anatomy-of-a-pass'];
+  if(['yajiang','jianziwan-bends-view'].includes(id))return ['people','anatomy-of-a-pass'];
   if(id==='jiuzhai')return ['ranges','what-is-hengduan'];
   if(id==='jiuzhai-panda')return ['wetlands','five-flower-water'];
   return columnSequence.find(([topic,key])=>columnLibrary[topic].articles.some(a=>a.id===key&&a.place===id));
@@ -55,13 +57,20 @@ function tripButton([target,label]){
   button.textContent=label+' →';
   button.dataset.tripTarget=target;
   button.addEventListener('click',()=>{
-    if(!columnView.hidden&&state.place===target&&!state.placeContext){
-      navigateAtlas(()=>{openMap();setMobileView('map')});
+    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'){
+      navigateAtlas(()=>{
+        openMap();
+        setMobileView('map');
+        // Viewpoints and passes can intentionally replace the ordinary pin.
+        if(closeupAnchor.hidden&&!state.placeRelation&&!state.passView){
+          setPlaceScope(target,null,camera);
+        }
+      });
       return;
     }
     const local=groupDirectoryMembers.find(entry=>entry.member.id===target);
     const valley=lakeFraming[state.place||groupCloseup()?.id]?.valley;
-    const from=!state.placeContext&&valley&&valley===lakeFraming[target]?.valley?camera:null;
+    const from=currentPlaceScale()==='local'&&valley&&valley===lakeFraming[target]?.valley?camera:null;
     if(local) openLandmarkGroup(local.id,target,!local.member.target,null,from);
     else showPlace(target,from,viewpointRelations[target]?'viewpoint':null);
   });

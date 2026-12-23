@@ -361,25 +361,50 @@ function createRenderer(canvas){
   orbit.listenToKeyEvents(canvas);
   const view={renderer,graph,ground,vectors,camera:viewCamera,orbit,opticalAnisotropy,
     terrain:new Map(),images:new Map(),overlayKey:null,scale:1240,size:[],projection:null,detail:region,controlTime:0};
-  orbit.addEventListener('start',()=>{
-    if(mapView.hidden) return;
-    flight=null;
+  orbit.addEventListener('end',()=>{
+    if(view.locator) view.locator.remainder=1;
   });
   orbit.addEventListener('change',()=>{
-    if(mapView.hidden||flight||!orbit.enabled) return;
-    const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
-    // Use the destination's declared coverage while its tile is still loading.
-    // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
-    const bounds=satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
-    const [west,south,east,north]=bounds||demSource.regional.bounds;
-    const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
-    const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
-    const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
-    const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
-    viewCamera.position.x+=x-orbit.target.x;
-    viewCamera.position.z+=z-orbit.target.z;
-    orbit.target.x=x;
-    orbit.target.z=z;
+    if(mapView.hidden||!orbit.enabled) return;
+    // A tap on the terrain starts an orbit without moving it. Only an
+    // actual rotation, pan or zoom takes control from a travelling camera.
+    const locator=view.locator;
+    if(locator){
+      // The two events of a pinch arrive separately. Carry any clipped scale
+      // into its partner until the next frame, so a constant-span pan at a
+      // zoom stop cannot accidentally zoom in or out. Never save overshoot.
+      const requested=orbit.getDistance()*locator.remainder;
+      if(!Number.isFinite(requested)){
+        nextPose=true;
+        queueRender();
+        return;
+      }
+      const distance=clamp(requested,locator.near,locator.far);
+      locator.remainder=requested/distance;
+      if(locator.remainder!==1) queueRender();
+      viewCamera.position.sub(orbit.target).setLength(distance).add(orbit.target);
+      if(flight) vertical=flight.toVertical;
+      fitTerrainViewport(viewCamera,orbit,locator.aspect,locator,camera.zoom);
+    }else{
+      const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
+      // Use the destination's declared coverage while its tile is still loading.
+      // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
+      // The locator covers the northern headwaters beyond the main DEM.
+      // Its first orbit update must not push a centred pin out of view.
+      const bounds=state.mode==='places'&&currentPlaceScale()!=='local'?satelliteData.regional.bounds:
+        satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
+      const [west,south,east,north]=bounds||demSource.regional.bounds;
+      const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
+      const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
+      const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
+      const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
+      viewCamera.position.x+=x-orbit.target.x;
+      viewCamera.position.z+=z-orbit.target.z;
+      orbit.target.x=x;
+      orbit.target.z=z;
+    }
+    flight=null;
+    const {x,z}=orbit.target;
     const delta=viewCamera.position.clone().sub(orbit.target);
     const pitch=Math.atan2(delta.y,Math.hypot(delta.x,delta.z))*180/Math.PI;
     const rawYaw=Math.atan2(delta.x,delta.z);
@@ -387,11 +412,15 @@ function createRenderer(canvas){
     const pose={
       u:(x-region.x0)/(region.x1-region.x0),
       v:(z-region.z0)/(region.z1-region.z0),
-      zoom:clamp(view.scale/Math.max(.1,delta.length()),state.extent?.24:.61,view.maxZoom),
+      zoom:locator?view.scale/delta.length():clamp(view.scale/Math.max(.1,delta.length()),state.extent?.24:.61,view.maxZoom),
       yaw,angle:clamp(pitch,12,85)
     };
     const moved=Object.keys(pose).some(key=>Math.abs(camera[key]-pose[key])>.00004);
     if(!moved) return;
+    // A pan keeps the orbit target at its old height. Remember the offset
+    // from the ground so that returning does not shift the image uphill.
+    const ground=currentElevation(view.detail,x,z)*.001+(view.elevationHandoff?.value||0);
+    pose.lift=orbit.target.y-ground*vertical;
     Object.assign(camera,pose);
     holdMapLabels();
     scheduleNavigationSnapshot();
@@ -694,8 +723,9 @@ function getOptical(view,area){
   return entry.texture;
 }
 function satelliteScene(){
-  if(state.mode!=='places') return false;
-  if(state.group&&!groupCloseup()) return !state.placeContext;
+  // Keep the locator on the relief map even on the way out of a close-up.
+  if(state.mode!=='places'||currentPlaceScale()!=='local') return false;
+  if(state.group&&!groupCloseup()) return true;
   return Boolean(state.place||state.group)&&camera.zoom>=5;
 }
 function ridgeMapScene(){return state.mode==='story'&&state.story==='overview';}
@@ -884,17 +914,62 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   if(detail!==region) display(detail,core?clipBounds(core,.018):noClip);
   if(core) display(core,noClip);
 }
-function fitTerrainViewport(camera3d,orbit,aspect){
+// Scale a manual pan separately from the default framing. The headwaters
+// reach the centre at the near stop, so their offset cannot be a divisor.
+function locatorOffset(zoom,{initial,offsetX,offsetZ,headwaters}){
+  const ratio=clamp(zoom/initial,1,2.5);
+  const pan=(.52+.48/ratio)/ratio;
+  if(headwaters==null) return {x:offsetX*pan,z:offsetZ*pan,pan};
+  const t=(ratio-1)/1.5;
+  // Move east on screen before the southernmost points reach the inset.
+  const shift=headwaters*2.5*(1-(1-t)**3);
+  return {x:(offsetX*(1-t)+shift)/ratio,z:offsetZ*(1-t)/ratio,pan};
+}
+function locatorTarget(locator,target,previousZoom,distance,sinYaw,cosYaw,sin,cos){
+  const {x,y,z,aspect,scale}=locator;
+  const zoom=scale/distance,offset=locatorOffset(zoom,locator);
+  const dy=y-target.y;
+  let dx=x-target.x,dz=z-target.z;
+  if(previousZoom&&Math.abs(zoom-previousZoom)>1e-10){
+    // Relative steps compose. Rendering or restoring the same zoom leaves
+    // the saved target alone, including a pan at either end of the range.
+    const previous=locatorOffset(previousZoom,locator),step=offset.pan/previous.pan;
+    dx=offset.x+(dx-previous.x)*step;
+    dz=offset.z+(dz-previous.z)*step;
+  }
+  // Invert the perspective projection at the pin's actual surface height.
+  // Bound its screen position after a turn, allowing the original off-centre
+  // framing of peripheral landmarks until the zoom has brought them inward.
+  const half=Math.tan(terrainFov/2);
+  const edge=t=>(t*(distance-sin*dy)+cos*dy)/(sin+t*cos);
+  const margin=half*.5;
+  const home=clamp(offset.z,edge(-.78*half),edge(.78*half));
+  const along=clamp(dx*sinYaw+dz*cosYaw,Math.min(edge(-margin),home),Math.max(edge(margin),home));
+  const depth=distance-sin*dy-cos*along;
+  const width=margin*Math.min(aspect,1.25)*depth;
+  const right=clamp(dx*cosYaw-dz*sinYaw,Math.min(-width,offset.x),Math.max(width,offset.x));
+  const shiftX=along*sinYaw+right*cosYaw,shiftZ=along*cosYaw-right*sinYaw;
+  // Stop at the atlas coverage along the same line toward the landmark.
+  // Clamping the two axes separately can move the pin back out on a turn.
+  const [west,north,east,south]=baseOpticalBounds;
+  const reach=(v,d,lo,hi)=>d===0?1:(v-(d>0?lo:hi))/d;
+  const k=Math.min(1,reach(x,shiftX,west,east),reach(z,shiftZ,north,south));
+  return {x:x-shiftX*k,z:z-shiftZ*k};
+}
+function fitTerrainViewport(camera3d,orbit,aspect,locator,previousZoom){
   const bounds=getOverviewContext(),target=orbit.target;
   const delta=camera3d.position.clone().sub(target);
   const yaw=Math.atan2(delta.x,delta.z);
   let angle=Math.atan2(delta.y,Math.hypot(delta.x,delta.z));
-  let distance=delta.length();
+  let distance=locator?clamp(delta.length(),locator.near,locator.far):delta.length();
+  let aim=target;
   const tangent=Math.tan(camera3d.fov*Math.PI/360);
   const sinYaw=Math.sin(yaw),cosYaw=Math.cos(yaw);
-  function coversViewport(tilt,radius){
+  function coversViewport(tilt,radius,trim=false){
+    let left=-Infinity,right=Infinity;
     const sin=Math.sin(tilt),cos=Math.cos(tilt);
-    const eyeX=target.x+sinYaw*cos*radius,eyeY=target.y+sin*radius,eyeZ=target.z+cosYaw*cos*radius;
+    if(locator) aim=locatorTarget(locator,target,previousZoom,radius,sinYaw,cosYaw,sin,cos);
+    const eyeX=aim.x+sinYaw*cos*radius,eyeY=target.y+sin*radius,eyeZ=aim.z+cosYaw*cos*radius;
     for(const side of [-1,1]) for(const edge of [-1,1]){
       const vertical=edge*tangent,horizontal=side*tangent*aspect;
       const down=sin-vertical*cos;
@@ -903,20 +978,70 @@ function fitTerrainViewport(camera3d,orbit,aspect){
       const forward=-cos-vertical*sin;
       const x=eyeX+depth*(sinYaw*forward+cosYaw*horizontal);
       const z=eyeZ+depth*(cosYaw*forward-sinYaw*horizontal);
-      if(x<bounds.x0+25||x>bounds.x1-25||z<bounds.z0+25||z>bounds.z1-25) return false;
+      if(trim){
+        const slide=(v,axis,lo,hi)=>{
+          if(Math.abs(axis)<1e-8) return;
+          const a=(lo+25-v)/axis,b=(hi-25-v)/axis;
+          left=Math.max(left,Math.min(a,b));
+          right=Math.min(right,Math.max(a,b));
+        };
+        slide(x,cosYaw,bounds.x0,bounds.x1);
+        slide(z,-sinYaw,bounds.z0,bounds.z1);
+      }else if(x<bounds.x0+25||x>bounds.x1-25||z<bounds.z0+25||z>bounds.z1-25) return false;
+    }
+    if(trim&&left<=right){
+      const shift=clamp(0,left,right);
+      aim.x+=cosYaw*shift;
+      aim.z-=sinYaw*shift;
     }
     return true;
   }
-  if(coversViewport(angle,distance)) return null;
-  const limit=85*Math.PI/180;
-  while(angle<limit&&!coversViewport(angle,distance)) angle=Math.min(limit,angle+.04);
-  for(let step=0;step<20&&!coversViewport(angle,distance);step++) distance*=.9;
+  if(coversViewport(angle,distance)){
+    if(!locator||Math.abs(aim.x-target.x)+Math.abs(aim.z-target.z)+Math.abs(distance-delta.length())<1e-8) return null;
+  }else{
+    const limit=85*Math.PI/180;
+    while(angle<limit&&!coversViewport(angle,distance)) angle=Math.min(limit,angle+.04);
+    if(locator&&!coversViewport(angle,distance)){
+      // On a wide phone the backing sheet can set the outer zoom stop.
+      // Solve distance and pan together so successive frames do not creep.
+      let far=distance;
+      distance=locator.near;
+      for(let step=0;step<16;step++){
+        const mid=(distance+far)/2;
+        if(coversViewport(angle,mid)) distance=mid;
+        else far=mid;
+      }
+      // At the closest stop on an ultrawide display, trim the pan by the
+      // smallest screen-horizontal shift. This keeps the tilt-axis limit stable.
+      if(!coversViewport(angle,distance)) coversViewport(angle,distance,true);
+    }else for(let step=0;step<20&&!coversViewport(angle,distance);step++) distance*=.9;
+  }
+  target.x=aim.x;
+  target.z=aim.z;
   const cos=Math.cos(angle);
   camera3d.position.set(target.x+sinYaw*cos*distance,target.y+Math.sin(angle)*distance,target.z+cosYaw*cos*distance);
   camera3d.lookAt(target);
   return {angle:angle*180/Math.PI,distance};
 }
 const terrainCameraScale=(w,h,modelScale)=>(1240+140*modelScale)*Math.max(1,h/w*1.025);
+function headwatersFrame(width,height,scale,initial){
+  if(compactSection.matches) return {scale,shift:0};
+  // At the near stop Zaduo and Madoi define the west and east edges.
+  // Fit them beside the inset, or above it on a tall, narrow map.
+  const points=landmarkGroups.sanjiangyuan.members.map(member=>world(...groupMemberPoint(member)));
+  const span=axis=>Math.max(...points.map(p=>p[axis]))-Math.min(...points.map(p=>p[axis]));
+  const spanX=span(0);
+  const limit=initial*2.5,focal=height/(2*Math.tan(terrainFov/2));
+  const left=locatorControls.offsetLeft+locatorControls.offsetWidth+28;
+  const right=width-22,top=locatorControls.offsetTop-28;
+  const across=spanX*focal/Math.max(1,right-left);
+  const above=span(1)*focal/Math.max(1,2*top-height);
+  const distance=Math.max(scale/limit,Math.min(across,above));
+  if(above<across) return {scale:distance*limit,shift:0};
+  const west=spanX/2+(left-width/2)*distance/focal;
+  const east=(right-width/2)*distance/focal-spanX/2;
+  return {scale:distance*limit,shift:clamp(.045*(region.x1-region.x0),west,east)};
+}
 // Project each endpoint into a padded, centered rectangle at the requested tilt and heading.
 function fitMapPoints(points,center,yaw,pitch,preferredZoom,{model=false,area='regional',vertical=1.1,padX=45,padY=68}={}){
   const w=canvas.clientWidth||390,h=canvas.clientHeight||480;
@@ -957,7 +1082,11 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   const camera3d=view.camera,orbit=view.orbit;
   const visibleHeight=Math.max(1,height-options.bottomInset);
   const aspect=width/visibleHeight;
-  view.scale=terrainCameraScale(width,visibleHeight,options.modelScale);
+  const scale=terrainCameraScale(width,visibleHeight,options.modelScale);
+  const headwaters=options.locatorGroup==='sanjiangyuan'
+    ?headwatersFrame(width,visibleHeight,scale,options.locatorCamera[2]):null;
+  const previousScale=view.scale;
+  view.scale=headwaters?.scale??scale;
   const move=options.moveCamera||!view.projection;
   const x=move?region.x0+(region.x1-region.x0)*pose.u:orbit.target.x;
   const z=move?region.z0+(region.z1-region.z0)*pose.v:orbit.target.z;
@@ -987,9 +1116,9 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
       :(currentElevation(detail,x,z)*.001+correction)*exaggeration;
     const tilt=pose.angle*Math.PI/180;
     const distance=view.scale/pose.zoom;
-    orbit.target.set(x,elevation,z);
+    orbit.target.set(x,elevation+(pose.lift||0),z);
     camera3d.position.set(x+Math.sin(pose.yaw)*Math.cos(tilt)*distance,
-      elevation+Math.sin(tilt)*distance,z+Math.cos(pose.yaw)*Math.cos(tilt)*distance);
+      orbit.target.y+Math.sin(tilt)*distance,z+Math.cos(pose.yaw)*Math.cos(tilt)*distance);
     camera3d.lookAt(orbit.target);
   }else if(switched||correction!==previous){
     // Only carry the difference between the two DEMs; orbit and pan maintain
@@ -999,17 +1128,40 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     orbit.target.y+=delta;
     camera3d.lookAt(orbit.target);
   }
-  if(!move&&view.projection.aspect!==aspect){
+  if(!move&&(view.projection.aspect!==aspect||headwaters&&view.scale!==previousScale)){
     // Browser chrome and orientation change the scale used to interpret
     // orbit distance. Keep the live pan target and heading, so the next
     // rotation cannot feed a stale distance back into the saved zoom.
     camera3d.position.sub(orbit.target).setLength(view.scale/pose.zoom).add(orbit.target);
   }
   view.projectedDetail=detail;
+  view.locator=null;
+  if(options.locatorCamera){
+    const [u0,v0,initial]=options.locatorCamera,[u,v]=options.focus;
+    const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
+    const height=inArea(region,x,z)?modelSurfaceHeight(x,z):backgroundElevation(x,z);
+    view.locator={initial,aspect,scale:view.scale,x,z,y:(height*.001+.18)*exaggeration,
+      near:view.scale/(initial*2.5),far:view.scale/(initial*.8),remainder:1,
+      headwaters:headwaters?.shift,
+      offsetX:(u-u0)*(region.x1-region.x0),offsetZ:(v-v0)*(region.z1-region.z0)};
+  }
+  const locator=view.locator;
+  // Leave room for both touch events. The locator enforces its own stops.
+  orbit.minDistance=view.scale/view.maxZoom;
+  orbit.maxDistance=view.scale/(locator||options.extent?.24:options.model?1.00:.91);
+  orbit.zoomToCursor=!locator;
   // OrbitControls owns both the position and the focus point during a gesture.
   // Rendering may update the lens, but must not snap the focus to the terrain.
-  const fitted=fitTerrainViewport(camera3d,orbit,aspect);
+  // The reading sheet temporarily shortens the map. Its preview must not
+  // constrain or overwrite the camera that belongs to the full map.
+  const fitted=locator&&options.reading?null:fitTerrainViewport(camera3d,orbit,aspect,flight?null:locator,pose.zoom);
   const distance=fitted?.distance??camera3d.position.distanceTo(orbit.target);
+  if(locator&&!flight&&fitted){
+    const {x,z}=orbit.target;
+    pose.u=(x-region.x0)/(region.x1-region.x0);
+    pose.v=(z-region.z0)/(region.z1-region.z0);
+    pose.lift=orbit.target.y-(currentElevation(detail,x,z)*.001+correction)*exaggeration;
+  }
   if(fitted&&!flight){
     pose.angle=fitted.angle;
     pose.zoom=view.scale/distance;
@@ -1028,12 +1180,8 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     view.projection={aspect,crop:visibleHeight/height,model:options.model,clipBand};
   }
   camera3d.updateMatrixWorld();
-  orbit.minDistance=view.scale/view.maxZoom;
-  // Let the extent camera stay at the scale computed for the viewport. Otherwise
-  // OrbitControls zooms it back in automatically on its first post-flight frame.
-  orbit.maxDistance=view.scale/(options.extent?.24:options.model?1.00:.91);
   orbit.maxPolarAngle=(90-(options.model?47:distance>430?44:options.scenic?25:29))*Math.PI/180;
-  orbit.enableDamping=!motion.matches;
+  orbit.enableDamping=!locator&&!motion.matches;
   return distance;
 }
 function updateTerrainMix(view,key,target){
@@ -1068,7 +1216,8 @@ function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
   // The same limit applies on entry and on the first manual orbit after a resize.
-  const maxZoom=options.coreId?(lakeFraming[options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
+  const preferred=options.scenic?currentViewpoint()?.zoom:0;
+  const maxZoom=options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);
