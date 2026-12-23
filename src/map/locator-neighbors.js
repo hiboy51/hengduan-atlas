@@ -58,16 +58,12 @@ function locatorMarker(node,id,name,focus){
   return {node,label,dot};
 }
 
-function prepareLocatorNeighbors(id){
-  locatorNeighbors?.layer.remove();
-  locatorNeighbors=null;
-  const origin=nearbyPoints.get(id);
-  if(!origin) return;
+function locatorLayer(name){
   const layer=document.createElement('div');
   layer.className='locator-landmarks';
   layer.hidden=true;
   layer.setAttribute('role','group');
-  layer.setAttribute('aria-label','附近地标');
+  layer.setAttribute('aria-label',name);
   // A moving label may cross the pointer halfway through a wheel gesture.
   // Keep zoom on the canvas without disabling the landmark's click target.
   layer.addEventListener('wheel',event=>{
@@ -76,6 +72,13 @@ function prepareLocatorNeighbors(id){
     const wheel=new WheelEvent('wheel',{clientX,clientY,deltaY,deltaMode,ctrlKey,cancelable:true});
     if(!canvas.dispatchEvent(wheel)) event.preventDefault();
   },{passive:false});
+  return layer;
+}
+
+function prepareLocatorNeighbors(id){
+  const origin=nearbyPoints.get(id);
+  if(!origin) return;
+  const layer=locatorLayer('附近地标');
   const focusButton=document.createElement('button');
   focusButton.type='button';
   focusButton.className='locator-focus';

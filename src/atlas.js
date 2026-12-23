@@ -358,6 +358,7 @@ function terrainSourceText(area,real=false){
   function finishFlight(){
     if(!flight)return;
     if(flight.locatorReset) state.locatorLayout=null;
+    if(flight.groupSlots) restoreGroupSlots(flight.groupSlots);
     Object.assign(camera,flight.savedPose||flight.to);
     vertical=flight.toVertical;
     flight=null;
@@ -1792,7 +1793,12 @@ function renderReferencePreview(){
     // Entering the global view always uses its default frame. A history
     // return instead restores the camera saved by navigateAtlas.
     const resetting=global&&state.placeContext;
-    if(global&&!resetting) state.localPose=currentMapPose();
+    if(global&&!resetting){
+      state.localPose=currentMapPose();
+      if(selectedGroup()&&!selectedGroupMember()){
+        state.localPose.groupSlots=Array.from(groupMarkers,([id,node])=>[id,markerSlots.get(node)]);
+      }
+    }
     state.placeContext=global;
     if(!resetting) state.locatorLayout=null;
     if(state.place){
@@ -1807,6 +1813,10 @@ function renderReferencePreview(){
       else state.locatorLayout=null;
     }else if(state.localPose){
       flyToSavedPose(state.localPose.camera,state.localPose.vertical);
+      if(state.localPose.groupSlots){
+        if(flight) flight.groupSlots=state.localPose.groupSlots;
+        else restoreGroupSlots(state.localPose.groupSlots);
+      }
     }else if(state.place){
       setPlaceScope();
     }else{
@@ -2127,6 +2137,7 @@ function renderReferencePreview(){
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
       model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,
       locatorCamera:locatorNeighbors?placeRegionCamera(state.place):null,
+      locatorGroup:locatorNeighbors?.group||null,
       reading:compactSection.matches&&mapView.dataset.mobileView==='reading',
       warmSatellite:Boolean(flight?.to.zoom>=5&&local&&(group||place)),
       lines:false,scan:false,soft:false,moveCamera,exaggeration:vertical,bottomInset:chapterInset,
@@ -2242,7 +2253,7 @@ function renderReferencePreview(){
       }
     }
     let closeupPoint;
-    if(state.place||localPoint||groupLocationUV){
+    if(state.place||localPoint||groupLocationUV&&!locatorNeighbors?.group){
       const [u,v]=groupLocationUV||(localPoint?uv(...groupMemberPoint(localPoint)):places[state.place].slice(2,4));
       const [x,y]=projected(u,v);
       closeupAnchor.hidden=relationDisplayed||x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
@@ -2264,7 +2275,7 @@ function renderReferencePreview(){
     // checks during the gesture too, without doing repeated DOM measurements
     // on every tiny damping step. A crossed zoom band takes effect at once.
     // Reproject the independent hit targets together with their labels.
-    const showNeighbors=locatorNeighbors&&closeupPoint&&showLocator;
+    const showNeighbors=locatorNeighbors&&(closeupPoint||locatorNeighbors.group)&&showLocator;
     if(locatorNeighbors) locatorNeighbors.layer.hidden=!showNeighbors;
     if(cameraInMotion&&!showLocator&&labelLayoutReady&&(!model||!bandChanged&&now-lastLabelLayout<36)){
       moveMapLabels(projected);
@@ -2275,7 +2286,9 @@ function renderReferencePreview(){
     const regionalOverview=overviewScene()&&!state.extent&&!state.indexRiver;
     const occupied=mapLabelObstacles();
     let locatorLayout=[];
-    if(closeupPoint){
+    if(showNeighbors&&locatorNeighbors.group){
+      locatorLayout=positionLocatorGroups(projected,w,h,occupied);
+    }else if(closeupPoint){
       const [x,y]=closeupPoint;
       if(showNeighbors) locatorLayout=positionLocatorNeighbors(projected,closeupPoint,w,h,occupied);
       else occupied.push({left:x-8,right:x+8,top:y-8,bottom:y+8});
@@ -2377,13 +2390,20 @@ function renderReferencePreview(){
     locatorPlace=place;
     locatorScope=scene.dataset.placeScope=scale;
     const id=place&&locatorLandmarkId();
-    const neighborId=scale==='region'?id:null;
+    const whole=group&&!point?state.group:null;
+    const neighborId=scale==='region'?(whole?'group:'+whole:id):null;
     if(neighborId!==locatorNeighborId){
       locatorNeighborId=neighborId;
-      prepareLocatorNeighbors(neighborId);
+      locatorNeighbors?.layer.remove();
+      locatorNeighbors=null;
+      if(neighborId){
+        if(whole) prepareLocatorGroups(whole);
+        else prepareLocatorNeighbors(id);
+      }
     }
     locatorControls.hidden=!place;
-    locatorScales.hidden=!id;
+    locatorScales.hidden=!id&&!whole;
+    locatorScales.querySelector('[data-locator-scale=local]').textContent=whole?'群景':'近景';
     for(const button of locatorButtons){
       const key=button.dataset.locatorScale;
       button.setAttribute('aria-pressed',String(key===scale));
@@ -2523,6 +2543,7 @@ function renderReferencePreview(){
   /* @include src/explore.js */
   /* @include src/nearby.js */
   /* @include src/map/locator-neighbors.js */
+  /* @include src/map/locator-groups.js */
   initializeAtlasNavigation();
   nationalView.init();
   /* @include src/sheet.js */

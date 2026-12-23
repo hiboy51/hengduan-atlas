@@ -412,6 +412,16 @@ function renderGroupReading(){
   action.hidden=!member||state.groupDetail||(member.id==='lengga'&&state.groupDirection);
   action.textContent=groupDetailText(member);
 }
+// A detour through another group rebuilds the satellite marker buttons.
+// Seed their former placements on arrival, before testing collisions again.
+function restoreGroupSlots(slots){
+  for(const [id,slot] of slots){
+    const node=groupMarkers.get(id);
+    if(!node) continue;
+    if(slot) markerSlots.set(node,slot);
+    else markerSlots.delete(node);
+  }
+}
 function groupMarkerSlots(x,y,w,h,spread){
   if(!spread) return [
     [x-w/2,y-h-7],[x-w/2,y+6],[x-w-8,y-h/2],[x+8,y-h/2],

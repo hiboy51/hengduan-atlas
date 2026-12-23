@@ -914,29 +914,40 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   if(detail!==region) display(detail,core?clipBounds(core,.018):noClip);
   if(core) display(core,noClip);
 }
-// Scale the horizontal displacement from the pin, including any manual pan.
-// Relative steps compose, so a single wheel jump and many small steps land
-// at the same point. Keep the original centre on the wide side of the stop.
-function locatorOffset(zoom,initial){
+// Scale a manual pan separately from the default framing. The headwaters
+// reach the centre at the near stop, so their offset cannot be a divisor.
+function locatorOffset(zoom,{initial,offsetX,offsetZ,headwaters}){
   const ratio=clamp(zoom/initial,1,2.5);
-  return (.52+.48/ratio)/ratio;
+  const pan=(.52+.48/ratio)/ratio;
+  if(headwaters==null) return {x:offsetX*pan,z:offsetZ*pan,pan};
+  const t=(ratio-1)/1.5;
+  // Move east on screen before the southernmost points reach the inset.
+  const shift=headwaters*2.5*(1-(1-t)**3);
+  return {x:(offsetX*(1-t)+shift)/ratio,z:offsetZ*(1-t)/ratio,pan};
 }
 function locatorTarget(locator,target,previousZoom,distance,sinYaw,cosYaw,sin,cos){
-  const {x,y,z,initial,aspect,offsetX,offsetZ,scale}=locator;
-  const offset=locatorOffset(scale/distance,initial);
-  const step=previousZoom?offset/locatorOffset(previousZoom,initial):1;
-  const dx=(x-target.x)*step,dz=(z-target.z)*step,dy=y-target.y;
+  const {x,y,z,aspect,scale}=locator;
+  const zoom=scale/distance,offset=locatorOffset(zoom,locator);
+  const dy=y-target.y;
+  let dx=x-target.x,dz=z-target.z;
+  if(previousZoom&&Math.abs(zoom-previousZoom)>1e-10){
+    // Relative steps compose. Rendering or restoring the same zoom leaves
+    // the saved target alone, including a pan at either end of the range.
+    const previous=locatorOffset(previousZoom,locator),step=offset.pan/previous.pan;
+    dx=offset.x+(dx-previous.x)*step;
+    dz=offset.z+(dz-previous.z)*step;
+  }
   // Invert the perspective projection at the pin's actual surface height.
   // Bound its screen position after a turn, allowing the original off-centre
   // framing of peripheral landmarks until the zoom has brought them inward.
   const half=Math.tan(terrainFov/2);
   const edge=t=>(t*(distance-sin*dy)+cos*dy)/(sin+t*cos);
   const margin=half*.5;
-  const home=clamp(offsetZ*offset,edge(-.78*half),edge(.78*half));
+  const home=clamp(offset.z,edge(-.78*half),edge(.78*half));
   const along=clamp(dx*sinYaw+dz*cosYaw,Math.min(edge(-margin),home),Math.max(edge(margin),home));
   const depth=distance-sin*dy-cos*along;
   const width=margin*Math.min(aspect,1.25)*depth;
-  const right=clamp(dx*cosYaw-dz*sinYaw,Math.min(-width,offsetX*offset),Math.max(width,offsetX*offset));
+  const right=clamp(dx*cosYaw-dz*sinYaw,Math.min(-width,offset.x),Math.max(width,offset.x));
   const shiftX=along*sinYaw+right*cosYaw,shiftZ=along*cosYaw-right*sinYaw;
   // Stop at the atlas coverage along the same line toward the landmark.
   // Clamping the two axes separately can move the pin back out on a turn.
@@ -1013,6 +1024,24 @@ function fitTerrainViewport(camera3d,orbit,aspect,locator,previousZoom){
   return {angle:angle*180/Math.PI,distance};
 }
 const terrainCameraScale=(w,h,modelScale)=>(1240+140*modelScale)*Math.max(1,h/w*1.025);
+function headwatersFrame(width,height,scale,initial){
+  if(compactSection.matches) return {scale,shift:0};
+  // At the near stop Zaduo and Madoi define the west and east edges.
+  // Fit them beside the inset, or above it on a tall, narrow map.
+  const points=landmarkGroups.sanjiangyuan.members.map(member=>world(...groupMemberPoint(member)));
+  const span=axis=>Math.max(...points.map(p=>p[axis]))-Math.min(...points.map(p=>p[axis]));
+  const spanX=span(0);
+  const limit=initial*2.5,focal=height/(2*Math.tan(terrainFov/2));
+  const left=locatorControls.offsetLeft+locatorControls.offsetWidth+28;
+  const right=width-22,top=locatorControls.offsetTop-28;
+  const across=spanX*focal/Math.max(1,right-left);
+  const above=span(1)*focal/Math.max(1,2*top-height);
+  const distance=Math.max(scale/limit,Math.min(across,above));
+  if(above<across) return {scale:distance*limit,shift:0};
+  const west=spanX/2+(left-width/2)*distance/focal;
+  const east=(right-width/2)*distance/focal-spanX/2;
+  return {scale:distance*limit,shift:clamp(.045*(region.x1-region.x0),west,east)};
+}
 // Project each endpoint into a padded, centered rectangle at the requested tilt and heading.
 function fitMapPoints(points,center,yaw,pitch,preferredZoom,{model=false,area='regional',vertical=1.1,padX=45,padY=68}={}){
   const w=canvas.clientWidth||390,h=canvas.clientHeight||480;
@@ -1053,7 +1082,11 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
   const camera3d=view.camera,orbit=view.orbit;
   const visibleHeight=Math.max(1,height-options.bottomInset);
   const aspect=width/visibleHeight;
-  view.scale=terrainCameraScale(width,visibleHeight,options.modelScale);
+  const scale=terrainCameraScale(width,visibleHeight,options.modelScale);
+  const headwaters=options.locatorGroup==='sanjiangyuan'
+    ?headwatersFrame(width,visibleHeight,scale,options.locatorCamera[2]):null;
+  const previousScale=view.scale;
+  view.scale=headwaters?.scale??scale;
   const move=options.moveCamera||!view.projection;
   const x=move?region.x0+(region.x1-region.x0)*pose.u:orbit.target.x;
   const z=move?region.z0+(region.z1-region.z0)*pose.v:orbit.target.z;
@@ -1095,7 +1128,7 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     orbit.target.y+=delta;
     camera3d.lookAt(orbit.target);
   }
-  if(!move&&view.projection.aspect!==aspect){
+  if(!move&&(view.projection.aspect!==aspect||headwaters&&view.scale!==previousScale)){
     // Browser chrome and orientation change the scale used to interpret
     // orbit distance. Keep the live pan target and heading, so the next
     // rotation cannot feed a stale distance back into the saved zoom.
@@ -1109,6 +1142,7 @@ function updateCameraProjection(view,pose,width,height,detail,options,exaggerati
     const height=inArea(region,x,z)?modelSurfaceHeight(x,z):backgroundElevation(x,z);
     view.locator={initial,aspect,scale:view.scale,x,z,y:(height*.001+.18)*exaggeration,
       near:view.scale/(initial*2.5),far:view.scale/(initial*.8),remainder:1,
+      headwaters:headwaters?.shift,
       offsetX:(u-u0)*(region.x1-region.x0),offsetZ:(v-v0)*(region.z1-region.z0)};
   }
   const locator=view.locator;

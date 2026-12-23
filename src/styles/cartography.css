@@ -236,3 +236,38 @@
   #hengduan-atlas #ha-scene .range-labels button.range-marker:has(wbr){font-size:11px;letter-spacing:0}
   #hengduan-atlas #ha-scene .range-labels :is(button.range-marker,button.overview-river)::before{left:4px}
 }
+
+/* Regional group titles and the real member positions beneath them. */
+#hengduan-atlas .locator-groups{
+  --locator-name-fill:#fefbef;--locator-name-ink:#133c34;--locator-name-rule:#416458b3;
+  --locator-point:#9c4a2a;--group-peaks:#32695b;--member-fill:#b33423;--member-rim:#fffaeb;--member-ring:#3c221d99;
+  --locator-focus-fill:#ab3323;--locator-focus-ink:#fffcf0;--group-rim:#fff2ce;
+}
+#hengduan-atlas[data-theme=dark] .locator-groups{
+  --locator-name-fill:#112f42;--locator-name-ink:#eff7f7;--locator-name-rule:#94b7c4d9;
+  --locator-point:#ffd589;--group-peaks:#acd7d8;--member-fill:#ffb841;--member-rim:#f8dd9b;--member-ring:#0a2430cc;
+  --locator-focus-fill:#ffd587;--locator-focus-ink:#352412;--group-rim:#ffebb6;
+}
+#hengduan-atlas .locator-groups .locator-focus .locator-name{
+  padding:6px 11px;border-color:var(--group-rim);font-weight:700;letter-spacing:0;
+}
+#hengduan-atlas .locator-groups a .locator-name{
+  padding:4px 14px 4px 24px;font:600 .875rem/1.35 system-ui,sans-serif;
+  box-shadow:0 1px 3px #071d263d;
+}
+#hengduan-atlas .locator-groups .locator-name svg{
+  position:absolute;top:calc(50% - 7px);left:5px;width:15px;height:14px;
+  fill:none;stroke:var(--group-peaks);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;
+}
+#hengduan-atlas [data-locator-member]{
+  position:absolute;top:0;left:0;translate:-50% -50%;pointer-events:none;
+  width:8.5px;height:8.5px;border-radius:50%;background:var(--member-fill);
+  box-shadow:inset 0 0 0 1.6px var(--member-rim),0 0 0 1px var(--member-ring);
+}
+#hengduan-atlas .wide-group [data-locator-member]{width:10px;height:10px}
+@media(max-width:760px),(pointer:coarse) and (max-height:530px){
+  #hengduan-atlas .locator-groups .locator-focus .locator-name{font-size:1rem}
+  #hengduan-atlas .locator-groups a .locator-name{font-size:.8125rem}
+  #hengduan-atlas [data-locator-member]{width:7.5px;height:7.5px}
+  #hengduan-atlas .wide-group [data-locator-member]{width:9px;height:9px}
+}
