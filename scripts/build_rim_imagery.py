@@ -1,102 +1,199 @@
-"""Build the outer viewing layer from the 2016 EOxCloudless WMS (CC BY 4.0).
+"""Rebuild the checked-in satellite surrounds from same-pass Sentinel-2 overviews.
 
-Use --fetch once, then --check offline with the cached JPEGs and Pillow.
-No requests are made during an atlas build or from the reader's browser.
+Use --fetch to obtain just the required COG windows, then --check offline.
+The checked-in review is also the list of approved source IDs. For a refresh,
+--plan accepts a JSON object mapping close-up IDs to ordered lists of reviewed
+scene IDs. Start with the scene of the foreground, then its same-pass neighbours.
+Areas omitted from the plan retain their measured outer terrain.
 """
+import argparse
 from base64 import b64encode
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from io import BytesIO
-from pathlib import Path
-from time import sleep
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
-import argparse
 import json
 import math
+from pathlib import Path
+
+import numpy as np
 from PIL import Image
+import rasterio
+from rasterio.enums import Resampling
+from rasterio.transform import Affine, from_bounds
+from rasterio.warp import reproject, transform_bounds
+from rasterio.windows import Window, from_bounds as window_from_bounds
 
-from build_landmark_elevations import literal, PROJECT
+from build import EXTRA_SPATIAL_LAYERS, PROJECT
+from build_landmark_elevations import literal
+from material_dates import image_period, today_in_china
+from sentinel_scene import COLORS, SENTINEL_ITEMS, _path, _save, meta
 
-CACHE = PROJECT / "dist/eo-rims"
 OUTPUT = PROJECT / "data/imagery/satellite-rims.js"
-REVIEW = PROJECT / "data/imagery/satellite-rims.json"
-WMS = "https://tiles.maps.eox.at/wms"
-LAYER = "s2cloudless"
-# Visible cutlines or cloud banks in the mosaic at these locations. Retain the base
-# image and the measured outer relief in preference to another straight edge.
-CUTLINES = {"close-zoige-group", "close-yingxiu", "close-banda-town", "close-liuku",
-            "close-xingyicuo", "close-sangdui-wetland", "close-maoya-grassland"}
+REVIEW = OUTPUT.with_suffix(".json")
+CACHE = PROJECT / "dist/satellite-audit"
+LAYERS = ("satellite.js", "expanded-satellite.js", "gongga-group-satellite.js",
+          "travel-group-satellite.js", "genie-south.js", *EXTRA_SPATIAL_LAYERS)
 
 
-def patch(item, fetch):
-    name, rim = item
-    bounds = rim["bounds"]
+def get_metadata(scene, cache, fetch):
+    if not fetch and not _path(cache, "scene", scene).is_file():
+        raise ValueError(f"Missing metadata for {scene}. Run with --fetch first.")
+    item = meta(scene, cache)
+    if item["id"] != scene or item["collection"] != "sentinel-2-l2a":
+        raise ValueError(f"Unexpected STAC metadata for {scene}")
+    return item
+
+
+def get_window(item, band, bounds, cache, fetch):
+    """Read a union of the required windows once per source scene and band."""
+    path = cache / f"{item['id']}-{band}.npz"
+    if path.exists():
+        return path
+    if not fetch:
+        raise FileNotFoundError(path)
+    url = item["assets"][band]["href"]
+    if not url.startswith("https://sentinel-cogs.s3.us-west-2.amazonaws.com/"):
+        raise ValueError(f"Unexpected host for {item['id']}")
+    # Both the 20 m classification and 10 m visible bands have ~80 m overviews.
+    level = 1 if band == "scl" else 2
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", CPL_VSIL_CURL_ALLOWED_EXTENSIONS=".tif",
+                      GDAL_HTTP_TIMEOUT="40", GDAL_HTTP_MAX_RETRY="2", GDAL_HTTP_RETRY_DELAY="1",
+                      GDAL_HTTP_MULTIRANGE="SERIAL"):
+        with rasterio.open(url, overview_level=level) as src:
+            if not (all(79 <= r <= 81 for r in src.res) and src.nodata == 0 and src.crs.is_projected):
+                raise ValueError(f"Unexpected overview spacing or no-data for {url}")
+            xs, ys, xe, ye = zip(*(transform_bounds("EPSG:4326", src.crs, *b) for b in bounds))
+            win = window_from_bounds(min(xs), min(ys), max(xe), max(ye), transform=src.transform)
+            left, top = max(0, math.floor(win.col_off)-4), max(0, math.floor(win.row_off)-4)
+            right = min(src.width, math.ceil(win.col_off + win.width)+4)
+            bottom = min(src.height, math.ceil(win.row_off + win.height)+4)
+            window = Window(left, top, right-left, bottom-top)
+            buf = BytesIO()
+            np.savez_compressed(buf, data=src.read(window=window),
+                                transform=np.asarray(src.window_transform(window))[:6], crs=str(src.crs))
+    _save(path, buf.getvalue())
+    return path
+
+
+def project(path, target, shape, classification=False):
+    with np.load(path, allow_pickle=False) as src:
+        bands = src["data"]
+        output = np.zeros((bands.shape[0], *shape), dtype=bands.dtype)
+        reproject(bands, output, src_transform=Affine(*src["transform"]), src_crs=str(src["crs"]),
+                  src_nodata=0, dst_transform=target, dst_crs="EPSG:4326", dst_nodata=0,
+                  resampling=Resampling.nearest if classification else Resampling.bilinear)
+    return output
+
+
+def compose(name, scenes, bounds, parent, items, windows):
     west, south, east, north = bounds
-    # Raster pixel centres span the requested geographic extent. Limit a large
-    # valley's transfer, keeping the foreground on its native source throughout.
-    dx = (east-west)*111320*math.cos(math.radians((south+north)/2))
-    dy = (north-south)*111320
-    step = max(88, dx/850, dy/850)
+    dx = (east-west) * 111320 * math.cos(math.radians((south+north)/2))
+    dy = (north-south) * 111320
+    step = max(88, math.ceil(dx/850), math.ceil(dy/850))
     w, h = round(dx/step), round(dy/step)
-    params = {"service": "WMS", "request": "GetMap", "version": "1.1.1", "layers": LAYER,
-              "styles": "", "format": "image/jpeg", "srs": "EPSG:4326",
-              "bbox": ",".join(map(str,bounds)), "width": w, "height": h}
-    url = WMS + "?" + urlencode(params)
-    filename = CACHE / f"{name}-{sha256(url.encode()).hexdigest()[:12]}.jpg"
-    for attempt in range(4):
-        try:
-            if filename.exists():
-                blob = filename.read_bytes()
-            elif fetch:
-                req = Request(url, headers={"User-Agent": "HengduanAtlas/1.0 (educational atlas)"})
-                with urlopen(req, timeout=35) as response:
-                    blob = response.read()
-            else:
-                raise FileNotFoundError(filename)
-            with Image.open(BytesIO(blob)) as src:
-                if src.format != "JPEG" or src.size != (w,h):
-                    raise ValueError(f"Invalid WMS size or format for {name}")
-                rgb = src.convert("RGB")
-            if not filename.exists():
-                filename.write_bytes(blob)
-            break
-        except OSError:
-            if attempt == 3 or not fetch:
-                raise
-            sleep(2**attempt)
-    pixels = rgb.convert("L")
-    histogram = pixels.histogram()
-    if (name in CUTLINES or pixels.getextrema()[1] - pixels.getextrema()[0] < 32
-            or histogram[0]+histogram[-1] > w*h*.2 or sum(histogram[240:]) > w*h*.30):
-        print("Omitting composite", name, flush=True)
-        return name, None, None
-    encoded = BytesIO()
-    rgb.save(encoded, format="WEBP", quality=78, method=6)
-    webp = encoded.getvalue()
-    record = dict(bounds=bounds, w=w, h=h, original=sha256(blob).hexdigest(), sha256=sha256(webp).hexdigest())
-    print(name, w, h, len(webp), flush=True)
-    return name, record, "data:image/webp;base64,"+b64encode(webp).decode()
+    transform = from_bounds(*bounds, w, h)
+    rgb = np.zeros((h, w, 3), dtype="uint8")
+    scl = np.zeros((h, w), dtype="uint8")
+    sources = []
+    method = parent.get("rendering", "tci")
+    datatake = items[scenes[0]]["properties"]["s2:datatake_id"]
+    for scene in scenes:
+        item = items[scene]
+        props = item["properties"]
+        if not datatake or props["s2:datatake_id"] != datatake or props["datetime"][:10] != parent["acquired"]:
+            raise ValueError(f"{name}: dates or passes differ")
+        mask = project(windows[scene, "scl"], transform, scl.shape, True)[0]
+        use = (mask > 1) & (scl == 0)
+        if not use.any():
+            raise ValueError(f"{name}: unnecessary part {scene}")
+        if method == "tci":
+            pixels = np.moveaxis(project(windows[scene, "visual"], transform, scl.shape), 0, -1)
+            use &= pixels.any(axis=-1)
+        else:
+            applied = props["earthsearch:boa_offset_applied"]
+            if not isinstance(applied, bool):
+                raise ValueError(f"Unknown radiometric offset: {scene}")
+            channels = []
+            available = np.zeros_like(use)
+            for band in COLORS:
+                desc = item["assets"][band]["raster:bands"][0]
+                raw = project(windows[scene, band], transform, scl.shape)[0]
+                # Valid shadow can become black after radiometric correction.
+                available |= raw > 0
+                reflectance = raw * desc["scale"] + (0 if applied else desc.get("offset", 0))
+                scaled = np.interp(reflectance, [0, .02, .05, .12, .3, .6, 1, 1.5],
+                                   [0, .10, .22, .40, .63, .83, .96, 1])
+                channels.append(np.rint(255 * scaled).astype("uint8"))
+            pixels = np.stack(channels, axis=-1)
+            use &= available
+        rgb[use] = pixels[use]
+        scl[use] = mask[use]
+        sources.append(f"{SENTINEL_ITEMS}/{scene}")
+    if not scl.all() or sources[0] != parent["source"]:
+        raise ValueError(f"{name}: missing pixels or different foreground scene")
+    cloud = round(float(np.isin(scl, [3, 8, 9, 10]).mean()*100), 5)
+    # The reviewed Genyen image has small clouds on the outside of the valley.
+    limit = 4.25 if name == "close-genie-south" and scenes[0] == "S2A_47RNP_20250612_0_L2A" else 1
+    if cloud > limit:
+        raise ValueError(f"{name}: review cloud and shadow coverage ({cloud}%)")
+    buf = BytesIO()
+    Image.fromarray(rgb).save(buf, format="WEBP", quality=78, method=6)
+    raw = buf.getvalue()
+    record = dict(bounds=bounds, w=w, h=h, step=step, source=sources[0], sources=sources,
+                  acquired=parent["acquired"], datatake=datatake, rendering=method, nodata=0,
+                  sha256=sha256(raw).hexdigest(), cloudAndShadowPct=cloud)
+    image_period(record, name, today_in_china())
+    return record, "data:image/webp;base64," + b64encode(raw).decode()
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fetch", action="store_true")
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--sample", action="store_true", help="Only cache and inspect Genyen")
-    args = parser.parse_args()
-    rims = literal("data/terrain/satellite-rims.js")
-    if args.fetch:
-        CACHE.mkdir(parents=True, exist_ok=True)
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--fetch", action="store_true")
+    cli.add_argument("--check", action="store_true")
+    cli.add_argument("--sample", action="store_true", help="Only cache and inspect Genyen")
+    cli.add_argument("--plan", type=Path)
+    cli.add_argument("--cache", type=Path, default=CACHE)
+    args = cli.parse_args()
+    if args.plan:
+        plan = json.loads(args.plan.read_text())
+    else:
+        plan = {k: [s.rsplit("/", 1)[1] for s in r["sources"]]
+                for k, r in json.loads(REVIEW.read_text())["tiles"].items()}
     if args.sample:
-        patch(("close-genie-south", rims["close-genie-south"]), args.fetch)
+        plan = {"close-genie-south": plan["close-genie-south"]}
+    rims = literal("data/terrain/satellite-rims.js")
+    parents = {}
+    for file in LAYERS:
+        parents.update(literal("data/imagery/" + file))
+    needed = defaultdict(list)
+    for key, scenes in sorted(plan.items()):
+        image_period(parents[key], key, today_in_china())
+        if not scenes or len(set(scenes)) != len(scenes) or parents[key]["source"] != f"{SENTINEL_ITEMS}/{scenes[0]}":
+            raise ValueError(f"{key}: expected a unique, foreground-first list of scene IDs")
+        bands = COLORS if parents[key].get("rendering") == "reflectance" else ("visual",)
+        for scene in scenes:
+            for band in ("scl", *bands):
+                needed[scene, band].append(rims[key]["bounds"])
+
+    with ThreadPoolExecutor(5) as pool:
+        ids = sorted({s for s, _ in needed})
+        items = dict(zip(ids, pool.map(lambda s: get_metadata(s, args.cache / "cache", args.fetch), ids)))
+
+        def load(pair):
+            scene, band = pair
+            return get_window(items[scene], band, needed[pair], args.cache / "cogs", args.fetch)
+
+        windows = dict(zip(needed, pool.map(load, needed)))
+    tiles, images = {}, {}
+    for key, scenes in sorted(plan.items()):
+        tiles[key], images[key] = compose(key, scenes, rims[key]["bounds"], parents[key], items, windows)
+    print(len(tiles), "satellite surrounds from", len(items), "same-pass source scenes")
+    if args.sample:
+        print(json.dumps(tiles["close-genie-south"], indent=2))
         return
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        data = list(pool.map(lambda item: patch(item, args.fetch), sorted(rims.items())))
-    summary = dict(wms=WMS, layer=LAYER, year=2016, license="https://cloudless.eox.at/license-non-commercial",
-                   tiles={name: info for name, info, _ in data if info})
-    images = [json.dumps(k)+":"+json.dumps(v) for k, _, v in data if v]
-    source = "const rimImagery={\n"+",\n".join(images)+"\n};\n"
+    summary = dict(layer="sentinel-2-l2a", overviewStep=80, tiles=tiles)
+    source = "const rimImagery={\n" + ",\n".join(json.dumps(k)+":"+json.dumps(v) for k, v in images.items()) + "\n};\n"
     for path, text in [(OUTPUT, source), (REVIEW, json.dumps(summary, indent=2)+"\n")]:
         if args.check:
             if path.read_text() != text:

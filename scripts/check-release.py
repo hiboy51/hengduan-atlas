@@ -34,7 +34,8 @@ def release(root):
             raise ValueError(f'Hash mismatch in local build: {name}')
     sample = ['index.html', runtime, *sorted(n for n in assets if n.endswith('.bin'))]
     for key, extension in [('atlas-shade', 'webp'), ('core-yala', 'json'),
-                           ('close-jiuzhai', 'json'), ('photo-five-flower-lake', 'webp')]:
+                           ('close-jiuzhai', 'json'), ('photo-five-flower-lake', 'webp'),
+                           ('scene-yangtze-first-bend', 'webp')]:
         sample.append(referenced_asset(assets, key, extension))
     sample.extend(sorted(n for n in assets if n.startswith('tiles/favicon-')))
     return digests, sample

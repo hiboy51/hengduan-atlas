@@ -398,7 +398,7 @@ function renderGroupReading(){
     host.append(section);
   }
   const imagerySources=(satelliteData[group.area]?.sources||[]).map((href,index)=>['Sentinel-2 影像图幅 '+(index+1),href]);
-  const memberSource=member?.source?[[member.label+'资料',member.source]]:[];
+  const memberSource=member?.source?[[member.label+(member.source.includes('earth-search.aws.element84.com')?'所在图幅':'资料'),member.source]]:[];
   if(member?.positionSource) memberSource.push([member.positionLabel||'参考位置',member.positionSource]);
   const heightSources=elevations.map(([item,{source,url,method}])=>[method==='grid'?source:item.label+'海拔 · '+source,url]);
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];

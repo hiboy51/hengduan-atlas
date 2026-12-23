@@ -17,6 +17,7 @@ import numpy as np
 from PIL import Image
 
 from build import EXTRA_SPATIAL_LAYERS
+from material_dates import require_recent
 from build_landmark_elevations import waypoint_positions, group_only_positions, literal
 
 LAYERS = (
@@ -73,8 +74,10 @@ def review(row):
         signals.append("暗部")
     if row["gradient"] < 12:
         signals.append("细节对比")
-    if row["year"] == "eox-2016":
-        signals.append("早期合成")
+    try:
+        require_recent(row["year"], "satellite")
+    except ValueError:
+        signals.append("日期待核")
     return "、".join(signals)
 
 

@@ -341,7 +341,7 @@ async function checkExpandedGongga(page) {
   await tapReadingIfNeeded(page,page.locator('.summit-elevation'));
   assert.equal(await page.locator('#ha-title').textContent(),'中山峰');
   assert.equal(await page.locator('.summit-elevation strong').textContent(),'6886 米');
-  assert.match(await page.locator('.summit-elevation a').getAttribute('href'),/americanalpineclub/);
+  assert.equal(await page.locator('.summit-elevation a').getAttribute('href'),'https://www.zsbtv.com.cn/a/e/xw_content_232151.shtml');
   assert.equal(await page.locator('#ha-action').isVisible(),false);
   await showMap(page);
   await page.waitForFunction(()=>new URLSearchParams(location.hash.slice(1)).get('detail')==='1',null,{timeout});
@@ -438,7 +438,7 @@ async function checkZesangla(page) {
   assert.match(await elevation.locator('strong').textContent(),/约 4190 米/);
   const sources=page.locator('.group-references');
   await sources.locator('summary').click({timeout});
-  assert.match(await sources.getByRole('link',{name:'观景区参考点',exact:true}).getAttribute('href'),/trip\.com/);
+  assert.match(await sources.getByRole('link',{name:'观景区参考点',exact:true}).getAttribute('href'),/earth-search\.aws\.element84\.com/);
   await page.goBack({waitUntil:'commit',timeout});
   await page.waitForURL('**#view=places&category=viewpoint',{timeout});
   await result.waitFor({timeout});
@@ -486,7 +486,7 @@ async function checkJiuzhai(page){
   await expectRoute(page,'jiuzhai','jiuzhai-five-color');
   const elevation=page.locator('.summit-elevation');
   await tapReadingIfNeeded(page,elevation);
-  assert.match(await elevation.textContent(),/池区海拔约 3010 米/);
+  assert.match(await elevation.textContent(),/湖泊图钉处海拔约 3020 米/);
   await showMap(page);
   await page.waitForURL('**#group=jiuzhai&member=jiuzhai-five-color&detail=1',{timeout});
   await page.waitForFunction(()=>document.querySelector('#ha-scene > canvas').dataset.core==='core-jiuzhai-five-color',null,{timeout});

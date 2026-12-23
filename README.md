@@ -1,6 +1,6 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口、观景台与聚居地在卫星近景中探索。当前收录 133 处地标，分布在 63 个近景地形区。专题专栏收录 8 个主题、20 篇文章。
+可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口、观景台与聚居地在卫星近景中探索。当前收录 158 处地标，分布在 75 个近景地形区。专题专栏收录 8 个主题、24 篇文章。
 
 ## 运行
 
@@ -35,7 +35,7 @@ python3 scripts/check.py
 
 ## 0.25 本地评测
 
-[返回与慢网测量](docs/return-025.md) · [实拍来源](docs/photos-025.md) · [叠溪地理关系](docs/diexi-025.md) · [首页地图美术专项](docs/relief-art-025.md)
+[返回与慢网测量](docs/return-025.md) · [实拍来源](data/imagery/landmark-photos.json) · [叠溪地理关系](docs/diexi-025.md) · [首页地图美术专项](docs/relief-art-025.md)
 
 保留 0.25.0-rc1 离线页时，可用 `python3 design/v025/build.py` 复原当时的独立[山影试印](dist/relief-025/index.html)。总览、地势和三江并流均可切换设色，离线可用。正式图集不加载试印数据。已生成的离线页可用 `node scripts/smoke-chapter-touch.cjs` 检查手机大字号、视口变化和连续触摸。
 
@@ -85,8 +85,10 @@ python3 scripts/check.py
 
 ## 数据来源
 
+读者看到的文字出处、实拍和外链照片、卫星影像以及探索选点依据采用[滚动五年规则](docs/landmark-update.md#资料时限)。`python3 scripts/material_dates.py` 核对台账并列出 30 天内到期项。首次导入须核原文与原图，日常构建无需联网。
+
 - 地形使用 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。近景网格约 48–106 米，区域模型标注展示倍率，详细剖面提供等比视图。
-- 近景采用 [Sentinel-2 L2A](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html) 影像，部分外围仍采用 [EOxCloudless](https://s2maps.eu/) 合成影像，区域影像使用 [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/)。页面的「地图数据与署名」展示各图层的详细来源。
+- 近景和过渡影像采用 [Sentinel-2 L2A](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html)，区域和外围底图使用 [NASA GIBS · Terra / MODIS](https://worldview.earthdata.nasa.gov/)。各层来源和日期见「地图数据与署名」。
 - 河网和地物使用 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/) 与 [OpenStreetMap](https://www.openstreetmap.org/copyright)。山脉高亮表示代表岭带。
 - 实拍来源和许可随图片显示。Three.js 的 MIT 许可保留在 `vendor/three-runtime.js` 的文件头。
 
@@ -105,7 +107,7 @@ python3 scripts/build_landmark_elevations.py
 
 - 新都桥用真实卫星中景串起六处村镇与观景高地，甲根坝、瓦泽村、居里寺垭口观景平台另有局部高清影像。其余三个地点复用现有近景。
 - 若尔盖中景使用同日 Sentinel-2 图幅，六处地标可下探至 10 米影像。
-- 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。源区总图为 2004 年 7 月 NASA Blue Marble 合成影像，约 464 米像元、900 米地形网格。[七处中景](docs/sanjiang-imagery.md)采用与各自近景同次过境的 Sentinel-2，约 30 米影像、90 米网格。单点核心使用约 10 米影像、30 米网格。
+- 三江源专题只显示东部源区，按黄河、长江、澜沧江水系分组，不画臆测路线，也不把河段代表点标成江源。源区总图为 2025 年 11 月 NASA Terra / MODIS 合成影像，约 464 米像元、900 米地形网格。[七处中景](docs/sanjiang-imagery.md)采用与各自近景同次过境的 Sentinel-2，约 30 米影像、90 米网格。单点核心使用约 10 米影像、30 米网格。
 - 党岭村和色达喇荣五明佛学院各有 Sentinel-2 10 米核心影像。党岭不是葫芦海，喇荣沟点位不等于色达县城。
 - 对应图层的生成脚本位于 `scripts/build_xindu_group.py`、`scripts/build_zoige_group_tiles.py`、`scripts/build_sanjiangyuan_group.py` 和 `scripts/build_dangling_seda_tiles.py`。更新图层或坐标后，运行 `python3 scripts/build_landmark_elevations.py` 重新采样。
 
@@ -135,7 +137,7 @@ python3 scripts/build_landmark_elevations.py
 
 ## 高清核心区
 
-图集收录 158 处目录地标，另有 44 处地点只在群景中出现。部分相邻地点共用图幅，全图集共有 195 幅卫星核心图。接近目标时，约 10 米的 Sentinel-2 可见光影像和约 30 米的高程网格逐渐接入。外围延续中景，缩放时可能遇到不同的拍摄日期。数据署名区给出拍摄日和来源。
+目录地标和群景内的地点共用 195 幅卫星核心图。接近目标时，约 10 米的 Sentinel-2 可见光影像和约 30 米的高程网格逐渐接入。外围延续中景，缩放时可能遇到不同的拍摄日期。数据署名区给出拍摄日和来源。
 
 [0.21 逐图复核](docs/imagery-review-021.md)记录海螺沟参照、雪坡高光、山谷暗部和云影。第二批道孚、炉霍、马尔康的[选点与来源](docs/west-sichuan-hubs.md)单列。[地标更新办法](docs/landmark-update.md)列出选片、实拍许可、路线和桌面手机验收步骤。普通构建直接使用仓库中的素材，无需联网。影像筛选与重制另需 Pillow、NumPy 和 Rasterio。
 

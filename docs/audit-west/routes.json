@@ -5,7 +5,7 @@
       "large",
       "small"
     ],
-    "basis": "大环首站、小环翻折多山后的康定。老城图钉落在两河交汇的街区。",
+    "basis": "大环从成都到康定，小环翻过折多山垭口后到康定。老城街区沿两条河展开。",
     "source": "https://cbgc.scol.com.cn/news/7970655"
   },
   {
@@ -46,7 +46,7 @@
     "categories": [
       "large"
     ],
-    "basis": "大环理塘站的勒通古镇。只标老街区，县城全貌另作核对。",
+    "basis": "大环理塘站的勒通古镇。老街区在长青春科尔寺西南。",
     "source": "https://cbgc.scol.com.cn/news/7970655"
   },
   {
@@ -70,7 +70,7 @@
     "categories": [
       "large"
     ],
-    "basis": "大环新龙段的备选停留地。取雅砻江北岸的甘孜县城。",
+    "basis": "大环第四晚可留在新龙，也可到甘孜县城。甘孜县城的街区沿雅砻江北岸展开。",
     "source": "https://cbgc.scol.com.cn/news/7970655"
   },
   {
@@ -78,7 +78,7 @@
     "categories": [
       "large"
     ],
-    "basis": "大环从色达到墨石公园一段。图钉给出道孚县城，民居博物馆仍缺单点。",
+    "basis": "大环从色达到墨石公园途经道孚。行程提到民居博物馆，图钉只标县城。",
     "source": "https://cbgc.scol.com.cn/news/7970655"
   },
   {
@@ -96,7 +96,7 @@
       "large",
       "small"
     ],
-    "basis": "大小环线均点名甲居，图钉在大金川一侧谷坡，与丹巴县城分列。",
+    "basis": "大环和小环都经过甲居藏寨。寨子在大金川一侧的谷坡上。",
     "source": "https://cbgc.scol.com.cn/news/7970655"
   },
   {
@@ -114,7 +114,7 @@
       "large",
       "small"
     ],
-    "basis": "大小环线都点名四姑娘山双桥沟。取沟谷，幺妹峰和沟内各湖另归景物。",
+    "basis": "大环与小环都经过四姑娘山的双桥沟。沟底宽平，两侧是陡峭的山壁。",
     "source": "https://cbgc.scol.com.cn/news/7501457"
   },
   {
@@ -122,7 +122,7 @@
     "categories": [
       "small"
     ],
-    "basis": "小环进山段途经映秀。项目键名虽为 wenchuan，落点是映秀镇。",
+    "basis": "小环从成都经映秀进山。图钉在汶川县的映秀镇。",
     "source": "https://cbgc.scol.com.cn/news/7501457"
   },
   {
@@ -154,7 +154,7 @@
     "categories": [
       "small"
     ],
-    "basis": "小环八美以南的塔公。省文旅厅版明确列出塔公草原，寺院和金塔另在组内。",
+    "basis": "小环从八美到塔公。省文旅厅的雪山彩林线把这一站标在塔公草原。",
     "source": "https://ent.scol.com.cn/wh/202508/83097927.html"
   },
   {
@@ -203,7 +203,7 @@
     "categories": [
       "small"
     ],
-    "basis": "小环康定规划版列出的泸定桥。图上看铁索桥，不替代整个泸定县城。",
+    "basis": "康定市文旅规划列出另一条小环线，从二郎山到泸定桥。桥下是大渡河。",
     "source": "https://www.kangding.gov.cn/kdfdzdgknrghjhfzgh/article/488086"
   },
   {
@@ -219,40 +219,40 @@
     "categories": [
       "large"
     ],
-    "basis": "大环北段对照，取川藏北线色达至甘孜之间的炉霍。七日版未点名此站。",
-    "source": "https://zwgk.mct.gov.cn/zfxxgkml/zykf/202012/t20201213_919276.html"
+    "basis": "大环北段的另一种走法从甘孜经炉霍到道孚。炉霍县另列一条从色达翁达镇经炉霍去八美的线路。",
+    "source": "https://www.luhuo.gov.cn/lylx/article/451133"
   },
   {
     "id": "daocheng",
     "categories": [
       "large"
     ],
-    "basis": "大环延伸，理塘至日瓦之间的稻城县城。与香格里拉镇、亚丁村分列。",
-    "source": "https://scnongye.scol.com.cn/web/detail.aspx?id=47316"
+    "basis": "大环理塘至香格里拉镇一段的延伸。稻城县城在金珠镇，街区沿傍河展开。",
+    "source": "https://files.gzz.gov.cn/upload/file/zhengwen/834fa5170506462aa6055f11be9f8368.pdf#page=141"
   },
   {
     "id": "yading-village",
     "categories": [
       "large"
     ],
-    "basis": "大环延伸，进入亚丁山谷后看村落和坡地。村址只代表亚丁村。",
-    "source": "https://www.daocheng.gov.cn/jczwgkzwdt/article/618601"
+    "basis": "大环亚丁段的延伸。从香格里拉镇进入山谷，亚丁村的房屋和田地分布在仙乃日北侧的缓坡上。",
+    "source": "https://www.daocheng.gov.cn/dcyw/article/727365"
   },
   {
     "id": "seda",
     "categories": [
       "large"
     ],
-    "basis": "大环延伸，只看喇荣沟内的佛学院。色达县城和翁达镇均缺独立点。",
-    "source": "https://www.gzzsdxrmzf.gov.cn/seda/c103068/202005/164592834550404f96cbd78c34470c27.shtml"
+    "basis": "喇荣沟里的色达五明佛学院，县政府报道用于核对沟名和学院名。沿谷底向两边山坡展开的建筑可在卫星近景中辨认。",
+    "source": "https://www.gzzsdxrmzf.gov.cn/sdyw/article/610806"
   },
   {
     "id": "jianziwan-pass",
     "categories": [
       "large"
     ],
-    "basis": "大环延伸，在雅江西侧观察旧公路翻岭。垭口和天路十八弯观景台不可混用。",
-    "source": "https://sichuan.scol.com.cn/ggxw/202409/82616960.html"
+    "basis": "大环雅江至理塘段的延伸。旧公路从天路十八弯继续向上，在剪子弯山垭口翻过山脊。",
+    "source": "https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml"
   },
   {
     "id": "siguniang-town",
@@ -260,8 +260,8 @@
       "large",
       "small"
     ],
-    "basis": "大小环线延伸，双桥沟一带的集散镇。镇上看沃日河谷，沟里看山壁。",
-    "source": "https://abazhou.gov.cn/abazhou/c101955/202012/d9372433aa7c4da0952d4f9f5db7b629.shtml"
+    "basis": "大环和小环在双桥沟一带的延伸。四姑娘山镇也是前往大峰、二峰、三峰的出发地。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101960/202505/fe71a5015d634bd1a2104b25a3748511.shtml"
   },
   {
     "id": "yala",
@@ -269,6 +269,38 @@
       "small"
     ],
     "basis": "小环延伸，借雅拉雪山主峰认方向。山顶图钉不能作为雅拉雪山景区入口。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "xinlong",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环第四天从理塘北上到新龙。县城的房屋沿雅砻江河弯内侧展开。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "seda-town",
+    "categories": [
+      "large"
+    ],
+    "basis": "大环第五天从新龙到色达县城。喇荣沟在县城东南。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "balang-pass",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环第一天从卧龙经巴朗山到猫鼻梁。沿线延伸看旧公路翻越山脊的垭口。",
+    "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "yajiageng",
+    "categories": [
+      "small"
+    ],
+    "basis": "小环第四天从康定经雅家埂、红石滩到磨西。图钉在两条山溪汇合处的石滩上。",
     "source": "https://cbgc.scol.com.cn/news/7501457"
   }
 ]

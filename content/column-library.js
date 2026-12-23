@@ -1,37 +1,57 @@
 const columnSources = {
-  casRange: ['中国科学院地理科学与资源研究所 · 横断山脉', 'https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692382.html'],
-  atlasScope: ['《中国国家地理》· 关于横断山划界的讨论', 'https://www.dili360.com/article/p598c05e70b87559.htm'],
-  flood: ['李怡帆等，《地理学报》· 横断山区暴雨型山洪', 'https://www.geog.com.cn/CN/abstract/article/0375-5444/56567'],
-  relief: ['《Earth Surface Dynamics》· 横断山区河流与地貌演变', 'https://esurf.copernicus.org/articles/12/783/2024/index.html'],
-  drainage: ['河流沉积物溯源的证据与局限，《JGR: Earth Surface》', 'https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JF007347'],
-  parallel: ['联合国教科文组织 · 云南三江并流保护区', 'https://whc.unesco.org/en/list/1083'],
-  climate: ['《中国科学：地球科学》· 横断山地区气候与植被区划', 'https://doi.org/10.1360/SSTe-2023-0110'],
-  gongga: ['中科院 · 贡嘎山高山生态系统观测试验站', 'https://www.cdb.cas.cn/zdpt/ywtz/202109/t20210909_6199742.html'],
-  ice: ['中科院转载光明日报 · 贡嘎山冰川多尺度观测', 'https://www.cas.cn/cm/202505/t20250528_5070389.shtml'],
-  huanglong: ['联合国教科文组织 · 黄龙风景名胜区', 'https://whc.unesco.org/en/list/638'],
-  jiuzhaigou: ['联合国教科文组织 · 九寨沟风景名胜区', 'https://whc.unesco.org/en/list/637'],
-  alpineFlora: ['Xing 与 Ree，《PNAS》· 横断山植物多样性来源', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5410793/'],
-  alpineScience: ['Ding 等，《Science》· 青藏高原及邻近山地的高山植物演化', 'https://doi.org/10.1126/science.abb4484'],
-  mountainRoad: ['《中国国家地理》· 剪子弯山和卡子拉山垭口', 'https://www.dili360.com/cng/article/p5350c3d7e118734.htm'],
-  mapzen: ['AWS Open Data · Mapzen Terrain Tiles', 'https://registry.opendata.aws/terrain-tiles/'],
-  gold: ['《Lithosphere》· 金沙江大拐弯与河流下切', 'https://doi.org/10.2113/2023/lithosphere_2023_244'],
-  tiger: ["中国科学院地理科学与资源研究所 · 虎跳峡", "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692350.html"],
-  deepGorge: ["《地理学报》· 虎跳峡的相对高差及量法（PDF 第 5 页）", "https://www.dlyj.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=20740#page=5"],
-  iceLandsat: ["《冰川冻土》· 1974—2020 年海螺沟冰川变化遥感监测", "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493"],
-  iceSlope: ["《Earth Surface Dynamics》· 海螺沟冰川变化与冰缘边坡", "https://esurf.copernicus.org/articles/10/23/2022/"],
-  succession: ["《山地学报》· 海螺沟冰川退缩区植被演替过程的碳动态", "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62947"],
-  jiuzhaigouWater: ["联合国教科文组织 · 九寨沟生物圈保护区", "https://www.unesco.org/en/mab/jiuzhaigou-valley"],
-  napa: ["云南省林业和草原局 · 纳帕海国际重要湿地", "https://lcj.yn.gov.cn/special/2025/0730/6921.html"],
-  napaWater: ["《人口与发展》网站 · 纳帕海补给支流与排泄落水洞实地采样", "https://rkyfz.pku.edu.cn/Article/info?aid=388322291"],
-  napaDrain: ["纳帕海自然保护区管护局 · 2018 年水患与落水洞清淤", "https://xianggelila.gov.cn/zfxxgk_xglls_nphghj/fdzdgknr/jytabljggk/zxtabljggk/202407/20240704_210420.html"],
-  napa2010: ["迪庆州人民政府 · 2010年纳帕海入冬水位报道", "https://www.diqing.gov.cn/xwzx/dqyw/201011/20101116_58005.html"],
-  tunnel: ["中国长安网 · 剪子弯山旧公路与隧道通车记录", "https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml"],
-  salt: ["西藏自治区人民政府 · 芒康盐井两岸盐田与传统工艺", "https://www.xizang.gov.cn/xwzx_406/bmkx/202505/t20250522_479748.html"],
-  saltIntangible: ["国家级非遗 · 芒康井盐晒制技艺", "https://www.ihchina.cn/project_details/14631/"],
-  saltProcess: ["芒康县人民政府 · 井盐晒制技艺", "https://mangkang.changdu.gov.cn/mkx/c105861/201612/46ed5584fdc943e99ed9890de6b08cc9.shtml"],
-  gonggaDebris: ["《地理学报》· 贡嘎山典型冰川表碛覆盖变化及其空间分异", "https://www.geog.com.cn/EN/abstract/article/0375-5444/50800"],
-  meilong: ["《山地学报》· 丹巴县梅龙沟“6·17”泥石流灾害链调查", "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620"],
-  meilongMechanism: ["《中国地质灾害与防治学报》· 梅龙沟“6·17”泥石流成灾机理", "https://doi.org/10.16031/j.cnki.issn.1003-8035.2022.03-03"]
+  west: ["《中国自驾地理》· 横断山西部三列山脉","https://m.bjnews.com.cn/detail/172649584619965.html"],
+  siguniangView: ["川观新闻 · 在猫鼻梁看四峰与幺妹峰","https://cbgc.scol.com.cn/news/6778293"],
+  qamdoBanks: ["新华社 · 昌都两河汇流处的鸟瞰和方位","https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html"],
+  debris: ["《Remote Sensing》· 海螺沟冰川的流速和冰面碎石","https://www.mdpi.com/2072-4292/16/3/571"],
+  karst: ["九寨沟管理局 · 长海怎样补给五彩池","https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21"],
+  napaInflow: ["《地学前缘》· 纳帕海的补给支流和落水洞","https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580"],
+  mugeOutlet: ["《Frontiers in Earth Science》· 木格措的入湖河流和出水口（第 3 页）","https://www.frontiersin.org/articles/10.3389/feart.2022.859471/pdf#page=3"],
+  forestSequence: ["《Functional Ecology》· 海螺沟冰川退缩地的六个植被阶段","https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.70509"],
+  riverBends: ["《沉积学报》· 水槽实验里的河弯侵蚀与堆积","https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2024.078"],
+  yelaRoad: ["中国新闻图片网 · 从业拉山口到怒江峡谷","https://www.cicphoto.com/cn/view14410219"],
+  yelaBends: ["河南日报 · 业拉山的回头弯与隧道工程","https://henandaily.cn/news/2026/1216/1277883.html"],
+  saltPans: ["西藏商报 · 加达村的晒盐台与卤池","https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202612/t20261216_573633.html"],
+  seven: ["《中国国家地理》· 沙鲁里山与七脉六江","https://www.dili360.com/article/p6423f0fdacc2d91.htm"],
+  ridgeQionglai: ["阿坝州地方志 · 岷山、邛崃山与岷江","https://dfzb.abazhou.gov.cn/abzdfsbgs/c104048/202305/6daf75178805403d9dc3a7ad09729a50.shtml"],
+  jiuzhaigou: ["文化和旅游部 · 岷山的九寨沟与黄龙","https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2901.html"],
+  relief: ["《Earth Surface Dynamics》· 横断山区河流与地貌演变","https://esurf.copernicus.org/articles/12/783/2024/index.html"],
+  maobiliang: ["川观新闻 · 从猫鼻梁辨认四姑娘山四峰","https://cbgc.scol.com.cn/news/5686572"],
+  siguniang: ["四姑娘山地质公园 · 三条沟与四座雪峰","https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09"],
+  siguniangIce: ["四姑娘山地质公园 · 幺妹峰西侧的悬冰川","https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511"],
+  tiger: ["新华社 · 玉龙雪山与哈巴雪山之间的虎跳峡","https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html"],
+  shigu: ["云报客户端 · 丽江石鼓与长江第一湾","https://www.ynxc.gov.cn/html/2024/focus_0118/2116.html"],
+  drainage: ["《JGR: Earth Surface》· 用碎屑锆石追溯剑川古河道的局限","https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JF007347"],
+  angsai: ["国家林草局 · 昂赛乡的扎曲河谷","https://www.forestry.gov.cn/c/www/lcdt/525237.jhtml"],
+  qamdo: ["西藏自治区文化和旅游厅 · 昌都两河汇流与江名","https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html"],
+  zhuka: ["昌都市生态环境局 · 竹卡村与澜沧江","https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml"],
+  dryValley: ["中科院西双版纳热带植物园 · 金沙江干热河谷植物考察","https://xtbg.cas.cn/2022/kywzq/prg/amxnh/202409/t20240923_7379070.html"],
+  climate: ["《中国科学：地球科学》· 横断山地区气候与植被区划","https://doi.org/10.1360/SSTe-2023-0110"],
+  gongga: ["贡嘎山站 · 从海螺沟森林到冰川的野外观测","https://ggf.cern.ac.cn/content?id=49136"],
+  iceLandsat: ["《冰川冻土》· 1974—2020 年海螺沟冰川变化遥感监测","https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493"],
+  iceSlope: ["《Earth Surface Dynamics》· 海螺沟冰川变化与冰缘边坡","https://esurf.copernicus.org/articles/10/23/2022/"],
+  ice: ["中科院转载光明日报 · 贡嘎山冰川多尺度观测","https://www.cas.cn/cm/202505/t20250528_5070389.shtml"],
+  jiuzhaigouWater: ["阿坝州政府 · 九寨沟湖水的颜色","https://www.abazhou.gov.cn/abazhou/c101955/202607/3c4cf90e75884590addcff79ddd22f22.shtml"],
+  fiveFlower: ["《Remote Sensing》· 五花海浅水区和深水区的反射光","https://www.mdpi.com/2072-4292/18/15/2596"],
+  huanglong: ["国家林草局 · 黄龙彩池与钙华沉积","https://www.forestry.gov.cn/lyj/1/dfdt/20260623/677455.html"],
+  napa: ["上观新闻 · 纳帕海与伊拉草原","https://hzjl.sh.gov.cn/n1308/20240206/3a6a0d1b7cfa4f8282306e47edc13d8c.html"],
+  napaDrain: ["香格里拉市政府 · 纳帕海落水洞清淤与排水","https://www.xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/jytabljggk/zxtabljggk/202406/20240620_211861.html"],
+  muge: ["文化和旅游部 · 康定木格措与七色海","https://zhuanti.mct.gov.cn/rxhmxjgn2022/beijing/detail_g7yU_506/3477.html"],
+  cuopu: ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖","https://m.bjnews.com.cn/detail/172831165219996.html"],
+  lige: ["新华社 · 长江第一湾与泸沽湖里格半岛","https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html"],
+  caohai: ["四川人大网 · 走婚桥下的水草与水面","https://www.scspc.gov.cn/xfjj/202412/157821.html"],
+  alpineFlora: ["中国科学院 · 星耀武团队对横断山高寒植物的演化研究","https://www.cas.cn/xzfc/202305/t20230504_4885868.shtml"],
+  alpineScience: ["中科院昆明植物所 · 喜马拉雅与横断山地区马先蒿的分化","https://kib.cas.cn/xwzx/kyjz/202411/t20241119_7442500.html"],
+  succession: ["《Plant and Soil》· 海螺沟冰川退缩后的草本、灌木与森林","https://link.springer.com/article/10.1007/s11104-024-07128-1"],
+  luorong: ["新华社 · 洛绒牛场的草甸与溪流","https://www.news.cn/politics/20241118/71025bc37dde4fa68487aa5169ab67df/c.html"],
+  chonggu: ["甘孜文旅 · 从冲古草甸到洛绒牛场","https://cbgc.scol.com.cn/home/6232313"],
+  tunnel: ["中国长安网 · 剪子弯山旧公路与隧道通车记录","https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml"],
+  banda: ["ZJHCOFI 的骑行记录 · 从邦达翻过业拉山口","https://www.zjhcofi.com/2023/08/13/ST-Line-Cycling/"],
+  salt: ["西藏自治区人民政府 · 芒康盐井两岸盐田与传统工艺","https://www.xizang.gov.cn/xwzx_406/bmkx/202505/t20250522_479748.html"],
+  people: ["西藏自治区党委 · 芒康古盐田与茶马古道","https://www.xzdw.gov.cn/xwzx/qnyw/202308/t20230819_388561.html"],
+  parallel: ["云南网 · 三江并流世界自然遗产的八个片区","https://yn.yunnan.cn/system/2023/07/02/032652200.shtml"],
+  meilong: ["《Frontiers in Earth Science》· 梅龙沟溃坝洪水与阿娘寨滑坡","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full"],
+  meilongMechanism: ["《中国地质灾害与防治学报》· 梅龙沟“6·17”泥石流成灾机理","https://www.zgdzzhyfzxb.com/cn/article/doi/10.16031/j.cnki.issn.1003-8035.2022.03-03"],
+  flood: ["李怡帆等，《地理学报》· 横断山区研究范围（图 1）与暴雨型山洪","https://www.geog.com.cn/CN/abstract/article/0375-5444/56567"]
 };
 
 const columnLibrary = {
@@ -40,12 +60,12 @@ const columnLibrary = {
     articles: [{
       id: 'what-is-hengduan',
       title: "九寨沟算不算横断山区？",
-      summary: "九寨沟和黄龙都在岷山。有的地图把这列山放在横断山区的最东边，有的却把它留在界外。",
+      summary: "从九寨沟往西南看，翻过几道山脊就是黄龙。两条沟都在岷山，算不算横断山区，取决于东界画在哪里。",
       sections: [
-        ["岷江两岸的两列山", "沿岷江上游往南看，岷山与邛崃山分列河谷两侧。中科院地理资源所把横断山脉的东缘放在邛崃山。《中国国家地理》介绍的“七脉六江”向东多算了岷山这一列。"],
-        ["九寨沟与黄龙同在岷山", "按“七脉六江”来数，九寨沟的湖群和黄龙的钙华池都在横断山区。若以邛崃山为东界，两处就都在界外。"]
+        ["从岷江认出东边两列山","沿岷江上游往南看，河谷以西是邛崃山，四姑娘山就在这列山上。河谷以东是岷山，主峰雪宝顶在松潘。"],
+        ["九寨沟和黄龙在同一列山上","按「七脉六江」的划分，岷山是横断山脉最东边的一列。九寨沟的湖群和雪宝顶北面的黄龙彩池，都落在这条界线以内。"]
       ],
-      sources: [columnSources.casRange, columnSources.atlasScope, columnSources.flood, columnSources.jiuzhaigou],
+      sources: [columnSources.seven, columnSources.west, columnSources.ridgeQionglai, columnSources.jiuzhaigou],
       place: 'huanglong'
     },{
       id: 'mountains-rise-rivers-cut',
@@ -55,21 +75,17 @@ const columnLibrary = {
         ["一条河怎样失去上游", "两条河之间的分水岭也会移动。一侧的支流不断向源头侵蚀，可能把原本流向另一侧的水引走。失去上游的河流来水减少，向下切割河床的力量也随之减弱。"],
         ["邻谷越切越深", "水少的一侧保留下较平缓的谷地，邻近的河流却仍在下切。久而久之，原先的谷地就高悬在深峡谷旁。从盐源盆地一带的河网看，这里的河流可能就曾失去过一部分上游来水。几片缓坡今天高度相近，也可能是各自形成的。"]
       ],
-      sources: [columnSources.relief, columnSources.casRange]
+      sources: [columnSources.relief]
     },{
       id: 'siguniang-ridge',
+      fieldReferences: {1:['maobiliang','observation']},
       title: "从猫鼻梁望去，哪一座是幺妹峰？",
-      summary: "这面布满雪槽的北壁，属于四姑娘山最高的幺妹峰。在山的另一边，站在猫鼻梁望过去，四个峰顶挤在一小段天际线上。",
+      summary: "从猫鼻梁向北偏东望，四个峰顶挤在一小段天际线上。把地图转到俯视，才看得出它们离观景台有远有近。",
       sections: [
         ["最高的那座离得最远", "左边高耸的是幺妹峰。往右数，依次是三峰、二峰和峰顶宽圆的大峰。按猫鼻梁与各峰的位置估算，大峰离观景台约 9.6 公里，幺妹峰却在约 14.2 公里外。四座山峰大致沿南北方向排列，从西南侧斜望，两端的峰顶在水平方向上只相隔约 16°。"],
         ["转到西侧，冰川悬在半山腰", "长坪沟里的木骡子草甸，与幺妹峰顶的水平距离只剩约 3.5 公里。从这里向东偏南看，晴天能望见西壁上几片彼此分开的冰川。山壁陡峭，冰体悬在高处，末端远离谷底，因而得名悬冰川。"]
       ],
-      fieldPhotos: {1:{key:'siguniang-ridge',caption:'四姑娘山西南侧 · 2019 年 3 月 29 日。拍摄地点在猫鼻梁东北约 4 公里，左起幺妹峰、三峰、二峰、大峰'}},
-      sources: [
-        ["川观新闻 · 从猫鼻梁远眺四姑娘山", "https://cbgc.scol.com.cn/news/5686572"],
-        ["阿坝州登山户外运动协会 · 辨认四姑娘山", "https://www.amosa.com.cn/m/article?id=57972&mid=63882"],
-        ["四姑娘山地质公园 · 幺妹峰冰川", "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511"]
-      ],
+      sources: [columnSources.maobiliang, columnSources.siguniangView, columnSources.siguniang, columnSources.siguniangIce],
       place: 'siguniang'
     }]
   },
@@ -83,7 +99,7 @@ const columnLibrary = {
         ["同一条剖面，谷底相差约 449 米", "沿北纬 27.1922° 横切峡谷，从东经 100.075° 到 100.160°，区域地形图上最低处约为海拔 2,261 米。换到卫星近景的地形网格，最低处降到约 1,812 米。"],
         ["狭窄的河床藏在陡坡之间", "区域网格间距约 2.2 公里，狭窄的谷底容易和两侧高坡混在一起。近景网格间距约 58 米，能更细地描出谷形。这条线上最高点与最低点的高差随之从约 2,075 米变为 2,466 米。剖线没有穿过所有峰顶，最低点也未必正落在江面上。"]
       ],
-      sources: [columnSources.tiger, columnSources.deepGorge, columnSources.gold, columnSources.mapzen],
+      sources: [columnSources.tiger],
       place: 'tiger'
     },{
       id: 'river-capture-evidence',
@@ -93,24 +109,17 @@ const columnLibrary = {
         ["弯道以南的线索", "一种解释认为，金沙江上游的水曾经流经剑川，后来才转入今天的长江水系。若是如此，江水一路搬运的砂粒中，可能还留着从上游岩石里剥落的矿物。"],
         ["一粒锆石的几种来路", "锆石能记录它在岩石中形成的年代。剑川沉积物中一些矿物的年龄与金沙江上游的相近，但别处的岩层也能提供同龄矿物。要追出古河道，还得看这些沉积层一路分布到哪里、当年水流朝哪个方向。金沙江是否曾与古红河相连，仍有争议。"]
       ],
-      sources: [columnSources.gold, columnSources.drainage, columnSources.relief],
+      sources: [columnSources.shigu, columnSources.drainage, columnSources.relief],
       place: 'yangtze-first-bend'
     },{
       id: 'lancang-confluence',
       title: "扎曲流到哪里，才叫澜沧江？",
-      summary: "青海杂多县的昂赛乡在澜沧江源区，穿过乡里的河却叫扎曲。从这里找江水的源头和江名的起点，得往两个方向看。",
+      summary: "青海杂多县的昂赛乡在澜沧江源区，穿过乡里的河却叫扎曲。沿河往下游走，江名在两条河交汇的地方变了。",
       sections: [
-        ["从昂赛往上游", "扎曲贴着山脚，在昂赛的两片房屋之间拐出一个大弯。沿河往上游追，遇到两水相汇，该沿哪一支继续？周长进和关志华在考察澜沧江源头时，主要比较河长，也参照集水面积和水量，把源头追到了杂多县扎青乡。"],
-        ["昌都城下的两条河", "顺扎曲而下，就到了西藏昌都。1922 年出版的一本游记里，有张朝北拍的昌都全景。照片右边是扎曲，左边是从西面流来的昂曲。两河在城下汇合，从这里起叫澜沧江。再往下游，到芒康县竹卡村，公路跨过的就是这条江。"]
+        ["昂赛乡的河弯","扎曲贴着山脚，在昂赛的两片房屋之间拐出一个大弯。弯道外侧的山坡直抵水边，内侧留出一片平地，房屋就建在这里。"],
+        ["昌都城下的两条河","在西藏昌都，把地图转到北朝上。扎曲在东，昂曲在西。两条河夹着一片街区，在街区南端汇成澜沧江。再往南，芒康县竹卡村的竹卡大桥横跨江面。"]
       ],
-      sources: [
-        ["青海人大 · 扎曲流经昂赛乡", "https://qhrd.gov.cn/zyfb/qhrd/lnqhrd/2017n/2017nqhrdd9q/tbch_1715/201711/t20171117_52944.html"],
-        ["周长进、关志华 · 澜沧江源头考察（《地理研究》，2001 年）", "https://www.dlyj.ac.cn/CN/abstract/article/1000-0585/9274"],
-        ["康奈尔大学图书馆藏本 · 向北看昌都两河交汇处（图版 V 上图）", "https://archive.org/details/cu31924089999209/page/n58/mode/1up"],
-        ["昂曲流域概况 · 昂曲与扎曲的位置（PDF 第 45 页）", "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201912/W020191206534805296564.pdf#page=45"],
-        ["西藏自治区文化和旅游厅 · 昌都两河汇流与江名", "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html"],
-        ["昌都市生态环境局 · 竹卡村与澜沧江", "https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml"]
-      ],
+      sources: [columnSources.angsai, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka],
       place: 'qamdo-town'
     }]
   },
@@ -119,24 +128,23 @@ const columnLibrary = {
     articles: [{
       id: 'mountain-slope-climate',
       title: "季风带来雨水，为什么山腰长森林，谷底却干热？",
-      summary: "在金沙江、澜沧江和怒江的部分河段，从江边上山，先穿过灌丛和草坡，才进入湿润的山林。",
+      summary: "金沙江流过虎跳峡，江边的石坡上长着低矮的灌木。沿山坡往高处看，有些地方却是成片的林子。",
       sections: [
-        ["水汽翻过山脊", "潮湿空气沿迎风坡爬升，逐渐冷却，水汽凝结成云，部分水分随雨落在坡上。越过山脊后，空气向河谷下沉，温度又升了上来。"],
-        ["江边的土壤更容易失水", "深谷底部海拔低，气温往往较高。雨水少、蒸发又强的河段，土壤很快失水。沿江转过一道山弯，谷口若正迎着湿润的气流，水汽就更容易进来。干热的谷段因此沿江断续分布。"]
+        ["水汽翻过山脊","西南方向的暖湿空气遇到高山，沿迎风坡爬升、冷却，一部分水汽凝结成雨。空气越过山脊，向背风一侧的河谷下沉，温度又升了上来。"],
+        ["下虎跳附近的灌丛","金沙江流到下虎跳一带，谷底海拔降低，气温升高。背风的谷底雨水少，能在这里扎根的多是耐旱的灌木。沿江采集植物的研究者看到，谷底的灌丛低矮多刺，坡上树木稀疏，树下长着一丛丛高草。"]
       ],
-      sources: [columnSources.climate, columnSources.flood],
+      sources: [columnSources.dryValley, columnSources.climate],
       place: 'tiger'
     },{
       id: 'how-to-read-snowline',
-      fieldPhotos:{2:{key:'hailuo',caption:'东坡 · 海螺沟，2010 年。灰色碎石铺在冰面上，沿谷底延伸到林地之间'}},
-
+      fieldPhotos: {2:{key:'hailuo',caption:'一月的海螺沟，谷底的冰川覆着雪，两侧山坡上是深色的林带'}},
       title: "贡嘎山的冰舌为何能伸到雪线以下？",
-      summary: "从西面看，贡嘎主峰下是一整面雪壁。翻到东坡，海螺沟的冰舌却伸进了森林。谷底留不住常年的积雪，冰从哪里来？",
+      summary: "在贡嘎山东坡，海螺沟的冰舌伸进了森林。谷底的积雪到了暖季就会融化，这里的冰从哪里来？",
       sections: [
-        ["山脊两边的雨雪", "东坡海螺沟附近，海拔约 3,000 米的测站年均降水约 1,700 毫米。西坡贡巴附近，海拔约 3,700 米的测站年均降水约 900 毫米。两站海拔相差约 700 米，这也会影响两地的降水量。"],
-        ["谷底的冰，来自更高处", "高处的积雪逐年堆积，压实成冰。冰在重力作用下缓缓流向谷底。即使低处一年融掉的冰雪多过新积下的雪，上游流下来的冰仍能补给雪线以下的冰舌。沿谷往下，碎石逐渐盖住冰面，远看冰舌几乎和石滩连在一起。"]
+        ["山脊截住了水汽","大雪山南北延伸，季风带来的湿润空气在山前抬升。贡嘎山东坡多雨，西坡相对干燥。主峰周围有大片山地高出雪线，夏天过后，冬春积下的雪还能留下一部分。"],
+        ["谷底的冰，来自更高处", "高处的积雪逐年堆积，压实成冰。冰在重力作用下缓缓流向谷底。即使低处一年融掉的冰雪多过新积下的雪，上游流下来的冰仍能补给雪线以下的冰舌。顺着冰舌往下看，冰面上的碎石越来越厚。靠近冰舌末端，有些地方的碎石层厚度超过 1 米。"]
       ],
-      sources: [columnSources.gonggaDebris, columnSources.iceLandsat, columnSources.gongga],
+      sources: [columnSources.gongga, columnSources.iceLandsat, columnSources.debris],
       place: 'gongga'
     }]
   },
@@ -148,9 +156,9 @@ const columnLibrary = {
       summary: "在冰面上做一个记号。过一段时间，记号可能已经沿山谷向下游移动，冰舌的尽头却向上游退去。",
       sections: [
         ["跟着冰走，还是盯着冰舌尽头？", "把 1974 年到 2020 年的五期卫星影像放在一起，逐张勾出海螺沟冰川的轮廓，就能比较冰舌尽头的位置。要看冰本身流了多远，得在不同影像里认出冰面上的同一处特征。"],
-        ["上游补来的冰赶不上消融", "冰沿谷往下流，到了低处更容易消融。一旦末端消融量超过上游补给，最靠下游的一段就会消失，冰舌尽头随之向上游退。对比多次测得的冰面高程，研究者还发现，冰舌中上段在加速变薄。"]
+        ["上游补来的冰赶不上消融", "冰沿谷往下流，到了低处更容易消融。一旦末端消融量超过上游补给，最靠下游的一段就会消失，冰舌尽头随之向上游退。研究者还用无人机测量冰面高程。2018 年至 2021 年，海螺沟冰川的冰舌段平均减薄约 14 米。"]
       ],
-      sources: [columnSources.iceLandsat, columnSources.iceSlope, columnSources.ice],
+      sources: [columnSources.iceLandsat, columnSources.gongga, columnSources.ice],
       place: 'hailuo'
     },{
       id: 'glacial-landforms',
@@ -158,7 +166,7 @@ const columnLibrary = {
       title: "冰川退去，海螺沟的谷坡还在变",
       summary: "海螺沟冰舌与两侧森林之间，夹着一带灰褐色的碎石坡。冰面降低后，坡上的石块和泥沙又去了哪里？",
       sections: [
-        ["冰舌两侧露出了多少土地？", "1990 年到 2020 年间，海螺沟冰川边缘的裸地从不足半平方公里扩大到一平方公里以上。冰体变薄，原先贴着冰面的谷坡也逐渐露了出来。"],
+        ["冰舌两侧露出了多少土地？", "研究者估算，1990 年到 2020 年间，海螺沟冰川边缘的裸地从约 0.3 平方公里扩大到约 1.4 平方公里。冰体变薄，原先贴着冰面的谷坡也逐渐露了出来。"],
         ["落石向下，冲沟向上", "松散的碎屑会沿坡滑落。流水冲走沟头的泥沙，沟头便一步步向坡上退。两侧谷坡的岩层和堆积物不同，变化也不一样。2018 年，海螺沟一侧的谷坡上就发生过一次较大的落石。"]
       ],
       sources: [columnSources.iceSlope, columnSources.iceLandsat],
@@ -174,60 +182,49 @@ const columnLibrary = {
       summary: "浅水里，倒木的枝杈清晰可见。目光移向湖心，湖底的纹理渐渐隐去，蓝绿色却还在。",
       sections: [
         ["湖水里的蓝绿光", "阳光进入湖水后，各色光被吸收和散射的程度不同。九寨沟湖水中悬浮的细小碳酸钙颗粒也会散射阳光。从水里返回的光中，蓝光和绿光格外突出。从岸边看，水面上还叠着天空和山林的倒影。"],
-        ["浅滩透出湖底的颜色", "五花海全长约 450 米，水深从约 3.8 米到 12 米不等。浅水处，阳光能照到湖底，再反射回来。湖底有浅色钙华、藻类和暗色倒木，水面看上去便有了深浅不同的色块。水越深，光往返的路越长，湖底对水色的影响就越弱。"]
+        ["浅滩透出湖底的颜色", "五花海长约 450 米，水深约 3.8 至 12 米。浅水处，阳光能照到湖底，再反射回来。湖底有浅色钙华、藻类和暗色倒木，水面看上去便有了深浅不同的色块。水越深，光往返的路越长，湖底对水色的影响就越弱。"]
       ],
-      sources: [["九寨沟湖水的蓝绿色 · Water，2020","https://www.mdpi.com/2073-4441/12/3/771"],["五花海浅水与深水区的反射光 · Remote Sensing，图 11","https://www.mdpi.com/2072-4292/18/15/2596"],columnSources.jiuzhaigouWater,['五花海实拍 · Chensiyuan','https://commons.wikimedia.org/wiki/File:1_jiuzhaigou_valley_wu_hua_hai_2011b.jpg']]
+      sources: [columnSources.jiuzhaigouWater, columnSources.fiveFlower]
     },{
       id: 'lakes-and-pools',
       title: "黄龙层层叠池，九寨沟湖瀑相连",
-      summary: "黄龙的池水漫过一道道浅色池埂。九寨沟也有钙华，水却时而铺成湖，时而跌成瀑布。",
+      summary: "在黄龙，水漫过一道道浅色的池埂。向东北翻过几道山脊，到九寨沟树正沟，沿谷底铺开的湖面之间夹着瀑布。",
       sections: [
         ["黄龙的池埂在水里长高", "含钙的水顺坡流过，碳酸钙沿池缘沉积，逐渐堆成钙华埂。埂后蓄起一池水，水满了就漫过埂顶，流向下一级。"],
-        ["九寨沟的水还有地下通道", "树正沟里，湖水越过陡坎，跌进下一片湖。水还在岩石中溶出了裂隙和通道，地表的湖泊、溪流也就和地下水连通了。"]
+        ["树正沟的湖与瀑","沿树正沟顺流看，水到了平缓的地段，铺展开来，形成一片片湖。遇到陡坎，水越过滩上的树丛，跌进下一级湖里。到了则查洼沟，长海没有地表出水口，湖水却能顺着地下的岩溶通道流到下方的五彩池。"]
       ],
-      sources: [columnSources.huanglong, columnSources.jiuzhaigou, columnSources.jiuzhaigouWater],
+      sources: [columnSources.huanglong, columnSources.jiuzhaigou, columnSources.karst],
       place: 'huanglong'
     },{
       id: 'seasonal-wetlands',
-      title: "纳帕海入冬，有时是草滩，有时还是湖",
-      summary: "2010 年入冬，纳帕海仍有大片积水。香格里拉的雨季已经过去，湖水为什么迟迟不退？",
+      title: "纳帕海与伊拉草原，为何在同一处？",
+      summary: "在香格里拉，雨水充足时，湖水漫过纳帕海边的草滩。水位降下来，成片的草地又露了出来，当地人叫它伊拉草原。",
       sections: [
-        ["湖底有出水口", "雨季里，几条支流把水送进纳帕海。湖水又能从落水洞流入地下。雨停以后，支流还在送水，落水洞排水的快慢也会影响草滩何时露出来。2018 年水患后，当地曾为落水洞清淤。"],
+        ["湖底有出水口","几条支流把水送进纳帕海。湖水又从湖底岩石的裂隙流入地下，这些出水口叫落水洞。2018 年纳帕海发生水患，第二年起，当地陆续清走堵在落水洞附近的淤泥和塌落的土石。"],
         ["水位降一点，湖岸退很远", "纳帕海盆地底部很平，水位稍降，大片浅滩就露出水面，候鸟能觅食的地方也随之改变。到了陡岸，同样的水位变化只会露出一条窄边。"]
       ],
-      sources: [columnSources.napa, columnSources.napa2010, columnSources.napaWater, columnSources.napaDrain],
+      sources: [columnSources.napa, columnSources.napaInflow, columnSources.napaDrain],
       place: 'napa'
     },{
       id: 'muge-lakes',
-      title: "九千年前，木格措为什么突然变深了？",
-      summary: "从七色海沿谷往上，绕过一道道山坡，木格措的湖面在眼前铺开。湖底一层层沉积下来的藻壳，留下了湖水大幅上涨的线索。",
+      fieldReferences: {1:['qisehai','place']},
+      title: "从七色海到木格措，湖岸为什么变了形？",
+      summary: "在四川康定，七色海像一弯月牙。沿山谷往西南走，越过几道弯，同一条谷地里出现了一片开阔的湖面。",
       sections: [
-        ["水从山间的缺口流走", "七色海贴着山脚弯成一钩月牙。往西南走到木格措，山坡向两边退开，水面宽了许多。木格措的湖水从东北角流出，汇入雅拉河。要是山石堵住出口，湖水就会越积越高，直到漫过新的低处。"],
-        ["湖底少了阳光", [
-          "研究者一层层检查木格措湖底的沉积物。早期留下的藻壳，大多来自栖息在水底的硅藻。到了约九千年前，浮游硅藻突然占了上风。水变深，照到湖底的光就少了，底栖硅藻能生长的地方也随之缩小。",
-          "湖东岸还留着滑坡的痕迹。结合湖底的记录，研究者推测，当时可能有一场地震引发滑坡，坍落的山石堵住了出水口，抬高了湖面。"
-        ]]
+        ["七色海内弯的山脚","俯看七色海，先沿湖岸从月牙的一头看到另一头。外侧的岸线绕出一道长弧，内侧有一片山脚伸进水里，湖面跟着它弯了过去。"],
+        ["木格措东北角的缺口","木格措的两岸相距更远，主要的入湖河流从西北面流来。从湖心往东北看，湖面越收越窄。两侧山坡间的缺口就是出水口，湖水从这里流入雅拉河。"]
       ],
-      fieldPhotos: {1:{key:'qisehai',caption:'七色海 · 2009 年 9 月 8 日。与开篇的木格措摄于同一天，两岸林木在水面尽头收拢'}},
-      sources: [
-        ["中国中央电视台 · 七色海", "https://www.cntv.cn/lm/159/62/24023.html"],
-        ["Hu 等 · 木格措全新世的湖水深度变化", "https://doi.org/10.1177/0959683615618263"],
-        ["《湖泊科学》· 木格措的硅藻记录（图 3）", "https://jlakes.alljournals.cn/hpkx/article/pdf/20200511#page=6"]
-      ],
+      sources: [columnSources.muge, columnSources.mugeOutlet],
       place: 'muge'
     },{
       id: 'cuopu-sisters',
       title: "措普湖北岸，哪两片水面是姊妹湖？",
       summary: "从理塘沿 318 国道往巴塘走，能在海子山望见一对姊妹湖。离开国道进了措普沟，林间还藏着一对，叫志玛拥措和康珠拉措。",
       sections: [
-        ["大湖的两头", "从措普湖流出的溪水，蜿蜒穿过南面的麦隆通草坝。湖的另一头，高山松和冷杉一直长到水边。看新华社的航拍全景，远处两山之间露出草地，近处的树林就在北岸。"],
-        ["一道窄湾伸向措普湖", "姊妹湖中，较大的一片水面向南收成一道窄湾，湾尖与措普湖只隔着一带树林。较小的一片更靠近东北边的措普寺。在航拍全景里，它只在画面最右边露出一角。"]
+        ["大湖的两头","把地图转到北朝上，先沿措普湖的长轴看。湖的南面是一片开阔的草坝，溪水在草地上拐了好几个弯。北岸的树林一直长到水边，两片小湖就藏在林间。"],
+        ["一道窄湾伸向措普湖","姊妹湖中，较大的一片水面向南收成一道窄湾，湾尖与措普湖只隔着一带树林。沿树林往东北看，在措普寺附近还能找到一片更小的水面。"]
       ],
-      sources: [
-        ["新华社 · 胥冰洁航拍措普湖（组图第 2 张）", "https://www.news.cn/photo/2021-10/29/c_1128009865_2.htm"],
-        ["巴塘县人民政府 · 措普湖、姊妹湖与措普寺", "https://www.batang.gov.cn/lyjd/article/278902"],
-        ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖", "https://m.bjnews.com.cn/detail/172831165219996.html"]
-      ],
+      sources: [columnSources.cuopu],
       place: 'cuopu-sisters'
     },{
       id: 'lugu-shores',
@@ -241,11 +238,7 @@ const columnLibrary = {
         1:{key:'lige-lookout-view',caption:'里格观景台向南偏东看。小丘两侧是湖湾，近处的窄地连着北岸'},
         2:{key:'lugu-walking-bridge',caption:'从走婚桥上望向对岸，木栏左侧露出一道水面'}
       },
-      sources: [
-        ['宁蒗县文化和旅游局 · 里格观景台', 'https://www.lijiang.cn/index.php?s=Home/TourismContest/index/formid/18/#accordionFlush-471'],
-        ['四川省 · 泸沽湖风景名胜区总体规划（第 27 页）', 'https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27'],
-        ['四川人大网 · 走婚桥下的水草与水面', 'https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html']
-      ],
+      sources: [columnSources.lige, columnSources.caohai],
       place: 'lugu'
     }]
   },
@@ -253,39 +246,34 @@ const columnLibrary = {
     title: '生物地理',
     articles: [{
       id: 'mountain-biodiversity',
-      title: "横断山的高山植物，是从哪里来的？",
-      summary: "一座山头上的植物，可能从别处迁来，也可能和隔壁山头的近亲原本同属一种。沿着植物的亲缘关系往回追，哪条来路更常见？",
+      title: "横断山的高山植物，怎样分出了这么多种？",
+      summary: "两座山头上的花长得很像，中间却隔着一道深谷。研究者把亲缘关系近的植物标在地图上，发现有些种类的分布区很少重叠。",
       sections: [
-        ["约 800 万年前，物种分化加快", "研究者对照多类植物的亲缘关系和分布地点，推算出约 800 万年前，横断山区本地形成新物种的速度开始明显加快。按他们的估算，这批植物在当地分化出新物种的次数，多于从外地迁入的次数。"],
-        ["河谷隔开了山顶的植物", "沿河岸生长的植物能顺着河谷扩散。只适应高寒环境的植物若要到达邻近山头，却要穿过温暖的谷底。长期隔开的种群很少交流，可能逐渐分化。气候转冷时，适合它们生长的地带又可能向下延伸，重新连成一片。"]
+        ["从亲缘关系往回追","星耀武团队比较了横断山及邻近高寒地区 18 个类群、3,798 种被子植物的亲缘和分布。按他们的推算，大约七八百万年前，横断山植物分化出新物种的速度加快了。"],
+        ["马先蒿分布在哪些山上","在喜马拉雅和横断山地区，研究者追踪了马先蒿属的一个分支。这个分支里，亲缘很近的物种往往各占一片山地。高处的生境被深谷隔开，山头之间的种群很少接触，可能逐渐分化。"]
       ],
-      sources: [columnSources.alpineFlora, columnSources.alpineScience, columnSources.climate],
+      sources: [columnSources.alpineFlora, columnSources.alpineScience],
       place: 'siguniang'
     },{
       id: 'forest-line-observations',
-      title: "海螺沟的冰退了多久，老树能记住多少？",
-      summary: "冰退后，裸地上先后长出草木。即使找到了坡上最老的一棵树，从它的年轮往回数，也会漏掉最初的一段岁月。",
+      title: "冰舌退去，海螺沟的碎石滩怎样长成森林？",
+      summary: "沿冰舌往下游看，碎石滩边缘有零星的草木，再往下游，树林渐渐连成一片。哪种植物最先在石缝里扎根？",
       sections: [
-        ["从碎石坡到林地", "随着海螺沟冰舌后退，谷里各处长出草木的时间有早有晚。研究者选了七处样地，测量植物、土壤和枯木中的有机碳。较早露出的地面上，草木和土壤里积存的碳通常更多。"],
-        ["第一棵树生根之前", "石缝里得先有种子落下，还要有足够的水分，幼苗才能扎根。草本和灌木可能更早到来，最先长出的树也未必留到今天。老树的年龄能告诉我们这块地至少露出了多久，冰舌究竟在哪一年离开，还得对照早年的照片和冰川边界。"]
+        ["先有草和灌木","海螺沟冰舌后退，谷底的碎石滩有的很早就露出来了，有的还刚刚露头。研究者沿谷底比较各处的草木，在冰退不久的地段，已经能见到豆科草本和沙棘一类的灌木。它们的根部有能固定空气中氮的微生物。"],
+        ["杨树之后是针叶树","研究者根据树木年轮和铯-137 测年结果，估算各处冰退的年代。约在 20 世纪 70 年代露出的地面上，杨树和桦树已经成林。冰退得更早的地方，还长着成片的冷杉。"]
       ],
-      sources: [columnSources.succession, columnSources.iceLandsat, columnSources.gongga],
+      sources: [columnSources.succession, columnSources.forestSequence, columnSources.iceLandsat],
       place: 'hailuo'
     },{
       id: 'yading-meadows',
-      title: "亚丁的雪峰下，溪水怎么拐出这么多弯？",
-      summary: "洛绒牛场的栈道横过草地，脚下的溪水却一路绕弯。抬头就是陡峭的山壁，谷底怎么会有这么宽的平地？",
+      fieldReferences: {2:['chonggu','place']},
+      title: "洛绒牛场和冲古草甸，溪水在哪里拐弯？",
+      summary: "亚丁的雪峰下，洛绒牛场两侧是陡峭的山壁，谷底却铺着一大片草地。栈道横穿草地，脚下的溪水一路绕弯。",
       sections: [
-        ["冰川留下的宽谷底", "洛绒牛场所在的山谷，曾有冰川沿谷缓缓移动。冰底和两侧夹带的岩块磨蚀谷床和山壁，谷地随之加深、拓宽。冰川退去后，陡壁间留下了一条宽底的槽谷，今天的溪流只占了谷底窄窄的一线。"],
-        ["一个弯怎样越拐越大", "顺着山谷往北，到冲古草甸看一道河弯。水流拐弯时，外侧的岸容易被冲刷，内侧的水流较缓，泥沙容易落下来。只要两边有足够的平地，外岸后退，内岸淤长，河弯就有了向草地深处扩展的余地。"]
+        ["从山脚找到溪岸","从洛绒牛场上方俯看，先沿草甸两边的山脚描出谷底的轮廓。两侧陡坡离得远，溪流只占谷底窄窄的一线。草地一直伸到河弯里，水流绕过草地又折了回来。"],
+        ["沿谷往北到冲古草甸","沿着冲古草甸的溪岸看，前一个弯里伸进水中的草地，到了下一个弯就换到了对岸。溪水转弯时，外侧的河岸容易受冲刷，内侧却容易积下泥沙。外岸后退，内岸向河心伸，弯道就可能越绕越远。"]
       ],
-      fieldPhotos: {2:{key:'chonggu',caption:'亚丁 · 冲古草甸。溪水绕过伸入河弯的草地，两侧的森林沿山坡向上延伸'}},
-      sources: [
-        ["稻城县人民政府 · 亚丁的贡嘎冲古冰川谷", "https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml"],
-        ["稻城亚丁景区 · 洛绒牛场", "https://www.yading.cn/_20170925/0925499837.pdf#page=11"],
-        ["美国国家公园管理局 · 冰川怎样拓宽山谷", "https://www.nps.gov/articles/ushapedvalleysfjordshangingvalleys.htm"],
-        ["美国地质调查局 · 河曲的形成", "https://www.usgs.gov/educational-resources/find-feature-meander"]
-      ],
+      sources: [columnSources.luorong, columnSources.chonggu, columnSources.riverBends],
       place: 'luorong'
     }]
   },
@@ -299,10 +287,11 @@ const columnLibrary = {
         ["垭口低，去垭口的坡却陡", "两座山峰之间，山脊凹下去的地方叫鞍部。旧路从这里翻山，能少爬一段。可山腰依旧陡，公路沿坡来回折返，拉长了上坡的路，坡度才缓下来。"],
         ["隧道从山脊下方穿过", "2014 年 12 月 24 日，剪子弯山隧道通车。隧道口比垭口低，车从山腹穿到另一侧，少走了一段盘山路。"]
       ],
-      sources: [columnSources.mountainRoad, columnSources.tunnel],
+      sources: [columnSources.tunnel],
       place: 'jianziwan-pass'
     },{
       id: 'banda-road',
+      fieldReferences: {1:['yela-pass','place'], 2:['nujiang-bends','place']},
       title: '从邦达到七十二拐，公路在哪儿翻过山脊？',
       summary: '邦达镇南面，公路从草地上伸向山脚。到了嘎玛沟一侧，路面却像一排排横线，叠在同一面山坡上。',
       sections: [
@@ -310,24 +299,20 @@ const columnLibrary = {
         ['横线在两头接起来', '从山口往西南看，先挑一段长直路，跟到尽头，路面拐了个急弯，又朝来处伸去。相邻的两段路一高一低。公路横着多绕一程，就能用较缓的坡度往沟底下降。']
       ],
       fieldPhotos: {
-        1:{key:'yela-pass',caption:'业拉山口旁的岩脊上，透过石拱能看到另一侧的天空'},
-        2:{key:'nujiang-bends',caption:'怒江七十二拐。沿一条浅色路面看到弯头，再找折回来的下一段'}
+        1:{satellite:'yela-pass'},
+        2:{satellite:'nujiang-bends'}
       },
-      sources: [
-        ['八宿县人民政府 · 业拉山与怒江七十二拐', 'https://basu.changdu.gov.cn/bsxrmzf/c100810/202005/b86ab231f4f549b9bd562f899cfb9d46.shtml'],
-        ['OpenStreetMap 贡献者 · 邦达至业拉山口的旧路', 'https://www.openstreetmap.org/way/1574057188'],
-        ['OpenStreetMap 贡献者 · 七十二拐的折返路', 'https://www.openstreetmap.org/way/1574057189']
-      ],
+      sources: [columnSources.banda, columnSources.yelaRoad, columnSources.yelaBends],
       place: 'banda-town'
     },{
       id: 'salt-and-caravan-valleys',
       title: "芒康的盐田为何架在澜沧江边的陡坡上？",
       summary: "加达村附近，晒盐台沿江岸层层叠起。江水就在脚下，盐工取的卤水却来自岸边的井。",
       sections: [
-        ["从盐井到晒台", "盐工从井里取出卤水，先让卤水浓缩，再引到晒盐田里摊成薄层。阳光和风带走水分，盐晶留在台面上。"],
-        ["在陡坡上造出平地", "靠近盐井，卤水不用运得太远。可在澜沧江与陡坡之间，能铺开盐田的平地很少。盐工便顺着坡势架起一层层平台，每层台面都能平摊卤水。"]
+        ["从盐井到晒台", "盐工从井里取出卤水，先在卤池里浓缩，再倒进晒盐田里摊成薄层。阳光和风带走水分，盐晶留在台面上。"],
+        ["在陡坡上造出平地", "靠近盐井，卤水不用运得太远。可在澜沧江与陡坡之间，能铺开盐田的平地很少。加达村的盐工顺坡架起一层层柏木架，铺上红土，踩实抹平。台面中央略低，正好盛住卤水。"]
       ],
-      sources: [columnSources.saltIntangible, columnSources.saltProcess, columnSources.salt],
+      sources: [columnSources.saltPans, columnSources.salt, columnSources.people],
       place: 'salt'
     }]
   },
@@ -336,9 +321,9 @@ const columnLibrary = {
     articles: [{
       id: 'parallel-rivers-protection',
       title: "三江并流，哪些地方划进了世界遗产？",
-      summary: "沿怒江穿过一道又一道峡谷，山坡连绵不断。翻开世界遗产分布图，保护地却分成了八组。",
+      summary: "沿怒江穿过一道又一道峡谷，山坡连绵不断。三江并流世界自然遗产的八个片区，却要到几列不同的山岭上去找。",
       sections: [
-        ["三条江，八个组团", "金沙江、澜沧江和怒江切出的深谷，是三江并流最醒目的地貌。世界遗产由 15 个保护区域组成，分成 8 个地理组团，大片干流河段位于遗产边界之外。"],
+        ["从高黎贡山到哈巴雪山","怒江西侧有高黎贡山片区。往东翻过峡谷，澜沧江两侧的梅里雪山和白马雪山同属一个片区。再往东南，金沙江的虎跳峡旁还有哈巴雪山片区。"],
         ["从江湾抬头看山", "在丙中洛，怒江绕着山脚转弯。沿两岸的山坡往上看，林地一直铺向高处。三江并流保护区跨越多个海拔带，除了峡谷和森林，还有高山草甸、冰川和雪山。"]
       ],
       sources: [columnSources.parallel, columnSources.climate],

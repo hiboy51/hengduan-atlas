@@ -1,3 +1,4 @@
+const {checkImageDecode}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -38,7 +39,10 @@ async function check(browser,width){
   const pose=()=>page.evaluate(()=>history.state.atlas.camera);
   const panel='#ha-reading-panel';
   const center=async(link,container=panel)=>{
+    // With no lead photo, centering an early link may keep the panel at zero.
     await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    if(!await page.locator(container).evaluate(el=>el.scrollTop))
+      await link.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     const y=await page.locator(container).evaluate(el=>el.scrollTop);
     assert.ok(y>0,'Expected scroll in '+container);
     return y;
@@ -139,11 +143,18 @@ async function check(browser,width){
     const example=articleView.locator('#ha-column-map-example');
     if(await example.isVisible())assert.ok(![next,target].includes(await example.getAttribute('data-place')));
     const mapLink=articleView.locator('#ha-column-section-2 [data-trip-target="'+target+'"]');
-    const articleY=await center(mapLink,'#ha-column-view');
     const photo=articleView.locator('#ha-column-section-2 .field-photo img');
-    await photo.evaluate(img=>img.decode());
+    await photo.scrollIntoViewIfNeeded();
+    await checkImageDecode(photo,18000);
+    await center(mapLink,'#ha-column-view');
     await capture(article);
+    // Record the position that actually enters browser history, after tap scrolling.
+    await mapLink.evaluate(link=>link.addEventListener('click',()=>{
+      window.departureScroll=document.querySelector('#ha-column-view').scrollTop;
+    },{once:true,capture:true}));
     await press(mapLink);
+    const articleY=await page.evaluate(()=>window.departureScroll);
+    assert.ok(articleY>0,'Expected a scrolled article at departure');
     await arrived(target);
     await capture(target);
     assert.equal(await back.getAttribute('aria-label'),'回正文');

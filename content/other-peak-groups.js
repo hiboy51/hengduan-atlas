@@ -1,4 +1,4 @@
-const otherPeakGroups = {
+const otherPeakGroups ={
   "siguniang": {
     "title": "四姑娘山 · 四峰三沟",
     "lead": "四座山峰沿山脊由南向北依次升高。三条沟里，双桥沟最靠西，长坪沟夹在四峰西坡和对面的山脊之间。东南侧的海子沟一直延伸到高山湖群。",
@@ -13,10 +13,10 @@ const otherPeakGroups = {
           31.05576
         ],
         "kind": "peak",
-        "source": "https://www.peakwiki.org/en/peak.php?pid=15",
+        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "大峰在四峰最南端。向北，山脊先降到鞍部，再升到二峰。",
         "elevation": 5025,
-        "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -28,10 +28,10 @@ const otherPeakGroups = {
           31.06889
         ],
         "kind": "peak",
-        "source": "https://www.peakwiki.org/en/peak.php?pid=70",
+        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "二峰的山体主要由石英岩和石英砂岩组成，与北邻三峰的花岗岩不同。",
         "elevation": 5276,
-        "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -43,10 +43,10 @@ const otherPeakGroups = {
           31.08091
         ],
         "kind": "peak",
-        "source": "https://www.peakwiki.org/en/peak.php?pid=71",
+        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "三峰是幺妹峰南面最近的一座。两峰之间的山脊上有一道鞍部，峰顶相距约 2.9 公里。",
         "elevation": 5355,
-        "elevationSource": "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article",
+        "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
         "section": "四座山峰"
       },
       {
@@ -58,7 +58,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "place": "siguniang",
-        "source": "https://www.peakwiki.org/en/peak.php?pid=1",
+        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
         "note": "幺妹峰是四姑娘山的主峰，也是邛崃山脉最高峰。西侧陡坡上悬着几片小冰川。",
         "elevation": 6247.8,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
@@ -86,7 +86,10 @@ const otherPeakGroups = {
           31.1138315
         ],
         "source": "https://www.openstreetmap.org/node/4478835190",
-        "aliases": ["木骡子","木骡子草甸"],
+        "aliases": [
+          "木骡子",
+          "木骡子草甸"
+        ],
         "positionLabel": "木骡子草甸",
         "note": "长坪沟在四峰西侧。到了图钉所在的木骡子草甸，森林退到两旁，谷底变宽，四姑娘山西坡的陡壁就露了出来。"
       },
@@ -103,19 +106,22 @@ const otherPeakGroups = {
           31.0517257
         ],
         "source": "https://www.openstreetmap.org/way/379715040",
-        "aliases": ["花海子","花海子湿地"],
+        "aliases": [
+          "花海子",
+          "花海子湿地"
+        ],
         "positionLabel": "花海子湿地",
         "note": "海子沟是四峰东南侧一条曲折的槽谷。从图钉所在的花海子湿地往高处看，山谷分出支沟，两侧留有冰川刻出的湖盆。"
       }
     ],
     "sources": [
       [
-        "四姑娘山地质公园：四座毗连的雪峰",
-        "https://www.sgnsgeopark.cn/en/en/index.php?Itemid=293&id=526&option=com_content&view=article"
+        "四姑娘山地质公园 · 四座毗连的雪峰",
+        "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
       ],
       [
-        "阿坝州登山户外运动协会：不同角度识别四峰",
-        "https://www.amosa.com.cn/m/article?id=57972&mid=63882"
+        "四川在线 · 猫鼻梁观景台",
+        "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
       ],
       [
         "四姑娘山地质公园：幺妹峰西坡悬冰川",
@@ -128,10 +134,6 @@ const otherPeakGroups = {
       [
         "小金县人民政府：三沟一山",
         "https://www.xiaojin.gov.cn/xjxrmzf/c100130/202603/aaced635704040e2a7ce4441db78acee.shtml"
-      ],
-      [
-        "四姑娘山地质公园：三沟景观",
-        "https://www.sgnsgeopark.cn/guideline/methods"
       ],
       [
         "四姑娘山地质公园：双桥沟槽谷",
@@ -157,7 +159,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "place": "xian",
-        "source": "https://www.peakwiki.org/peak.php?pid=201",
+        "source": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
         "note": "北峰，山顶轮廓较平缓。北侧山脚有珍珠海。",
         "elevation": 5998.5,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
@@ -171,7 +173,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "place": "yang",
-        "source": "https://www.peakwiki.org/peak.php?pid=202",
+        "source": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
         "note": "央迈勇是三神山的南峰，也是最高的一座。它的峰顶尖削，北面的仙乃日山顶较平缓。",
         "elevation": 6033,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
@@ -185,7 +187,7 @@ const otherPeakGroups = {
         ],
         "kind": "peak",
         "place": "xianuo",
-        "source": "https://www.peakwiki.org/peak.php?pid=203",
+        "source": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
         "note": "夏诺多吉是三神山的东峰，岩层直立，峰顶尖削。",
         "elevation": 5951.3,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
@@ -226,7 +228,7 @@ const otherPeakGroups = {
         "label": "珍珠海",
         "kind": "lake",
         "place": "pearl",
-        "note": "珍珠海又称卓玛拉措。往南是仙乃日的北坡，往东北是冲古草甸。"
+        "note": "从珍珠海往南是仙乃日的北坡，往东北是冲古草甸。"
       },
       {
         "id": "chonggu",
@@ -258,16 +260,12 @@ const otherPeakGroups = {
         "https://www.daocheng.gov.cn/dcyw/article/727365"
       ],
       [
-        "稻城县人民政府：五色海",
-        "https://www.daocheng.gov.cn/lydt/article/261932"
-      ],
-      [
-        "中国邮政：三座雪峰与洛绒牛场",
-        "https://www.chinapost.com.cn/cn/stamp/2409/13190-1.htm"
-      ],
-      [
         "自然资源部、国家林草局：2023 年山峰高程公告",
         "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
+      ],
+      [
+        "四川在线 · 亚丁三座雪峰与山下的湖泊",
+        "https://sichuan.scol.com.cn/ggxw/202511/83162124.html"
       ]
     ]
   }

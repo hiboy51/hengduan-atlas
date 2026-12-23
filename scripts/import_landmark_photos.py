@@ -2,10 +2,13 @@
 
 Usage: python3 scripts/import_landmark_photos.py reviewed.json
 Input: {id: {"file": "Commons filename.ext", "caption": "...", "alt": "...",
+             "takenOn": "YYYY-MM-DD", "dateEvidence": "Commons EXIF DateTimeOriginal",
              "credit": "optional exact author credit from file page",
              "crop": [x, y, width, height]}}  # optional, in oriented original pixels
 Use a -view key for a verified observation photograph; the base key depicts the
 landmark itself. Editorial verification is required before adding each file.
+Use a verified capture date (year or month allowed if wholly within the window),
+never an upload date or a publication date. Cite the evidence for the date.
 For a reviewed photograph inside a CC BY 4.0 MDPI figure, supply
 publication={page, image, title}, a manual credit and crop when needed.
 Confirm the license covers the photo itself, not just the surrounding text.
@@ -23,6 +26,7 @@ from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from build import PHOTO_MANIFEST
+from material_dates import require_recent
 
 AGENT = "HengduanAtlas/1.0 (https://github.com/hiboy51/hengduan-atlas; licensed photo thumbnails)"
 API = "https://commons.wikimedia.org/w/api.php"
@@ -43,8 +47,8 @@ def lookup(names):
     for i in range(0, len(names), 20):
         batch = names[i:i+20]
         params = dict(action="query", titles="|".join("File:" + name for name in batch), redirects=1,
-                      prop="imageinfo", iiprop="url|extmetadata|mime|sha1", iiurlwidth=960,
-                      iiextmetadatafilter="LicenseShortName|LicenseUrl|Artist|Attribution|ImageDescription|ObjectName|UsageTerms",
+                      prop="imageinfo", iiprop="url|extmetadata|metadata|mime|sha1", iiurlwidth=960,
+                      iiextmetadatafilter="DateTimeOriginal|LicenseShortName|LicenseUrl|Artist|Attribution|ImageDescription|ObjectName|UsageTerms",
                       format="json", formatversion=2)
         query = json.loads(get(API + "?" + urlencode(params)))["query"]
         mapped = {x["from"]:x["to"] for key in ("normalized", "redirects") for x in query.get(key, [])}
@@ -77,7 +81,25 @@ def publication_info(item):
                             "LicenseUrl": {"value": "https://creativecommons.org/licenses/by/4.0/"}}}
 
 
+def check_capture_date(id, item, info=None):
+    taken = item.get("takenOn", "")
+    require_recent(taken, id)
+    if not isinstance(item.get("dateEvidence"), str) or not item["dateEvidence"].strip():
+        raise ValueError(f"{id}: missing capture-date evidence")
+    if info is None or info.get("sourceType") == "publication":
+        return
+    # MediaWiki's DateTime is the upload timestamp. Only compare capture fields.
+    original = info["extmetadata"].get("DateTimeOriginal", {}).get("value", "")
+    fields = [plain(original)] + [m["value"] for m in info.get("metadata", [])
+                                  if m["name"] == "DateTimeOriginal"]
+    for value in fields:
+        match = re.match(r"^(\d{4})[:-](\d{2})[:-](\d{2})\b", str(value))
+        if match and not "-".join(match.groups()).startswith(taken):
+            raise ValueError(f"{id}: reviewed date {taken} conflicts with DateTimeOriginal {value}")
+
+
 def process(id, item, info):
+    check_capture_date(id, item, info)
     if info["mime"] not in {"image/jpeg","image/png","image/webp","image/tiff"}:
         raise ValueError(f"not a still photo: {info['mime']}")
     attrs = info["extmetadata"]
@@ -124,6 +146,7 @@ def process(id, item, info):
     return ({"alsoObservation": True} if item.get("alsoObservation") else {}) | {
             "url":info["descriptionurl"],"title":info["title"],"author":author,
             "license":license_name,"licenseUrl":deed,"caption":item["caption"],"alt":item["alt"],
+            "takenOn":item["takenOn"],"dateEvidence":item["dateEvidence"].strip(),
             "width":width,"height":height} | ({"crop":crop} if crop else {}) | (
             {"sourceType": "publication"} if info.get("sourceType") == "publication" else {})
 
@@ -135,6 +158,8 @@ def main():
     approved=json.loads(args.review.read_text(encoding="utf-8"))
     photos=json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     assert all(re.fullmatch(r"[a-z0-9-]+",id) for id in approved), "invalid landmark ID"
+    for id, item in approved.items():
+        check_capture_date(id, item)
     commons_names = list(dict.fromkeys(data["file"] for data in approved.values() if "publication" not in data))
     files = lookup(commons_names) if commons_names else {}
     DIR.mkdir(exist_ok=True)

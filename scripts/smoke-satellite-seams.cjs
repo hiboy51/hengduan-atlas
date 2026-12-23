@@ -11,6 +11,11 @@ assert.ok(['desktop', 'mobile', 'both'].includes(device), 'Unknown satellite vie
 const captures = device === 'both' ? process.argv[3] : process.argv[4];
 const timeout = 30000;
 const scenarios = [
+  ['songduo','#place=songduo-pass','close-yading','core-songduo-pass'],
+  ['dege','#place=dege-press','close-dege','core-dege-press'],
+  ['lugu','#place=lugu','close-lugu','core-lugu'],
+  ['xindu','#group=xindu','close-xindu-group'],
+  ['sanjiangyuan','#group=sanjiangyuan','close-sanjiangyuan-group'],
   ['cuopu-sisters','#place=cuopu-sisters','close-cuopu','core-cuopu-lake'],
   ['zhuka-village','#place=zhuka-village','close-zhuka-village','core-zhuka-village'],
   ['qamdo-town','#place=qamdo-town','close-qamdo-town','core-qamdo-town'],
@@ -84,10 +89,12 @@ async function main(){
           assert.deepEqual(errors,[],name+' failed to render all satellite layers');
           if(name==='genie-south'||name==='siguniang'){
             await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.rimImagery===id,imagery,{timeout});
-            assert.equal(await page.locator('#ha-closeup-credit').getAttribute('hidden'),null);
+            const credit=page.locator('#ha-secondary-credit');
+            assert.equal(await credit.getAttribute('hidden'),null);
+            assert.match(await credit.textContent(),/过渡影像 Sentinel-2 L2A · .*?约 \d+ 米/);
           }
-          if(name==='zoige') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
-          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town'].includes(name);
+          if(name==='zoige'||name==='sanjiangyuan') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
+          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name);
           if(inspect) await checkCoverage(scene,name);
           if(station){
             const credit=page.locator('#ha-secondary-credit');
@@ -99,11 +106,19 @@ async function main(){
           }
           const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
           await shot('');
-          if(['siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town'].includes(name)){
+          if(['siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name)){
             const canvas=scene.locator(':scope > canvas');
-            const {x,y,width,height}=await canvas.boundingBox();
+            // A cluster label can sit at the old fixed start, especially at 320px.
+            const {sx,sy,ex,ey}=await canvas.evaluate(node=>{
+              const box=node.getBoundingClientRect();
+              for(const v of [.50,.70,.32,.62,.22]) for(const u of [.31,.18,.42,.53]){
+                const sx=box.x+box.width*u,sy=box.y+box.height*v;
+                if([-6,0,6].every(dx=>document.elementFromPoint(sx+dx,sy)===node))
+                  return {sx,sy,ex:sx+box.width*.24,ey:sy-box.height*.06};
+              }
+              throw Error('No clear drag start on the terrain canvas');
+            });
             const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);
-            const sx=x+width*.31,sy=y+height*.50,ex=sx+width*.24,ey=sy-height*.06;
             if(mobile){
               const cdp=await page.context().newCDPSession(page);
               const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});

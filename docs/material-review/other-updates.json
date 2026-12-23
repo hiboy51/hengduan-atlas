@@ -1,0 +1,99 @@
+{
+  "reviewed": "2026-12-23",
+  "items": [
+    {
+      "scope": "external/balang-shengdu/observation",
+      "subject": "从八郎生都观景平台望雅拉雪山",
+      "old": "https://www.xinhuanet.com/politics/20241102/9b369a6dbb254e888fde65810b939ec3/202411029b369a6dbb254e888fde65810b939ec3_46205b21061a41c98493f4f2d1b1b371.jpg",
+      "query": "核图页和图号 · 从八郎生都观景平台望雅拉雪山（第 2 图）",
+      "checked": [
+        "https://www.xinhuanet.com/politics/20241102/9b369a6dbb254e888fde65810b939ec3/202411029b369a6dbb254e888fde65810b939ec3_46205b21061a41c98493f4f2d1b1b371.jpg",
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山"
+      ],
+      "selected": [
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山"
+      ],
+      "note": "新华社图注，八郎生都观景平台"
+    },
+    {
+      "scope": "external/zoige-yellow-river-bend/place",
+      "subject": "白河汇入黄河处的九曲第一湾航拍",
+      "old": "https://www.xinhuanet.com/photo/2023-09/11/1129856815_16944191895541n.JPG",
+      "query": "核图页和图号 · 从空中看低云下的黄河九曲第一湾（第 1 图）",
+      "checked": [
+        "https://www.xinhuanet.com/photo/2023-09/11/1129856815_16944191895541n.JPG",
+        "https://www.news.cn/photo/2023-09/11/c_1129856815.htm"
+      ],
+      "selected": [
+        "https://www.news.cn/photo/2023-09/11/c_1129856815.htm"
+      ],
+      "note": "新华社《黄河之水天上来 壮美九曲第一湾》首图图注"
+    },
+    {
+      "scope": "external/zhaling/place",
+      "subject": "扎陵湖岸线与初春湖冰航拍",
+      "old": "https://www.xinhuanet.com/photo/20260311/14391a5cb9a54423863453fac441a192/2026031114391a5cb9a54423863453fac441a192_20260311142dadb8a64c4af2a6ac5034f2bbec63.jpg",
+      "query": "核图页和图号 · 扎陵湖的弧形岸线和湖冰上的裂纹（第 1 图）",
+      "checked": [
+        "https://www.xinhuanet.com/photo/20260311/14391a5cb9a54423863453fac441a192/2026031114391a5cb9a54423863453fac441a192_20260311142dadb8a64c4af2a6ac5034f2bbec63.jpg",
+        "https://www.news.cn/photo/20260311/14391a5cb9a54423863453fac441a192/c.html"
+      ],
+      "selected": [
+        "https://www.news.cn/photo/20260311/14391a5cb9a54423863453fac441a192/c.html"
+      ],
+      "note": "新华社《春日黄河源》首图图注"
+    },
+    {
+      "scope": "text",
+      "old": "https://sichuan.scol.com.cn/ggxw/202508/83100755.html",
+      "query": "核查选点原文、地名与季节 · 下则通村旁的伊拉卡草甸上，格聂之眼是一处季节性浅塘，水草环绕塘边。",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202508/83100755.html",
+        "https://sichuan.scol.com.cn/ggxw/202608/83307887.html"
+      ],
+      "selected": [
+        "https://sichuan.scol.com.cn/ggxw/202608/83307887.html"
+      ],
+      "note": "按原文核对选点。四川在线《C 位追山》第 10 期标注 2026-08-20。正文核实格聂主峰归属、理塘县西南方位及伊拉卡草甸上的季节性浅塘。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sohu.com/a/1079081023_121106884",
+      "query": "核查选点原文、地名与季节 · 2026 年彩林专题选用七色海说明木格措秋色。沿月牙形湖岸可以对照水面和林带。 四川省林学会 2026 年推介的彩林观赏地包括康定木格措。取景区主湖，与七色海分列。",
+      "checked": [
+        "https://www.sohu.com/a/1079081023_121106884",
+        "https://www.scpo.cn/Review/Detail/1e5f2186-8aef-4641-998b-38ca2e79f383"
+      ],
+      "selected": [
+        "https://www.scpo.cn/Review/Detail/1e5f2186-8aef-4641-998b-38ca2e79f383"
+      ],
+      "note": "按原文核对选点。中国西部图片库 2026-11-07 彩林专题，介绍当年 10 月 29 日发布的观赏地点。甘孜部分列出康定木格措，图注单列七色海。仅为选点依据，不作为实拍日期。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sohu.com/a/1088390247_121106884",
+      "query": "核查选点原文、地名与季节 · 毕棚沟山谷里的龙王海，秋天的山色映在湖面上。 秋天，磐羊湖的水面映出彩林和远处的雪峰。",
+      "checked": [
+        "https://www.sohu.com/a/1088390247_121106884",
+        "https://sichuan.scol.com.cn/ggxw/202610/83342655.html"
+      ],
+      "selected": [
+        "https://sichuan.scol.com.cn/ggxw/202610/83342655.html"
+      ],
+      "note": "按原文核对选点。四川在线《遥望雪山》第 92 期标注 2026-10-20，明确记录龙王海、磐羊湖的雪峰和彩林倒影。"
+    },
+    {
+      "scope": "landmark/five-flower-lake",
+      "old": "https://commons.wikimedia.org/wiki/File:%E4%B9%9D%E5%AF%A8%E6%B2%9F%E4%BA%94%E8%8A%B1%E6%B5%B7_3.jpg",
+      "query": "Commons 文件名、地理邻域与分类 · 五花海 / Five Flower Lake / Multi-Colored Lake Jiuzhai / 五花海 2026 2025 新华社记者 摄 照片 after:2022-01-01 / “五花海” 摄 现场 照片 after:2022-01-01 (site:cicphoto.com OR site:news.cn OR site:people.com.cn OR site:chinanews.com.cn OR site:scpo.cn)",
+      "checked": [
+        "https://sj.scpo.cn/detail/68446",
+        "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-2.jpg"
+      ],
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-2.jpg"
+      ],
+      "note": "五花海近岸，水下的倒木斜穿过对岸树林的倒影。Commons 原片 EXIF DateTimeOriginal，CC0 1.0。 改用 2026 年 5 月的照片，可同时对照近岸倒木和水面的树林倒影。"
+    }
+  ]
+}

@@ -11,14 +11,26 @@ async function check(browser,width){
   const read=async id=>{
     await page.waitForFunction(id=>new URLSearchParams(location.hash.slice(1)).get('place')===id,id);
     await page.locator('.viewpoint-graphic .sight-distance').waitFor();
-    if(mobile)await page.locator('button[data-mobile-view=reading]').click();
+    const reading=page.locator('button[data-mobile-view=reading]');
+    if(mobile&&await reading.getAttribute('aria-pressed')!=='true')await reading.click();
     const panel=page.locator('#ha-reading-panel');
-    const photos=panel.locator('.external-photo-list a');
-    await photos.first().waitFor();
-    assert.deepEqual(await photos.evaluateAll(links=>links.map(a=>[a.dataset.referenceRole,a.target])),[['observation','_blank'],['place','_blank']]);
-    assert.match(await photos.first().innerText(),/雅拉/);
+    const view=panel.locator('.viewpoint-reading');
+    await view.waitFor();
+    const station=id==='yuzixi'?'鱼子西':'格底拉姆';
+    const next=id==='yuzixi'?'ge-di-la-mu':'yuzixi';
+    assert.ok((await page.locator('#ha-title').textContent()).includes(station),id);
+    assert.equal(await panel.locator('figure.landmark-photo').count(),0,id);
+    for(const role of ['place','observation']){
+      const link=panel.locator('.external-photo-list a[data-reference-role="'+role+'"]');
+      assert.equal(await link.count(),1,id);
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.match(await link.textContent(),/20[0-9]{2}-/);
+    }
+    assert.match(await view.locator('p').first().textContent(),/雅拉/);
+    assert.match(await view.locator('.sight-distance-reading').textContent(),/直线.*地形示意/);
+    assert.equal(await view.locator('a[href="#place=yala"]').count(),1);
+    assert.equal(await panel.locator('[data-trip-target="'+next+'"]').count(),1);
     assert.ok(await panel.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
-    assert.equal(await panel.locator('.external-photo-list img,.external-photo-list iframe').count(),0);
     await panel.screenshot({path:'dist/'+id+'-'+width+'.jpg'});
   };
   try{

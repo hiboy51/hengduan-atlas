@@ -15,7 +15,8 @@ Examples
 import argparse
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import datetime
+from material_dates import cutoff, require_recent, today_in_china
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -65,20 +66,27 @@ def _read_json(url):
 def meta(scene, cache=CACHE):
     if not SCENE.fullmatch(scene):
         raise ValueError(f'Invalid scene identifier {scene}')
+    day = datetime.strptime(scene.split('_')[2], '%Y%m%d').date().isoformat()
+    require_recent(day, scene)
     path = _path(cache, 'scene', scene)
-    if path.exists():
-        return json.loads(path.read_text())
-    item = _read_json(f'{SENTINEL_ITEMS}/{scene}')
-    if item['id'] != scene or item['collection'] != 'sentinel-2-l2a':
+    cached = path.exists()
+    item = json.loads(path.read_text()) if cached else _read_json(f'{SENTINEL_ITEMS}/{scene}')
+    if (item['id'] != scene or item['collection'] != 'sentinel-2-l2a'
+            or item['properties']['datetime'][:10] != day):
         raise ValueError('Invalid Sentinel metadata')
-    _save(path, json.dumps(item).encode())
+    if not cached:
+        _save(path, json.dumps(item).encode())
     return item
 
 
-def candidates(point, lo='2023-01-01', hi=None, cloud=10, limit=100, *, cache=CACHE):
+def candidates(point, lo=None, hi=None, cloud=10, limit=100, *, cache=CACHE):
     """Return a bounded shortlist. Scene-level cloud cover does not clear a local window."""
     x, y = point
-    hi = hi or date.today().isoformat()
+    today = today_in_china()
+    lo = max(lo or '', cutoff(today).isoformat())
+    hi = min(hi or today.isoformat(), today.isoformat())
+    if lo > hi:
+        raise ValueError('Search interval lies outside the five-year window')
     params = {
         'collections': 'sentinel-2-l2a', 'bbox': f'{x-.0001:.6f},{y-.0001:.6f},{x+.0001:.6f},{y+.0001:.6f}',
         'datetime': f'{lo}T00:00:00Z/{hi}T23:59:59Z', 'limit': limit,

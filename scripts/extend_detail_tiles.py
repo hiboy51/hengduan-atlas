@@ -3,15 +3,12 @@
 import argparse
 from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from io import BytesIO
 import json
 import math
 from pathlib import Path
 import re
-from urllib.parse import urlencode
 
 import numpy as np
-from PIL import Image
 import rasterio
 from rasterio.enums import Resampling
 from rasterio.transform import from_bounds
@@ -19,12 +16,10 @@ from rasterio.vrt import WarpedVRT
 
 from build import PROJECT
 from build_detail_tiles import (DEM_ROOT, CORE_SIZES_KM, SENTINEL_SCENES, area_bounds,
-                                crop_imagery, get, reviewed_layers, write_literal)
+                                SENTINEL_ITEMS, crop_imagery, reviewed_layers, write_literal)
 from build_landmark_elevations import GRIDS
 from check import read_literal
-
-MOSAIC_SOURCE = "https://cloudless.eox.at/documentation/product-list"
-WMS = "https://tiles.maps.eox.at/wms"
+from material_dates import image_period, today_in_china
 
 
 def crop_grid(bounds):
@@ -53,22 +48,14 @@ def crop_grid(bounds):
     }
 
 
-def crop_photo(bounds, point, place, cache, *, resolution_m=10):
-    west, south, east, north = bounds
-    width = round((east-west)*111320*math.cos(math.radians(point[1]))/resolution_m)
-    height = round((north-south)*111320/resolution_m)
-    params = {"service": "WMS", "request": "GetMap", "version": "1.1.1", "layers": "s2cloudless",
-              "styles": "", "format": "image/jpeg", "srs": "EPSG:4326",
-              "bbox": ",".join(map(str, bounds)), "width": width, "height": height}
-    path = get(f"{WMS}?{urlencode(params)}", cache / f"{place}-{width}x{height}.jpg")
-    with Image.open(path) as image:
-        rgb = image.convert("RGB")
-    if rgb.size != (width, height) or np.asarray(rgb).std(axis=(0, 1)).min() < 4:
-        raise ValueError("Incomplete satellite image")
-    encoded = BytesIO()
-    rgb.save(encoded, "WEBP", quality=90, method=4)
-    return {"bounds": bounds, "w": width, "h": height, "step": resolution_m, "source": MOSAIC_SOURCE,
-            "mosaic": "eox-2016", "image": "data:image/webp;base64," + b64encode(encoded.getvalue()).decode()}
+def verified_scene(photo, key):
+    """Legacy refreshes can only reuse a dated, single-pass Sentinel product."""
+    image_period(photo, key, today_in_china())
+    scene = photo["source"].rsplit("/", 1)[-1]
+    if (not re.fullmatch(r"S2[A-Z]_\d{2}[A-Z]{3}_\d{8}_\d+_L2A", scene)
+            or photo["source"] != f"{SENTINEL_ITEMS}/{scene}" or len(photo.get("sources", [])) > 1):
+        raise ValueError(f"{key}: use sentinel_scene.py or sentinel_mosaic.py to review a new scene")
+    return scene
 
 
 def landmarks():
@@ -118,22 +105,27 @@ def main():
     verified_footprints = set()
     for identifier, photo in read_literal("data/imagery/detail-satellite.js").items():
         place = identifier.removeprefix("core-")
-        if photo.get("acquired") and place in tasks:
-            SENTINEL_SCENES[place] = photo["source"].rsplit("/", 1)[1]
+        if place in tasks:
+            SENTINEL_SCENES[place] = verified_scene(photo, identifier)
             if photo.get("footprint") == "scl":
                 verified_footprints.add(place)
 
     def build(key):
         scene = SENTINEL_SCENES.get(key)
-        variant = scene or "eox-2016"
-        path = cache / f"{key}-{args.size:g}-{variant}.json"
+        if not scene:
+            raise ValueError(f"{key}: select a dated Sentinel-2 scene with sentinel_scene.py")
+        path = cache / f"{key}-{args.size:g}-{scene}.json"
         if path.exists():
-            return json.loads(path.read_text())
-        dem = crop_grid(inside_parent(points[key], elevation[parents[key]]["bounds"], args.size))
-        dem.update({"parent": parents[key], "label": names[key]})
-        photo = (crop_imagery(dem["bounds"], points[key][1], key, cache,
-                              verified_footprint=key in verified_footprints) if scene
-                 else crop_photo(dem["bounds"], points[key], key, cache))
+            dem, photo = json.loads(path.read_text())
+        else:
+            dem = crop_grid(inside_parent(points[key], elevation[parents[key]]["bounds"], args.size))
+            dem.update({"parent": parents[key], "label": names[key]})
+            photo = crop_imagery(dem["bounds"], points[key][1], key, cache,
+                                 verified_footprint=key in verified_footprints)
+        if verified_scene(photo, key) != scene or dem["bounds"] != photo["bounds"]:
+            raise ValueError(f"{key}: source or bounds differ from reviewed scene")
+        if path.exists():
+            return [dem, photo]
         result = [dem, photo]
         path.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         return result

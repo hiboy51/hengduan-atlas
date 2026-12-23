@@ -1,6 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const library=require('node:vm').runInNewContext(require('node:fs').readFileSync('content/column-library.js','utf8')+'\ncolumnLibrary');
+const references=require('node:vm').runInNewContext(require('node:fs').readFileSync('content/external-landmark-photos.js','utf8')+'\nlandmarkExternalPhotos');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 
 async function check(browser,width){
@@ -13,7 +14,7 @@ async function check(browser,width){
   await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
   const view=page.locator('#ha-column-view');
   let count=0;
-  for(const [topic,{articles}] of Object.entries(library))for(const {id,title,areaChart,fieldPhotos} of articles){
+  for(const [topic,{articles}] of Object.entries(library))for(const {id,title,areaChart,fieldPhotos,fieldReferences} of articles){
     await page.evaluate(hash=>location.hash=hash,'topic='+topic+'&article='+id);
     await page.waitForFunction(title=>document.querySelector('#ha-column-title').textContent===title,title);
     if(mobile&&!await page.locator('[data-long-read]').count())await page.locator('.journal-tools button:last-child').click();
@@ -24,6 +25,17 @@ async function check(browser,width){
     }
     assert.ok(await view.evaluate(el=>el.scrollWidth<=el.clientWidth+1),id);
     assert.equal(await view.locator('.field-photo img').count(),Object.keys(fieldPhotos||{}).length||0,id);
+    for(const [section,[place,role]] of Object.entries(fieldReferences||{})){
+      const photos=references[place].filter(photo=>photo.role===role);
+      assert.ok(photos.length,id+' '+place);
+      const links=view.locator('#ha-column-section-'+section+' .external-photo-list a');
+      assert.deepEqual(await links.evaluateAll(items=>items.map(a=>a.getAttribute('href'))),Array.from(photos,p=>p.url));
+      for(const [index,photo] of photos.entries()){
+        const link=links.nth(index);
+        assert.equal(await link.getAttribute('target'),'_blank');
+        assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
+      }
+    }
     if(areaChart){
       assert.equal(await view.locator('.area-track').count(),2);
       assert.match(await view.locator('.ice-area').textContent(),/1.38 ± 0.06/);

@@ -45,4 +45,15 @@ async function checkReadingClick(page,responseBudget=30000){
   },null,{polling:80,timeout:budget}),responseBudget);
 }
 
-module.exports={checkMapClick,checkReadingClick};
+// The page may keep an image request open forever. Bound both the lookup and decode.
+async function checkImageDecode(image,timeout){
+  await image.evaluate(async (node,ms)=>{
+    let timer;
+    const deadline=new Promise((_,reject)=>{
+      timer=setTimeout(()=>reject(Error('Image did not decode: '+node.alt)),ms);
+    });
+    try{await Promise.race([node.decode(),deadline]);}
+    finally{clearTimeout(timer);}
+  },timeout,{timeout});
+}
+module.exports={checkMapClick,checkReadingClick,checkImageDecode};

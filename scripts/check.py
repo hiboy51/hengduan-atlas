@@ -1,6 +1,8 @@
 """Validate the offline build and the landmark data contracts."""
 
 import argparse
+from material_replacements import check_replacements
+from material_dates import check_materials, require_recent
 from base64 import b64decode
 import gzip
 import hashlib
@@ -83,11 +85,31 @@ def check_data():
     assert "close-genie-south" in rims
     outer_images = read_literal("data/imagery/satellite-rims.js")
     review = json.loads((PROJECT / "data/imagery/satellite-rims.json").read_text())
-    assert review["layer"] == "s2cloudless" and review["year"] == 2016
+    assert review["layer"] == "sentinel-2-l2a"
     assert outer_images.keys() == review["tiles"].keys() <= rims.keys()
+    regional = json.loads((PROJECT / "data/imagery/regional-review.json").read_text())
+    assert regional["layer"] == "MODIS_Terra_CorrectedReflectance_TrueColor"
+    mosaics = {key: item for key, item in imagery.items() if item.get("mosaic")}
+    assert regional["tiles"].keys() == mosaics.keys() == {"regional", "overview-context", "close-sanjiangyuan-group"}
+    for key, tile in mosaics.items():
+        details = regional["tiles"][key]
+        assert all(details[field] == tile[field] for field in ("bounds", "w", "h", "step", "source", "acquired", "mosaic")), key
+        assert hashlib.sha256(b64decode(tile["image"].split(",")[1], validate=True)).hexdigest() == details["sha256"], key
+        if key == "close-sanjiangyuan-group":
+            assert details["parent"] == "regional" and tile["acquired"] == mosaics["regional"]["acquired"]
+        else:
+            inputs = details["inputs"]
+            assert [min(inputs), max(inputs)] == tile["acquired"].split("/"), key
+            for day in inputs:
+                assert len(day) == 10
+                require_recent(day, key)
+            assert all(re.fullmatch("[a-f0-9]{64}", v) for v in inputs.values())
+            assert 0 < details["minimumObservations"] <= len(inputs), key
     for key, encoded in outer_images.items():
         entry = review["tiles"][key]
         assert entry["bounds"] == rims[key]["bounds"], key
+        assert entry["acquired"] == imagery[key]["acquired"] and entry["source"] == imagery[key]["source"], key
+        assert not entry["nodata"] and 0 <= entry["cloudAndShadowPct"] <= 5, key
         prefix, payload = encoded.split(",", 1)
         assert prefix == "data:image/webp;base64", key
         assert hashlib.sha256(b64decode(payload, validate=True)).hexdigest() == entry["sha256"], key
@@ -226,7 +248,7 @@ def check_data():
             assert west <= lon <= east and south <= lat <= north, f"Landmark outside its HD core: {place}"
         assert len(b64decode(terrain["height"], validate=True)) == 2 * terrain["w"] * terrain["h"]
         assert photo["image"].startswith("data:image/webp;base64,")
-        assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", photo.get("acquired", "")) or photo.get("mosaic") == "eox-2016", f"Missing imagery provenance: {place}"
+        assert re.fullmatch(r"20\d{2}-\d{2}-\d{2}", photo.get("acquired", "")), f"Missing imagery provenance: {place}"
         assert urlsplit(photo["source"]).scheme == "https", f"Missing source URL: {place}"
     atlas = (PROJECT / "src/atlas.js").read_text(encoding="utf-8")
     base_coords = re.search(r"const geographicPlaces=\{(.*?)\n\};", atlas, re.S).group(1)
@@ -282,10 +304,16 @@ def check_data():
     # A plate specific to an article must carry that article's ID and be used in its fieldPhotos.
     columns = (PROJECT / "content/column-library.js").read_text(encoding="utf-8")
     article_photos = set()
+    plates_index = read_literal("content/satellite-plates.js")
+    for name, plate in plates_index.items():
+        assert plate["tile"] == "core-" + name and plate["tile"] in core_imagery and plate["caption"], name
+        assert "src" not in plate, "Satellite plates must use the original atlas tile"
     for article in re.split(r"\bid\s*:\s*", columns)[1:]:
         article_id = re.match(r"""['"]([a-z0-9-]+)['"]""", article).group(1)
         for plates in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
             keys = set(re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            satellite_keys = set(re.findall(r"""\bsatellite\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            assert satellite_keys <= plates_index.keys(), f"Missing satellite plate in {article_id}"
             assert keys <= photos.keys(), f"Missing field photograph in {article_id}: {keys - photos.keys()}"
             if article_id in keys:
                 article_photos.add(article_id)
@@ -324,8 +352,8 @@ def check_data():
             link = urlsplit(entry["url"])
             assert link.scheme == "https" and link.hostname and not link.username and not link.password, id
             assert not re.search(r"(?:^|[&;])(?:xsec_token|access_token|password)=", link.query, re.I), id
-            assert entry["role"] in {"place", "observation"} and entry["title"] and entry["source"], id
-            assert entry["role"] != "observation" or id in sightings, id
+            assert entry["role"] in {"place", "observation", "both"} and entry["title"] and entry["source"], id
+            assert entry["role"] == "place" or id in sightings, id
     print(f"Validated {sum(map(len, external_photos.values()))} external photo references for {len(external_photos)} landmarks.")
     print(f"Validated {len(photos)} attributed landmark photographs.")
     dual = {place for place, kind in primary_types.items()
@@ -349,6 +377,8 @@ def check_data():
     missing_roles = []
     for id in sorted(dual):
         roles = {entry["role"] for entry in external_photos.get(id, [])}
+        if "both" in roles:
+            roles = {"place", "observation"}
         if id in photos:
             roles.add("place")
         if id + "-view" in photos or photos.get(id, {}).get("alsoObservation"):
@@ -474,6 +504,10 @@ def check_streaming_build(index):
     assert set(sizes) == bundles, 'Missing byte counts for map progress.'
     rims = read_literal("data/terrain/satellite-rims.js")
     outer_images = read_literal("data/imagery/satellite-rims.js")
+    plate_specs = read_literal("content/satellite-plates.js")
+    previews = {item["tile"]: key for key, item in plate_specs.items()}
+    scenes = set(re.findall(r'"src":"(tiles/scene-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
+    assert len(scenes) == len(previews) == len(plate_specs)
     for bundle in sorted(bundles):
         name = re.fullmatch(r"tiles/([a-z0-9-]+)-([0-9a-f]{12})\.json", bundle)
         assert name, f"Invalid or non-relative tile path: {bundle}"
@@ -481,6 +515,10 @@ def check_streaming_build(index):
         assert len(payload) == int(sizes[bundle]), bundle
         assert hashlib.sha256(payload).hexdigest().startswith(name[2]), f"Tile digest mismatch: {bundle}"
         layers = json.loads(payload)
+        if name[1] in previews:
+            key = previews.pop(name[1])
+            path, = [p for p in scenes if p.startswith(f"tiles/scene-{key}-")]
+            assert (index.parent / path).read_bytes() == b64decode(layers["image"].split(",")[1])
         if name[1] in rims:
             assert layers.pop("rim") == rims.pop(name[1]), f"Wrong intermediate DEM: {bundle}"
         if name[1] in outer_images:
@@ -493,9 +531,13 @@ def check_streaming_build(index):
             expected = {"height", "light"}
         assert set(layers) == expected, f"Wrong layer fields: {bundle}"
         assert all(isinstance(layer, str) and layer for layer in layers.values()), f"Empty layer: {bundle}"
-    assert not rims and not outer_images, "Unbundled satellite surround"
+    assert not previews and not rims and not outer_images, "Unbundled satellite surround"
     photo_paths = set(re.findall(r'"src":"(tiles/photo-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
-    assert len(photo_paths) == len(json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8")))
+    photo_index = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
+    assert len(photo_paths) == len(photo_index)
+    for key in photo_index:
+        payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
+        assert f"tiles/photo-{key}-{hashlib.sha256(payload).hexdigest()[:12]}.webp" in photo_paths, key
     plates = set(re.findall(r'"src":"(tiles/plate-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
     originals = read_literal("data/imagery/photographs.js")
     assert len(plates) == len(originals)
@@ -507,7 +549,7 @@ def check_streaming_build(index):
     shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)
     assert (index.parent / shade).read_bytes() == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
     icons = set(re.findall(r'href="(tiles/favicon-[0-9a-f]{12}\.(?:png|svg))"', page))
-    for name in photo_paths | plates | {shade, national} | icons:
+    for name in photo_paths | plates | scenes | {shade, national} | icons:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
     print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")
@@ -517,8 +559,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--web", type=Path, help="Also validate the generated web entry page and its referenced tiles.")
     args = parser.parse_args()
+    check_materials()
+    check_replacements()
     check_data()
-    check_page(include_preview(expand(ENTRY)))
+    offline = include_preview(expand(ENTRY))
+    check_page(offline)
+    built = PROJECT / "dist/index.html"
+    if built.exists():
+        assert built.read_bytes() == offline.encode("utf-8"), "Stale offline file. Run python3 scripts/build.py."
     print("Offline HTML build validated.")
     if args.web:
         check_streaming_build(args.web)

@@ -43,8 +43,9 @@ def elevation():
             "label":"三江源 · 东部源区","height":b64encode(np.rint(output).astype('<i2').tobytes()).decode()}
 
 
-def satellite():
-    original=read_literal('data/imagery/satellite.js')['regional']
+def satellite(original=None):
+    if original is None:
+        original=read_literal('data/imagery/satellite.js')['regional']
     west,south,east,north=original['bounds']
     w,h=original['w'],original['h']
     x0,y0,x1,y1=BOUNDS
@@ -54,7 +55,7 @@ def satellite():
     tile=img.resize((round(box[2]-box[0]),round(box[3]-box[1])),Image.Resampling.BILINEAR,box=box)
     result=BytesIO();tile.save(result,'WEBP',quality=90,method=4)
     return {"bounds":BOUNDS,"w":tile.width,"h":tile.height,"step":original['step'],
-            "source":"https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/","mosaic":"blue-marble-2004-07",
+            "source":original['source'],"mosaic":original['mosaic'],"acquired":original['acquired'],
             "image":"data:image/webp;base64,"+b64encode(result.getvalue()).decode()}
 
 

@@ -10,8 +10,25 @@ async function check(browser,width){
   page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(base).origin)external.push(r.url())});
   const route=value=>page.waitForFunction(value=>location.hash.includes(value),value);
   const read=async()=>{
-    if(mobile)await page.locator('button[data-mobile-view=reading]').click();
+    const reading=page.locator('button[data-mobile-view=reading]');
+    if(mobile&&await reading.getAttribute('aria-pressed')!=='true')await reading.click();
     await page.locator('#ha-reading-panel').waitFor();
+  };
+  const checkPhoto=async (label,kind)=>{
+    const facts=page.locator('#ha-place-facts');
+    await facts.waitFor();
+    assert.equal(await facts.locator('figure.photo').count(),kind==='embedded'?1:0,label);
+    if(kind==='embedded'){
+      const image=facts.locator('figure.photo img');
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img=>img.decode());
+      assert.ok((await image.getAttribute('alt')).includes('双桥沟'));
+    }else{
+      const links=facts.locator('.external-photo-list a[data-reference-role="'+kind+'"]');
+      assert.ok(await links.count(),label);
+      assert.ok((await links.first().textContent()).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'长坪沟'));
+    }
+    assert.ok((await facts.locator('#ha-description').textContent()).trim(),label+' description');
   };
   const trip=async(id,hash)=>{
     await page.locator('#ha-place-facts [data-trip-target="'+id+'"]').click();
@@ -24,27 +41,36 @@ async function check(browser,width){
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await read();
     const panel=page.locator('#ha-reading-panel');
-    await panel.locator('.landmark-photo img').evaluate(n=>n.decode());
+    await checkPhoto('siguniang','place');
+    assert.match(await page.locator('#ha-title').textContent(),/幺妹峰/);
     await page.evaluate(()=>document.fonts.ready);
-    await page.locator('[data-trip-target=maobiliang]').evaluate(n=>n.scrollIntoView({block:'center'}));
+    await panel.locator('[data-trip-target=maobiliang]').evaluate(n=>n.scrollIntoView({block:'start'}));
     // Capture the actual click position after any browser focus scrolling.
     await panel.evaluate(n=>n.addEventListener('click',()=>window.departureTop=n.scrollTop,{capture:true,once:true}));
     await trip('maobiliang','place=maobiliang');
     assert.equal(await panel.evaluate(n=>n.scrollTop),0);
     await page.locator('.viewpoint-graphic').waitFor();
-    const link=page.locator('.external-photo-list a[data-reference-role=observation]');
-    assert.match(await link.innerText(),/幺妹峰.*帽子云/);
-    assert.equal(await link.getAttribute('target'),'_blank');
-    assert.ok(await link.evaluate(a=>a.closest('aside').nextElementSibling.dataset.photoKind==='place'));
+    await checkPhoto('maobiliang','observation');
+    const view=panel.locator('.viewpoint-reading');
+    await view.waitFor();
+    assert.match(await page.locator('#ha-title').textContent(),/猫鼻梁/);
+    assert.match(await view.locator('p').first().textContent(),/幺妹峰/);
+    assert.match(await view.locator('.sight-distance-reading').textContent(),/直线.*地形示意/);
+    assert.equal(await view.locator('a[href="#place=siguniang"]').count(),1);
+    assert.equal(await panel.locator('[data-trip-target=siguniang-changping]').count(),1);
     await page.locator('#ha-reading-panel').screenshot({path:'dist/maobiliang-'+width+'.jpg'});
     await page.goBack();
     await route('place=siguniang');
     await read();
     const previous=await page.evaluate(()=>window.departureTop);
-    assert.ok(previous>0);
+    // A shorter article can now fit on the desktop without scrolling.
+    const range=await panel.evaluate(n=>n.scrollHeight-n.clientHeight);
+    assert.ok(previous>0||range<=1,'Exercise restoration when the panel scrolls');
     await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-reading-panel').scrollTop-y)<2,previous);
     await trip('siguniang-changping','member=siguniang-changping');
+    await checkPhoto('siguniang-changping','place');
     await trip('shuangqiao','place=shuangqiao');
+    await checkPhoto('shuangqiao','embedded');
     await page.goBack();
     await route('member=siguniang-changping');
     await page.goBack();
@@ -52,6 +78,11 @@ async function check(browser,width){
     await read();
     await page.locator('#ha-place-facts .trip-article').click();
     await route('article=siguniang-ridge');
+    await page.locator('#ha-column-body').waitFor();
+    assert.match(await page.locator('#ha-column-title').textContent(),/幺妹峰/);
+    const ridge=page.locator('#ha-column-section-1 .external-photo-list a[data-reference-role=observation]');
+    assert.match(await ridge.first().textContent(),/猫鼻梁.*幺妹峰/);
+    assert.equal(await page.locator('#ha-column-body [data-trip-target=maobiliang]').count(),1);
     await page.goBack();
     await route('place=siguniang');
     await page.locator('.head [data-mode=places]').click();

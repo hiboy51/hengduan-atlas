@@ -478,9 +478,21 @@ function terrainSourceText(area,real=false){
   }
   title.tabIndex=-1;
 /* @include-line data/imagery/photographs.js */
+/* @include-line content/satellite-plates.js */
+function satellitePlate(id){
+  const plate=satellitePlates[id];
+  if(!plate) return null;
+  const scene=satelliteData[plate.tile];
+  return {
+    satellite:true,src:plate.src||scene.image,width:scene.w,height:scene.h,caption:plate.caption,
+    alt:plate.caption+'（卫星图）',url:scene.source,author:'Sentinel-2 · '+scene.acquired,
+    license:'Copernicus',licenseUrl:'https://dataspace.copernicus.eu/terms-and-conditions',
+    takenOn:scene.acquired
+  };
+}
 /* @include-line data/imagery/landmark-photo-runtime.js */
 /* @include-line content/external-landmark-photos.js */
-/* @include content/exhibits.js */const placePhoto={tiger:'river',gongga:'gongga',hailuo:'glacier',milk:'yading',kawagebo:'meili'};
+/* @include content/exhibits.js */const placePhoto={tiger:'river',gongga:'gongga',kawagebo:'meili'};
 const mediaDialog=root.querySelector('#ha-media');
 const diagramParts={
   life:{
@@ -569,7 +581,7 @@ function diagram(context,kind){
   }
 }
 function imageFigure(key){
-  const data=photographs[key]||landmarkPhotographs[key];
+  const data=photographs[key]||landmarkPhotographs[key]||satellitePlate(key);
   return data?photoFigure(data):null;
 }
 function landmarkPhotos(id,member=null){
@@ -582,12 +594,12 @@ function landmarkPhotos(id,member=null){
   }
   const photos=[place?photoFigure(place,'place',siteLabel):null,view?photoFigure(view,'observation','观景实拍'):null].filter(Boolean);
   const references=Object.hasOwn(landmarkExternalPhotos,id)
-    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='observation'?!view:!place))
+    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='both'?!view||!place:item.role==='observation'?!view:!place))
     :[];
   if(references.length){
     const links=externalPhotoReferences(references);
     // A station photograph alone cannot show readers which peak to look for.
-    if(references.some(item=>item.role==='observation')) photos.unshift(links);
+    if(references.some(item=>item.role!=='place')) photos.unshift(links);
     else photos.push(links);
   }
   return photos;
@@ -595,15 +607,15 @@ function landmarkPhotos(id,member=null){
 function externalPhotoReferences(references){
   const section=document.createElement('aside'),heading=document.createElement('h2'),list=document.createElement('ul');
   section.className='external-photo-references';
-  const paired=new Set(references.map(item=>item.role)).size>1;
+  const paired=references.some(item=>item.role==='both')||new Set(references.map(item=>item.role)).size>1;
   section.classList.toggle('paired-photos',paired);
   heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':'外部实拍';
   list.className='external-photo-list';
-  for(const {role,title,source,url} of references){
+  for(const {role,title,source,url,takenOn} of references){
     const item=document.createElement('li'),link=document.createElement('a');
     const text=document.createElement('span'),meta=document.createElement('small'),arrow=document.createElement('span');
     text.textContent=title;
-    meta.textContent=(role==='observation'?'观景照':'地点照')+' · '+source;
+    meta.textContent=(role==='both'?'地点与观景照':role==='observation'?'观景照':'地点照')+' · '+source+' · '+takenOn.replace('/',' 至 ');
     arrow.textContent='↗';
     arrow.className='external-photo-arrow';
     arrow.setAttribute('aria-hidden','true');
@@ -624,7 +636,8 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   if(kind) figure.dataset.photoKind=kind;
   const action=document.createElement('button');
   action.type='button';
-  action.setAttribute('aria-label','查看实拍：'+data.caption);
+  action.setAttribute('aria-label',(data.satellite?'查看卫星图：':'查看实拍：')+data.caption);
+  if(data.satellite) figure.classList.add('satellite-plate');
   const img=document.createElement('img');
   img.alt=data.alt;
   img.loading=loading;
@@ -638,7 +651,9 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   action.addEventListener('click',()=>{
     const shown=mediaDialog.querySelector('img');
     shown.src=data.src;shown.alt=data.alt;
-    mediaDialog.querySelector('.media-caption').textContent=data.caption+' · '+data.author+(data.crop?' · 裁切缩图':'');
+    const credit=data.satellite?'卫星图 · Contains modified Copernicus Sentinel data '+data.takenOn.slice(0,4):
+      '拍摄于 '+data.takenOn+(data.crop?' · 裁切缩图':'');
+    mediaDialog.querySelector('.media-caption').textContent=data.caption+' · '+data.author+' · '+credit;
     mediaDialog.querySelector('.media-link').href=data.url;
     const licence=mediaDialog.querySelector('.media-license');
     licence.href=data.licenseUrl;
@@ -660,7 +675,7 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   caption.append(data.caption+'。');
   const credit=document.createElement('span');
   credit.className='photo-credit';
-  credit.append(original,' · ',licence,data.crop?' · 裁切缩图':' · 网页缩图');
+  credit.append(original,' · ',licence,data.satellite?' · 卫星图':' · '+data.takenOn+(data.crop?' · 裁切缩图':''));
   caption.append(credit);
   figure.append(action,caption);
   return figure;
@@ -1213,13 +1228,14 @@ function updateOverviewPlate(){
   // The question belongs with its heading, before the photograph and map action.
   plate.before(description);
   const id='yangtze-first-bend';
-  const figure=photoFigure(landmarkPhotographs[id],null,null,'lazy');
+  const data=landmarkPhotographs[id]||satellitePlate(id);
+  const figure=photoFigure(data,null,null,'lazy');
   const caption=figure.querySelector('figcaption');
   const observation=document.createElement('span');
-  observation.textContent=landmarkPhotographs[id].caption+'。';
+  observation.textContent=data.caption+'。';
   const credit=caption.querySelector('a');
-  credit.textContent=landmarkPhotographs[id].author;
-  credit.setAttribute('aria-label','摄影与原图出处 · '+credit.textContent);
+  credit.textContent=(data.satellite?'卫星图 · ':'')+data.author;
+  credit.setAttribute('aria-label','原图出处 · '+credit.textContent);
   caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
   const visit=makeButton(id,'list');
   visit.textContent='在地图上看石鼓 · 长江第一湾';
@@ -1257,12 +1273,14 @@ function renderAtlasArticle(story,place){
       heading.textContent='资料来源';
       const link=document.createElement('a');
       link.href=addition.source;
-      link.textContent=addition.source.includes('openstreetmap.org')?'OpenStreetMap · 地图定位':addition.name+' · 地理资料';
+      link.textContent=addition.source.includes('openstreetmap.org')?'OpenStreetMap · 地图定位':
+        addition.source.includes('earth-search.aws.element84.com')?'Sentinel-2 · 地标所在图幅':addition.name+' · 地理资料';
       references.append(heading,link);
       if(addition.backgroundSource){
         const background=document.createElement('a');
         background.href=addition.backgroundSource;
-        background.textContent='地理与遗产资料';
+        background.textContent=addition.backgroundSource.includes('earth-search.aws.element84.com')?
+          'Sentinel-2 · 地标所在图幅':'地理资料';
         references.append(background);
       }
       if(addition.travelRole){
@@ -1272,7 +1290,16 @@ function renderAtlasArticle(story,place){
         references.append(travel);
       }
       host.append(references);
-    }else host.append(referenceList([story]));
+    }else{
+      const image=satelliteData['core-'+place];
+      const keys={gongga:['officialPeak','climate'],tiger:['tiger'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
+      const references=referenceList(keys[place]||[]);
+      const link=document.createElement('a');
+      link.href=image.source;
+      link.textContent='Sentinel-2 · 地标所在图幅 · '+image.acquired;
+      references.append(link);
+      host.append(references);
+    }
     return;
   }
   if(story==='overview'){
@@ -1485,9 +1512,18 @@ function openColumn(key,articleId,sectionId){
     }
     const plate=article.fieldPhotos?.[id];
     if(plate){
-      const photo=photoFigure({...landmarkPhotographs[plate.key],caption:plate.caption},null,null,'lazy');
+      const data=plate.satellite?satellitePlate(plate.satellite):{...landmarkPhotographs[plate.key],caption:plate.caption};
+      const photo=photoFigure(data,null,null,'lazy');
       photo.classList.add('field-photo');
+      // Keep the map link in place while a lazy photo or satellite plate decodes.
+      photo.querySelector('img').style.aspectRatio='auto '+data.width+' / '+data.height;
       section.append(photo);
+    }
+    const reference=article.fieldReferences?.[id];
+    if(reference){
+      const [place,role]=reference;
+      const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
+      if(links?.length)section.append(externalPhotoReferences(links));
     }
     if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
     const observation=articleObservations[article.id]?.[id];
@@ -2081,17 +2117,17 @@ function renderReferencePreview(){
   // a different product. Credit the textures actually drawn, once per change.
   function secondaryCredits(primary,stationId,surroundId){
     const node=root.querySelector('#ha-secondary-credit');
-    const key=[primary?.source,stationId,surroundId].join('|');
+    const rimId=canvas.dataset.rimImagery;
+    const key=[primary?.source,stationId,surroundId,rimId].join('|');
     if(node.dataset.layers===key) return;
     node.dataset.layers=key;
     node.replaceChildren();
-    for(const [label,id] of [['站位影像',stationId],['外围影像',surroundId]]){
-      const image=satelliteData[id];
+    for(const [label,image] of [['站位影像',satelliteData[stationId]],['外围影像',satelliteData[surroundId]],['过渡影像',rimCredits[rimId]]]){
       if(!image?.source||(!image.acquired&&!image.mosaic)) continue;
       if(label==='外围影像'&&image.source===primary?.source&&image.sources?.length===primary?.sources?.length) continue;
-      const year=image.acquired?.slice(0,4);
-      const title=year?'Sentinel-2 L2A':image.mosaic==='eox-2016'?'EOX':'NASA Blue Marble';
-      const date=image.acquired||(image.mosaic==='eox-2016'?'2016 年合成':'2004 年 7 月合成');
+      const year=image.mosaic?null:image.acquired.slice(0,4);
+      const title=year?'Sentinel-2 L2A':'NASA GIBS · Terra / MODIS';
+      const date=image.acquired;
       if(node.hasChildNodes()) node.append('。');
       node.append(label+' ');
       for(const [i,href] of (image.sources?.length?image.sources:[image.source]).entries()){
@@ -2161,7 +2197,9 @@ function renderReferencePreview(){
     const flat=canvas.dataset.mode==='relief';
     const detail=rendered?.detail||areaCache.get(canvas.dataset.terrain)||region;
     const core=rendered?.core;
-    root.querySelector('#ha-satellite-credit').hidden=model||flat;
+    const baseCredit=root.querySelector('#ha-satellite-credit');
+    baseCredit.hidden=model||flat;
+    if(!baseCredit.hidden) setReadout('#ha-base-date',satelliteData.regional.acquired.replace('/',' 至 '));
     const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
       :flat?'二维地形':canvas.dataset.imagery==='close-sanjiangyuan-group'?'源区总图'
       :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'群景局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
@@ -2174,7 +2212,7 @@ function renderReferencePreview(){
     const surroundId=core&&canvas.dataset.imagery?.startsWith('close-')?canvas.dataset.imagery:'';
     secondaryCredits(currentImagery,stationId,surroundId);
     setReadout('#ha-primary-caption',stationId?'目标区影像':'卫星影像');
-    const coreDate=currentImagery?.acquired;
+    const coreDate=currentImagery?.mosaic?null:currentImagery?.acquired;
     const coreSceneCredit=root.querySelector('#ha-core-scene-credit');
     coreSceneCredit.hidden=!coreDate;
     if(coreDate){
@@ -2211,12 +2249,7 @@ function renderReferencePreview(){
     drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||placeRelief,
       projected,canvas.clientWidth,canvas.clientHeight,locatorChannels);
     locatorRivers.hidden=!showLocator;
-    const closeupVisible=canvas.dataset.imagery?.startsWith('close-');
-    const regionalMosaic=currentImagery?.mosaic==='blue-marble-2004-07';
-    const eox=closeupVisible&&!coreDate&&!regionalMosaic;
-    const hasEox=eox||canvas.dataset.rimImagery||[stationId,surroundId].some(id=>satelliteData[id]?.mosaic==='eox-2016');
-    root.querySelector('#ha-closeup-credit').hidden=model||!hasEox;
-    const imageryCredit=coreDate?(stationId?'目标区':'卫星影像')+' · Sentinel-2 · '+coreDate:eox?'近景影像 · EOX / Copernicus Sentinel-2 · 2016':'区域影像 · NASA Blue Marble';
+    const imageryCredit=coreDate?(stationId?'目标区':'卫星影像')+' · Sentinel-2 · '+coreDate:'区域影像 · NASA Terra / MODIS';
     const elevationCredit=glo90?(core?'高程 · Copernicus GLO-30 / GLO-90':'高程 · Copernicus GLO-90'):
       (core||detail.source==='copernicus-glo30')?'高程 · Copernicus GLO-30 / Mapzen Terrain Tiles':'高程 · Mapzen Terrain Tiles';
     setReadout('#ha-map-credit',nationalView.active()?'地势 · NOAA / Mapzen　 国界示意 · Natural Earth / 天地图':
@@ -2225,7 +2258,7 @@ function renderReferencePreview(){
     const opticalScale=satelliteData[core?.id||canvas.dataset.imagery]?.step;
     // Only identify the image actually in view. A late tile or a regional
     // fallback must not inherit the preceding close-up's date or resolution.
-    const imageDate=coreDate||(regionalMosaic?'2004-07 合成':eox?'2016 合成':'');
+    const imageDate=coreDate||currentImagery?.acquired?.replace('/',' 至 ')||'';
     const photoLabel=stationId?'目标区影像':'影像';
     setReadout('#ha-image-scale',!model&&imageDate&&opticalScale&&canvas.dataset.mode==='webgl'
       ?imageDate+' · '+photoLabel+'约 '+opticalScale+' 米':'');

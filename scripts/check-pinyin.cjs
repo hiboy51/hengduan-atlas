@@ -61,7 +61,12 @@ const {placeConnections,articleObservations,columnLibrary}=runInNewContext([
   '({placeConnections,articleObservations,columnLibrary})'
 ].join('\n'));
 const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
+const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
+const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake'};
+assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
 for(const trail of travelTrails){
+  const reviewed=memberships.filter(row=>row.categories.includes(codes[trail.title])).map(row=>row.id);
+  assert.deepEqual(reviewed.sort(),[...trail.stops.keys()].sort(),'Check selection sources for '+trail.title);
   for(const id of trail.stops.keys())assert.ok(targets.has(id),'Unknown '+trail.title+' destination '+id);
   for(const term of trail.terms){
     assert.equal(findTrail(term),trail,term);
