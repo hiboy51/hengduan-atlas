@@ -5,6 +5,7 @@ const areaForPlace={tiger:'tiger',bing:'bing',gongga:'gongga',hailuo:'gongga',si
 /* @include-line data/terrain/closeup-index.js */
 /* @include-line data/terrain/satellite-rims.js */
 /* @include-line data/imagery/satellite-rims.js */
+/* @include-line data/imagery/satellite-rims.json */
 const terrainFov=.7;
 const latitudeScale=111.32;
 const longitudeScale=111.32*Math.cos(29.1*Math.PI/180);

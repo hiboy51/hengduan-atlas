@@ -33,13 +33,13 @@ Contains modified Copernicus Sentinel data 2025.
 
 ## 区域底图来源
 
-整组远景取自 `data/imagery/satellite.js` 的 `regional`。用 [NASA Blue Marble Next Generation 月度底图](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/) 中的 [2004 年 7 月 D1 原片](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/july/world.200407.3x21600x21600.D1.jpg) 复核，原始 JPEG 的 SHA-256 为 `d2358197c6cbc479051141a8455ee456425c6479e94498888338813daecade68`。
+三江源东部远景从 `regional` 裁取。区域与广域底图采用 [NASA GIBS · Terra / MODIS](https://worldview.earthdata.nasa.gov/?v=94,22,107,36&l=MODIS_Terra_CorrectedReflectance_TrueColor&t=2025-11-01) 2025 年 11 月 1 日至 30 日逐日真彩色数据。链接打开首日，图集中使用整月合成。区域影像及三江源图的像元约 464 米，广域约 1392 米。云雾与季节差异仍可见。
 
-从 D1 的左上角起按零基像素裁出列 `[960, 4080)`、行 `[12960, 16320)`，以 Pillow 13.0.0 编码 WebP，参数为 `quality=86, method=4`，所得字节与 `regional` 完全相同。再按 `scripts/build_sanjiangyuan_group.py` 的 `satellite()` 裁切，所得影像也与整组底图逐字节一致。该月度合成图与中近景的过境时间不同。
+[合成记录](../data/imagery/regional-review.json)列出两组各 30 个输入摘要、有效观测数下限、采样范围及合成图摘要。用 `python3 scripts/build_regional_imagery.py --check` 复核，首次取数另加 `--fetch`。更换月份时用 `--month YYYY-MM` 并复查三幅成图。
 
 ## 同轮落点及其他图幅核查
 
 - [直门达监测断面资料，第 20 页](https://cqsses.org.cn/upload/20250708/86371af5918b1a.pdf#page=20)中的坐标在本图层落于岸上。保留原影像范围，按 [2025 年 9 月 24 日的影像](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SLS_20250924_0_L2A)将河段代表点定在桥上游黄褐色水面（97.2374° E，33.0117° N）。监测仪器的确切位置未确认。
 - 大贡巴冰川旧点在南侧山坡。查 [GLIMS 冰川轮廓](https://doi.org/10.7265/N5V98602) G101855E29563N，在 101.81° E 处两期南北界分别为 29.57414°–29.57790° N（2000，938651）、29.57340°–29.57830° N（2009，265534）。取 29.576° N 作为冰舌代表点，核对[近景影像](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20250717_0_L2A)及[碎屑覆盖区实测研究](https://doi.org/10.1017/jog.2021.123)。未据此划定当前末端。
 - [蓝月谷 Sentinel-2 L2A](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPL_20261025_1_L2A) 按约 10 米采样，搭配 GLO-30，覆盖约 6 公里。原约 40 米影像保留作中景。Contains modified Copernicus Sentinel data 2026.
-- 泸沽湖和德格的旧裁片与历史版本的图像内容一致，补回 [EOX Sentinel-2 cloudless](https://s2maps.eu/) 2016 年合成图源。合成影像不标单次过境日期。多图幅观景按地图实际使用的站位与目标区分列来源。
+- 泸沽湖中景改用 2026 年 10 月 25 日的 Sentinel-2，德格中景改用 2023 年 4 月 15 日的 Sentinel-2。不同日期的站位与目标按实际图幅分别署名。

@@ -19,7 +19,7 @@ exploreDialog.innerHTML=`
     <div class="explore-types" aria-label="地标分类" role="group"></div>
     <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
     <div class="explore-results"></div>
-    <details><summary>照片来源与许可 · 版面裁切</summary></details>
+    <details><summary>图片来源与许可 · 版面裁切</summary></details>
   </div>`;
 root.append(exploreDialog);
 exploreTrigger.setAttribute('aria-controls',exploreDialog.id);
@@ -32,7 +32,7 @@ const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
 const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:'地标组'};
-const exploreCovers={site:'tiger',peak:'gongga',lake:'five-flower-lake',ice:'baishui',pass:'zheduo-pass',viewpoint:'feilai-view',town:'garze-town',cluster:'danba'};
+const exploreCovers={site:'tiger',peak:'kawagebo',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'feilai-view',town:'liuku',cluster:'jiuzhai-shuzheng'};
 let exploreKind='all';
 let exploreBrowse=false;
 let lastExplore=null;
@@ -236,7 +236,7 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     count.setAttribute('aria-hidden','true');
     button.append(count);
   }
-  const photo=landmarkPhotographs[exploreCovers[kind]];
+  const photo=landmarkPhotographs[exploreCovers[kind]]||satellitePlate(exploreCovers[kind]);
   if(photo){
     const image=document.createElement('img');
     image.alt=photo.alt;
@@ -245,7 +245,7 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     image.src=photo.src;
     button.append(image);
     const credit=document.createElement('div');
-    for(const [caption,url] of [[label+' · '+photo.author,photo.url],[photo.license,photo.licenseUrl]]){
+    for(const [caption,url] of [[label+' · '+(photo.satellite?'卫星图 · ':'')+photo.author,photo.url],[photo.license,photo.licenseUrl]]){
       const link=document.createElement('a');
       link.textContent=caption;
       link.href=url;

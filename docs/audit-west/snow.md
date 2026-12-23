@@ -1,5 +1,7 @@
 # 在川西辨认雪峰
 
+> 本文保留当次核查时的点位、图片与问题记录。现行选点按[路线](routes.json)、[雪山](snow.json)、[季节与湖泊](seasons.json)核对，引用资料遵循[五年时限](../landmark-update.md#资料时限)。
+
 [逐点依据和来源](snow.json) · [观景方向](../../content/viewpoint-relations.js) · [贡嘎组](../../content/gongga-group.js) · [四姑娘山与亚丁](../../content/other-peak-groups.js) · [实拍登记](../../data/imagery/landmark-photos.json) · [照片外链](../../content/external-landmark-photos.js)
 
 **最缺的是能从实拍回到同一方向辨峰的机会。** 已定向的 11 个点都能看见站位、峰名、连线与直线距离，但离线能看对应观景照的只有子梅和雅哈，且两图均有云遮峰。亚丁三峰与格聂已有清楚的地物关系，尚缺一个可对读的定向镜头。

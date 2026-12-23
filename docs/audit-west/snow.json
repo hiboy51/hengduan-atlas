@@ -4,7 +4,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎主峰西面雪壁可辨。可换到子梅垭口看同一峰，再转东坡观察海螺沟。",
+    "basis": "贡嘎主峰西南是子梅垭口，东坡的海螺沟冰川沿山谷向下延伸。",
     "source": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
   },
   {
@@ -12,7 +12,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "幺妹峰是四姑娘山主峰。北壁实拍有云遮顶，与猫鼻梁南面远眺的方向不同。",
+    "basis": "幺妹峰是四姑娘山主峰。从猫鼻梁朝北偏东看，幺妹峰在四座峰的最北端。",
     "source": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
   },
   {
@@ -20,7 +20,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "格聂主峰。现图草坡占比大，宜补一张峰顶与山脊更清晰的单峰照。",
+    "basis": "格聂主峰的东坡朝向格聂之眼一带的台地。",
     "source": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
   },
   {
@@ -28,7 +28,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "亚丁南峰央迈勇，尖顶清楚。三峰中它最高，旧游记的峰高顺序不适用。",
+    "basis": "亚丁南峰央迈勇，峰顶尖削。按两部门 2023 年公布的高程，它是亚丁三峰中最高的一座。",
     "source": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
   },
   {
@@ -44,7 +44,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "亚丁东峰夏诺多吉，尖脊和陡峭山壁清晰。可比较洛绒牛场两侧的雪峰。",
+    "basis": "夏诺多吉是亚丁三峰中的东峰。从洛绒牛场向东偏南看，山脊升向尖削的峰顶。",
     "source": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
   },
   {
@@ -52,7 +52,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "雅拉主峰，雅拉亦作亚拉。现图山脊可辨，云遮峰顶，优先补单峰照。",
+    "basis": "雅拉雪山也写作亚拉雪山。从西侧的塔公草原看，草地和雪峰之间隔着起伏的丘陵。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -60,7 +60,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "雀儿山主峰。新华社组图第 9 图左侧为主峰，仅外链。新路海在东面。",
+    "basis": "新华社组图第 9 图左侧是雀儿山主峰。新路海在主峰东北方。",
     "source": "https://www.news.cn/photo/20250622/7356a30ae8c642969f5031e8efda059e/c.html?page=9"
   },
   {
@@ -68,7 +68,7 @@
     "categories": [
       "snow"
     ],
-    "basis": "岷山主峰雪宝顶。照片自雪山梁远望，峰形可辨，雪山梁尚无独立点位。",
+    "basis": "雪宝顶是岷山主峰。雪山梁正对雪宝顶，晴天可以从梁上看山峰。",
     "source": "https://songpan.gov.cn/spxrmzf/c100050/202605/87b53bde7b6242288839f1638d652ac2.shtml"
   },
   {
@@ -76,95 +76,95 @@
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。中山峰在贡嘎主峰东北。实拍从磨西镇看宽阔的雪面。",
-    "source": "https://www.peakwiki.org/peak.php?pid=167"
+    "basis": "中山峰在贡嘎主峰东北，隔着冰川谷地与主峰相望。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "edgar",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。爱德嘉峰在嘉子峰东南、中山峰以北。缺单峰实拍。",
-    "source": "https://www.peakwiki.org/peak.php?pid=163"
+    "basis": "爱德嘉峰在嘉子峰东南、中山峰以北。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "riwuqie",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。日乌且峰与东北侧的嘉子峰之间隔着一道鞍部。实拍可辨岩壁与积雪。",
-    "source": "https://www.peakwiki.org/peak.php?pid=162"
+    "basis": "日乌且峰与东北侧的嘉子峰之间有一道鞍部。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "reddomain",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。勒多曼因在日乌且峰西南。实拍中雪脊从峰顶斜落。",
-    "source": "https://www.peakwiki.org/peak.php?pid=164"
+    "basis": "从日乌且峰往西南，下一座标出的雪峰是勒多曼因。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "daddomain",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。达多曼因位于勒多曼因以南、贡嘎主峰以北。缺单峰实拍。",
-    "source": "https://www.peakwiki.org/peak.php?pid=165"
+    "basis": "达多曼因在勒多曼因以南、贡嘎主峰北偏西。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "xiaogongga",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。小贡嘎在主峰以北，日乌且垭口实拍可辨尖顶。",
-    "source": "https://www.openstreetmap.org/node/5083095631"
+    "basis": "小贡嘎在贡嘎主峰以北，东南侧是嘉子峰。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20260813_0_L2A"
   },
   {
     "id": "jiazi",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。嘉子峰在小贡嘎东南。营地照片可辨雪坡，云层压在峰顶。",
-    "source": "https://www.openstreetmap.org/node/5083095632"
+    "basis": "嘉子峰西北是小贡嘎，西南是日乌且峰。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "longshan",
     "categories": [
       "snow"
     ],
-    "basis": "贡嘎组辨峰。龙山在主峰东南，缺单峰实拍。群组导语需与东北侧的中山峰分开写。",
-    "source": "https://www.openstreetmap.org/node/5083095630"
+    "basis": "龙山在贡嘎主峰东南，中山峰在主峰东北。",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A"
   },
   {
     "id": "siguniang-da",
     "categories": [
       "snow"
     ],
-    "basis": "四姑娘山组辨峰。大峰在四峰最南。缺单峰实拍，不推定全年有积雪。",
-    "source": "https://www.peakwiki.org/en/peak.php?pid=15"
+    "basis": "大峰位于四姑娘山四峰的最南端。单期影像只能看出拍摄时的积雪。",
+    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
   },
   {
     "id": "siguniang-er",
     "categories": [
       "snow"
     ],
-    "basis": "四姑娘山组辨峰。二峰位于大峰与三峰之间。实拍山脊可辨，雪面亮部偏白。",
-    "source": "https://www.peakwiki.org/en/peak.php?pid=70"
+    "basis": "二峰南邻大峰，北邻三峰。",
+    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
   },
   {
     "id": "siguniang-san",
     "categories": [
       "snow"
     ],
-    "basis": "四姑娘山组辨峰。三峰在幺妹峰以南，缺单峰实拍。",
-    "source": "https://www.peakwiki.org/en/peak.php?pid=71"
+    "basis": "三峰是幺妹峰以南最近的一座，山脊在两峰间降到鞍部。",
+    "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
   },
   {
     "id": "juli-platform",
     "categories": [
       "view"
     ],
-    "basis": "已定向。居里寺垭口平台向东南望贡嘎。另有雅拉照片，属于另一方向，两张外链均只核到垭口一带。",
+    "basis": "居里寺垭口平台向东南望贡嘎。原文另有雅拉雪山的照片，两个拍摄方向不同，机位只核到垭口一带。",
     "source": "https://sichuan.scol.com.cn/ggxw/202411/82842512.html"
   },
   {
@@ -172,7 +172,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。子梅垭口向东北望贡嘎。内嵌图可见低云与山脊，峰顶受云雾影响。",
+    "basis": "从子梅垭口向东北，隔着深谷望贡嘎主峰。",
     "source": "https://cbgc.scol.com.cn/news/5431645"
   },
   {
@@ -180,7 +180,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。雅哈垭口向东南望贡嘎。内嵌图可见群峰，云层遮住部分峰顶。",
+    "basis": "从雅哈垭口向东南望，贡嘎主峰和旁边的雪峰排在同一道山脊上。",
     "source": "https://cbgc.scol.com.cn/news/5431645"
   },
   {
@@ -188,23 +188,23 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。黑石城向东南望贡嘎。石铜钢的第 1 图中主峰在左侧，仅外链。",
-    "source": "https://www.kaiwind.com/n1820/c569274/content.html"
+    "basis": "从黑石城的山脊向东南望，贡嘎主峰从层层山脊后露出来。",
+    "source": "https://www.sina.cn/news/detail/5193447835436765.html"
   },
   {
     "id": "lengga",
     "categories": [
       "view"
     ],
-    "basis": "已定向。冷嘎措湖畔向东偏南望贡嘎。与湖面共用位置和倒影图，摄影师站位未精确复原。",
-    "source": "https://cbgc.scol.com.cn/news/7607542"
+    "basis": "从冷嘎措湖畔向东偏南望贡嘎，水面平静时可以看见雪峰的倒影。湖心图钉只标湖的位置。",
+    "source": "https://cbgc.scol.com.cn/news/5186312"
   },
   {
     "id": "zesangla",
     "categories": [
       "view"
     ],
-    "basis": "已定向。泽桑拉向东南望贡嘎。图钉为观景区参考位置，外链有草甸和群峰。",
+    "basis": "泽桑拉向东南望贡嘎。图钉标在观景区内，只能据此判断大致方向。",
     "source": "https://www.kangding.gov.cn/xzdt/article/648427"
   },
   {
@@ -212,7 +212,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。云绕雅拉向东略偏南看雅拉主峰，外链能辨金色雪面和支脊。",
+    "basis": "从云绕雅拉观景台向东略偏南看，支脊横在观景台与雅拉主峰之间。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -220,7 +220,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。八郎生都向东偏北望雅拉。照片前景的海拔牌不能当作峰高。",
+    "basis": "从八郎生都向东偏北望，雅拉雪山在草地那头。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -228,7 +228,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。鱼子西向北偏东望雅拉。外链见峰顶帽子云，南面贡嘎是另一视野。",
+    "basis": "鱼子西向北偏东望雅拉，转向南面能看见贡嘎。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -236,7 +236,7 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。格底拉姆向北偏东望雅拉。外链同框有雅姆，镜头只标雅拉。",
+    "basis": "格底拉姆向北偏东可见雅拉和雅姆，图上的观景线指向雅拉。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -244,39 +244,39 @@
     "categories": [
       "view"
     ],
-    "basis": "已定向。猫鼻梁向北偏东望幺妹峰。内嵌为旧地标石，帽子云下的幺妹峰需打开原图。",
-    "source": "https://www.daocheng.gov.cn/dcxrmzf/c102548/201806/e8e36c09ba604547afd38433afe461a4.shtml"
+    "basis": "从猫鼻梁向北偏东，隔着河谷望幺妹峰。沿山脊往南依次是三峰、二峰和大峰。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
   },
   {
     "id": "pearl",
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。珍珠海可看仙乃日北坡与倒影。湖面定位不能替代摄影机位。",
-    "source": "https://www.eco.gov.cn/news_info/40516.html"
+    "basis": "珍珠海又称卓玛拉措，在仙乃日北侧山脚。湖面图钉只标湖的位置。",
+    "source": "https://cbgc.scol.com.cn/home/6232313"
   },
   {
     "id": "chonggu-temple",
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。稻城县资料列冲古寺一带为仙乃日观景点，寺院照片未核到具体峰名。",
-    "source": "https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml"
+    "basis": "冲古寺一带能望见仙乃日。沿栈道往西南是珍珠海。",
+    "source": "https://cbgc.scol.com.cn/home/6232313"
   },
   {
     "id": "luorong",
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。洛绒牛场可对照亚丁群峰。按地标方位，央迈勇在西南，夏诺多吉在东南。",
-    "source": "https://www.eco.gov.cn/news_info/40516.html"
+    "basis": "洛绒牛场在亚丁三峰之间。按地图上的位置，央迈勇在草甸西南，夏诺多吉在东偏南。",
+    "source": "https://cbgc.scol.com.cn/home/6232313"
   },
   {
     "id": "siguniang-changping",
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。长坪沟标在木骡子，可看幺妹峰西侧悬冰川。现图从沟口拍摄，不可替作木骡子观景照。",
+    "basis": "长坪沟的图钉在木骡子草甸。天气晴好时，可在这里看幺妹峰西坡的悬冰川。",
     "source": "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511"
   },
   {
@@ -284,7 +284,7 @@
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。塔公草原可远眺雅拉。现图主要呈现草地，待核具体观景位置。",
+    "basis": "从塔公草原向东远眺雅拉雪山。草原范围大，图钉只标出大致位置。",
     "source": "https://cbgc.scol.com.cn/news/6524208"
   },
   {
@@ -292,7 +292,7 @@
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。雅拉友措北岸向南看雅拉山壁。现图只支持湖岸和陡坡，未辨清峰顶。",
+    "basis": "从雅拉友措北岸往南，湖对面是雅拉雪山的北坡。",
     "source": "https://cbgc.scol.com.cn/news/7099293"
   },
   {
@@ -300,7 +300,7 @@
     "categories": [
       "view"
     ],
-    "basis": "无定向镜头。格聂之眼台地可看格聂东坡。图钉在湖内，中新网第 3 图为俯瞰湖面。",
-    "source": "https://www.gzlt.gov.cn/ltfg/article/590297"
+    "basis": "从格聂之眼周围的台地能看见格聂东坡。图钉在湖内，观景位置在岸上。",
+    "source": "https://www.gzlt.gov.cn/fmxw/article/590297"
   }
 ]

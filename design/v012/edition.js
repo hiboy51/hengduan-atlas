@@ -1,13 +1,15 @@
 // Review-only embellishments. Keep the published map and its history in the frame.
 function decorate(doc,win,root){
   const q=s=>doc.querySelector(s);
-  const insert=(el,pos,html)=>el.insertAdjacentHTML(pos,html);
   const intro=q('.map-intro'),original=intro.textContent;
-  insert(q('.reading-header'),'beforeend',`<figure class="ed frontis">
-    <button type="button" aria-label="进入贡嘎山卫星近景"><img alt="从西面看贡嘎主峰与雪壁"><span>贡嘎山　↗</span></button>
-    <figcaption>贡嘎西壁 · 版面裁切　<a href="https://commons.wikimedia.org/wiki/File:Minya_Konka_West_Summit_Range.JPG" target="_blank" rel="noopener">Kogo</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></figcaption></figure>`);
-  q('.frontis img').src=q('#atlas-explore [data-kind=peak] img').src;
-  q('.frontis button').onclick=()=>q('.featured-landmark button')?.click();
+  // Match the current atlas image, place action and credit as a single unit.
+  const plate=q('.reading-header .plate');
+  if(plate?.querySelector('img')){
+    const figure=plate.querySelector('figure').cloneNode(true);
+    figure.className='ed frontis';
+    figure.querySelector('button').onclick=()=>plate.querySelector('button').click();
+    q('.reading-header').append(figure);
+  }
   const hooks=[['#ha-title','三条大江，三片海','雪峰下的三条江'],
     ['#ha-tag','01　／　横断山脉','横断山脉　·　序章'],
     ['#ha-description','怒江、澜沧江和金沙江，在滇西北并肩向南。江水相隔不过几道山岭，怎么会流向三片海？','在青藏高原东南缘，三条江挤进相邻的深谷。沿江南下，它们却分别流向安达曼海、南海和东海。'],

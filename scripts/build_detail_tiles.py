@@ -23,6 +23,7 @@ from rasterio.vrt import WarpedVRT
 
 from build import PROJECT
 from check import read_literal
+from material_dates import image_period, today_in_china
 
 DEM_ROOT = "https://copernicus-dem-30m.s3.amazonaws.com"
 SENTINEL_ITEMS = "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items"
@@ -84,6 +85,8 @@ def crop_imagery(bounds, latitude, place, cache, *, verified_footprint=False, re
     scene = SENTINEL_SCENES[place]
     url = f"{SENTINEL_ITEMS}/{scene}"
     metadata = json.loads(get(url, cache / f"{scene}.json").read_text())
+    captured = metadata["properties"]["datetime"][:10]
+    image_period({"source": url, "acquired": captured}, place, today_in_china())
     transform = from_bounds(*bounds, width, height)
 
     def window(asset):
@@ -123,12 +126,16 @@ def crop_imagery(bounds, latitude, place, cache, *, verified_footprint=False, re
     return {
         "bounds": bounds, "w": width, "h": height, "step": resolution_m,
         "image": "data:image/webp;base64," + b64encode(encoded.getvalue()).decode(),
-        "source": url, "acquired": metadata["properties"]["datetime"][:10],
+        "source": url, "acquired": captured,
         **({"footprint": "scl"} if verified_footprint else {}),
     }
 
 
 def write_literal(path, name, data):
+    if Path(path).parent.name == "imagery":
+        today = today_in_china()
+        for key, tile in data.items():
+            image_period(tile, key, today)
     content = ",\n  ".join(
         json.dumps(key) + ":" + json.dumps(value, ensure_ascii=False, separators=(",", ":"))
         for key, value in data.items()

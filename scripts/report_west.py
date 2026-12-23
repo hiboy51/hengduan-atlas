@@ -44,7 +44,10 @@ def assemble():
     sources = defaultdict(list)
     for name in ('routes', 'seasons', 'snow'):
         for record in load(DOC/(name+'.json')):
-            assert record['id'] in scope and set(record['categories']) <= LABELS.keys()
+            # Today's trail index includes later additions outside this audit snapshot.
+            if record['id'] not in scope:
+                continue
+            assert set(record['categories']) <= LABELS.keys()
             assert record['source'].startswith(('https://', 'http://'))
             sources[record['id']].append(record)
     routes = {}

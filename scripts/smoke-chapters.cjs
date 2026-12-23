@@ -91,7 +91,7 @@ async function test(browser,width,flat=false){
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     if(blockShade)assert.equal(await canvas.getAttribute('data-shade'),'base');
     assert.deepEqual(errors,[]);
-    console.log(width,flat?'2D':'WebGL','101 transects, three river photos, controls and map identity passed');
+    console.log(width,flat?'2D':'WebGL','101 transects, three river images, controls and map identity passed');
   }finally{await page.close()}
 }
 (async()=>{

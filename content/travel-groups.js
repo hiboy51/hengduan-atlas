@@ -1,4 +1,4 @@
-const travelGroups = {
+const travelGroups ={
   "zoige": {
     "title": "若尔盖草原与湿地",
     "area": "close-zoige-group",
@@ -19,7 +19,9 @@ const travelGroups = {
         "id": "zoige-county",
         "label": "若尔盖县城",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "point": [
           102.961726,
           33.5767761
@@ -81,7 +83,7 @@ const travelGroups = {
           33.5840928
         ],
         "source": "https://www.openstreetmap.org/node/4191833410",
-        "note": "达扎寺在若尔盖县城东北部。县城所在的达扎寺镇就因这座寺院得名。",
+        "note": "达扎寺在若尔盖县城东北部，寺院西南侧是达扎寺镇的街区。",
         "detailCore": true,
         "positionLabel": "寺院图钉"
       },
@@ -94,12 +96,8 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "若尔盖县人民政府 · 花湖",
-        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/4457b56cbb704de4a4293daa1c393bbf.shtml"
-      ],
-      [
-        "若尔盖县人民政府 · 九曲黄河第一湾",
-        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/7510580af3b2488e821c29f6bdc61e0e.shtml"
+        "新华社 · 唐克镇的黄河九曲第一湾",
+        "https://www.xinhuanet.com/politics/2023-09/11/c_1129856669.htm"
       ],
       [
         "若尔盖县人民政府 · 法螺观景台",
@@ -107,11 +105,7 @@ const travelGroups = {
       ],
       [
         "若尔盖县人民政府 · 达扎寺镇",
-        "https://www.ruoergai.gov.cn/regxrmzf/c100131/201904/0830d8e248784e628ce6a9aa149406c8.shtml"
-      ],
-      [
-        "若尔盖县人民政府 · 达扎寺院",
-        "https://www.ruoergai.gov.cn/regxrmzf/c100134/201911/331b2b51c5a54be1b92c99d476b9d8ef.shtml"
+        "https://www.ruoergai.gov.cn/regxrmzf/c100050/202510/928719272a5f4b87ac1330c480529b4c.shtml"
       ],
       [
         "OpenStreetMap 地物定位",
@@ -140,7 +134,9 @@ const travelGroups = {
         "detailZoom": 270,
         "label": "玛多县城",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "point": [
           98.2120195,
           34.916923
@@ -165,11 +161,6 @@ const travelGroups = {
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/relation/207711",
         "note": "黄河源区的两座大湖中，扎陵湖在西。源流汇合后先进入扎陵湖，再向东流入鄂陵湖。",
-        "elevation": 4293,
-        "elevationApproximate": true,
-        "elevationSource": "https://www.itpcas.cas.cn/kxcb/kpwz/200811/t20081108_2034938.html",
-        "elevationSourceLabel": "中国科学院青藏高原研究所",
-        "elevationCaption": "湖面海拔",
         "detailCore": true,
         "positionLabel": "近西南岸湖面",
         "detailZoom": 167
@@ -186,11 +177,6 @@ const travelGroups = {
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/relation/207688",
         "note": "鄂陵湖在扎陵湖以东，两湖之间只隔着一小段河道。黄河流出鄂陵湖后继续向东。",
-        "elevation": 4269,
-        "elevationApproximate": true,
-        "elevationSource": "https://www.itpcas.cas.cn/kxcb/kpwz/200811/t20081108_2034938.html",
-        "elevationSourceLabel": "中国科学院青藏高原研究所",
-        "elevationCaption": "湖面海拔",
         "detailCore": true,
         "positionLabel": "近西岸湖面",
         "detailZoom": 167
@@ -238,7 +224,9 @@ const travelGroups = {
         "detailZoom": 255,
         "label": "杂多县城",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "point": [
           95.2998759,
           32.8957993
@@ -263,7 +251,7 @@ const travelGroups = {
         ],
         "section": "澜沧江源区",
         "source": "https://www.openstreetmap.org/relation/8245824",
-        "positionSource": "https://stxb.ijournals.cn/stxb/article/html/stxb202405121071",
+        "positionSource": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A",
         "positionLabel": "乡域代表点",
         "note": "昂赛乡在澜沧江上游、扎曲流域的峡谷地带。图钉标出乡域的大致位置。",
         "detailCore": true
@@ -271,20 +259,12 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "国家林草局 · 三江源国家公园总体规划",
-        "https://www.forestry.gov.cn/u/cms/www/202404/121759143wjc.pdf#page=7"
-      ],
-      [
-        "国家林草局 · 黄河源区扎陵湖与鄂陵湖",
-        "https://www.forestry.gov.cn/c/www/kpgjgy/126262.jhtml"
+        "新华网 · 黄河源头的扎陵湖与鄂陵湖",
+        "https://www.forestry.gov.cn/c/www/lcdt/666930.jhtml"
       ],
       [
         "新华网 · 通天河直门达河段",
         "https://www.news.cn/politics/20260417/6d0478ead5004baf8cf0ae11722162b2/c.html"
-      ],
-      [
-        "《生态学报》 · 昂赛乡与扎曲河谷",
-        "https://stxb.ijournals.cn/stxb/article/html/stxb202405121071"
       ]
     ]
   },
@@ -311,13 +291,15 @@ const travelGroups = {
         "place": "xinduqiao",
         "section": "河谷里的村镇",
         "overviewPriority": true,
-        "note": "新都桥的房屋和田块沿谷底铺开。深秋的河湾旁，有的树还满枝金黄，有的已经露出枝杈。"
+        "note": "新都桥的房屋和田块沿谷底铺开。向东沿谷地能看到瓦泽村，往南隔着山梁是甲根坝。"
       },
       {
         "id": "waze",
         "label": "瓦泽村",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "section": "河谷里的村镇",
         "detailCore": true,
         "point": [
@@ -331,7 +313,9 @@ const travelGroups = {
         "id": "jiagenba",
         "label": "甲根坝镇",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "section": "河谷里的村镇",
         "overviewPriority": true,
         "detailCore": true,
@@ -380,10 +364,6 @@ const travelGroups = {
       [
         "康定市 · 新都桥镇",
         "https://www.kangding.gov.cn/kdsjgzngxzzf/article/452330"
-      ],
-      [
-        "康定市 · 瓦泽乡区划调整",
-        "https://www.kangding.gov.cn/gsgg/article/106596"
       ],
       [
         "四川在线 · 新都桥周边雪山机位",
@@ -462,7 +442,9 @@ const travelGroups = {
         "id": "naiganduo",
         "label": "乃干多村",
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "section": "草甸、村落与垭口",
         "detailCore": true,
         "point": [
@@ -482,7 +464,9 @@ const travelGroups = {
           "下则通村"
         ],
         "kind": "site",
-        "categories": ["town"],
+        "categories": [
+          "town"
+        ],
         "section": "草甸、村落与垭口",
         "overviewPriority": true,
         "detailCore": true,
@@ -519,10 +503,6 @@ const travelGroups = {
       [
         "格聂镇 · 格聂之眼",
         "https://www.gzlt.gov.cn/xzdt/article/550489"
-      ],
-      [
-        "理塘县政府 · 村落行政记录",
-        "https://www.gzlt.gov.cn/ltxrmzf/c102669/202009/9ab6a694f96945d7a0a55c982c72bc4b.shtml"
       ],
       [
         "四川省政府 · 首批传统村落名录",
@@ -605,8 +585,8 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "德钦文旅局 · 梅里雪山观山点",
-        "https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202306/20230621_201720.html"
+        "迪庆发布 · 飞来寺观景台",
+        "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html"
       ],
       [
         "云南宣传 · 雾浓顶观景视野",
@@ -686,10 +666,6 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "中国科学院地理资源所 · 虎跳峡",
-        "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692350.html"
-      ],
-      [
         "文化和旅游部 · 玉龙雪山与蓝月谷",
         "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html"
       ],
@@ -745,12 +721,7 @@ const travelGroups = {
           103.893028,
           33.184889
         ],
-        "source": "https://www.openstreetmap.org/relation/20045804",
-        "elevation": 2301,
-        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6108-2017-11-28-11",
-        "elevationCaption": "湖区海拔",
-        "elevationApproximate": true,
-        "elevationSourceLabel": "九寨沟景区"
+        "source": "https://www.openstreetmap.org/relation/20045804"
       },
       {
         "id": "nuorilang",
@@ -781,12 +752,7 @@ const travelGroups = {
           103.898566,
           33.162098
         ],
-        "source": "https://www.openstreetmap.org/relation/20046455",
-        "elevation": 2367,
-        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6116-2017-11-28-03",
-        "elevationCaption": "湖面海拔",
-        "elevationApproximate": true,
-        "elevationSourceLabel": "九寨沟景区"
+        "source": "https://www.openstreetmap.org/relation/20046455"
       },
       {
         "id": "jiuzhai-pearl-shoal",
@@ -800,10 +766,10 @@ const travelGroups = {
         ],
         "source": "https://www.openstreetmap.org/node/2551454333",
         "elevation": 2433,
-        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6101-2017-11-28-17",
+        "elevationSource": "https://www.jzg.gov.cn/jzgrmzf/c100134/202601/753ee053b01d4b1baff45c00dc55a0c0.shtml",
         "elevationCaption": "瀑布所在海拔",
         "elevationApproximate": true,
-        "elevationSourceLabel": "九寨沟景区"
+        "elevationSourceLabel": "九寨沟县人民政府"
       },
       {
         "id": "five-flower",
@@ -825,12 +791,7 @@ const travelGroups = {
           103.872747,
           33.148113
         ],
-        "source": "https://www.openstreetmap.org/relation/20046449",
-        "elevation": 2574,
-        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6096-2017-11-28-21",
-        "elevationCaption": "湖面海拔",
-        "elevationApproximate": true,
-        "elevationSourceLabel": "九寨沟景区"
+        "source": "https://www.openstreetmap.org/relation/20046449"
       },
       {
         "id": "arrow-bamboo",
@@ -849,12 +810,7 @@ const travelGroups = {
           103.930391,
           33.04856
         ],
-        "source": "https://www.openstreetmap.org/way/193668233",
-        "elevation": 3010,
-        "elevationSource": "https://www.jiuzhai.com/about/scenic-spot",
-        "elevationCaption": "池区海拔",
-        "elevationApproximate": true,
-        "elevationSourceLabel": "九寨沟景区"
+        "source": "https://www.openstreetmap.org/way/193668233"
       },
       {
         "id": "long-lake",
@@ -868,16 +824,20 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "九寨沟景区 · 三沟景观",
-        "https://www.jiuzhai.com/intelligent-service/faq/6146-self-help"
+        "九寨沟县 · 五花海",
+        "https://www.jzg.gov.cn/jzgrmzf/c100134/202601/4d1beb1fdaf641b085329253892c37fe.shtml"
       ],
       [
-        "九寨沟景区 · 标志景点",
-        "https://www.jiuzhai.com/about/scenic-spot"
+        "九寨沟县 · 箭竹海",
+        "https://www.jzg.gov.cn/jzgrmzf/c100134/202501/2f488d91946049249bcc0e14554505d3.shtml"
       ],
       [
-        "中国科学院空天信息创新研究院 · 九寨沟水体遥感监测",
-        "https://aircas.cas.cn/dtxw/tpxw/202008/t20200807_5650835.html"
+        "九寨沟县 · 诺日朗瀑布",
+        "https://www.jzg.gov.cn/jzgrmzf/c100134/202601/06fb176a3775454fad975f03c3ae6f2b.shtml"
+      ],
+      [
+        "九寨沟县 · 长海与镜海",
+        "https://www.jzg.gov.cn/jzgrmzf/c101368/202507/e83ce8f389d34fb4b78ef1f9f461398e.shtml"
       ]
     ]
   },
@@ -916,10 +876,6 @@ const travelGroups = {
       }
     ],
     "sources": [
-      [
-        "丹巴县城",
-        "https://www.danba.gov.cn/danba/c102386/202006/01971d1dce8745a6869c9d37d3911672.shtml"
-      ],
       [
         "甲居藏寨",
         "https://www.openstreetmap.org/way/525755155"
@@ -964,16 +920,12 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "塔公草原",
-        "https://en.wikipedia.org/wiki/Tagong"
+        "四川在线 · 塔公草原与雅拉雪山",
+        "https://sichuan.scol.com.cn/ggxw/202507/83086779.html"
       ],
       [
-        "塔公寺",
-        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
-      ],
-      [
-        "木雅金塔",
-        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+        "Sentinel-2 · 塔公寺与木雅金塔",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20261025_1_L2A"
       ]
     ]
   },
@@ -1012,12 +964,8 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "木格措",
-        "https://zh.wikipedia.org/wiki/木格措"
-      ],
-      [
-        "七色海",
-        "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+        "文化和旅游部 · 木格措与七色海",
+        "https://zhuanti.mct.gov.cn/rxhmxjgn2022/beijing/detail_g7yU_506/3477.html"
       ],
       [
         "红海子",
@@ -1068,20 +1016,12 @@ const travelGroups = {
     ],
     "sources": [
       [
-        "争艳池",
-        "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2618033.html"
+        "新华网 · 黄龙五彩池",
+        "https://sc.news.cn/20261116/7fef479bed874ce1b0c6b0f579cdbfff/c.html"
       ],
       [
-        "黄龙沟",
-        "https://www.abzdfz.com.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml"
-      ],
-      [
-        "黄龙古寺",
-        "https://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2618033.html"
-      ],
-      [
-        "五彩池",
-        "https://uav.news.cn/2021-10/28/c_1211423049.htm"
+        "阿坝州地方志办公室 · 雪宝顶与黄龙",
+        "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml"
       ]
     ]
   },

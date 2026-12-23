@@ -1,4 +1,4 @@
-const GonggaGroup= {
+const GonggaGroup={
   "title": "贡嘎群峰",
   "area": "close-gongga-group",
   "lead": "贡嘎主峰东南是龙山，东北是中山峰，再往北还有嘉子峰和日乌且峰。从西南的子梅垭口和西北的雅哈垭口，都能望见主峰。",
@@ -45,11 +45,11 @@ const GonggaGroup= {
         "Zhongshan Feng",
         "Sun-Yat-Sen"
       ],
-      "source": "https://www.peakwiki.org/peak.php?pid=167",
-      "note": "位于贡嘎主峰东北约 6 公里，隔着冰川谷地与主峰相望。早期登山记录也称它为孙中山峰。",
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+      "note": "位于贡嘎主峰东北约 6 公里，隔着冰川谷地与主峰相望。",
       "elevation": 6886,
-      "elevationSource": "https://publications.americanalpineclub.org/articles/12198228300/Asia-China-Peaks-East-of-Gongga-Shan-Minya-Konka",
-      "elevationLabel": "美国高山杂志 · 登山记录"
+      "elevationSource": "https://www.zsbtv.com.cn/a/e/xw_content_232151.shtml",
+      "elevationLabel": "中山广播电视台"
     },
     {
       "id": "edgar",
@@ -64,11 +64,11 @@ const GonggaGroup= {
         "爱德嘉",
         "Mount Edgar"
       ],
-      "source": "https://www.peakwiki.org/peak.php?pid=163",
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
       "note": "爱德嘉峰在嘉子峰东南、中山峰以北。三座雪峰都在贡嘎主峰北面。",
       "elevation": 6618,
-      "elevationSource": "https://publications.americanalpineclub.org/articles/12200935200/Asia-China-Daxue-Shan-Mt-Edgar-6618m-West-Face",
-      "elevationLabel": "美国高山杂志 · 登山记录"
+      "elevationSource": "https://cbgc.scol.com.cn/news/7126088",
+      "elevationLabel": "川观新闻"
     },
     {
       "id": "riwuqie",
@@ -85,11 +85,8 @@ const GonggaGroup= {
         "日乌切",
         "Mount Grosvenor"
       ],
-      "source": "https://www.peakwiki.org/peak.php?pid=162",
-      "note": "紧邻嘉子峰西南，两峰之间有一道鞍部。再往西南是勒多曼因。",
-      "elevation": 6376,
-      "elevationSource": "https://publications.americanalpineclub.org/articles/12201034002/Peak-6134m-Carte-Blanche",
-      "elevationLabel": "美国高山杂志 · 登山记录"
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+      "note": "紧邻嘉子峰西南，两峰之间有一道鞍部。再往西南是勒多曼因。"
     },
     {
       "id": "reddomain",
@@ -106,11 +103,8 @@ const GonggaGroup= {
         "勒多漫因峰",
         "Reddomain"
       ],
-      "source": "https://www.peakwiki.org/peak.php?pid=164",
-      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。",
-      "elevation": 6112,
-      "elevationSource": "https://publications.americanalpineclub.org/articles/12200038800/Asia-China-Gongka-Mountains-Mt-Reddomain-First-Ascent",
-      "elevationLabel": "美国高山杂志 · 登山记录"
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。"
     },
     {
       "id": "daddomain",
@@ -127,11 +121,8 @@ const GonggaGroup= {
         "达多漫因峰",
         "Daddomain"
       ],
-      "source": "https://www.peakwiki.org/peak.php?pid=165",
-      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。",
-      "elevation": 6380,
-      "elevationSource": "https://publications.americanalpineclub.org/articles/12201234202/Daddomain-6380m-Ame-ni-mo-Makezu",
-      "elevationLabel": "美国高山杂志 · 登山记录"
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。"
     },
     {
       "id": "xiaogongga",
@@ -211,19 +202,23 @@ const GonggaGroup= {
       ],
       "target": "gongga",
       "source": "https://www.kangding.gov.cn/xzdt/article/648427",
-      "positionSource": "https://sg.trip.com/travel-guide/attraction/kangding/zesangla-sky-garden-145657404/",
+      "positionSource": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
       "positionLabel": "观景区参考点",
       "note": "位于甲根坝镇日泽村一带的山脊草甸。从这里向东南望，贡嘎主峰在层层山脊之外。地图标出观景区的大致位置。"
     }
   ],
   "sources": [
     [
-      "贡嘎山主峰高程公告（自然资源部、国家林草局）",
-      "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
+      "中山广播电视台 · 中山峰",
+      "https://www.zsbtv.com.cn/a/e/xw_content_232151.shtml"
     ],
     [
-      "贡嘎群峰实地全景标注（美国高山杂志）",
-      "https://publications.americanalpineclub.org/articles/12201034002/Peak-6134m-Carte-Blanche"
+      "川观新闻 · 爱德嘉峰",
+      "https://cbgc.scol.com.cn/news/7126088"
+    ],
+    [
+      "贡嘎山主峰高程公告（自然资源部、国家林草局）",
+      "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
     ],
     [
       "贡嘎群峰的不同观景方向（川观新闻）",

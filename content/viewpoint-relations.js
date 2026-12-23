@@ -1,5 +1,16 @@
 const viewpointRelations={
-  "juli-platform":{"label":"居里寺垭口观景平台","target":"gongga","subject":"贡嘎主峰","explanation":"向东南望，河谷那头的雪峰是贡嘎主峰。","source":"https://sichuan.scol.com.cn/ggxw/202411/82842512.html","area":"close-gongga-group","stationArea":"close-xindu-group","angle":27,"center":0.62,"regional":true},
+  "juli-platform": {
+    "label": "居里寺垭口观景平台",
+    "target": "gongga",
+    "subject": "贡嘎主峰",
+    "explanation": "向东南望，河谷那头的雪峰是贡嘎主峰。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202411/82842512.html",
+    "area": "close-gongga-group",
+    "stationArea": "close-xindu-group",
+    "angle": 27,
+    "center": 0.62,
+    "regional": true
+  },
   "yunrao-yala": {
     "label": "云绕雅拉",
     "target": "yala",
@@ -41,7 +52,7 @@ const viewpointRelations={
     "label": "飞来寺",
     "area": "close-meili",
     "explanation": "从飞来寺向西望，澜沧江谷对面是卡瓦格博的东坡。",
-    "source": "https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202306/20230621_201720.html",
+    "source": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
     "target": "kawagebo",
     "angle": 26
   },
@@ -50,7 +61,7 @@ const viewpointRelations={
     "label": "猫鼻梁",
     "area": "close-siguniang",
     "explanation": "从猫鼻梁向北偏东望，幺妹峰在四座山峰的最北端。沿山脊往南，依次是三峰、二峰和大峰。",
-    "source": "https://www.amosa.com.cn/m/article?id=57972&mid=63882",
+    "source": "https://sichuan.scol.com.cn/ggxw/202411/82849439.html",
     "target": "siguniang",
     "subject": "幺妹峰",
     "center": 0.78,
@@ -61,7 +72,7 @@ const viewpointRelations={
     "label": "瀑布观景台",
     "area": "close-jiuzhai",
     "explanation": "林边的崖顶上，一排细瀑从树丛间落下。",
-    "source": "https://www.jiuzhai.com/about/scenic-spot/eature-spot/6117-2017-11-28-02",
+    "source": "https://www.jzg.gov.cn/jzgrmzf/c100134/202601/06fb176a3775454fad975f03c3ae6f2b.shtml",
     "target": "nuorilang",
     "zoom": 220,
     "core": "core-nuorilang",
@@ -88,7 +99,7 @@ const viewpointRelations={
     "label": "石鼓观景台",
     "area": "close-shigu",
     "explanation": "往上游看，江中有沙洲，岸边的田地一直铺到山脚。",
-    "source": "https://www.xgllhtx.cn/",
+    "source": "https://www.ynxc.gov.cn/html/2024/focus_0118/2116.html",
     "point": [
       99.97402,
       26.8863
@@ -101,8 +112,8 @@ const viewpointRelations={
     "stationArea": "close-xindu",
     "label": "鱼子西",
     "area": "close-yala",
-    "explanation": "向北偏东望，雅拉雪山前横着一道低矮的山脊。郑钰霖拍到的两层云，一层罩着峰顶，一层停在山脚。",
-    "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
+    "explanation": "向北偏东望，雅拉雪山前横着一道低矮的山脊。",
+    "source": "https://cbgc.scol.com.cn/news/6524208",
     "target": "yala",
     "subject": "雅拉雪山",
     "angle": 26,
@@ -113,8 +124,8 @@ const viewpointRelations={
     "stationArea": "close-xindu",
     "label": "格底拉姆",
     "area": "close-yala",
-    "explanation": "向北偏东望，雅拉和雅姆两座雪山并排露出峰顶。陈子卓的照片里，两峰间的山脊向下凹。",
-    "source": "https://cbgc.scol.com.cn/news/6524208?activeId=scol",
+    "explanation": "向北偏东望，雅拉和雅姆两座雪山并排露出峰顶，两峰之间的山脊向下凹。",
+    "source": "https://cbgc.scol.com.cn/news/6524208",
     "target": "yala",
     "subject": "雅拉雪山",
     "angle": 26,
@@ -126,7 +137,7 @@ const viewpointRelations={
     "label": "黑石城",
     "area": "close-gongga-group",
     "explanation": "向东南望，贡嘎主峰从层层山脊后露出来。",
-    "source": "https://www.sina.cn/news/detail/4525213976561792.html",
+    "source": "https://www.sina.cn/news/detail/5193447835436765.html",
     "target": "gongga",
     "subject": "贡嘎主峰",
     "angle": 26,
@@ -137,7 +148,7 @@ const viewpointRelations={
     "label": "折多山观雪台",
     "area": "close-zheduo",
     "explanation": "向西看，公路越过山口，沿坡降向新都桥。",
-    "source": "https://commons.wikimedia.org/wiki/File:%E6%8A%98%E5%A4%9A%E5%B1%B1%E4%B8%8A%E7%9A%84%E5%B1%B1%E5%8F%A3%E5%BE%80%E8%A5%BF%E7%9C%BA%E6%9C%9B_-_panoramio.jpg",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQP_20250717_0_L2A",
     "point": [
       101.7954,
       30.073987
@@ -158,6 +169,29 @@ const viewpointRelations={
     "center": 0.78,
     "regional": true
   },
-  "lige-lookout":{"label":"里格观景台","target":"lige-peninsula","subject":"里格半岛","explanation":"向南偏东俯看，里格半岛把近处的湖面分成两道湾。过了半岛尽头的小丘，水面又连成一片。","source":"https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg","area":"close-lugu","core":"core-lige-peninsula","angle":53,"zoom":825},
-  "jianziwan-bends-view":{"label":"天路十八弯观景台","point":[100.8800053,29.9984133],"subject":"天路十八弯","explanation":"向东俯看，林间的发卡弯沿山坡一层层排开。","area":"close-jianziwan","source":"https://www.tmtpost.com/6235779.html#edit_6235787","core":"core-jianziwan-pass","angle":54,"zoom":548}
+  "lige-lookout": {
+    "label": "里格观景台",
+    "target": "lige-peninsula",
+    "subject": "里格半岛",
+    "explanation": "向南偏东俯看，里格半岛把近处的湖面分成两道湾。过了半岛尽头的小丘，水面又连成一片。",
+    "source": "https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg",
+    "area": "close-lugu",
+    "core": "core-lige-peninsula",
+    "angle": 53,
+    "zoom": 825
+  },
+  "jianziwan-bends-view": {
+    "label": "天路十八弯观景台",
+    "point": [
+      100.8800053,
+      29.9984133
+    ],
+    "subject": "天路十八弯",
+    "explanation": "向东俯看，林间的发卡弯沿山坡一层层排开。",
+    "area": "close-jianziwan",
+    "source": "https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml",
+    "core": "core-jianziwan-pass",
+    "angle": 54,
+    "zoom": 548
+  }
 };
