@@ -35,6 +35,14 @@ CACHE = PROJECT / "dist/satellite-audit"
 LAYERS = ("satellite.js", "expanded-satellite.js", "gongga-group-satellite.js",
           "travel-group-satellite.js", "genie-south.js", *EXTRA_SPATIAL_LAYERS)
 
+# Two STAC records report an unapplied BOA offset even though the COGs are
+# already harmonised. Recheck all visible bands against their overlapping
+# same-pass neighbours on every rebuild. See docs/material-review/settlements.md.
+OFFSET_REFERENCES = {
+    "S2A_48RUV_20260505_1_L2A": "S2A_48RUV_20260505_2_L2A",
+    "S2A_48SUA_20260505_1_L2A": "S2A_48STA_20260505_1_L2A",
+}
+
 
 def get_metadata(scene, cache, fetch):
     if not fetch and not _path(cache, "scene", scene).is_file():
@@ -86,6 +94,33 @@ def project(path, target, shape, classification=False):
     return output
 
 
+def verify_offset(scene, reference, items, windows, transform, classification):
+    props = items[reference]["properties"]
+    if (props["earthsearch:boa_offset_applied"] is not True or
+            props["s2:datatake_id"] != items[scene]["properties"]["s2:datatake_id"]):
+        raise ValueError(f"{scene}: unverified radiometric reference {reference}")
+    shape = classification.shape
+    other = project(windows[reference, "scl"], transform, shape, True)[0]
+    use = np.isin(classification, [4, 5, 6, 7]) & np.isin(other, [4, 5, 6, 7])
+    deltas = []
+    for band in COLORS:
+        desc = items[scene]["assets"][band]["raster:bands"][0]
+        if (desc["scale"] != .0001 or desc.get("offset") != -.1 or
+                items[reference]["assets"][band]["raster:bands"][0]["scale"] != desc["scale"]):
+            raise ValueError(f"{scene}: changed {band} calibration")
+        current, known = [project(windows[s, band], transform, shape)[0] for s in (scene, reference)]
+        use &= (current > 0) & (known > 0)
+        deltas.append(current.astype("int32") - known)
+    if use.sum() < 4000:
+        raise ValueError(f"{scene}: too little clear overlap for an offset comparison")
+    # A second subtraction would introduce a 1000 DN discontinuity.
+    differences = np.array([d[use] for d in deltas])
+    medians = np.median(differences, axis=1)
+    if np.any(np.abs(medians) > 50) or np.any(np.percentile(np.abs(differences), 75, axis=1) > 100):
+        raise ValueError(f"{scene}: inconsistent BOA offset, compare {reference} again")
+    return dict(reference=reference, clearPixels=int(use.sum()), medianDeltaRGB=medians.tolist())
+
+
 def compose(name, scenes, bounds, parent, items, windows):
     west, south, east, north = bounds
     dx = (east-west) * 111320 * math.cos(math.radians((south+north)/2))
@@ -95,7 +130,7 @@ def compose(name, scenes, bounds, parent, items, windows):
     transform = from_bounds(*bounds, w, h)
     rgb = np.zeros((h, w, 3), dtype="uint8")
     scl = np.zeros((h, w), dtype="uint8")
-    sources = []
+    sources, offset_checks = [], {}
     method = parent.get("rendering", "tci")
     datatake = items[scenes[0]]["properties"]["s2:datatake_id"]
     for scene in scenes:
@@ -114,6 +149,12 @@ def compose(name, scenes, bounds, parent, items, windows):
             applied = props["earthsearch:boa_offset_applied"]
             if not isinstance(applied, bool):
                 raise ValueError(f"Unknown radiometric offset: {scene}")
+            if not applied and scene in OFFSET_REFERENCES:
+                reference = OFFSET_REFERENCES[scene]
+                if reference not in scenes:
+                    raise ValueError(f"{scene}: missing offset reference {reference}")
+                offset_checks[scene] = verify_offset(scene, reference, items, windows, transform, mask)
+                applied = True
             channels = []
             available = np.zeros_like(use)
             for band in COLORS:
@@ -143,6 +184,8 @@ def compose(name, scenes, bounds, parent, items, windows):
     record = dict(bounds=bounds, w=w, h=h, step=step, source=sources[0], sources=sources,
                   acquired=parent["acquired"], datatake=datatake, rendering=method, nodata=0,
                   sha256=sha256(raw).hexdigest(), cloudAndShadowPct=cloud)
+    if offset_checks:
+        record["offsetChecks"] = offset_checks
     image_period(record, name, today_in_china())
     return record, "data:image/webp;base64," + b64encode(raw).decode()
 

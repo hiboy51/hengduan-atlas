@@ -20,7 +20,9 @@ function gridElevation(id,kind){
   if(!sample) return null;
   const [metres,step,provider]=sample;
   const [name,url]=gridElevationSources[provider];
-  const label={peak:'峰顶附近海拔',ice:'冰川图钉处海拔',pass:'垭口附近海拔',
+  const label=['lixiao-east','lixiao-west'].includes(id)?'洞口附近地表海拔':
+    id==='nujiang-bridge'?'桥址图钉处地表海拔':
+    {peak:'峰顶附近海拔',ice:'冰川图钉处海拔',pass:'垭口附近海拔',
     lake:'湖泊图钉处海拔',viewpoint:'观景点海拔'}[kind]||'图钉处海拔';
   return {metres,label,source:name+' · '+step+' 米高程网格',url,approximate:true,method:'grid'};
 }

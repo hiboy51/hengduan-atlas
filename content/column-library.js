@@ -1,4 +1,16 @@
 const columnSources = {
+  roadValleys: ["阿坝州公路管理局 · 理县至小金段沿线沟谷","https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"],
+  qionglaiTunnel: ["理县政府 · 邛崃山隧道工程长度","https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml"],
+  woriValleys: ["李忠东、李馨宇 · 沃日河与结斯沟等支谷","https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml"],
+  woriRiver: ["中电建 · 沃日河和小金川","https://sdkf.powerchina.cn/col4335/art/2023/art_4335_1780593.html"],
+  abaRivers: ["阿坝州水务局 · 杂谷脑河与小金川的归属","https://abazhou.gov.cn/abazhou/c109623/202601/7fabc33d696749009750cc02275bf393.shtml"],
+  leshanRivers: ["乐山三江岸线调研 · 岷江和大渡河的汇口","https://www.93sc.gov.cn/view/49279.html"],
+  jieguRivers: ["新华社 · 穿过玉树城区的两条河","https://www.news.cn/local/2023-07/27/c_1129769968.htm"],
+  yushuRoute: ["新华每日电讯 · 从结古到囊谦的国道 214","https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html"],
+  nangqenBraids: ["青海日报 · 香达镇的扎曲河道","https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"],
+  nujiangRoad: ["云南省交通运输厅 · 泸水到丙中洛的沿江公路","https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"],
+  wuliPath: ["怒江州融媒体中心 · 过桥进雾里的古道","https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html"],
+  bingWalk: ["清风好月花影 · 秋那桶、雾里与石门关沿途记录","https://www.sohu.com/a/664954010_121637297"],
   west: ["《中国自驾地理》· 横断山西部三列山脉","https://m.bjnews.com.cn/detail/172649584619965.html"],
   siguniangView: ["川观新闻 · 在猫鼻梁看四峰与幺妹峰","https://cbgc.scol.com.cn/news/6778293"],
   qamdoBanks: ["新华社 · 昌都两河汇流处的鸟瞰和方位","https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html"],
@@ -121,6 +133,22 @@ const columnLibrary = {
       ],
       sources: [columnSources.angsai, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka],
       place: 'qamdo-town'
+    },{
+      id: 'jiegu-valleys',
+      title: '从结古到囊谦，路上有两条扎曲',
+      summary: '在玉树市区的河边散步，河名叫扎曲。沿国道 214 往南，翻过山，到囊谦县城又遇见一条扎曲。从河名看像是重逢，摊开地图才发现，公路已经越过一道分水岭。',
+      sections: [
+        ['结古，寺院下面的河湾', '从结古寺下到街上，一带绿树在灰白色的楼房间拐了个弯。扎曲河和巴塘河在这里相会，向东流入长江上游的通天河。从 2016 年起，调查人员在两条河的流域布设红外相机。相机拍到了欧亚水獭，连城里的河段也有它们的踪迹。'],
+        ['香达镇，街区东边的沙洲', '越过分水岭，国道进入澜沧江上游。囊谦县城香达镇东边，另一条扎曲铺开一片宽阔的河床。挑一座桥，把桥下的水道往两头追。水流在浅滩间分开，绕过一条条沙洲又合到一起。'],
+        ['再往南，到昌都认河名', '沿这条扎曲往下游，到西藏昌都，昂曲从城西来。两河夹着一片越往南越窄的街区。过了街区的尖端，两条河有了同一个名字，澜沧江。']
+      ],
+      fieldPhotos: {
+        1:{key:'jiegu-valleys',caption:'结古北山，右边的红墙高出街边的屋顶，左侧的房屋依山叠起'},
+        2:{satellite:'nangqen'}
+      },
+      fieldReferences: {3:['qamdo-town','place']},
+      sources: [columnSources.jieguRivers, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.qamdoBanks],
+      place: 'yushu'
     }]
   },
   climate: {
@@ -314,6 +342,33 @@ const columnLibrary = {
       ],
       sources: [columnSources.saltPans, columnSources.salt, columnSources.people],
       place: 'salt'
+    },{
+      id: 'lixiao-road',
+      title: '理小路，穿过隧道，溪水换了方向',
+      summary: '从理县去小金，进隧道前一路迎着水走，出隧道后却能顺着水下山。车从山腹里穿过，很容易错过头顶的分水岭。',
+      sections: [
+        ['毕棚沟口的岔路', '从二道桥拐进山，路边的溪水向身后流。过四南达村，南边忽然敞开一道宽口，那是毕棚沟。去龙王海要在这里向南转。理小路还要向西，经过庄房村，直到凉台沟口才拐进另一条朝南伸去的山谷。'],
+        ['公路穿山，溪流留在两侧', '凉台沟上游，公路在山坡上回折，进了长 7.03 公里的理小隧道。理县一侧的水沿沟流回二道桥一带，汇入杂谷脑河，再入岷江。出洞到了小金县，眼前是大二普沟。这里的溪水向西南流，车和水开始同向。'],
+        ['两边的水在乐山会合', '过了两河口，公路顺着结斯沟经过向花村、结斯乡和大坝村，到陈麻子桥接上国道 350。沟里的水汇入沃日河，经小金川流到丹巴，进了大渡河。沿这条水路再往下走，到乐山才与岷江相会。']
+      ],
+      fieldReferences: {1:['bipeng-gate','place'], 2:['lixiao-east','place'], 3:['jiesi','place']},
+      fieldPhotos: {1:{satellite:'liangtaigou'}, 2:{satellite:'daerpu'}, 3:{satellite:'chenmazi'}},
+      sources: [columnSources.roadValleys, columnSources.qionglaiTunnel, columnSources.woriValleys,
+        columnSources.woriRiver, columnSources.abaRivers, columnSources.leshanRivers],
+      place: 'erdaoqiao'
+    },{
+      id: 'nujiang-villages',
+      title: '隔江看得见雾里村，进村的路藏在崖壁里',
+      summary: '从丙中洛向北，怒江对岸有一片田地，房屋就散在田里。隔江能看清村子，沿着岸边找路，却先碰到一堵直落水边的岩壁。',
+      sections: [
+        ['在石门关看路占了多宽', '丙中洛镇的街道和田地铺在一片坝子上。到石门关，两岸的山脚挤到江边。照片里，公路贴着岩壁转弯，旁边还有一条露出水面的石滩。再往前，视线就让突出的山脚挡住了。'],
+        ['过了桥，还要绕过山脚', '雾里村在江对岸。怒江州融媒体中心记者过桥后，走上了从崖壁里凿出的茶马古道。记者记下的这段路宽不足一米，远看只像山腰上的一道缝。绕过这段崖壁，才走到村里的田地。'],
+        ['秋那桶的路朝山里拐', '沿江再向北，秋那桶和雾里虽同属丙中洛镇，找村子的方法却变了。先在江岸找一条从北边汇进来的小溪，再沿溪往山里看。两边的坡脚渐渐分开，屋舍和田块出现在支谷里。']
+      ],
+      fieldPhotos: {1:{satellite:'bing-town'}, 2:{satellite:'wuli'}},
+      fieldReferences: {2:['wuli','place'], 3:['qiunatong','place']},
+      sources: [columnSources.nujiangRoad, columnSources.wuliPath, columnSources.bingWalk],
+      place: 'nu-shimen'
     }]
   },
   conservation: {

@@ -17,6 +17,7 @@ from pathlib import Path
 from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, DETAIL_IMAGERY, expand
 from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
+from build_lixiao_road import check_route
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
 
@@ -300,6 +301,7 @@ def check_data():
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))
+    check_route(read_literal("data/vectors/lixiao.js"), coordinates)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"
     # A plate specific to an article must carry that article's ID and be used in its fieldPhotos.

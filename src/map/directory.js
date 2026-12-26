@@ -35,7 +35,12 @@ function atlasSearchRank(name,terms,query){
   if(!query) return 0;
   const title=atlasSearchText(name);
   const primary=atlasTermRank(title,query);
-  if(primary<2) return primary;
+  if(primary===0) return primary;
+  // “八宿” prefixes both 八宿县城 and 八宿 · 邦达镇. Prefer the
+  // matching short name of the county seat in either spelling.
+  const local=name.split(' · ').at(-1);
+  if(local!==name&&atlasTermRank(atlasSearchText(local),query)===0) return .5;
+  if(primary===1) return terms.some(term=>atlasTermRank(term,query)===0) ? .5 : 1;
   let rank=primary===2?3:Infinity;
   for(const term of terms){
     if(term===title) continue;
@@ -73,7 +78,12 @@ const groupNames={
   yala:'雅拉',gongga:'贡嘎',siguniang:'四姑娘山',yading:'亚丁',zoige:'若尔盖',
   sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
   jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
-  'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟'
+  'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟',
+  'lixiao':'理小路','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
+  'mangkang-valley':'芒康','yuqu':'左贡','banda-valley':'邦达','rawok':'然乌',
+  'yanjing':'盐井','lijiang-basin':'丽江坝','hutiao-villages':'虎跳峡','sanba':'白地',
+  'jiantang':'建塘','nixi-valley':'尼西','deqin-valley':'德钦','pihe-valley':'匹河',
+  'fugong-valley':'福贡','shiyueliang-valley':'石月亮','bing-villages':'丙中洛'
 };
 function groupDestination(id){
   return groupNames[id]?groupNames[id]+groupKindLabel:landmarkGroups[id].title;
@@ -113,9 +123,9 @@ function renderLandmarkDirectory(){
   const showGroups=category.value==='all'||category.value==='site';
   const represented=new Set();
   let groupCount=0;
-  if(showGroups&&!trail){
+  if(showGroups){
     for(const {id,group,terms} of groupDirectoryEntries){
-      const rank=atlasSearchRank(group.title,terms,query);
+      const rank=trail?trail.stops.get('group:'+id)?.index:atlasSearchRank(group.title,terms,query);
       if(!Number.isFinite(rank)) continue;
       if(query&&group.entryPlace&&terms.some(term=>atlasTermRank(term,query)===0)) represented.add(group.entryPlace);
       entries.push({node:groupDirectoryLink(id,group),rank});

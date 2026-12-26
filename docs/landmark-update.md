@@ -13,7 +13,7 @@
 | 文字、图表依据、公布海拔、选点依据 | 在 [文字来源表](../data/text-sources.json) 用完整网址去重，填写 `published`、`evidence`。核原文、文号、期刊刊期或报告封面，指出日期和证据位置。改版需有正文实质修订的证据。新转载、模板时间、抓取时间和链接中的数字不能单独证明时效。 |
 | 内嵌实拍、组图和外部原帖 | 在 [地标](../data/imagery/landmark-photos.json)、[章节](../data/imagery/photographs.js)、[外链](../content/external-landmark-photos.js) 按图填 `takenOn` 与 `dateEvidence`。核原片 EXIF、作者作品日期或明确的拍摄图注。只有上传日期、新闻日期、论文刊期的照片留空。另查作者、许可、原始机位。组图必须有具体图号并无登录实开。 |
 | 卫星图、拼接及图注 | 用产品采集时间 `acquired` 和原产品链接，跨景核对所有产品号与同轨批次。跨日合成登记区间以及逐日输入摘要。首尾及每次过境均须合格。复用地图图幅作配图时沿用图幅日期，明确标为卫星图。 |
-| 探索分类 | 在 [路线](audit-west/routes.json)、[季节与湖泊](audit-west/seasons.json)、[雪山](audit-west/snow.json) 中逐点写明依据与来源。用 `node scripts/check-pinyin.cjs` 比对七个入口的实际成员。卫星图可支持地形方位，不能由此推断别名、现场机位或往年秋色。 |
+| 探索分类 | 在 [路线](audit-west/routes.json)、[季节与湖泊](audit-west/seasons.json)、[雪山](audit-west/snow.json) 中逐点写明依据与来源。用 `node scripts/check-pinyin.cjs` 比对十二个入口的实际成员、游线里群景和单点的先后。卫星图可支持地形方位，不能由此推断别名、现场机位或往年秋色。 |
 
 历史事件、观测时段和图表数据年份按原文保留，所引文献须在窗口内。基础高程网格、矢量、定位用地图对象、版权与许可保留原始版本信息。不能以地图位置链接代替地名来历、统计和测量出处。旧版设计稿、验收记录和开发日志只用于追溯。重新采用其中的内容要逐条过当日检查。
 

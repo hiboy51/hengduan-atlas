@@ -13,5 +13,8 @@ const publishedLandmarkElevations={
   "luhuo":{"metres":3250,"label":"新都镇海拔","source":"炉霍县人民政府","url":"https://www.luhuo.gov.cn/gsgg/article/451117","approximate":true},
   "muge":{"metres":3780,"label":"湖面海拔","source":"中国旅游新闻网 · 木格措","url":"https://www.ctnews.com.cn/zt/content/2023-04/28/content_141332.html","approximate":true},
   "pearl":{"metres":4100,"label":"湖面海拔","source":"甘孜文旅 · 珍珠海","url":"https://www.ganzitv.com/cms/a/167537519/content","approximate":true},
-  "tiger":{"metres":1769,"label":"上虎跳江面海拔","source":"丽江融媒 · 虎跳峡上段","url":"https://www.lijiang.cn/article/144804.html","approximate":true}
+  "tiger":{"metres":1769,"label":"上虎跳江面海拔","source":"丽江融媒 · 虎跳峡上段","url":"https://www.lijiang.cn/article/144804.html","approximate":true},
+  "mangkang":{"metres":3870,"label":"县城海拔","source":"芒康县人民政府","url":"https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml","approximate":false},
+  "zuogong":{"metres":3806,"label":"县城海拔","source":"左贡县人民政府","url":"https://zuogong.changdu.gov.cn/zgx/c105852/202101/ccedef6c929847d8876df48e888fad72.shtml","approximate":false},
+  "basu":{"metres":3260,"label":"县城海拔","source":"八宿县人民政府","url":"https://basu.changdu.gov.cn/bsxrmzf/c105852/202511/60cc9a77fc614a4db6bd917c627c236c.shtml","approximate":false}
 };

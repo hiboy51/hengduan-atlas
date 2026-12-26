@@ -387,7 +387,6 @@ function createRenderer(canvas){
       if(flight) vertical=flight.toVertical;
       fitTerrainViewport(viewCamera,orbit,locator.aspect,locator,camera.zoom);
     }else{
-      const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
       // Use the destination's declared coverage while its tile is still loading.
       // A local landmark can be beyond the edge of the regional DEM (e.g. Nuorilang).
       // The locator covers the northern headwaters beyond the main DEM.
@@ -396,8 +395,13 @@ function createRenderer(canvas){
         satelliteScene()&&state.area?.startsWith('close-')?demSource[state.area]?.bounds:null;
       const [west,south,east,north]=bounds||demSource.regional.bounds;
       const [localX0,localZ0]=world(west,north),[localX1,localZ1]=world(east,south);
-      const minX=Math.min(region.x0,localX0)+paddingX,maxX=Math.max(region.x1,localX1)-paddingX;
-      const minZ=Math.min(region.z0,localZ0)+paddingZ,maxZ=Math.max(region.z1,localZ1)-paddingZ;
+      // Inset each footprint before taking their union. A regional margin
+      // alone is wider than half of some outlying valley tiles (Nangqen).
+      const paddingX=(region.x1-region.x0)*.012,paddingZ=(region.z1-region.z0)*.012;
+      const localPadX=Math.min(paddingX,(localX1-localX0)*.012);
+      const localPadZ=Math.min(paddingZ,(localZ1-localZ0)*.012);
+      const minX=Math.min(region.x0+paddingX,localX0+localPadX),maxX=Math.max(region.x1-paddingX,localX1-localPadX);
+      const minZ=Math.min(region.z0+paddingZ,localZ0+localPadZ),maxZ=Math.max(region.z1-paddingZ,localZ1-localPadZ);
       const x=clamp(orbit.target.x,minX,maxX),z=clamp(orbit.target.z,minZ,maxZ);
       viewCamera.position.x+=x-orbit.target.x;
       viewCamera.position.z+=z-orbit.target.z;

@@ -302,5 +302,909 @@
     ],
     "basis": "小环第四天从康定经雅家埂、红石滩到磨西。图钉在两条山溪汇合处的石滩上。",
     "source": "https://cbgc.scol.com.cn/news/7501457"
+  },
+  {
+    "id": "group:lixiao",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "从二道桥沿溪上行，过毕棚沟口，公路在凉台沟折向南。穿过邛崃山，路又顺大二普沟、结斯沟下到陈麻子桥。",
+    "source": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"
+  },
+  {
+    "id": "erdaoqiao",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "从 317 转入理小路，公路局给出二道桥交叉点。",
+    "source": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"
+  },
+  {
+    "id": "sinanda",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "朴头镇四南达村在二道桥后第一段支谷，方向由道路折线复核。",
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100053/202605/8f899957fb66485ea1893afe306afe27.shtml"
+  },
+  {
+    "id": "bipeng-gate",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "沿线先到庄房村境内的毕棚沟入口一带，定位在游客中心。",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-08-29/1225533257.PDF#page=20"
+  },
+  {
+    "id": "longwang-hai",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "毕棚沟口以南的支沟，先看谷中的龙王海。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101955/202401/8cd34c086e874a019a74b67c4064ad53.shtml"
+  },
+  {
+    "id": "panyang-lake",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "沿毕棚沟上行到磐羊湖，属于进沟延伸。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101955/202401/8cd34c086e874a019a74b67c4064ad53.shtml"
+  },
+  {
+    "id": "zhuangfang",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "朴头镇庄房村，村点在毕棚沟游客中心以西。",
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100053/202605/8f899957fb66485ea1893afe306afe27.shtml"
+  },
+  {
+    "id": "liangtaigou",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "梭罗沟村情人谷位于理小路理县段，公路在此转向上游。",
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100051/202607/2142cd6105aa4700afbb7b40c6203cd9.shtml"
+  },
+  {
+    "id": "leishenwang",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "沿凉台沟进山，瀑布在隧道理县端以东的山坡。",
+    "source": "https://cbgc.scol.com.cn/news/8080079"
+  },
+  {
+    "id": "lixiao-east",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "理县一侧的洞门，工程称邛崃山隧道。",
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml"
+  },
+  {
+    "id": "lixiao-west",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "小金一侧出洞后接大二普沟，方向由隧道西端核对。",
+    "source": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"
+  },
+  {
+    "id": "daerpu",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "穿山后随大二普沟下行，草甸与溪流在谷底相邻。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202509/83118184.html"
+  },
+  {
+    "id": "xianghua",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "结斯沟向花村段位于大二普下游。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c109622/202304/433d812bb14549eeace10315c8382a84.shtml"
+  },
+  {
+    "id": "jiesi",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "经结斯乡驻地一带，沿主沟往南出山。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101960/202610/347495d319294ffda567207d1067d878.shtml"
+  },
+  {
+    "id": "daba",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "大坝村为结斯乡沿线村庄，取村址，营地另在大二普。",
+    "source": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml"
+  },
+  {
+    "id": "chenmazi",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "在结斯沟口陈麻子桥接 350。",
+    "source": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"
+  },
+  {
+    "id": "shuangqiao",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "从陈麻子桥接 350 向东，先到双桥沟岔口。图钉在支沟内，出沟后再沿 350 去镇上。",
+    "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml"
+  },
+  {
+    "id": "siguniang-town",
+    "categories": [
+      "lixiao-route"
+    ],
+    "basis": "双桥沟口以东是四姑娘山镇街区。州政府实地采访记录国道 350 和理小路的接续。",
+    "source": "https://abazhou.gov.cn/abazhou/c101960/202408/3eff170d7eaa405c93e349da2aad8bd7.shtml"
+  },
+  {
+    "id": "group:yushu-valley",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从歇武往西南，在直门达附近过通天河。沿河谷向西，先到新寨，再到结古。城南有两处岔路，一处进贝纳沟看文成公主庙，另一处通往巴塘乡。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
+  },
+  {
+    "id": "xiewu",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "沿国道 214 歇武段往直门达方向。",
+    "source": "https://jtyst.qinghai.gov.cn/jtyst/2026-09/11/article_2026091110422366749.html"
+  },
+  {
+    "id": "zhimenda-village",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "歇武镇沿通天河的村落与旧渡口，单独标村。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
+  },
+  {
+    "id": "zhimenda",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "直门达村附近的通天河河段，沿用三江源中的河面位置。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
+  },
+  {
+    "id": "giana",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从通天河入结古，先看新寨石经城。",
+    "source": "https://www.news.cn/tech/20260810/76b1bf7fdc5c46d6b155a19b6a9170e6/c.html"
+  },
+  {
+    "id": "jiegu-temple",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从新寨到结古北山的寺院。",
+    "source": "https://www.news.cn/tech/20260810/76b1bf7fdc5c46d6b155a19b6a9170e6/c.html"
+  },
+  {
+    "id": "yushu",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从寺院看结古街区和两河，再回城市河谷。",
+    "source": "https://www.news.cn/local/2023-07/27/c_1129769968.htm"
+  },
+  {
+    "id": "wencheng",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从结古向南转入贝纳沟，庙在崖下。",
+    "source": "https://www.qhnews.com/newscenter/system/2024/01/31/030157855.shtml"
+  },
+  {
+    "id": "batang-qinghai",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "巴塘岔口转乡驻地，离开 214。",
+    "source": "https://www.qhnews.com/newscenter/system/2024/12/02/030312919.shtml"
+  },
+  {
+    "id": "nangqen",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "玉树沿 214 南下经囊谦去昌都，县城在香达。",
+    "source": "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html"
+  },
+  {
+    "id": "group:chenduo-valley",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "县城的三片街区沿山谷伸展。往南到拉布乡，郭吾的石屋在台地上，乡驻地的房屋沿谷底向东排开。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml"
+  },
+  {
+    "id": "chenduo",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "另由称多县城出访拉布乡。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml"
+  },
+  {
+    "id": "guowu",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "郭吾村单列石屋聚落，未将村点用作古堡精确定位。",
+    "source": "https://m.bjnews.com.cn/detail/173804798619479.html"
+  },
+  {
+    "id": "labu",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "在拉布乡区分乡驻地、郭吾和拉司通。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml"
+  },
+  {
+    "id": "group:mangkang-valley",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "芒康县城南北狭长。越过西边的山岭，如美镇的竹卡村低了一千多米，房屋和桥都挤在澜沧江的河弯旁。",
+    "source": "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml"
+  },
+  {
+    "id": "mangkang",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "川藏南线与滇藏线交会，去盐井另列。",
+    "source": "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml"
+  },
+  {
+    "id": "zhuka-village",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "芒康向西，澜沧江谷地的竹卡村与过江桥。",
+    "source": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html"
+  },
+  {
+    "id": "group:yuqu",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从左贡县城向西北溯玉曲河，河两边一段是宽谷，一段是陡坡。到了田妥镇，一片屋舍顺支沟向北伸进山里。",
+    "source": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/zbgg/202311/t20231106_384358.html"
+  },
+  {
+    "id": "zuogong",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "过如美进入左贡县城。",
+    "source": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html"
+  },
+  {
+    "id": "tiantuo",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "左贡至邦达经田妥镇，落点为亚中村附近的镇驻地。",
+    "source": "https://zuogong.changdu.gov.cn/zgx/c105860/202412/912d39e4c2fd4d14a9dae131642da0ab.shtml"
+  },
+  {
+    "id": "group:banda-valley",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从邦达镇南面的草地往上，旧路绕上业拉山口。山口另一侧，七十二拐把陡坡分成一层层发卡弯。下到谷底，公路沿江绕到两座桥旁。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "banda-town",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "国道 214 与国道 318 交会的邦达镇。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "yela-pass",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从邦达循旧路上业拉山。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "nujiang-bends",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从旧垭口下山，看连续回折的弯道。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c101579/202603/215a1fd5b96040d48435921a374c5419.shtml"
+  },
+  {
+    "id": "nujiang-bridge",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "七十二拐之后到达怒江大桥。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "basu",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "过桥继续向西，到八宿县城。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "group:rawok",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从然乌镇沿湖向东南，水面在两侧山脚之间忽宽忽窄。去来古村还要离开沿湖公路，转进西边的支谷。村旁几片小湖的上游就是冰川。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "ranwu",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "过安久拉山到然乌，318 与 559 在此分开。",
+    "source": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/zbgg/202412/t20241231_455029.html"
+  },
+  {
+    "id": "ranwu-lake",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从镇旁到东南侧的狭长湖面。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
+  },
+  {
+    "id": "laigu",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从然乌沿湖转入去来古村的支路。",
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202312/f0d60e1d81664887833510fb79fc032e.shtml"
+  },
+  {
+    "id": "group:yanjing",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从曲孜卡向南，国道爬上澜沧江东岸的山坡，穿过上盐井村。沿坡往下找，层层叠起的盐田紧挨着水边。",
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml"
+  },
+  {
+    "id": "quzika",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "芒康循 214 南下到盐井一带的曲孜卡。",
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml"
+  },
+  {
+    "id": "upper-yanjing",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "高处 214 穿过上盐井村。",
+    "source": "https://www.chinanews.com.cn/sh/2024/02-20/10166671.shtml"
+  },
+  {
+    "id": "salt",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "离开上方村路到澜沧江岸的盐田。",
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml"
+  },
+  {
+    "id": "group:karuo-valley",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从昌都城区向南，澜沧江两岸的街道在卡若附近收成一条窄带。去邦达的路离开大江，转入吉塘所在的色曲河谷。",
+    "source": "https://karuo.changdu.gov.cn/krqrmzf/c105702/202411/f1fd5f1791a54e828b80220db4ff0cca.shtml"
+  },
+  {
+    "id": "qamdo-town",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "北线由昌都城区南下，往卡若、吉塘与邦达。",
+    "source": "https://jtj.changdu.gov.cn/cdsjtysj/c102827/202506/77aef0442df34d80a6851085602bc81a.shtml"
+  },
+  {
+    "id": "karuo",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "从城区顺澜沧江到卡若段。",
+    "source": "https://karuo.changdu.gov.cn/krqrmzf/c105702/202411/f1fd5f1791a54e828b80220db4ff0cca.shtml"
+  },
+  {
+    "id": "jitang",
+    "categories": [
+      "changdu"
+    ],
+    "basis": "吉塘在色曲河谷，往南为邦达方向。只取地理顺序。",
+    "source": "https://jtj.changdu.gov.cn/cdsjtysj/c102827/202506/77aef0442df34d80a6851085602bc81a.shtml"
+  },
+  {
+    "id": "group:lijiang-basin",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从大研经黑龙潭向北，束河、白沙先后出现在玉龙雪山南麓。坝子西边还有一道山梁，过了山梁，拉市镇和拉市海才一起露出来。",
+    "source": "https://m.thepaper.cn/baijiahao_31492426"
+  },
+  {
+    "id": "old-lijiang",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "大研为丽江一城两镇的南端。",
+    "source": "https://m.thepaper.cn/baijiahao_31492426"
+  },
+  {
+    "id": "lijiang-black-dragon",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "沿大研古城北缘看黑龙潭和山前水面。",
+    "source": "https://www.ynxc.gov.cn/html/2026/jjlb_1015/3038305.html"
+  },
+  {
+    "id": "shuhe",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "由大研北行到束河古镇。",
+    "source": "https://m.thepaper.cn/baijiahao_31492426"
+  },
+  {
+    "id": "baisha-town",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "束河以北的白沙古镇，古镇之间可见农田。",
+    "source": "https://m.thepaper.cn/baijiahao_31492426"
+  },
+  {
+    "id": "lashizhen",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "越过西侧山梁，转向拉市镇一带。",
+    "source": "https://www.lijiang.cn/article/131428.html"
+  },
+  {
+    "id": "lashihai",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从拉市镇望向湖盆内的拉市海。",
+    "source": "https://www.lijiang.cn/article/131428.html"
+  },
+  {
+    "id": "longpan",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "虎跳峡上游的丽江一岸，龙蟠乡驻地与景区分开。",
+    "source": "https://www.lijiang.cn/article/181895.html"
+  },
+  {
+    "id": "qiaotou",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "桥头是虎跳峡镇和高路的出发处。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_17632239"
+  },
+  {
+    "id": "group:jiantang",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "小中甸的村屋散在草地上。向北到建塘坝，独克宗的街巷挤在山脚，松赞林寺在城北。再往西北，屋舍渐少，纳帕海湖盆铺展开来。",
+    "source": "https://m.thepaper.cn/baijiahao_25559487"
+  },
+  {
+    "id": "xiaozhongdian",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "虎跳峡方向上到高原草甸，抵小中甸镇。",
+    "source": "https://m.thepaper.cn/baijiahao_25559487"
+  },
+  {
+    "id": "dukzong",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "由小中甸北上到香格里拉城区的独克宗。",
+    "source": "https://m.thepaper.cn/baijiahao_25559487"
+  },
+  {
+    "id": "songzanlin",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "城北山坡上的寺院，作为建塘坝的支线。",
+    "source": "https://m.yunnan.cn/system/2023/12/27/032888810.shtml"
+  },
+  {
+    "id": "napa",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从古城越过建塘坝看西北方向的湿地。",
+    "source": "https://www.shyp.gov.cn/shypq/xwzx-bmdt/20260907/512889.html"
+  },
+  {
+    "id": "group:nixi-valley",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从烧黑陶的汤堆村往西北看，路沿山坡来回折转。越过山梁，尼西乡驻地的屋舍又沿着另一条山谷排开。",
+    "source": "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/155/107012.html"
+  },
+  {
+    "id": "tangdui",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "国道 214 旁的汤堆片区，黑陶村落。",
+    "source": "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/155/107012.html"
+  },
+  {
+    "id": "nixi",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "尼西乡驻地与汤堆村分列，均在奔子栏以南。",
+    "source": "https://www.diqing.gov.cn/artview/309/17127.html"
+  },
+  {
+    "id": "benzilan",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "经尼西北上至金沙江旁的奔子栏。",
+    "source": "https://www.diqing.gov.cn/artview/309/17127.html"
+  },
+  {
+    "id": "baima-pass",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "老路翻越白马雪山垭口，另有隧道可越岭。",
+    "source": "https://club.m.autohome.com.cn/bbs/threadowner/214b6644c5351688/107228459-1.html"
+  },
+  {
+    "id": "group:deqin-valley",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从雾浓顶到升平，村子和老县城都在江东的山上。经飞来寺下到江边，过江后道路分岔，一支通向明永冰川脚下，另一支去西当。尼农在更下游的雨崩河口附近。",
+    "source": "https://www.deqin.gov.cn/zfxxgk_deqin_jytyj/artview/15/65222.html"
+  },
+  {
+    "id": "wunongding-village",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "雾浓顶组位于升平镇老城南侧，村落与观景台分别定位。",
+    "source": "https://www.deqin.gov.cn/zfxxgk_deqin_jytyj/artview/15/65222.html"
+  },
+  {
+    "id": "deqin",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "雾浓顶以北的升平镇，标明旧城。",
+    "source": "https://deqin.gov.cn/artview/528/27953.html"
+  },
+  {
+    "id": "feilai",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从德钦老县城到飞来寺，再向下到澜沧江。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "mingyong-village",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从江边转入明永沟，明永村在冰川下方。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "mingyong",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从村子沿沟上溯看明永冰川。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "xidang",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "地理顺序取自西当经垭口至雨崩、尼农峡谷出村的行程，未采用旧文的班次或通行信息。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "yubeng",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "经过雨崩上村、下村，去尼农在另一侧。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "ninong",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "下行沿雨崩河和尼农峡谷出到尼农村。",
+    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+  },
+  {
+    "id": "cizhong",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "转到更下游燕门乡看澜沧江畔葡萄村。",
+    "source": "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml"
+  },
+  {
+    "id": "group:hutiao-villages",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "桥头的街道在河谷里，本地湾和核桃园的村路高出金沙江一截。高路沿西岸山腰伸展，去哈巴村则走向北离开峡谷的虎香公路。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_17632239"
+  },
+  {
+    "id": "tiger",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "东环线从虎跳峡镇分出，沿金沙江入峡。",
+    "source": "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/73/37764.html"
+  },
+  {
+    "id": "bendiwan",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "沿高路从桥头经山腰至本地湾。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_17632239"
+  },
+  {
+    "id": "hetaoyuan",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "高路记录中本地湾经中峡后到核桃园。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_17632239"
+  },
+  {
+    "id": "haba-village",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "由虎香公路离开金沙江向北抵哈巴村。",
+    "source": "https://club.m.autohome.com.cn/bbs/thread/45c43ad88c465ed4/107858380-1.html"
+  },
+  {
+    "id": "group:sanba",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "白地村西北，田地尽头是一片山林。白水台就在树林间的斜坡上，一层层浅色池缘沿坡向下排开。",
+    "source": "https://www.xianggelila.gov.cn/artview/457/19261.html"
+  },
+  {
+    "id": "baidi",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从哈巴村往三坝的白地村。",
+    "source": "https://www.xianggelila.gov.cn/artview/457/19261.html"
+  },
+  {
+    "id": "baishuitai",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "白地村上方的白水台，仍在虎香公路沿线。",
+    "source": "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/73/37764.html"
+  },
+  {
+    "id": "liuku",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "从泸水六库往北沿怒江上行。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "shuangkuidi",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "泸水市称杆乡的双奎地村，位于六库以北。",
+    "source": "https://yn.spb.gov.cn/ynsyzglj/c104971/c104977/202510/eb6b8a89cb504a02ba70722f4197553f.shtml"
+  },
+  {
+    "id": "pihe",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "进入福贡县南部的匹河，布莱可转上山支路。",
+    "source": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html"
+  },
+  {
+    "id": "group:pihe-valley",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "匹河乡驻地紧靠怒江。匹知公路从布莱绕上碧罗雪山西坡，先到老姆登，再折向南去知子罗。两个村寨都在江东的高坡上。",
+    "source": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html"
+  },
+  {
+    "id": "laomudeng",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "从匹河布莱沿匹知公路上行先到老姆登。",
+    "source": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html"
+  },
+  {
+    "id": "zhiziluo",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "再沿山坡到知子罗。",
+    "source": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html"
+  },
+  {
+    "id": "group:fugong-valley",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "福贡县城的街区沿怒江拉成长条。沿江北上，到腊竹底村，房屋挤在怒江东岸和山脚之间。",
+    "source": "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml"
+  },
+  {
+    "id": "fugong",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "折返沿江干道后再到福贡县城。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "lazhudi",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "上帕镇腊竹底在县城上游，临江面山。",
+    "source": "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml"
+  },
+  {
+    "id": "group:shiyueliang-valley",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "沿怒江由南向北，米俄洛的房屋散在山坡上。到石月亮乡驻地，支沟口的平地宽些，临江的房屋也密起来。",
+    "source": "https://www.yndaily.com/html/2026/yunxinwen_0513/142377.html"
+  },
+  {
+    "id": "mieluo",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "米俄洛村在石月亮乡驻地以南，主路贴江，草果地在山坡。",
+    "source": "https://www.yndaily.com/html/2026/yunxinwen_0513/142377.html"
+  },
+  {
+    "id": "shiyueliang",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "乡驻地临江，沿江继续可向北到贡山县。",
+    "source": "https://www.yndaily.com/html/2026/yunxinwen_0513/142377.html"
+  },
+  {
+    "id": "naba",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "贡山县南段先到普拉底。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "ugong",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "沿江从普拉底往北到贡山县城。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "group:bing-villages",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "第一湾北边，丙中洛镇铺在宽阔的坝子上。过石门关，岩壁贴近江岸。到雾里要从公路一侧过江，去秋那桶则要离开江边，转进北面的山沟。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "bing",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "从县城北上到丙中洛坝子南侧的大弯。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "bing-town",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "从江湾到丙中洛镇区。",
+    "source": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+  },
+  {
+    "id": "nu-shimen",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "由丙中洛镇往北经过石门关。",
+    "source": "https://www.sohu.com/a/664954010_121637297"
+  },
+  {
+    "id": "wuli",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "雾里在对岸，从沿江公路过桥进村。",
+    "source": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html"
+  },
+  {
+    "id": "qiunatong",
+    "categories": [
+      "nujiang"
+    ],
+    "basis": "回到沿江主路，继续北上转进秋那桶村道。",
+    "source": "https://www.sohu.com/a/664954010_121637297"
   }
 ]
