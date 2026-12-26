@@ -38,7 +38,18 @@ routes.set('#group=gongga&member=yaha&view=photo','yaha-pass');
 
 // Only an asset name has a -view suffix. The landmark jianziwan-bends-view
 // is itself a destination with separate place and observation references.
-const destinations=new Set([...Object.keys(photos).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
+// As in check.py, an article's own plate has the article ID, not a place ID.
+// Exercise it in the actual article, including the full-size dialog.
+const library=require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname,'../content/column-library.js'),'utf8')+'\ncolumnLibrary');
+const articlePhotos=new Map();
+for(const [topic,{articles}] of Object.entries(library)){
+  for(const {id,fieldPhotos} of articles)for(const [section,photo] of Object.entries(fieldPhotos||{})){
+    if(photo.key!==id)continue;
+    assert.ok(!articlePhotos.has(id),'Unexpected duplicate dedicated photo '+id);
+    articlePhotos.set(id,{topic,section,caption:photo.caption});
+  }
+}
+const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
 const groupOnly=new Set();
 for(const [group,{members}] of Object.entries(groups)){
   for(const member of members){
@@ -84,8 +95,9 @@ async function destination(page,route){
   await page.locator(facts).waitFor({timeout});
 }
 async function checkPhoto(page,key,kind,offline){
-  const data=photos[key];
-  const figure=page.locator(figures+'[data-photo-kind="'+kind+'"]');
+  const article=articlePhotos.get(key);
+  const data=article?{...photos[key],caption:article.caption}:photos[key];
+  const figure=page.locator(article?'#ha-column-section-'+article.section+' .field-photo':figures+'[data-photo-kind="'+kind+'"]');
   const img=figure.locator('button img');
   await img.scrollIntoViewIfNeeded({timeout});
   await checkImageDecode(img,timeout);
@@ -97,7 +109,8 @@ async function checkPhoto(page,key,kind,offline){
   const text=await caption.textContent();
   assert.ok(text.includes(data.caption)&&text.includes(data.takenOn)&&!text.includes('。。'),key+' caption');
   assert.equal(text.includes('裁切缩图'),Boolean(data.crop),key);
-  assert.match(await caption.locator('.photo-role').textContent(),
+  if(article)assert.equal(await caption.locator('.photo-role').count(),0,key);
+  else assert.match(await caption.locator('.photo-role').textContent(),
     kind==='observation'?/^观景实拍$/:kind==='both'?/^景点与观景实拍$/:/^(景点|地标)实拍$/,key);
   assert.deepEqual(await caption.locator('a').evaluateAll(links=>links.map(link=>[link.getAttribute('href'),link.textContent])),
     [[data.url,data.author+' · 原图与出处'],[data.licenseUrl,data.license]],key);
@@ -117,6 +130,17 @@ async function checkPhoto(page,key,kind,offline){
   await dialog.getByRole('button',{name:'关闭大图',exact:true}).click({timeout});
   await dialog.waitFor({state:'detached',timeout});
   assert.equal(new URL(page.url()).hash,hash,'Closing a photograph must not move the map');
+}
+async function checkArticlePhoto(page,id,source,offline=false){
+  const {topic}=articlePhotos.get(id);
+  const route='#topic='+topic+'&article='+id;
+  await page.goto(new URL(route,source).href,{waitUntil:'commit',timeout});
+  await page.waitForFunction(({route,topic,id})=>{
+    const state=history.state?.atlas;
+    return location.hash===route&&state?.route===route&&state.topic===topic&&state.article===id&&
+      document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-column-view:not([hidden])');
+  },{route,topic,id},{timeout});
+  await checkPhoto(page,id,'article',offline);
 }
 async function checkCards(page,id,coverage,offline=false){
   const place=photos[id],view=photos[id+'-view'];
@@ -201,16 +225,21 @@ async function checkExternalClick(page){
       healthy('overview');
       for(const [route,id] of routes){
         await page.goto(new URL(route,base).href,{waitUntil:'commit',timeout});
-        await destination(page,route);
+        await destination(page,route).catch(error=>{console.error('Failed to open',route,'at',page.url());throw error});
         await checkCards(page,id,coverage);
         healthy(route);
+      }
+      for(const id of articlePhotos.keys()){
+        await checkArticlePhoto(page,id,base);
+        coverage.photos.add(id);
+        healthy(id);
       }
       assert.deepEqual(coverage.photos,new Set(Object.keys(photos)));
       assert.deepEqual(coverage.links,new Set(Object.entries(referenceData).flatMap(([id,list])=>list.map((_,i)=>id+'/'+i))));
       if(!mobile) await checkExternalClick(page);
       healthy('external navigation');
       await page.close();
-      console.log('Verified',routes.size,'routes,',coverage.photos.size,'photos and',coverage.links.size,'references at',width+'px.');
+      console.log('Verified',routes.size+articlePhotos.size,'routes,',coverage.photos.size,'photos and',coverage.links.size,'references at',width+'px.');
     }
     const offline=await browser.newPage({viewport:{width:1280,height:860},reducedMotion:'reduce'});
     const healthy=monitor(offline,'null');
@@ -221,6 +250,10 @@ async function checkExternalClick(page){
       await destination(offline,local.hash);
       await checkCards(offline,id,null,true);
       healthy('offline '+id);
+    }
+    for(const id of articlePhotos.keys()){
+      await checkArticlePhoto(offline,id,local,true);
+      healthy('offline article '+id);
     }
     await offline.close();
     console.log('Verified embedded photos, original links and missing photos in the offline file.');

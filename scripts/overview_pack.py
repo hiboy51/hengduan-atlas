@@ -9,6 +9,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TERRAIN = ROOT / "data/terrain"
+IMAGERY = ROOT / "data/imagery"
+
+# Only plain declarations belong here. Tile locations and sizes stay in the
+# runtime so the release inventory can verify them before the first request.
+PACKED_SOURCES = (
+    "data/vectors/three-rivers", "data/vectors/principal-rivers", "data/vectors/range-water",
+    "data/vectors/local-water", "data/terrain/closeup-index",
+    "data/terrain/landmark-elevations", "content/extra-landmarks", "content/landmark-geography",
+    "content/travel-groups", "content/gongga-group", "content/other-peak-groups",
+    "content/mountain-ranges", "content/viewpoint-relations", "content/landmark-categories",
+    "content/published-landmark-elevations", "content/peak-elevations", "content/saddle-data",
+    "content/external-landmark-photos",
+)
 
 
 def asset(directory, stem, suffix, payload):
@@ -23,7 +36,7 @@ def literal(path, overrides):
     return declaration.strip(), json.loads(expression.strip().removesuffix(";"))
 
 
-def overview_pack(destination, overrides, css):
+def overview_pack(destination, overrides, css, imagery_metadata):
     """Group related bytes for compression and take the regional DEM from the context grid."""
     header = {"css": css, "planes": []}
     pixels = bytearray()
@@ -36,7 +49,7 @@ def overview_pack(destination, overrides, css):
             pixels.extend(raw[i::channels])
         return raw
 
-    # Keep small metadata and on-demand tile URLs in the program. All rasters
+    # Keep on-demand tile URLs in the program. All first-view rasters
     # arrive as typed arrays, avoiding base64 decoding and its extra copies.
     for name in ("context", "ridge-colors"):
         path = TERRAIN / (name + ".js")
@@ -74,12 +87,14 @@ def overview_pack(destination, overrides, css):
 
     # Repeated field names, sources and place names compress well alongside
     # the vector data. The existing loader restores these before startAtlas.
-    for source in ("data/vectors/three-rivers", "data/vectors/principal-rivers",
-                   "data/vectors/range-water", "data/vectors/local-water",
-                   "content/extra-landmarks", "content/landmark-geography"):
-        path = ROOT / (source + ".js")
+    sources = [ROOT / (name + ".js") for name in PACKED_SOURCES]
+    sources.append(IMAGERY / "satellite-rims.json")
+    for path in [*sources, *imagery_metadata]:
         declaration, records = literal(path, overrides)
         key = declaration.split()[-1]
+        if path in imagery_metadata:
+            assert all("image" not in item and "bundle" not in item for item in records.values()), path
+        assert key not in header, key
         header[key] = records
         overrides[path] = f"{declaration}=opening.{key};\n"
 
