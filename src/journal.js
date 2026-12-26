@@ -26,7 +26,8 @@ function syncJournalSize(){
 }
 function displayJournal(){
   root.dataset.journal='open';
-  root.removeAttribute('data-long-read');
+  // Keep the reader's chosen height when following an article or its index.
+  // Leaving the journal for the map already resets this flag in openMap().
   setMobileView('map');
   columnView.hidden=false;
   columnView.scrollTop=0;

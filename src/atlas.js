@@ -661,6 +661,9 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   if(data.width&&data.height){
     img.width=data.width;
     img.height=data.height;
+    // The folio's "aspect-ratio: auto" overrides the HTML size hint. Keep
+    // the original slot while decoding, including on a history traversal.
+    img.style.aspectRatio='auto '+data.width+' / '+data.height;
   }
   action.append(img);
   action.addEventListener('click',()=>{
@@ -1534,8 +1537,6 @@ function openColumn(key,articleId,sectionId){
       const data=plate.satellite?satellitePlate(plate.satellite):{...landmarkPhotographs[plate.key],caption:plate.caption};
       const photo=photoFigure(data,null,null,'lazy');
       photo.classList.add('field-photo');
-      // Keep the map link in place while a lazy photo or satellite plate decodes.
-      photo.querySelector('img').style.aspectRatio='auto '+data.width+' / '+data.height;
       section.append(photo);
     }
     const reference=article.fieldReferences?.[id];
