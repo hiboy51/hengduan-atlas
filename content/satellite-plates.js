@@ -11,5 +11,10 @@ const satellitePlates={
   "chenmazi":{"tile":"core-chenmazi","caption":"陈麻子桥，结斯沟从画面上方汇入沃日河，两岸坡地上能看见层层田块"},
   "nangqen":{"tile":"core-nangqen","caption":"香达镇，桥从左侧的街区横跨扎曲，江心有许多细长的浅滩"},
   "bing-town":{"tile":"core-bing-town","caption":"丙中洛坝，街区以东，怒江绕着伸进河谷的山脚接连转弯"},
-  "wuli":{"tile":"core-wuli","caption":"雾里村，河弯内侧能看见一小片浅色的田地，外侧的山坡直抵水边"}
+  "wuli":{"tile":"core-wuli","caption":"雾里村，河弯内侧能看见一小片浅色的田地，外侧的山坡直抵水边"},
+  "xingyicuo":{"tile":"close-xingyicuo","caption":"兴伊措在图中央偏左，右下角的一小片白顶是「拉索」观测站。卫星图网格间距约 20 米","expandTop":true},
+  "daocheng":{"tile":"close-daocheng","caption":"从稻城县城往西南，沿河谷看到左下角。圆环里有几条直线伸向圆心，卫星图网格间距约 25 米"},
+  "meilong-mouth":{"tile":"core-meilong-mouth","caption":"梅龙沟口，左上方的浅色冲沟在画面中央与小金川河相接"},
+  "yanyuan-basin":{"tile":"core-yanyuan-basin","caption":"盐源盆地西南，田间的河流绕过一座座伸进盆地的山脚"},
+  "cuopu-lake":{"tile":"core-cuopu-lake","caption":"措普湖，右上方山谷里有积雪，北岸的林带环抱着两片小水面"}
 };

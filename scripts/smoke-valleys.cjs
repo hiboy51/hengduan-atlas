@@ -1,4 +1,4 @@
-const {checkImageDecode}=require('./check-interaction.cjs');
+const {checkImageDecode,pressFrom,checkViewport}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -16,7 +16,7 @@ assert.equal(new Set(places.map(p=>p.id)).size,22);
 const labels={town:'聚居地',site:'景点',lake:'湖泊',peak:'山峰',pass:'垭口',ice:'冰川',viewpoint:'观景台',cluster:'群景'};
 const walks=[
   {query:'泸沽湖',kind:'lake',start:'lugu',next:'lige-peninsula',topic:'wetlands',article:'lugu-shores',target:'lugu-dacaohai'},
-  {query:'邦达',kind:'town',start:'banda-town',next:'yela-pass',topic:'people',article:'banda-road',target:'nujiang-bends'}
+  {query:'邦达',kind:'town',start:'banda-town',next:'yela-pass',topic:'people',article:'banda-road',target:'nujiang-bends',more:['jianziwan-pass']}
 ];
 
 async function check(browser,width){
@@ -113,7 +113,7 @@ async function check(browser,width){
       kinds.map(k=>k==='lake'?'湖泊海子':labels[k]).join(' · '),id);
   }
 
-  async function walk({query,kind,start,next,topic,article,target}){
+  async function walk({query,kind,start,next,topic,article,target,more=[]}){
     await press(filter(kind));
     await input.fill(query);
     await press(row(start));
@@ -127,35 +127,36 @@ async function check(browser,width){
     await page.waitForFunction(y=>history.state.atlas.scroll.panel===y,firstY);
     const first=await pose();
     await capture(start);
-    await press(onward);
+    const fromStart=await pressFrom(onward,mobile,panel);
+    assert.equal(fromStart.scroll,firstY);
     await arrived(next);
+    assert.equal(await page.evaluate(()=>history.state.atlas.depth),fromStart.depth+1);
     await read(next);
     const link=facts.locator('.trip-article');
     const nextY=await center(link),second=await pose();
     assert.notDeepEqual(first,second);
     await capture(next);
-    await press(link);
+    const fromNext=await pressFrom(link,mobile,panel);
+    assert.equal(fromNext.scroll,nextY);
     const articleHash='#topic='+topic+'&article='+article;
     await page.waitForFunction(hash=>location.hash===hash,articleHash);
     if(mobile)await press(page.locator('.journal-tools button:last-child'));
     const observations=articleView.locator('#ha-column-body [data-trip-target]');
-    assert.deepEqual(await observations.evaluateAll(rows=>rows.map(r=>r.dataset.tripTarget)),[next,target]);
+    const expected=[next,target,...more];
+    assert.deepEqual(await observations.evaluateAll(rows=>rows.map(r=>r.dataset.tripTarget)),expected);
     const example=articleView.locator('#ha-column-map-example');
-    if(await example.isVisible())assert.ok(![next,target].includes(await example.getAttribute('data-place')));
+    if(await example.isVisible())assert.ok(!expected.includes(await example.getAttribute('data-place')));
     const mapLink=articleView.locator('#ha-column-section-2 [data-trip-target="'+target+'"]');
     const photo=articleView.locator('#ha-column-section-2 .field-photo img');
     await photo.scrollIntoViewIfNeeded();
     await checkImageDecode(photo,18000);
     await center(mapLink,'#ha-column-view');
     await capture(article);
-    // Record the position that actually enters browser history, after tap scrolling.
-    await mapLink.evaluate(link=>link.addEventListener('click',()=>{
-      window.departureScroll=document.querySelector('#ha-column-view').scrollTop;
-    },{once:true,capture:true}));
-    await press(mapLink);
-    const articleY=await page.evaluate(()=>window.departureScroll);
+    const {scroll:articleY,depth}=await pressFrom(mapLink,mobile,'#ha-column-view');
+    assert.equal(depth,fromNext.depth+1);
     assert.ok(articleY>0,'Expected a scrolled article at departure');
     await arrived(target);
+    assert.equal(await page.evaluate(()=>history.state.atlas.depth),depth+1);
     await capture(target);
     assert.equal(await back.getAttribute('aria-label'),'回正文');
     await press(back);
@@ -168,6 +169,7 @@ async function check(browser,width){
     assert.deepEqual(await pose(),second);
     await press(back);
     await arrived(start);
+    for(const img of await facts.locator('.landmark-photo img').all())await checkImageDecode(img,18000);
     await restored(firstY);
     assert.deepEqual(await pose(),first);
     await open();
@@ -217,6 +219,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [360,1378])await check(browser,width)}
+  try{for(const width of [360,1378])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

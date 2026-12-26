@@ -215,11 +215,37 @@ function atlasBack(){
   }
 }
 
+// Old copies of the atlas can still share chapter and section URLs. Resolve
+// them before selecting a background map or restoring an obsolete scroll offset.
+function readingDestination(route){
+  const topic=compatibleTopic(route.get('topic'));
+  if(!topic) return route;
+  const id=route.get('article'),section=route.get('section');
+  const story=(key,part)=>new URLSearchParams(columnRoute(articlesById.get(key).topic,key,part).slice(1));
+  switch(id){
+    case 'what-is-hengduan':return story('lakes-and-pools',3);
+    case 'mountains-rise-rivers-cut':return story('river-capture-evidence',4);
+    case 'lancang-confluence':return story('jiegu-valleys',section==='1'?2:3);
+    case 'anatomy-of-a-pass':return story('banda-road',3);
+    case 'mountain-biodiversity':return story('pedicularis-buzz',1);
+    case 'how-to-read-snowline':return story('hailuogou-monitoring',section==='2'?2:1);
+    case 'glacial-landforms':return story('hailuogou-monitoring',1);
+    case 'mountain-slope-climate':return new URLSearchParams({place:'tiger'});
+    case 'parallel-rivers-protection':return new URLSearchParams({story:'rivers'});
+    case 'muge-lakes':return new URLSearchParams({place:section==='1'?'qisehai':'muge'});
+    case 'yading-meadows':return new URLSearchParams(section==='2'?{place:'chonggu'}:
+      {group:'yading',member:'luorong',detail:'1'});
+  }
+  if(articlesById.has(id)&&articlesById.get(id).topic!==route.get('topic'))return story(id,section);
+  return route;
+}
+
 function restoreAtlasLocation(snapshot,initial=false){
   const previousPage=initial?null:uiMotion.key();
   const back=snapshot?.depth<navigationDepth;
   clearTimeout(navigationSaveTimer);
-  const route=new URLSearchParams(location.hash.slice(1));
+  const requested=new URLSearchParams(location.hash.slice(1));
+  const route=readingDestination(requested);
   // A tab left open on the old three-scale map can reload on this version.
   // Restore the saved close-up instead of interpreting a valley pose as one.
   if(snapshot?.map&&Object.hasOwn(snapshot.map,'placeNearby')){
@@ -229,7 +255,7 @@ function restoreAtlasLocation(snapshot,initial=false){
       ...snapshot,map:{...map,localPose,locatorLayout:null},...(placeNearby?localPose:{})
     };
   }
-  const validSnapshot=snapshot?.route===location.hash;
+  const validSnapshot=route===requested&&snapshot?.route===location.hash;
   overviewReturn.disabled=false;
   overviewDepth=validSnapshot?snapshot.overviewDepth??null:null;
   backTarget=validSnapshot?snapshot.backTarget:null;

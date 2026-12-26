@@ -1,68 +1,139 @@
-const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
-const library=require('node:vm').runInNewContext(require('node:fs').readFileSync('content/column-library.js','utf8')+'\ncolumnLibrary');
-const references=require('node:vm').runInNewContext(require('node:fs').readFileSync('content/external-landmark-photos.js','utf8')+'\nlandmarkExternalPhotos');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkImageDecode,pressFrom,checkViewport}=require('./check-interaction.cjs');
+const data=(file,binding)=>vm.runInNewContext(fs.readFileSync('content/'+file+'.js','utf8')+'\n'+binding);
+const library=data('column-library','columnLibrary');
+const references=data('external-landmark-photos','landmarkExternalPhotos');
+const illustrations=data('column-photo-links','columnPhotoLinks');
+const observations=vm.runInNewContext(fs.readFileSync('src/connections.js','utf8')+'\narticleObservations');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
+const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
+  articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
+
+async function checkChart(view){
+  // PeerJ 2025, table 1. Years since retreat, mean Oe thickness (cm), SD.
+  const samples=[[15,.8,.1],[35,1.1,.2],[45,1.4,.2],[57,1.8,.3],[85,2.3,.9],[125,3.6,.8]];
+  const chart=view.locator('#ha-column-section-3 .field-chart');
+  assert.match(await chart.locator('figcaption').textContent(),/中度分解有机层厚度.*厘米/);
+  assert.match(await chart.locator('small').textContent(),/3 个样方.*均值.*标准差/);
+  assert.deepEqual(await chart.locator('.field-scale span').allTextContents(),['0','1','2','3','4','5']);
+  assert.equal(await chart.locator('a').getAttribute('href'),'https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/');
+  const rows=await chart.locator('.field-track').evaluateAll(nodes=>nodes.map(node=>{
+    const bar=getComputedStyle(node,'::before'),error=getComputedStyle(node,'::after');
+    const fraction=v=>parseFloat(v)/node.getBoundingClientRect().width;
+    return [node.parentNode.querySelector('strong').textContent,node.parentNode.querySelector('span').textContent,
+      fraction(bar.width),fraction(error.left),fraction(error.width),node.clientHeight];
+  }));
+  assert.equal(rows.length,samples.length);
+  for(const [i,[age,mean,sigma]] of samples.entries()){
+    const [date,number,bar,left,span,height]=rows[i];
+    assert.equal(date,age+' 年');
+    assert.equal(number,mean.toFixed(1)+' ± '+sigma.toFixed(1));
+    assert.ok(height>0&&Math.abs(bar-mean/5)<.001&&Math.abs(left-(mean-sigma)/5)<.001&&Math.abs(span-2*sigma/5)<.001,
+      'Check the common zero baseline and ±1 SD for '+age+' years: '+rows[i]);
+  }
+}
 
 async function check(browser,width){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20000);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
   const view=page.locator('#ha-column-view');
-  let count=0;
-  for(const [topic,{articles}] of Object.entries(library))for(const {id,title,areaChart,fieldPhotos,fieldReferences} of articles){
-    await page.evaluate(hash=>location.hash=hash,'topic='+topic+'&article='+id);
+  const press=node=>mobile?node.tap():node.click();
+  let count=0,links=0,figures=0;
+  for(const {articles} of Object.values(library))for(const article of articles){
+    const {id,title,summary,sections,image,fieldChart,fieldPhotos,fieldReferences,sources,related=[]}=article;
+    await page.evaluate(hash=>location.hash=hash,routes.get(id));
     await page.waitForFunction(title=>document.querySelector('#ha-column-title').textContent===title,title);
-    if(mobile&&!await page.locator('[data-long-read]').count())await page.locator('.journal-tools button:last-child').click();
+    if(mobile&&!await page.locator('[data-long-read]').count())await press(page.locator('.journal-tools button:last-child'));
     await view.waitFor();
+    assert.equal(await view.locator('#ha-column-deck').textContent(),summary,id);
+    assert.deepEqual(await view.locator('.column-section>h2').allTextContents(),Array.from(sections,s=>s[0]),id);
+    assert.deepEqual(await view.locator('.column-section>p').allTextContents(),Array.from(sections).flatMap(s=>s[1]),id);
+    assert.equal(await view.locator('#ha-column-cover img').count(),image?1:0,id);
     for(const img of await view.locator('.photo img').all()){
       await img.scrollIntoViewIfNeeded();
-      await img.evaluate(el=>el.decode());
+      await checkImageDecode(img,18000);
     }
     assert.ok(await view.evaluate(el=>el.scrollWidth<=el.clientWidth+1),id);
-    assert.equal(await view.locator('.field-photo img').count(),Object.keys(fieldPhotos||{}).length||0,id);
-    for(const [section,[place,role]] of Object.entries(fieldReferences||{})){
-      const photos=references[place].filter(photo=>photo.role===role);
-      assert.ok(photos.length,id+' '+place);
-      const links=view.locator('#ha-column-section-'+section+' .external-photo-list a');
-      assert.deepEqual(await links.evaluateAll(items=>items.map(a=>a.getAttribute('href'))),Array.from(photos,p=>p.url));
+    assert.equal(await view.locator('.field-photo img').count(),Object.keys(fieldPhotos||{}).length,id);
+    const listed=view.locator('#ha-column-source a');
+    assert.deepEqual(await listed.evaluateAll(items=>items.map(a=>[a.textContent,a.getAttribute('href')])),
+      Array.from(sources,pair=>[...pair]),id);
+    assert.equal(await view.locator('#ha-column-source a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(),sources.length);
+    const more=view.locator('#ha-column-related-articles a');
+    assert.deepEqual(await more.evaluateAll(els=>els.map(a=>a.hash)),Array.from(related,next=>routes.get(next)),id);
+    assert.equal(await view.locator('.column-related').isVisible(),Boolean(related.length),id);
+    links+=related.length;
+    for(const fields of [fieldReferences,fieldPhotos,illustrations[id]]){
+      for(const n of Object.keys(fields||{}))assert.ok(/^[1-9]\d*$/.test(n)&&Number(n)<=sections.length,id+' section '+n);
+    }
+    assert.doesNotMatch(await view.locator('#ha-column-body').textContent(),/。。/,id);
+    for(let n=1;n<=sections.length;n++){
+      const block=view.locator('#ha-column-section-'+n);
+      const expected=observations[id]?.[n];
+      const rendered=await block.locator('[data-trip-target]').evaluateAll(nodes=>nodes.map(node=>node.dataset.tripTarget));
+      assert.deepEqual(rendered,expected?[expected[0]]:[],id+' section '+n);
+      if(expected)assert.equal(await block.locator('.map-observation p').textContent(),expected[2]);
+      const reference=fieldReferences?.[n],illustration=illustrations[id]?.[n];
+      const photos=reference?[...references[reference[0]].filter(p=>p.role===reference[1])]:[];
+      if(reference)assert.ok(photos.length,id+' '+reference[0]);
+      if(illustration){
+        assert.equal(illustration.role,'illustration');
+        assert.match(illustration.title,/第 \d+ 图/);
+        photos.push(illustration);
+        figures++;
+      }
+      const photoLinks=block.locator('.external-photo-list a');
+      assert.deepEqual(await photoLinks.evaluateAll(items=>items.map(a=>a.getAttribute('href'))),photos.map(p=>p.url));
       for(const [index,photo] of photos.entries()){
-        const link=links.nth(index);
+        const link=photoLinks.nth(index);
         assert.equal(await link.getAttribute('target'),'_blank');
+        assert.match(await link.getAttribute('rel'),/noopener/);
+        assert.equal(await link.getAttribute('data-reference-role'),photo.role);
+        assert.equal(await link.locator('span').first().textContent(),photo.title);
         assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
       }
     }
-    if(areaChart){
-      assert.equal(await view.locator('.area-track').count(),2);
-      assert.match(await view.locator('.ice-area').textContent(),/1.38 ± 0.06/);
-    }
-    if(areaChart||fieldPhotos){
-      const figure=view.locator(areaChart?'.ice-area':'.field-photo').first();
+    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'?1:0);
+    if(fieldChart)await checkChart(view);
+    if(fieldChart||fieldPhotos||illustrations[id]){
+      const figure=view.locator(fieldChart?'.field-chart':illustrations[id]?'[data-reference-role=illustration]':'.field-photo').first();
       await figure.evaluate(el=>el.scrollIntoView({block:'center'}));
       await page.screenshot({path:'dist/'+id+width+'.jpg',quality:88});
     }
-    if(id==='how-to-read-snowline'){
+    if(id==='hailuogou-monitoring'){
       const link=view.locator('#ha-column-body [data-trip-target=hailuo]');
-      await link.scrollIntoViewIfNeeded();
-      const y=await view.evaluate(el=>el.scrollTop);
-      await link.click();
-      await page.locator(mobile?'.mobile-place-rail [data-place-directory]':'[data-place-return]').click();
+      await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      const {scroll:y,depth}=await pressFrom(link,mobile,'#ha-column-view');
+      assert.ok(y>0,'No scrolled departure from '+id);
+      await page.waitForFunction(depth=>{
+        const {atlas}=history.state,canvas=document.querySelector('#ha-scene>canvas').dataset;
+        return location.hash==='#place=hailuo'&&atlas.depth===depth+1&&atlas.map.place==='hailuo'&&
+          canvas.mode==='webgl'&&canvas.core==='core-hailuo'&&canvas.cameraZoom===atlas.camera.zoom.toFixed(3)&&
+          canvas.cameraPitch===atlas.camera.angle.toFixed(3);
+      },depth);
+      await page.locator('.closeup-anchor:not([hidden])').waitFor();
+      await press(page.locator('[data-primary-back]:visible'));
       await view.waitFor();
-      await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,y);
+      await page.waitForFunction(({y,hash,depth})=>location.hash===hash&&history.state.atlas.depth===depth&&
+        Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,{y,hash:routes.get(id),depth});
     }
     count++;
   }
   assert.deepEqual(errors,[]);
-  console.log(width,count,'articles passed');
+  console.log(width,count,'articles,',links,'further reading links and',figures,'illustration links passed');
   await page.close();
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-  try{for(const width of [390,1350,320])await check(browser,width)}
+  const browser=await launchAtlasBrowser();
+  try{for(const width of [390,1350,320])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

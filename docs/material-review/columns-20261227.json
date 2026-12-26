@@ -1,0 +1,359 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "article/how-to-read-snowline",
+      "old": "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
+      "query": "site:commons.wikimedia.org Hailuogou glacier 2025 2026 Gongga tongue debris ice cliff，海螺沟 冰崖 碎石 拍摄 2024 2025 2026 记者 摄 观景台，海螺沟 冰川 退缩 样地 杨树 沙棘 苔藓 拍摄",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
+        "https://www.forestry.gov.cn/c/www/dfdt/672150.jhtml",
+        "https://sichuan.scol.com.cn/xwtg/202207/58576145.html",
+        "https://ggf.cern.ac.cn/content?id=49136",
+        "https://www.cnern.ac.cn/getContent_class.action?article_class_id=2&class_id=ggf15&id=48096&pid=ggfroot",
+        "https://lib-bingchuan.museum.chaoxing.com/info/16416.jspx",
+        "https://www.xinhuanet.com/photo/20240111/71f2816008374945b9cdd80fb730c9cb/c.html",
+        "https://www.chinanews.com.cn/tp/hd2011/2023/01-09/1056248.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202207/58576015.html"
+      ],
+      "selected": [],
+      "note": "旧篇合并，原专题插图入口随旧篇注销。2025-01-19 Chatsven 的 CC BY-SA 4.0 原照继续在地标及 hailuogou-monitoring 使用，辨认冬雪和谷底条纹。实地冰崖崩落、杨树苗与取土样地没有找到同机位适龄可核图，草海子和干河坝林地、航拍不能代用。"
+    },
+    {
+      "scope": "article/muge-lakes",
+      "old": "https://www.sina.cn/news/detail/5293886269561084.html",
+      "query": "Commons Mugecuo Qisehai 康定 七色海 2023 2025 2026，四川摄影 木格措 湖岸 倒影 实拍，新浪 七色海 原帖",
+      "checked": [
+        "https://www.sina.cn/news/detail/5293886269561084.html",
+        "https://sj.scpo.cn/detail/400845",
+        "https://dp.pconline.com.cn/dphoto/2276231.html",
+        "https://kangdingqingge.cn/"
+      ],
+      "selected": [],
+      "note": "取消原文单独插图，照片仍作七色海地点照。原链接本轮单独复开受限，图库和图文未补到另一张能核原片拍摄日期、岸边位置与可嵌许可的照片。木格措及七色海在地图上分别保留，未用卫星图填照片。"
+    },
+    {
+      "scope": "article/yading-meadows",
+      "old": "https://www.scph.cn/media/3631365",
+      "query": "Commons Chonggu Meadow Yading stream 2023 2024 2025 2026，冲古草甸 河水 四川摄影 3631365，亚丁 夏诺多吉 小溪 署名",
+      "checked": [
+        "https://www.scph.cn/media/3631365",
+        "https://commons.wikimedia.org/wiki/Category%3AChonggu_Grassland",
+        "https://www.scph.cn/media/3631374",
+        "https://cbgc.scol.com.cn/news/7002171?activeId=scol"
+      ],
+      "selected": [],
+      "note": "原文取消，冲古草甸实拍仍留在原地标。在专题用途下另查对应小溪、夏季草甸与桥边视角，未另核到日期和机位俱全且有可嵌许可的原片。原页本轮单独复开受限，不移作别的章节插图。"
+    },
+    {
+      "scope": "text",
+      "old": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JF007347",
+      "query": "Dynamic drainage reorganization Upper Yangtze Dali Basin 石鼓 740 万年 断层 金沙江 大拐弯 2026",
+      "checked": [
+        "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JF007347",
+        "https://pubs.usgs.gov/publication/70275367",
+        "https://www.cugb.edu.cn/bdkx/51329.jhtml"
+      ],
+      "selected": [
+        "https://pubs.usgs.gov/publication/70275367",
+        "https://www.cugb.edu.cn/bdkx/51329.jhtml"
+      ],
+      "note": "取沉积物物源、断层运动两项原始研究，各自限定年代和解释对象。未用沉积年代当河弯的初成年代，也未指定古河道逐段路线。"
+    },
+    {
+      "scope": "text",
+      "old": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.70509",
+      "query": "10.1111/1365-2435.70509 Hailuogou 2026 functional ecology forest primary succession，Hailuogou glacier 4 years early poplar saplings S0 2019 moss，Hailuogou Oe 15 35 45 57 85 125 years",
+      "checked": [
+        "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.70509",
+        "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2435.70509",
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ece3.71763#page=4",
+        "https://pubmed.ncbi.nlm.nih.gov/40655448/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/pdf/#page=2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/",
+        "https://www.mdpi.com/1999-4907/17/5/555",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/"
+      ],
+      "selected": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/"
+      ],
+      "note": "原论文调查的是不同演替阶段的土壤碳和微生物代谢，重写删去按年轮和铯推算的年代，不将阶段外推成第一株杨树出现的时间。改用有具体机位、样地距离、幼苗、分层取样和标准差的两项调查。"
+    },
+    {
+      "scope": "text",
+      "old": "https://esurf.copernicus.org/articles/10/23/2022/",
+      "query": "Hailuogou 1.38 paraglacial bare ground area PBGA slope after:2022-01-13，Hailuogou large ice cliffs melting glacier margin UAV 2025 2026，Rapid dynamics of paraglacial vegetation under temperate deglaciating environments",
+      "checked": [
+        "https://esurf.copernicus.org/articles/10/23/2022/",
+        "https://www.mdpi.com/2072-4292/18/21/3841",
+        "https://www.geogsci.com/EN/abstract/article/1009-637X/73615",
+        "https://www.geogsci.com/EN/10.1007/s11442-025-2399-z",
+        "https://link.springer.com/article/10.1007/s11442-025-2399-z",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf#page=4",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf",
+        "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493",
+        "https://www.mdpi.com/2072-4292/16/3/571"
+      ],
+      "selected": [],
+      "note": "2022 年旧文图 4 及摘要为海螺沟两侧冰缘裸地总面积，1990 年 0.31±0.27、2020 年 1.38±0.06 平方公里。2026 年文只量局部冰舌末端和老观景台滑坡，2025 年文另统计退冰地植被、冰面植被及失稳区域，未查到同地点同年份同指标含误差的新估计。撤下旧图及特定一岸落石说法。另文的林下土层图属于独立调查。"
+    },
+    {
+      "scope": "text",
+      "old": "https://hzjl.sh.gov.cn/n1308/20240206/3a6a0d1b7cfa4f8282306e47edc13d8c.html",
+      "query": "纳帕海 入湖 河流 落水洞 水位 水工 项目 2025 2026，纳帕海 黑颈鹤 越冬 觅食 水位 群落 生境 2025 2026，\"Napahai\" \"Waterbirds\" winter habitat Shangri-La wetland 2026",
+      "checked": [
+        "https://hzjl.sh.gov.cn/n1308/20240206/3a6a0d1b7cfa4f8282306e47edc13d8c.html",
+        "https://dwxzz.alljournals.cn/dwxb/article/html/21285",
+        "https://dwxzz.alljournals.cn/dwxb/article/pdf/21285#page=1",
+        "https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580",
+        "https://www.forestry.gov.cn/lyj/1/dzwzbh/20261104/695198.html",
+        "https://www.bjmy.gov.cn/zwgk/ztbd/myqswdyx/ysnl/202502/t20250221_480941.html",
+        "https://www.news.cn/photo/20240928/21deaaa8503d4e1eacea571e0c977330/c.html"
+      ],
+      "selected": [
+        "https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580",
+        "https://www.news.cn/photo/20240928/21deaaa8503d4e1eacea571e0c977330/c.html"
+      ],
+      "note": "水面消长采用原始摄影报道的时节描述。补给和落水洞采用《地学前缘》研究。未能用新来源核实旧文工程维护细节，不保留具体清淤安排。雁的统计另据追踪论文。"
+    },
+    {
+      "scope": "text",
+      "old": "https://link.springer.com/article/10.1007/s11104-024-07128-1",
+      "query": "Hailuogou glacier site 15 35 45 57 85 125 year soil forest ages since deglaciation 2026 2025 Yang Oe，Hailuogou 4 years glacier foreland Populus moss seedlings",
+      "checked": [
+        "https://link.springer.com/article/10.1007/s11104-024-07128-1",
+        "https://boris-portal.unibe.ch/server/api/core/bitstreams/88867885-fdc7-4948-a4c4-43631bae125f/content#page=3",
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ece3.71763#page=4",
+        "https://pubmed.ncbi.nlm.nih.gov/40655448/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/pdf/#page=2",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/",
+        "https://www.mdpi.com/1999-4907/17/5/555",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/"
+      ],
+      "selected": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/"
+      ],
+      "note": "原氮循环论文的树种丰度有树干直径门槛，不能回答幼苗出现早晚。改取表列幼苗的 7 处样地及另一次按层取土的 6 处样地。两项调查分别陈述。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.cas.cn/xzfc/202305/t20230504_4885868.shtml",
+      "query": "横断山 高山植物 多样性 马先蒿，熊蜂 花粉 震动 马先蒿 玉龙雪山 香格里拉 传粉 2025 2026 横断山 昆明植物所，Bite me here Pedicularis pollination field study Yulong bee resonant point location buzzing PDF",
+      "checked": [
+        "https://www.cas.cn/xzfc/202305/t20230504_4885868.shtml",
+        "https://www.cas.cn/syky/202503/t20250313_5049835.shtml",
+        "https://kmb.cas.cn/kyjz/202507/t20250729_7898788.html",
+        "https://kib.cas.cn/xwzx/kyjz/202609/t20260923_8286392.html",
+        "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+        "https://kib.cas.cn/xwzx/kyjz/202411/t20241119_7442500.html",
+        "https://kmb.cas.cn/kyjz/202503/t20250313_7553146.html",
+        "https://files.sciengine.com/pdfs/1674-7305/2A8918B085254455A6F46F00C411E918.pdf#page=4"
+      ],
+      "selected": [],
+      "note": "撤去区域物种数的泛论。马先蒿分化的原始研究保留在资料索引，改写专栏只观察有喙花与访花的熊蜂。未将传粉实验当成区域物种普查的替代。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2024.078",
+      "query": "亚丁冰川地貌 洛绒牛场 河流 阶地 曲流 冲古寺 生态 河谷 2024 中国科学院 论文 / 稻城亚丁 冲古草坪 洛绒牛场 河曲 水道 牛场 白水河 湿地 自然保护区调查",
+      "checked": [
+        "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2024.078",
+        "https://www.eco.gov.cn/news_info/40516.html",
+        "https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml",
+        "https://www.daocheng.gov.cn/dcxrmzf/c102438/202207/b64cbf8a5ec043679880d1f105d84561.shtml",
+        "https://cbgc.scol.com.cn/home/6232313",
+        "https://www.news.cn/politics/20241118/71025bc37dde4fa68487aa5169ab67df/c.html"
+      ],
+      "selected": [],
+      "note": "原实验模拟弯道发育，不能证明两处草甸的局部河岸在侵蚀或淤积。地图只指认各处能看见的支流、河弯和草地。原文章撤下，现场过程暂缺可核观测。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.forestry.gov.cn/c/www/lcdt/525237.jhtml",
+      "query": "昂赛 澜沧江源 扎曲 丹霞 红色砂砾岩 青海日报 2025 2026",
+      "checked": [
+        "https://www.forestry.gov.cn/c/www/lcdt/525237.jhtml",
+        "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html",
+        "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"
+      ],
+      "selected": [
+        "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html",
+        "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"
+      ],
+      "note": "原林草局页面复开不稳，改用青海日报记者对昂赛河谷和两岸红色砂砾岩的记录。香达河汊另核，不把昂赛的岩性代入县城。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.frontiersin.org/articles/10.3389/feart.2022.859471/pdf#page=3",
+      "query": "Mugecuo Lake northeast outlet Yala River 859471 study area fig 1C 木格措",
+      "checked": [
+        "https://www.frontiersin.org/articles/10.3389/feart.2022.859471/pdf#page=3",
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.859471/full"
+      ],
+      "selected": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.859471/full"
+      ],
+      "note": "同一篇论文原刊全文可直接核图 1C 和研究区的入湖、出湖方向，替换旧式 PDF 锚点，原文发表日不变。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493",
+      "query": "Hailuogou Glacier 2018 2021 recent landscape changes 2024 2025 2026 debris cover ice cliffs，海螺沟冰川 1974 2020 表碛 冰舌 退缩",
+      "checked": [
+        "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493",
+        "https://www.mdpi.com/2072-4292/16/3/571",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf#page=4",
+        "https://www.mdpi.com/2072-4292/18/21/3841",
+        "https://www.cas.cn/cm/202505/t20250528_5070389.shtml",
+        "https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html"
+      ],
+      "selected": [
+        "https://www.mdpi.com/2072-4292/16/3/571",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf"
+      ],
+      "note": "旧文 5 期 Landsat 影像的边界变化未失效，退缩概念由章节保留。新专栏围绕冰舌下段能看见的碎石与冰崖，改用冰川表面调查及无人机地貌研究，保留各自观测年份。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+      "query": "\"四姑娘山\" \"海子沟\" \"冰蚀湖\" 花海子 2026 冰川 地貌 湖盆 2025；\"四姑娘山：一场跨越亿万年的山海之约\" 李馨宇 李忠东 出版日期 2026 第2期；\"隆珠措\" \"枯树\" 双桥沟 2025 2026 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:sgns.cn；\"双桥沟\" \"槽谷\" 四姑娘山 冰川 Ｕ形谷 2026 地质遗迹 2025；\"二峰\" \"石英砂岩\" \"三峰\" \"幺妹峰\" \"花岗岩\" 2026 2025 四姑娘山 5025；\"四姑娘山\" \"二姑娘峰\" \"石英岩\" \"三姑娘峰\" 四峰 李忠东 2026 5025 5276 5355 6247.8；\"幺妹峰\" \"邛崃山\" 最高峰 6247.8米 2025 2026 site:gov.cn OR site:scol.com.cn OR site:news.cn",
+      "checked": [
+        "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09",
+        "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+        "https://www.pecmnr.cn/news.html?aid=5310164",
+        "https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32",
+        "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
+      ],
+      "selected": [
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://www.sgnsgeopark.cn/trends/news/288-2024-02-06-11-39-09",
+        "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+        "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
+      ],
+      "note": "同一山脊四座山峰的高程及岩性采用 2026 年原刊，幺妹峰另对照国家公布高程。峰间距离、视角来自图集坐标，只算水平位置，未拿来推导鞍部高度。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sgnsgeopark.cn/conservation/databases/532-2022-01-01-12-00-8",
+      "query": "\"四姑娘山\" \"海子沟\" \"冰蚀湖\" 花海子 2026 冰川 地貌 湖盆 2025；\"海子沟\" \"花海子\" 登山 \"犀牛海\" 湖 2025 2026 四姑娘山 海子沟路线 site:sgns.cn OR site:sgnsgeopark.cn OR site:gov.cn；\"四姑娘山\" \"海子沟\" \"花海子\" \"支沟\" 2025 2026 海子沟 花海子 岔口 叉沟 徒步；\"海子沟\" \"冰斗湖\" \"四姑娘山\" 花海子 科普 2025 2026 四姑娘山地质公园 冰蚀湖；\"凿\" \"四姑娘山\" \"海子沟\" 冰蚀湖 四姑娘山世界地质公园 双桥沟 2026 地质学 科考 冰斗 湖泊；\"双桥沟\" \"西\" \"海子沟\" \"东\" 2026 2025 \"长坪沟\" 四姑娘山 自西向东 地理 官方",
+      "checked": [
+        "https://www.sgnsgeopark.cn/conservation/databases/532-2022-01-01-12-00-8",
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://www.sgns.cn/info/news/6524-2026-05-21-02-18-21",
+        "https://www.sgns.cn/info/news/6293-2025-05-21-03-00-55",
+        "https://www.sgns.cn/understand/hzg",
+        "https://www.sgnsgeopark.cn/conservation/databases/573-2022-01-01-12-00-31",
+        "https://www.sgns.cn/info/weichat/431-2015-01-23-03-14-29",
+        "https://www.sgns.cn/understand",
+        "https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32"
+      ],
+      "selected": [
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://www.sgns.cn/info/news/6524-2026-05-21-02-18-21"
+      ],
+      "note": "海子沟湖名见 2026 年赛事原页，区域冰蚀地貌有原刊依据。保留四峰和花海子的相对位置，不沿用缺少新测据的沟长、支谷数与宽深，不把每个湖都断为冰斗湖。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sgnsgeopark.cn/conservation/databases/533-2022-01-01-12-00-9",
+      "query": "\"四姑娘山\" \"海子沟\" \"冰蚀湖\" 花海子 2026 冰川 地貌 湖盆 2025；\"双桥沟\" \"槽谷\" 四姑娘山 冰川 Ｕ形谷 2026 地质遗迹 2025；Shuangqiao Valley glacial trough U shaped Siguniang UNESCO geopark 2025 2026 Longzhu lake；\"隆珠措\" \"枯树\" 双桥沟 2025 2026 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:sgns.cn；\"四姑娘山\" \"双桥沟\" \"U型谷\" 2025 2026 冰川地貌 林 海子沟 科考；\"双桥沟\" \"西\" \"海子沟\" \"东\" 2026 2025 \"长坪沟\" 四姑娘山 自西向东 地理 官方",
+      "checked": [
+        "https://www.sgnsgeopark.cn/conservation/databases/533-2022-01-01-12-00-9",
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+        "https://www.pecmnr.cn/news.html?aid=5310164",
+        "https://www.sgnsgeopark.cn/en/index.php?Itemid=293&catid=19&id=533%3A2022-01-01-12-00-9&option=com_content&view=article",
+        "https://www.zhjsw.cn/tt/2066298544231718913.html",
+        "https://www.sgns.cn/understand",
+        "https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34"
+      ],
+      "selected": [
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34"
+      ],
+      "note": "核到双桥沟上部冰蚀谷及沟中湿地与林地，另查景区当年列举的实际沿途地点。宽深数值和所有支沟均为悬谷未核实，删去。位置按图钉对照。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sgnsgeopark.cn/conservation/databases/558-2022-01-01-12-00-110",
+      "query": "\"双桥沟\" \"隆珠措\" \"枯树\" site:club.autohome.com.cn 2025 双桥沟 2024 秋季 双桥沟 游记；\"隆珠措\" \"枯树\" 2026 直立 拍 四川 记者；\"隆珠措\" \"钙\" \"沙棘\" 洪水 双桥沟 2026 四姑娘山 枯树 滩；\"双桥沟\" \"隆珠措\" \"沙棘\" 水里 直立 枯木 2026 2025 site:thepaper.cn OR site:travel.qunar.com OR site:ctrip.com；\"隆珠措\" \"枯树\" 双桥沟 2025 2026 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:sgns.cn",
+      "checked": [
+        "https://www.sgnsgeopark.cn/conservation/databases/558-2022-01-01-12-00-110",
+        "https://club.m.autohome.com.cn/bbs/thread/23e42ddccf508963/116172326-1.html",
+        "https://gs.ctrip.com/html5/you/travels/143878/4019671.html",
+        "https://club.autohome.com.cn/bbs/thread/23e42ddccf508963/116172326-1.html",
+        "https://www.sgns.cn/sign/sqg/4123-2021-10-17-11-58-36",
+        "https://geo.bnu.edu.cn/docs/2024-11/030afdb7f9b341f6b6023df938eee40d.pdf#page=65",
+        "https://www.thepaper.cn/newsDetail_forward_9765507",
+        "https://beatricewong.com/2026/12/16/mount-siguniang-oct-2026/",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34"
+      ],
+      "selected": [
+        "https://club.m.autohome.com.cn/bbs/thread/23e42ddccf508963/116172326-1.html",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34"
+      ],
+      "note": "景区列出隆珠措，近期原帖能见湖中枯树。异名与高程说法不一，旧湖面数字、淤堵改道及树根直立机制不沿用。未将行程攻略的文字或配图作为新原始依据。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511",
+      "query": "\"隆珠措\" \"枯树\" 双桥沟 2025 2026 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:sgns.cn；\"木骡子\" \"悬冰川\" 2024 2025 2026 长坪沟 四姑娘山 西坡 幺妹峰；\"四姑娘山\" \"悬冰川\" 幺妹峰 西壁 西侧 木骡子 冰川 2026 2025；Mount Siguniang \"hanging glaciers\" west face Yaomei 2026 2025 Changping Valley glacier in Sichuan Siguniang Glacier；\"幺妹峰\" \"悬冰川\" 2024 西壁 川西 冰川 西侧 site:gov.cn OR site:org.cn OR site:scol.com.cn；\"长坪沟\" \"木骡子\" 幺妹峰 \"冰川\" 西坡 2026 5 写生 采访",
+      "checked": [
+        "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+        "https://www.sgnsgeopark.cn/en/index.php?Itemid=281&catid=17&id=604%3A2022-11-21-02&option=com_content&view=article",
+        "https://www.sgns.cn/outdoors/camping",
+        "https://amosa.com.cn/m/article?id=57939",
+        "https://www.sgnsgeopark.cn/en/index.php?Itemid=293&catid=19&id=589%3A2022-01-01-12-00-12511&option=com_content&view=article",
+        "https://cbgc.scol.com.cn/news/6791068",
+        "https://www.8264.com/youji/5772971.html"
+      ],
+      "selected": [
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html"
+      ],
+      "note": "只保留木骡子拍幺妹峰、草甸与溪流的确切机位和图上方位。没有同机位新材料证明西壁小悬冰川的面积和距离谷底的高度，撤去旧说法。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/jytabljggk/zxtabljggk/202406/20240620_211861.html",
+      "query": "纳帕海 入湖 河流 落水洞 水位 水工 项目 2025 2026，纳帕海 黑颈鹤 越冬 觅食 水位 群落 生境 2025 2026，\"Napahai\" \"Waterbirds\" winter habitat Shangri-La wetland 2026",
+      "checked": [
+        "https://www.xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/jytabljggk/zxtabljggk/202406/20240620_211861.html",
+        "https://dwxzz.alljournals.cn/dwxb/article/html/21285",
+        "https://dwxzz.alljournals.cn/dwxb/article/pdf/21285#page=1",
+        "https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580",
+        "https://hzjl.sh.gov.cn/n1308/20240206/3a6a0d1b7cfa4f8282306e47edc13d8c.html",
+        "https://www.forestry.gov.cn/lyj/1/dzwzbh/20261104/695198.html",
+        "https://www.bjmy.gov.cn/zwgk/ztbd/myqswdyx/ysnl/202502/t20250221_480941.html",
+        "https://www.news.cn/photo/20240928/21deaaa8503d4e1eacea571e0c977330/c.html"
+      ],
+      "selected": [
+        "https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580",
+        "https://www.news.cn/photo/20240928/21deaaa8503d4e1eacea571e0c977330/c.html"
+      ],
+      "note": "水面消长采用原始摄影报道的时节描述。补给和落水洞采用《地学前缘》研究。未能用新来源核实旧文工程维护细节，不保留具体清淤安排。雁的统计另据追踪论文。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html",
+      "query": "虎跳峡 虎跳石 2024 10 月 28 日 咖啡 王晖 明信片 新华社",
+      "checked": [
+        "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html",
+        "https://www.news.cn/20241028/c8c9f6ff3a144b7b9eec14af32b9531e/c.html"
+      ],
+      "selected": [
+        "https://www.news.cn/20241028/c8c9f6ff3a144b7b9eec14af32b9531e/c.html"
+      ],
+      "note": "采用新华社 10 月 28 日原稿，照片与文字用途分开。旧页次日转载，不能给内容增加一天有效期。"
+    }
+  ]
+}

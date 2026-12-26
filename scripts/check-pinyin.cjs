@@ -61,9 +61,9 @@ for(const [query,target] of [
 console.log('Verified '+characters.size+' atlas characters across '+exploreEntries.length+' search entries.');
 
 // Use the same resolved directory to catch broken editorial links before publishing.
-const {placeConnections,articleObservations,columnLibrary}=runInNewContext([
-  read('src/connections.js'),read('content/column-library.js'),
-  '({placeConnections,articleObservations,columnLibrary})'
+const {placeConnections,articleObservations,columnLibrary,columnPhotoLinks}=runInNewContext([
+  read('src/connections.js'),read('content/column-library.js'),read('content/column-photo-links.js'),
+  '({placeConnections,articleObservations,columnLibrary,columnPhotoLinks})'
 ].join('\n'));
 const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
@@ -99,10 +99,33 @@ for(const [origin,links] of Object.entries(placeConnections)){
   }
 }
 const articles=Object.values(columnLibrary).flatMap(topic=>topic.articles);
+const ids=new Set(articles.map(article=>article.id)),entrances=new Map();
+assert.equal(articles.length,ids.size,'Duplicate article');
+for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,sources} of articles){
+  assert.ok(targets.has(place)&&sections.length&&sources.length,'Incomplete article '+id);
+  assert.ok(entry.length||articles.some(a=>a.entry.length&&a.related?.includes(id)),'No path from the map to '+id);
+  assert.equal(new Set(sources.map(source=>source[1])).size,sources.length,'Repeated source '+id);
+  for(const origin of entry){
+    assert.ok(targets.has(origin)&&!entrances.has(origin),'Invalid entrance '+origin+' → '+id+' (also '+entrances.get(origin)+')');
+    entrances.set(origin,id);
+  }
+  const seen=new Set([id]);
+  for(const next of related){
+    assert.ok(ids.has(next)&&!seen.has(next),'Invalid further reading '+id+' → '+next);
+    seen.add(next);
+  }
+  for(const fields of [fieldPhotos,fieldReferences,columnPhotoLinks[id]]){
+    for(const n of Object.keys(fields||{}))assert.ok(sections[n-1],'Unknown image section '+id+' '+n);
+  }
+  if(fieldChart)assert.ok(sections[fieldChart.section-1]&&sources.includes(fieldChart.source),'Unreferenced chart '+id);
+}
+for(const id of Object.keys(columnPhotoLinks))assert.ok(ids.has(id),'Unknown illustration article '+id);
 for(const [id,observations] of Object.entries(articleObservations)){
   const article=articles.find(entry=>entry.id===id);
+  const seen=new Set();
   for(const [number,[target,label,cue]] of Object.entries(observations)){
-    assert.ok(article?.sections[number-1]&&targets.has(target)&&label.trim()&&cue.trim(),'Invalid map link in '+id+' section '+number);
+    assert.ok(article?.sections[number-1]&&targets.has(target)&&!seen.has(target)&&label.trim()&&cue.trim(),'Invalid map link in '+id+' section '+number);
+    seen.add(target);
   }
 }
-console.log('Verified map links for '+Object.keys(placeConnections).length+' destinations and '+Object.keys(articleObservations).length+' articles.');
+console.log('Verified map links for '+Object.keys(placeConnections).length+' destinations, '+entrances.size+' article entrances and '+articles.length+' articles.');

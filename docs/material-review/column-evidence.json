@@ -1,0 +1,1574 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "baseline": "466e94b",
+  "purpose": "专栏复核，按本轮定稿记录。selected 指向本表 text 中的来源键。checkedAlso 为额外核对的候选，不作定稿的独立证据。通用资料、外链及现场记录中能用于同一处的内容分别看用途和日期。",
+  "material": "原文日期和现用依据随 data/text-sources.json。插图键和图号分别查 data/imagery/landmark-photos.json、content/column-photo-links.js、content/external-landmark-photos.js 及 content/satellite-plates.js。旧用法见 columns-20261227.json、zhuka-20261227.json、yanjing-20261227.json。",
+  "articles": [
+    {
+      "id": "lixiao-road",
+      "topic": "翻山进村",
+      "title": "理小路两头的水，到乐山才会合",
+      "question": "开车只隔一座隧道。换成水从两头往下流，为什么要到乐山才相逢？",
+      "query": [
+        "理县 小金 理小路 凉台沟 大二普沟 毕棚沟 2025 2026",
+        "小金川 沃日河 杂谷脑河 岷江 大渡河 乐山 汇流 阿坝州 2026"
+      ],
+      "selected": [
+        "roadValleys",
+        "qionglaiTunnel",
+        "woriValleys",
+        "woriRiver",
+        "abaRivers",
+        "leshanRivers"
+      ],
+      "checkedAlso": [],
+      "result": "公路局材料列沿线沟谷、桥名及 7030 米，县项目用名邛崃山隧道。水务、沃日河和乐山汇口资料串起两侧的下游。公路过岭，水系分开。",
+      "decision": "保留进出洞的观察，把两条水系的汇口放进标题。大二普沟在小金侧，毕棚沟为另入支路。公路走向对照 G662 折线，图幅可见河汊，不据静态影像判断车流和通行状态。",
+      "inText": {
+        "1": "satellite/liangtaigou",
+        "2": "satellite/daerpu",
+        "3": "satellite/chenmazi"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "bipeng-gate",
+          "place"
+        ],
+        "2": [
+          "lixiao-east",
+          "place"
+        ],
+        "3": [
+          "jiesi",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "bipeng-gate",
+        "2": "lixiao-west",
+        "3": "danba"
+      }
+    },
+    {
+      "id": "tiger-leaping-gorge",
+      "topic": "翻山进村",
+      "title": "虎跳峡，树上的手机与墙上的明信片",
+      "question": "为什么有人把第一部手机装进塑料瓶挂上树枝？再下到江边看看客人怎么留信。",
+      "query": [
+        "虎跳峡 本地湾 冯德芳 军被 手机 塑料瓶 云南网",
+        "虎跳石 王晖 2024 10月28日 咖啡 明信片 新华社"
+      ],
+      "selected": [
+        "tigerVillage",
+        "tigerInn",
+        "tigerInk"
+      ],
+      "checkedAlso": [
+        "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html"
+      ],
+      "result": "冯德芳讲 1988 年借宿、军被、合影与 2006 年的第一部手机。王晖的明信片属于另一家店。",
+      "decision": "1988 年是接待徒步客的年份，未核合影寄到的日期。保留主人讲的瓶子与树枝，不臆测信号断续的物理成因。江边咖啡店是另一处现场，按 2024 年 10 月记者见闻叙述。",
+      "cover": "tiger",
+      "linkedFromPlaces": {
+        "1": [
+          "bendiwan",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "bendiwan",
+        "3": "tiger"
+      }
+    },
+    {
+      "id": "nujiang-villages",
+      "topic": "翻山进村",
+      "title": "隔江看得见雾里村，进村的路藏在崖壁里",
+      "question": "过桥进雾里，路在崖上。去秋那桶，要从江边转进支谷。",
+      "query": [
+        "怒江 丙中洛 雾里 茶马古道 崖壁 秋那桶 石门关 记者 2025 2026"
+      ],
+      "selected": [
+        "nujiangRoad",
+        "wuliPath",
+        "bingWalk"
+      ],
+      "checkedAlso": [],
+      "result": "过桥、凿崖、路宽不足一米、净高约两米、在崖下听见水声，据怒江州报道。秋那桶支谷的方位另核图钉和影像。",
+      "decision": "古道宽度和净高只指记者走过的那一段。循公路找石门关，过桥的进村古道从文字辨认，卫星图只认田块。秋那桶在支沟，不能接成沿江走到村口。",
+      "cover": "nu-shimen",
+      "inText": {
+        "1": "satellite/bing-town",
+        "2": "satellite/wuli"
+      },
+      "linkedFromPlaces": {
+        "2": [
+          "wuli",
+          "place"
+        ],
+        "3": [
+          "qiunatong",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "nu-shimen",
+        "2": "wuli",
+        "3": "qiunatong"
+      }
+    },
+    {
+      "id": "banda-road",
+      "topic": "翻山进村",
+      "title": "怒江七十二拐，修直路的人先修了弯路",
+      "question": "在山坡上跟完一个发夹弯。再看开隧道的人怎样把重型机械送到崖边。",
+      "query": [
+        "业拉山 怒江 七十二拐 隧道 便道 列希 田妥 2026 施工 河南日报",
+        "国道 318 业拉山 邦达 剪子弯山 垭口 旧路 隧道 通车 2014 2025"
+      ],
+      "selected": [
+        "banda",
+        "yelaRoad",
+        "bridgeworks",
+        "yelaBends",
+        "tunnel"
+      ],
+      "checkedAlso": [],
+      "result": "地方报道记列希隧道和冷龙一号隧道之间的便道。另核田妥至根要全段、旧线山口和 2014 年剪子弯山隧道通车时间。",
+      "decision": "将剪子弯山垭口与业拉山旧路对读。当地报道对弯数、旧路总长及工程段落口径不一致，只作地名，不写精确计数和节省时间。田妥至根要为采访时的工程状态，不承诺开放。",
+      "inText": {
+        "1": "satellite/yela-pass",
+        "2": "satellite/nujiang-bends"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "yela-pass",
+          "place"
+        ],
+        "2": [
+          "nujiang-bends",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "yela-pass",
+        "2": "nujiang-bends",
+        "3": "jianziwan-pass"
+      }
+    },
+    {
+      "id": "siguniang-ridge",
+      "topic": "看山与看天",
+      "title": "认出幺妹峰，再比比二峰和三峰",
+      "question": "从猫鼻梁比两座峰尖。二峰比三峰低 79 米，为什么举起相机，反倒可能显得高一点？",
+      "query": [
+        "四姑娘山 猫鼻梁 幺妹峰 6247.8 三峰 二峰 5355 5276 2025 2026",
+        "长坪沟 木骡子 草甸 西壁 幺妹峰 2025 2026 川观"
+      ],
+      "selected": [
+        "maobiliang",
+        "sg526_2",
+        "yaomeiHeight",
+        "woriValleys",
+        "sg533_1"
+      ],
+      "checkedAlso": [
+        "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml"
+      ],
+      "result": "公告核 6247.8 米。二峰和三峰为 5276 米与 5355 米。按图钉反算两段水平距离 10.898、11.936 公里，简化仰角 9.409°、8.975°。木骡子到幺妹峰约 3.47 公里，方位角 103.8°。",
+      "decision": "用同一站位解释海拔与照片高低。球面反算图钉间距离和方位，起点约 3470 米为网格取样，仰角按直角三角形估算，未校正折射、地球曲率或拍摄高度。不把峰顶投影当作照片实测。二峰、三峰取地质公园 2024 年公告，未用旧数据库的更新标记。",
+      "linkedFromPlaces": {
+        "1": [
+          "maobiliang",
+          "observation"
+        ],
+        "3": [
+          "siguniang-changping",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "maobiliang",
+        "3": "siguniang-changping"
+      }
+    },
+    {
+      "id": "feilai-morning",
+      "topic": "看山与看天",
+      "title": "飞来寺的早晨，金色褪去以后",
+      "question": "看完金色的山尖，等一等雪坡上的暗边和脚边的一道影子。",
+      "query": [
+        "飞来寺 2025年5月10日 卡瓦格博 瑞丽江的河水 Wikimedia Commons",
+        "迪庆 飞来寺 日照金山 卡瓦格博 明永冰川 NASA scattering sunrise light 2025"
+      ],
+      "selected": [
+        "mlPlatform",
+        "mlDeqin",
+        "mlWeatherAlt",
+        "mlRay"
+      ],
+      "checkedAlso": [
+        "https://www.dili360.com/cng/mag/detail/870.htm"
+      ],
+      "result": "2025-05-10，三幅照片取自「瑞丽江的河水」。东岸向西看山，第一、二幅焦距为 50、105 毫米。影子的来源在画面外。",
+      "decision": "同一作者、同一日、同一观景地三幅授权原片，取原页所记拍摄时间 07:00:34、07:47:01、08:13:04。分别看山脊、雪坡和地面，不从不同取景或曝光估算色温、持续时间、见光先后。",
+      "inText": {
+        "1": "feilai-view",
+        "2": "kawagebo",
+        "3": "feilai"
+      },
+      "backToMap": {
+        "1": "feilai",
+        "2": "mingyong"
+      }
+    },
+    {
+      "id": "daocheng-sky",
+      "topic": "看山与看天",
+      "title": "稻城海子山，宇宙线观测站里有条船",
+      "question": "检修宇宙线探测器为什么要划船、带手电？白屋顶和草地上的圆环各藏着什么？",
+      "query": [
+        "海子山 稻城 拉索 李凯 手电筒 船 水池 人民日报",
+        "阎敬业 圆环阵 定标塔 为什么 100 米 稻城 2025",
+        "Haizishan ice cap glacial geomorphology 1096 lakes Daocheng Cui"
+      ],
+      "selected": [
+        "starIce",
+        "prStar",
+        "redStar",
+        "xinhuaStar",
+        "starRing",
+        "ringCal"
+      ],
+      "checkedAlso": [],
+      "result": "湖泊总数为古冰帽区地貌图初步统计。池深 4.5 米、带手电、检修两次见《人民日报》，隔光帘与探测器见高博讲解。313 台、直径 1 公里和 100 米定标塔另查圆环阵资料。",
+      "decision": "先认冰蚀高地的曲岸，再在两幅同日图上分别找白顶和圆环。天线总数与中央定标塔解释来自设备平台和阎敬业现场说明。卫星图上只能辨建筑和圈，天线与水池取新闻图分别对照，不把航拍当成游客站位。回图观察湖间窄地与傍河边的城镇，设施在正文卫星插图放大辨认。",
+      "inText": {
+        "1": "satellite/xingyicuo",
+        "3": "satellite/daocheng"
+      },
+      "backToMap": {
+        "1": "xingyicuo",
+        "3": "daocheng"
+      }
+    },
+    {
+      "id": "jiegu-valleys",
+      "topic": "江河去向",
+      "title": "从结古到囊谦，路上有两条扎曲",
+      "question": "给两条扎曲各添一个下游。在香达看浅滩分水，在昌都找两河之间的街角。",
+      "query": [
+        "结古 扎曲 巴塘河 通天河 囊谦 香达 214 扎曲 昂曲 昌都 2026",
+        "竹卡村 如美镇 澜沧江 觉巴山 2026年3月22日 西藏日报"
+      ],
+      "selected": [
+        "jieguRivers",
+        "yushuRoute",
+        "nangqenBraids",
+        "angPaper",
+        "qamdoBanks",
+        "qamdo",
+        "zhuka",
+        "zhukaRoad"
+      ],
+      "checkedAlso": [
+        "https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml",
+        "https://www.xzdw.gov.cn/dsdt/cd/202201/t20220125_220250.html",
+        "https://wlt.xizang.gov.cn/ztzl_69/lytpgj/202201/t20220125_281480.html",
+        "https://slt.xizang.gov.cn/zwgk/tzgg/201709/t20170911_222621.html",
+        "https://www.sina.cn/news/detail/5313972188219867.html",
+        "https://www.songtsam.com/article/12",
+        "https://club.m.autohome.com.cn/bbs/thread/abbc1b5486973e89/105595228-1.html",
+        "https://club.autohome.com.cn/bbs/thread/abbc1b5486973e89/105595228-1.html"
+      ],
+      "result": "结古河水入通天河。囊谦扎曲从东侧进昌都与西侧昂曲相会。下游竹卡村在如美镇，改用河岸村落报道与 2026 年公路现场记录。",
+      "decision": "合并两篇扎曲，明确结古在长江上游、香达的扎曲与昂曲在昌都汇合。昂赛是溯源插叙，不把公路写作全程沿河。水獭调查另成专文。竹卡村有新旧两桥的行程记录，旧稿“石拱桥”容易引向眼下的公路桥，改用 2023 年村庄与 2026 年公路报道定位河谷。",
+      "cover": "yushu",
+      "inText": {
+        "1": "jiegu-valleys",
+        "2": "satellite/nangqen"
+      },
+      "linkedFromPlaces": {
+        "3": [
+          "qamdo-town",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "yushu",
+        "2": "nangqen",
+        "3": "qamdo-town"
+      }
+    },
+    {
+      "id": "river-capture-evidence",
+      "topic": "江河去向",
+      "title": "在石鼓看金沙江，去大理找它带来的泥沙",
+      "question": "同一条江，泥沙留下旧去向，断层擦痕记录岩块的运动。两组证据能各自解释到哪一步？",
+      "query": [
+        "Upper Yangtze Dali Basin Zhao provenance 7.4 6.4 Ma 2026",
+        "金沙江 大拐弯 樊春 丽江 断层 擦痕 2026 盐源 流域袭夺 2024"
+      ],
+      "selected": [
+        "shiguPlace",
+        "daliUs",
+        "daliTect",
+        "relief"
+      ],
+      "checkedAlso": [],
+      "result": "Xudong Zhao 等研究大理沉积物物源，约 740 万至 640 万年前。樊春等研究丽江断层与江流转弯。盐源一例见 2024 年论文的地形图及分水岭讨论。",
+      "decision": "以 2026 年大理沉积物和丽江断层研究替代仅凭剑川锆石推断古河线的设问。明确两研究所问不同，不把南流、大理物源或模型推成古红河连通。盐源为另一地例，2024 年论文图 2、图 7、正文讨论的地形推论。",
+      "inText": {
+        "1": "satellite/yangtze-first-bend",
+        "4": "satellite/yanyuan-basin"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "yangtze-first-bend",
+          "observation"
+        ],
+        "4": [
+          "yanyuan-basin",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "yangtze-first-bend",
+        "4": "yanyuan-basin"
+      }
+    },
+    {
+      "id": "mountain-flood-chain",
+      "topic": "江河去向",
+      "title": "梅龙沟对岸，曾有一座山挡住了河",
+      "question": "2020 年河水偏向阿娘寨。再沿岸找古湖沉积，原来对岸也曾滑下来堵过江。",
+      "query": [
+        "阿娘寨 古堰塞湖 团结村 梅龙沟 谢佐彬 2024 滑坡",
+        "Meilong valley Aniangzhai landslide 20 m bank dam debris 2022"
+      ],
+      "selected": [
+        "meilong",
+        "meilongMechanism",
+        "oldLake"
+      ],
+      "checkedAlso": [],
+      "result": "2020 年泥石流的堰塞、溃决和对岸受冲分别有现场调查。史前湖泊的沉积、团结村下游坝址推测和年代取另一调查。",
+      "decision": "以现代河道横移和古湖沉积相互对照。2022 年两项调查的固体物质口径、支沟名称和体积不同，均不采用。约 20 米和约两小时按 Ning 等原文，史前堵江按 2024 年光释光结果，不把古滑坡各时期的活动当成一次事件。",
+      "inText": {
+        "1": "satellite/meilong-mouth"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "meilong-mouth",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "meilong-mouth"
+      }
+    },
+    {
+      "id": "five-flower-water",
+      "topic": "湖边细看",
+      "title": "五花海的水里，有两片树林",
+      "question": "水下的倒木和水面的倒影，起风时哪一片树林会散？再比较三片水面的颜色。",
+      "query": [
+        "Jiuzhaigou 2025 May 28 water color Zhang Five Flower Lake Shuzheng reference CIELAB 2026"
+      ],
+      "selected": [
+        "jiuzhaigouWater",
+        "fiveFlower"
+      ],
+      "checkedAlso": [],
+      "result": "五花海、熊猫海与树正群海最大的一处湖面作比较。原研究是单次调查的颜色差异，地面插图另记拍摄日。",
+      "decision": "把同日两张地面照片与前一年光谱调查分开。对比 2025 年 5 月 28 日该次观测的每个像元与参照色之间的色差，树正群海分析用最大的一片。不把色差当水质或水深实测。",
+      "cover": "five-flower-lake",
+      "inText": {
+        "1": "jiuzhai-panda"
+      },
+      "backToMap": {
+        "1": "jiuzhai-panda",
+        "2": "five-flower-lake",
+        "3": "jiuzhai-shuzheng"
+      }
+    },
+    {
+      "id": "lakes-and-pools",
+      "topic": "湖边细看",
+      "title": "两个五彩池，一边漏水，一边等水来",
+      "question": "同叫五彩池。一处要留些水往下渗，一处要循着补给去找长海。",
+      "query": [
+        "黄龙 五彩池 渗漏 修复 刘馨泽 泉水 九寨沟 长海 五彩池 补给 2026",
+        "七脉六江 岷山 九寨沟 黄龙 中国国家地理 2023"
+      ],
+      "selected": [
+        "huangMineral",
+        "karst",
+        "seven",
+        "jiuzhaigou"
+      ],
+      "checkedAlso": [],
+      "result": "工程师访谈说明适当渗漏，管理局资料说明长海补给。图钉球面距离取地球半径 6371 公里，两池约 37.01 公里。山系界线采用图集的七脉六江口径。",
+      "decision": "同名池分辨直接落到两处图钉。黄龙保留适量渗漏为修复原则，不当作某一池的流量或现场施工。长海是九寨沟五彩池的补给之一。将岷山东界的范围问题合入最后一节。两池与长海以图钉坐标作球面反算。九寨五彩池至长海约 2.87 公里，至黄龙五彩池约 37.01 公里，长海至黄龙五彩池的方位角约 195°。不把图钉间距当成两片水最近处、行车或地下水路径。",
+      "inText": {
+        "1": "huanglong-five-color",
+        "2": "jiuzhai-five-color",
+        "3": "long-lake"
+      },
+      "backToMap": {
+        "1": "huanglong-five-color",
+        "2": "jiuzhai-five-color",
+        "3": "long-lake"
+      }
+    },
+    {
+      "id": "cuopu-sisters",
+      "topic": "湖边细看",
+      "title": "措普湖底，45 厘米泥沙里的粗砂层",
+      "question": "一根湖底泥芯里为什么夹着粗砂？把沉积年代和县志里的地震年份并排看。",
+      "query": [
+        "措普湖 湖泊 沉积 C2 粗砂 27 厘米 地震 刘梦佳",
+        "措普湖 姊妹湖 志玛拥措 康珠拉措 甘孜 2025 2026"
+      ],
+      "selected": [
+        "cuopuMud",
+        "cuopuPair",
+        "cuopu"
+      ],
+      "checkedAlso": [],
+      "result": "志玛拥措、康珠拉措与措普湖分开。湖心水深约 14 米，C2 泥芯 45 厘米。粗砂区间只与部分震期重叠。",
+      "decision": "保留山谷找湖的段落，明确 C2 是大湖一处取样。研究报告 27–35 厘米、约 1901–1923 年和县志强震 1890–1910 年时段不同，不把可能联系写成某次地震的证明。",
+      "inText": {
+        "2": "satellite/cuopu-lake"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "cuopu-sisters",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "cuopu-sisters",
+        "2": "cuopu-lake"
+      }
+    },
+    {
+      "id": "lugu-shores",
+      "topic": "湖边细看",
+      "title": "泸沽湖，到了走婚桥，湖岸在哪里",
+      "question": "从里格半岛清晰的岸线转到走婚桥。看水道怎样没入枯草，夏天的白花又从哪里长上来。",
+      "query": [
+        "泸沽湖 里格半岛 草海 走婚桥 石小宏 湿地 2025 2026",
+        "泸沽湖 波叶海菜花 盛夏 水下 湖底 根 四川在线 2026"
+      ],
+      "selected": [
+        "lige",
+        "caohai",
+        "luguWinter",
+        "luguFlower",
+        "luguPlant"
+      ],
+      "checkedAlso": [],
+      "result": "里格、桥边草海和夏花分开取材。两处地点的地面照片只表现各自季节能看见的岸形和草丛。",
+      "decision": "去掉重复的里格封面，留下里格观景台与走婚桥两张不同季节的实拍。桥边冬景和盛夏波叶海菜花分开，不由水草或照片猜测水质、清淤点。",
+      "inText": {
+        "1": "lige-lookout-view",
+        "2": "lugu-walking-bridge"
+      },
+      "backToMap": {
+        "1": "lige-peninsula",
+        "2": "lugu-dacaohai"
+      }
+    },
+    {
+      "id": "hailuogou-monitoring",
+      "topic": "冰川脚下",
+      "title": "海螺沟，冰面盖上碎石以后",
+      "question": "顺着弯月形冰崖找碎石下的冰，再看一个只覆一厘米碎石的测站里，夜间的热从哪里来。",
+      "query": [
+        "Hailuogou 1.38 paraglacial bare ground area PBGA slope after:2022-01-13，Hailuogou large ice cliffs melting glacier margin UAV 2025 2026，Rapid dynamics of paraglacial vegetation under temperate deglaciating environments",
+        "Hailuogou Glacier 2018 2021 recent landscape changes 2024 2025 2026 debris cover ice cliffs，海螺沟冰川 1974 2020 表碛 冰舌 退缩",
+        "site:commons.wikimedia.org Hailuogou glacier 2025 2026 Gongga tongue debris ice cliff，海螺沟 冰崖 碎石 拍摄 2024 2025 2026 记者 摄 观景台，海螺沟 冰川 退缩 样地 杨树 沙棘 苔藓 拍摄",
+        "Hailuogou debris 1 cm longwave night melt surface energy balance monsoon thin debris 2025 2026",
+        "Hailuogou glacier disconnection icefall earthquake Luding flow 2025 2026",
+        "川观科考队⑤ 冰崖 徐莉莎 2022 贡嘎山上 影响痕迹 原文",
+        "海螺沟 冰舌 碎石 冰崖 旅行 游记 2025 2026 组图 摄 拍摄于"
+      ],
+      "selected": [
+        "iceFirst",
+        "iceWalls",
+        "debris",
+        "iceWind"
+      ],
+      "checkedAlso": [
+        "https://esurf.copernicus.org/articles/10/23/2022/",
+        "https://www.mdpi.com/2072-4292/18/21/3841",
+        "https://www.geogsci.com/EN/abstract/article/1009-637X/73615",
+        "https://www.geogsci.com/EN/10.1007/s11442-025-2399-z",
+        "https://link.springer.com/article/10.1007/s11442-025-2399-z",
+        "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf#page=4",
+        "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66493",
+        "https://www.cas.cn/cm/202505/t20250528_5070389.shtml",
+        "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
+        "https://www.forestry.gov.cn/c/www/dfdt/672150.jhtml",
+        "https://sichuan.scol.com.cn/xwtg/202207/58576145.html",
+        "https://ggf.cern.ac.cn/content?id=49136",
+        "https://www.cnern.ac.cn/getContent_class.action?article_class_id=2&class_id=ggf15&id=48096&pid=ggfroot",
+        "https://lib-bingchuan.museum.chaoxing.com/info/16416.jspx",
+        "https://www.xinhuanet.com/photo/20240111/71f2816008374945b9cdd80fb730c9cb/c.html",
+        "https://www.chinanews.com.cn/tp/hd2011/2023/01-09/1056248.shtml"
+      ],
+      "result": "Xu 第 2、3.1.1、4.1.2 节，冰舌从东南转向东北，四次航测为 2018 年 6 月、2019 年 10 月、2020 年 9 月、2021 年 7 月。冰崖有直带、月牙等形态。Remote Sensing 2.1 引述上部不足 0.01 米、末端有超过 1 米。Fugger 表 1 海螺沟站 3550 米、表碛 1 厘米，2008 年。4.4.3、5.3.3 及图 7f，薄层吸收近九成入射短波辐射，模拟中季风期增融集中在夜间，暖湿气流与凝结供热。",
+      "decision": "把冰崖、碎石厚度与夜间热量合为一篇。洞口目击与推测的冰下水道分别写，单站 2008 年观测驱动模拟不推广到全沟。原西坡垭口不直接引入东坡文章。",
+      "limits": "下段水道塌顶属于推测。薄层促进融冰和夜间增融按单站模拟解释，不把冰沟全段当成裸冰与有石覆盖的直接对照。",
+      "inText": {
+        "1": "hailuo"
+      },
+      "backToMap": {
+        "1": "hailuo",
+        "2": "gongga"
+      }
+    },
+    {
+      "id": "forest-line-observations",
+      "topic": "冰川脚下",
+      "title": "冰退了四年，石滩上已有小杨树",
+      "question": "比较冰川退去后露出不久的石滩和下游的林地。落叶层底下，哪一层已经能用尺子量？",
+      "query": [
+        "Hailuogou glacier site 15 35 45 57 85 125 year soil forest ages since deglaciation 2026 2025 Yang Oe，Hailuogou 4 years glacier foreland Populus moss seedlings",
+        "10.1111/1365-2435.70509 Hailuogou 2026 functional ecology forest primary succession，Hailuogou glacier 4 years early poplar saplings S0 2019 moss，Hailuogou Oe 15 35 45 57 85 125 years",
+        "海螺沟 冰川 退缩 贡嘎山 杨 沙棘 冷杉 生长 地 演替 科考 2024 2025 2026",
+        "Hailuogou supraglacial vegetation 1994 2022 Hailuogou Glacier Populus trees 2025 2026",
+        "site:commons.wikimedia.org Hailuogou seedling forest regrowth 2023 2024 2025 2026 glacier sapling"
+      ],
+      "selected": [
+        "icePioneer",
+        "iceSoil"
+      ],
+      "checkedAlso": [
+        "https://link.springer.com/article/10.1007/s11104-024-07128-1",
+        "https://boris-portal.unibe.ch/server/api/core/bitstreams/88867885-fdc7-4948-a4c4-43631bae125f/content#page=3",
+        "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ece3.71763#page=4",
+        "https://pubmed.ncbi.nlm.nih.gov/40655448/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/pdf/#page=2",
+        "https://www.mdpi.com/1999-4907/17/5/555",
+        "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.70509",
+        "https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2435.70509"
+      ],
+      "result": "Deng 表 1 的退冰年数计至 2019。S0 157 米、4 年，少量杨树苗，两种优势苔藓。S2 411 米、39 年、冠盖 86%。S4 61 年有小冷杉，S6 2000 米、129 年有冷杉、云杉。Yang 各处三个 10 米见方样方，各设一个 0.5 米见方土坑，先取表面未分解凋落物，再用直径 5 厘米钢钻取土芯。表 1 Oe 中度分解层的厚度以厘米计。Oa 高度分解层 S1 空，S2 为 1.8 ± 0.7 厘米。",
+      "decision": "七处苔藓样地与六处土壤样地分开。退冰年份按论文的参照年，表 1 只画 Oe 层，厘米、均值和标准差齐备。",
+      "limits": "两项不同野外调查。2015、2016 是植物采集年。退冰年数不可当树龄或同一坑连续观测。标准差不同于标准误。未证明 S0 全部苔藓仅两种。",
+      "Oe": {
+        "columns": [
+          "退冰年数（约）",
+          "均值（厘米）",
+          "标准差（厘米）"
+        ],
+        "data": [
+          [
+            15,
+            0.8,
+            0.1
+          ],
+          [
+            35,
+            1.1,
+            0.2
+          ],
+          [
+            45,
+            1.4,
+            0.2
+          ],
+          [
+            57,
+            1.8,
+            0.3
+          ],
+          [
+            85,
+            2.3,
+            0.9
+          ],
+          [
+            125,
+            3.6,
+            0.8
+          ]
+        ]
+      },
+      "backToMap": {
+        "2": "hailuo"
+      }
+    },
+    {
+      "id": "seasonal-wetlands",
+      "topic": "山野生灵",
+      "title": "斑头雁 2639 号，在纳帕海过了两个冬天",
+      "question": "同一只雁隔年回到纳帕海，常去的草滩换了地方。等它转头，数一数脑后的黑纹。",
+      "query": [
+        "纳帕海 黑颈鹤 越冬 觅食 水位 群落 生境 2025 2026",
+        "\"Napahai\" \"Waterbirds\" winter habitat Shangri-La wetland 2026",
+        "\"纳帕海\" \"斑头雁\" 西南林业大学 刘强 孟子文 2025 2026",
+        "\"云南纳帕海湿地越冬斑头雁活动区\" 2022 DOI 在线发布日期",
+        "\"斑头雁\" 头上 两道 黑纹 吃草 2025 2026",
+        "\"伊拉草原\" \"纳帕海\" 湖面 原发 2026 2025",
+        "纳帕海 斑头雁 草甸 2025 摄 2026 site:news.cn OR site:commons.wikimedia.org"
+      ],
+      "selected": [
+        "gooseTracks",
+        "gooseDay",
+        "gooseHead",
+        "gooseGrass"
+      ],
+      "checkedAlso": [
+        "https://dwxzz.alljournals.cn/dwxb/article/html/21285",
+        "https://dwxzz.alljournals.cn/dwxb/article/pdf/21285#page=1",
+        "https://cjournal.hep.com.cn/1005-2321/CN/1190580970979676580",
+        "https://hzjl.sh.gov.cn/n1308/20240206/3a6a0d1b7cfa4f8282306e47edc13d8c.html",
+        "https://www.forestry.gov.cn/lyj/1/dzwzbh/20261104/695198.html"
+      ],
+      "result": "孟等表 1、图 3、4，捕获 11 只，7 只有效，共 8 个个体越冬季。2639 两年各比 1 月 28 日至 4 月 26 日，2018 中部、2019 最南部。动态布朗桥模型取 95% 和 50% 活动区，前者有部分重合，后者不重合。2018 年 2、3、4 月湖面 8.54、6.36、5.00 平方公里。图 3 右图 4 月仅绘 2643、2597、2639，3.3 水域利用率 n=3。后文另一组 2022—2023 越冬期纳帕海 6 只，白天定位抽样 2000 点，草地利用均值 65.92% ± 20.01%（标准差）。密云区黄嘴双黑纹，新华社秋季退水可证。",
+      "decision": "不把跨年返回与同一越冬季的北移混作一个解释。图 3 的 4 月统计只有三只，不替其余个体猜筛除理由。次项研究是另外六只，白天定位抽样不是停留时长。",
+      "limits": "表 1 另有三只到 4 月初仍有记录，不能据图 3 推定筛除阈值。跨年南移成因未定。原论文 IO 与重叠面积难按公式相互复算，只保留是否重叠的结论。",
+      "inText": {
+        "2": "napa"
+      },
+      "backToMap": {
+        "2": "napa"
+      }
+    },
+    {
+      "id": "pedicularis-buzz",
+      "topic": "山野生灵",
+      "title": "熊蜂落稳了，怎么还在嗡嗡响",
+      "question": "留意熊蜂落稳之后的第二声嗡响。它在用哪儿咬、哪儿振，花粉又落到身上哪里？",
+      "query": [
+        "熊蜂 花粉 震动 马先蒿 玉龙雪山 香格里拉 传粉 2025 2026 横断山 昆明植物所",
+        "Bite me here Pedicularis pollination field study Yulong bee resonant point location buzzing PDF",
+        "\"Pedicularis\" \"Yulong\" buzz pollination bumblebee \"Lijiang\" alpine meadows 2025",
+        "\"玉龙雪山\" \"马先蒿\" \"熊蜂\" 摄 2025 2024 2026",
+        "\"Yulong\" \"Pedicularis\" 2024 2025 Bombus site:commons.wikimedia.org OR site:inaturalist.org"
+      ],
+      "selected": [
+        "beeYulong",
+        "beeForce",
+        "beeLab"
+      ],
+      "checkedAlso": [
+        "https://www.cas.cn/syky/202503/t20250313_5049835.shtml",
+        "https://kmb.cas.cn/kyjz/202507/t20250729_7898788.html",
+        "https://kib.cas.cn/xwzx/kyjz/202609/t20260923_8286392.html",
+        "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"
+      ],
+      "result": "2016—2019 年每年 7—9 月玉龙雪山三块湿草甸、松栎林、12 种熊蜂，访花物种中有 P. cephalantha。另一研究 2021、2022 年 7 月至 9 月初在香格里拉和丽江，8 种有喙无蜜马先蒿，三机位、113 段录像、咬振通常 2—4 秒，前中足抱喙、腹部承粉、后足采集。图 2 A–G 展示七种，H 涵盖八种。图 4 及方法，12 朵 P. integrifolia 鲜花，300 Hz 下同速幅配对刺激，喙尖响应点 6 对点 7 回归斜率 0.5973。",
+      "decision": "分清玉龙雪山的草甸调查与两地八种马先蒿录像。六成仅为同一种花两个刺激点下的喙尖振幅比。未确认分图拍摄日期，图 2 用作论文证据。",
+      "limits": "双颚主导传振是讨论中的解释，腹部准确对齐取决于喙长和体长匹配。不得把六成换算作出粉率、熊蜂数量或所有花种的幅值。未看补充视频，未把第二研究定位在同三块草甸。",
+      "backToMap": {
+        "1": "yulong"
+      }
+    },
+    {
+      "id": "yushu-otters",
+      "topic": "山野生灵",
+      "title": "玉树河边，给水獭铺一小块地毯",
+      "question": "涨水淹掉岸边小路，调查员用玩具藏狐试镜。铺地毯的隐蔽所和新巢箱，谁肯进门？",
+      "query": [
+        "玉树 水獭 巴塘河 气味 粪便 标记 红外相机 山水 2025 2024 2026",
+        "Yushu Eurasian otter urban diet spraints Qinghai Lutra camera traps 2024 2025 2026 shelters",
+        "site:shanshui.org 玉树 巢箱 2026 2025 隐蔽所 水獭",
+        "玉树 扎曲 欧亚水獭 研究 山水 石头 尖尖 韩雪松 一席 原文",
+        "玉树 欧亚水獭 巢箱 摄影 韩雪松 2024 2025 2026 site:commons.wikimedia.org OR site:shanshui.org OR site:news.cn OR site:people.com.cn"
+      ],
+      "selected": [
+        "otterBox",
+        "otterTalk",
+        "otterSpring",
+        "jieguRivers"
+      ],
+      "checkedAlso": [
+        "https://www.dili360.com/nh/article/p67ea51e284deb31.htm",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11336668/",
+        "https://www.shanshui.org/information/4560/"
+      ],
+      "result": "韩雪松现场演讲记下石尖、气味、淹没水泥道、铁丝网、藏狐模型、炉匠焊钢板、后端留半截开口、地毯和 PVC 软垫、老鼠先入、水獭蹭地毯。邓星羽分述 2021 年起使用的隐蔽所和 2023 年春试用的繁殖巢箱。简报及原文同证新箱首月外面十次水獭出现、无入内，鼠类进入。新华社记饭后步道看水獭。",
+      "decision": "区分两套箱子和两次观察，十次来访不能换算为十只水獭。不从打滚推断地毯偏好，不提供巢箱定位。",
+      "limits": "十次是出现次数。旧隐蔽所内打滚推不出繁殖成功，也未见系统性材料偏好试验。",
+      "inText": {
+        "1": "yushu"
+      },
+      "backToMap": {
+        "1": "yushu"
+      }
+    },
+    {
+      "id": "nixi-black-pottery",
+      "topic": "村里的手艺",
+      "title": "汤堆的黑陶壶，先镶花，后熏黑",
+      "question": "黑壶上的花纹要趁泥软时镶。顺着制陶人的手往下看，红泥到哪一步才转黑？",
+      "query": [
+        "尼西 汤堆 黑陶 瓷片 原料 2026 锯末 师傅",
+        "尼西黑陶 变黑 原因 红胶土 盘筑 锯木灰 2024 2025",
+        "汤堆 瓷片 白瓷 2025 尼西 陶器 烧制",
+        "尼西 汤堆 红土 取土 2026 作坊",
+        "鲁茸恩主 小茶罐 木尺 黄兴能 2024 云南日报",
+        "site:news.cn 尼西 黑陶 汤堆 2026 2025 2024 制作"
+      ],
+      "selected": [
+        "nixiTeapot",
+        "nixiClay",
+        "blackTea",
+        "nixiShards",
+        "nixiKiln"
+      ],
+      "checkedAlso": [
+        "https://www.ynxc.gov.cn/html/2024/whxdfocus_0802/3013992.html",
+        "https://www.news.cn/local/2023-07/31/c_1129779065.htm",
+        "https://yn.yunnan.cn/system/2026/11/20/034199360.shtml",
+        "https://govt.chinadaily.com.cn/s/202510/11/WS68e9f426498e23165e068ed0/shangri-la-gift-nixi-heritage-black-pottery.html",
+        "https://www.wenlvnews.com/p/748461.html",
+        "https://society.yunnan.cn/system/2024/05/30/033079073.shtml",
+        "https://www.diqing.gov.cn/zfxxgk_dqzzf/fdzdgknr/zdmslyxx/ggwhfw/202410/20241029_218521.html",
+        "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/155/107012.html",
+        "https://www.chinanews.com.cn/txy/2026/12-10/10746552.shtml",
+        "https://www.chinanews.com.cn/cul/2022/10-23/9878531.shtml",
+        "https://www.news.cn/local/2023-07/31/c_1128834952.htm"
+      ],
+      "result": "云南网 2025 陈列壶黑底镶彩瓷，昆明信息港格茸汪堆述制坯、镶瓷、阴干、磨光、烧制、焐熏。融设计图书馆 2024 版第 142 页详述红胶土、盘筑、露天松柴、锯木灰、烟熏。开屏写沿 214 进汤满村和山林取土、多色配泥。",
+      "decision": "茶壶、茶罐和配图器物分开。取首发的木尺量泥一幕，烟熏红胶土限于一种传统做法，不把图中的菱纹断为瓷片。木尺见黄兴能 2024 年 8 月 1 日云南网稿。另稿省略木尺，以该次原始现场文字为准。",
+      "limits": "陈列壶与现场小茶罐为两个物件。传统红胶土工序可证，未有特定陈列壶配方。",
+      "backToMap": {
+        "1": "tangdui"
+      }
+    },
+    {
+      "id": "salt-and-caravan-valleys",
+      "topic": "村里的手艺",
+      "title": "芒康盐井，棚顶刮盐，梁下长盐",
+      "question": "先看棚顶的白弧，再到木梁底下认盐柱。同一块盐田，有两处能收盐。",
+      "query": [
+        "芒康盐井 西岸 白盐 桃花盐 2026 刮 两次",
+        "芒康 盐田 红盐 白盐 底土 颜色 物质分析 地质",
+        "加达村 晒盐 收盐 旺季 2026 2025 记者",
+        "古老技艺与现代生活交相辉映 德吉央宗 西藏日报 2025",
+        "澜沧江畔的两种盐色 西藏商报 12月 原文",
+        "site:news.cn 西藏 芒康 加达村 盐井 晒盐 木架 刮盐 弧形 组图"
+      ],
+      "selected": [
+        "salt",
+        "saltPans",
+        "people",
+        "saltStalactite"
+      ],
+      "checkedAlso": [
+        "https://e.xzxw.com/xzrb/202505/22/e1f22f00-b54f-41ff-9e61-f665e2adb788.pdf#page=1",
+        "https://e.xzxw.com/xzrb/202505/22/content_309596.html",
+        "https://www.news.cn/local/2022-07/15/c_1128834952.htm",
+        "https://nynct.xizang.gov.cn/xwzx/tpxw/202606/t20260615_545386.html",
+        "https://www.changdu.gov.cn/cdrmzf/c103430/202608/8dc44f711d5440ccae975da58de55e60.shtml",
+        "https://www.xzxw.com/tpsp/",
+        "https://www.xzxw.com/xw/xzyw/2026-12/16/content_6983656.html",
+        "https://news.ifeng.com/c/8yvW8E5rirJ",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202612/t20261216_573633.html",
+        "https://e.xzxw.com/xzsb/",
+        "https://e.xzxw.com/xzsb/202612/16/node_01.html",
+        "https://e.xzxw.com/xzsb/202612/16/node_04.html",
+        "https://e.xzxw.com/xzsbpad/202612/16/content_380977.html",
+        "https://e.xzxw.com/xzsb/202612/16/ec5b9cd9-6911-4fe2-ac71-5f7f91d5b745.pdf#page=1"
+      ],
+      "result": "东岸上盐井白盐、西岸加达常见红盐。西藏日报 2025 记 3—5 月旺季、白弧脱水与两次刮盐，二道会带泥。商报原刊记柏木架、红土中央微凹。新华社 2024 记上山取红土、下井石缝、水泵送卤、下渗形成盐柱、地上盐笋，曲珍口述数月长一寸，每年春节前收一次。",
+      "decision": "两道刮盐与另一篇报道所见三层盐是不同口径。春季为旺产时节，梁下盐柱的收期只引曲珍一家。《西藏商报》2026 年 12 月 16 日第 04 版左下署记者孙芮茸，正文用原刊网页。",
+      "limits": "新华社另记表层白、中层红、下层糙。保留两道刮盐的报道限定，两岸概况不可当成每个盐田唯一盐色。报道对通电年份及收盐周期表述不一，省略。2026 年 12 月 23 日日报与 16 日稿文字重合，不能以晚稿续期。",
+      "linkedFromPlaces": {
+        "2": [
+          "salt",
+          "place"
+        ]
+      },
+      "backToMap": {
+        "1": "upper-yanjing",
+        "2": "salt"
+      }
+    },
+    {
+      "id": "cizhong-wine-labels",
+      "topic": "村里的手艺",
+      "title": "酒标上写着茨中，葡萄长在哪个村？",
+      "question": "同一酒庄标签上，一大一小两种村名。拿同年份的两瓶酒，把产地放回澜沧江两岸。",
+      "query": [
+        "茨中村 葡萄架 老藤 玫瑰蜜 教堂 2025 2026",
+        "Cizhong Rose Honey identification genetics vines village grapes",
+        "德钦 酒庄 日咀 茨中 葡萄园 错峰 采收",
+        "Xiaoling Cizhong labels Rimi Tsekou left right bank Terroir Series Cristau interview 2024 2025 2026",
+        "霄岭 酒标 茨中 茨古 日米 访谈 陶罐 采收 村庄",
+        "site:commons.wikimedia.org 茨中 葡萄 2025 德钦 教堂 葡萄园"
+      ],
+      "selected": [
+        "wineInterview",
+        "wineHarvest",
+        "wineLabels",
+        "wineChinese",
+        "winePku"
+      ],
+      "checkedAlso": [
+        "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml",
+        "https://www.yndaily.com/html/2025/zhoushi_0713/136322.html",
+        "https://www.thechinavine.com/ch09_yunnan/02_cizhong-rose-honey/",
+        "https://www.zgptjx.com/sjzxxq/14146.html",
+        "https://winesaveur.com/2026/11/15/meili-yunnans-new-frontier-in-fine-wine/",
+        "https://88bamboo.co/blogs/wine-reviews/taste-testing-yunnan-shangri-las-xiao-ling-%E9%9C%84%E5%B2%AD-himalayan-wines-grand-vin-de-lhimalaya-chardonnay-cizhong-baco-noir-sentiers-de-xiaoling",
+        "https://en.chinaculture.org/a/202510/18/WS68f2ef17a310f735438b5b91.html",
+        "https://en.chinaculture.org/a/202510/18/WS68f2ef17a310f735438b5b91_3.html",
+        "https://en.chinaculture.org/a/202510/18/WS68f2ef17a310f735438b5b91_4.html",
+        "https://en.chinaculture.org/a/202510/18/WS68f2ef17a310f735438b5b91_5.html"
+      ],
+      "result": "2023 访谈在茨中，教堂旁一块葡萄园，起初买果后改租地，原农户管理，受访者估每块约 1.6 亩。2024 年 1 月另访已采收十村。酒评正牌小字 Cizhong 为关联村名、多村混酿，风土系列醒目单村，手摘去梗陶罐发酵。2019 Tsekou 茨古为右岸，Rimi 日米左岸，日米有酒庄极陡地块。北大中心 2025-07-10 明示茨中西岸阶地。",
+      "decision": "2023 年村中访谈与 2024 年补访分开。用两瓶同年份酒示范左右岸，原文和中文版互证，不扩大成所有酒庄的标注规则或两村隔江相对。",
+      "limits": "两款酒左、右岸成立，不推出两园面对面或均位于茨中。中文原刊仅辅助核村名，两种采访时间分开。",
+      "cover": "cizhong",
+      "backToMap": {
+        "1": "cizhong"
+      }
+    }
+  ],
+  "text": {
+    "roadValleys": {
+      "label": "阿坝州公路管理局 · 理县至小金段沿线沟谷",
+      "url": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml",
+      "published": "2023-09-25",
+      "evidence": "州公路局《2022年度部门决算》正文公开时间和页头均为2023-09-25。查项目绩效中省道450线理县至小金段。"
+    },
+    "qionglaiTunnel": {
+      "label": "理县政府 · 邛崃山隧道工程长度",
+      "url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml",
+      "published": "2023-10-07",
+      "evidence": "理县政府《抢进度保质量 “理小路”建设刷新进展》题下发布时间。末段给出二道桥与陈麻子桥两端、项目全长 94.874 公里、邛崃山隧道全长 7.03 公里。"
+    },
+    "woriValleys": {
+      "label": "李忠东、李馨宇 · 沃日河与结斯沟等支谷",
+      "url": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+      "published": "2026-04-20",
+      "evidence": "李忠东、李馨宇，《自然资源科普与文化》2026 年第 2 期第 32–41 页。期刊原始出版日期见 https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32 ，不取上网日期。沃日河及其北侧支沟，结合地形与沟口位置辨向。"
+    },
+    "woriRiver": {
+      "label": "中电建 · 沃日河和小金川",
+      "url": "https://sdkf.powerchina.cn/col4335/art/2023/art_4335_1780593.html",
+      "published": "2023-09-08",
+      "evidence": "中电建水电开发集团《四川小金川水电开发有限公司》正文日期，二、2 春堂坝水电站列沃日河为小金川左岸支流。"
+    },
+    "abaRivers": {
+      "label": "阿坝州水务局 · 杂谷脑河与小金川的归属",
+      "url": "https://abazhou.gov.cn/abazhou/c109623/202601/7fabc33d696749009750cc02275bf393.shtml",
+      "published": "2026-01-29",
+      "evidence": "阿坝州水务局《阿坝州总河长办公室关于州总河长和州级河湖长名单的公告》文首时间，五、十一分别列杂谷脑河属岷江流域，小金川河属大渡河流域。"
+    },
+    "leshanRivers": {
+      "label": "乐山三江岸线调研 · 岷江和大渡河的汇口",
+      "url": "https://www.93sc.gov.cn/view/49279.html",
+      "published": "2026-12-11",
+      "evidence": "九三学社四川省委员会刊乐山市委会调研三江岸线的现场记录，署名上日期，第二段列出岷江、大渡河、青衣江在乐山交汇。"
+    },
+    "tigerVillage": {
+      "label": "香格里拉网 · 本地湾与虎跳峡高路",
+      "url": "https://www.xgll.com.cn/cityMini/site/content/1305420250723175543.html",
+      "published": "2025-05-07",
+      "evidence": "迪庆州媒体原稿《虎跳峡徒步旅游》题下 09:35:32 与 publishdate 一致。永胜村本地湾段有客栈位置与冯德芳姓名。"
+    },
+    "tigerInn": {
+      "label": "云南网 · 冯德芳回忆本地湾早年的客栈",
+      "url": "https://society.yunnan.cn/system/2026/09/18/034154458.shtml",
+      "published": "2026-09-18",
+      "evidence": "云南网《虎跳峡边的守驿人》题头时间 15:04，1988 年借宿与 2006 年手机两段均按当事人回忆处理。"
+    },
+    "tigerInk": {
+      "label": "新华社高萌等 · 虎跳峡留信",
+      "url": "https://www.news.cn/20241028/c8c9f6ff3a144b7b9eec14af32b9531e/c.html",
+      "published": "2024-10-28",
+      "evidence": "新华社原稿题头 15:03:36，迪庆 10 月 28 日电。辨明虎跳石旁咖啡店与本地湾中途客栈两处，见王晖、和世红访谈。"
+    },
+    "nujiangRoad": {
+      "label": "云南省交通运输厅 · 泸水到丙中洛的沿江公路",
+      "url": "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html",
+      "published": "2026-01-05",
+      "evidence": "云南省交通运输厅，怒江公路局报道正文日期。G219 泸水至丙中洛一段沿怒江，文中提到泸水、福贡、贡山三地。"
+    },
+    "wuliPath": {
+      "label": "怒江州融媒体中心 · 过桥进雾里的古道",
+      "url": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html",
+      "published": "2025-01-03",
+      "evidence": "怒江州融媒体中心《探访雾里茶马古道，感受马蹄踏出的辉煌》标题下标明来源及 14:16:48。首段记丙中洛北上、过桥和沿崖的古道。"
+    },
+    "bingWalk": {
+      "label": "清风好月花影 · 秋那桶、雾里与石门关沿途记录",
+      "url": "https://www.sohu.com/a/664954010_121637297",
+      "published": "2023-04-09",
+      "evidence": "清风好月花影《2023怒江行之四》署名下时间 20:47，记录 3 月 15 日从北向南回程经秋那桶、雾里、石门关。只采沿线次序、支路和村庄位置。"
+    },
+    "banda": {
+      "label": "ZJHCOFI 的骑行记录 · 从邦达翻过业拉山口",
+      "url": "https://www.zjhcofi.com/2023/08/13/ST-Line-Cycling/",
+      "published": "2023-08-13",
+      "evidence": "作者在文首注明编写于 2023-08-13，行程记录按邦达、业拉山口、怒江七十二拐展开。"
+    },
+    "yelaRoad": {
+      "label": "中国新闻图片网 · 从业拉山口到怒江峡谷",
+      "url": "https://www.cicphoto.com/cn/view14410219",
+      "published": "2025-08-13",
+      "evidence": "谭克兴的航拍报道标注 2025-08-13，8 月 3 日拍摄。只取邦达至八宿间盘山路的地理关系，山口高程各稿不一。"
+    },
+    "bridgeworks": {
+      "label": "《西藏日报》温凯等 · 田妥至根要的新线",
+      "url": "https://www.xizang.gov.cn/xwzx_406/bmkx/202602/t20260227_525924.html",
+      "published": "2026-02-27",
+      "evidence": "西藏自治区政府刊原报现场稿，题下 2026 年 2 月 27 日及正文署名。田妥大桥、田妥隧道入口和起讫点。未用各稿不一致的旧线里程或弯数。"
+    },
+    "yelaBends": {
+      "label": "河南日报 · 业拉山的回头弯与隧道工程",
+      "url": "https://henandaily.cn/news/2026/1216/1277883.html",
+      "published": "2026-12-16",
+      "evidence": "《河南日报》2026-12-16 第 3 版，记者现场描写垭口下接连折返的 318 国道与在建工程。"
+    },
+    "tunnel": {
+      "label": "中国长安网 · 剪子弯山旧公路与隧道通车记录",
+      "url": "https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml",
+      "published": "2026-05-14",
+      "evidence": "原文发布日期 · 四川法治报 · 天路卫士"
+    },
+    "maobiliang": {
+      "label": "川观新闻 · 从猫鼻梁辨认四姑娘山四峰",
+      "url": "https://cbgc.scol.com.cn/news/5686572",
+      "published": "2024-11-28",
+      "evidence": "川观新闻原创稿标注 2024-11-28，取观景方向与峰群关系。峰高另据 2023 年公告。"
+    },
+    "sg526_2": {
+      "label": "四姑娘山地质公园 · 大峰、二峰和三峰高程",
+      "url": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+      "published": "2024-09-13",
+      "evidence": "四姑娘山地质公园登山大会公告正文日期。只取大峰、二峰和三峰依次 5025、5276、5355 米，幺妹峰另用两部门 2023 年公告。"
+    },
+    "yaomeiHeight": {
+      "label": "自然资源部、国家林草局 · 幺妹峰高程公告",
+      "url": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
+      "published": "2023-10-23",
+      "evidence": "两部门公告落款，西藏自治区地勘局于 11 月 16 日转载"
+    },
+    "sg533_1": {
+      "label": "四川在线 · 长坪沟木骡子草甸与幺妹峰",
+      "url": "https://sichuan.scol.com.cn/ggxw/202509/83126402.html",
+      "published": "2025-09-25",
+      "evidence": "四川在线原稿《C视觉·遥望雪山（53）》2025-09-25 09:40:52。文末拍摄点位部分列木骡子、草甸、溪流和幺妹峰。与川观同稿，取首发。"
+    },
+    "mlPlatform": {
+      "label": "迪庆发布 · 飞来寺观景台的清晨",
+      "url": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+      "published": "2025-03-04",
+      "evidence": "原文发布日期 · 迪庆发布 · 飞来寺观景台"
+    },
+    "mlDeqin": {
+      "label": "德钦县 · 卡瓦格博与明永冰川",
+      "url": "https://deqin.gov.cn/lyzj.html",
+      "published": "2026-10-21",
+      "evidence": "原文发布日期 · 德钦县旅游资源"
+    },
+    "mlWeatherAlt": {
+      "label": "《云南日报》陈云芬等 · 从雾浓顶看晨光",
+      "url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0930/3037912.html",
+      "published": "2026-09-30",
+      "evidence": "原文发布日期 · 云南日报 · 朝霞晚霞观赏地图"
+    },
+    "mlRay": {
+      "label": "NASA · 日出时大气怎样散射阳光",
+      "url": "https://science.nasa.gov/solar-system/moon/what-you-need-to-know-about-the-march-2025-total-lunar-eclipse/",
+      "published": "2025-02-06",
+      "evidence": "NASA Science 原始 article:published_time 与题下注明 2025-02-06。取 Why does the Moon appear red 中单独讨论日出与日落时路径长度和蓝光散射的段落。"
+    },
+    "starIce": {
+      "label": "崔海涛等 · 稻城古冰帽的冰川地貌图",
+      "url": "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66462",
+      "published": "2023-10-31",
+      "evidence": "《冰川冻土》45（5），1667–1676，2023-10-31 为 dc.date 及 citation_date，初步统计约 3600 平方公里研究区的冰川湖、冰碛垄等，未把平台收录时间作出版时间。"
+    },
+    "prStar": {
+      "label": "《人民日报》游仪 · 跟李凯进水池",
+      "url": "https://paper.people.com.cn/rmrb/pad/content/202412/08/content_30033514.html",
+      "published": "2024-12-08",
+      "evidence": "人民日报原版 2024 年 12 月 8 日，游仪署名。水温、绳索、手电光与检修频次见李凯划船一段。"
+    },
+    "redStar": {
+      "label": "红星新闻 · 高博讲解水下探测器",
+      "url": "https://ihep.cas.cn/kxcb/cmsm/2023/202305/t20230511_6751699.html",
+      "published": "2023-05-11",
+      "evidence": "高能所存红星新闻 2023 年 5 月 11 日现场报道，文尾注明版次及原址。高博给出池深、单元边长、隔光帘和光电倍增管的用途。"
+    },
+    "xinhuaStar": {
+      "label": "新华社 · 海子山和傍河边的两座观测设施",
+      "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
+      "published": "2025-11-18",
+      "evidence": "新华社电头与 publishdate。稻城县城附近傍河、三池、313 台天线及定标塔分属两处。"
+    },
+    "starRing": {
+      "label": "中国科学院 · 圆环阵太阳射电成像望远镜",
+      "url": "https://lssf.cas.cn/sszs/gykj/zwgc/sbzs/202504/t20250425_5066112.html",
+      "published": "2025-04-29",
+      "evidence": "重大科技基础设施共享服务平台设备介绍页发布日期 2025 年 4 月 29 日，直径 1 公里，313 个天线单元及中央定标塔。"
+    },
+    "ringCal": {
+      "label": "央视新闻 · 阎敬业讲定标塔为什么立在圆心",
+      "url": "https://news.cctv.com/2023/05/02/ARTIFa3HazdePWE8bne0BaFn230502.shtml",
+      "published": "2023-05-02",
+      "evidence": "央视新闻原稿 2023 年 5 月 2 日 16:22:14。空中实录与天线数、塔高及项目负责人阎敬业关于等距和遮挡的说明。"
+    },
+    "jieguRivers": {
+      "label": "新华社 · 巴塘河步道与穿过玉树的两条河",
+      "url": "https://www.news.cn/local/2023-07/27/c_1129769968.htm",
+      "published": "2023-07-27",
+      "evidence": "新华社，玉树市区巴塘河、扎曲河穿城，归长江上游通天河水系。原文中个别旧图不作实拍依据。"
+    },
+    "yushuRoute": {
+      "label": "新华每日电讯 · 从结古到囊谦的国道 214",
+      "url": "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html",
+      "published": "2024-07-19",
+      "evidence": "新华每日电讯黄豁、王浡、周盛盛，古道商贸地结古，玉树市巴塘乡文成公主庙依崖而建，G214青藏南线玉树、囊谦、类乌齐、昌都方向，囊谦扎曲属澜沧江。"
+    },
+    "nangqenBraids": {
+      "label": "青海日报 · 香达镇的扎曲河道",
+      "url": "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml",
+      "published": "2026-08-10",
+      "evidence": "青海日报乔欣，抵达囊谦香达镇，澜沧江网状水系、扎曲多汊河道。"
+    },
+    "angPaper": {
+      "label": "《青海日报》祁国彪、石成砚 · 扎曲流过的昂赛峡谷",
+      "url": "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html",
+      "published": "2025-09-19",
+      "evidence": "《青海日报》当日第 5 版《昂赛大峡谷：初秋时节的奇妙画卷》，说明扎曲与峡谷地形。"
+    },
+    "qamdoBanks": {
+      "label": "新华社 · 昌都两河汇流处的鸟瞰和方位",
+      "url": "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+      "published": "2025-07-25",
+      "evidence": "新华社 2025-07-25 昌都采访首段及姜帆的鸟瞰图，汇流处以东为扎曲河、以西为昂曲河。"
+    },
+    "qamdo": {
+      "label": "西藏自治区文化和旅游厅 · 昌都两河汇流与江名",
+      "url": "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html",
+      "published": "2025-09-16",
+      "evidence": "西藏自治区文化和旅游厅页面标注 2025-09-16，正文说明扎曲与昂曲汇合后始称澜沧江。"
+    },
+    "zhuka": {
+      "label": "《西藏日报》· 澜沧江河谷里的竹卡村",
+      "url": "https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html",
+      "published": "2023-08-16",
+      "evidence": "西藏自治区文旅厅刊《西藏日报》稿，题下为 2023-08-16，首段明确芒康县如美镇竹卡村在澜沧江河谷。只取聚落与河谷的关系，不把稿中的平均海拔当作图钉高程。"
+    },
+    "zhukaRoad": {
+      "label": "温凯、平措朗加 · 从江边的如美到觉巴山（第 1 版）",
+      "url": "https://e.xzxw.com/xzrb/202603/22/a6de03bd-0905-4a5c-bcaa-43bf87917aee.pdf#page=1",
+      "published": "2026-03-22",
+      "evidence": "《西藏日报》2026 年 3 月 22 日第 1 版《天险变通途——国道318线觉巴山隧道见闻》，第 3 段记芒康、左贡之间的公路从澜沧江边的如美镇上山。工程细节指觉巴山隧道，与如美镇的竹卡大桥和田妥至根要的工程分开。"
+    },
+    "shiguPlace": {
+      "label": "周津 · 石鼓湾与金沙江的走向",
+      "url": "https://www.lijiang.cn/news/depth/article/154628.html",
+      "published": "2025-07-13",
+      "evidence": "丽江融媒文化周刊，原文题下发布时间 17:00:05。只取石鼓段江水由南行转东北的地理位置，不用传说替代成因。"
+    },
+    "daliUs": {
+      "label": "Xudong Zhao 等 · 大理盆地沉积物的来处",
+      "url": "https://pubs.usgs.gov/publication/70275367",
+      "published": "2026-04-22",
+      "evidence": "USGS 论文记录中 Publication Date 明列 April 22, 2026。《Earth and Planetary Science Letters》686 卷 120054，DOI 10.1016/j.epsl.2026.120054。取摘要中的物源、时代范围、至少两次水系调整和模型解释，卷期为 7 月。"
+    },
+    "daliTect": {
+      "label": "樊春等 · 丽江断裂面上的擦痕与金沙江两道大弯",
+      "url": "https://www.cugb.edu.cn/bdkx/51329.jhtml",
+      "published": "2026-05-25",
+      "evidence": "中国地质大学（北京）北地科学原文题下日期。取野外调查、断层擦痕和阶步，以及对丽江和中甸断裂共同作用的解释，未将机制视作定论。"
+    },
+    "relief": {
+      "label": "《Earth Surface Dynamics》· 横断山区河流与地貌演变",
+      "url": "https://esurf.copernicus.org/articles/12/783/2024/index.html",
+      "published": "2024-05-22",
+      "evidence": "Earth Surface Dynamics 论文页标注 22 May 2024。图 2、图 7 标出盐源盆地。"
+    },
+    "meilong": {
+      "label": "《Frontiers in Earth Science》· 梅龙沟溃坝洪水与阿娘寨滑坡",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+      "published": "2022-03-28",
+      "evidence": "期刊标注 28 March 2022，正文分析 2020 年洪水改道后对坡脚的冲刷。"
+    },
+    "meilongMechanism": {
+      "label": "《中国地质灾害与防治学报》· 梅龙沟“6·17”泥石流成灾机理",
+      "url": "https://www.zgdzzhyfzxb.com/cn/article/doi/10.16031/j.cnki.issn.1003-8035.2022.03-03",
+      "published": "2022-06-30",
+      "evidence": "《中国地质灾害与防治学报》· dc.date，丹巴梅龙沟泥石流"
+    },
+    "oldLake": {
+      "label": "谢佐彬等 · 阿娘寨古堰塞湖的发现",
+      "url": "https://cjournal.hep.com.cn/1671-9727/CN/1159905847053837091",
+      "published": "2024-06-01",
+      "evidence": "《成都理工大学学报（自然科学版）》51（3），449–464，Published 和 Issue Date 同为 2024-06-01。原文摘要、图 8 及正文对团结村、古滑坡和沉积带的讨论。"
+    },
+    "jiuzhaigouWater": {
+      "label": "阿坝州政府 · 九寨沟湖水的颜色",
+      "url": "https://www.abazhou.gov.cn/abazhou/c101955/202607/3c4cf90e75884590addcff79ddd22f22.shtml",
+      "published": "2026-07-16",
+      "evidence": "阿坝州政府页面标注发布时间 2026-07-16，介绍水中微粒散射对湖色的影响。"
+    },
+    "fiveFlower": {
+      "label": "Minyuan Zhang 等 · 从空中比较九寨沟三处水面的色差",
+      "url": "https://www.mdpi.com/2072-4292/18/15/2596",
+      "published": "2026-08-05",
+      "evidence": "期刊页面标注 5 August 2026。研究区介绍给出湖长、深度范围，正文讨论湖底与水体的光学贡献。"
+    },
+    "huangMineral": {
+      "label": "封面新闻卢荡 · 工程师刘馨泽谈黄龙彩池的渗漏",
+      "url": "https://sichuan.scol.com.cn/ggxw/202606/83270572.html",
+      "published": "2026-06-13",
+      "evidence": "四川在线同日刊载封面新闻的黄龙现场访谈，采访在 6 月 12 日，稿件 6 月 13 日 13:55:58。取脱气、边石坝、泉水补给和修复所需保留的渗漏。"
+    },
+    "karst": {
+      "label": "九寨沟管理局 · 长海怎样补给五彩池",
+      "url": "https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21",
+      "published": "2023-04-22",
+      "evidence": "九寨沟景区官网《九寨沟海子的“潮起潮落”》正文标注 2023 年 4 月 22 日，说明长海无地表出水口，湖水经岩溶通道补给下游。"
+    },
+    "seven": {
+      "label": "《中国国家地理》· 沙鲁里山与七脉六江",
+      "url": "https://www.dili360.com/article/p6423f0fdacc2d91.htm",
+      "published": "2023-03-29",
+      "evidence": "《中国国家地理》增刊《沙鲁里 大横断的秘境》页面标注发布时间 2023-03-29，列举川西四列山脉。"
+    },
+    "jiuzhaigou": {
+      "label": "文化和旅游部 · 岷山的九寨沟与黄龙",
+      "url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2901.html",
+      "published": "2022-12-30",
+      "evidence": "文化和旅游部线路介绍标注 2022.12.30，列有雪宝顶、黄龙钙华和九寨沟湖瀑。"
+    },
+    "cuopuMud": {
+      "label": "刘梦佳等 · 措普湖湖底近两百年的沉积记录",
+      "url": "https://cjournal.hep.com.cn/1000-2383/CN/10.3799/dqkx.2022.107",
+      "published": "2024-06-25",
+      "evidence": "《地球科学》49 卷第 6 期，Published、Issue Date 与 citation_date 一致。第 2 节 C2 孔取样位置和切片，第 3.1 节、图 5 粒度与年代，地震仅为可能解释。"
+    },
+    "cuopuPair": {
+      "label": "甘孜旅游 · 措普湖边的志玛拥措和康珠拉措",
+      "url": "https://www.sohu.com/a/1045471267_121106884",
+      "published": "2026-07-03",
+      "evidence": "甘孜旅游账号《措普沟上分！318 宝藏点位，央视奔赴这片绝美远山》原帖题头和 datePublished 2026-07-03 20:44，湖名及林间位置。"
+    },
+    "cuopu": {
+      "label": "《中国自驾地理》· 海子山与措普沟的两对姊妹湖",
+      "url": "https://m.bjnews.com.cn/detail/172831165219996.html",
+      "published": "2024-10-08",
+      "evidence": "新京报刊载《中国自驾地理》文章，标注 2024-10-08。正文分别列出海子山与措普湖北面的湖泊。"
+    },
+    "lige": {
+      "label": "新华社 · 长江第一湾与泸沽湖里格半岛",
+      "url": "https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html",
+      "published": "2025-03-20",
+      "evidence": "新华社稿件标注 2025-03-20，图文分别标出长江第一湾和里格半岛。"
+    },
+    "caohai": {
+      "label": "四川人大网 · 走婚桥下的水草与水面",
+      "url": "https://www.scspc.gov.cn/xfjj/202412/157821.html",
+      "published": "2024-12-20",
+      "evidence": "四川人大网文末注明发布时间 2024-12-20。"
+    },
+    "luguWinter": {
+      "label": "四川在线石小宏 · 在走婚桥边采访湿地保护人员",
+      "url": "https://sichuan.scol.com.cn/ggxw/202412/82861490.html",
+      "published": "2024-12-14",
+      "evidence": "四川在线《四川环保世纪行采访团走进泸沽湖》原稿题头 20:17:44。12 月 10 日是记者到访日。保护区王明全介绍自 2022 年 7 月起项目范围及疏浚。"
+    },
+    "luguFlower": {
+      "label": "四川在线华小峰、张蒙 · 水面上的白花和水下的根",
+      "url": "https://sichuan.scol.com.cn/ggxw/202406/82552758.html",
+      "published": "2024-06-23",
+      "evidence": "四川在线原稿题头 10:54:30。正文水面小白花、黄蕊、照片下方说明与波叶海菜花名称。"
+    },
+    "luguPlant": {
+      "label": "云南学习平台 · 盛夏的波叶海菜花",
+      "url": "https://www.ynxc.gov.cn/html/2025/dianbanjingpin_0708/3026116.html",
+      "published": "2025-07-08",
+      "evidence": "云南宣传刊载云南学习平台原稿，2025-07-08 11:25:55。只取夏季花期和物种，不从有花直接推断水质等级。"
+    },
+    "iceFirst": {
+      "label": "四川在线徐莉莎 · 跟随调查员走到冰舌末端",
+      "url": "https://sichuan.scol.com.cn/ggxw/202207/58576015.html",
+      "published": "2022-07-25",
+      "evidence": "四川在线原文题下注明 23:43:43，冰川末端段落。川观和贡嘎山站为 7 月 26、27 日转载。"
+    },
+    "iceWalls": {
+      "label": "《Journal of Maps》· 海螺沟冰崖和水道，图 5 与第 4 节",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/218985/1/Recent%20%202018%202021%20%20glaciological%20%20hydrological%20and%20geomorphological%20landscape%20changes%20of%20Hailuogou%20Glacier%20tongue%20%20southeastern%20Tibetan%20Plateau.pdf",
+      "published": "2022-12-16",
+      "evidence": "Xu 等《Journal of Maps》19(1) 2147029，White Rose Research Online 收录的出版社 PDF 首页标 Published online: 16 Dec 2022。第 2 节、图 5B、第 4 节冰崖部分及 6.3 节，2018—2021 年冰舌调查。下段冰崖成因是研究者的解释。"
+    },
+    "debris": {
+      "label": "《Remote Sensing》· 海螺沟冰面碎石的厚度",
+      "url": "https://www.mdpi.com/2072-4292/16/3/571",
+      "published": "2024-02-02",
+      "evidence": "期刊标注 2 February 2024。第 2.1 节引述海螺沟冰川消融区表碛厚度，末端附近有超过 1 米的实测值，不采用其旧峰高。"
+    },
+    "iceWind": {
+      "label": "《The Cryosphere》· 海螺沟的季风与夜间融冰，图 7f",
+      "url": "https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html",
+      "published": "2022-05-05",
+      "evidence": "Fugger 等《The Cryosphere》16，1631–1652，期刊正文标 Revised: 08 Feb 2022，Published: 05 May 2022。表 1 海螺沟站 2008 年观测期、碎石层厚 1 厘米。第 4.4.3、5.3.3 节和图 7f、附表 S3 说明该站模拟的季风前后昼夜差别，非整条冰川实测。"
+    },
+    "icePioneer": {
+      "label": "Deng 等 · 退冰地上的七处样地，表 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12246726/",
+      "published": "2025-07-11",
+      "evidence": "Deng 等《Ecology and Evolution》15(7) e71763。期刊网页 First published: 11 July 2025，PubMed 40655448 同日。第 2.1 节、图 1b、表 1（PDF 第 4 页）为截至 2019 年的七处样地，按退冰以来年数比较。"
+    },
+    "iceSoil": {
+      "label": "《PeerJ》· 树种和林下有机层厚度，表 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/",
+      "published": "2025-01-31",
+      "evidence": "Yang 等《PeerJ》13 e18867，原文题前标 2025 Jan 31。方法部分 Study site、Vegetation sample collection、Litter and soil sample collection 和表 1。样地各 3 个样方，2015—2016 年采植物，表报中度分解有机层（Oe）厚度的平均值和标准差，各样地退冰年数不能作为树龄。"
+    },
+    "gooseTracks": {
+      "label": "孟子文等 · 纳帕海斑头雁的两年行踪（图 3、图 4）",
+      "url": "https://dwxzz.alljournals.cn/dwxben/article/pdf/21285#page=6",
+      "published": "2022-08-18",
+      "evidence": "《动物学杂志》57 卷 4 期 554–563 页，期刊同文 HTML 题录 https://dwxzz.alljournals.cn/dwxb/article/html/21285 标注在线发布日期 2022-08-18。PDF 表 1、§3.1、§3.3–3.4 及图 3、4。"
+    },
+    "gooseDay": {
+      "label": "西南林业大学、纳帕海管护局 · 六只斑头雁白天在哪里活动",
+      "url": "https://www.mdpi.com/2076-2615/15/19/2826",
+      "published": "2025-09-28",
+      "evidence": "《Animals》15(19), 2826，刊页题名前 28 September 2025。§2.2–2.3、§3.2、图 4 区分三处越冬地，纳帕海样本为 6 只。"
+    },
+    "gooseHead": {
+      "label": "密云区园林绿化局 · 斑头雁的头纹与嘴色",
+      "url": "https://www.bjmy.gov.cn/zwgk/ztbd/myqswdyx/ysnl/202502/t20250221_480941.html",
+      "published": "2025-02-21",
+      "evidence": "北京市密云区政府「赏图识鸟」页首 2025-02-21，「生物学特性」段记录体色、嘴色及头后两条黑纹。"
+    },
+    "gooseGrass": {
+      "label": "新华社 · 入秋后纳帕海的水面与草甸",
+      "url": "https://www.news.cn/photo/20240928/21deaaa8503d4e1eacea571e0c977330/c.html",
+      "published": "2024-09-28",
+      "evidence": "新华网王静颐《秋日纳帕海 美景入画来》页首发稿时间 2024-09-28，图说明记秋季至次年夏初退水，沼泽草甸显露。"
+    },
+    "beeYulong": {
+      "label": "徐鑫、梁欢等 · 玉龙雪山三片草甸里的访花记录",
+      "url": "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/ecog.07956",
+      "published": "2025-07-18",
+      "evidence": "《Ecography》e07956，题录 First published 18 July 2025。方法中载玉龙雪山 2016 至 2019 年 7–9 月湿草甸调查、松栎林及访马先蒿的熊蜂。"
+    },
+    "beeForce": {
+      "label": "徐苑卿等 · 熊蜂咬住花喙的瞬间（图 2）",
+      "url": "https://files.sciengine.com/pdfs/1674-7305/2A8918B085254455A6F46F00C411E918.pdf#page=4",
+      "published": "2025-03-12",
+      "evidence": "《Science China Life Sciences》68 卷 2503–2514 页，论文首页 Published online 12 March 2025。结果图 2、图 4 及材料与方法记录访花动作、振幅比较和采样时段。"
+    },
+    "beeLab": {
+      "label": "徐苑卿、王红 · 马先蒿花里的花药藏在哪儿",
+      "url": "https://kmb.cas.cn/kyjz/202503/t20250313_7553146.html",
+      "published": "2025-03-12",
+      "evidence": "中国科学院昆明分院所载昆明植物研究所分类室原作者报告，题下署 2025-03-12，文末署名徐苑卿、王红。蜂振传粉段和图 2 解释盔、喙及传力。"
+    },
+    "otterBox": {
+      "label": "韩雪松 · 玉树河岸调查与隐蔽所里的红外相机",
+      "url": "https://www.yixi.tv/h5/speech/1219/",
+      "published": "2023-09-17",
+      "evidence": "一席《有獭 有獭》首行署韩雪松 2023.09.17 上海。演讲本人现场记录，依次叙述气味标记、人工河岸、模型与箱内地毯。"
+    },
+    "otterTalk": {
+      "label": "邓星羽 · 水獭隐蔽所与新巢箱的两段记录",
+      "url": "https://www.shanshui.org/information/3976/",
+      "published": "2023-05-31",
+      "evidence": "山水自然保护中心《世界水獭日》原文首部日期 2023-05-31，署名邓星羽。旧隐蔽所和新巢箱分述，后者为首月记录。"
+    },
+    "otterSpring": {
+      "label": "山水自然保护中心 · 2023 年春天的巢箱试用记录",
+      "url": "https://www.shanshui.org/information/4155/",
+      "published": "2023-07-24",
+      "evidence": "山水自然保护中心《2023年山水第二季度简报》页首 2023-07-24，「玉树市水獭栖息地恢复」段载 4 月试用巢箱及一月十次来访。"
+    },
+    "nixiTeapot": {
+      "label": "云南网 · 汤堆作坊的酥油茶壶与当珍批初的制坯演示",
+      "url": "https://m.yunnan.cn/system/2025/09/29/033668572.shtml",
+      "published": "2025-09-29",
+      "evidence": "云南网李熙临、朱怡瑾《走进香格里拉尼西 感受千年窑火映照民族团结之光》，题下 2025 年 9 月 29 日。首段记 9 月 28 日汤堆村作坊陈列的酥油茶壶和彩瓷片，当珍批初受访段列装饰、阴干、烧陶、渗碳。"
+    },
+    "nixiClay": {
+      "label": "开屏新闻 · 汤堆村茶碗的修整与山里的陶土",
+      "url": "https://www.ccwb.cn/content/202612/10/c944209.html",
+      "published": "2026-12-10",
+      "evidence": "张勇《窑火不熄：汤堆黑陶里的两代手艺人》，题下开屏新闻 2026-12-10 14:13:15。文首写沿 214 国道进入尼西乡汤满村，7 日见李华修整茶碗底，老匠人陈德永一节写村外山林取土、调配多色陶土和红泥烧黑。"
+    },
+    "blackTea": {
+      "label": "云南网黄兴能 · 鲁茸恩主在汤堆做茶罐",
+      "url": "https://m.yunnan.cn/system/2024/08/01/033168607.shtml",
+      "published": "2024-08-01",
+      "evidence": "云南网题注时间 2024-08-01 16:29:45，黄兴能现场摄影报道。首两段木板、木尺和木刀先后用法、半小时成形、阴干几天。8 月 2 日同文晚于此稿。"
+    },
+    "nixiShards": {
+      "label": "昆明信息港 · 格茸汪堆讲镶瓷、阴干和焐熏的次序",
+      "url": "https://www.kunming.cn/news/c/2023-11-16/13779626.shtml",
+      "published": "2023-11-16",
+      "evidence": "昆明信息港劳学丽、刘欣琳《世界的香格里拉｜传承让尼西黑陶绽放异彩》，题下 2023-11-16 23:01:19。格茸汪堆受访段按顺序讲制坯、镶瓷、阴干、磨光、烧制、焐熏。"
+    },
+    "nixiKiln": {
+      "label": "融设计图书馆 · 红胶土和松柴堆烧（第 142 页）",
+      "url": "https://prohelvetia.ch/app/uploads/2024/11/Rong-Library_Chinese-Traditional-Crafts.pdf#page=142",
+      "published": "2024",
+      "evidence": "融设计图书馆《中国传统手工艺材料简介》封面印有 2024 年版及机构名，按整年登记。土石「尼西黑陶」条对照红胶土、泥条盘筑、露天堆烧、松柴和烟熏变色。"
+    },
+    "salt": {
+      "label": "《西藏日报》· 加达村收盐的白弧、两道刮盐和春季旺产",
+      "url": "https://www.xizang.gov.cn/xwzx_406/bmkx/202505/t20250522_479748.html",
+      "published": "2025-05-22",
+      "evidence": "《西藏日报》2025 年 5 月 22 日第 6 版与自治区政府同日刊文相符。德吉央宗《芒康盐井：古老技艺与现代生活交相辉映》「从传承看活态文明密码」写土质、两岸、贮卤五六天、刮弧脱水、旺季与两道收盐。下节记加达村的管道、水泵与早年背卤。"
+    },
+    "saltPans": {
+      "label": "《西藏商报》孙芮茸 · 盐井两岸的盐色与晒盐台",
+      "url": "https://e.xzxw.com/xzsb/202612/16/content_380977.html",
+      "published": "2026-12-16",
+      "evidence": "孙芮茸《澜沧江畔的两种盐色——芒康盐井古盐田传承见闻》，《西藏商报》2026 年 12 月 16 日第 04 版。数字报题下日期和纸版左下“文 图/记者”署名。「盐从江边来」记东岸上下盐井村和西岸加达村、柏木架、台心微凹、红土及贮卤浓缩。"
+    },
+    "people": {
+      "label": "《西藏日报》· 调研队从加达晒盐台下到江边的井",
+      "url": "https://www.xzdw.gov.cn/xwzx/qnyw/202308/t20230819_388561.html",
+      "published": "2023-08-19",
+      "evidence": "《西藏日报》刘哲含、蒋锐、万慧《澜沧江边的相遇——芒康县千年古盐田申报世界文化遗产调研小记》，题下 2023-08-19。首三段记调研队从加达盐田穿过下层走到井边，后文记木柱、棚顶、草本植物和黏土。"
+    },
+    "saltStalactite": {
+      "label": "新华社 · 加达村的红土、盐柱和盐笋",
+      "url": "https://www.news.cn/politics/20240922/3902a2b3089642fc83f3bbb78428ce1b/c.html",
+      "published": "2024-09-22",
+      "evidence": "新华社魏冠宇、侯韶婧、沈晓朦《西藏芒康：千年盐田的新故事》，题下 2024-09-22 与拉萨 9 月 22 日电。「山上取土 山下取卤」记加达村泥底渗卤、石缝渗卤入井与村民扎西拉姆早年睡盐棚。「黑屋子 泥房子 大院子」记三层盐，「盐井儿女的新花样」记梁下盐柱、地面盐笋及曲珍介绍的春节前收柱。"
+    },
+    "wineInterview": {
+      "label": "《Mosaic of China》· 在茨中谈一户一小片的葡萄园",
+      "url": "https://www.citynewsservice.cn/articles/cns/lifestyle/mosaic-of-china-season-03-episode-19-the-wine-devotee-bertrand-cristau-xiaoling-estate-bmeqzxvm",
+      "published": "2023-04-25",
+      "evidence": "Oscar Fuchs 在茨中专访霄岭酒庄 Bertrand Cristau，第 3 季第 19 集文字稿。页首 Caption 明示 Original Date of Release: April 25, 2023，按原播日登记，晚于原播的 9 月 23 日为转载日期。问白葡萄酒如何酿成时，受访者谈租田、原农户继续管理、分散在各村的地块、坡向与成熟时间、混酿与单村酒。"
+    },
+    "wineHarvest": {
+      "label": "Grape Wall of China · 霄岭酒庄负责人谈十个村子的采收",
+      "url": "https://www.grapewallofchina.com/2024/01/28/q8-bertrand-cristau-of-xiaoling-estate/",
+      "published": "2024-01-28",
+      "evidence": "Grape Wall of China，署名 boyce，《Q&8: Bertrand Cristau of Xiaoling Estate》题下 January 28, 2024。首问讲地块高差，末问讲受访当时已在十个村子采收，另列的扩展目标未当作现状。"
+    },
+    "wineLabels": {
+      "label": "Ian D’Agata · 霄岭的酒标与 2019 年茨古、日米两款酒",
+      "url": "https://terroirsense.com/en/p/10232.html",
+      "published": "2024-03-26",
+      "evidence": "TerroirSense Wine Review，Ian D’Agata《The New Vintages of Xiaoling Winery, China》，署名行 March 26th, 2024。The winery and the land 段记 Cizhong 小字与单村系列的大字、地块与品种，The winemaking 段写手工采摘去梗与陶罐，文末 2019 Tsekou、Rimi 两条对照右岸、左岸与陡坡。"
+    },
+    "wineChinese": {
+      "label": "伊恩·达加塔 · 茨古与日米的两个村名",
+      "url": "https://terroirsense.com/zh/p/10232.html",
+      "published": "2024-03-26",
+      "evidence": "同一期 TerroirSense 酒标考察中文版，只用作两款 2019 年酒的中译地名和左右岸互校，正文与英文核对。"
+    },
+    "winePku": {
+      "label": "北京大学流域人居系统研究中心 · 茨中西岸的阶地",
+      "url": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+      "published": "2025-07-10",
+      "evidence": "北大研究中心茨中村调查，题头标 2025-07-10。水文环境与地形地貌段明记澜沧江西岸二级阶地、引水渠与葡萄园。"
+    }
+  },
+  "illustrations": [
+    {
+      "article": "daocheng-sky",
+      "subject": "稻城天文台",
+      "query": [
+        "site:commons.wikimedia.org LHAASO  Daocheng \"water\" Cherenkov 2023 2024 2025 稻城 拉索 高海拔宇宙线观测站",
+        "site:commons.wikimedia.org DSRT \"Daocheng\" Solar Radio Telescope 2024 2023 2025 sky 稻城 圆环 阵 太阳 射电望远镜 天线",
+        "新华网指定原文按三座水池、圆环阵、设备运维和无人机照片逐幅核序",
+        "\"屋顶\" \"金属\" 拉索 探测器 稻城 水池 建筑 切伦科夫 2022 2023 2024 2025 -site:chinadaily.com.cn",
+        "\"水切伦科夫\" \"屋面\" 钢 稻城 2022 2023 2024 2025 site:cas.cn OR site:gov.cn OR site:news.cn"
+      ],
+      "checked": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category%3ADaocheng_County?uselang=zh-hant",
+          "note": "Commons 稻城县分类，未核得有日期许可、显示三池屋顶或圆环阵的实拍。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category%3AHaizi_Mountain_%28Daocheng_County%29",
+          "note": "海子山地貌不足以呈现观测站中心三池。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category%3AHigh_Altitude_Water_Cherenkov_Experiment",
+          "note": "HAWC 与稻城 LHAASO 为不同地点，排除。"
+        },
+        {
+          "url": "https://paper.people.com.cn/rmrb/pc/content/202412/08/content_30033514.html",
+          "note": "人民日报 2024-12-08，屋顶材质的文字依据，不能用作照片日期。"
+        },
+        {
+          "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
+          "note": "新华网图文，无登录逐图核验。2025-11-18 发文，照片日期按各图署名题注。"
+        }
+      ],
+      "selected": [
+        {
+          "number": 7,
+          "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
+          "takenOn": "2025-10-28",
+          "author": "刘坤",
+          "camera": "无人机",
+          "evidence": "海子山高海拔宇宙线观测站中心，原图注点明三个密闭水池、水切伦科夫探测器阵列。画面为相连银灰色屋面与周围阵列，水面和船均不可见；金属材质需另引文字依据。"
+        },
+        {
+          "number": 8,
+          "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
+          "takenOn": "2025-09-19",
+          "author": "江宏景",
+          "camera": "地面近景，依据人物站位、柱脚、草地与仰角",
+          "evidence": "稻城县圆环阵太阳射电成像望远镜设备运维现场。题注明确左二为阎敬业。人物在立柱底部，右侧网面天线沿弧线排向远处。"
+        }
+      ],
+      "numbering": "从江宏景 9 月 20 日拍摄的海子山高海拔宇宙线观测站全景（无人机）为第 1 张，共 10 张记者照片。略去页眉、题图、分节图。第 2 张同站航拍、第 3 张蓝箱子、第 4 张电磁粒子探测器。 页首圆环阵竖幅带标题，另有视频拼贴与红线分隔图，均不计。",
+      "rights": "新华社记者署名，未见许可复用，仅可链接新华网原文。"
+    },
+    {
+      "article": "nixi-black-pottery",
+      "subject": "汤堆尼西黑陶",
+      "query": [
+        "site:commons.wikimedia.org \"Nixi\" Tibetan black pottery Tangdui 2023 2024 2025 尼西黑陶 汤堆",
+        "site:flickr.com \"Nixi\" \"black pottery\" Tangdui ceramics 2025 2024 2023 Shangri-la after:2021-12-27",
+        "\"汤堆村\" \"黑陶\" \"摄\" 镶嵌 瓷片 2025年 2024年 2026年 site:news.cn OR site:xinhuanet.com OR site:chinanews.com.cn",
+        "\"尼西黑陶\" \"汤堆\" \"摄\" 2022 2023 烟熏 烧制  瓷片 site:people.com.cn OR site:news.cn OR site:chinanews.com.cn OR site:yn.gov.cn",
+        "\"Tangdui\" \"Nixi\" \"Photo\" 2024 2025 2026 black pottery fired pottery kiln Xinhua site:english.news.cn OR site:en.people.cn OR site:ecns.cn",
+        "\"尼西乡\" \"黑陶\" \"制作\" 拍摄 香格里拉 汤堆村 图为 现场 2026 2025 烧制 瓷片 -site:chinadaily.com.cn"
+      ],
+      "checked": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category%3ACulture_of_Shangri-La%2C_Yunnan",
+          "note": "Commons 香格里拉文化分类，未查得带日期、定位和开放许可的汤堆黑陶实物。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File%3ATibetan_Village_%40_Nixi_-_panoramio.jpg",
+          "note": "村景，非器物。"
+        },
+        {
+          "url": "https://www.news.cn/local/2023-07/31/c_1129779065.htm",
+          "note": "新华社佟璐，三张图有记者署名，未列原片拍摄日期。"
+        },
+        {
+          "url": "https://yn.yunnan.cn/system/2024/08/01/033168607.shtml",
+          "note": "黄兴能，六幅制作与陈列图未核到原片日期。"
+        },
+        {
+          "url": "https://culture.yunnan.cn/system/2026/12/15/034220274.shtml",
+          "note": "陈慧君拍陈德永制陶，日期只见报道十二月采访与刊发日，未选。"
+        },
+        {
+          "url": "https://www.xgll.com.cn/xwzx/2024-05/29/content_426122.htm",
+          "note": "匿名原页 404。"
+        },
+        {
+          "url": "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html",
+          "note": "人民网国际频道 2023-11-18，正文首段交代 11 月 16 日记者实访汤满村汤堆片区。各页题注署名和日期分列。11 页题注均核过，实看第 2、4、5、6、7、8、9、10、11 张。第 6 只标尼西乡，第 9 亦可见白色装饰，但无材料名。"
+        }
+      ],
+      "selected": [
+        {
+          "number": 2,
+          "url": "https://world.people.com.cn/n1/2023/1118/c1002-40121150-2.html",
+          "takenOn": "2023-11-16",
+          "author": "虎遵会",
+          "camera": "室内窗前近景",
+          "evidence": "单图注为尼西乡汤满村黑陶制品，组图首页定位汤满村汤堆片区。窗前一排黑陶器，器肩有浅色菱形，颈下有成列短刻纹。题注没有对特定器物的装饰材质做鉴定，不能仅据画面断定为瓷片。"
+        },
+        {
+          "number": 11,
+          "url": "https://world.people.com.cn/n1/2023/1118/c1002-40121150-11.html",
+          "takenOn": "2023-11-16",
+          "author": "杜明明",
+          "camera": "餐桌近景",
+          "evidence": "单图注明确到尼西乡汤堆村和黑陶锅烹饪的尼西鸡，照片可见锅口、双耳和汤中食材。未发现合格熏烧现场。"
+        }
+      ],
+      "numbering": "人民网分页组图共 11 张，按页面底部数字计数，以格茸汪堆制陶为第 1 张，分图原页可直接访问。",
+      "rights": "页面声明人民网股份有限公司版权所有，未经书面授权禁止使用。仅链接原帖。"
+    },
+    {
+      "article": "pedicularis-buzz",
+      "subject": "玉龙雪山或香格里拉的熊蜂抱马先蒿取粉",
+      "query": [
+        "site:commons.wikimedia.org \"Pedicularis\" bumblebee Bombus \"Yulong\" OR \"Shangri-La\" Yunnan 2024 玉龙雪山",
+        "\"Pedicularis\" \"bombus\" \"Yulong\" OR \"Shangri-La\" site:inaturalist.org/observations OR site:gbif.org after:2021-12-27",
+        "site:commons.wikimedia.org 云南 香格里拉 熊蜂 马先蒿 授粉 蜜蜂 玉龙雪山",
+        "\"Pedicularis\" \"Bombus\" Yulong Snow Mountain pollination buzz flowers 2024 2025 photographs Lijiang bee Yunnan \"photograph\" -site:chinadaily.com.cn",
+        "\"马先蒿\" \"熊蜂\" \"玉龙雪山\" 拍摄 传粉 2024年 2023年 植物园 照片 site:cas.cn OR site:sciencenet.cn OR site:iplant.cn OR site:news.cn",
+        "\"马先蒿\" \"熊蜂\" \"香格里拉\" 取粉 拍摄 2024年 2023年 2025 研究 花药 -site:chinadaily.com.cn",
+        "\"bumblebees\" \"Yulong\" Xin Xu Liang Huan floral conservatism species 2025 Pedicularis dates study photos -site:chinadaily.com.cn",
+        "\"Pedicularis\" \"Bombus\" \"Shangri-La\" \"photographed\" 2022 2023 2024 pollen bee 2025 photography -site:chinadaily.com.cn",
+        "\"Pedicularis\" \"2022\" \"Shangri-La\" Xu \"Bombus\" vibration \"Table S1\" floral image dates Yunnan -site:chinadaily.com.cn",
+        "\"马先蒿\" \"熊蜂\" \"徐苑卿\" 香格里拉 拍摄 2022年 摄影 2025 -site:chinadaily.com.cn",
+        "\"马先蒿\" \"熊蜂\" \"摄于\" 丽江 碧塔海 香格里拉 2024 2025 2026 -site:chinadaily.com.cn"
+      ],
+      "checked": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Category%3AJade_Dragon_Snow_Mountain",
+          "note": "Commons 玉龙雪山分类多为山景，未核得满足物种、行为、机位和时限的当地照片。iNaturalist、GBIF 关键词未找到有确定种对及现场信息的候选。"
+        },
+        {
+          "url": "https://kmb.cas.cn/kyjz/202507/t20250729_7898788.html",
+          "note": "昆明分院 2025 年报道，图 1 实看是喙长图和熊蜂标本示意，没有抱花。"
+        },
+        {
+          "url": "https://nsojournals.onlinelibrary.wiley.com/doi/10.1002/ecog.07956",
+          "note": "Ecography 论文方法段指明玉龙雪山四季调查在 2016 至 2019 年。"
+        },
+        {
+          "url": "https://datadryad.org/dataset/doi%3A10.5061/dryad.prr4xgxt8",
+          "note": "徐鑫等的 Dryad 数据同样说明 2016 至 2019 年，不能把研究发表日当原片日期。"
+        },
+        {
+          "url": "https://kmb.cas.cn/kyjz/202503/t20250313_7553146.html",
+          "note": "徐苑卿、王红 2025-03-12 解读，图 1 实看为机制示意合成图，未提供可核到单幅的日期、机位及摄影署名。"
+        },
+        {
+          "url": "https://files.sciengine.com/pdfs/1674-7305/2A8918B085254455A6F46F00C411E918.pdf#page=4",
+          "note": "徐苑卿等，Science China Life Sciences 68，页 2506（PDF 第 4 页）图 2，已用现有原文 PDF 目视。A–G 确为抱花，图 B 图注 Bombus nobilis 与 Pedicularis integrifolia，图 F 为 Bombus friseanus 与 Pedicularis longiflora。正文方法列香格里拉及丽江、2021 和 2022 年 7 月至 9 月上旬；图注未分别标明拍摄日、确切样地与摄影者。调查跨越资料时限起点，不能据此推定某幅照片拍于 2022 年。仅作文献，未入实拍。"
+        }
+      ],
+      "selected": [],
+      "note": "留缺。未查到可逐张核定种对、行为、实际原片日期、摄影者和当地机位的近期原片。"
+    },
+    {
+      "subject": "竹卡村与澜沧江桥",
+      "query": [
+        "site:commons.wikimedia.org 如美镇 竹卡村 竹卡大桥 澜沧江 昌都 高原",
+        "竹卡村 如美镇 竹卡大桥 新桥 旧桥 澜沧江 2023 2024 2025 2026 游记 摄"
+      ],
+      "checked": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%A6%82%E7%BE%8E%E9%95%87%E7%9A%84%E6%97%A9%E6%99%A8.jpg",
+          "note": "2012-05-07 07:12:27，拍摄日超出五年窗口。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%A6%82%E7%BE%8E%E9%95%87%E7%AB%B9%E5%8D%A1%E5%A4%A7%E6%A1%A5_-_panoramio.jpg",
+          "note": "Taken on 9 August 2012，拍摄日超出五年窗口。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E5%A4%A7%E6%A1%A5.jpg",
+          "note": "2011-07-28 12:30:41，拍摄日超出五年窗口。"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%BE%B9%E7%9A%84%E5%A6%82%E7%BE%8E%E9%95%87.jpg",
+          "note": "2012-05-06 14:02:43，拍摄日超出五年窗口。"
+        },
+        {
+          "url": "https://club.autohome.com.cn/bbs/thread/abbc1b5486973e89/105595228-1.html",
+          "mobile": "https://club.m.autohome.com.cn/bbs/thread/abbc1b5486973e89/105595228-1.html",
+          "note": "2023 年行程文字可区分新旧桥。桌面无登录滚动到原帖，图片仍为占位。手机页未通过验证，未用照片。"
+        }
+      ],
+      "selected": [],
+      "note": "未核出桥型，保留地名和河谷位置。补查文字见 zhuka-20261227.json。"
+    }
+  ]
+}

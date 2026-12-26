@@ -507,7 +507,7 @@ function satellitePlate(id){
 }
 /* @include-line data/imagery/landmark-photo-runtime.js */
 /* @include-line content/external-landmark-photos.js */
-/* @include content/exhibits.js */const placePhoto={tiger:'river',gongga:'gongga',kawagebo:'meili'};
+/* @include content/exhibits.js */
 const mediaDialog=root.querySelector('#ha-media');
 const diagramParts={
   life:{
@@ -1317,7 +1317,7 @@ function renderAtlasArticle(story,place){
       host.append(references);
     }else{
       const image=satelliteData['core-'+place];
-      const keys={gongga:['officialPeak','climate'],tiger:['tiger'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
+      const keys={gongga:['officialPeak','climate'],tiger:['tiger','dryValley'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
       const references=referenceList(keys[place]||[]);
       const link=document.createElement('a');
       link.href=image.source;
@@ -1375,7 +1375,7 @@ const mapView=root.querySelector('#ha-map-view');
 const columnView=root.querySelector('#ha-column-view');
 /* @include content/column-library.js */
 /* @include content/column-photo-links.js */
-const legacyTopics=['climate','life','people','ice'];
+const legacyTopics={climate:'ranges',conservation:'rivers'};
 const columnTopics=Object.keys(columnLibrary);
 const columnHeading=root.querySelector('#ha-column-title');
 const columnNav=columnView.querySelector('.column-library-topics');
@@ -1389,7 +1389,13 @@ const columnRelatedList=root.querySelector('#ha-column-related-articles');
 const columnDirectoryLink=root.querySelector('#ha-column-directory-link');
 const columnExample=root.querySelector('#ha-column-map-example');
 const columnOutline=root.querySelector('#ha-column-outline');
-const columnSequence=columnTopics.flatMap(topic=>columnLibrary[topic].articles.map(article=>[topic,article.id]));
+const articlesById=new Map(),articlesByPlace=new Map();
+for(const topic of columnTopics){
+  for(const article of columnLibrary[topic].articles){
+    articlesById.set(article.id,{topic,article});
+    for(const place of article.entry) articlesByPlace.set(place,[topic,article.id]);
+  }
+}
 let columnTopic=columnTopics[0];
 let columnArticle=null;
 let columnSection=null;
@@ -1428,8 +1434,7 @@ function columnEntry(topic,article){
 
 function compatibleTopic(key){
   if(Object.hasOwn(columnLibrary,key)) return key;
-  if(!legacyTopics.includes(key)) return null;
-  return columnTopics.find(topic=>columnLibrary[topic].articles.some(article=>places[article.place]?.[5]===key))||columnTopics[0];
+  return Object.hasOwn(legacyTopics,key)?legacyTopics[key]:null;
 }
 
 for(const key of columnTopics){
@@ -1481,8 +1486,7 @@ function openColumn(key,articleId,sectionId){
   const article=topic.articles.find(item=>item.id===articleId);
   columnTopic=topicKey;
   columnArticle=article?.id||null;
-  // Older links to a removed closing section still land at the end of the article.
-  if(article && String(sectionId)==='3' && article.sections.length===2 && article.id!=='five-flower-water') sectionId='2';
+  if(article && String(sectionId)==='3' && article.sections.length===2) sectionId='2';
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
   if(flight){finishFlight();queueRender()}
   displayJournal();
@@ -1514,8 +1518,7 @@ function openColumn(key,articleId,sectionId){
   setArticleHeading(columnHeading,article.title);
   root.querySelector('#ha-column-deck').textContent=article.summary;
   const cover=root.querySelector('#ha-column-cover');
-  const image=article.image?imageFigure(article.image):
-    landmarkPhotographs[article.place]?photoFigure(landmarkPhotographs[article.place]):imageFigure(placePhoto[article.place]);
+  const image=article.image?imageFigure(article.image):null;
   cover.replaceChildren(...(image?[image]:[]));
   cover.hidden=!image;
 
@@ -1549,7 +1552,6 @@ function openColumn(key,articleId,sectionId){
       const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
       if(links?.length)section.append(externalPhotoReferences(links,'h3'));
     }
-    if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
     const illustration=columnPhotoLinks[article.id]?.[id];
     if(illustration) section.append(externalPhotoReferences([illustration],'h3'));
     if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
@@ -1594,9 +1596,9 @@ function openColumn(key,articleId,sectionId){
     columnExample.dataset.place=place;
     columnExample.textContent='在地图上看'+places[place][0];
   }
-  const related=topic.articles.filter(item=>item.id!==article.id);
+  const related=(article.related||[]).map(id=>articlesById.get(id));
   columnRelated.hidden=!related.length;
-  columnRelatedList.replaceChildren(...related.map(item=>columnEntry(topicKey,item)));
+  columnRelatedList.replaceChildren(...related.map(item=>columnEntry(item.topic,item.article)));
 
   if(columnSection) focusColumnSection(columnSection,false);
   else {

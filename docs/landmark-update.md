@@ -12,6 +12,7 @@
 | --- | --- |
 | 文字、图表依据、公布海拔、选点依据 | 在 [文字来源表](../data/text-sources.json) 用完整网址去重，填写 `published`、`evidence`。核原文、文号、期刊刊期或报告封面，指出日期和证据位置。改版需有正文实质修订的证据。新转载、模板时间、抓取时间和链接中的数字不能单独证明时效。 |
 | 内嵌实拍、组图和外部原帖 | 在 [地标](../data/imagery/landmark-photos.json)、[章节](../data/imagery/photographs.js)、[外链](../content/external-landmark-photos.js) 按图填 `takenOn` 与 `dateEvidence`。核原片 EXIF、作者作品日期或明确的拍摄图注。只有上传日期、新闻日期、论文刊期的照片留空。另查作者、许可、原始机位。组图必须有具体图号并无登录实开。 |
+| 专栏封面与分节插图 | 在 [专栏](../content/column-library.js) 显式选封面 `image`。正文用 `fieldPhotos` 放登记过的实拍或卫星图，用 `fieldReferences` 引用已审核的地点或观景原帖。只说明本节的器物、操作或设施照片放在[分节原图表](../content/column-photo-links.js)，按文章 ID、节号登记 `illustration`、图号、作者、出处、拍摄日及依据。同一篇报道里的不同照片分别核日期。 |
 | 卫星图、拼接及图注 | 用产品采集时间 `acquired` 和原产品链接，跨景核对所有产品号与同轨批次。跨日合成登记区间以及逐日输入摘要。首尾及每次过境均须合格。复用地图图幅作配图时沿用图幅日期，明确标为卫星图。 |
 | 探索分类 | 在 [路线](audit-west/routes.json)、[季节与湖泊](audit-west/seasons.json)、[雪山](audit-west/snow.json) 中逐点写明依据与来源。用 `node scripts/check-pinyin.cjs` 比对十二个入口的实际成员、游线里群景和单点的先后。卫星图可支持地形方位，不能由此推断别名、现场机位或往年秋色。 |
 
@@ -42,6 +43,8 @@
 
 - `reviewed` 填北京时间复核日。每个撤换项一行，`checked` 填核过的原始页面或可重放的检索地址。采用的链接同时写进 `selected` 并登记到现用数据。没有合格候选才留空，并写明具体原因。原图兼有两种用途、仅补齐一种时，用 `unfilled` 列出缺的角色。
 - 用 `python3 scripts/material_replacements.py --update --review docs/material-review/文件名.json` 核对后更新清单。请勿手改清单跳过检索。运行 `python3 scripts/debug.py --build-only` 和 `python3 -m unittest discover -s scripts -p 'test_*.py'`。核对实际页面与本轮登记，后续失效时间从最早可能的拍摄日算起。
+- 保留同一张实拍的不同用法。专栏封面记在 `cover/文章`，正文引用地标实拍或相应原帖记在 `article/文章`，专栏独用的原帖记在 `illustration/文章/节号`。核对撤换时要逐项说明，即使地图上仍在使用同一张图。
+- 修改专栏标题、地标入口或节次时，核对 `entry`、`related`、`articleObservations` 与旧书签。图表数据与来源登记在同一篇，注明变量、单位、观测对象、年代及误差口径。卫星插图须用该点的高清核心，或索引明确对应的同名中景。放大后核对标注位置、画面边缘与署名。检查地图回图另等该视角的图层与镜头就位。
 
 ## 每次怎样选点
 
@@ -65,7 +68,7 @@ python3 scripts/sentinel_mosaic.py close-bing S2A_47RMM_20261025_0_L2A S2A_47RML
 
 - 新点按经度、纬度传入 `--point`，选定单景后用 `--scene` 替换 `--list`，可用 `--size` 设置裁幅宽度（公里）。既有点沿用原边界。先剔除缺测、坏像元和遮住目标的云影，再比较雪坡、林地、谷底。跨图幅中景使用同一次过境的相邻图幅。判断口径见[海螺沟参照与逐图复核](imagery-review-021.md)。
 - 将选定的地形与影像登记在 `data/terrain/`、`data/imagery/` 对应图层和 `data/terrain/closeup-index.js`。保留产品号、日期、图源和署名。把分类统计和压缩图 SHA-256 一并登记到 `data/imagery/scene-review.json`。图钉附近默认不得有云影，确有分类歧义须附人工核查说明。不可用插值冒充更高分辨率。
-- 同步核对 `content/extra-landmarks.js`、`content/landmark-geography.js`、`content/landmark-categories.js`、`content/pinyin.js` 及 `content/travel-groups.js`。公开海拔单列，采样约值注明取样位置。修改 `src/connections.js` 前先找旧点能自然引入新点的位置。有专题时同步检查 `src/journal.js` 的观察落点。
+- 同步核对 `content/extra-landmarks.js`、`content/landmark-geography.js`、`content/landmark-categories.js`、`content/pinyin.js` 及 `content/travel-groups.js`。公开海拔单列，采样约值注明取样位置。修改 `src/connections.js` 前先找旧点能自然引入新点的位置。有专题时同时核对 `content/column-library.js` 的地标入口及 `src/connections.js` 的分节落点。
 
 ## 交付检查
 
