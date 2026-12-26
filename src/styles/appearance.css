@@ -158,7 +158,7 @@
 #hengduan-atlas[data-theme=dark] .panel :is(.reading-cover,.article-references,.photo,.group-candidate) a,
 #hengduan-atlas[data-theme=dark] .panel .extent-source,
 #hengduan-atlas[data-theme=dark] .attribution-sources a,
-#hengduan-atlas[data-theme=dark] #ha-column-view :is(.photo-credit a,.photo figcaption a,.column-reading-nav a,.column-outline a,.column-entry-arrow,.ice-area a,.external-photo-list a),
+#hengduan-atlas[data-theme=dark] #ha-column-view :is(.photo-credit a,.photo figcaption a,.column-reading-nav a,.column-outline a,.column-entry-arrow,.ice-area a,.field-chart a,.external-photo-list a),
 #hengduan-atlas[data-theme=dark] #ha-column-source a{color:var(--water)}
 #hengduan-atlas[data-theme=dark] .atlas .panel .primary{
   background:var(--rust);color:var(--night);border-color:transparent

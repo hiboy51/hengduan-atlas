@@ -309,10 +309,20 @@ def check_data():
     article_photos = set()
     plates_index = read_literal("content/satellite-plates.js")
     for name, plate in plates_index.items():
-        assert plate["tile"] == "core-" + name and plate["tile"] in core_imagery and plate["caption"], name
+        tile = plate["tile"]
+        assert plate["caption"] and ((tile == "core-" + name and tile in core_imagery)
+                                     or (tile == "close-" + name and tile == index.get(name) and tile in imagery)), name
         assert "src" not in plate, "Satellite plates must use the original atlas tile"
+    illustrations = read_literal("content/column-photo-links.js")
+    article_ids = set()
     for article in re.split(r"\bid\s*:\s*", columns)[1:]:
         article_id = re.match(r"""['"]([a-z0-9-]+)['"]""", article).group(1)
+        assert article_id not in article_ids, article_id
+        article_ids.add(article_id)
+        for number, reference in illustrations.get(article_id, {}).items():
+            assert number.isdigit() and int(number) > 0 and reference["role"] == "illustration", article_id
+            assert reference["title"] and reference["source"] and urlsplit(reference["url"]).scheme == "https", article_id
+            assert reference["dateEvidence"] and reference["takenOn"], article_id
         for plates in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
             keys = set(re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
             satellite_keys = set(re.findall(r"""\bsatellite\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
@@ -320,6 +330,7 @@ def check_data():
             assert keys <= photos.keys(), f"Missing field photograph in {article_id}: {keys - photos.keys()}"
             if article_id in keys:
                 article_photos.add(article_id)
+    assert illustrations.keys() <= article_ids, "Illustrations without an article"
     unknown = {key.removesuffix("-view") for key in photos.keys() - article_photos} - places - group_points.keys()
     assert not unknown, f"Unknown photograph IDs: {unknown}"
     assert photos.keys() == {file.stem for file in photo_dir.glob("*.webp")}

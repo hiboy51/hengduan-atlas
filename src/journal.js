@@ -140,3 +140,42 @@ function glacierAreaFigure({observations,source}){
   figure.append(axis,note,link);
   return figure;
 }
+
+// Horizontal bars share a zero baseline. Each line spans the stated spread around its mean.
+function fieldChartFigure({observations,source,caption,limit,step,decimals,note,sourceLabel}){
+  const figure=document.createElement('figure');
+  figure.className='field-chart';
+  const title=document.createElement('figcaption');
+  title.textContent=caption;
+  figure.append(title);
+  for(const [year,value,error] of observations){
+    const row=document.createElement('div');
+    const date=document.createElement('strong');
+    date.textContent=year+' 年';
+    const number=document.createElement('span');
+    number.textContent=value.toFixed(decimals)+' ± '+error.toFixed(decimals);
+    const track=document.createElement('div');
+    track.className='field-track';
+    track.setAttribute('aria-hidden','true');
+    track.style.setProperty('--estimate',100*value/limit+'%');
+    track.style.setProperty('--error',100*error/limit+'%');
+    row.append(date,number,track);
+    figure.append(row);
+  }
+  const axis=document.createElement('div');
+  axis.className='field-scale';
+  for(let tick=0;tick<=limit;tick+=step){
+    const label=document.createElement('span');
+    label.textContent=String(tick);
+    axis.append(label);
+  }
+  const explanation=document.createElement('small');
+  explanation.textContent=note;
+  const link=document.createElement('a');
+  link.textContent=sourceLabel;
+  link.href=source[1];
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  figure.append(axis,explanation,link);
+  return figure;
+}
