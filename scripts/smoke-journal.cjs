@@ -26,12 +26,14 @@ const series={
   }
 };
 async function checkSeries(view,id){
-  const {labels,values,title,scale,source,reference}=series[id];
+  const {labels,values,title,scale,source,reference,version='4.0'}=series[id];
   const chart=view.locator('#ha-column-section-2 .field-chart');
   assert.match(await chart.locator('figcaption').textContent(),title);
   assert.deepEqual(await chart.locator('.field-scale span').allTextContents(),scale);
   assert.equal(await chart.locator('a').first().getAttribute('href'),source);
-  assert.equal(await chart.locator('a[rel~=noopener][href="https://creativecommons.org/licenses/by/4.0/"]').count(),1);
+  const license=chart.locator('a[rel~=noopener][href="https://creativecommons.org/licenses/by/'+version+'/"]');
+  assert.equal(await license.count(),1);
+  assert.equal(await license.textContent(),'CC BY '+version);
   const rows=await chart.locator('.field-track').evaluateAll(tracks=>tracks.map(track=>{
     const bounds=track.getBoundingClientRect(),marker=track.querySelector('i')?.getBoundingClientRect();
     return {
