@@ -2667,6 +2667,8 @@ function renderReferencePreview(){
   /* @include src/connections.js */
   /* @include src/journal.js */
   /* @include src/explore.js */
+  /* @include src/saved-places.js */
+  /* @include src/saved-list.js */
   /* @include src/nearby.js */
   /* @include src/map/locator-neighbors.js */
   /* @include src/map/locator-groups.js */

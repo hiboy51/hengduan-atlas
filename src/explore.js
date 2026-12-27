@@ -66,10 +66,11 @@ function explorationExit(host){
 const placeExit=explorationExit(readingPanel);
 const articleExit=explorationExit(columnContent);
 function syncExplorationExits(){
+  savedList.sync();
   placeExit.hidden=!(state.mode==='places'&&(state.place||state.group||state.preview));
   const query=lastExplore?.query.trim();
   const shortQuery=query&&Array.from(query).length>14?Array.from(query).slice(0,13).join('')+'…':query;
-  const label=query?'继续查找「'+shortQuery+'」':lastExplore?.photo?'继续筛选实拍':lastExplore?.browse?
+  const label=lastExplore?.list?'继续查看清单':query?'继续查找「'+shortQuery+'」':lastExplore?.photo?'继续筛选实拍':lastExplore?.browse?
     '继续浏览'+(lastExplore.kind==='all'?'全部地标':exploreLabels[lastExplore.kind]):'';
   for(const nav of [placeExit,articleExit]){
     const resume=nav.firstElementChild;
@@ -254,7 +255,7 @@ function sharedExplore(route){
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
   return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,
-    photo:explorePhoto,photoOpen:!photoOptions.hidden,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
+    photo:explorePhoto,photoOpen:!photoOptions.hidden,browse:exploreBrowse,...savedList.snapshot()};
 }
 function restoreExplore(saved){
   if(!saved||mapView.hidden){
@@ -262,6 +263,7 @@ function restoreExplore(saved){
       if(!freshExplore) lastExplore=exploreSnapshot();
       uiMotion.stop();
       exploreDialog.close();
+      savedList.close();
       composing=false;
     }
     syncExplorationExits();
@@ -275,13 +277,14 @@ function restoreExplore(saved){
   exploreBrowse=saved.browse;
   explorePhoto=photoSelection(saved.photo?.role,saved.photo?.media);
   photoOptions.hidden=!saved.photoOpen;
+  savedList.prepare(saved);
   renderExplore();
   if(!exploreDialog.open){
     exploreDialog.showModal();
     uiMotion.explore();
   }
   exploreTrigger.setAttribute('aria-expanded','true');
-  exploreScroll.scrollTop=saved.scroll;
+  savedList.restore(saved);
 }
 // Both search results and nearby links open the same camera and map route.
 // Only the dialog should replace the remembered search selection.
