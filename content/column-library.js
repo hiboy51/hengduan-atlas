@@ -1,4 +1,15 @@
 const columnSources = {
+  daguFieldwork: ["澎湃新闻胥辉、朱轩、吴琪 · 列干多从观景台望见的冰面","https://www.thepaper.cn/newsDetail_forward_34320772"],
+  daguFabric: ["谢宜达等 · 达古 17 号冰川的土工布试验，图 1、图 5","https://www.mdpi.com/2072-4292/15/7/1755"],
+  daguUncover: ["封面新闻刘彦君等 · 庄立超和当地人怎样铺膜、收膜","https://cbgc.scol.com.cn/news/6801636"],
+  daguShore: ["澎湃新闻胥辉 · 在泪湖边试造雪机","https://www.thepaper.cn/newsDetail_forward_28640885"],
+  daguSnow: ["中国探险协会《牛人》 · 王飞腾谈冬奥会储雪和泪湖的融水","https://caa1993.org.cn/content/20/3057.shtml"],
+  daguSnowModel: ["谢宜达等 · 假如给整条 17 号冰川造雪，表 1、图 6","https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/"],
+  diexiWalk: ["霍小鹏 · 从叠溪镇到碉楼旁的观景台，图 9 至 11","https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"],
+  diexiLakes: ["Ma 等 · 1933 年地震后的两座湖，图 1 和第 2 节","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full"],
+  diexiTerraces: ["Li 等 · 团结村的七级阶地与砾石，图 2、5、9","https://esurf.copernicus.org/articles/12/953/2024/"],
+  diexiCore: ["夏亭亭等 · 岩芯里的植物根系和年代推算，表 1、图 4","https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf"],
+  diexiLayers: ["Li 等 · 钻孔与弯曲的纹层，第 4468 页、第 4472 页图 4","https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf"],
   xianghuaStreet: ["川观新闻李慧、王鑫、王攀 · 向花村街边的藏房上装饰着什么","https://cbgc.scol.com.cn/news/5574473"],
   jiesiDress: ["小金县文化体育和旅游局 · 结斯乡的别斯满服饰","https://www.zhiyouaba.cn/aba/article/595"],
   xiaojinStitches: ["小金县文旅局 · 衣裳上的绣边，挑花时怎样数布上的线","https://www.zhiyouaba.cn/aba/article/11"],
@@ -914,7 +925,7 @@ const columnLibrary = {
       1: ["cuopu-sisters","place"]
     },
     sources: [columnSources.cuopuMud, columnSources.cuopuPair, columnSources.cuopu],
-    related: ["mountain-flood-chain","river-capture-evidence"]
+    related: ["diexi-terraces","mountain-flood-chain"]
   }, {
     id: "lugu-shores",
     title: "泸沽湖的岸线，到了草海怎么画？",
@@ -1052,6 +1063,40 @@ const columnLibrary = {
     fieldReferences: {
       2: ["heqing-dongcaohai","place"]
     }
+  }, {
+    id: "diexi-terraces",
+    title: "叠溪，村里的田地下面怎么会有湖泥？",
+    summary: "从叠溪镇隔水往西看，团结村的房屋散在田地间。要找一座两万多年前的湖，地质学家把钻机架在了村边的平地上。",
+    place: "diexi",
+    entry: ["diexi","diexi-town","diexi-lookout","tuanjie-diexi","diexi-upper"],
+    sections: [
+      ["隔着小海子看田地", [
+        "从叠溪镇往北走，经过一座碉楼，步道尽头能望见小海子。往左看，水湾一直伸到山脚下。隔水那一片比湖面高的平地上，有房子，也有田。",
+        "小海子和上游的大海子都形成于 1933 年。那年叠溪地震，山体崩塌，堵住了岷江。可在对岸团结村的台地里，研究人员找到了一层又一层古老的湖泥。"
+      ]],
+      ["泥上面压着河里的石头", [
+        "沿团结村一带的河谷，从低到高，地质学家辨出七级台阶。河流曾从这些平地上流过。河床越切越深，原先的谷底留在高处，成了河流阶地。",
+        "把其中一级从侧面剖开看，下面是细泥，上面却压着一层河流搬来的砾石。在最低的一级，常见的砾石从两厘米到三十厘米不等。怎么会有这么大的石头落在湖泥上？",
+        "研究者给出了一种解释。岷江被堵住，河谷里蓄起湖水，细泥慢慢沉下来。后来拦河的坝被冲开，水位下降。原来淹在水下的地方又有河流经过，把砾石铺在了旧湖底上。"
+      ]],
+      ["钻到 57 米多深，遇见了植物的根", [
+        "研究人员在团结村最低的一级阶地上钻了一个孔，取出的岩芯编号叫 DX-2。从上往下，灰色黏土里夹着薄薄的灰黄色粉砂。到 57.5 米深的地方，记录表上多了一项，植物根系。",
+        "在 127.8 米、142.7 米深处也有根系。这些深度标的是根系埋在哪一层。钻孔穿过的沉积层一共厚 166.4 米，深处还有河流留下的砂和砾石。",
+        "这些泥沙有多老？给这根岩芯直接测年，一次尝试没能得出可靠结果。夏亭亭等人参照附近的地层和测年资料，推算岩芯顶部的沉积物已有约 2.2 万年，最底下约 3.8 万年。"
+      ]],
+      ["一厘米的标尺旁，泥纹弯了", [
+        "翻到 Li 等人的论文第 4472 页，图 4 右边一列画出了泥沙的纹路。先找一厘米长的比例尺，再看最上面的图 4a。几条深浅相间的细纹一起往下弯，弯下去的地方还裂了一条小缝。图 4f 里，浅色的砂往细泥里钻，尖端像一簇火苗。",
+        "泥沙还软的时候就受了扰动。研究人员在这根岩芯里分出至少十三种变形，认为强震很可能参与其中。短时间堆上大量泥沙，也能挤弯下面的软泥。单凭这几道弯纹，还数不出古湖经历过几次地震。"
+      ]]
+    ],
+    fieldPhotos: {
+      2: {satellite:"diexi"}
+    },
+    fieldReferences: {
+      1: ["diexi-lookout","observation"]
+    },
+    sources: [columnSources.diexiWalk, columnSources.diexiLakes, columnSources.diexiTerraces, columnSources.diexiCore, columnSources.diexiLayers],
+    related: ["cuopu-sisters","mountain-flood-chain"]
   }]},
   ice: {title: "冰川脚下", articles: [{
     id: "hailuogou-monitoring",
@@ -1155,6 +1200,40 @@ const columnLibrary = {
     },
     sources: [columnSources.miduiJourney, columnSources.miduiName, columnSources.miduiSounding],
     related: ["ranwu-silt"]
+  }, {
+    id: "dagu-ice-step",
+    title: "达古冰川上，白布底下怎么多了一级台阶？",
+    summary: "达古 17 号冰川上，白布底下的冰也在化。等到秋天，布边却多了一道坎。后来换了薄膜，山上的人还得赶在下雪前把膜收走。",
+    place: "dagu",
+    entry: ["dagu","dagu-tear-lake"],
+    sections: [
+      ["冰面降了，杆子露得更长了", [
+        "2026 年 10 月，达古湖保护站站长列干多站在四川黑水的达古冰川观景台上。隔着泪湖，对面山腰有一块冰高出四周。那是 17 号冰川上连续几年盖过「被子」的地方。",
+        "最早给达古冰川盖「被子」的王飞腾，曾为北京冬奥会的赛场研究怎样储雪。有的场地要提前一两个月造雪。他在雪堆上下都加了隔热材料，又想到，雪能这样存，换成山上的冰会怎么样？",
+        "2020 年 8 月 5 日，王飞腾和同事们在离冰川末端约 50 米的地方，展开一卷卷两米宽的白色土工布。布边相互搭着，每隔四米拉一道绳，绳子两头系上装了石头的布袋。那天冰面很平，没覆雪。",
+        "观测员每隔半个月来量一次插在冰里的杆子。冰面往下降，杆子露出来的一截就变长。十根杆子里，最后能用来比较的有五根，布下只有一根。",
+        "白布能把更多阳光反射回去。布下的冰也在化，旁边的裸冰化得更快。到 10 月 17 日，布下的冰面已经比周围平均高出 46 厘米。靠布边的冰又比中间化得多，留下的这级台阶，上窄下宽。",
+        "从侧面看，这级台阶近似一个梯形。按这个形状估算，两个多月里，布下少化了约 178 立方米的冰。这次铺了 500 平方米，只盖住了当时这条冰川的百分之一左右。"
+      ]],
+      ["赶在下雪前，把膜卷起来", [
+        "2022 年 8 月，南京大学的研究人员也来到 17 号冰川。这一回铺的是辐射制冷薄膜，可冰雪从 6 月就开始化了。第二年，他们赶在 6 月底上山，雪已经又湿又软，一脚踩下去，能陷到大腿。",
+        "再后来，铺膜的日子提前到了 5 月。看达古冰川管理局提供的 2025 年 5 月现场照，顺着中间那道木条望过去，一根根白绳斜着绷在膜上。",
+        "2025 年 9 月 23 日，南京大学的庄立超又上了冰川。他用对讲机招呼大家，从石头压坏的地方开始卷。到中午，大半的薄膜已经卷好，捆在了一起。",
+        "新雪要是落在膜上，就很难留在冰川上。先收起膜，让雪直接落在冰面上。等到来年，再把膜盖到雪上。"
+      ]],
+      ["泪湖边的造雪机", [
+        "山上的冰雪化了，水汇进泪湖。王飞腾想把一部分水送回山坡，先用造雪机把水变成雪，再把雪铺回冰川上。",
+        "2024 年 9 月 4 日一早，达古冰川管理局十多名工作人员到索道口帮忙。他们把四百多公斤的造雪设备拆开，装进缆车运上山。等工程师重新装好，已经是下午两点左右。",
+        "记者胥辉拍下了试机的一刻。木平台上，一团白雾飘过栏杆。那天气温和水温都偏高，工程师只试了机器，教当地人怎么操作。",
+        "要是给整条 17 号冰川铺上雪呢？谢宜达等人模拟过一种铺法，每天添 10 厘米人造雪，一年铺 60 天。把新雪一层层摞起来，足有 6 米厚。照模型里的密度，换成同样重的冰，铺在同样大的地方，厚度只有约 2.3 米。这还没扣掉会化去的部分。",
+        "把机器运上山只用了一天，年年开动它，还得算设备和供电的开销。在 2026 年 11 月刊出的访谈里，王飞腾说，用泪湖的水给冰川补雪还在计划中。"
+      ]]
+    ],
+    fieldReferences: {
+      2: ["dagu","place"]
+    },
+    sources: [columnSources.daguFieldwork, columnSources.daguFabric, columnSources.daguUncover, columnSources.daguShore, columnSources.daguSnow, columnSources.daguSnowModel],
+    related: ["hailuogou-monitoring"]
   }]},
   life: {title: "山野生灵", articles: [{
     id: "seasonal-wetlands",

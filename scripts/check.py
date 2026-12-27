@@ -147,6 +147,8 @@ def check_data():
         assert urlsplit(entry["source"]).scheme == "https", f"Missing source URL: {name}"
         if "backgroundLabel" in entry:
             assert entry["backgroundLabel"].strip() and urlsplit(entry["backgroundSource"]).scheme == "https", name
+        if "travelLabel" in entry:
+            assert entry["travelLabel"].strip() and entry.get("travelRole"), name
         if "travelRole" in entry:
             assert entry["type"] == "town" and entry["travelRole"] and urlsplit(entry["travelSource"]).scheme == "https", name
         if name in index:

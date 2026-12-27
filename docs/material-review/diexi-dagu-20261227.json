@@ -1,0 +1,656 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "places": "叠溪团结村及湖岸另见 diexi-songping-20261227.json。",
+  "sources": {
+    "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1": {
+      "published": "2026-07-25",
+      "evidence": "霍小鹏，科学网《叠溪-松坪沟周末行记》题下 2026-7-25 16:39。第四节图 9 前与图 10 后实地记镇在岷江台地，步道过碉楼到观景台，面前是下海子。第五节图 19、20 前及图 30 图注把白石海定位在水磨沟入口旁。图 21 至 25 间记录从长海下行经过墨海。"
+    },
+    "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full": {
+      "published": "2024-05-13",
+      "evidence": "Ma、Chen、Xu，Frontiers in Earth Science 12:1414763，刊头 13 May 2024。第 2 节 Regional settings 图 1 后写岷江上游松潘、下游茂县。In addition 开头一段说明 1933 年地震形成的两座湖，上海子又名大海子，下海子又名小海子。"
+    },
+    "https://esurf.copernicus.org/articles/12/953/2024/": {
+      "published": "2024-09-02",
+      "evidence": "Li 等，Earth Surface Dynamics 12，953 页起，题下正式刊期。摘要、图 1c、3.1 节和团结村阶地一节。2018 年 10 至 11 月野外调查，团结村辨出 7 级阶地，湖泥之上有河流砾石，部分再覆黄土和古土壤。多次堵河及溃决为作者解释。照片年代不足，不作实拍入库。"
+    },
+    "https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf": {
+      "published": "2025-12-23",
+      "evidence": "Li 等《Journal of Mountain Science》2025 年第 22 卷第 12 期，原刊页 citation_online_date 和 Springer 原文 https://link.springer.com/article/10.1007/s11629-025-9874-y 的 Version of record 均为 2025-12-23。印刷页 4466 图 1c、d 分别标出团结、较场、DX-2 与另孔 ZK-2，页 4468 §3、§4.1 记团结最低一级阶地、岩芯长 166.4 米、回收率约 98% 及三段岩性，页 4469–4470 图 2、3 为柱状图与砾石层。"
+    },
+    "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf": {
+      "published": "2026-03-25",
+      "evidence": "夏亭亭等《岷江上游古堰塞湖沉积常量元素指示的物源及古环境变化》，《矿物岩石》46(1) 173–188。期刊官网当期目次第 1 页左栏标 2026 年 3 月 25 日，右栏起页 173（https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf）。页 174 §1.2.1 记团结村一级阶地、DX-2 坐标与沉积物总厚度 166.4 米。页 175 图 2 分钻孔与新磨村剖面，页 176 表 1 及正文列岩性、112 件样品。"
+    }
+  },
+  "checks": {
+    "reviewed": "2026-12-27",
+    "window": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "start": "沿用 ../review.json 的村址、入口、河口与图幅缺口。只核论文、游记文字及技术定位，不补照片、路线通行或高程。",
+    "queries": {
+      "issue": [
+        "矿物岩石 2026年 第1期 2026年3月 成都理工大学 出版日期",
+        "10.19719/j.cnki.1001-6872.2026.01.13 在线出版 日期 出版时间 夏亭亭",
+        "site:kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/ 第46卷 3月",
+        "site:kwys.cdut.edu.cn 2026年3月25日 目次 矿物岩石 夏亭亭"
+      ],
+      "core": [
+        "Diexi DX-2 166.4 sediment core landslide paleoenvironment Fan Xia Tuanjie drill China sediment",
+        "叠溪 DX-2 166.4 团结村 湖相 沉积 钻孔 岩芯 2024 2025 冰消期",
+        "s11629-025-9874-y pdf Diexi full text core Czech China open download li repository"
+      ],
+      "settlement": [
+        "白蜡寨 叠溪镇 两河口村 组 白腊寨 村民 2026 2025",
+        "白腊寨 茂县 site:gov.cn after:2021-12-26 松坪沟 景区 两河口村 松坪沟村",
+        "松坪沟 白蜡组 叠溪镇 两河口村 白腊组 叠溪海子 白腊寨 松坪沟 民宿 2025",
+        "Bailazhai Diexi J MA 2022 Jiaochang geology section Ma 2022 Minjiang ancient lake deposits 2023 2024 village map"
+      ],
+      "route": [
+        "松坪沟 上白腊海 下白腊海 白石海 沿途 顺序 上行 白腊寨 after:2022-01-01",
+        "松坪沟 上白蜡海 下白蜡海 白石海 2026 2025 2024 游记 after:2021-12-27",
+        "经过下白蜡海 白蜡寨 上白蜡海 松坪沟 蓝冰白玉翡翠湖 旅途收藏 2022",
+        "白石海 水磨沟 松坪沟 水磨沟口 叠溪 白石 海子 after:2021-12-26",
+        "地震堰塞湖——灾害见证者 李忠东 2022 04 28 自然资源科普与文化 原刊 出版日期"
+      ]
+    },
+    "checked": [
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf",
+        "published": "2026-03-25",
+        "evidence": "《矿物岩石》官网当期目次第 1 页左栏印第 46 卷第 1 期、总 183 期、2026 年 3 月 25 日。右栏“沉积岩与能源地质学”第二篇列夏亭亭、范宣梅、何伟、丁之勇，起页 173。页底期刊参数 2026—03，英文目录第 2 页 Mar, 2026。",
+        "decision": "直接核中文目次，日期为正刊标示日。未用网络首发地址编码、改回日、文件创建日或网站时间。tmp/pdfs/issue.pdf，SHA-256 9691c88bfd448dd16fee2422dcbcca46f43f7458fb383f39a936e834712cae19。"
+      },
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+        "published": "2026-03-25",
+        "evidence": "夏亭亭等《岷江上游古堰塞湖沉积常量元素指示的物源及古环境变化》，《矿物岩石》46(1) 173–188。期刊官网当期目次第 1 页左栏标 2026 年 3 月 25 日，右栏起页 173（https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf）。页 174 §1.2.1 记团结村一级阶地、DX-2 坐标与沉积物总厚度 166.4 米。页 175 图 2 分钻孔与新磨村剖面，页 176 表 1 及正文列岩性、112 件样品。",
+        "decision": "按中文原文保留经纬度的秒位。图 2 星号为钻孔、矩形为新磨村剖面，数字为深度。正文为五个地层单元，不能和英文论文三段逐一对应。"
+      },
+      {
+        "query": "core",
+        "url": "https://link.springer.com/article/10.1007/s11629-025-9874-y",
+        "published": "2025-12-23",
+        "evidence": "Li、Jansen、Carling、Çiner、Fan，Journal of Mountain Science 22(12) 4464–4489。Springer 题下 Published 与文末 Version of record 均为 23 December 2025，摘要明确 DX-2 长约 166 米。",
+        "decision": "正文证据用 JMS 原刊 PDF，出版日核此页及 JMS 文章页 citation_online_date。"
+      },
+      {
+        "query": "core",
+        "url": "https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf",
+        "published": "2025-12-23",
+        "evidence": "Li 等《Journal of Mountain Science》2025 年第 22 卷第 12 期，原刊页 citation_online_date 和 Springer 原文 https://link.springer.com/article/10.1007/s11629-025-9874-y 的 Version of record 均为 2025-12-23。印刷页 4466 图 1c、d 分别标出团结、较场、DX-2 与另孔 ZK-2，页 4468 §3、§4.1 记团结最低一级阶地、岩芯长 166.4 米、回收率约 98% 及三段岩性，页 4469–4470 图 2、3 为柱状图与砾石层。",
+        "decision": "原站 PDF 带前置封页，印刷页 4466、4468、4469、4470、4472 分别在文件第 4、6、7、8、10 页。图 4a 可见弯曲纹层和细裂隙，图 4f 标示火焰构造。仅用论文文字与图注作研究核对，不复制照片。tmp/pdfs/jms.pdf SHA-256 546b687cee6bf273eb9b0f2e8ce67402efc280d1061023ddd2eb9a8be2b037c4。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+        "published": "2024-05-13",
+        "evidence": "Ma、Chen、Xu，Frontiers in Earth Science 12:1414763，原刊首页 PUBLISHED 13 May 2024。页 4 图 1B 将 Bailazhai、Tuanjie Village、Jiaochang Village 分开标注。第 2 节图 1 后记松潘在上游、茂县在下游，上海子又名大海子，下海子又名小海子。页 7 图 3A 另标 Bailazhai。",
+        "decision": "仅核地名和相对方位。Bailazhai 两图坐标刻度下的点位不重合，不重建村界或选精确点。图 1C 底图为 2016 年，弃用。tmp/pdfs/ma.pdf SHA-256 7fb235cbe8059bfa66e8e12f4d2db625a8a8c9380ed9dbf6247f36c1aad2c7d0。"
+      },
+      {
+        "query": "route",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+        "published": "2024-01-18",
+        "evidence": "茂县人民政府题下 2024-01-18，松坪沟段说明该沟经两河口村注入叠溪海子，白石海子、白腊寨海子在松坪沟干流，长海、墨海在支流水磨沟。",
+        "decision": "沿用上批现行县网资料。水文归属优先按该资料，入口旁的白石海位于主沟。"
+      },
+      {
+        "query": "route",
+        "url": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+        "published": "2025-11-27",
+        "evidence": "中国旅游报社陈晨《初冬松坪沟 风光美如画》题下 2025-11-27 17:31:44。“据介绍”段列上白腊海、下白腊海、白石海、墨海、长海。",
+        "decision": "上、下白腊海采用腊字，OSM 对应几何名分别作上、下白蜡海。报道是并列列举，不作路线先后。"
+      },
+      {
+        "query": "route",
+        "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "published": "2026-07-25",
+        "evidence": "科学网霍小鹏《叠溪-松坪沟周末行记》题下 2026-7-25 16:39。第五节图 19 至 21 间记从镇上到水磨沟入口，乘观光车上至长海。图 21 至 25 间记从长海下行沿步道经过墨海，图 30 图注称白石海在入口旁。",
+        "decision": "取实际游览顺序。原文未记自驾进支谷，不据此承诺当日线路、开门时间或停车点。"
+      },
+      {
+        "query": "route",
+        "url": "https://gs.ctrip.com/html5/you/travels/3164/4114244.html",
+        "published": "2025-01-02",
+        "evidence": "携程 xinyi2009123《梦幻九寨--九寨沟九日游》文尾 2025-01-02 发布，署 2023 年 10 月。D8 乘车至长海，后从墨海回到门口白石海，另记白石海又称公棚海。",
+        "decision": "与原名公棚海子的 OSM 关系和县政府干流归属交叉核实。"
+      },
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2025/1/9446da75-1a79-4db3-b894-369a1812d935.pdf",
+        "published": "2025-03-25",
+        "evidence": "第 45 卷第 1 期。",
+        "decision": "另有第 46 卷第 1 期的官方原目次，不用前一年的刊期推断。"
+      },
+      {
+        "query": "core",
+        "url": "https://link.springer.com/content/pdf/10.1007/s11629-025-9874-y.pdf",
+        "published": "2025-12-23",
+        "evidence": "出版商文章页的开放下载链接。",
+        "decision": "此地址请求 503，已改核期刊自有站点公示的同一 DOI 全文。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://you.ctrip.com/travels/MaoCounty3164/4039861.html",
+        "published": "2024-04-25",
+        "evidence": "携程沿沿《观松坪沟景色、古羌城开城仪式》，题前与文末标 2024-04-25 发布，正文记 2021 年 10 月 28 日旅行。“从蚕陵镇”段作白蜡村，称公路两侧有民宿。",
+        "decision": "行程早于窗口，且未写上下两湖夹着哪个寨。不能把白蜡村、白蜡寨、行政村假定为同处。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.yeeyi.com/news/details/1180507/",
+        "published": null,
+        "evidence": "《蓝冰白玉翡翠湖—百年前地震遗址，如今美成仙境》称经下白蜡海、白蜡寨、上白蜡海到白石海。页面署来源“旅途收藏”，检索显示 2022-01-18，站内 pubdate 换北京时间为 2022-01-19。",
+        "decision": "没有原发链接。转载、时区和临期问题均未消除，不用此文印证白蜡寨。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.meipian.cn/562nosfm",
+        "published": null,
+        "evidence": "美篇老头乐《叠溪.松坪沟旅游景区》写上白腊海在白腊寨上方。页面标更新于 2025-09-01，数据字段 create_time 为 2024-08-19。",
+        "decision": "未核原始刊载时间及有据的正文修订。景区分段与县网水文归属不完全相同，不采。"
+      },
+      {
+        "query": "route",
+        "url": "https://www.dlhope.com/news-detail/1631.html",
+        "published": null,
+        "evidence": "检索摘要为 2025 年 6 月 20 至 22 日活动。",
+        "decision": "原文请求 403，活动日期不当作发表日期。"
+      },
+      {
+        "query": "route",
+        "url": "https://bbs.zol.com.cn/dcbbs/d34048_14498.html",
+        "published": null,
+        "evidence": "检索摘要称上白腊海在白石海下方，同段把两湖名称均写成下白腊海。",
+        "decision": "原页未实开，重复笔误，不能确证。"
+      },
+      {
+        "query": "route",
+        "url": "https://kpwhbjb.cgl.org.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=557",
+        "published": "2022",
+        "evidence": "李忠东《地震堰塞湖——灾害见证者》，自然资源科普与文化 2022(4) 页 28–33。PDF 第 2 页分岷江大、小海子与上、下白腊寨海子，第 3 页另记上下白腊海。",
+        "decision": "原文可交叉核湖名，未写出白蜡寨聚落点位或上下顺序，近年的县网与中国旅游报资料已足够。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100086/201302/5f6fb70dd8ff4f8d80d91dbbda618b17.shtml",
+        "published": "2013",
+        "evidence": "县网旧总体规划。",
+        "decision": "超期。"
+      }
+    ],
+    "selected": [
+      "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf",
+      "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+      "https://link.springer.com/article/10.1007/s11629-025-9874-y",
+      "https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf",
+      "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+      "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+      "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+      "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+      "https://gs.ctrip.com/html5/you/travels/3164/4114244.html"
+    ],
+    "conflicts": [
+      "钻探年：夏等 2026 页174 写 2018 年、钻孔 ZK1(2018)。Li 等 2025 页4468 写 2019 年 1 月。没有跨年钻探直接证据，勿补因果，不写确定年份。",
+      "位置：夏等给北纬 32°2′42″、东经 103°40′5″，通常换算 [103.66805556,32.045]，未明示坐标基准。Li 等只列到整分，不能用其整分值替代。两文均示意团结一级阶地，DX-2 不等于聚落地名点。",
+      "深度：两文正文同记全长 166.4 米。Li 等图 2 深度轴最下方 166.37，回收约 98%，有间断。下部 124.6–166.4 米主要是河流沉积，夹短时浅湖沉积，中上部解释为湖相。不能说 166.4 米全部是连续湖泥，也不能用该长度代替湖水深度。",
+      "年代：Li 等图 1d 中 35.13 cal ka BP 标在 ZK-2，DX-2 第 3 节记该次测年未成功。夏等利用区域对比及筛选的年代数据，不能把模型推算当作直接测得的钻孔底龄。",
+      "图像：夏等图 2 上排左侧定位，右侧四条及下排十一条是不同深度的约半米区间，合计 15 条，非无间断长剖面。Li 等图 3a 深部砾石、3b 中段砾石，图 4a 弯曲纹层与小裂隙、4f 火焰构造及右边对应描线，比例尺 1 厘米。不把变形直接归因于某次特定地震。",
+      "村寨：Bailazhai 可作为沿沟地名。李等图 1c 落在 Lianghekou 上游，Ma 等图 1B 约 32°06′，图 3A 近 32°05′，均非村址界桩。仍缺近年中文原始资料支持精确寨址和行政身份，勿把白蜡寨点与湖面互换。"
+    ]
+  },
+  "photo": [
+    {
+      "id": "diexi",
+      "role": "专栏封面",
+      "query": [
+        "\"叠溪大海子\" 摄 2025 2024 2026 自驾 叠溪上海子 川西",
+        "\"叠溪\" \"大海子\" 小海子 海子 汽车 松坪沟 叠溪海子 岷江 观景台 大小海子 实拍",
+        "site:meipian.cn 叠溪 大海子 叠溪海子 自驾 岷江 2024 2025 2026",
+        "\"叠溪\" \"岷江\" \"团结村\" 阶地 图 摄于 2023 2024 2025 岷江河谷 野外 实习",
+        "\"团结村\" \"叠溪镇\" 2025 2024 2026 摄 实景 松坪沟 村落 地震",
+        "\"团结村\" \"叠溪\" 2024 2025 叠溪古湖 湖相沉积 剖面 实习 野外 阶地",
+        "site:commons.wikimedia.org Diexi Lake Village Diexi town 叠溪海子 叠溪大海子 团结村 松坪沟 两河口",
+        "site:flickr.com Diexi Sichuan lake town 叠溪海子 松坪沟 大海子 两河口 羌寨 2024 2025 Creative Commons",
+        "site:commons.wikimedia.org Songpinggou Maoxian Baishi lake Tuanjie landslide reservoir lake Diexi 四川 茂县 叠溪镇"
+      ],
+      "cc": "cc.json",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+        "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+        "https://esurf.copernicus.org/articles/12/953/2024/",
+        "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf"
+      ],
+      "refs": [
+        "cc1",
+        "cc2",
+        "oldcc",
+        "terr",
+        "core"
+      ],
+      "selected": null,
+      "decision": "若不单归上湖，Diexi Lake 1 可按通称作叠溪湖区题图，无需与地点照重复。"
+    },
+    {
+      "id": "tuanjie-diexi",
+      "role": "分节·阶地",
+      "query": [
+        "\"叠溪\" \"岷江\" \"团结村\" 阶地 图 摄于 2023 2024 2025 岷江河谷 野外 实习",
+        "\"团结村\" \"叠溪镇\" 2025 2024 2026 摄 实景 松坪沟 村落 地震",
+        "\"团结村\" \"叠溪\" 2024 2025 叠溪古湖 湖相沉积 剖面 实习 野外 阶地",
+        "\"叠溪\" \"团结村\" 阶地 古堰塞 2025年 2024年 科考 野外实习 野外教学 现场 site:edu.cn",
+        "\"叠溪\" \"古堰塞湖\" \"野外\" 剖面 摄 地学 实习 岷江 2023 2024 2025 2026年 site:edu.cn",
+        "\"叠溪镇团结村\" 民宿 \"茂县\" 摄 2024年 2025年 2026年 1933年 叠溪海子 结冰"
+      ],
+      "cc": "cc.json",
+      "checked": [
+        "https://esurf.copernicus.org/articles/12/953/2024/",
+        "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1671-9727.2020.01.01.pdf#page=3",
+        "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ],
+      "refs": [
+        "terr",
+        "old",
+        "huo"
+      ],
+      "selected": null,
+      "decision": "未发现具日期且能指认团结村阶地的照片。"
+    },
+    {
+      "id": "DX-2",
+      "role": "分节·岩芯",
+      "query": [
+        "\"Diexi\" \"DX-2\" core lacustrine Diexi Paleolake 2026 photos sampling coring",
+        "\"Tuanjie\" Diexi Maoxian lake terraces 2024 photos landslide fieldwork 2023 outcrop photo 2022 terrace",
+        "\"DX-2\" \"叠溪\" 岩芯 照片 团结村 采样 2026 钻孔 湖相沉积 岩芯 实拍"
+      ],
+      "cc": "cc.json",
+      "checked": [
+        "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+        "https://esurf.copernicus.org/articles/12/953/2024/"
+      ],
+      "refs": [
+        "core",
+        "terr"
+      ],
+      "selected": null,
+      "decision": "未见近五年新拍原芯的时间记录。"
+    }
+  ],
+  "facts": [
+    "2018 年秋野外调查能核七级阶地，第 4.2.1 节分别列 T1、T4、T5、T7 常见砾石粒径 2–30 厘米。以 T1 为例，不把七级阶地硬配七次灾变。图 9 的水位回落和河流重返是研究解释。",
+    "剖面与钻孔区分。钻探年份有异，深度 57.5、127.8、142.7 米见表 1。全长 166.4 米深部包括河流沉积，不能都叫湖泥。DX-2 直接测年一次未成。两端约 2.2、3.8 万年是借附近年代资料模型推算。未按另一孔 35.13 ka 推算。",
+    "Li 等 2025 第 3 和 4 节及图 4a、4f 的厘米级变形，十三种为至少可分的类型数。未归因到某次地震。钻机准确位置、岩芯原片近年拍摄时间未获证实。回图只看团结村和水湾。图 1c、图 4 核原文，不复制原图。",
+    "地点观景的同一原帖图 10 第 2 张只在第一节引，第二节用 2026-04-18 核心幅看镇街与农田，无法从这幅图点数七级台阶。封面无合格实拍。文末接措普湖短泥芯和梅龙沟古湖，两处团结村不可混用。"
+  ],
+  "dagu": {
+    "reviewed": "2026-12-27",
+    "window": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "article": "dagu-ice-step",
+    "previous": [
+      "docs/material-review/README.md#达古冰川泪湖",
+      "docs/material-review/photos.json external/dagu/1、external/dagu-tear-lake/1",
+      "docs/material-review/public-recheck-20261227.json 川观 2025 年 5 月图",
+      "docs/material-review/current.json 外链与核心图层",
+      "docs/audit-west/seasons.json dagu-tear-lake"
+    ],
+    "sources": {
+      "daguFieldwork": {
+        "title": "达古冰川“盖被子”6年：局部“长高”10厘米，一场为冰川争取时间的试验",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34320772",
+        "published": "2026-10-26",
+        "evidence": "澎湃新闻原创，胥辉、朱轩、吴琪《达古冰川“盖被子”6年：局部“长高”10厘米，一场为冰川争取时间的试验》，题下 2026-10-26 07:20。开篇写 10 月 12 日达古湖保护站站长列干多在观景台望见对面山腰试验区隆起，管护者一节写湖对面运料。末节庄立超说明其团队只在达古 17 号冰川试验。只取现场及对象，不用报道回顾的首年量值。"
+      },
+      "daguFabric": {
+        "title": "Applying Artificial Cover to Reduce Melting in Dagu Glacier in the Eastern Qinghai-Tibetan Plateau",
+        "url": "https://www.mdpi.com/2072-4292/15/7/1755",
+        "published": "2023-03-24",
+        "evidence": "Yida Xie、Feiteng Wang 等《Applying Artificial Cover to Reduce Melting in Dagu Glacier in the Eastern Qinghai-Tibetan Plateau》，Remote Sensing 15(7), 1755。原刊 Publication History 明列 Published: 24 March 2023，DOI 10.3390/rs15071755。第 2、3 节为 17 号冰川及铺设，第 4.1 节和图 1c 为测杆。第 5 节及图 5 记录 2020 年 8 月 5 日至 10 月 17 日覆盖 500 平方米，期末相对周围冰面平均高 0.46 米，按梯形截面估算少消融 178 立方米。第 6.2、7 节说明反射作用和面积占比。"
+      },
+      "daguUncover": {
+        "title": "达古冰川“揭被”记丨封面深镜",
+        "url": "https://cbgc.scol.com.cn/news/6801636",
+        "published": "2025-09-30",
+        "evidence": "封面新闻刘彦君、闫雯雯、王祥龙、何宏杰《达古冰川“揭被”记丨封面深镜》，川观新闻原稿页题下和 articleTime 均为 2025-09-30 21:36。开篇和前两节写 2022 年 8 月起南京大学在 17 号冰川铺辐射制冷薄膜，次年 6 月底湿雪陷到大腿，后来提前至 5 月上山。2025 年 9 月 23 日庄立超用对讲机安排先卷受损处，中午大半卷好，并说明撤膜迎雪、来年再铺。管理局供图单独标明今年 5 月。后见 10 月 14 日《华西都市报》版，未用见报日续期。"
+      },
+      "daguShore": {
+        "title": "气候变暖下的达古冰川保护实验：“盖被子”之后，再试人工造雪",
+        "url": "https://www.thepaper.cn/newsDetail_forward_28640885",
+        "published": "2024-09-05",
+        "evidence": "澎湃新闻胥辉《气候变暖下的达古冰川保护实验：“盖被子”之后，再试人工造雪》，题下原创新闻 2024-09-05 14:59。首段明确 9 月 4 日在泪湖边试机。第 2 图后写十多名工作人员在索道口协助拆运四百多公斤设备，下午两点左右重新装好。第 4 图为试机，末段王飞腾谈将部分融水制成雪的设想。工程技术人员说明当日气温、水温偏高，仅测试与培训。"
+      },
+      "daguSnow": {
+        "title": "牛人 | 王飞腾：给冰川“盖被子”的人",
+        "url": "https://caa1993.org.cn/content/20/3057.shtml",
+        "published": "2026-11-24",
+        "evidence": "中国探险协会《牛人 | 王飞腾：给冰川“盖被子”的人》，栏目文章题下 2026-11-24，页面署管理员。第一节明确王飞腾团队 2020 年在达古 17 号冰川选约 500 平方米。第 02 节王飞腾回忆北京冬奥会筹备期有的赛场要储雪一两个月，拟在雪堆上下铺隔热材料，由此联想到冰川。下文指名泪湖，汇集冰川融水，将水制雪再铺回冰面仍是待验证的计划，涉及设备投入和供电。"
+      },
+      "daguSnowModel": {
+        "title": "Assessing the impact of artificial snowmaking on Dagu Glacier variation: a case study from a tourism glacier",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/",
+        "published": "2025-02-20",
+        "evidence": "谢宜达等《Assessing the impact of artificial snowmaking on Dagu Glacier variation: a case study from a tourism glacier》，Scientific Reports 15, 6134，DOI 10.1038/s41598-025-89722-6。论文末 Published online: 20 February 2025。方法 Snowmaking program 假定全覆盖，表 1 为造雪参数，图 5、6 前后列低供雪量每日 0.1 米、每年 60 天的模拟及人造雪与冰的密度 350、917 千克每立方米。累计铺 6 米雪，同面积等质量折冰约 2.3 米，未扣消融。"
+      }
+    },
+    "columnPhotoLinks": {
+      "dagu-ice-step": {
+        "3": {
+          "role": "illustration",
+          "title": "泪湖边试机，造雪机的长管斜伸到栏杆上方（正文第 4 图）",
+          "source": "胥辉 · 澎湃新闻",
+          "url": "https://www.thepaper.cn/newsDetail_forward_28640885#:~:text=技术人员对造雪机进行测试",
+          "takenOn": "2024-09-04",
+          "dateEvidence": "《气候变暖下的达古冰川保护实验：“盖被子”之后，再试人工造雪》首段明确 9 月 4 日泪湖边试机。第一图说明全组摄影胥辉。从泪湖图起数，第 4 图“技术人员对造雪机进行测试。”。中科院英文网页 https://english.cas.cn/newsroom/cas_media/202505/t20250528_1044617.shtml 造雪机组照上图，人员、帽子、蓝色底座和木栏杆均与第 4 图一致，图下注明 Sept. 4, 2024，Xu Hui/The Paper。"
+        }
+      }
+    },
+    "scope": "达古 17 号冰川与泪湖，两个地点的不同年份影像只判位置。第二节引管理局当年 5 月的铺膜照片。第三节仅为湖边设备试机，未作泪湖全景。",
+    "textReview": [
+      {
+        "section": 1,
+        "query": "达古冰川 17号 土工布 消融 46厘米 谢宜达 王飞腾 2026 原始试验 / \"DG17\" \"178\" geotextile Dagu 0.46 m",
+        "checked": [
+          "https://www.mdpi.com/2072-4292/15/7/1755",
+          "https://www.thepaper.cn/newsDetail_forward_34320772",
+          "https://caa1993.org.cn/content/20/3057.shtml",
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://epaper.scdaily.cn/shtml/scrb/20241224/1021881.html",
+          "https://www.nju.edu.cn/info/3191/238001.htm",
+          "https://www.thepaper.cn/newsDetail_forward_28640885"
+        ],
+        "note": "原论文摘要、第 2 节、图 1b 明确 DG17。2020 年 8 月 5 日至 10 月 17 日，500 平方米相对当年 0.05 平方公里约 1%。第 3 节 50 米 × 2 米是单卷尺寸，离末端 50 米是位置，绳距四米、布袋装石。第 4.1 节标杆 10 根里只有 5 根可用，布下 1 根、其余 4 根在布外，15 天采集维护一次。第 5 节有同期裸冰和平整起点，布下和布外都消融，期末相对平均高 0.46 米。图 5 保留冰的侧面斜出，按梯形截面估计 178 立方米，未用 500 × 0.46 计算。第 7 节称初步试验，仅作当期局地结果。"
+      },
+      {
+        "section": 1,
+        "unitAudit": "0.46 米是两面相对高差。0.41 米为相应水当量，覆盖与裸冰消融的水当量分别为 0.80 与 1.21 米。第 6.1 节所给 ±0.06 米水当量是野外测量平均不确定度，不直接挂给高差或体积。图 5 的 178/670 是体积占比约 27%。澎湃 2024年9月稿回顾的 34% 与 0.41/1.21 数值近似，未据此认定两种口径相同。2024 年 C 视觉 50 平方米、澎湃 2026 年稿回顾的 1 米或 70% 不替代论文原始面积与期末平均高差。未写质量吨数或全山总量。"
+      },
+      {
+        "section": 1,
+        "periodAudit": "2020-10-17 至 2021-10-14 两次地面激光扫描，覆盖区与未覆盖区平均高程降幅约 2.3 米、2.7 米。是另一时间段，与第 3 节模型的 2.3 米等质量折算也无关。无人机 8 至 10 月对比的年份在第 4.3.1 节与图 4、7 不一。图 10 把反照率 0.71 标在 2020 年 8 月，正文 6.2 节作 10 月，图中 10 月为 0.52。只写白布比裸露的暗冰反射更多阳光，不报数值和衰减原因。2026 年列干多见到的是连年覆盖后的局部隆起，未将 2020 年高差套用到该日。"
+      },
+      {
+        "section": 2,
+        "query": "达古 17 号 庄立超 揭被 9月23日 原发 5月 2025 / 达古冰川持续开展冰川保护试验 6月30日 / Dagu Glacier radiative cooling film Nanjing University 2026",
+        "checked": [
+          "https://cbgc.scol.com.cn/news/6801636",
+          "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html",
+          "https://www.nju.edu.cn/info/1056/334881.htm",
+          "https://www.nju.edu.cn/info/3191/238001.htm",
+          "https://www.nbd.com.cn/articles/2025-09-25/4075644.html",
+          "https://www.thepaper.cn/newsDetail_forward_34320772"
+        ],
+        "note": "川观承载封面新闻记者 9 月 30 日原文，10 月 14 日纸媒版晚于此。2022 年 8 月新材料、翌年 6 月底陷雪、后来 5 月铺膜、2025 年 9 月 23 日收膜为南京大学试验。取人、日期、动作和迎雪目的。腕表海拔在两版为 4840/4860 米，不采用。近 3 米高程差、局部超过 10 厘米的初步增长、约 5 米冰壁分别涉及不同参照物和年份，不入文。"
+      },
+      {
+        "section": 3,
+        "query": "泪湖 造雪机 试机 王飞腾 2024 2025 2026 11月 12月 水电成本 / Dagu glacier snowmaking 60 days Xie 0.1 m 2025 2026",
+        "checked": [
+          "https://www.thepaper.cn/newsDetail_forward_28640885",
+          "https://caa1993.org.cn/content/20/3057.shtml",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/",
+          "https://www.thepaper.cn/newsDetail_forward_30454093",
+          "https://www.nature.com/articles/s41598-025-89722-6",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/",
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11842560/fullTextXML",
+          "https://cbgc.scol.com.cn/news/8124062",
+          "https://chxy.shzu.edu.cn/2026/1110/c14415a238087/page.htm"
+        ],
+        "note": "2024 年 9 月 4 日先在泪湖边试机与培训，未写成用湖水造雪成功。当日 30.6 摄氏度是黑水县高温记录，未当作湖边气温。2026 年 11 月 24 日中探协人物文第 02 节仍把利用泪湖融水铺雪列为计划。未查到同用途量产成果。"
+      },
+      {
+        "section": 3,
+        "modelAudit": "Scientific Reports 15, 6134，Snowmaking program、表 1、图 5 和图 6 前段。模拟按炮式机参数、覆盖整条 17 号冰川，低供雪量为日添 0.1 米人造雪。现场测试的是枪式机，不能把模拟量当实测出雪量。每年 60 天情景合计供雪 0.1 × 60 = 6 米。雪密度 350、冰密度 917 千克每立方米，单位面积年输入 2100 千克每平方米，等质量冰厚 2100/917 = 2.2901 米，取约 2.3 米，未扣消融。文中图 6 附近为 2.28 米，取一位小数一致。未写实测增厚、造雪已完成、覆盖年限、经济收益或冰川消失年份。"
+      }
+    ],
+    "maps": [
+      {
+        "layer": "data/imagery/detail-satellite.js",
+        "key": "core-dagu",
+        "point": [
+          102.75,
+          32.225
+        ],
+        "projected": [
+          301.0,
+          300.0
+        ],
+        "acquired": "2025-09-25",
+        "stepMeters": 10,
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48STA_20250925_0_L2A"
+      },
+      {
+        "layer": "data/imagery/western-sichuan.js",
+        "key": "core-dagu-tear-lake",
+        "point": [
+          102.755073,
+          32.220989
+        ],
+        "projected": [
+          298.88,
+          301.36
+        ],
+        "acquired": "2026-08-13",
+        "stepMeters": 10,
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48STA_20260813_0_L2A"
+      }
+    ],
+    "mapLimits": "裸图已实看。17 号冰川点是论文第 2 节的标示坐标。图 1b 粉色冰体在湖西北，1c 的测杆和 2020 年布边界没有单独图钉。10 米卫星图不能认出单根绳、木条、试机平台或者冰台高差。核心影像相隔近一年，不按色差判定退缩。湖水来自冰川融水，未限定由 17 号单独补给。",
+    "access": {
+      "mdpi": "web 已读原刊 HTML，匿名本机网页遇 403。原刊图 1、2、5、10 由 mdpi-res 逐一匿名实看。原刊 PDF HEAD 200，另在学术存档读到同 DOI 论文。",
+      "mdpiPdf": "https://mdpi-res.com/d_attachment/remotesensing/remotesensing-15-01755/article_deploy/remotesensing-15-01755.pdf",
+      "figures": [
+        "https://mdpi-res.com/remotesensing/remotesensing-15-01755/article_deploy/html/images/remotesensing-15-01755-g001-550.jpg",
+        "https://mdpi-res.com/remotesensing/remotesensing-15-01755/article_deploy/html/images/remotesensing-15-01755-g002-550.jpg",
+        "https://mdpi-res.com/remotesensing/remotesensing-15-01755/article_deploy/html/images/remotesensing-15-01755-g005-550.jpg",
+        "https://mdpi-res.com/remotesensing/remotesensing-15-01755/article_deploy/html/images/remotesensing-15-01755-g010-550.jpg"
+      ],
+      "snowModel": "Nature 本机 503，PMC 无登录浏览器可读原文，另核 PDF 与 Europe PMC 公开 XML 的研究对象和雪、冰密度。XML 再开超时，链接采用已实开的 PMC 正文。"
+    },
+    "anonymousPhotoProof": [
+      {
+        "scope": "article/dagu-ice-step/2",
+        "url": "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+        "takenOn": "2025-05",
+        "source": "达古冰川管理局供图，封面新闻原帖",
+        "locator": "“今年5月，盖好‘被子’后的冰川”图，第一张署名图",
+        "observed": "白色膜面有斜铺的绳子，正中木条自近处伸向远方，身后为雪山。图注点明今年 5 月和供图机构，文内点明 17 号。仅链接，未见嵌入许可。",
+        "sha256": "06b42d59db28a17ac61bc0483f52afa4871c8b5e48696c866563b07f3f588289"
+      },
+      {
+        "scope": "illustration/dagu-ice-step/3",
+        "url": "https://www.thepaper.cn/newsDetail_forward_28640885#:~:text=技术人员对造雪机进行测试",
+        "takenOn": "2024-09-04",
+        "source": "澎湃新闻记者胥辉摄",
+        "locator": "正文第 4 图，从第一幅泪湖图起数",
+        "observed": "湖边木平台上，枪式造雪机下方两轮与蓝色底座清晰，工作人员在右边，喷管朝左上，栏杆外白雾。图注定位链接另起无登录会话复开，文字高亮、实图可见。原文禁未经授权转载，仅给原帖。",
+        "sha256": "4bce5e86f761aa8e4074784b9c41e50ca8d5d4eb52ea8eb82f39d2006294c04d"
+      },
+      {
+        "scope": "dateProof",
+        "url": "https://english.cas.cn/newsroom/cas_media/202505/t20250528_1044617.shtml",
+        "locator": "An artificial snow machine... 组合图上方，Xu Hui/The Paper",
+        "takenOn": "2024-09-04",
+        "observed": "人员、蓝色底座、轮子、栏杆位置与澎湃第 4 图一致，图注有 Sept. 4, 2024。仅作拍摄日期交叉证据，不用转载日期和气温。",
+        "sha256": "f61a0123e4e708aa1376df2fe7b26292b1dacd088b9d7b5844f3f625f83724d5"
+      }
+    ],
+    "proofNote": "本批匿名 Chromium 可见区域 JPEG 的内存 SHA-256。只读网页与图注，没有复制新闻图片到项目。",
+    "photoReview": [
+      {
+        "scope": "external/dagu/place",
+        "query": "site:commons.wikimedia.org Dagu Glacier No.17 Heishui / site:flickr.com Dagu Glacier Creative Commons / 达古冰川 17号 试验场 覆膜 时间 摄影",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://commons.wikimedia.org/wiki/File:达古冰川.jpg",
+          "https://www.mdpi.com/2072-4292/15/7/1755",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3"
+        ],
+        "originalChecked": [
+          "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://www.scph.cn/media/3424450",
+          "https://www.thepaper.cn/newsDetail_forward_34320772"
+        ],
+        "selected": [
+          "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好"
+        ],
+        "note": "保留现有管理局供图外链。Commons 达古冰川.jpg 为 2021-11-12，早于窗口，Panoramio 图亦早。2023 年 CC BY 论文图 2b–d 对应早期试验，时段不合。2025 年论文图 1c 署 Yida XIE 但没有可确认的拍摄日，不得用邻图的底图日期。"
+      },
+      {
+        "scope": "external/dagu-tear-lake/place",
+        "query": "site:commons.wikimedia.org 达古冰川 泪湖 黑水县 / Dagu Glacier Tear lake creative commons / 泪湖 达古 拍摄于 栈道 2026 2025 2024 / C视觉 泪湖、冰川盖被子、达古冰川 杨建",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://commons.wikimedia.org/wiki/File:达古冰川.jpg",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3"
+        ],
+        "originalChecked": [
+          "https://www.thepaper.cn/newsDetail_forward_31377930",
+          "https://www.thepaper.cn/newsDetail_forward_28640885",
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://www.scph.cn/media/3424661",
+          "https://www.scph.cn/media/3424665",
+          "https://www.scph.cn/media/3354163",
+          "https://you.ctrip.com/travels/DaguGlacier2141975/4178246.html",
+          "https://club.autohome.com.cn/bbs/thread/1913678425c471b1/113154404-1.html"
+        ],
+        "selected": [],
+        "note": "上次留缺延续。2025 年澎湃首图拍摄日不明，2024 年澎湃试机稿首图可见湖和栈道，但图注只署名、未见日期，无法把同文试机日期推给风景照。杨建和张翔升两组图地点字段均冲突。携程是攻略，汽车之家本次未直读。造雪机插图不填湖景。"
+      },
+      {
+        "scope": "article/dagu-ice-step/cover",
+        "query": "达古冰川 17号 泪湖 全景 许可 CC BY 覆盖 冰台 / Wikimedia Commons Heishui glacier blanket lake / site:flickr.com Dagu Glacier Creative Commons",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://commons.wikimedia.org/wiki/File:达古冰川.jpg",
+          "https://www.mdpi.com/2072-4292/15/7/1755",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3"
+        ],
+        "originalChecked": [
+          "https://www.thepaper.cn/newsDetail_forward_34320772",
+          "https://www.thepaper.cn/newsDetail_forward_28640885",
+          "https://www.thepaper.cn/newsDetail_forward_31377930",
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://www.dili360.com/cng/article/p67e13db072e4945.htm"
+        ],
+        "selected": [],
+        "note": "未核到有嵌入授权、五年内且可定位的冰台或冰湖全景。两张可用原帖面向操作细节，无封面许可。"
+      },
+      {
+        "scope": "article/dagu-ice-step/1",
+        "query": "Dagu glacier geotextiles field photograph CC BY / 达古 顶部 冰面 覆毯 台阶 观测杆 2024 王飞腾 杨建",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://www.mdpi.com/2072-4292/15/7/1755",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3"
+        ],
+        "originalChecked": [
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://www.scph.cn/media/3424450",
+          "https://www.scph.cn/media/3424622",
+          "https://www.thepaper.cn/newsDetail_forward_34320772",
+          "https://www.dili360.com/cng/article/p67e13db072e4945.htm"
+        ],
+        "selected": [],
+        "note": "论文 2020、2021 年试验原图在五年范围外。王飞腾指向冰壁的 2024 年图有相册机位冲突。2026 年澎湃实地报道第 2、6 图的采访日不能证实单图拍摄日。2025 年中国国家地理王雄建图未核到拍摄日。"
+      },
+      {
+        "scope": "article/dagu-ice-step/2",
+        "query": "Dagu Glacier nanofilm CC BY Creative Commons / 2025年5月 达古17号 南大 盖好 被子 保护膜 庄立超 现场图",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3",
+          "https://www.nju.edu.cn/info/3191/238001.htm",
+          "https://www.nju.edu.cn/info/1056/334881.htm"
+        ],
+        "originalChecked": [
+          "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+          "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html",
+          "https://www.nbd.com.cn/articles/2025-09-25/4075644.html"
+        ],
+        "selected": [
+          "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好"
+        ],
+        "note": "用原有 fieldReferences 的管理局 2025 年 5 月铺膜图，图号、现场和日期详 anonymousPhotoProof。未见可嵌许可。"
+      },
+      {
+        "scope": "article/dagu-ice-step/3",
+        "query": "Dagu Glacier snowmaking snow gun CC BY Wikimedia Commons / 泪湖 造雪机 调试 胥辉 摄 2024年9月4日 / \"Sept. 4, 2024\" \"Dagu\" Xu Hui",
+        "embeddedChecked": [
+          "https://commons.wikimedia.org/wiki/Category:Dagu_Glacier",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/pdf/#page=3",
+          "https://commons.wikimedia.org/wiki/File:Dagu_Glacier_panoramio61669499_cropped.jpg"
+        ],
+        "originalChecked": [
+          "https://www.thepaper.cn/newsDetail_forward_28640885#:~:text=技术人员对造雪机进行测试",
+          "https://www.thepaper.cn/newsDetail_forward_30454093",
+          "https://english.cas.cn/newsroom/cas_media/202505/t20250528_1044617.shtml",
+          "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+          "https://www.scph.cn/media/3424562"
+        ],
+        "selected": [
+          "https://www.thepaper.cn/newsDetail_forward_28640885#:~:text=技术人员对造雪机进行测试"
+        ],
+        "note": "无合格的自由许可现场图，取澎湃试机稿正文第 4 图外链，单独登记为分节器物和操作插图。第 5 图培训为另一瞬间，未重复列。第 6 图本次原页未稳定显示。"
+      }
+    ],
+    "catalogueConflicts": [
+      {
+        "source": "https://sichuan.scol.com.cn/ggxw/202411/82842502.html",
+        "attribution": "C视觉 杨建、四川在线记者赵萤，2024-11-21",
+        "checkedIds": [
+          3424435,
+          3424467,
+          3424539,
+          3424562,
+          3424569,
+          3424579,
+          3424594,
+          3424609,
+          3424614,
+          3424622,
+          3424628,
+          3424642,
+          3424649,
+          3424656,
+          3424661,
+          3424665,
+          3424450,
+          3424634
+        ],
+        "urlPrefix": "https://www.scph.cn/media/",
+        "note": "匿名实看四川在线正文，按标题和单说明对上 C 视觉原相册，逐条查日期与地点。18 条都填泸州市。第 8 图王飞腾指向冰壁对应 3424450，日期 2024-11-02。第 12 图俯看湖与栈道对应 3424661，日期 2024-07-05。第 16 图洛格斯圣山和泪湖对应 3424665，拍摄时间未知。相册 3424594 图注 8 月、时间栏 7 月。不能把「11 月初跟队」覆盖到全组。",
+        "visibleScreensSha256": {
+          "8": "2033dc25d3cf383ad78170382921a33ddc63e76d91421eea8fffd12d7e261c25",
+          "12": "da5e2a82321a203eebec1909f45f2cbba927af2ead4d926f87bfdc1431836287",
+          "16": "e21dc5c424c748dc6637e38f56b590c876d8a65e09e4bef5874ad2b28f9159ed"
+        }
+      },
+      {
+        "source": "https://www.scph.cn/media/3354163",
+        "note": "张翔升《夏日的泪湖》2023-07-01 11:26:15。单、总说明写黑水达古，拍摄地点却为四川省成都市金牛区，和上次相同。"
+      },
+      {
+        "source": "https://www.thepaper.cn/newsDetail_forward_28640885",
+        "note": "澎湃试机稿正文首图可见俯瞰泪湖、右侧曲折栈道。图注无拍摄日，只能确定同组第 4 图的拍摄日。",
+        "visibleScreenSha256": "b97fa82fc4fc7c3d3ffc1ee71cb8367ea7b4c76e74e27a05b6ad957f28ca04cf"
+      }
+    ],
+    "existingLinks": "dagu 与 dagu-tear-lake 已有双向联系，未另增推荐、俯拍点、取水点或观景台。文末只接 hailuogou-monitoring 比较白布与厚薄碎石下的冰，未按湖泊分类再配米堆测深。",
+    "limits": "高程差为覆盖与邻近裸冰对比。秋季收膜、春末铺膜与 2020 年土工布分别处理。湖上枪式机试机不拿来校准模型。无新增海拔。",
+    "recheck": "合入前重新读取 2023 年原刊图 5 及第 4.1、5 节，核 5 根有效测杆、其中 1 根在布下，平均 0.46 米及梯形估算约 178 立方米。另读独立采访和现场稿，核 9 月 23 日撤膜、石块压痕与对讲机，9 月 4 日试机及融水仍在计划。重读 PMC 全文核低档每天 0.1 米、60 天，雪和冰密度 350、917，厚度折合 6 × 350 ÷ 917 = 2.29 米，未扣消融。"
+  }
+}

@@ -1325,7 +1325,7 @@ function renderAtlasArticle(story,place){
       if(addition.travelRole){
         const travel=document.createElement('a');
         travel.href=addition.travelSource;
-        travel.textContent=addition.travelRole;
+        travel.textContent=addition.travelLabel||addition.travelRole;
         references.append(travel);
       }
       host.append(references);
