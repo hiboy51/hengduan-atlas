@@ -1,4 +1,10 @@
 const placeConnections = {
+  "sanjiang-maduo":[["eling","向西找离县城较近的鄂陵湖"]],
+  "eling":[["zhaling","逆着水流，到西边的扎陵湖比较湖面高度"]],
+  "tongtian-bridge":[["zhimenda","顺通天河看下游，在直门达找桥下的河弯"]],
+  "sanjiang-zaduo":[["sanjiang-angsai","沿扎曲向东南，找山坡夹紧河道的地方"]],
+  "wenchuan":[["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"]],
+  "batang":[["mangkang","沿国道 318 向西，跨过金沙江到芒康县城"]],
   "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
   "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"]],
   "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
@@ -65,8 +71,8 @@ const placeConnections = {
   "wunongding":[["wunongding-village","向东南看观景台附近的雾浓顶村落"]],
   "deqin":[["feilai","向西南到飞来寺，从山脊隔江望卡瓦格博"]],
   "feilai":[["mingyong-village","下到澜沧江，过江找明永冰川下的村落"],["xidang","看西当村，找它和雨崩之间的山脊"]],
-  "xidang":[["yubeng","越过那宗拉垭口，看雨崩村的两片屋舍"],["ninong","顺澜沧江往南，找尼农峡谷的出口"]],
-  "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿峡谷上溯，找上游的雨崩村"]],
+  "xidang":[["yubeng","从西当温泉翻岭，先看上雨崩的屋舍"],["ninong","顺澜沧江往南，找尼农峡谷的出口"]],
+  "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿溪上行，先到下雨崩"]],
   "cizhong":[["ninong","沿澜沧江上溯，到尼农看山沟怎样接上大江"]],
   "shuangkuidi":[["pihe","沿江往北找匹河，看看哪里有路上东坡"]],
   "pihe":[["laomudeng","从布莱沿盘山路上行，找老姆登村"],["fugong","沿江继续北上，看福贡县城伸展在河谷里的街区"]],
@@ -298,7 +304,7 @@ const placeConnections = {
     ['zuogong','向西翻山到左贡，找玉曲河边的街区'],
     ['salt','顺江到芒康盐井，看晒盐台怎样架在坡上']
   ],
-  'sanjiang-angsai':[['qamdo-town','沿扎曲往下游，到昌都看两河交汇']],
+  'sanjiang-angsai':[['nangqen','顺扎曲到囊谦县城，看河水怎样分成几股']],
   'qamdo-town':[
     ['sanjiang-angsai','沿扎曲上溯到昂赛，比较上游峡谷与城中的河谷'],
     ['karuo','顺澜沧江往南看卡若，找山脚和江水之间的公路']

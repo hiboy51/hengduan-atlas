@@ -1,0 +1,300 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "branches": [
+    {
+      "key": "yellow",
+      "ids": [
+        "sanjiang-maduo",
+        "eling",
+        "zhaling"
+      ],
+      "evidence": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "supported": "玛多县城以西两湖；由东向西先鄂陵、后扎陵，正好逆水流方向。城镇至湖是地图选点次序，两湖之间才说沿黄河上溯。",
+      "excluded": "未核玛多街景小桥下水道为黄河干流。保护区严格管控，不引导实地穿越，不以图钉差或原文概数代替湖面研究值。"
+    },
+    {
+      "key": "tongtian",
+      "ids": [
+        "tongtian-bridge",
+        "zhimenda",
+        "zhimenda-village"
+      ],
+      "evidence": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "supported": "曲麻莱桥与直门达为通天河不同河段。曲麻莱往东南是称多直门达，靠近河口，后者可再看渡口旁村落。",
+      "excluded": "不作同一座桥，水文站、直门达河段图钉与村址分开。两地未核同一公路沿江直达，图注不足以指认某座桥的现行车道。"
+    },
+    {
+      "key": "zaqu",
+      "ids": [
+        "sanjiang-zaduo",
+        "sanjiang-angsai",
+        "nangqen"
+      ],
+      "evidence": [
+        "Z1",
+        "Z2",
+        "Z3",
+        "T5"
+      ],
+      "supported": "杂多县城、昂赛峡谷和囊谦香达网状水道可按扎曲河上下游对照。三处分别有原文，次序用项目澜沧江河线 40 的第2条折线与现有专题第二节交叉核对。",
+      "excluded": "昂赛图钉仅代表乡域，不作驻地或红色岩壁精确位置。无全程公路或保护地自由穿行依据。结古同名扎曲另归通天河。不采用正式正源断言。"
+    },
+    {
+      "key": "dulong",
+      "ids": [
+        "dugong",
+        "ugong"
+      ],
+      "evidence": [
+        "D1"
+      ],
+      "supported": "怒江谷地的贡山县城向西跨高黎贡山到独龙江谷；反向向东。独龙江公路有越山隧道，原有沿怒江北往丙中洛是另一路。",
+      "excluded": "不把容朗山口或嘎娃嘎普峰当作必经点，不将驿道、简易路等同现行主路。隧道贯通与正式通车日期分开，不承诺通行。"
+    },
+    {
+      "key": "yingxiu",
+      "ids": [
+        "wenchuan",
+        "maobiliang",
+        "siguniang-town"
+      ],
+      "evidence": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "supported": "映秀镇向卧龙方向，经巴朗山隧道到四姑娘山一侧，可对应猫鼻梁或四姑娘山镇。balang-pass 只可另作旧路地形对照。",
+      "excluded": "wenchuan 是映秀镇。卧龙为途经地名，未新增目的地。不得把旧垭口当通车路或推断开放。管理局两条资料分别支持看山机位与镇区，不靠屏幕距离定顺序。"
+    },
+    {
+      "key": "batang",
+      "ids": [
+        "batang",
+        "mangkang"
+      ],
+      "evidence": [
+        "B1",
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "supported": "夏邛镇所在的四川巴塘县城往芒康县城，沿 G318 在竹巴龙一带跨金沙江，再经海通沟。B1 同一行程明确两个县城，B4 仅旁证顺序。",
+      "excluded": "县域隔江不能套成两个县城隔江相望。与青海玉树巴塘乡、芒康如美竹卡澜沧江大桥严格区分。不采桥型、并线编号、通车状态、里程和垭口译名。"
+    }
+  ],
+  "sources": {
+    "H1": {
+      "url": "https://www.news.cn/20260412/b40d7606c27e4e3cafbc3ae3133eed52/c.html",
+      "published": "2026-04-12",
+      "evidence": "新华网孙爱东、张龙《清清黄河丨风雪黄河源》15:44:31，玛多县城出发段与下文两湖汇水段。两湖在玛多县扎陵湖乡，进入保护区有严格管控。未采用笼统的海拔数字。",
+      "query": "\"风雪黄河源\" 孙爱东 张龙 2026 site:news.cn",
+      "usage": "eligible"
+    },
+    "H2": {
+      "url": "https://epaper.tibet3.com/qhrb/html/202511/24/content_249469.html",
+      "published": "2025-11-24",
+      "evidence": "青海日报第5版张多钧等《母亲河，写在青海大地的“成长诗”》，从约古宗列盆地出发段，水流依次经过扎陵湖和鄂陵湖。仅采顺序，不把文学比喻当作正式命名。",
+      "query": "\"扎陵湖\" \"再流入鄂陵湖\" 青海日报 黄河 2025 2026 2024 2023 2022 after:2022-01-01",
+      "usage": "eligible"
+    },
+    "H3": {
+      "url": "https://www.geogsci.com/EN/abstract/article/1009-637X/81513",
+      "published": "2026-11-13",
+      "evidence": "Journal of Geographical Sciences，DOI 10.1007/s11442-026-2563-0。题录 Online published 为 2026-11-13，早于正式刊出字段 dc.date、citation_online_date 的 11-25。研究区两湖段给出西侧上游扎陵湖约 4294 米、鄂陵湖约 4269 米。沿用论文约值，非实时水位。",
+      "query": "\"Dam removal weakens future flow-regulation resilience\" 10.1007/s11442-026-2563-0 published online November 2026 Springer",
+      "usage": "correct-date"
+    },
+    "T1": {
+      "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202509/12/content_30104609.html",
+      "published": "2025-09-12",
+      "evidence": "人民日报海外版第1版龚仕建等《护一江清水 守“中华水塔”》，曲麻莱代曲村巡护段中通天河串联治多、曲麻莱、称多和玉树市。",
+      "query": "\"护一江清水\" \"格来江措\" 曲麻莱 2025年 人民日报海外版 site:people.com.cn",
+      "usage": "eligible"
+    },
+    "T2": {
+      "url": "https://www.news.cn/politics/20260417/6d0478ead5004baf8cf0ae11722162b2/c.html",
+      "published": "2026-04-17",
+      "evidence": "新华社22:08:36，开头1956年建站段及夏季通天河直门达河段图注。直门达水文站位于称多县，靠近通天河河口。只佐证相对河段，不用站址或站点距离替代图钉。",
+      "query": "\"通天河\" \"曲麻莱\" \"直门达\" 科考 河段 长江源 2025 site:news.cn",
+      "usage": "eligible"
+    },
+    "T3": {
+      "url": "https://club.autohome.com.cn/bbs/thread/111a4333e217bd6b/103162326-1.html",
+      "published": "2022-08-14",
+      "evidence": "汽车之家 bh4rtp《2022青海三江源和川西自驾游》02:11:53。8月1日格尔木至玉树段 G215 行程序列及曲麻莱通天河大桥第一张图注，明确与玉树市同名桥分开。只核桥名和实走位置。",
+      "query": "\"通天河大桥\" \"曲麻莱\" 2025 G215 自驾 曲麻莱的通天河大桥 青海 玉树 同名 2022 site:club.autohome.com.cn",
+      "usage": "eligible"
+    },
+    "T4": {
+      "url": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml",
+      "published": "2026-10-29",
+      "evidence": "青海日报咸文静、祁晓芳，青海新闻网正文10:31:32。歇武镇直门达村段记录通天河畔的直本仓老宅、渡口。网址中的10月28日与公开刊发时间分开。",
+      "query": "直门达 通天河 歇武镇 直本仓船王老宅 site:qhnews.com",
+      "usage": "eligible"
+    },
+    "T5": {
+      "url": "https://www.news.cn/photo/20240724/bda1850d53e64309aa74f0e50229d2ae/c.html",
+      "published": "2024-07-24",
+      "evidence": "新华网《“铿锵玫瑰”在江源绽放》20:57:24，第3张图注记7月23日通天河曲麻莱段采样，第4张记7月21日扎曲杂多段流速观测，第6张记囊谦香达河段。仅用文字，不据采样时间排序或推定桥址。",
+      "query": "\"通天河\" \"曲麻莱\" \"直门达\" 科考 河段 长江源 2025 site:news.cn",
+      "usage": "eligible"
+    },
+    "Z1": {
+      "url": "https://www.ctdsb.net/c1716_202307/1818697.html",
+      "published": "2023-07-07",
+      "evidence": "楚天都市报极目新闻赵贝《青海玉树杂多县渔政协助巡护队：驻守“中华水塔” 呵护三江之源》09:23:49，“草原上水洼”小节首段为6月30日杂多县城，扎曲河穿城。",
+      "query": "\"青海玉树杂多县渔政协助巡护队\" \"赵贝\" 2023 报纸 7月6 7月7",
+      "usage": "eligible"
+    },
+    "Z2": {
+      "url": "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html",
+      "published": "2025-09-19",
+      "evidence": "青海日报第5版祁国彪、石成砚《昂赛大峡谷：初秋时节的奇妙画卷》，第1、3段确认杂多县昂赛乡、澜沧江源园区、扎曲河与红色砂砾岩峡谷。避免以该文的支流称呼判定正式正源。",
+      "query": "\"杂多县城\" \"扎曲\" 昂赛 2026 穿城 澜沧江 after:2022-01-01",
+      "usage": "eligible"
+    },
+    "Z3": {
+      "url": "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml",
+      "published": "2026-08-10",
+      "evidence": "青海日报乔欣，青海新闻网题下08:21:42。检查组抵达囊谦县香达镇及其后一段，澜沧江囊谦段的扎曲水道分汊。",
+      "query": "\"时值盛夏\" \"纵横交错的扎曲河水\" 乔欣 site:epaper.tibet3.com",
+      "usage": "eligible"
+    },
+    "D1": {
+      "url": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+      "published": "2026-10-14",
+      "evidence": "中国新闻网陆希成、刘冉阳《路通山河变 中国唯一独龙族怒族自治县贡山走过七十载苦与甘》10:25:36。首段区分怒江沿线北往丙中洛与县城西侧独龙江谷。独龙江公路段分述人马驿道、简易公路和2014年高黎贡山隧道贯通。",
+      "query": "\"从贡山县城\" \"独龙江\" 高黎贡山 向西 2026 site:chinanews.com.cn",
+      "usage": "eligible"
+    },
+    "W1": {
+      "url": "https://www.sgns.cn/info/weichat/6588-2026-06-29-06-20-26",
+      "published": "2026-06-29",
+      "evidence": "四姑娘山管理局《避暑秘境21℃｜畅游四姑娘山五大自驾精品环线》题下作者与日期，“自驾线路”1“中国熊猫大道”的路线及亮点列映秀、卧龙、巴朗山隧道、四姑娘山和猫鼻梁。",
+      "query": "\"映秀\" \"卧龙\" \"巴朗山隧道\" G350 2026 道路 after:2024-01-01",
+      "usage": "eligible"
+    },
+    "W2": {
+      "url": "https://cbgc.scol.com.cn/news/4162133",
+      "published": "2023-05-07",
+      "evidence": "川观新闻13:30，卧龙特别行政区交通运输局负责人有关封闭理由和末段说明，巴朗山旧垭口支路为隧道应急通道。只采当时报导的道路用途，未据拟封闭计划宣称当日路况。",
+      "query": "巴朗山 隧道 垭口 封闭 川观新闻 保护区 2023",
+      "usage": "eligible"
+    },
+    "W3": {
+      "url": "https://cbgc.scol.com.cn/news/7501457",
+      "published": "2026-04-20",
+      "evidence": "川观新闻11:52，《“五一”自驾川西！5天880km川西小环线玩法大公开》第1天列卧龙、巴朗山、猫鼻梁、双桥沟，路况段另列映秀。越山方式按管理局资料核到隧道。",
+      "query": "五一 川观新闻 2026 巴朗山 猫鼻梁 映秀",
+      "usage": "eligible"
+    },
+    "W4": {
+      "url": "https://www.sgns.cn/info/weichat/5421-2023-07-07-01-42-49",
+      "published": "2023-07-07",
+      "evidence": "四姑娘山管理局《四姑娘山暑期旅游出行提示！》日期栏，“客运班车线路一”列映秀、卧龙、巴朗山隧道和四姑娘山镇下车。仅核地名对应，不采班次、里程。",
+      "query": "\"映秀\" \"卧龙\" \"巴朗山隧道\" G350 2026 道路 after:2024-01-01",
+      "usage": "eligible"
+    },
+    "B1": {
+      "url": "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+      "published": "2025-07-23",
+      "evidence": "憨兔携程原帖《重返雪域 梦回大美天堂》，页面日期与 PublishTime 北京时间 00:34:35 一致。“川藏交界金沙江大桥”小节各段记巴塘县城、竹巴龙金沙江大桥、G318海通沟和芒康县城，后文另记如美竹卡大桥。只取地点顺序，山口译名、路况不采。",
+      "query": "\"巴塘县城\" \"芒康县城\" \"金沙江\" 2025自驾游 海通沟 site:you.ctrip.com",
+      "usage": "eligible"
+    },
+    "B2": {
+      "url": "https://www.batang.gov.cn/btjj1/article/650176",
+      "published": "2025-05-27",
+      "evidence": "巴塘县政府《巴塘简介》15:20:02，县情首段，县城在夏邛镇。海拔口径不作点位值。",
+      "query": "巴塘县城 夏邛镇 site:batang.gov.cn",
+      "usage": "eligible"
+    },
+    "B3": {
+      "url": "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml",
+      "published": "2026-03-09",
+      "evidence": "芒康县政府《行政区划》03:12，首段芒康东邻巴塘，两县隔江，G318 与 G214 在芒康县城交会。县域关系不可套给两个县城。",
+      "query": "芒康县城 318 国道 214 巴塘 行政区划 site:changdu.gov.cn",
+      "usage": "eligible"
+    },
+    "B4": {
+      "url": "https://club.autohome.com.cn/bbs/thread/96e6c4d2990990c4/116295677-1.html",
+      "published": "2026-09-29",
+      "evidence": "汽车之家《2026年G349+山南第五次西藏自驾游记》，题头17:22:03。第5天末段记录巴塘、金沙江大桥、海通沟、芒康住宿。网页部分复开受限，仅交叉核对经过次序，不采文中疑误的G225并线、可通行桥数或实时路况。",
+      "query": "\"金沙江大桥\" \"芒康\" \"巴塘\" 2025 2026 巴塘到芒康 海通沟 进藏 巴塘出发 after:2023-01-01 -通车",
+      "usage": "crosscheck"
+    }
+  },
+  "yubeng": {
+    "query": "西当 进雨崩 2026 接驳 垭口 上雨崩 尼农峡谷 下雨崩 徒步 尼农进村 原帖",
+    "checked": [
+      "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml",
+      "https://www.thepaper.cn/newsDetail_forward_34124897",
+      "https://pjhubs.com/2026/11/10/travel52/"
+    ],
+    "adopted": {
+      "https://www.thepaper.cn/newsDetail_forward_34124897": {
+        "published": "2026-09-22",
+        "evidence": "上游新闻 17:31 记者采访，西当温泉至上雨崩的实际行程，另提尼农峡谷。垭口名称有不同写法，只取翻岭这一点。"
+      },
+      "https://pjhubs.com/2026/11/10/travel52/": {
+        "published": "2026-11-10",
+        "evidence": "PJHubs 游记原文题下日期与「尼农进村」一节，沿峡谷徒步上行到下雨崩，非班车信息。"
+      }
+    },
+    "note": "早期行记从西当进入、尼农离开。2026 年另有从尼农上行的实走，分列两处入口。不从样本概括现行通行、票价或车程。"
+  },
+  "lixiao": {
+    "query": "理小路 向花村 结斯乡 大坝村 陈麻子桥",
+    "checked": [
+      {
+        "id": "xianghua",
+        "categories": [
+          "lixiao-route"
+        ],
+        "basis": "结斯沟向花村段位于大二普下游。",
+        "source": "https://www.abazhou.gov.cn/abazhou/c109622/202304/433d812bb14549eeace10315c8382a84.shtml"
+      },
+      {
+        "id": "jiesi",
+        "categories": [
+          "lixiao-route"
+        ],
+        "basis": "经结斯乡驻地一带，沿主沟往南出山。",
+        "source": "https://www.abazhou.gov.cn/abazhou/c101960/202610/347495d319294ffda567207d1067d878.shtml"
+      },
+      {
+        "id": "daba",
+        "categories": [
+          "lixiao-route"
+        ],
+        "basis": "大坝村为结斯乡沿线村庄，取村址，营地另在大二普。",
+        "source": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml"
+      },
+      {
+        "id": "chenmazi",
+        "categories": [
+          "lixiao-route"
+        ],
+        "basis": "在结斯沟口陈麻子桥接 350。",
+        "source": "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"
+      }
+    ],
+    "note": "对照四处图钉、原有沿途及两侧山坡的卫星近景，保留沿结斯沟下行的顺序。村庄筛选不把乡驻地并入。"
+  },
+  "use": "三江源只列三条看水的次序。西当和尼农分别接上、下雨崩。沿公路看映秀至猫鼻梁、巴塘至芒康，独龙江另随乡驻地校位处理。"
+}

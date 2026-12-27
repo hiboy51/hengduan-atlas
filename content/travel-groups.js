@@ -153,7 +153,7 @@ const travelGroups ={
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/node/8759257195",
         "positionLabel": "玛查理镇街区",
-        "note": "玛多县城在玛查理镇。沿黄河向西追溯，先到鄂陵湖，再到扎陵湖。",
+        "note": "玛多县城在玛查理镇。县城西边，两座大湖一东一西排在黄河上游。",
         "detailCore": true
       },
       {
@@ -168,7 +168,7 @@ const travelGroups ={
         "overviewPriority": true,
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/relation/207711",
-        "note": "黄河源区的两座大湖中，扎陵湖在西。源流汇合后先进入扎陵湖，再向东流入鄂陵湖。",
+        "note": "扎陵湖在西，湖面比东边的鄂陵湖约高 25 米。黄河先流进扎陵湖，再穿过两湖之间的河道。",
         "detailCore": true,
         "positionLabel": "近西南岸湖面",
         "detailZoom": 167,
@@ -189,7 +189,7 @@ const travelGroups ={
         ],
         "section": "黄河源区",
         "source": "https://www.openstreetmap.org/relation/207688",
-        "note": "鄂陵湖在扎陵湖以东，两湖之间只隔着一小段河道。黄河流出鄂陵湖后继续向东。",
+        "note": "顺着鄂陵湖西岸找，来自扎陵湖的河水从这一侧入湖。黄河流出鄂陵湖后，继续向东。",
         "detailCore": true,
         "positionLabel": "近西岸湖面",
         "detailZoom": 167,
@@ -214,7 +214,7 @@ const travelGroups ={
         "overviewPriority": true,
         "section": "长江源区",
         "source": "https://www.openstreetmap.org/way/67334553",
-        "note": "G215 在曲麻莱跨过通天河。沿通天河向东南看，下游是直门达河段。",
+        "note": "国道 215 在曲麻莱跨过通天河。桥身横过的河滩，比桥下的水面宽。",
         "detailCore": true
       },
       {
@@ -271,7 +271,7 @@ const travelGroups ={
         "source": "https://www.openstreetmap.org/relation/8245824",
         "positionSource": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46SGB_20250924_0_L2A",
         "positionLabel": "乡域代表点",
-        "note": "昂赛乡在澜沧江上游、扎曲流域的峡谷地带。图钉标出乡域的大致位置。",
+        "note": "扎曲流经昂赛乡。两岸山坡紧贴河道，河水沿着崖脚拐弯。",
         "detailCore": true
       }
     ],
@@ -291,6 +291,18 @@ const travelGroups ={
       [
         "中国绿色时报 · 三江源国家公园",
         "https://www.forestry.gov.cn/c/www/zhzs/588200.jhtml"
+      ],
+      [
+        "青海日报 · 黄河流经两湖的次序",
+        "https://epaper.tibet3.com/qhrb/html/202511/24/content_249469.html"
+      ],
+      [
+        "人民日报海外版 · 曲麻莱的通天河",
+        "https://paper.people.com.cn/rmrbhwb/pc/content/202509/12/content_30104609.html"
+      ],
+      [
+        "极目新闻 · 杂多县城的扎曲",
+        "https://www.ctdsb.net/c1716_202307/1818697.html"
       ]
     ]
   },

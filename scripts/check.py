@@ -137,6 +137,8 @@ def check_data():
         assert 94 <= lon <= 107 and 22 <= lat <= 36, f"Point outside the regional imagery: {name}"
         assert entry["type"] in allowed_types, f"Unknown landmark type: {name}"
         assert urlsplit(entry["source"]).scheme == "https", f"Missing source URL: {name}"
+        if "backgroundLabel" in entry:
+            assert entry["backgroundLabel"].strip() and urlsplit(entry["backgroundSource"]).scheme == "https", name
         if "travelRole" in entry:
             assert entry["type"] == "town" and entry["travelRole"] and urlsplit(entry["travelSource"]).scheme == "https", name
         if name in index:
