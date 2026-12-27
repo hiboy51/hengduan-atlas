@@ -2537,5 +2537,205 @@
     ],
     "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
     "basis": "从公路转进里格村，再沿西岸回大洛水。"
+  },
+  {
+    "id": "group:zagunao",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml",
+    "basis": "国道 317 沿杂谷脑河谷连接汶川和理县，县城前经过桃坪、薛城和甘堡。"
+  },
+  {
+    "id": "weizhou",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://www.abazhou.gov.cn/abazhou/c109691/202606/c0ef6062713d4f3e82d4d9a47bc3d09c.shtml",
+    "basis": "威州镇的国道路段，州公路局同桩号亦称汶川县城。与映秀镇分开。"
+  },
+  {
+    "id": "taoping",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://abazhou.gov.cn/abazhou/c109718/202608/2a3e3030922c492a862c460444427a08.shtml",
+    "basis": "从汶川往理县，先到杂谷脑河北岸的桃坪羌寨。"
+  },
+  {
+    "id": "xuecheng",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100051/202605/f916b5af57cf4340ac97ff0375aa665c.shtml",
+    "basis": "薛城镇有筹边楼。标的是镇区，未据此标楼。"
+  },
+  {
+    "id": "ganbao",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/sichuan/detail/7181.html",
+    "basis": "文旅部藏羌建筑游线从桃坪、薛城来到甘堡。坡上的石屋取材河谷。"
+  },
+  {
+    "id": "lixian",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://www.sohu.com/a/564571418_115960",
+    "basis": "杂谷脑镇是国道 317 经过的理县县城。"
+  },
+  {
+    "id": "erdaoqiao",
+    "categories": [
+      "zagunaoriver"
+    ],
+    "source": "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml",
+    "basis": "离开县城往朴头方向，到二道桥接理小路。"
+  },
+  {
+    "id": "group:cizhong-valley",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+    "basis": "从茨中教堂所在的江边台地看过江方向。"
+  },
+  {
+    "id": "cizhong",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+    "basis": "茨中村位于澜沧江西岸。"
+  },
+  {
+    "id": "cizhong-church",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html",
+    "basis": "从小村内部的教堂开始。"
+  },
+  {
+    "id": "cizhong-bridge",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+    "basis": "由村东茨中大桥转入东岸德维公路。"
+  },
+  {
+    "id": "group:yezhi-valley",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7pv.html",
+    "basis": "德维公路经过叶枝一带，同乐和寿国寺按支路分开。"
+  },
+  {
+    "id": "yezhi",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7pv.html",
+    "basis": "叶枝镇的土司衙署位于叶枝村。2024 年后镇属德钦县。"
+  },
+  {
+    "id": "tongle",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://www.yndaily.com/html/2025/yunxinwen_0703/136056.html",
+    "basis": "从江边公路转入支路，到叶枝镇同乐村山坡上的老寨。"
+  },
+  {
+    "id": "shouguo",
+    "categories": [
+      "yezhi-road"
+    ],
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7ps.html",
+    "basis": "回到江边继续南下，另一条支路到维西县康普乡岔枝村寿国寺。"
+  },
+  {
+    "id": "batang",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://www.batang.gov.cn/gsgg1/article/601910",
+    "basis": "国道 318 的巴塘县城至竹巴龙大桥段。"
+  },
+  {
+    "id": "group:zhubalong",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+    "basis": "两座桥在两乡驻地以南并列，分开看两岸和桥位。"
+  },
+  {
+    "id": "zhubalong-east",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://www.batang.gov.cn/xzhen/article/278487",
+    "basis": "四川一侧巴塘县竹巴龙乡在金沙江东岸。"
+  },
+  {
+    "id": "zhubalong-bridge",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+    "basis": "地形上北侧的跨江桥，以桥面中心标位。"
+  },
+  {
+    "id": "zhubalong-south",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+    "basis": "同一河段南侧的跨江桥，与北桥并列，方向依据地图。"
+  },
+  {
+    "id": "zhubalong-west",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://mangkang.changdu.gov.cn/mkx/c101895/202506/e4c56eed7cac48e5871d4d2168d6f37f.shtml",
+    "basis": "芒康县朱巴龙乡驻地在桥北。过江后向北另看，离开了进海通沟的国道。"
+  },
+  {
+    "id": "group:zongla",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://www.bilibili.com/opus/920145865024208919",
+    "basis": "由加素顶的岔口沿国道爬升至垭口。"
+  },
+  {
+    "id": "jiasuding",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://www.bilibili.com/opus/920145865024208919",
+    "basis": "骑行记录在越岭前经过加素顶，标山脚聚落，不定建制。"
+  },
+  {
+    "id": "zongla-pass",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202408/82598272.html",
+    "basis": "国道 318 进入西藏后翻过宗拉山，下坡到芒康县城。"
+  },
+  {
+    "id": "mangkang",
+    "categories": [
+      "batang-mangkang"
+    ],
+    "source": "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+    "basis": "经海通沟到达芒康县城，自此另有滇藏线南下。"
   }
 ]

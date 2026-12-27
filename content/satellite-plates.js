@@ -1,5 +1,6 @@
 // Map plates reuse a tile. A seasonal crop has its own product, acquisition date and native grid.
 const satellitePlates={
+  "zhubalong-east":{"tile":"core-zhubalong-east","caption":"竹巴龙以南的金沙江，北桥略向东南斜，南桥近乎东西走向"},
   "heqing-dongcaohai":{"tile":"core-heqing-dongcaohai","caption":"鹤庆东草海，南北两头都比中间窄，右边还有一条隔着农田的河"},
   "yangtze-first-bend":{"tile":"core-yangtze-first-bend","caption":"石鼓，金沙江绕过岸边的田地，江心露出几条浅色沙洲"},
   "bing":{"tile":"core-bing","caption":"丙中洛，怒江沿山脚接连转弯"},

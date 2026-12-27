@@ -1,4 +1,18 @@
 const placeConnections = {
+  "weizhou":[["taoping","溯杂谷脑河，到桃坪找沟口的羌寨"],["wenchuan","顺岷江下行，看映秀的渔子溪汇口"]],
+  "taoping":[["xuecheng","沿河往西，看薛城分岔的街区"],["ganbao","到甘堡看河里的石头怎样砌成墙"]],
+  "xuecheng":[["ganbao","往西南沿河上行，看甘堡山坡上的石屋"]],
+  "ganbao":[["lixian","到理县县城，看街道怎样绕过山嘴"]],
+  "lixian":[["erdaoqiao","往上游到二道桥，看理小路从哪里进山"]],
+  "yezhi":[["tongle","向南转进山沟，到同乐看木楞房怎样顺坡排列"]],
+  "tongle":[["shouguo","回江边往南，转入岔枝公路去寿国寺"]],
+  "shouguo":[["tongle","沿江北上，换一条支路看同乐山坡上的木屋"]],
+  "zhubalong-east":[["zhubalong-bridge","往南找金沙江上的两座桥"],["zhubalong-west","隔江看西岸朱巴龙乡背后的深沟"]],
+  "zhubalong-west":[["zhubalong-east","回望东岸，看竹巴龙的房屋沿江排开"],["jiasuding","回国道沿海通沟上行，到加素顶找上山的岔口"]],
+  "zhubalong-bridge":[["zhubalong-west","从西岸桥头往北，找朱巴龙乡"],["jiasuding","向西进海通沟，看加素顶附近的岔路"]],
+  "zhubalong-south":[["zhubalong-east","从东岸桥头往北看竹巴龙的沿江街区"],["jiasuding","过江往西，经海通沟到加素顶看上山的路"]],
+  "jiasuding":[["zongla-pass","沿折返的山路爬上宗拉山垭口"]],
+  "zongla-pass":[["mangkang","翻到西南面，看芒康县城沿谷底展开"]],
   "dulong-se":[["dulong-nw","到独龙江一侧，看公路从哪里钻出山坡"]],
   "dulong-nw":[["dugong","沿公路下到独龙江边，找孔当集镇"]],
   "baima1-se":[["baima1-nw","穿到一号隧道西北端，看公路怎样从山影里伸出来"],["baima-pass","看旧路在白马雪山的哪儿翻过山脊"]],
@@ -66,7 +80,7 @@ const placeConnections = {
   "jinsha-bend-view":[["dongzhulin","接着往西，看东竹林寺旁的树林"]],
   "jinsha-bend":[["benzilan","顺江到奔子栏，看房屋怎样从沟口铺到江边"],["yangtze-first-bend","再往下游，到石鼓看金沙江折向东北"]],
   "dongzhulin":[["baima1-se","沿国道 214 往德钦，找一号隧道东南端"],["baima-pass","另看老滇藏公路翻过白马雪山的地方"]],
-  "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"]],
+  "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"],["yezhi","转到东岸往南，在叶枝村找土司衙署"]],
   "cizhong-church":[["cizhong-bridge","回到江面，看茨中大桥两端的坡地"]],
   "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
   "bapo":[["dugong","往上游回到孔当，隔着江看东岸的集镇"]],
@@ -84,8 +98,8 @@ const placeConnections = {
   "eling":[["zhaling","逆着水流，到西边的扎陵湖比较湖面高度"]],
   "tongtian-bridge":[["zhimenda","顺通天河看下游，在直门达找桥下的河弯"]],
   "sanjiang-zaduo":[["sanjiang-angsai","沿扎曲向东南，找山坡夹紧河道的地方"]],
-  "wenchuan":[["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"]],
-  "batang":[["mangkang","沿国道 318 向西，跨过金沙江到芒康县城"]],
+  "wenchuan":[["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"],["weizhou","沿岷江上行，到威州看杂谷脑河汇入口"]],
+  "batang":[["zhubalong-east","沿国道 318 到竹巴龙，看金沙江两岸的房屋"]],
   "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
   "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"],["gongya-town","顺色曲到龚垭，隔着山脊找金沙江"]],
   "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
@@ -528,6 +542,16 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "taoping-channels":{
+    1:["taoping","在河弯里找桃坪羌寨","沿着屋前的杂谷脑河找河弯。北边的深沟一直伸到寨子背后。"]
+  },
+  "tongle-roofs":{
+    1:["tongle","看同乐老寨建在哪面坡上","从图钉往南看，山坡很快落进沟底。隔着这条沟，地势又高起来。"]
+  },
+  "zhubalong-banks":{
+    1:["zhubalong-bridge","从北桥沿江找两岸的村镇","从图钉往北，江水拐了个弯。拐弯前，两岸的房子都挨着江边。"],
+    2:["zhubalong-west","从朱巴龙乡看西岸的山坡","在江边房屋的西侧，几道深沟把山坡分成一条条山梁。"]
+  },
   "heqing-silver":{
     1:["heqing-xinhua","看新华村怎样沿山脚展开","从图钉向南，灰白的屋顶连成一条长带。往西是山坡，东面是一块块平整的田。"]
   },

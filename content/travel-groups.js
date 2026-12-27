@@ -3834,5 +3834,274 @@ const travelGroups ={
         "https://www.openstreetmap.org/copyright"
       ]
     ]
+  },
+  "zagunao": {
+    "title": "威州至理县 · 杂谷脑河谷",
+    "area": "close-zagunao",
+    "lead": "在威州，从岷江拐进西北边的山谷。溯杂谷脑河而上，桃坪的石屋挨着沟口，到薛城看两道谷地怎样相接，再绕到甘堡对岸看坡上的石墙。过理县县城，到二道桥接理小路。",
+    "aliases": [
+      "杂谷脑河",
+      "汶理路",
+      "理县藏羌村寨",
+      "桃坪薛城甘堡"
+    ],
+    "members": [
+      {
+        "id": "weizhou",
+        "place": "weizhou",
+        "label": "汶川县城",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "威州",
+        "overviewPriority": true
+      },
+      {
+        "id": "taoping",
+        "place": "taoping",
+        "label": "桃坪羌寨",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "桃坪",
+        "overviewPriority": true
+      },
+      {
+        "id": "xuecheng",
+        "place": "xuecheng",
+        "label": "薛城镇",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "薛城",
+        "overviewPriority": true
+      },
+      {
+        "id": "ganbao",
+        "place": "ganbao",
+        "label": "甘堡藏寨",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "甘堡",
+        "overviewPriority": true
+      },
+      {
+        "id": "lixian",
+        "place": "lixian",
+        "label": "理县县城",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "理县",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "阿坝州公路局 · 汶川县城至理县交界",
+        "https://abazhou.gov.cn/abxxgk/c105335/202509/c0b91fab0ae04f2b8b5e3b8f4d1b7760.shtml"
+      ],
+      [
+        "阿坝州公路局 · 威州镇与国道 317",
+        "https://www.abazhou.gov.cn/abazhou/c109691/202606/c0ef6062713d4f3e82d4d9a47bc3d09c.shtml"
+      ],
+      [
+        "阿坝州交通运输局 · 两县之间的村寨和国道",
+        "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml"
+      ],
+      [
+        "文化和旅游部 · 从桃坪经薛城到甘堡",
+        "https://zhuanti.mct.gov.cn/xcss2024_xcygj/sichuan/detail/7181.html"
+      ],
+      [
+        "阿坝新闻网梁敏、陈玉昌、陈能 · 理县县城所在地",
+        "https://www.sohu.com/a/564571418_115960"
+      ],
+      [
+        "理县人民政府 · 二道桥接理小路",
+        "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml"
+      ]
+    ]
+  },
+  "yezhi-valley": {
+    "title": "叶枝至寿国寺 · 澜沧江东岸",
+    "area": "close-yezhi-valley",
+    "lead": "江边这片宽地上是叶枝村。顺江往南，两条岔路伸进东边的山里。先拐上同乐老寨，回到江边，再往南走一段，从岔枝公路去寿国寺。",
+    "aliases": [
+      "叶枝镇",
+      "维西叶枝",
+      "德钦叶枝",
+      "叶枝同乐",
+      "康普岔枝村"
+    ],
+    "members": [
+      {
+        "id": "yezhi",
+        "place": "yezhi",
+        "label": "叶枝土司衙署",
+        "kind": "site",
+        "labelSide": "left",
+        "mapLabel": "叶枝衙署",
+        "overviewPriority": true
+      },
+      {
+        "id": "tongle",
+        "place": "tongle",
+        "label": "同乐老寨",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "同乐老寨",
+        "overviewPriority": true
+      },
+      {
+        "id": "shouguo",
+        "place": "shouguo",
+        "label": "寿国寺",
+        "kind": "site",
+        "labelSide": "left",
+        "mapLabel": "寿国寺",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "民夫子 · 茨中和叶枝之间的德维线",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html"
+      ],
+      [
+        "民夫子 · 叶枝村内的衙署",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7pv.html"
+      ],
+      [
+        "云南日报贡秋次仁、和靖云 · 叶枝镇现属德钦县",
+        "https://www.yndaily.com/html/2026/zhoushi_0514/142415.html"
+      ],
+      [
+        "云南日报黄立康（德钦县同乐村一节） · 同乐老寨朝南的山坡",
+        "https://www.yndaily.com/html/2025/yunxinwen_0703/136056.html"
+      ],
+      [
+        "民夫子 · 同乐和寿国寺之间的江岸",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7pt.html"
+      ],
+      [
+        "民夫子 · 康普乡岔枝村的寺院",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7ps.html"
+      ]
+    ]
+  },
+  "zhubalong": {
+    "title": "竹巴龙与朱巴龙 · 金沙江两岸",
+    "area": "close-zhubalong",
+    "lead": "金沙江从两座乡驻地之间穿过。东岸写「竹」，西岸写「朱」。往南看，两道桥横在江面上。西岸乡驻地在桥头以北，进海通沟的国道从桥头往山里走。",
+    "aliases": [
+      "竹巴龙大桥",
+      "金沙江双桥",
+      "朱巴龙乡",
+      "竹巴龙乡",
+      "川藏交界",
+      "竹巴龙与朱巴龙"
+    ],
+    "members": [
+      {
+        "id": "zhubalong-east",
+        "place": "zhubalong-east",
+        "label": "竹巴龙乡",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "竹巴龙乡",
+        "overviewPriority": true,
+        "section": "四川东岸"
+      },
+      {
+        "id": "zhubalong-bridge",
+        "place": "zhubalong-bridge",
+        "label": "竹巴龙金沙江大桥 · 北桥",
+        "kind": "site",
+        "labelSide": "left",
+        "mapLabel": "北桥",
+        "overviewPriority": true,
+        "section": "江上两桥 · 桥位地表"
+      },
+      {
+        "id": "zhubalong-south",
+        "place": "zhubalong-south",
+        "label": "竹巴龙金沙江大桥 · 南桥",
+        "kind": "site",
+        "labelSide": "right",
+        "mapLabel": "南桥",
+        "overviewPriority": true,
+        "section": "江上两桥 · 桥位地表"
+      },
+      {
+        "id": "zhubalong-west",
+        "place": "zhubalong-west",
+        "label": "朱巴龙乡",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "朱巴龙乡",
+        "overviewPriority": true,
+        "section": "西藏西岸"
+      }
+    ],
+    "sources": [
+      [
+        "巴塘县人民政府 · 巴塘县城至竹巴龙大桥",
+        "https://www.batang.gov.cn/gsgg1/article/601910"
+      ],
+      [
+        "巴塘县人民政府 · 竹巴龙乡的西界",
+        "https://www.batang.gov.cn/xzhen/article/278487"
+      ],
+      [
+        "四川在线王眉灵等 · 两岸同音的乡和江上两座桥",
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html"
+      ],
+      [
+        "芒康县人民政府 · 芒康县朱巴龙乡",
+        "https://mangkang.changdu.gov.cn/mkx/c101895/202506/e4c56eed7cac48e5871d4d2168d6f37f.shtml"
+      ]
+    ],
+    "overviewCore": "core-zhubalong-east"
+  },
+  "zongla": {
+    "title": "加素顶与宗拉山垭口",
+    "area": "close-zongla",
+    "lead": "国道在加素顶附近离开谷底，向西南爬上宗拉山。山口两侧的路形不同，东侧在坡上反复折回，西侧通向芒康县城。",
+    "aliases": [
+      "宗拉山口",
+      "加素顶到宗拉山",
+      "川藏南线宗拉山"
+    ],
+    "members": [
+      {
+        "id": "jiasuding",
+        "place": "jiasuding",
+        "label": "加素顶",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "加素顶",
+        "overviewPriority": true
+      },
+      {
+        "id": "zongla-pass",
+        "place": "zongla-pass",
+        "label": "宗拉山垭口",
+        "kind": "pass",
+        "labelSide": "left",
+        "mapLabel": "宗拉山垭口",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "卧榻听风语 · 加素顶到山口的骑行次序",
+        "https://www.bilibili.com/opus/920145865024208919"
+      ],
+      [
+        "四川在线李强、黄潇 · 在垭口看国道和芒康县城",
+        "https://sichuan.scol.com.cn/ggxw/202408/82598272.html"
+      ],
+      [
+        "憨兔 · 从巴塘进海通沟到芒康县城",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html"
+      ]
+    ]
   }
 };

@@ -1,4 +1,14 @@
 const columnSources = {
+  taopingWell: ["中国网「记录中国」· 阿尔及利亚留学生 Bouchra 在桃坪羌寨的井口","http://jilu.china.com.cn/2026-08/26/content_43482183.htm"],
+  taopingFlow: ["新华社王曦 · 讲解员王利说山泉的来处，出水处曾有五座磨坊","https://www.news.cn/20241125/b2b9b4ba9d2c4718bb519c194ee538d5/c.html"],
+  taopingChannels: ["清华大学张夕 · 暗沟怎样分水，寨里人怎样取水","https://qxcm.tsjc.tsinghua.edu.cn/pc/gjxw/2024-10-11/3dasrh2zmAdcppjF.html"],
+  taopingSlope: ["阿坝州住房城乡建设局 · 杂谷脑河边的桃坪老寨和新寨","https://abazhou.gov.cn/abazhou/c109718/202608/2a3e3030922c492a862c460444427a08.shtml"],
+  tongleSlope: ["《云南日报》黄立康 · 德钦县同乐村朝南的山坡和木楞房","https://www.yndaily.com/html/2025/yunxinwen_0703/136056.html"],
+  tongleSteps: ["《人民日报》肖勤 · 同乐村的石阶巷和屋顶的压石","https://paper.people.com.cn/rmrb/html/2024-08/31/nw.D110000renmrb_20240831_1-08.htm"],
+  tongleHarvest: ["《浙江日报》陈黎明、黄立康、张帆 · 汉英家收玉米，粮草架迁到寨外","https://zjnews.zjol.com.cn/zjnews/202410/t20241023_30597418.shtml"],
+  zhubalongShop: ["四川在线王眉灵等 · 两乡隔江相望，普布和拉姆在四川岸开店","https://sichuan.scol.com.cn/ggxw/202409/82607944.html"],
+  zhubalongEast: ["巴塘县人民政府 · 竹巴龙乡西面隔江是芒康县","https://www.batang.gov.cn/xzhen/article/278487"],
+  zhubalongWest: ["芒康县人民政府 · 乡镇名录里的朱巴龙乡","https://mangkang.changdu.gov.cn/mkx/c101895/202506/e4c56eed7cac48e5871d4d2168d6f37f.shtml"],
   heqingChisels: ["《人民日报》叶传增 · 李耀华刻手镯用的錾刀和银壶上的牡丹","https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html"],
   heqingPeony: ["云南网段苏航等 · 李耀华的工坊、錾刀和黄金花蕊","https://society.yunnan.cn/system/2024/04/27/033030814.shtml"],
   heqingPatrol: ["人民网刘怡 · 寸玉周在东草海养鱼，后来进了草海湿地巡护队","http://yn.people.com.cn/n2/2024/1116/c378439-41044278.html"],
@@ -360,7 +370,8 @@ const columnLibrary = {
     fieldReferences: {
       1: ["gangtuo-bridge","place"]
     },
-    sources: [columnSources.gangtuoBank, columnSources.gangtuoSpans, columnSources.gangtuoShop]
+    sources: [columnSources.gangtuoBank, columnSources.gangtuoSpans, columnSources.gangtuoShop],
+    related: ["zhubalong-banks"]
   }, {
     id: "chola-roadmen",
     title: "雀儿山通了隧道，山上的道班去哪儿了？",
@@ -387,6 +398,30 @@ const columnLibrary = {
     },
     sources: [columnSources.cholaComparison, columnSources.cholaKeeper, columnSources.zheduotangStop],
     related: ["banda-road"]
+  }, {
+    id: "zhubalong-banks",
+    title: "竹巴龙和朱巴龙，隔着金沙江差一个字",
+    summary: "普布和拉姆的老家各在金沙江一边。两人认识的地方，却远在拉萨。",
+    place: "zhubalong-east",
+    entry: ["zhubalong-east","zhubalong-west","zhubalong-bridge","zhubalong-south"],
+    sections: [
+      ["从桥往北看", [
+        "从巴塘县城沿国道 318 往芒康走，到了川藏交界，能看见两座桥跨过金沙江。往北看，江两边各有一片房子。",
+        "东岸是四川巴塘县竹巴龙乡，西岸是西藏芒康县朱巴龙乡。2024 年 8 月，竹巴龙乡乡长土登曲批告诉四川在线记者，两边的乡政府隔着江就能互相看见。",
+        "桥边还留着旧桥的一截桥面。从江岸望过去，桥面在水上戛然而止，背后两座桥却能从一岸连到另一岸。"
+      ]],
+      ["拉姆回娘家，过了桥还得上山", [
+        "在四川一侧，离桥不远的「兄弟情小商店」里，记者王眉灵等人见到了普布和拉姆。两口子正忙着理货、卖货。普布是竹巴龙人，拉姆是朱巴龙人。",
+        "两人结婚后，回到江边开店。拉姆还开了家小餐馆，普布开小货车帮人拉货。",
+        "拉姆的娘家在对岸山上。按记者当时记下的时间，从店里过桥回去，要一个多小时。",
+        "那时，他们的女儿在西藏上学。周末，她从西岸过江回四川，还帮父母看店。"
+      ]]
+    ],
+    sources: [columnSources.zhubalongShop, columnSources.zhubalongEast, columnSources.zhubalongWest],
+    related: ["gangtuo-bags"],
+    fieldPhotos: {
+      1: {satellite:"zhubalong-east"}
+    }
   }]},
   ranges: {title: "看山与看天", articles: [{
     id: "siguniang-ridge",
@@ -634,6 +669,7 @@ const columnLibrary = {
       ]]
     ],
     sources: [columnSources.dayanPlayers, columnSources.dayanPools, columnSources.dayanRivers],
+    related: ["taoping-channels"],
     fieldPhotos: {
       2: {key:"lijiang-water", caption:"大研古城的水车，左边的大轮高过屋檐，右边小轮的石座伸进河里"}
     }
@@ -701,6 +737,28 @@ const columnLibrary = {
     },
     sources: [columnSources.banyouDawn, columnSources.zoigeBanks, columnSources.zoigeLayers],
     related: ["benzilan-flood-silt"]
+  }, {
+    id: "taoping-channels",
+    title: "桃坪羌寨，井口下的水还在往前流",
+    summary: "寨前就是杂谷脑河。石屋底下那股水，却是从寨后的山上引来的。",
+    place: "taoping",
+    entry: ["taoping"],
+    sections: [
+      ["在井边听水声", [
+        "阿尔及利亚留学生 Bouchra 在中国网写到桃坪羌寨里的一条窄巷。两边的石墙高，抬头只能看见一线天光。",
+        "蹲在一处井口看倒影时，Bouchra 发现，脚下的泉水还在往前流。巷子里能听见水声。"
+      ]],
+      ["能掀开的石板", [
+        "羌寨的讲解员王利告诉游客，屋子底下四通八达的水网，起头只是一股山泉。",
+        "泉水进了寨子，沿着石板砌的暗沟分成几股，再各自分岔，流到一户户人家的屋底。沟上有些石板能活动。要用水时，寨里人把石板一掀，就能舀到水。",
+        "新华社记者王曦写到，水网的出水处曾经有五座磨坊。"
+      ]]
+    ],
+    sources: [columnSources.taopingWell, columnSources.taopingFlow, columnSources.taopingChannels, columnSources.taopingSlope],
+    related: ["lijiang-water"],
+    fieldReferences: {
+      1: ["taoping","place"]
+    }
   }]},
   wetlands: {title: "湖边细看", articles: [{
     id: "five-flower-water",
@@ -899,7 +957,7 @@ const columnLibrary = {
   }, {
     id: "heqing-birdwatcher",
     title: "鹤庆东草海，老寸填了自家的鱼塘",
-    summary: "小时候，寸玉周年年冬天看鸟，叫不上名字。六十多岁时，听听叫声，看看飞行的姿态，他就能把这些候鸟认出来。",
+    summary: "小时候，寸玉周常在冬天见到候鸟，却叫不上名字。六十多岁时，听听叫声，看看飞行的姿态，他就能把这些候鸟认出来。",
     place: "heqing-dongcaohai",
     entry: ["heqing-dongcaohai"],
     sections: [
@@ -1329,7 +1387,7 @@ const columnLibrary = {
       ]]
     ],
     sources: [columnSources.jikayiVisit, columnSources.jikayiTools, columnSources.jikayiCorner, columnSources.jikayiHammer],
-    related: ["shaxi-paving"]
+    related: ["shaxi-paving","tongle-roofs"]
   }, {
     id: "heqing-silver",
     title: "新华村，银匠左手里的那把刀",
@@ -1337,8 +1395,7 @@ const columnLibrary = {
     place: "heqing-xinhua",
     entry: ["heqing-xinhua"],
     sections: [
-      ["墙上的小锤", [
-        "新华村一间银器作坊的木墙上，挂着好几排小锤。有的锤头又细又长，有的短而粗。要看银匠怎样刻花，目光还得往锤头下面移一点。",
+      ["一朵祥云怎么刻出来", [
         "《人民日报》记者叶传增见过李耀华刻手镯。左手拿錾（zàn）刀，右手拿锤，锤子敲在刀上，刀尖沿着银面一点点挪，一朵祥云就出来了。",
         "李耀华自己做錾刀。2024 年云报的记者去采访时，他常用的只有四五把，手头最多时却有一百多把。"
       ]],
@@ -1353,5 +1410,29 @@ const columnLibrary = {
     ],
     sources: [columnSources.heqingChisels, columnSources.heqingPeony],
     related: ["nixi-black-pottery"]
+  }, {
+    id: "tongle-roofs",
+    title: "同乐老寨，屋顶上为什么压着石头？",
+    summary: "在同乐，站在巷子里就能看清木屋顶。秋收时，已经搬了家的村民还会回老屋做饭。",
+    place: "tongle",
+    entry: ["tongle"],
+    sections: [
+      ["石阶巷里的屋顶", [
+        "德钦县叶枝镇的同乐老寨，建在澜沧江东岸一面朝南的山坡上。房子挨得紧，一条条陡峭的石阶巷从中间穿过。",
+        "肖勤在《人民日报》上记下了巷子里的高低变化。刚才还在一间木楞房的火塘边看老人编麦秆，走了十几级台阶，眼前已是黑黝黝的木片屋顶。",
+        "这里的老屋拿木板当瓦。村民在斜屋顶上铺好木板，用木藤或竹条拴住，再压上石块，免得大风掀走木板。",
+        "再看墙角。筑墙的圆木横着垒，两端凿出凹凸的接口，和另一面墙伸来的圆木扣在一起。"
+      ]],
+      ["玉米棒进屋，玉米秆留在寨外", [
+        "2024 年秋收时，《浙江日报》记者陈黎明等人在同乐见到村民从山坡上背回一袋袋玉米棒。有些人家已经搬进新房，空下来的木楞房就当了临时粮仓。",
+        "为了防火，村里把粮草架挪到了寨外的路边，分散存放玉米秆和麦秆。",
+        "村民汉英已经住进了新房。记者见到她时，她正在自家的老木楞房里炒猪肉，等着招待来帮忙收玉米的乡亲。"
+      ]]
+    ],
+    sources: [columnSources.tongleSlope, columnSources.tongleSteps, columnSources.tongleHarvest],
+    related: ["jikayi-stones"],
+    fieldPhotos: {
+      1: {key:"tongle", caption:"从沟对面望向同乐，前排屋脊几乎和后排墙脚齐平"}
+    }
   }]}
 };

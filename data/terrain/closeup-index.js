@@ -299,5 +299,19 @@ const closeupForPlace={
   "baima1-se":"close-baima-pass",
   "baima1-nw":"close-baima-pass",
   "dulong-se":"close-dulong-tunnel",
-  "dulong-nw":"close-dulong-tunnel"
+  "dulong-nw":"close-dulong-tunnel",
+  "weizhou":"close-zagunao",
+  "taoping":"close-zagunao",
+  "xuecheng":"close-zagunao",
+  "ganbao":"close-zagunao",
+  "lixian":"close-zagunao",
+  "yezhi":"close-yezhi-valley",
+  "tongle":"close-yezhi-valley",
+  "shouguo":"close-yezhi-valley",
+  "zhubalong-east":"close-zhubalong",
+  "zhubalong-bridge":"close-zhubalong",
+  "zhubalong-south":"close-zhubalong",
+  "zhubalong-west":"close-zhubalong",
+  "jiasuding":"close-zongla",
+  "zongla-pass":"close-zongla"
 };
