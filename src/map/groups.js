@@ -176,6 +176,7 @@ function geographyOfGroup(group){
 // Eye side (degrees clockwise from north) and down-angle of each establishing shot.
 const groupComposition={
   lixiao:{side:180,angle:63,desktopZoom:1.18,mobileZoom:1.08},
+  'dege-valley':{side:180,angle:58,maxZoom:108,desktopZoom:1.2,mobileZoom:1.45},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},

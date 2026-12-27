@@ -1206,5 +1206,85 @@
     ],
     "basis": "回到沿江主路，继续北上转进秋那桶村道。",
     "source": "https://www.sohu.com/a/664954010_121637297"
+  },
+  {
+    "id": "daofu",
+    "categories": [
+      "north"
+    ],
+    "basis": "第一节总线路 2 的道孚，县城选鲜水镇。",
+    "source": "https://www.luhuo.gov.cn/lylx/article/451133"
+  },
+  {
+    "id": "luhuo",
+    "categories": [
+      "north"
+    ],
+    "basis": "总线路 2、3 均列炉霍在道孚与甘孜之间。",
+    "source": "https://www.luhuo.gov.cn/lylx/article/451133"
+  },
+  {
+    "id": "garze-town",
+    "categories": [
+      "north"
+    ],
+    "basis": "总线路 2 的甘孜县城，在此改接向马尼干戈的路书。",
+    "source": "https://www.luhuo.gov.cn/lylx/article/451133"
+  },
+  {
+    "id": "manigango",
+    "categories": [
+      "north"
+    ],
+    "basis": "骑行路书 D7 由甘孜到马尼干戈镇，D8 先经新路海。",
+    "source": "https://www.8264.com/youji/5730891.html"
+  },
+  {
+    "id": "yulongcuo",
+    "categories": [
+      "north"
+    ],
+    "basis": "德格站前的玉隆拉措即新路海，位于雀儿山隧道之前。",
+    "source": "https://www.bjnews.com.cn/detail/1761312888019541.html"
+  },
+  {
+    "id": "chola-old-pass",
+    "categories": [
+      "north"
+    ],
+    "basis": "仅作旧路地形对照。2017 年隧道通车，旧垭口排除在公路经停顺序之外。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82610524.html"
+  },
+  {
+    "id": "group:dege-valley",
+    "categories": [
+      "north"
+    ],
+    "basis": "第 6、7 条以色曲河、欧曲河说明县城形态。选县城、印经院和更庆寺三处。",
+    "source": "https://www.dege.gov.cn/kjgh/article/605737"
+  },
+  {
+    "id": "dege-town",
+    "categories": [
+      "north"
+    ],
+    "basis": "四川日报采访组穿过雀儿山隧道向西抵达德格县城，更庆镇在色曲河谷。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202409/82610529.html"
+  },
+  {
+    "id": "dege-press",
+    "categories": [
+      "north"
+    ],
+    "basis": "第 7 条列更庆寺、德格印经院与欧曲河两岸早期民居。取地图建筑轮廓质心，西面印经院、东面更庆寺按读图次序。",
+    "source": "https://www.dege.gov.cn/kjgh/article/605737"
+  },
+  {
+    "id": "gengqing-temple",
+    "categories": [
+      "north"
+    ],
+    "basis": "德格县城区划编号 2-17 的更庆寺。与印经院同一片区，地图建筑轮廓分立，二者无行程先后要求。",
+    "source": "https://www.dege.gov.cn/jczwgkzcwj/article/323800"
   }
 ]

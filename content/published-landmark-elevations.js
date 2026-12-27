@@ -16,5 +16,6 @@ const publishedLandmarkElevations={
   "tiger":{"metres":1769,"label":"上虎跳江面海拔","source":"丽江融媒 · 虎跳峡上段","url":"https://www.lijiang.cn/article/144804.html","approximate":true},
   "mangkang":{"metres":3870,"label":"县城海拔","source":"芒康县人民政府","url":"https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml","approximate":false},
   "zuogong":{"metres":3806,"label":"县城海拔","source":"左贡县人民政府","url":"https://zuogong.changdu.gov.cn/zgx/c105852/202101/ccedef6c929847d8876df48e888fad72.shtml","approximate":false},
-  "basu":{"metres":3260,"label":"县城海拔","source":"八宿县人民政府","url":"https://basu.changdu.gov.cn/bsxrmzf/c105852/202511/60cc9a77fc614a4db6bd917c627c236c.shtml","approximate":false}
+  "basu":{"metres":3260,"label":"县城海拔","source":"八宿县人民政府","url":"https://basu.changdu.gov.cn/bsxrmzf/c105852/202511/60cc9a77fc614a4db6bd917c627c236c.shtml","approximate":false},
+  "dege-town":{"metres":3240,"label":"县城海拔","source":"德格县人民政府","url":"https://www.dege.gov.cn/dgmj/article/157456","approximate":false}
 };

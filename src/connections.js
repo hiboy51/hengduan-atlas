@@ -1,4 +1,7 @@
 const placeConnections = {
+  "dege-town":[["dege-press","转入东侧的山谷，找印经院所在的老街区"]],
+  "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
+  "gengqing-temple":[["dege-town","到色曲河边，比较东西两岸的街区有多宽"]],
   "erdaoqiao":[["sinanda","沿西南侧的支谷，看四南达村怎样顺溪排开"]],
   "sinanda":[["bipeng-gate","往西找毕棚沟口，看看两条沟在哪里相接"]],
   "bipeng-gate":[["zhuangfang","沿理小路向西，在溪边找庄房村"],["longwang-hai","转进南侧的毕棚沟，看林间的龙王海"]],
@@ -263,7 +266,7 @@ const placeConnections = {
   'hulu-hai':[['dangling','顺谷向东北，看党岭村周围的山坡']],
   'garze-town':[
     ['garze-monastery','到城北山坡，看甘孜寺与河谷的高差'],
-    ['xinlong','顺雅砻江到新龙，看谷壁怎样逼近街区']
+    ['manigango','沿国道 317 往西北，找马尼干戈镇的岔路']
   ],
   'garze-monastery':[['garze-town','向南看甘孜县城和雅砻江边的滩地']],
   xinlong:[
@@ -305,7 +308,7 @@ const placeConnections = {
   "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["naba","沿江向南到普拉底，看房屋聚在河谷的哪一侧"]],
   "naba":[["ugong","往上游看贡山县城，找两岸街区之间的桥"],["fugong","向下游看福贡县城，比较街区沿江延伸的长度"]],
   chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
-  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["manigango","沿国道 317 向东看马尼干戈镇，找几条公路的交会处"]],
+  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["dege-town","穿过雀儿山隧道，看看德格县城怎样顺着两条河铺开"]],
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
     ['lenggu','向东北找山谷里的老冷古寺'],

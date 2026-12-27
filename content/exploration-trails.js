@@ -14,6 +14,11 @@ const travelTrails=[
     ['穿过邛崃山','lixiao-east lixiao-west'],
     ['小金段','daerpu xianghua jiesi daba chenmazi'],
     ['接国道 350 向东','shuangqiao siguniang-town']]],
+  ['north','道孚至德格','道孚到德格 甘孜至德格 甘孜到德格 川西北线 川藏北线 川藏北线东段 g317',[
+    ['道孚经炉霍到甘孜','daofu luhuo garze-town'],
+    ['沿国道 317 向西','manigango yulongcuo'],
+    ['另看旧垭口','chola-old-pass'],
+    ['穿过雀儿山隧道','group:dege-valley dege-town dege-press gengqing-temple']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],

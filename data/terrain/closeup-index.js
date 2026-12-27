@@ -217,5 +217,7 @@ const closeupForPlace={
   "bing-town":"close-nu-villages",
   "nu-shimen":"close-nu-villages",
   "wuli":"close-nu-villages",
-  "qiunatong":"close-nu-villages"
+  "qiunatong":"close-nu-villages",
+  "dege-town":"close-dege",
+  "gengqing-temple":"close-dege"
 };

@@ -83,7 +83,7 @@ const groupNames={
   sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
   jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
   'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟',
-  'lixiao':'理小路','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
+  'lixiao':'理小路','dege-valley':'德格','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
   'mangkang-valley':'芒康','yuqu':'左贡','banda-valley':'邦达','rawok':'然乌',
   'yanjing':'盐井','lijiang-basin':'丽江坝','hutiao-villages':'虎跳峡','sanba':'白地',
   'jiantang':'建塘','nixi-valley':'尼西','deqin-valley':'德钦','pihe-valley':'匹河',

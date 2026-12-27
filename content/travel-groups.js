@@ -2282,5 +2282,57 @@ const travelGroups ={
         "https://www.sohu.com/a/664954010_121637297"
       ]
     ]
+  },
+  "dege-valley": {
+    "title": "德格县城与印经院",
+    "area": "close-dege",
+    "lead": "德格的街区像个倒向一边的「丁」字。长的一笔沿色曲河南北伸展。顺着欧曲河向东，短的一笔上先是印经院，再往里是更庆寺。",
+    "aliases": [
+      "德格",
+      "更庆镇",
+      "欧曲河",
+      "色曲河",
+      "德格印经院",
+      "更庆寺"
+    ],
+    "members": [
+      {
+        "id": "dege-town",
+        "place": "dege-town",
+        "label": "德格县城",
+        "kind": "town",
+        "mapLabel": "更庆镇",
+        "overviewPriority": true
+      },
+      {
+        "id": "dege-press",
+        "place": "dege-press",
+        "label": "德格印经院",
+        "kind": "site",
+        "mapLabel": "印经院",
+        "overviewPriority": true
+      },
+      {
+        "id": "gengqing-temple",
+        "place": "gengqing-temple",
+        "label": "更庆寺",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "德格县自然资源和规划局 · 县城沿两河扩展的过程",
+        "https://www.dege.gov.cn/kjgh/article/605737"
+      ],
+      [
+        "德格县政府 · 县城位置与海拔",
+        "https://www.dege.gov.cn/dgmj/article/157456"
+      ],
+      [
+        "德格县政府 · 城区分区表第 2-17 片区",
+        "https://www.dege.gov.cn/jczwgkzcwj/article/323800"
+      ]
+    ]
   }
 };
