@@ -1,0 +1,39 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "text",
+      "old": "https://yn.yunnan.cn/system/2022/02/06/031907032.shtml",
+      "query": "“白马雪山垭口” 老路 国道 214 德钦 隧道 2025 2026 / “滇藏公路通车50周年：山河之间 长路向前” 新华网 胡超 / 白马雪山 云岭 金沙江 澜沧江 分水岭",
+      "checked": [
+        "https://yn.yunnan.cn/system/2022/02/06/031907032.shtml",
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html",
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11",
+        "https://m.yunnan.cn/system/2026/07/07/034071350.shtml",
+        "https://finance.people.com.cn/n1/2025/1023/c461144-40588028.html",
+        "https://www.mee.gov.cn/ywgz/zrstbh/swdyxbh/202306/t20230621_1034288.shtml",
+        "https://www.yndaily.com/html/2026/yunxinwen_0827/144787.html"
+      ],
+      "selected": [
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11"
+      ],
+      "note": "旧云南网路线推荐列垭口，2027-02-07 起超期。新华网 2026-07-06 15:53:10 原组图第 11 页，胡超署名的上下拼版说明分清白马雪山老滇藏公路、垭口与 2016-10-31 通车的隧道。第 1 页交代国道 214 线。云南网次日转发不另计。仅采用文字，不用航拍代替地点照。金沙江、澜沧江间的位置另核人民网王晓宇图文和图集云岭山系依据。老路翻岭不等于当前必须经过垭口。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27",
+      "query": "“四川泸沽湖风景名胜区总体规划” 2025 2026 最新 “大草海” / 盐源县 走婚桥 草海 湿地 水草 水道 site:gov.cn / 四川人大 大草海 生态之变 发展之机",
+      "checked": [
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27",
+        "https://www.scspc.gov.cn/xfjj/202412/157821.html",
+        "https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html",
+        "https://sichuan.scol.com.cn/ggxw/202412/82861490.html",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A"
+      ],
+      "selected": [
+        "https://www.scspc.gov.cn/xfjj/202412/157821.html"
+      ],
+      "note": "旧规划第 27 页列大草海与小草海，封面 2022 年 3 月，2027-03-02 起超期。新版搜索摘要仍指同一文件。原专题和此处地点分开核。四川人大网杨恬 2024-12-20 现场稿写明走婚桥下成片水草间分散的水面，大草海中部和出湖口由湖区管理处王明全介绍。两处同文只用现有入口。四川在线石小宏另在 12 月 10 日现场记走婚桥所在大草海。湖东侧位置与弯曲水道另看 2026-10-25 的 close-lugu 与 core-lugu-walking-bridge 图幅。"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "previous": "docs/material-review/settlement-sources.json · places",
+  "method": "先核六处旧记录。按地名、坐标查开放许可，随后在新建无登录 Chromium 会话中看原帖。checked 包含复核页和检索地址，页面受限或无照片时另注。",
+  "places": [
+    {
+      "id": "lixiao-west",
+      "subject": "理小隧道 · 小金洞口",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“从小金” “理小路” 隧道口 反穿 理县方向 自驾 2026 2025 / “理小隧道” “大二普” “入口” 原帖 / “一路风歌” “自驾游理小路四姑娘山” 上篇 同次行程"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.3214268%7C102.7106016&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.3214268%7C102.7106016&ggsradius=6000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.3214268%7C102.7106016&ggsradius=5500&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://club.autohome.com.cn/bbs/threadowner/cfa1f56f0815f81b/115320421-1.html",
+        "https://club.m.autohome.com.cn/bbs/thread/cfa1f56f0815f81b/115320421-1.html",
+        "https://i.autohome.com.cn/3476536/home.html",
+        "https://club.autohome.com.cn/bbs/threadowner/6b27d238d0a8ebd9/116560835-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html",
+        "https://www.meipian.cn/5e8cw1xm",
+        "https://sichuan.scol.com.cn/ggxw/202612/83381598.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "汽车之家一路风歌《自驾游理小路四姑娘山（下）》从陈麻子桥经大二普往理县，紧接“过了这个隧道”一行下方第 1 图。两次无登录实看，车前正对洞门，右侧另有小洞和雨刷。发帖时间 2026-06-08，未写旅行日期。站内公开图片未保留 EXIF 日期，未查到同次行程上篇，作者页及手机页有验证提示。不能按发帖日登记。另一篇 2026 年 10 月返程只见堵车和林木。羊马由理县进洞，出洞后为开阔草甸。 美篇云听风水返程 18:27 段前一图只能辨出车前方的隧道内部。其后有红衣人和打卡牌的洞门照对应下一行所写理县梭罗沟大梁湾棚子，附洞在左侧，不能当成小金端。",
+      "commons": {
+        "radiusM": 6000,
+        "returned": 0,
+        "busyResponses": 2,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null
+    },
+    {
+      "id": "liangtaigou",
+      "subject": "凉台沟 · 情人谷",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“阳光情人谷” 梭罗沟 凉台沟 理县 游记 2025 2026 / “K20+900” 情人谷 7月17日 现场照片 抢通 / 理小路 2026年12月 冰雪 摄影"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.3880081%7C102.8756933&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://www.meipian.cn/5e8cw1xm",
+        "https://sichuan.scol.com.cn/ggxw/202612/83381598.html",
+        "https://www.ablixian.gov.cn/lxrmzf/c100051/202607/2142cd6105aa4700afbb7b40c6203cd9.shtml",
+        "https://aba.scol.com.cn/jrab/202607/83289735.html",
+        "https://club.autohome.com.cn/bbs/thread/8edd2547daa0fef3/108434144-1.html",
+        "https://bbs.8264.com/errortips.htm?returnurl=%2Fthread-5772982-1-1.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "美篇云听风水《川青甘自驾游第4站》“理小路情人谷”41 秒短片后的第 1 张照片，能辨小桥、溪流和游人。附近另有树下帐篷。未见沟口石滩和公路南折的同框证据，文中记时刻而缺旅行日，2025-06-22 是页面日期。四川在线 2026-12-25 廖辉、江澜组图，第 1 图是 12 月 21 日雪中山路俯视，第 3 与第 7 图是大二普，凉台沟泛称不足以锁定沟口。理县及四川在线 7 月通报可定位情人谷路段，未见带日期和摄影者的适用地面照片。8264 要求验证。",
+      "commons": {
+        "radiusM": 8000,
+        "returned": 2,
+        "busyResponses": 0,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null,
+      "candidateDateEvidence": {
+        "url": "https://sichuan.scol.com.cn/ggxw/202612/83381598.html",
+        "takenOn": "2026-12-21",
+        "use": "仅第 1、3、7 图，日期来自对应图注和 2026 年 12 月报道，机位不符。"
+      }
+    },
+    {
+      "id": "sinanda",
+      "subject": "四南达村",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“四南达村” “四南大村” 朴头镇 理县 村口 民宿 摄影 2025 2026 / 阿坝 四南达 现场 自然资源局"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.3992096%7C103.0604528&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://www.abazhou.gov.cn/abazhou/c110053/202606/43d992e8ddd64a3c9427b9bbc038aaa3.shtml",
+        "https://you.ctrip.com/travels/lixian1445566/3965777.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://www.meipian.cn/5e8cw1xm"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "阿坝州自然资源局 2026-06-29 文中查到四南达行云酒店崩塌隐患点，图中仅见撑伞人员和沟道。走访跨三县，无单图地点、摄影者及具体拍摄日。携程第一家乡村民宿地址明确，但原帖已在 2020 年发布。零公里路牌或附近景点不能代替村屋。",
+      "commons": {
+        "radiusM": 8000,
+        "returned": 3,
+        "busyResponses": 0,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null
+    },
+    {
+      "id": "zhuangfang",
+      "subject": "庄房村",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“庄房村” “理小路” 毕棚沟 朴头镇 车友 游记 村庄 2025 2026 / “庄房村” 酒店 御澜华庭 阿坝日报 走访"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.414817%7C102.977854&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.414817%7C102.977854&ggsradius=6000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.414817%7C102.977854&ggsradius=5500&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html",
+        "https://www.abadaily.com/abrbs/abrb/202512/24/c221640.html",
+        "https://sclyxw.com/contents/20210806/2149.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "复开羊马原帖第二日到店段，门外两张仍显示加载失败。可见的电梯厅无村景。原帖首页载 2026 年 5 月 23 至 26 日但自称三天，未推算单日。2025 年 12 月 24 日阿坝日报有进村走访，未核得带日期的村景。四川文化旅游网另一村庄报道的检索结果日期为 2021 年 8 月，已早于窗口。",
+      "commons": {
+        "radiusM": 6000,
+        "returned": 1,
+        "busyResponses": 2,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null
+    },
+    {
+      "id": "xianghua",
+      "subject": "向花村",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“向花村” “别斯满藏寨” 结斯乡 2024 2025 2026 摄 / site:scpo.cn 小金县结斯乡向花村 / 羊马 理小路 向花村"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.1965985%7C102.5681902&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.1965985%7C102.5681902&ggsradius=6000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.1965985%7C102.5681902&ggsradius=5500&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://sj.scpo.cn/detail/11094",
+        "https://sj.scpo.cn/detail/11098",
+        "https://sj.scpo.cn/detail/11097",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c100050/202401/546e9fe2636f46ee8ac348f12c4cf203.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c100052/202406/d891591becec4b199d97fb90dea12515.shtml",
+        "https://www.scjjrb.cn/2022/11/06/wap_99342951.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "轩视界 11094 实看有沿路石砌藏房，11098、11097 同题，公开页未核到单图拍摄日及摄影者。羊马原帖第 2 页“途经建设相当不错的向花村”后第 2 图（含第一张未加载图），路边石门楼前为金属护栏，未拍出村屋与河谷。路书记第三日 09:36，行程仅可限 2026-05-23 至 05-26。四川经济网 2022 年 11 月现场稿第 1、3 图为纺线人物，另见衣饰，未覆盖村景。",
+      "commons": {
+        "radiusM": 5500,
+        "returned": 0,
+        "busyResponses": 2,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null,
+      "candidateDateEvidence": {
+        "url": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "trip": "2026-05-23/2026-05-26",
+        "use": "仅供核图，作者行程首尾与天数不吻合，不指定某日。"
+      }
+    },
+    {
+      "id": "daba",
+      "subject": "结斯乡 · 大坝村",
+      "role": "地点",
+      "query": [
+        "按图钉坐标查询 Wikimedia Commons 地理邻域和拍摄日、许可。以地名和理小路交叉查询 Commons、Flickr。",
+        "“结斯乡大坝村” 乡村振兴 农田 生菜 2024 2025 2026 照片 / “小金县” “大坝村” 高半山 村屋 -大二普"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.0869154%7C102.5400298&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://epaper.scdaily.cn/shtml/scrb/20240627/1014267.html",
+        "https://cpc.people.com.cn/n1/2025/0227/c166757-40427381.html",
+        "https://www.scspc.gov.cn/aba/202506/142872.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c100050/202409/591a2858b55a4b959fd2ced8c828ca1a.shtml",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "note": "四川日报 2024-06-27 报道 6 月 22 日高山蔬菜基地，未定位村屋和坡地同框照片。四川人大网李源 2025-06-25 稿走访多村，前两幅为室内展陈，第三幅为户外查访，未标明是哪一村。2 月 6 日村庄采访不代表远处牧场的位置。小金县 9 月 7 日调研跨多个村，无单图来源。",
+      "commons": {
+        "radiusM": 8000,
+        "returned": 4,
+        "busyResponses": 0,
+        "decision": "没有五年内可用的地面实拍。繁忙请求不计零结果。"
+      },
+      "takenOn": null
+    }
+  ],
+  "otherUses": {
+    "observation": "六点均按地点查，未新增观景方向。",
+    "article": "理小路原专题中凉台沟与大二普卫星图、理县端洞口原帖分开。未查获可嵌的专题封面。"
+  }
+}
