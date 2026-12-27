@@ -565,7 +565,7 @@ const columnLibrary = {
   }, {
     id: "ranwu-silt",
     title: "然乌湖，水浑的时候，盐度反倒低",
-    summary: "三月拍的湖岸还挂着冰，近岸的水已经泛青。另一张夏天的照片里，湖水却是灰褐色。要分清湖水的颜色和它的含盐量，可以先看一张滤膜。",
+    summary: "三月的照片里，湖面还结着冰，近岸的水已经泛青。另一张夏天的照片里，湖水却是灰褐色。要分清湖水的颜色和它的含盐量，可以先看一张滤膜。",
     place: "ranwu-lake",
     entry: ["ranwu","ranwu-lake","laigu"],
     sections: [
