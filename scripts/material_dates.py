@@ -217,6 +217,11 @@ def media_uses(photos, tiles):
                 raise ValueError(f"Missing section for {name} in {slug}")
         for section, plate in article.get("fieldPhotos", {}).items():
             slot = f"article/{slug}/{section}"
+            if "earlier" in plate:
+                early, late = plate["earlier"], plate.get("key")
+                if "satellite" in plate or not late or early == late:
+                    raise ValueError(f"Expected two different field photographs for {slot}")
+                yield picture(slot, early, ("landmark",))
             if "compare" in plate:
                 check_pair(plates, plate.get("satellite"), plate["compare"])
             if "satellite" in plate:

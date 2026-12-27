@@ -323,7 +323,7 @@ def check_data():
     check_pass_roads(read_literal("data/vectors/pass-roads.js"), coordinates, elevations)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"
-    # A plate specific to an article must carry that article's ID and be used in its fieldPhotos.
+    # Check article-specific photographs in their actual cover or section.
     columns = (PROJECT / "content/column-library.js").read_text(encoding="utf-8")
     article_photos = set()
     plates_index = read_literal("content/satellite-plates.js")
@@ -348,12 +348,16 @@ def check_data():
         article_id = re.match(r"""['"]([a-z0-9-]+)['"]""", article).group(1)
         assert article_id not in article_ids, article_id
         article_ids.add(article_id)
+        cover = article_id + "-cover"
+        if re.search(r"""\bimage\s*:\s*['"]""" + re.escape(cover) + r"""['"]""", article):
+            assert cover in photos, f"Missing article cover {cover}"
+            article_photos.add(cover)
         for number, reference in illustrations.get(article_id, {}).items():
             assert number.isdigit() and int(number) > 0 and reference["role"] == "illustration", article_id
             assert reference["title"] and reference["source"] and urlsplit(reference["url"]).scheme == "https", article_id
             assert reference["dateEvidence"] and reference["takenOn"], article_id
         for plates in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
-            keys = set(re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            keys = set(re.findall(r"""\b(?:key|earlier)\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
             satellite_keys = set(re.findall(r"""\b(?:satellite|compare)\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
             used_crops.update(satellite_keys & crops.keys())
             assert satellite_keys <= plates_index.keys(), f"Missing satellite plate in {article_id}"

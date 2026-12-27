@@ -123,6 +123,23 @@ class ReplacementTests(unittest.TestCase):
                 ('use/chapter/overview/plate/landmark/peak-view', self.new[1]),
             })
 
+    def test_article_cover_and_two_consecutive_field_photos(self):
+        photos = [(self.new[0], dict(url=self.new[1])),
+                  ('landmark/ice-cover', dict(url='https://example.org/sky')),
+                  ('landmark/ice', dict(url='https://example.org/snow'))]
+        with self.atlas(photos) as write_library:
+            write_library("id:'ice',image:'ice-cover',fieldPhotos:{1:{earlier:'ice',key:'peak-view'}}")
+            used = review.inventory()
+            self.assertIn(('use/cover/ice/landmark/ice-cover', 'https://example.org/sky'), used)
+            self.assertIn(('use/article/ice/1/landmark/ice', 'https://example.org/snow'), used)
+            self.assertIn(('use/article/ice/1/landmark/peak-view', self.new[1]), used)
+            write_library("id:'ice',fieldPhotos:{1:{earlier:'peak-view',key:'peak-view'}}")
+            with self.assertRaisesRegex(ValueError, 'two different'):
+                review.inventory()
+            write_library("id:'ice',fieldPhotos:{1:{earlier:'missing',key:'peak-view'}}")
+            with self.assertRaisesRegex(ValueError, 'Missing image'):
+                review.inventory()
+
     def test_same_post_tracks_each_section_target_and_original_picture(self):
         url = self.old[1]
         first = dict(url=url, role='place', title='入口（「上山」一段第 2 图）')

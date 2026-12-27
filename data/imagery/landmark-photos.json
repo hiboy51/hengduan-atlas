@@ -168,6 +168,32 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
     "width": 900
   },
+  "feilai-morning": {
+    "alt": "淡金色的梅里雪山下，近处的山脊和五座白塔还在暗处",
+    "author": "瑞丽江的河水",
+    "caption": "6:51:25，沿着亮起来的雪脊往左看，画面最左边的尖峰也带上了金色",
+    "dateEvidence": "Commons 文件页 Date 为 10 May 2025, 06:51:25。同页 EXIF Date and time of data generation 核到当日 06:51，Canon EOS R8，29 毫米，1/60 秒，f/4，ISO 100。",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-10",
+    "title": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 05.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_05.jpg",
+    "width": 900
+  },
+  "feilai-morning-cover": {
+    "alt": "飞来寺观景台的五座白塔，背后是还带着蓝色的雪峰",
+    "author": "瑞丽江的河水",
+    "caption": "6:32:56，雪峰和白塔都泛着淡蓝色",
+    "dateEvidence": "Commons 文件页 Date 为 10 May 2025, 06:32:56。同页 EXIF Date and time of data generation 核到当日 06:32，Canon EOS R8，29 毫米，1/60 秒，f/4，ISO 1600。",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-10",
+    "title": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_01.jpg",
+    "width": 900
+  },
   "feilai-view": {
     "alt": "飞来寺观景台望见日出的梅里雪山完整山脊",
     "author": "瑞丽江的河水",
@@ -325,9 +351,9 @@
     "width": 900
   },
   "jiegu-valleys": {
-    "alt": "从桥边看结古北山的寺院",
+    "alt": "结古城里的街道和山坡上的寺院",
     "author": "Wikiwakhan",
-    "caption": "从结古城里的桥边望去，红墙和白塔高出沿街的楼房",
+    "caption": "结古北山的红墙高过沿街的楼房",
     "dateEvidence": "Commons 原文件页，SONY ILCE-7C，Date and time of data generation 08:30, 23 July 2026。无坐标，依原作者单图说明与画面核地点。",
     "height": 600,
     "license": "CC0 1.0",
