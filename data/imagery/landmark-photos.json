@@ -116,11 +116,11 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E9%92%A6%E5%8E%BF%E5%8D%97%E5%9D%AA%E8%A1%97_-_2025-05-10_03.jpg",
     "width": 900
   },
-  "diexi": {
-    "alt": "两山夹着狭长的叠溪海子",
+  "diexi-upper": {
+    "alt": "叠溪大海子两侧的山坡，山脚伸进水中",
     "author": "EditQ",
-    "caption": "叠溪海子在两岸陡坡之间收窄，远处的山脚一层层伸进水里",
-    "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
+    "caption": "左边的山脚伸进水里，右岸是陡坡。按岸线和山脊上的电塔推测，拍摄地在大海子东岸",
+    "dateEvidence": "EditQ 的 Commons 原片 EXIF DateTimeOriginal 为 2023 年 9 月 11 日。原题为 Diexi Lake，未分大小海子。根据东岸观景点对面的岸线、山脊和电塔分布推定为大海子，未见原图 GPS。",
     "height": 675,
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",

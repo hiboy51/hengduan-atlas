@@ -111,6 +111,12 @@ const travelTrails=[
     ['经达日通到县城','group:sangduo-valley daritong sangduo zhaxigong'],
     ['穿珠角拉山到昂曲','group:eluozhen-bend jialin eluozhen'],
     ['往东进昌都','qamdo-town']]],
+  ['diexi-songping','叠溪与松坪沟','叠溪松坪沟 松潘至叠溪 松潘到叠溪 叠溪至松坪沟 叠溪到松坪沟 松坪沟游线 叠溪松坪沟景区',[
+    ['沿岷江从松潘南下','songpan group:diexi-upper-bank diexi-shawan diexi-upper'],
+    ['从叠溪镇看小海子','group:diexi-banks diexi-town diexi-lookout diexi'],
+    ['看西岸再进松坪沟','tuanjie-diexi lianghekou-songping'],
+    ['两座白腊海','group:baila-valley baila-lower baila-upper'],
+    ['从长海沿水磨沟下行','group:shuimo-valley songping-long songping-ink songping-white']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
     ['沿巴塘河往城南','yushu-quake'],
@@ -161,7 +167,7 @@ const travelTrails=[
   ['meadow','高原草甸','草甸 草原',[
     ['谷底草甸','luorong siguniang-changping chonggu zhangde-grassland maoya-grassland'],['高地草场','genie-eye tagong zesangla']]],
   ['lake','海子','川西海子',[
-    ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake cuopu-sisters xingyicuo genie-eye milk yading-five-color pearl']]]
+    ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi-upper diexi baila-lower baila-upper songping-long songping-ink songping-white dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake cuopu-sisters xingyicuo genie-eye milk yading-five-color pearl']]]
 ].map(([key,title,aliases,parts])=>{
   const stops=new Map();
   for(const [caption,ids] of parts) for(const id of ids.split(' ')) stops.set(id,{caption,index:stops.size});
@@ -170,7 +176,7 @@ const travelTrails=[
 // A region collects distinct approaches. Preserve stops on the side roads
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
-  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金','汶川至理县']],
+  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金','汶川至理县','叠溪与松坪沟']],
   ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康','囊谦至昌都']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖','茨中至康普']]
 ].map(([key,title,routes])=>{

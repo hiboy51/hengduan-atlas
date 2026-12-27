@@ -1,0 +1,3029 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "landmark/diexi",
+      "old": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+      "query": "Commons 叠溪/Diexi Lake、\"叠溪\" \"白牦牛\" \"上海子\" 观景台 大海子 叠溪海子 观景平台 上海子 东岸，\"叠溪大海子\" 叠溪海子 观景台 国道 白牦牛 骑牦牛 旅游  路边 213 大海子 湖岸，\"叠溪\" \"上海子\" 观景平台 \"牦牛\" 大海子 上海子 叠溪镇 车道 国道 游客 海子边，\"叠溪海子\" \"观景台\" 2025年 2026年 步道 \"碉楼\" 打卡 叠溪海子 观景台 石碑，site:meipian.cn \"叠溪海子\" \"观景台\"  叠溪镇 步道 碉楼 叠溪古城遗址 2025 2024，\"叠溪\" \"观景平台\" 叠溪海子 羌寨 镇上 徒步 自驾 观景台 2025 2026 地震",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+        "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+        "https://sj.scpo.cn/detail/282700",
+        "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ],
+      "selected": [
+        "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ],
+      "note": "保留 103.67、32.048 上的旧入口，依上下游辨为小海子。霍小鹏图 10 第 1 张在文中明示下海子。旧图按岸形、山肩和电塔比对移至大海子，标明推定，图像与署名均未改。"
+    }
+  ],
+  "scope": "松潘顺岷江到叠溪和松坪沟。11 处新增地点，沿用 1 个小海子旧入口，4 组，1 线。沿路先看两岸与下、上白腊海。在白石海旁转进水磨沟，乘车至长海后按实访次序下行。九寨沟长海不在本线。",
+  "outcome": [
+    "两河口村看分岔，不以路线上隧道位置代村中心。团结按隔湖看，不虚构横穿湖面。路序用于读图，不作通行或停车指引。",
+    "沙湾取国道旁聚落地名。平桥沟组、安置点和原村不混用。白蜡寨在不同尺度地图中有差异，保留两海之间的聚落群景，不标确切寨址或行政等级。",
+    "所有新点地形高度按图钉取样。报道里的水面值、景区平均高度、山口和镇区数据不得互用。查地名加海拔及高程、地方政府湖长资料、两份地灾资料、水磨沟实地行记和期刊图文，未采用新公布值。",
+    "旧 CC0 照从原入口移到上游，原片无 GPS。小海子与平台观景各用图 10 不同照片。长海、墨海、白石海按 7 月 19 日下行记录，镇上民宿照片仅示较场村入夜门前活动。地点照与平台观景分核。",
+    "另查 叠溪镇 沙湾村 平桥沟 地灾 照片。州县动态叙述搬迁及防治工程，不能认作现村全景。"
+  ],
+  "shawan": [
+    "https://abazhou.gov.cn/abazhou/c110053/202504/1bd976e2671440109048c98d6563c353.shtml",
+    "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml"
+  ],
+  "research": {
+    "reviewed": "2026-12-27",
+    "window": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "start": "docs/material-review/text.json 原条“叠溪地震堰塞湖、松坪沟及旧城遗址”。先核 2016 年旧城方位留缺，另核 docs/diexi-025.md 历史记录及现有地标、图幅和松潘关联。",
+    "queries": {
+      "lakes": [
+        "叠溪 小海子 大海子 岷江 松坪沟 叠溪海子 after:2021-12-26",
+        "Xiaohaizi Dahaizi Diexi lakes Minjiang upstream Min River after:2022-01-01",
+        "叠溪 下海口 小海子 岷江 堰塞湖 叠溪镇 茂县 1933",
+        "叠溪 下海子 岷江 海子 叠溪大海子 叠溪小海子 after:2021-12-26"
+      ],
+      "town": [
+        "site:maoxian.gov.cn 叠溪镇 较场村 驻地 2025 2026 叠溪镇人民政府 团结村",
+        "茂县 松坪沟乡团结村 两河口 合并 团结村 村民",
+        "采购人 茂县叠溪镇人民政府 较场村 2026 政府采购",
+        "叠溪海子观景台 叠溪镇 观景平台 碉楼 叠溪镇 2025 2026 after:2021-12-27"
+      ],
+      "route": [
+        "叠溪 G213 叠溪海子 松潘 沙湾村 茂县 交通 国道213线 after:2021-12-26 site:gov.cn",
+        "S448 叠溪 G213 茂县 叠溪镇 路线 两河口 2025 after:2021-12-26",
+        "松坪沟 213 叠溪海子 景区 松潘 白石海 叠溪 after:2021-12-26 茂县 政府"
+      ],
+      "valley": [
+        "白石海 水磨沟 松坪沟 水磨沟口 叠溪 白石 海子 after:2021-12-26",
+        "白石海 公棚海子 松坪沟 白腊海 白石海子 after:2021-12-26",
+        "茂县 叠溪镇 白石海 墨海 after:2024-01-01 白腊寨 行走 官网 site:gov.cn"
+      ],
+      "ruins": [
+        "叠溪古城遗址 保护范围 坐标 茂县 蚕陵重镇 遗址 2025 site:gov.cn",
+        "叠溪古城遗址 叠溪镇 较场 叠溪城遗址 专项规划 经度 坐标 after:2021-12-26"
+      ]
+    },
+    "checked": [
+      {
+        "query": "lakes",
+        "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+        "published": "2024-05-13",
+        "evidence": "Ma、Chen、Xu，Frontiers in Earth Science 12:1414763，刊头 13 May 2024。第 2 节 Regional settings 图 1 后写岷江上游松潘、下游茂县。In addition 开头一段说明 1933 年地震形成的两座湖，上海子又名大海子，下海子又名小海子。",
+        "decision": "采用正文的湖名、地震与上下游关系。图 1C 标注底图拍于 2016-01-09，不作图集影像或现状地物依据。"
+      },
+      {
+        "query": "lakes",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+        "published": "2024-01-18",
+        "evidence": "茂县人民政府《岷江叠溪镇段、叠溪海子湖长、松坪沟、大桦木沟基本情况》题下 2024-01-18。正文叠溪海子段记 1933 年成湖、含大海子和下海口。松坪沟段载岷江右岸支流经两河口村入湖，干流有白石海子、白腊寨海子，支流水磨沟有长海、墨海。",
+        "decision": "沿用现有来源。与 2022 同站资料对照，河长姓名、职务及管护信息有更新，水系说明一致。下海口未见直接指名为下海子，不列为同义别名。"
+      },
+      {
+        "query": "lakes",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100100/202209/2636274a110c4d71b899c4474b8b5559.shtml",
+        "published": "2022-09-21",
+        "evidence": "茂县人民政府《岷江叠溪镇段、叠溪海子、松坪沟、大桦木沟基本情况》题下 2022-09-21。叠溪海子和松坪沟两段对水系的说明与 2024 年版一致。",
+        "decision": "核对原文历史，已有县网 2024 年新稿，不另列。"
+      },
+      {
+        "query": "town",
+        "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "published": "2026-07-25",
+        "evidence": "霍小鹏，科学网《叠溪-松坪沟周末行记》题下 2026-7-25 16:39。第四节图 9 前与图 10 后实地记镇在岷江台地，步道过碉楼到观景台，面前是下海子。第五节图 19、20 前及图 30 图注把白石海定位在水磨沟入口旁。图 21 至 25 间记录从长海下行经过墨海。",
+        "decision": "只取作者观察、路序和现场名称，不采用旧城全沉湖底之说，不据游记给出海拔、路程或车程。桌面链接读取失败，移动原页可读。图号仅作文字证据位置，未核照片。"
+      },
+      {
+        "query": "route",
+        "url": "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml",
+        "published": "2024-10-01",
+        "evidence": "阿坝州交通运输局《国庆假期出行，阿坝州路况提前看！》题下 2024-10-01。“国省干线普通公路”第 1 项为国道 213 汶川至茂县、松潘、若尔盖，列叠溪松坪沟景区和松洲古城。",
+        "decision": "仅取公路走向，不沿用假期通行信息。"
+      },
+      {
+        "query": "route",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100050/202210/c560eff0acf7438c93dd478888a1314d.shtml",
+        "published": "2022-10-19",
+        "evidence": "茂县人民政府《茂县十年磅礴巨变 谱写交通华章》题下 2022-10-19。“外通内畅交通网络逐步形成”段列 S448 叠溪至松坪沟公路恢复重建工程，文中另列松坪沟白石海码头。",
+        "decision": "核支线名称和编号，支线与国道交点按 OSM 共享节点确定。Web 直接打开失败，已公开下载核对原文 roads.html 236、248、250 行。"
+      },
+      {
+        "query": "route",
+        "url": "https://gs.ctrip.com/html5/you/travels/3164/4114244.html",
+        "published": "2025-01-02",
+        "evidence": "携程作者 xinyi2009123《梦幻九寨--九寨沟九日游》文尾 2025-01-02 发布，署 2023 年 10 月。D7 过松洲古城，在茂县境内公路旁停看叠溪海子，再往县城。D8 从墨海返景区门口到白石海，记又称公棚海。",
+        "decision": "可核从松潘方向经过叠溪的先后顺序及公棚海名称。没有证据表明作者在国道看到两湖全貌，也没有当天从叠溪直接转去松坪沟。勿据此推定海拔、精确停车位置或行车时刻。"
+      },
+      {
+        "query": "valley",
+        "url": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+        "published": "2025-11-27",
+        "evidence": "中国旅游报社，记者陈晨《初冬松坪沟 风光美如画》题下 2025-11-27 17:31:44。“据介绍”一段并列白石海、墨海、上白腊海、下白腊海、长海等。",
+        "decision": "采用景区地名及白腊海的腊字，不以并列次序推游览先后。"
+      },
+      {
+        "query": "town",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml",
+        "published": "2025-04-21",
+        "evidence": "茂县人民政府《茂县叠溪镇地质灾害避险搬迁项目建设有序推进》题下 2025-04-21。现场报道第二段指明叠溪镇较场村安置点，末段提及叠溪镇沙湾村 G213 线。",
+        "decision": "核较场村现实地名和沙湾村国道关系，不能把安置点等同于政府驻地或声称已完工。"
+      },
+      {
+        "query": "town",
+        "url": "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+        "published": "2026",
+        "evidence": "夏亭亭等《矿物岩石》2026 年第 46 卷第 1 期，页 174 第 1.2.1 节列团结村一级阶地 DX-2 钻孔经纬度和 2018 年钻探时间，页 175 图 2 图例区分钻孔星号、新磨村剖面矩形与团结村字样。",
+        "decision": "只用论文记载的地名和钻孔，非现行行政村清单或村址坐标。同期照片日期未见证据，不作图集影像。"
+      },
+      {
+        "query": "town",
+        "url": "https://lcj.sc.gov.cn/scslyt/gsgg/2024/11/26/4eb0aed2ab2c4c84b316aefd9eb9720f/files/%E9%99%84%E4%BB%B6.G0611%E7%BA%BF%E5%B7%9D%E4%B8%BB%E5%AF%BA%E8%87%B3%E6%B1%B6%E5%B7%9D%E6%AE%B5%E9%AB%98%E9%80%9F%E5%85%AC%E8%B7%AF%E5%AF%B9%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E3%80%81%E8%87%AA%E7%84%B6%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F%E5%92%8C%E4%B8%BB%E8%A6%81%E4%BF%9D%E6%8A%A4%E5%AF%B9%E8%B1%A1%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E4%B8%93%E9%A2%98%E6%8A%A5%E5%91%8A.pdf",
+        "published": "2024-10",
+        "evidence": "四川省林业科学研究院《G0611 线川主寺至汶川段高速公路对大熊猫国家公园自然资源、自然生态系统和主要保护对象影响评价专题报告》封面二〇二四年十月。2.4.4.1 叠溪段 E 线方案在岷江西侧依次穿越木耳寨村、团结村、龙池村，K 线另提岷江与黑水河交汇的两河口。",
+        "decision": "可用于团结地名与岸别交叉核对，不据拟建线路写现实路线，不混同松坪沟和黑水河两个两河口。"
+      },
+      {
+        "query": "town",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100131/201909/e76f51759f0948c480e914655a957a9a.shtml",
+        "published": "2026-02-17",
+        "evidence": "县网乡镇简介题下标 2026-02-17，首段记镇政府驻较场村，列 13 个行政村，其中列两河口、未列团结。",
+        "decision": "历史地址 201909，未证实本次修订内容。只作复核线索，不用网页更新时间续期，驻地海拔 2325 米也不移植到镇区点。"
+      },
+      {
+        "query": "town",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c102546/202002/8357cecd338141f0935f8c16e0b31090.shtml",
+        "published": "2025-02-17",
+        "evidence": "茂县政府机构职能页题下与 PubDate 标 2025-02-17，首行办公地址列叠溪镇较场村，current.html 236、244 行。",
+        "decision": "历史地址 202002，缺正文修订对照，仅交叉核对。"
+      },
+      {
+        "query": "town",
+        "url": "https://www.ccgp.gov.cn/cggg/dfgg/xjgg/202611/t20261105_27623849.htm",
+        "published": "2026-11-05",
+        "evidence": "中国政府采购网公告检索全文显示 2026年11月05日 10:10，茂县叠溪镇人民政府采购单位地址为较场村。",
+        "decision": "原站直开 403，不单凭检索页采用。"
+      },
+      {
+        "query": "town",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100053/202112/18da301c3fab4056953a8ce0f9451805.shtml",
+        "published": "2021-12-10",
+        "evidence": "茂县县域内片区划分初选方案，题下 2021-12-10。",
+        "decision": "不足五年时限要求。其他片区的同名团结村不移用。"
+      },
+      {
+        "query": "ruins",
+        "url": "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104050/201606/1a558bae2c9440c6b6cbd2bf4f14aa1f.shtml",
+        "published": "2016",
+        "evidence": "上轮 docs/material-review/text.json 撤下的地方志旧文。",
+        "decision": "仅追溯，不沿用旧文方位和距离。"
+      },
+      {
+        "query": "ruins",
+        "url": "https://www.openstreetmap.org/changeset/189277634",
+        "published": "2026-09-20",
+        "evidence": "变更集 189277634 创建 way/1560632790 并修改 node/4793413991。原始元数据见 changeset.json。",
+        "decision": "仅技术定位线索，同批编辑，标注所用底图为 Esri World Imagery，无考古证据或保护范围。"
+      },
+      {
+        "query": "ruins",
+        "url": "https://zrzykpywh.magtechjournal.com/article/2022/2096-9791/2096-9791-33-4-28.shtml",
+        "published": "2022",
+        "evidence": "《地震堰塞湖——灾害见证者》2022 年第 4 期，检索原文提及古城遗存、大海子和小海子。",
+        "decision": "原文直开失败，检索片段缺可定位的旧城边界；现状两湖已有更新的研究。"
+      },
+      {
+        "query": "valley",
+        "url": "https://www.sczl.cn/Lvyou/Info-2985.html",
+        "published": null,
+        "evidence": "旅行产品页将白石海又称公棚海子。",
+        "decision": "无原发证据，另找实地游记与地图对象。"
+      },
+      {
+        "query": "valley",
+        "url": "https://www.scmxtv.cn/mxtt_xx/166.html",
+        "published": null,
+        "evidence": "茂县融媒体中心检索摘要提及景区，未核得完整原文。",
+        "decision": "原站请求失败，不采。"
+      },
+      {
+        "query": "valley",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100086/201302/5f6fb70dd8ff4f8d80d91dbbda618b17.shtml",
+        "published": "2013",
+        "evidence": "县网旧版风景区总体规划。",
+        "decision": "超出期限，不采用。"
+      }
+    ],
+    "selected": [
+      "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+      "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+      "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+      "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml",
+      "https://www.maoxian.gov.cn/mxrmzf/c100050/202210/c560eff0acf7438c93dd478888a1314d.shtml",
+      "https://gs.ctrip.com/html5/you/travels/3164/4114244.html",
+      "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+      "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml",
+      "https://lcj.sc.gov.cn/scslyt/gsgg/2024/11/26/4eb0aed2ab2c4c84b316aefd9eb9720f/files/%E9%99%84%E4%BB%B6.G0611%E7%BA%BF%E5%B7%9D%E4%B8%BB%E5%AF%BA%E8%87%B3%E6%B1%B6%E5%B7%9D%E6%AE%B5%E9%AB%98%E9%80%9F%E5%85%AC%E8%B7%AF%E5%AF%B9%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E3%80%81%E8%87%AA%E7%84%B6%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F%E5%92%8C%E4%B8%BB%E8%A6%81%E4%BF%9D%E6%8A%A4%E5%AF%B9%E8%B1%A1%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E4%B8%93%E9%A2%98%E6%8A%A5%E5%91%8A.pdf"
+    ],
+    "limitations": [
+      "文字证据与定位对象分别登记，OSM 名称只作技术定位。现有地标沿岷江上溯松潘古城可保留，未验证精确车行里程、通行状态、停车处或行车视角。",
+      "沿国道从北向南先到大海子东侧，镇旁可在碉楼边平台望下海子。镇南路口转 S448 过江，向西北入松坪沟。松坪沟和水磨沟为不同级别水道，白石海不列在水磨沟支流中。",
+      "两河口聚落同名岷江与黑水河汇流处另有一处，入沟村界未经证实。团结地名可核，行政地位、精确聚落中心、古城边界、水磨沟汇口和入口精确点留缺。",
+      "仅核文字与地物几何，不含照片、机位实测或镇区公布海拔核验。"
+    ]
+  },
+  "supplement": {
+    "reviewed": "2026-12-27",
+    "window": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "start": "沿用 ../review.json 的村址、入口、河口与图幅缺口。只核论文、游记文字及技术定位，不补照片、路线通行或高程。",
+    "queries": {
+      "issue": [
+        "矿物岩石 2026年 第1期 2026年3月 成都理工大学 出版日期",
+        "10.19719/j.cnki.1001-6872.2026.01.13 在线出版 日期 出版时间 夏亭亭",
+        "site:kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/ 第46卷 3月",
+        "site:kwys.cdut.edu.cn 2026年3月25日 目次 矿物岩石 夏亭亭"
+      ],
+      "core": [
+        "Diexi DX-2 166.4 sediment core landslide paleoenvironment Fan Xia Tuanjie drill China sediment",
+        "叠溪 DX-2 166.4 团结村 湖相 沉积 钻孔 岩芯 2024 2025 冰消期",
+        "s11629-025-9874-y pdf Diexi full text core Czech China open download li repository"
+      ],
+      "settlement": [
+        "白蜡寨 叠溪镇 两河口村 组 白腊寨 村民 2026 2025",
+        "白腊寨 茂县 site:gov.cn after:2021-12-26 松坪沟 景区 两河口村 松坪沟村",
+        "松坪沟 白蜡组 叠溪镇 两河口村 白腊组 叠溪海子 白腊寨 松坪沟 民宿 2025",
+        "Bailazhai Diexi J MA 2022 Jiaochang geology section Ma 2022 Minjiang ancient lake deposits 2023 2024 village map"
+      ],
+      "route": [
+        "松坪沟 上白腊海 下白腊海 白石海 沿途 顺序 上行 白腊寨 after:2022-01-01",
+        "松坪沟 上白蜡海 下白蜡海 白石海 2026 2025 2024 游记 after:2021-12-27",
+        "经过下白蜡海 白蜡寨 上白蜡海 松坪沟 蓝冰白玉翡翠湖 旅途收藏 2022",
+        "白石海 水磨沟 松坪沟 水磨沟口 叠溪 白石 海子 after:2021-12-26",
+        "地震堰塞湖——灾害见证者 李忠东 2022 04 28 自然资源科普与文化 原刊 出版日期"
+      ]
+    },
+    "checked": [
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf",
+        "published": "2026-03-25",
+        "evidence": "《矿物岩石》官网当期目次第 1 页左栏印第 46 卷第 1 期、总 183 期、2026 年 3 月 25 日。右栏“沉积岩与能源地质学”第二篇列夏亭亭、范宣梅、何伟、丁之勇，起页 173。页底期刊参数 2026—03，英文目录第 2 页 Mar, 2026。",
+        "decision": "直接核中文目次，日期为正刊标示日。未用网络首发地址编码、改回日、文件创建日或网站时间。tmp/pdfs/issue.pdf，SHA-256 9691c88bfd448dd16fee2422dcbcca46f43f7458fb383f39a936e834712cae19。"
+      },
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+        "published": "2026-03-25",
+        "evidence": "夏亭亭等《岷江上游古堰塞湖沉积常量元素指示的物源及古环境变化》，《矿物岩石》46(1) 173–188。期刊官网当期目次第 1 页左栏标 2026 年 3 月 25 日，右栏起页 173（https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf）。页 174 §1.2.1 记团结村一级阶地、DX-2 坐标与沉积物总厚度 166.4 米。页 175 图 2 分钻孔与新磨村剖面，页 176 表 1 及正文列岩性、112 件样品。",
+        "decision": "按中文原文保留经纬度的秒位。图 2 星号为钻孔、矩形为新磨村剖面，数字为深度。正文为五个地层单元，不能和英文论文三段逐一对应。"
+      },
+      {
+        "query": "core",
+        "url": "https://link.springer.com/article/10.1007/s11629-025-9874-y",
+        "published": "2025-12-23",
+        "evidence": "Li、Jansen、Carling、Çiner、Fan，Journal of Mountain Science 22(12) 4464–4489。Springer 题下 Published 与文末 Version of record 均为 23 December 2025，摘要明确 DX-2 长约 166 米。",
+        "decision": "正文证据用 JMS 原刊 PDF，出版日核此页及 JMS 文章页 citation_online_date。"
+      },
+      {
+        "query": "core",
+        "url": "https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf",
+        "published": "2025-12-23",
+        "evidence": "Li 等《Journal of Mountain Science》2025 年第 22 卷第 12 期，原刊页 citation_online_date 和 Springer 原文 https://link.springer.com/article/10.1007/s11629-025-9874-y 的 Version of record 均为 2025-12-23。印刷页 4466 图 1c、d 分别标出团结、较场、DX-2 与另孔 ZK-2，页 4468 §3、§4.1 记团结最低一级阶地、岩芯长 166.4 米、回收率约 98% 及三段岩性，页 4469–4470 图 2、3 为柱状图与砾石层。",
+        "decision": "原站 PDF 带前置封页，印刷页 4466、4468、4469、4470、4472 分别在文件第 4、6、7、8、10 页。图 4a 可见弯曲纹层和细裂隙，图 4f 标示火焰构造。仅用论文文字与图注作研究核对，不复制照片。tmp/pdfs/jms.pdf SHA-256 546b687cee6bf273eb9b0f2e8ce67402efc280d1061023ddd2eb9a8be2b037c4。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+        "published": "2024-05-13",
+        "evidence": "Ma、Chen、Xu，Frontiers in Earth Science 12:1414763，原刊首页 PUBLISHED 13 May 2024。页 4 图 1B 将 Bailazhai、Tuanjie Village、Jiaochang Village 分开标注。第 2 节图 1 后记松潘在上游、茂县在下游，上海子又名大海子，下海子又名小海子。页 7 图 3A 另标 Bailazhai。",
+        "decision": "仅核地名和相对方位。Bailazhai 两图坐标刻度下的点位不重合，不重建村界或选精确点。图 1C 底图为 2016 年，弃用。tmp/pdfs/ma.pdf SHA-256 7fb235cbe8059bfa66e8e12f4d2db625a8a8c9380ed9dbf6247f36c1aad2c7d0。"
+      },
+      {
+        "query": "route",
+        "url": "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+        "published": "2024-01-18",
+        "evidence": "茂县人民政府题下 2024-01-18，松坪沟段说明该沟经两河口村注入叠溪海子，白石海子、白腊寨海子在松坪沟干流，长海、墨海在支流水磨沟。",
+        "decision": "沿用上批现行县网资料。水文归属优先按该资料，入口旁的白石海位于主沟。"
+      },
+      {
+        "query": "route",
+        "url": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+        "published": "2025-11-27",
+        "evidence": "中国旅游报社陈晨《初冬松坪沟 风光美如画》题下 2025-11-27 17:31:44。“据介绍”段列上白腊海、下白腊海、白石海、墨海、长海。",
+        "decision": "上、下白腊海采用腊字，OSM 对应几何名分别作上、下白蜡海。报道是并列列举，不作路线先后。"
+      },
+      {
+        "query": "route",
+        "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "published": "2026-07-25",
+        "evidence": "科学网霍小鹏《叠溪-松坪沟周末行记》题下 2026-7-25 16:39。第五节图 19 至 21 间记从镇上到水磨沟入口，乘观光车上至长海。图 21 至 25 间记从长海下行沿步道经过墨海，图 30 图注称白石海在入口旁。",
+        "decision": "取实际游览顺序。原文未记自驾进支谷，不据此承诺当日线路、开门时间或停车点。"
+      },
+      {
+        "query": "route",
+        "url": "https://gs.ctrip.com/html5/you/travels/3164/4114244.html",
+        "published": "2025-01-02",
+        "evidence": "携程 xinyi2009123《梦幻九寨--九寨沟九日游》文尾 2025-01-02 发布，署 2023 年 10 月。D8 乘车至长海，后从墨海回到门口白石海，另记白石海又称公棚海。",
+        "decision": "与原名公棚海子的 OSM 关系和县政府干流归属交叉核实。"
+      },
+      {
+        "query": "issue",
+        "url": "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2025/1/9446da75-1a79-4db3-b894-369a1812d935.pdf",
+        "published": "2025-03-25",
+        "evidence": "第 45 卷第 1 期。",
+        "decision": "另有第 46 卷第 1 期的官方原目次，不用前一年的刊期推断。"
+      },
+      {
+        "query": "core",
+        "url": "https://link.springer.com/content/pdf/10.1007/s11629-025-9874-y.pdf",
+        "published": "2025-12-23",
+        "evidence": "出版商文章页的开放下载链接。",
+        "decision": "此地址请求 503，已改核期刊自有站点公示的同一 DOI 全文。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://you.ctrip.com/travels/MaoCounty3164/4039861.html",
+        "published": "2024-04-25",
+        "evidence": "携程沿沿《观松坪沟景色、古羌城开城仪式》，题前与文末标 2024-04-25 发布，正文记 2021 年 10 月 28 日旅行。“从蚕陵镇”段作白蜡村，称公路两侧有民宿。",
+        "decision": "行程早于窗口，且未写上下两湖夹着哪个寨。不能把白蜡村、白蜡寨、行政村假定为同处。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.yeeyi.com/news/details/1180507/",
+        "published": null,
+        "evidence": "《蓝冰白玉翡翠湖—百年前地震遗址，如今美成仙境》称经下白蜡海、白蜡寨、上白蜡海到白石海。页面署来源“旅途收藏”，检索显示 2022-01-18，站内 pubdate 换北京时间为 2022-01-19。",
+        "decision": "没有原发链接。转载、时区和临期问题均未消除，不用此文印证白蜡寨。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.meipian.cn/562nosfm",
+        "published": null,
+        "evidence": "美篇老头乐《叠溪.松坪沟旅游景区》写上白腊海在白腊寨上方。页面标更新于 2025-09-01，数据字段 create_time 为 2024-08-19。",
+        "decision": "未核原始刊载时间及有据的正文修订。景区分段与县网水文归属不完全相同，不采。"
+      },
+      {
+        "query": "route",
+        "url": "https://www.dlhope.com/news-detail/1631.html",
+        "published": null,
+        "evidence": "检索摘要为 2025 年 6 月 20 至 22 日活动。",
+        "decision": "原文请求 403，活动日期不当作发表日期。"
+      },
+      {
+        "query": "route",
+        "url": "https://bbs.zol.com.cn/dcbbs/d34048_14498.html",
+        "published": null,
+        "evidence": "检索摘要称上白腊海在白石海下方，同段把两湖名称均写成下白腊海。",
+        "decision": "原页未实开，重复笔误，不能确证。"
+      },
+      {
+        "query": "route",
+        "url": "https://kpwhbjb.cgl.org.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=557",
+        "published": "2022",
+        "evidence": "李忠东《地震堰塞湖——灾害见证者》，自然资源科普与文化 2022(4) 页 28–33。PDF 第 2 页分岷江大、小海子与上、下白腊寨海子，第 3 页另记上下白腊海。",
+        "decision": "原文可交叉核湖名，未写出白蜡寨聚落点位或上下顺序，近年的县网与中国旅游报资料已足够。"
+      },
+      {
+        "query": "settlement",
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100086/201302/5f6fb70dd8ff4f8d80d91dbbda618b17.shtml",
+        "published": "2013",
+        "evidence": "县网旧总体规划。",
+        "decision": "超期。"
+      }
+    ],
+    "selected": [
+      "https://kwys.cdut.edu.cn/fileCDLG/journal/article/kwys/2026/1/bba4c628-f02d-4854-9f3d-90b37c68a408.pdf",
+      "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+      "https://link.springer.com/article/10.1007/s11629-025-9874-y",
+      "https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-025-9874-y.pdf",
+      "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full",
+      "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml",
+      "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+      "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+      "https://gs.ctrip.com/html5/you/travels/3164/4114244.html"
+    ],
+    "conflicts": [
+      "钻探年：夏等 2026 页174 写 2018 年、钻孔 ZK1(2018)。Li 等 2025 页4468 写 2019 年 1 月。没有跨年钻探直接证据，勿补因果，不写确定年份。",
+      "位置：夏等给北纬 32°2′42″、东经 103°40′5″，通常换算 [103.66805556,32.045]，未明示坐标基准。Li 等只列到整分，不能用其整分值替代。两文均示意团结一级阶地，DX-2 不等于聚落地名点。",
+      "深度：两文正文同记全长 166.4 米。Li 等图 2 深度轴最下方 166.37，回收约 98%，有间断。下部 124.6–166.4 米主要是河流沉积，夹短时浅湖沉积，中上部解释为湖相。不能说 166.4 米全部是连续湖泥，也不能用该长度代替湖水深度。",
+      "年代：Li 等图 1d 中 35.13 cal ka BP 标在 ZK-2，DX-2 第 3 节记该次测年未成功。夏等利用区域对比及筛选的年代数据，不能把模型推算当作直接测得的钻孔底龄。",
+      "图像：夏等图 2 上排左侧定位，右侧四条及下排十一条是不同深度的约半米区间，合计 15 条，非无间断长剖面。Li 等图 3a 深部砾石、3b 中段砾石，图 4a 弯曲纹层与小裂隙、4f 火焰构造及右边对应描线，比例尺 1 厘米。不把变形直接归因于某次特定地震。",
+      "村寨：Bailazhai 可作为沿沟地名。李等图 1c 落在 Lianghekou 上游，Ma 等图 1B 约 32°06′，图 3A 近 32°05′，均非村址界桩。仍缺近年中文原始资料支持精确寨址和行政身份，勿把白蜡寨点与湖面互换。"
+    ]
+  },
+  "geometry": {
+    "reviewed": "2026-12-27",
+    "crs": "WGS84 经度、纬度。DX-2 按原文经纬度十进制换算，原文未注明坐标基准。",
+    "credit": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+    "technicalMaps": [
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=103.620,32.010,103.736,32.11",
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=103.535,32.080,103.645,32.17"
+    ],
+    "imagery": {
+      "core-diexi": {
+        "bounds": [
+          103.635,
+          32.006388888888885,
+          103.69833333333334,
+          32.06027777777778
+        ],
+        "w": 598,
+        "h": 600,
+        "step": 10,
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48SUA_20260418_0_L2A",
+        "acquired": "2026-04-18"
+      },
+      "close-diexi": {
+        "bounds": [
+          103.576596,
+          31.9569769,
+          103.7567373,
+          32.1096898
+        ],
+        "w": 850,
+        "h": 850,
+        "step": 20,
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_48SUA_20260418_0_L2A",
+        "acquired": "2026-04-18"
+      }
+    },
+    "method": "OSM 在线现行几何为技术定位层，保留各对象最后编辑日期，不将编辑日期当文字原发或影像日期。水面备选按 0.0004° 网格在闭合多边形内先取离边界较远点，再在周边 ±0.0004° 以 0.0001° 细化。平面换算经纬每度分别约 94300、111000 米，距边值仅检验落点。北向上影像按边界线性投影，列行从 0 计，超图留空，入图不保证细节清晰。",
+    "points": {
+      "叠溪海子 · 小海子": {
+        "point": [
+          103.67,
+          32.048
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/261926601",
+            "version": 4,
+            "timestamp": "2024-08-08T08:39:10Z",
+            "name": "叠溪海子",
+            "alt_name": null,
+            "ref": null,
+            "source": "bing"
+          }
+        ],
+        "method": "图集原点",
+        "note": "处于下游湖湾，影像核对为水面。未落在大海子及两湖间的河段。",
+        "core-diexi": [
+          330,
+          136
+        ],
+        "close-diexi": [
+          440,
+          343
+        ],
+        "inside": true,
+        "edgeApproxM": 118,
+        "approxDistanceToUpperPolygonM": 2320
+      },
+      "大海子": {
+        "point": [
+          103.7028,
+          32.0622
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/261926600",
+            "version": 5,
+            "timestamp": "2024-08-08T09:09:45Z",
+            "name": "上海子",
+            "alt_name": "大海子",
+            "ref": null,
+            "source": "bing"
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "面原名上海子，别名大海子。中景可见，现有高清核心未覆盖此点。",
+        "core-diexi": null,
+        "close-diexi": [
+          595,
+          264
+        ],
+        "inside": true,
+        "edgeApproxM": 288
+      },
+      "白石海": {
+        "point": [
+          103.6184,
+          32.1085
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/relation/18248490",
+            "version": 1,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": "公棚海子",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          },
+          {
+            "url": "https://www.openstreetmap.org/way/503066732",
+            "version": 4,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": null,
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "OSM 公棚海子外环，东南端水域。县河湖资料用白石海子，水磨沟入口旁。中景北界截断湖体，不以此点代替入口、码头或水磨沟汇口。",
+        "core-diexi": null,
+        "close-diexi": [
+          197,
+          6
+        ],
+        "inside": true,
+        "edgeApproxM": 123
+      },
+      "墨海": {
+        "point": [
+          103.6254,
+          32.1149
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1230470852",
+            "version": 2,
+            "timestamp": "2024-08-08T19:40:40Z",
+            "name": "墨海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "水磨沟内，超出现有中景。",
+        "core-diexi": null,
+        "close-diexi": null,
+        "inside": true,
+        "edgeApproxM": 56
+      },
+      "长海": {
+        "point": [
+          103.633,
+          32.1387
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1230470850",
+            "version": 3,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": "长海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "水磨沟内，在墨海以北，超出现有中景。",
+        "core-diexi": null,
+        "close-diexi": null,
+        "inside": true,
+        "edgeApproxM": 91
+      },
+      "下白腊海": {
+        "point": [
+          103.6388,
+          32.0891
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/402762031",
+            "version": 3,
+            "timestamp": "2024-08-08T17:44:10Z",
+            "name": "下白蜡海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "OSM 下白蜡海，媒体和县资料采用腊。",
+        "core-diexi": null,
+        "close-diexi": [
+          293,
+          114
+        ],
+        "inside": true,
+        "edgeApproxM": 108
+      },
+      "上白腊海": {
+        "point": [
+          103.6266,
+          32.0982
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/503019022",
+            "version": 3,
+            "timestamp": "2024-08-09T02:29:43Z",
+            "name": "上白蜡海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "OSM 上白蜡海，媒体和县资料采用腊。",
+        "core-diexi": null,
+        "close-diexi": [
+          235,
+          63
+        ],
+        "inside": true,
+        "edgeApproxM": 100
+      },
+      "芳草海": {
+        "point": [
+          103.646,
+          32.0701
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/947625170",
+            "version": 4,
+            "timestamp": "2025-11-21T21:51:14Z",
+            "name": "芳草海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选",
+        "note": "仅作两河口节点位置参照，尚无合格文字交叉核实。",
+        "core-diexi": null,
+        "close-diexi": [
+          327,
+          220
+        ],
+        "inside": true,
+        "edgeApproxM": 56
+      },
+      "叠溪镇": {
+        "point": [
+          103.679336,
+          32.042769
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/1738377477",
+            "version": 8,
+            "timestamp": "2021-09-26T04:38:16Z",
+            "name": "叠溪镇",
+            "alt_name": "叠溪",
+            "ref": null,
+            "source": "GNS"
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "小海子东南台地，图钉代表镇区。",
+        "core-diexi": [
+          418,
+          194
+        ],
+        "close-diexi": [
+          484,
+          372
+        ]
+      },
+      "较场村": {
+        "point": [
+          103.6792624,
+          32.0438297
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/12141231257",
+            "version": 1,
+            "timestamp": "2024-08-28T03:58:50Z",
+            "name": "教场村",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "OSM 作教场村，县网作较场村。不与镇区并列重复设点。",
+        "core-diexi": [
+          417,
+          183
+        ],
+        "close-diexi": [
+          484,
+          366
+        ]
+      },
+      "团结": {
+        "point": [
+          103.661,
+          32.0432
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4934151534",
+            "version": 1,
+            "timestamp": "2017-06-24T14:08:49Z",
+            "name": "团结",
+            "alt_name": null,
+            "ref": null,
+            "source": "GNS"
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "湖西南的地名点，GNS 老坐标，不能据此界定行政村、村中心或取样点。",
+        "core-diexi": [
+          245,
+          190
+        ],
+        "close-diexi": [
+          398,
+          370
+        ]
+      },
+      "两河口": {
+        "point": [
+          103.6432025,
+          32.0711028
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4934151531",
+            "version": 2,
+            "timestamp": "2017-06-25T20:32:51Z",
+            "name": "两河口",
+            "alt_name": null,
+            "ref": null,
+            "source": "GNS"
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "OSM 此点位于松坪沟内，距入湖处较远，不代表松坪沟河口。另有岷江与黑水河交汇处的两河口。",
+        "core-diexi": null,
+        "close-diexi": [
+          314,
+          214
+        ]
+      },
+      "G213 与 S448 路口": {
+        "point": [
+          103.6758129,
+          32.0354235
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/2575424683",
+            "version": 2,
+            "timestamp": "2018-11-07T07:51:25Z",
+            "name": null,
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "镇南。西行接过江桥，沿西岸经隧道入沟。",
+        "core-diexi": [
+          385,
+          276
+        ],
+        "close-diexi": [
+          468,
+          413
+        ]
+      },
+      "叠溪古城遗址（留缺）": {
+        "point": [
+          103.6892318,
+          32.026971
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4793413991",
+            "version": 3,
+            "timestamp": "2026-09-20T01:46:00Z",
+            "name": "叠溪古城遗址",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "点在同名 OSM 面内，点面同一变更集，只有 Esri World Imagery 说明。不能认作独立证据或保护范围。",
+        "core-diexi": [
+          512,
+          370
+        ],
+        "close-diexi": [
+          531,
+          460
+        ]
+      },
+      "叠溪地震遗址观景点": {
+        "point": [
+          103.6760016,
+          32.0450469
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4793413992",
+            "version": 2,
+            "timestamp": "2024-08-08T08:39:10Z",
+            "name": "叠溪地震遗址观景点",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "与碉楼旁平台非同一对象。",
+        "core-diexi": [
+          387,
+          169
+        ],
+        "close-diexi": [
+          469,
+          359
+        ]
+      },
+      "沙湾村": {
+        "point": [
+          103.7140041,
+          32.0673698
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/12098490897",
+            "version": 1,
+            "timestamp": "2024-08-08T09:09:45Z",
+            "name": "沙湾村",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 节点",
+        "note": "大海子东岸，OSM 标记为聚落。",
+        "core-diexi": null,
+        "close-diexi": [
+          648,
+          235
+        ]
+      },
+      "叠溪海子观景平台": {
+        "point": [
+          103.67802734,
+          32.04660652
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1306318340",
+            "version": 2,
+            "timestamp": "2024-08-08T17:23:49Z",
+            "name": "叠溪海子观景平台",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 面去掉闭合重复顶点后各顶点经纬度均值",
+        "note": "西望略偏北至现有 diexi 点约 282°、直线约 773 米。具体站位及现场可视范围未实测。",
+        "core-diexi": [
+          406,
+          152
+        ],
+        "close-diexi": [
+          478,
+          351
+        ]
+      },
+      "碉楼": {
+        "point": [
+          103.67820605,
+          32.04659123
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1306318338",
+            "version": 2,
+            "timestamp": "2024-08-09T13:01:58Z",
+            "name": "碉楼",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "OSM 面去掉闭合重复顶点后各顶点经纬度均值",
+        "note": "平台以东约17米，与游记经过碉楼到平台的次序吻合。",
+        "core-diexi": [
+          407,
+          152
+        ],
+        "close-diexi": [
+          479,
+          351
+        ]
+      },
+      "DX-2 钻孔": {
+        "point": [
+          103.66805556,
+          32.045
+        ],
+        "sources": [
+          {
+            "url": "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf"
+          }
+        ],
+        "method": "夏亭亭等 2026《矿物岩石》46(1) 页174 §1.2.1、页175 图2。东经 103°40′5″，北纬 32°2′42″。",
+        "note": "一级阶地，星号为钻孔，矩形为新磨村剖面。不能作为团结村村址或古城坐标。",
+        "core-diexi": [
+          312,
+          170
+        ],
+        "close-diexi": [
+          431,
+          360
+        ]
+      }
+    },
+    "route": {
+      "G213 从北向南至入沟岔路所在路段": [
+        {
+          "url": "https://www.openstreetmap.org/way/436539426",
+          "version": 5,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541386824",
+          "version": 3,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541386822",
+          "version": 3,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/261927329",
+          "version": 3,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/261927330",
+          "version": 5,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/406825199",
+          "version": 2,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/406825200",
+          "version": 2,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/251301821",
+          "version": 5,
+          "timestamp": "2024-08-08T08:39:10Z",
+          "name": "青龙寺隧道",
+          "alt_name": null,
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/251301823",
+          "version": 4,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1306318346",
+          "version": 3,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/251301822",
+          "version": 5,
+          "timestamp": "2018-09-11T14:58:11Z",
+          "name": "海子山隧道",
+          "alt_name": null,
+          "ref": "G213",
+          "source": "bing"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/251302359",
+          "version": 10,
+          "timestamp": "2025-10-08T20:41:14Z",
+          "name": "策克 - 磨憨",
+          "alt_name": "川汶公路",
+          "ref": "G213",
+          "source": "GPS"
+        }
+      ],
+      "S448 从岔路向西过江再北上": [
+        {
+          "url": "https://www.openstreetmap.org/way/503016966",
+          "version": 3,
+          "timestamp": "2021-01-08T13:28:54Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/503016967",
+          "version": 2,
+          "timestamp": "2021-01-08T13:28:54Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/368178559",
+          "version": 5,
+          "timestamp": "2024-08-08T08:39:10Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/402762034",
+          "version": 4,
+          "timestamp": "2024-08-08T08:39:10Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1330594564",
+          "version": 2,
+          "timestamp": "2025-03-21T08:43:06Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1330594567",
+          "version": 1,
+          "timestamp": "2024-11-04T08:47:39Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1330594566",
+          "version": 1,
+          "timestamp": "2024-11-04T08:47:39Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1330594565",
+          "version": 1,
+          "timestamp": "2024-11-04T08:47:39Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/503016968",
+          "version": 6,
+          "timestamp": "2025-03-21T08:43:06Z",
+          "name": "叠溪 - 松坪沟",
+          "alt_name": null,
+          "ref": "S448",
+          "source": null
+        }
+      ],
+      "note": "以上为地图选线。国道在大海子东侧，经青龙寺与海子山隧道到叠溪镇一侧。镇内平台可俯望下海子。S448 跨岷江后仍有隧道，不能推断沿途连续可见水面、停靠点、通行状态。"
+    },
+    "otherGeometry": [
+      {
+        "url": "https://www.openstreetmap.org/way/1560632790",
+        "version": 1,
+        "timestamp": "2026-09-20T01:46:00Z",
+        "name": "叠溪古城遗址",
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/12141231258",
+        "version": 1,
+        "timestamp": "2024-08-28T03:58:50Z",
+        "name": "教场村委会",
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1306292710",
+        "version": 2,
+        "timestamp": "2024-08-08T08:39:10Z",
+        "name": "叠溪镇小学校",
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/436535501",
+        "version": 5,
+        "timestamp": "2024-08-08T16:44:53Z",
+        "name": "岷江",
+        "alt_name": null,
+        "ref": null,
+        "source": "landsat"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/503019020",
+        "version": 5,
+        "timestamp": "2025-11-21T21:51:14Z",
+        "name": "松平沟",
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1452724816",
+        "version": 1,
+        "timestamp": "2025-11-21T21:51:14Z",
+        "name": "松平沟",
+        "alt_name": null,
+        "ref": null,
+        "source": "bing"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1452724817",
+        "version": 1,
+        "timestamp": "2025-11-21T21:51:14Z",
+        "name": "和尚寨沟",
+        "alt_name": null,
+        "ref": null,
+        "source": "bing"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1330594561",
+        "version": 2,
+        "timestamp": "2025-11-24T16:24:01Z",
+        "name": "Shuimogou",
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1453367063",
+        "version": 1,
+        "timestamp": "2025-11-24T16:24:01Z",
+        "name": null,
+        "alt_name": null,
+        "ref": null,
+        "source": null
+      }
+    ],
+    "cautions": [
+      "OSM 松平沟与和尚寨沟在水面前后命名不一致，按茂县政府松坪沟及影像定位湖湾，不设精确合流点。",
+      "白石海临水磨沟入口可核。OSM 缺完整溪线与明确入口节点，入口与水文沟口均不单独定位。",
+      "古城遗址点和面同源 https://www.openstreetmap.org/changeset/189277634 ，点在今镇东南约2公里，仅可作为核查线索。"
+    ]
+  },
+  "route": {
+    "reviewed": "2026-12-27",
+    "credit": "© OpenStreetMap contributors, ODbL 1.0 https://www.openstreetmap.org/copyright",
+    "basis": "沿用 ../osm.json 和 ../osm-sg.json 的在线现状几何及 ../points.json 的 WGS84 面内网格候选，经度在前。技术对象最后编辑时间不表示文字和影像日期。",
+    "projection": "按各 way 原始节点序（0 起），将各水面代表点或地名点垂直投至最近线段，端点外截到端点。nearestVertexIndex 整数部分为所在段起点序号，小数为段内比例。offsetFromLineMetres 为横距，segmentChainageMetres 为从该 way 起点按折线累计的相对位置。经纬每度按 94300、111000 米近似，仅判断所在线段和先后，非车行里程及入湖位置。",
+    "points": {
+      "白石海": {
+        "point": [
+          103.6184,
+          32.1085
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/relation/18248490",
+            "version": 1,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": "公棚海子",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          },
+          {
+            "url": "https://www.openstreetmap.org/way/503066732",
+            "version": 4,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": null,
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选"
+      },
+      "墨海": {
+        "point": [
+          103.6254,
+          32.1149
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1230470852",
+            "version": 2,
+            "timestamp": "2024-08-08T19:40:40Z",
+            "name": "墨海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选"
+      },
+      "长海": {
+        "point": [
+          103.633,
+          32.1387
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/1230470850",
+            "version": 3,
+            "timestamp": "2024-11-04T08:47:39Z",
+            "name": "长海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选"
+      },
+      "下白腊海": {
+        "point": [
+          103.6388,
+          32.0891
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/402762031",
+            "version": 3,
+            "timestamp": "2024-08-08T17:44:10Z",
+            "name": "下白蜡海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选"
+      },
+      "上白腊海": {
+        "point": [
+          103.6266,
+          32.0982
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/way/503019022",
+            "version": 3,
+            "timestamp": "2024-08-09T02:29:43Z",
+            "name": "上白蜡海",
+            "alt_name": null,
+            "ref": null,
+            "source": null
+          }
+        ],
+        "method": "面内网格候选"
+      },
+      "两河口": {
+        "point": [
+          103.6432025,
+          32.0711028
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4934151531",
+            "version": 2,
+            "timestamp": "2017-06-25T20:32:51Z",
+            "name": "两河口",
+            "alt_name": null,
+            "ref": null,
+            "source": "GNS"
+          }
+        ],
+        "method": "OSM 节点"
+      },
+      "白蜡寨（待核）": {
+        "point": [
+          103.6339206,
+          32.0962994
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/4934151532",
+            "name": "白蜡寨",
+            "version": 1,
+            "edited": "2017-06-24T14:08:49Z",
+            "tags": {
+              "source:name": "GNS",
+              "place": "village"
+            }
+          }
+        ],
+        "method": "OSM 节点"
+      },
+      "支路交点": {
+        "point": [
+          103.6190449,
+          32.1055328
+        ],
+        "sources": [
+          {
+            "url": "https://www.openstreetmap.org/node/11411176808",
+            "version": 1,
+            "edited": "2023-12-12T02:15:39Z"
+          }
+        ],
+        "method": "OSM 节点"
+      }
+    },
+    "ways": [
+      {
+        "object": {
+          "url": "https://www.openstreetmap.org/way/503019020",
+          "name": "松平沟",
+          "version": 5,
+          "edited": "2025-11-21T21:51:14Z",
+          "tags": {
+            "waterway": "river"
+          }
+        },
+        "direction": "主沟河道下段（沿水流顺序）",
+        "start": [
+          103.6190415,
+          32.1054364
+        ],
+        "end": [
+          103.646032,
+          32.0674492
+        ],
+        "lengthInNodes": 106,
+        "projections": {
+          "上白腊海": {
+            "nearestVertexIndex": 16.84,
+            "offsetFromLineMetres": 19,
+            "segmentChainageMetres": 1285
+          },
+          "白蜡寨（待核）": {
+            "nearestVertexIndex": 34,
+            "offsetFromLineMetres": 169,
+            "segmentChainageMetres": 2111
+          },
+          "下白腊海": {
+            "nearestVertexIndex": 52.41,
+            "offsetFromLineMetres": 5,
+            "segmentChainageMetres": 3230
+          },
+          "两河口": {
+            "nearestVertexIndex": 89,
+            "offsetFromLineMetres": 174,
+            "segmentChainageMetres": 5433
+          }
+        }
+      },
+      {
+        "object": {
+          "url": "https://www.openstreetmap.org/way/503066730",
+          "name": "松平沟",
+          "version": 3,
+          "edited": "2024-11-04T08:47:39Z",
+          "tags": {
+            "waterway": "river"
+          }
+        },
+        "direction": "主沟河道上段（沿水流顺序）",
+        "start": [
+          103.5924268,
+          32.1502042
+        ],
+        "end": [
+          103.6189375,
+          32.1055972
+        ],
+        "lengthInNodes": 100,
+        "projections": {
+          "白石海": {
+            "nearestVertexIndex": 97,
+            "offsetFromLineMetres": 64,
+            "segmentChainageMetres": 6239
+          }
+        }
+      },
+      {
+        "object": {
+          "url": "https://www.openstreetmap.org/way/503016968",
+          "name": "叠溪 - 松坪沟",
+          "version": 6,
+          "edited": "2025-03-21T08:43:06Z",
+          "tags": {
+            "ref": "S448",
+            "highway": "primary"
+          }
+        },
+        "direction": "省道入沟（从隧道出口起）",
+        "start": [
+          103.6468112,
+          32.0758228
+        ],
+        "end": [
+          103.5962462,
+          32.1399531
+        ],
+        "lengthInNodes": 218,
+        "projections": {
+          "下白腊海": {
+            "nearestVertexIndex": 53,
+            "offsetFromLineMetres": 190,
+            "segmentChainageMetres": 2168
+          },
+          "白蜡寨（待核）": {
+            "nearestVertexIndex": 68.14,
+            "offsetFromLineMetres": 2,
+            "segmentChainageMetres": 3041
+          },
+          "上白腊海": {
+            "nearestVertexIndex": 82.07,
+            "offsetFromLineMetres": 133,
+            "segmentChainageMetres": 3727
+          },
+          "支路交点": {
+            "nearestVertexIndex": 105,
+            "offsetFromLineMetres": 0,
+            "segmentChainageMetres": 4860
+          },
+          "白石海": {
+            "nearestVertexIndex": 111.94,
+            "offsetFromLineMetres": 147,
+            "segmentChainageMetres": 5157
+          }
+        }
+      },
+      {
+        "object": {
+          "url": "https://www.openstreetmap.org/way/1230470846",
+          "version": 3,
+          "edited": "2024-11-04T08:47:39Z",
+          "tags": {
+            "access": "private",
+            "highway": "unclassified"
+          }
+        },
+        "direction": "水磨沟方向支路（从长海一端下行）",
+        "start": [
+          103.6327005,
+          32.1373338
+        ],
+        "end": [
+          103.6190449,
+          32.1055328
+        ],
+        "lengthInNodes": 278,
+        "projections": {
+          "长海": {
+            "nearestVertexIndex": 0,
+            "offsetFromLineMetres": 154,
+            "segmentChainageMetres": 0
+          },
+          "墨海": {
+            "nearestVertexIndex": 182.85,
+            "offsetFromLineMetres": 96,
+            "segmentChainageMetres": 4528
+          },
+          "白石海": {
+            "nearestVertexIndex": 255,
+            "offsetFromLineMetres": 215,
+            "segmentChainageMetres": 5885
+          },
+          "支路交点": {
+            "nearestVertexIndex": 277,
+            "offsetFromLineMetres": 0,
+            "segmentChainageMetres": 6237
+          }
+        }
+      }
+    ],
+    "connectors": [
+      {
+        "url": "https://www.openstreetmap.org/way/1306407079",
+        "name": "松平沟",
+        "version": 1,
+        "edited": "2024-08-08T17:44:10Z",
+        "tags": {
+          "waterway": "river",
+          "tunnel": "culvert"
+        }
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1452724816",
+        "name": "松平沟",
+        "version": 1,
+        "edited": "2025-11-21T21:51:14Z",
+        "tags": {
+          "waterway": "river"
+        }
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1330594565",
+        "name": "叠溪 - 松坪沟",
+        "version": 1,
+        "edited": "2024-11-04T08:47:39Z",
+        "tags": {
+          "ref": "S448",
+          "highway": "primary",
+          "tunnel": "yes"
+        }
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1330594561",
+        "name": "Shuimogou",
+        "version": 2,
+        "edited": "2025-11-24T16:24:01Z",
+        "tags": {
+          "waterway": "stream"
+        }
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1453367063",
+        "version": 1,
+        "edited": "2025-11-24T16:24:01Z",
+        "tags": {
+          "waterway": "stream"
+        }
+      }
+    ],
+    "cautions": [
+      "主沟由上游 way/503066730 经涵洞 way/1306407079 接 way/503019020，再接 way/1452724816，原始拼写松平沟。县网与游记作松坪沟。",
+      "两河口聚落节点位于主沟下段，不能用作岷江汇口。S448 way/1330594565 为隧道，节点距该线最近约 620 米。无穿村或车窗观湖证据。",
+      "白蜡寨 GNS 地名节点接近公路线，论文有 Bailazhai 名称，但不能认定为单一村址或现行独立行政村。",
+      "支路交点仅表示 S448 与 OSM access=private 道路的共用节点，不表示水文汇口、售票处或允许社会车辆进入。水磨沟标为 Shuimogou 的 way/1330594561 到长海附近就结束。未找到闭合到松坪沟的连续支流水系。",
+      "白石海在主沟，靠近水磨沟入口。其选点在支路交点西北方，沿支路计算的最近投影不表示支路穿过或抵达湖面。墨海、长海位于水磨沟内，朝北上行先墨海后长海。实际游记在入口乘观光车到长海，转步道下行经墨海回到白石海。"
+    ]
+  },
+  "view": {
+    "start": [
+      103.67802734,
+      32.04660652
+    ],
+    "end": [
+      103.67,
+      32.048
+    ],
+    "geodesic_m": 773.73,
+    "true_bearing": 281.522,
+    "ui_sphere_m": 772.28,
+    "startGrid_m": 2303.5,
+    "endGrid_m": 2143.0,
+    "grids": [
+      "core-diexi"
+    ],
+    "result": "取观景台至小海子既有图钉，30 米格网内按渲染三角形插值，起点加 1.6 米，沿椭球测地线等分 78 段，考虑地球曲率。至水面点的视线没有中间格网遮挡。无树木及栏杆判别能力，另以霍文图 10 实照核对。仅图钉方向为西偏北，图 10 第 2 张视野还包括偏南的湖湾。"
+  },
+  "satellite": {
+    "search": "Earth Search Sentinel-2 L2A，48SUA，按采集日和过境光照比较完整产品和场景分类，逐幅检查中心及目标。各幅产品链接与网格见图集影像登记。",
+    "upper": "大海子、两河口与旧叠溪沿用 S2B_48SUA_20260418_0_L2A，同次过境，湖岸保持衔接。后期影像中心或峡谷多阴影，未拼接不同水位的湖面。",
+    "west": "白腊海至水磨沟选 S2A_48SUA_20260813_1_L2A，中景、三幅近景、外围同过境。全幅无云，地形阴影约 1.38%。个别狭长湖心像元分类非水，逐一比河谷形状，不拿分类代码判冰雪或水色。",
+    "shortlist": [
+      {
+        "id": "S2A_48SUA_20260505_1_L2A",
+        "date": "2026-05-05",
+        "cloud": 0.242756,
+        "sun": 68.6620737431939,
+        "snow": 17.983288
+      },
+      {
+        "id": "S2A_48SUA_20260704_1_L2A",
+        "date": "2026-07-04",
+        "cloud": 3.694517,
+        "sun": 71.8356047751741,
+        "snow": 0.351946
+      },
+      {
+        "id": "S2A_48SUA_20260813_1_L2A",
+        "date": "2026-08-13",
+        "cloud": 4.154422,
+        "sun": 66.1896959978134,
+        "snow": 0.020866
+      },
+      {
+        "id": "S2A_48SUA_20261121_1_L2A",
+        "date": "2026-11-21",
+        "cloud": 0.075839,
+        "sun": 36.565313220939,
+        "snow": 10.065408
+      },
+      {
+        "id": "S2C_48SUA_20261129_0_L2A",
+        "date": "2026-11-29",
+        "cloud": 4.6e-05,
+        "sun": 34.9059558351121,
+        "snow": 8.121174
+      },
+      {
+        "id": "S2A_48SUA_20261012_0_L2A",
+        "date": "2026-10-12",
+        "cloud": 3.866477,
+        "sun": 48.5905374074709,
+        "snow": 5.698409
+      },
+      {
+        "id": "S2C_48SUA_20261030_0_L2A",
+        "date": "2026-10-30",
+        "cloud": 3.910461,
+        "sun": 42.6283803312714,
+        "snow": 1.846026
+      },
+      {
+        "id": "S2B_48SUA_20261104_0_L2A",
+        "date": "2026-11-04",
+        "cloud": 10.586644,
+        "sun": 41.0968292116042,
+        "snow": 1.341704
+      },
+      {
+        "id": "S2A_48SUA_20260724_1_L2A",
+        "date": "2026-07-24",
+        "cloud": 14.445198,
+        "sun": 69.617933302538,
+        "snow": 0.036045
+      },
+      {
+        "id": "S2C_48SUA_20260821_0_L2A",
+        "date": "2026-08-21",
+        "cloud": 15.319504,
+        "sun": 64.3875173620603,
+        "snow": 0.019791
+      },
+      {
+        "id": "S2B_48SUA_20261114_0_L2A",
+        "date": "2026-11-14",
+        "cloud": 12.494743,
+        "sun": 38.2789533459165,
+        "snow": 13.343337
+      },
+      {
+        "id": "S2C_48SUA_20260513_0_L2A",
+        "date": "2026-05-13",
+        "cloud": 19.7943,
+        "sun": 70.2900213203162,
+        "snow": 11.444716
+      },
+      {
+        "id": "S2B_48SUA_20260905_0_L2A",
+        "date": "2026-09-05",
+        "cloud": 21.958686,
+        "sun": 60.5087117870482,
+        "snow": 0.002183
+      },
+      {
+        "id": "S2A_48SUA_20260902_1_L2A",
+        "date": "2026-09-02",
+        "cloud": 24.831437,
+        "sun": 61.381871649455,
+        "snow": 0.005959
+      },
+      {
+        "id": "S2C_48SUA_20260722_0_L2A",
+        "date": "2026-07-22",
+        "cloud": 27.660665,
+        "sun": 69.841860875664,
+        "snow": 0.020916
+      },
+      {
+        "id": "S2B_48SUA_20261204_0_L2A",
+        "date": "2026-12-04",
+        "cloud": 23.851003,
+        "sun": 34.0633422925583,
+        "snow": 6.199372
+      },
+      {
+        "id": "S2A_48SUA_20261211_1_L2A",
+        "date": "2026-12-11",
+        "cloud": 29.373634,
+        "sun": 33.1449162930877,
+        "snow": 17.313278
+      }
+    ],
+    "diexi": [
+      {
+        "scene": "S2A_48SUA_20261211_1_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 12.31128,
+        "cloud_shadow": 0.00332,
+        "terrain_shadow": 28.3618,
+        "snow": 3.74145,
+        "unclassified": 4.99211,
+        "center_clouds": 0.73049,
+        "center_shadow": 16.14764,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20261204_0_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0292,
+        "cloud_shadow": 1.84844,
+        "terrain_shadow": 43.40332,
+        "snow": 2.39848,
+        "unclassified": 0.23211,
+        "center_clouds": 0.0,
+        "center_shadow": 16.26298,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20261129_0_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 36.66533,
+        "snow": 3.01799,
+        "unclassified": 0.0,
+        "center_clouds": 0.0,
+        "center_shadow": 14.37908,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260505_1_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 2.56097,
+        "snow": 8.29965,
+        "unclassified": 0.14713,
+        "center_clouds": 0.0,
+        "center_shadow": 4.22914,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260704_1_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.28734,
+        "cloud_shadow": 0.07488,
+        "terrain_shadow": 1.43529,
+        "snow": 0.04886,
+        "unclassified": 0.07446,
+        "center_clouds": 0.0,
+        "center_shadow": 1.88389,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20260418_0_L2A",
+        "target": 6,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 6.72443,
+        "snow": 11.00415,
+        "unclassified": 0.24249,
+        "center_clouds": 0.0,
+        "center_shadow": 9.91926,
+        "center_snow": 0.0
+      }
+    ],
+    "songping": [
+      {
+        "scene": "S2B_48SUA_20260418_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 4.52008,
+        "snow": 11.25237,
+        "unclassified": 0.36196,
+        "center_clouds": 0.0,
+        "center_shadow": 20.26144,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260505_1_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 2.3377,
+        "snow": 8.76492,
+        "unclassified": 0.19409,
+        "center_clouds": 0.0,
+        "center_shadow": 11.22645,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20261211_1_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.00084,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 33.97881,
+        "snow": 1.32683,
+        "unclassified": 0.05298,
+        "center_clouds": 0.0,
+        "center_shadow": 91.19569,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20261204_0_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.02147,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 33.12967,
+        "snow": 0.70413,
+        "unclassified": 0.38818,
+        "center_clouds": 0.0,
+        "center_shadow": 84.08304,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20261129_0_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 28.41299,
+        "snow": 0.98578,
+        "unclassified": 0.0,
+        "center_clouds": 0.0,
+        "center_shadow": 77.58554,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20261121_1_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 26.47128,
+        "snow": 1.96431,
+        "unclassified": 0.0,
+        "center_clouds": 0.0,
+        "center_shadow": 74.81738,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20261114_0_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.71891,
+        "terrain_shadow": 25.46124,
+        "snow": 4.53904,
+        "unclassified": 0.0,
+        "center_clouds": 0.0,
+        "center_shadow": 73.54864,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20261104_0_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 16.66397,
+        "snow": 0.01813,
+        "unclassified": 0.00335,
+        "center_clouds": 0.0,
+        "center_shadow": 66.08997,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20261030_0_L2A",
+        "target": 2,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 13.72253,
+        "snow": 0.02454,
+        "unclassified": 0.0,
+        "center_clouds": 0.0,
+        "center_shadow": 58.01615,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20261012_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.63274,
+        "cloud_shadow": 0.80424,
+        "terrain_shadow": 6.02789,
+        "snow": 0.1768,
+        "unclassified": 0.50084,
+        "center_clouds": 0.0,
+        "center_shadow": 21.2995,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2B_48SUA_20260905_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 9.35527,
+        "cloud_shadow": 1.44841,
+        "terrain_shadow": 1.48243,
+        "snow": 0.0,
+        "unclassified": 0.4512,
+        "center_clouds": 0.0,
+        "center_shadow": 10.26528,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260902_1_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 3.46124,
+        "cloud_shadow": 0.48634,
+        "terrain_shadow": 1.77886,
+        "snow": 0.0,
+        "unclassified": 0.33463,
+        "center_clouds": 0.0,
+        "center_shadow": 9.84237,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20260821_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 1.65198,
+        "cloud_shadow": 0.96626,
+        "terrain_shadow": 1.4222,
+        "snow": 0.0,
+        "unclassified": 0.22532,
+        "center_clouds": 0.0,
+        "center_shadow": 7.38178,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260813_1_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.0,
+        "cloud_shadow": 0.0,
+        "terrain_shadow": 1.37646,
+        "snow": 0.0,
+        "unclassified": 0.20441,
+        "center_clouds": 0.0,
+        "center_shadow": 7.45867,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260724_1_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.05103,
+        "cloud_shadow": 0.30117,
+        "terrain_shadow": 1.33882,
+        "snow": 0.01506,
+        "unclassified": 0.11935,
+        "center_clouds": 0.0,
+        "center_shadow": 7.84314,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20260722_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 48.38288,
+        "cloud_shadow": 1.62911,
+        "terrain_shadow": 0.62381,
+        "snow": 0.0159,
+        "unclassified": 1.39933,
+        "center_clouds": 26.56671,
+        "center_shadow": 0.0,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2A_48SUA_20260704_1_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 0.15561,
+        "cloud_shadow": 0.18991,
+        "terrain_shadow": 1.6464,
+        "snow": 0.01813,
+        "unclassified": 0.08728,
+        "center_clouds": 0.0,
+        "center_shadow": 8.34295,
+        "center_snow": 0.0
+      },
+      {
+        "scene": "S2C_48SUA_20260513_0_L2A",
+        "target": 4,
+        "nodata": 0,
+        "defect": 0,
+        "clouds": 30.55521,
+        "cloud_shadow": 5.08422,
+        "terrain_shadow": 4.00613,
+        "snow": 3.14334,
+        "unclassified": 1.89459,
+        "center_clouds": 1.7301,
+        "center_shadow": 7.80469,
+        "center_snow": 0.0
+      }
+    ]
+  },
+  "photo": {
+    "window": "2021-12-27/2026-12-27",
+    "prior": "docs/material-review/photos.json landmark/diexi",
+    "items": [
+      {
+        "id": "diexi",
+        "role": "地点",
+        "query": [
+          "\"叠溪\" \"白牦牛\" \"上海子\" 观景台 大海子 叠溪海子 观景平台 上海子 东岸",
+          "\"叠溪大海子\" 叠溪海子 观景台 国道 白牦牛 骑牦牛 旅游  路边 213 大海子 湖岸",
+          "\"叠溪\" \"上海子\" 观景平台 \"牦牛\" 大海子 上海子 叠溪镇 车道 国道 游客 海子边",
+          "\"叠溪海子\" \"观景台\" 2025年 2026年 步道 \"碉楼\" 打卡 叠溪海子 观景台 石碑",
+          "site:meipian.cn \"叠溪海子\" \"观景台\"  叠溪镇 步道 碉楼 叠溪古城遗址 2025 2024",
+          "\"叠溪\" \"观景平台\" 叠溪海子 羌寨 镇上 徒步 自驾 观景台 2025 2026 地震"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+          "https://sj.scpo.cn/detail/282700",
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+        ],
+        "refs": [
+          "cc1",
+          "cc2",
+          "oldcc",
+          "sc",
+          "huo"
+        ],
+        "selected": {
+          "role": "place",
+          "title": "小海子在两道山脊之间拐了个弯（图 10 第 1 张）",
+          "source": "霍小鹏 · 科学网",
+          "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "takenOn": "2026-07-18",
+          "dateEvidence": "霍小鹏《叠溪-松坪沟周末行记》署于 2026 年 7 月 25 日（周六），开篇说明行程在上个周末。周六到叠溪镇，午饭后步行经过碉楼来到观景台。图 10 下文指明正对下海子，图 11 红箭头标出碉楼西侧的平台。图 10 共五张，从图 9 步道下方第一张竖幅湖景起数。"
+        },
+        "decision": "既有通名图片倾向上湖，小海子另有明确指认下海子的图。"
+      },
+      {
+        "id": "diexi-upper",
+        "role": "地点",
+        "query": [
+          "\"叠溪大海子\" 摄 2025 2024 2026 自驾 叠溪上海子 川西",
+          "\"叠溪\" \"大海子\" 小海子 海子 汽车 松坪沟 叠溪海子 岷江 观景台 大小海子 实拍",
+          "site:meipian.cn 叠溪 大海子 叠溪海子 自驾 岷江 2024 2025 2026",
+          "\"叠溪\" \"白牦牛\" \"上海子\" 观景台 大海子 叠溪海子 观景平台 上海子 东岸",
+          "\"叠溪大海子\" 叠溪海子 观景台 国道 白牦牛 骑牦牛 旅游  路边 213 大海子 湖岸",
+          "\"叠溪\" \"上海子\" 观景平台 \"牦牛\" 大海子 上海子 叠溪镇 车道 国道 游客 海子边"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+        ],
+        "refs": [
+          "cc1",
+          "cc2",
+          "oldcc",
+          "huo"
+        ],
+        "selected": {
+          "alt": "叠溪大海子两侧的山坡，山脚伸进水中",
+          "author": "EditQ",
+          "caption": "左边的山脚伸进大海子，右岸的陡坡直落水边",
+          "dateEvidence": "EditQ 的 Commons 原片 EXIF DateTimeOriginal 为 2023 年 9 月 11 日。原题为 Diexi Lake，未分大小海子。根据东岸观景点对面的岸线、山脊和电塔分布推定为大海子，未见原图 GPS。",
+          "height": 675,
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "takenOn": "2023-09-11",
+          "title": "Diexi Lake 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+          "width": 900
+        },
+        "decision": "推荐移用原 CC0 图并保留推定限定。若对机位有疑，仅作整个湖区封面候选。"
+      },
+      {
+        "id": "diexi-lookout",
+        "role": "地点",
+        "query": [
+          "\"叠溪海子\" \"观景台\" 2025年 2026年 步道 \"碉楼\" 打卡 叠溪海子 观景台 石碑",
+          "site:meipian.cn \"叠溪海子\" \"观景台\"  叠溪镇 步道 碉楼 叠溪古城遗址 2025 2024",
+          "\"叠溪\" \"观景平台\" 叠溪海子 羌寨 镇上 徒步 自驾 观景台 2025 2026 地震",
+          "\"音愉影趣\" \"叠溪\" 拍摄 2024年 \"9月\" 叠溪镇 松坪沟",
+          "\"美丽的叠溪镇与松坪沟\" \"2024\" 茂县 9月 摄影 2024年 9月 游",
+          "\"叠溪\" \"较场村\" \"拍摄\" 2025年 2024年 2023年 摄 叠溪镇  叠溪新镇 自驾游 游记"
+        ],
+        "checked": [
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "https://www.meipian.cn/56menq9t",
+          "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg"
+        ],
+        "refs": [
+          "huo",
+          "mei",
+          "oldcc"
+        ],
+        "selected": null,
+        "decision": "图 9 拍的是入口步道，图 10 第 4 张只可明确碉楼。无平台正照。"
+      },
+      {
+        "id": "diexi-lookout",
+        "role": "观景",
+        "query": [
+          "\"叠溪海子\" \"观景台\" 2025年 2026年 步道 \"碉楼\" 打卡 叠溪海子 观景台 石碑",
+          "site:meipian.cn \"叠溪海子\" \"观景台\"  叠溪镇 步道 碉楼 叠溪古城遗址 2025 2024",
+          "\"叠溪\" \"观景平台\" 叠溪海子 羌寨 镇上 徒步 自驾 观景台 2025 2026 地震",
+          "\"叠溪\" \"白牦牛\" \"上海子\" 观景台 大海子 叠溪海子 观景平台 上海子 东岸",
+          "\"叠溪大海子\" 叠溪海子 观景台 国道 白牦牛 骑牦牛 旅游  路边 213 大海子 湖岸",
+          "\"叠溪\" \"上海子\" 观景平台 \"牦牛\" 大海子 上海子 叠溪镇 车道 国道 游客 海子边"
+        ],
+        "checked": [
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "https://www.meipian.cn/56menq9t",
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg"
+        ],
+        "refs": [
+          "huo",
+          "mei",
+          "cc2",
+          "oldcc"
+        ],
+        "selected": {
+          "role": "observation",
+          "title": "山脊上有座露出屋架的凉亭，左边水湾旁是一片房屋（图 10 第 2 张）",
+          "source": "霍小鹏 · 科学网",
+          "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "takenOn": "2026-07-18",
+          "dateEvidence": "霍小鹏《叠溪-松坪沟周末行记》署于 2026 年 7 月 25 日（周六），开篇说明行程在上个周末。周六到叠溪镇，午饭后步行经过碉楼来到观景台。图 10 下文指明正对下海子，图 11 红箭头标出碉楼西侧的平台。图 10 共五张，横幅湖景为第二张，第三张是下方凉亭的特写。"
+        },
+        "decision": "小海子、前景山脊及凉亭。同组卫星影像标注平台。"
+      },
+      {
+        "id": "diexi-town",
+        "role": "地点",
+        "query": [
+          "\"叠溪镇\" 镇上 \"叠溪\" 2025 2024 2026 拍摄 新镇 旅途 小镇 镇政府 镇区 自驾 图",
+          "\"茂县叠溪镇\" \"集镇\" 摄 2026 2025 2024  场镇 松坪沟",
+          "\"两河口村\" \"叠溪镇\" 2026 2025 2024 松坪沟 日 摄 村落 羌寨 观景台",
+          "\"叠溪\" \"吴栖别院\" 叠溪镇 叠溪古镇 较场 村民 精品民宿 打铁花",
+          "\"叠溪\" \"吴栖\" 叠溪镇 叠溪古镇 较场 民宿 精品别院",
+          "\"叠溪\" \"吴\" \"别院\" 茂县 叠溪古镇 茂县美宿 吴栖别院 吴桐别院 精品民宿",
+          "\"茂县吴栖别院\" 较场村 地址 叠溪镇 街",
+          "\"吴栖别院\" 茂县 \"较场\" 阿坝 地址 叠溪 叠溪镇 松坪沟",
+          "\"Mao County Wuqi Chinese Inn\" Diexi Town Jiaochang village Maoxian",
+          "site:gingkoc.edu.cn 叠溪镇 松坪沟 茂里寻羌 \"叠溪\" 2026 调研 民宿 实地 地震",
+          "site:edu.cn \"叠溪镇\" \"较场村\" 走进 调研 走访 2025年 2024年 2026年",
+          "\"叠溪镇\" \"调研\" \"较场\" 活动 2024 三下乡 2025年 \"松坪沟\" 店铺 叠溪镇"
+        ],
+        "checked": [
+          "https://lygl.gingkoc.edu.cn/info.aspx?cid=12&id=3828&pid=11",
+          "https://kr.trip.com/hotels/mao-county-hotel-detail-121197141/mao-xian-wu-qi-bie-yuan/",
+          "https://www.gingkoc.edu.cn/news-info-id-10959.html",
+          "https://www.jrtzb.com.cn/404qxlb/202208/58588692.html",
+          "https://www.meipian.cn/56menq9t"
+        ],
+        "refs": [
+          "team",
+          "inn",
+          "school",
+          "press",
+          "mei"
+        ],
+        "selected": {
+          "role": "place",
+          "title": "叠溪镇入夜，民宿门前摆了一圈椅子（正文唯一一张照片）",
+          "source": "茂里寻羌实践队 · 成都银杏酒店管理学院文化和旅游学院",
+          "url": "https://lygl.gingkoc.edu.cn/info.aspx?cid=12&id=3828&pid=11",
+          "takenOn": "2026-07-06",
+          "dateEvidence": "学院 2026 年 7 月 7 日刊发的第三日纪实，在开头注明 7 月 6 日于茂县叠溪镇实地走访，入夜后与民宿店主座谈。唯一一张照片可见吴栖别院招牌，店在叠溪镇较场村。署名按实践队和发布学院，未单列摄影者。"
+        },
+        "decision": "仅示民宿街边活动，署名采用学校与队伍。"
+      },
+      {
+        "id": "tuanjie-diexi",
+        "role": "地点",
+        "query": [
+          "\"叠溪\" \"岷江\" \"团结村\" 阶地 图 摄于 2023 2024 2025 岷江河谷 野外 实习",
+          "\"团结村\" \"叠溪镇\" 2025 2024 2026 摄 实景 松坪沟 村落 地震",
+          "\"团结村\" \"叠溪\" 2024 2025 叠溪古湖 湖相沉积 剖面 实习 野外 阶地",
+          "\"叠溪\" \"团结村\" 阶地 古堰塞 2025年 2024年 科考 野外实习 野外教学 现场 site:edu.cn",
+          "\"叠溪\" \"古堰塞湖\" \"野外\" 剖面 摄 地学 实习 岷江 2023 2024 2025 2026年 site:edu.cn",
+          "\"叠溪镇团结村\" 民宿 \"茂县\" 摄 2024年 2025年 2026年 1933年 叠溪海子 结冰"
+        ],
+        "checked": [
+          "https://esurf.copernicus.org/articles/12/953/2024/",
+          "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+          "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1671-9727.2020.01.01.pdf#page=3",
+          "https://abazhou.gov.cn/abazhou/c110053/202504/1bd976e2671440109048c98d6563c353.shtml",
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+        ],
+        "refs": [
+          "terr",
+          "core",
+          "old",
+          "shawan",
+          "huo"
+        ],
+        "selected": null,
+        "decision": "图 10 第 2 张水湾旁一片房屋，原帖未标村名。未确认房屋属于团结村。"
+      },
+      {
+        "id": "lianghekou-songping",
+        "role": "地点",
+        "query": [
+          "\"两河口村\" 叠溪 松坪沟 叠溪镇 两河口村 记者 摄 水磨沟 茂县 民宿 航拍 \"2026年\" OR \"2025年\" OR \"2024年\"",
+          "\"叠溪镇两河口村\" 羌寨 旅游 照片 村民 风貌 实拍 \"茂县\"",
+          "\"松坪沟\" \"两河口村\" 羌寨 \"拍摄\" 民宿 避暑 2026 2025 两河口村  茂县  site:meipian.cn"
+        ],
+        "checked": [
+          "https://www.maoxian.gov.cn/mxrmzf/c100050/202409/5963c6b5af1d40f18249fb461e143d42.shtml",
+          "https://www.cneb.gov.cn/2017/06/25/ARTI1498370610118357.shtml",
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+        ],
+        "refs": [
+          "gov",
+          "same",
+          "huo"
+        ],
+        "selected": null,
+        "decision": "图 19、20 为位置示意，原帖叙述入江口，不作村照。"
+      },
+      {
+        "id": "diexi-shawan",
+        "role": "地点线索",
+        "query": [
+          "\"叠溪镇沙湾村\" 旅游 2024年 2025年 2026年 摄 叠溪海子 沙湾村  茂县 \"航拍\"",
+          "\"叠溪镇\" \"沙湾村\" 茂县 2025年 2026年 地震遗址 实景 摄 叠溪海子 村落",
+          "\"叠溪镇\" \"沙湾村\" 茂县 G213 2013年后 拍摄 \"大海子\" 2022 2023 2024 2025 2026"
+        ],
+        "checked": [
+          "https://abazhou.gov.cn/abazhou/c110053/202504/1bd976e2671440109048c98d6563c353.shtml",
+          "https://www.sohu.com/a/1015904506_121117446"
+        ],
+        "refs": [
+          "shawan",
+          "ping"
+        ],
+        "selected": null,
+        "decision": "沙湾平桥沟组地灾调查不抵村庄现场。"
+      },
+      {
+        "id": "diexi",
+        "role": "专栏封面",
+        "query": [
+          "\"叠溪大海子\" 摄 2025 2024 2026 自驾 叠溪上海子 川西",
+          "\"叠溪\" \"大海子\" 小海子 海子 汽车 松坪沟 叠溪海子 岷江 观景台 大小海子 实拍",
+          "site:meipian.cn 叠溪 大海子 叠溪海子 自驾 岷江 2024 2025 2026",
+          "\"叠溪\" \"岷江\" \"团结村\" 阶地 图 摄于 2023 2024 2025 岷江河谷 野外 实习",
+          "\"团结村\" \"叠溪镇\" 2025 2024 2026 摄 实景 松坪沟 村落 地震",
+          "\"团结村\" \"叠溪\" 2024 2025 叠溪古湖 湖相沉积 剖面 实习 野外 阶地",
+          "site:commons.wikimedia.org Diexi Lake Village Diexi town 叠溪海子 叠溪大海子 团结村 松坪沟 两河口",
+          "site:flickr.com Diexi Sichuan lake town 叠溪海子 松坪沟 大海子 两河口 羌寨 2024 2025 Creative Commons",
+          "site:commons.wikimedia.org Songpinggou Maoxian Baishi lake Tuanjie landslide reservoir lake Diexi 四川 茂县 叠溪镇"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+          "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+          "https://esurf.copernicus.org/articles/12/953/2024/",
+          "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf"
+        ],
+        "refs": [
+          "cc1",
+          "cc2",
+          "oldcc",
+          "terr",
+          "core"
+        ],
+        "selected": null,
+        "decision": "若不单归上湖，Diexi Lake 1 可按通称作叠溪湖区题图，无需与地点照重复。"
+      },
+      {
+        "id": "tuanjie-diexi",
+        "role": "分节·阶地",
+        "query": [
+          "\"叠溪\" \"岷江\" \"团结村\" 阶地 图 摄于 2023 2024 2025 岷江河谷 野外 实习",
+          "\"团结村\" \"叠溪镇\" 2025 2024 2026 摄 实景 松坪沟 村落 地震",
+          "\"团结村\" \"叠溪\" 2024 2025 叠溪古湖 湖相沉积 剖面 实习 野外 阶地",
+          "\"叠溪\" \"团结村\" 阶地 古堰塞 2025年 2024年 科考 野外实习 野外教学 现场 site:edu.cn",
+          "\"叠溪\" \"古堰塞湖\" \"野外\" 剖面 摄 地学 实习 岷江 2023 2024 2025 2026年 site:edu.cn",
+          "\"叠溪镇团结村\" 民宿 \"茂县\" 摄 2024年 2025年 2026年 1933年 叠溪海子 结冰"
+        ],
+        "checked": [
+          "https://esurf.copernicus.org/articles/12/953/2024/",
+          "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1671-9727.2020.01.01.pdf#page=3",
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+        ],
+        "refs": [
+          "terr",
+          "old",
+          "huo"
+        ],
+        "selected": null,
+        "decision": "未发现具日期且能指认团结村阶地的照片。"
+      },
+      {
+        "id": "DX-2",
+        "role": "分节·岩芯",
+        "query": [
+          "\"Diexi\" \"DX-2\" core lacustrine Diexi Paleolake 2026 photos sampling coring",
+          "\"Tuanjie\" Diexi Maoxian lake terraces 2024 photos landslide fieldwork 2023 outcrop photo 2022 terrace",
+          "\"DX-2\" \"叠溪\" 岩芯 照片 团结村 采样 2026 钻孔 湖相沉积 岩芯 实拍"
+        ],
+        "checked": [
+          "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+          "https://esurf.copernicus.org/articles/12/953/2024/"
+        ],
+        "refs": [
+          "core",
+          "terr"
+        ],
+        "selected": null,
+        "decision": "未见近五年新拍原芯的时间记录。"
+      },
+      {
+        "id": "songping-long",
+        "role": "地点",
+        "query": [
+          "\"墨海\" \"白石海\" \"长海\" 2026年 2025年 实拍 叠溪松坪沟 霍小鹏 茂县 组图 摄于 长海 川西",
+          "site:commons.wikimedia.org Songpinggou Maoxian 四川 茂县 松坪沟 长海 白石海 Upper Lower Baila Haizi",
+          "site:flickr.com \"松坪沟\" 白蜡海 白腊海 长海 墨海 白石海 茂县 2024 2025 2026 CC",
+          "site:commons.wikimedia.org Baila Lake Songping Mo lake Maoxian White Stone Lake Sichuan Mao county 白腊寨 松坪沟景区"
+        ],
+        "checked": [
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "https://www.meipian.cn/56menq9t",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://gs.ctrip.com/html5/you/travels/25/4114244.html"
+        ],
+        "refs": [
+          "huo",
+          "mei",
+          "winter",
+          "tour2"
+        ],
+        "selected": {
+          "role": "place",
+          "title": "松坪沟长海，右边的山影落在水面上（图 22）",
+          "source": "霍小鹏 · 科学网",
+          "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "takenOn": "2026-07-19",
+          "dateEvidence": "霍小鹏《叠溪-松坪沟周末行记》署于 2026 年 7 月 25 日（周六），开篇说明行程在上个周末。周六乘车到叠溪，次日从松坪沟水磨沟入口乘车到长海，沿步道下行，出景区后当天返程。图 22 紧接长海岸边的合影，作者说明站在长海岸边沿沟向里看。"
+        },
+        "decision": "按水磨沟当日从长海下行到白石海的行程及图注。"
+      },
+      {
+        "id": "songping-ink",
+        "role": "地点",
+        "query": [
+          "\"墨海\" \"白石海\" \"长海\" 2026年 2025年 实拍 叠溪松坪沟 霍小鹏 茂县 组图 摄于 长海 川西",
+          "site:commons.wikimedia.org Songpinggou Maoxian 四川 茂县 松坪沟 长海 白石海 Upper Lower Baila Haizi",
+          "site:flickr.com \"松坪沟\" 白蜡海 白腊海 长海 墨海 白石海 茂县 2024 2025 2026 CC",
+          "site:commons.wikimedia.org Baila Lake Songping Mo lake Maoxian White Stone Lake Sichuan Mao county 白腊寨 松坪沟景区"
+        ],
+        "checked": [
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "https://www.meipian.cn/56menq9t",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://gs.ctrip.com/html5/you/travels/25/4114244.html"
+        ],
+        "refs": [
+          "huo",
+          "mei",
+          "winter",
+          "tour2"
+        ],
+        "selected": {
+          "role": "place",
+          "title": "墨海的水面露出一座亭顶，左岸有栈道（图 25）",
+          "source": "霍小鹏 · 科学网",
+          "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "takenOn": "2026-07-19",
+          "dateEvidence": "霍小鹏《叠溪-松坪沟周末行记》署于 2026 年 7 月 25 日（周六），开篇说明行程在上个周末。周六乘车到叠溪，次日从松坪沟水磨沟入口乘车到长海，沿步道下行，出景区后当天返程。图 25 位于珍珠瀑布和鱼群之间，图注点明墨海。"
+        },
+        "decision": "按水磨沟当日从长海下行到白石海的行程及图注。"
+      },
+      {
+        "id": "songping-white",
+        "role": "地点",
+        "query": [
+          "\"墨海\" \"白石海\" \"长海\" 2026年 2025年 实拍 叠溪松坪沟 霍小鹏 茂县 组图 摄于 长海 川西",
+          "site:commons.wikimedia.org Songpinggou Maoxian 四川 茂县 松坪沟 长海 白石海 Upper Lower Baila Haizi",
+          "site:flickr.com \"松坪沟\" 白蜡海 白腊海 长海 墨海 白石海 茂县 2024 2025 2026 CC",
+          "site:commons.wikimedia.org Baila Lake Songping Mo lake Maoxian White Stone Lake Sichuan Mao county 白腊寨 松坪沟景区"
+        ],
+        "checked": [
+          "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "https://www.meipian.cn/56menq9t",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://gs.ctrip.com/html5/you/travels/25/4114244.html"
+        ],
+        "refs": [
+          "huo",
+          "mei",
+          "winter",
+          "tour2"
+        ],
+        "selected": {
+          "role": "place",
+          "title": "水磨沟入口旁，白石海的远岸被右侧的山脚遮住了一截（图 30）",
+          "source": "霍小鹏 · 科学网",
+          "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+          "takenOn": "2026-07-19",
+          "dateEvidence": "霍小鹏《叠溪-松坪沟周末行记》署于 2026 年 7 月 25 日（周六），开篇说明行程在上个周末。周六乘车到叠溪，次日从松坪沟水磨沟入口乘车到长海，沿步道下行，出景区后当天返程。第六节返程，图 30 原注指明水磨沟入口旁的白石海。"
+        },
+        "decision": "按水磨沟当日从长海下行到白石海的行程及图注。"
+      },
+      {
+        "id": "baila-lower",
+        "role": "地点",
+        "query": [
+          "site:meipian.cn \"下白腊海\" \"上白腊海\" 松坪沟 2023年 2024年 2025年 秋 2026年",
+          "site:meipian.cn \"下白蜡海\" \"上白蜡海\" 松坪沟 秋 2024年 2025年 2026年 自驾 拍摄 茂县",
+          "site:meipian.cn \"白腊寨\" \"松坪沟\" 上白腊海 下白腊海 2025 2024 2026 摄于",
+          "\"松坪沟\" \"上白腊海\" 茂县 摄影 2025 拍摄 下白腊海 2024 2026 2023 红叶 摄于",
+          "\"白蜡海\" \"松坪沟\" 下白蜡海 秋景 上白蜡海 2024 2025 2026 摄于 摄 组图 霜降",
+          "\"下白腊海\" \"松坪沟\" 摄 摄于 2025年 自驾 2026年 2024年 松坪沟 游记 记者",
+          "\"上白蜡海\" \"松坪沟\" 摄于 自驾 2023年 2024年 2025年 摄影 湖边 住宿 日 号",
+          "\"上白腊海\" 茂县 景色 松坪沟 摄影师 2025年 2026年 日期 川观 视觉",
+          "\"白腊寨\" \"松坪沟\" 摄 川西 地震 2023年 2024年 乡村 白腊海 图片 拍摄  2026年",
+          "\"下白腊海\" \"拍摄时间\" 松坪沟 site:bbs.zol.com.cn 上白腊海 叠溪 2023 2024 2025 2026",
+          "\"下白蜡海\" \"摄于\" 茂县 松坪沟 2024 2023 2025 秋 叶 -site:zol.com.cn",
+          "\"下白腊海\" \"2025\" 松坪沟 \"日\" 2025年10月 松坪沟 下白腊海 组图 秋天 摄影实拍 -site:zol.com.cn",
+          "\"松坪沟\" \"老贡\" \"上白腊海\" 摄影 2023年10月25日 -site:bbs.zol.com.cn",
+          "\"上白腊海\" \"2023-10-25\" 摄影  老贡 茂县 -site:bbs.zol.com.cn",
+          "\"上白蜡海\" \"下白蜡海\" 摄影 记录  茂县 \"2024\" 游记 自驾 site:mafengwo.cn OR site:you.ctrip.com OR site:gs.ctrip.com OR site:club.autohome.com.cn",
+          "\"上白腊海\" 2025 2026 拍摄照片 自驾 site:meipian.cn 松坪沟 上白蜡海 松坪沟自驾 走进",
+          "\"下白腊海\" \"松坪沟\" \"拍摄于\" 2024 -site:zol.com.cn",
+          "\"下白蜡海\" \"松坪沟\" \"摄影\" 2025年 2023年 2024年 相册 秋 2026 自驾 site:meipian.cn",
+          "site:meipian.cn 松坪沟 \"下白蜡海\" 2025年 摄影 川西 自驾 旅游 2022年",
+          "\"松坪沟\" \"白腊寨\" 上下白腊海 2025年 2024年 2023年 摄于 拍摄时间",
+          "\"下白腊海\" \"2024年\" 叠溪松坪沟 游客 游记 摄于 秋天 下白蜡海 现场 实拍 -site:zol.com.cn",
+          "\"下白腊海\" \"拍摄\" 旅游 2022年 茂县 松坪沟 上海子 -site:zol.com.cn",
+          "\"白腊寨\" 拍摄  \"松坪沟\" 2025年 摄 四川 茂县 白腊海 三下乡 2026年 白腊村"
+        ],
+        "checked": [
+          "https://www.meipian.cn/56menq9t",
+          "https://www.meipian.cn/562nosfm",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://bbs.zol.com.cn/dcbbs/d33992_22892.html",
+          "https://bbs.zol.com.cn/dcbbs/d232_884365.html",
+          "https://www.dlhope.com/news-detail/1631.html",
+          "https://you.ctrip.com/travels/maoxian3164/4039861.html"
+        ],
+        "refs": [
+          "mei",
+          "tour",
+          "winter",
+          "zol",
+          "zol2",
+          "hope",
+          "moretrip"
+        ],
+        "selected": null,
+        "decision": "有明确标注湖名的图未能同步核定日期与出处，未据上下游关系推断寨址。"
+      },
+      {
+        "id": "baila-upper",
+        "role": "地点",
+        "query": [
+          "site:meipian.cn \"下白腊海\" \"上白腊海\" 松坪沟 2023年 2024年 2025年 秋 2026年",
+          "site:meipian.cn \"下白蜡海\" \"上白蜡海\" 松坪沟 秋 2024年 2025年 2026年 自驾 拍摄 茂县",
+          "site:meipian.cn \"白腊寨\" \"松坪沟\" 上白腊海 下白腊海 2025 2024 2026 摄于",
+          "\"松坪沟\" \"上白腊海\" 茂县 摄影 2025 拍摄 下白腊海 2024 2026 2023 红叶 摄于",
+          "\"白蜡海\" \"松坪沟\" 下白蜡海 秋景 上白蜡海 2024 2025 2026 摄于 摄 组图 霜降",
+          "\"下白腊海\" \"松坪沟\" 摄 摄于 2025年 自驾 2026年 2024年 松坪沟 游记 记者",
+          "\"上白蜡海\" \"松坪沟\" 摄于 自驾 2023年 2024年 2025年 摄影 湖边 住宿 日 号",
+          "\"上白腊海\" 茂县 景色 松坪沟 摄影师 2025年 2026年 日期 川观 视觉",
+          "\"白腊寨\" \"松坪沟\" 摄 川西 地震 2023年 2024年 乡村 白腊海 图片 拍摄  2026年",
+          "\"下白腊海\" \"拍摄时间\" 松坪沟 site:bbs.zol.com.cn 上白腊海 叠溪 2023 2024 2025 2026",
+          "\"下白蜡海\" \"摄于\" 茂县 松坪沟 2024 2023 2025 秋 叶 -site:zol.com.cn",
+          "\"下白腊海\" \"2025\" 松坪沟 \"日\" 2025年10月 松坪沟 下白腊海 组图 秋天 摄影实拍 -site:zol.com.cn",
+          "\"松坪沟\" \"老贡\" \"上白腊海\" 摄影 2023年10月25日 -site:bbs.zol.com.cn",
+          "\"上白腊海\" \"2023-10-25\" 摄影  老贡 茂县 -site:bbs.zol.com.cn",
+          "\"上白蜡海\" \"下白蜡海\" 摄影 记录  茂县 \"2024\" 游记 自驾 site:mafengwo.cn OR site:you.ctrip.com OR site:gs.ctrip.com OR site:club.autohome.com.cn",
+          "\"上白腊海\" 2025 2026 拍摄照片 自驾 site:meipian.cn 松坪沟 上白蜡海 松坪沟自驾 走进",
+          "\"下白腊海\" \"松坪沟\" \"拍摄于\" 2024 -site:zol.com.cn",
+          "\"下白蜡海\" \"松坪沟\" \"摄影\" 2025年 2023年 2024年 相册 秋 2026 自驾 site:meipian.cn",
+          "site:meipian.cn 松坪沟 \"下白蜡海\" 2025年 摄影 川西 自驾 旅游 2022年",
+          "\"松坪沟\" \"白腊寨\" 上下白腊海 2025年 2024年 2023年 摄于 拍摄时间",
+          "\"下白腊海\" \"2024年\" 叠溪松坪沟 游客 游记 摄于 秋天 下白蜡海 现场 实拍 -site:zol.com.cn",
+          "\"下白腊海\" \"拍摄\" 旅游 2022年 茂县 松坪沟 上海子 -site:zol.com.cn",
+          "\"白腊寨\" 拍摄  \"松坪沟\" 2025年 摄 四川 茂县 白腊海 三下乡 2026年 白腊村"
+        ],
+        "checked": [
+          "https://www.meipian.cn/56menq9t",
+          "https://www.meipian.cn/562nosfm",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://bbs.zol.com.cn/dcbbs/d33992_22892.html",
+          "https://bbs.zol.com.cn/dcbbs/d232_884365.html",
+          "https://www.dlhope.com/news-detail/1631.html",
+          "https://you.ctrip.com/travels/maoxian3164/4039861.html"
+        ],
+        "refs": [
+          "mei",
+          "tour",
+          "winter",
+          "zol",
+          "zol2",
+          "hope",
+          "moretrip"
+        ],
+        "selected": null,
+        "decision": "有明确标注湖名的图未能同步核定日期与出处，未据上下游关系推断寨址。"
+      },
+      {
+        "id": "白腊寨",
+        "role": "地点线索",
+        "query": [
+          "site:meipian.cn \"下白腊海\" \"上白腊海\" 松坪沟 2023年 2024年 2025年 秋 2026年",
+          "site:meipian.cn \"下白蜡海\" \"上白蜡海\" 松坪沟 秋 2024年 2025年 2026年 自驾 拍摄 茂县",
+          "site:meipian.cn \"白腊寨\" \"松坪沟\" 上白腊海 下白腊海 2025 2024 2026 摄于",
+          "\"松坪沟\" \"上白腊海\" 茂县 摄影 2025 拍摄 下白腊海 2024 2026 2023 红叶 摄于",
+          "\"白蜡海\" \"松坪沟\" 下白蜡海 秋景 上白蜡海 2024 2025 2026 摄于 摄 组图 霜降",
+          "\"下白腊海\" \"松坪沟\" 摄 摄于 2025年 自驾 2026年 2024年 松坪沟 游记 记者",
+          "\"上白蜡海\" \"松坪沟\" 摄于 自驾 2023年 2024年 2025年 摄影 湖边 住宿 日 号",
+          "\"上白腊海\" 茂县 景色 松坪沟 摄影师 2025年 2026年 日期 川观 视觉",
+          "\"白腊寨\" \"松坪沟\" 摄 川西 地震 2023年 2024年 乡村 白腊海 图片 拍摄  2026年",
+          "\"下白腊海\" \"拍摄时间\" 松坪沟 site:bbs.zol.com.cn 上白腊海 叠溪 2023 2024 2025 2026",
+          "\"下白蜡海\" \"摄于\" 茂县 松坪沟 2024 2023 2025 秋 叶 -site:zol.com.cn",
+          "\"下白腊海\" \"2025\" 松坪沟 \"日\" 2025年10月 松坪沟 下白腊海 组图 秋天 摄影实拍 -site:zol.com.cn",
+          "\"松坪沟\" \"老贡\" \"上白腊海\" 摄影 2023年10月25日 -site:bbs.zol.com.cn",
+          "\"上白腊海\" \"2023-10-25\" 摄影  老贡 茂县 -site:bbs.zol.com.cn",
+          "\"上白蜡海\" \"下白蜡海\" 摄影 记录  茂县 \"2024\" 游记 自驾 site:mafengwo.cn OR site:you.ctrip.com OR site:gs.ctrip.com OR site:club.autohome.com.cn",
+          "\"上白腊海\" 2025 2026 拍摄照片 自驾 site:meipian.cn 松坪沟 上白蜡海 松坪沟自驾 走进",
+          "\"下白腊海\" \"松坪沟\" \"拍摄于\" 2024 -site:zol.com.cn",
+          "\"下白蜡海\" \"松坪沟\" \"摄影\" 2025年 2023年 2024年 相册 秋 2026 自驾 site:meipian.cn",
+          "site:meipian.cn 松坪沟 \"下白蜡海\" 2025年 摄影 川西 自驾 旅游 2022年",
+          "\"松坪沟\" \"白腊寨\" 上下白腊海 2025年 2024年 2023年 摄于 拍摄时间",
+          "\"下白腊海\" \"2024年\" 叠溪松坪沟 游客 游记 摄于 秋天 下白蜡海 现场 实拍 -site:zol.com.cn",
+          "\"下白腊海\" \"拍摄\" 旅游 2022年 茂县 松坪沟 上海子 -site:zol.com.cn",
+          "\"白腊寨\" 拍摄  \"松坪沟\" 2025年 摄 四川 茂县 白腊海 三下乡 2026年 白腊村"
+        ],
+        "checked": [
+          "https://www.meipian.cn/56menq9t",
+          "https://www.meipian.cn/562nosfm",
+          "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+          "https://bbs.zol.com.cn/dcbbs/d33992_22892.html",
+          "https://bbs.zol.com.cn/dcbbs/d232_884365.html",
+          "https://www.dlhope.com/news-detail/1631.html",
+          "https://you.ctrip.com/travels/maoxian3164/4039861.html"
+        ],
+        "refs": [
+          "mei",
+          "tour",
+          "winter",
+          "zol",
+          "zol2",
+          "hope",
+          "moretrip"
+        ],
+        "selected": null,
+        "decision": "有明确标注湖名的图未能同步核定日期与出处，未据上下游关系推断寨址。"
+      }
+    ],
+    "sources": {
+      "cc1": {
+        "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+        "decision": "2023-09-11 13:40:51。作者只写 Diexi Lake。按岸线和电塔比对，推定为大海子。可用作湖区题图或换到上湖，择一。见 alignment.json。"
+      },
+      "cc2": {
+        "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+        "decision": "2023-09-13 16:22:21，左岸红色亭子，未见足够证据确认与镇北平台为同一地点。"
+      },
+      "oldcc": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+        "decision": "EditQ 2023-09-13 同日，栏杆外为湖面，近景为铺地与白牦牛，未能核至镇北平台。"
+      },
+      "sc": {
+        "url": "https://sj.scpo.cn/detail/282700",
+        "decision": "上轮复核的张爱萍察看叠溪海子旧影，不作新图。"
+      },
+      "huo": {
+        "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "decision": "霍小鹏在结尾说明有其他来源的图片。图 2 至 8 另列图源；选图均置于作者现场游程，图注无转引。按博客署名，未单署每张摄影者。图 9 只有山脊步道和碉楼。图 10 第 1、2 张见外链清单。第 3 张为下方亭子，第 4 张碉楼，未能清楚辨认 OSM 小平台。第 5 张上海子只露一小段。图 11、12 为影像定位，不作实拍。图 19、20 同理。"
+      },
+      "team": {
+        "url": "https://lygl.gingkoc.edu.cn/info.aspx?cid=12&id=3828&pid=11",
+        "decision": "茂里寻羌 7 月 6 日实访，招牌吴栖别院、门前座谈可见。只说明较场村民宿门口，未见镇区全景。"
+      },
+      "school": {
+        "url": "https://www.gingkoc.edu.cn/news-info-id-10959.html",
+        "decision": "校方同一队伍的总结，确认 2026 年 7 月 4 至 11 日走访。配图是团体合照和果园。"
+      },
+      "inn": {
+        "url": "https://kr.trip.com/hotels/mao-county-hotel-detail-121197141/mao-xian-wu-qi-bie-yuan/",
+        "decision": "吴栖别院店名及地址，辅助定位至较场村。无图片引用。"
+      },
+      "press": {
+        "url": "https://www.jrtzb.com.cn/404qxlb/202208/58588692.html",
+        "decision": "龚全意所摄蚕陵重镇牌楼为正文第 6 图，无拍摄日，其他图片也未核到实拍日期。"
+      },
+      "mei": {
+        "url": "https://www.meipian.cn/56menq9t",
+        "decision": "音愉影趣，第 8 图碉楼、第 11 图叠溪镇街道、第 17 图下白腊海桥、第 18 图上白腊海。署名下 2024.9.9 与网页日期相同，未说明是否游程或拍摄日。各图无 DateTimeOriginal。"
+      },
+      "tour": {
+        "url": "https://www.meipian.cn/562nosfm",
+        "decision": "老头乐的图文中，上、下白腊海段落各有两图，未给行程或拍摄日期，照片无 EXIF 拍摄时间。见 second-photo21.jpg 至 second-photo24.jpg。"
+      },
+      "winter": {
+        "url": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html",
+        "decision": "陈晨 46 幅组图图注统一写松坪沟初冬风光，未分湖名，也没有精确活动日期或 EXIF 拍摄日。"
+      },
+      "gov": {
+        "url": "https://www.maoxian.gov.cn/mxrmzf/c100050/202409/5963c6b5af1d40f18249fb461e143d42.shtml",
+        "decision": "茂县政府提及两河口、较场等村，缺具体日期和机位的地点照。"
+      },
+      "tour2": {
+        "url": "https://gs.ctrip.com/html5/you/travels/25/4114244.html",
+        "decision": "行程涉及叠溪松坪沟，未见能辨明上下白腊海的实拍图注。"
+      },
+      "moretrip": {
+        "url": "https://you.ctrip.com/travels/maoxian3164/4039861.html",
+        "decision": "古羌城与松坪沟游记，未见两处白腊海的实名图注。"
+      },
+      "hope": {
+        "url": "https://www.dlhope.com/news-detail/1631.html",
+        "decision": "异常访问，403。止于此。"
+      },
+      "zol": {
+        "url": "https://bbs.zol.com.cn/dcbbs/d33992_22892.html",
+        "decision": "老贡（弓）上白腊海，检索片段有 2023-10-25 拍摄信息，但原页返回 503，未能匿名实见。"
+      },
+      "zol2": {
+        "url": "https://bbs.zol.com.cn/dcbbs/d232_884365.html",
+        "decision": "另一上白腊海摄影帖返回 503，未实见。"
+      },
+      "terr": {
+        "url": "https://esurf.copernicus.org/articles/12/953/2024/",
+        "decision": "ESurf 2024 年论文野外调查明确为 2018 年 10—11 月，团结村阶地原照不在时限。未能核到后来重拍。"
+      },
+      "shawan": {
+        "url": "https://abazhou.gov.cn/abazhou/c110053/202504/1bd976e2671440109048c98d6563c353.shtml",
+        "decision": "沙湾村平桥沟调研与土门镇团结村同文。土门镇团结村不是叠溪镇对岸的团结村。"
+      },
+      "ping": {
+        "url": "https://www.sohu.com/a/1015904506_121117446",
+        "decision": "沙湾村平桥沟组地灾点与松坪沟多个调查点同文。不能把地灾点当作沙湾村聚落。"
+      },
+      "core": {
+        "url": "https://kwys.cdut.edu.cn/cn/article/pdf/preview/10.19719/j.cnki.1001-6872.2026.01.13.pdf",
+        "decision": "第 174 页 1.2.1 记 2018 年钻孔取芯，第 175 页图 2 有岩芯照片。2026 是刊载年，无新拍可证。"
+      },
+      "old": {
+        "url": "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1671-9727.2020.01.01.pdf#page=3",
+        "decision": "2020 年已刊的团结村阶地照片，超出时限。"
+      },
+      "same": {
+        "url": "https://www.cneb.gov.cn/2017/06/25/ARTI1498370610118357.shtml",
+        "decision": "两河口村与新磨村地灾相关采访，2017 年已刊，超出时限。"
+      }
+    }
+  },
+  "cc": {
+    "geo": [
+      {
+        "center": "diexi",
+        "centerLonLat": [
+          103.67,
+          32.048
+        ],
+        "withinM": 7000,
+        "coveredDistanceM": {
+          "diexi": 0,
+          "diexi-upper": 3477,
+          "diexi-town": 1056,
+          "tuanjie-diexi": 1003,
+          "lianghekou-songping": 3603,
+          "baila-lower": 5430,
+          "baila-upper": 6917,
+          "diexi-lookout": 774,
+          "diexi-shawan": 4681
+        },
+        "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=32.048%7C103.67&ggsradius=7000&ggslimit=50&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "files": [
+          {
+            "title": "File:叠溪海 - panoramio.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7_-_panoramio.jpg",
+            "date": "Taken on 23 February 2012"
+          },
+          {
+            "title": "File:四川 阿坝 白牦牛 - panoramio.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%B7%9D_%E9%98%BF%E5%9D%9D_%E7%99%BD%E7%89%A6%E7%89%9B_-_panoramio.jpg",
+            "date": "Taken on 22 February 2014"
+          },
+          {
+            "title": "File:叠海 2016 刘祖赛 - panoramio.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%B5%B7_2016_%E5%88%98%E7%A5%96%E8%B5%9B_-_panoramio.jpg",
+            "date": "Taken on 16 June 2015"
+          },
+          {
+            "title": "File:叠海 2016 刘祖赛 - panoramio (1).jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%B5%B7_2016_%E5%88%98%E7%A5%96%E8%B5%9B_-_panoramio_(1).jpg",
+            "date": "Taken on 16 June 2015"
+          },
+          {
+            "title": "File:2017 Sichuan landslide.gif",
+            "url": "https://commons.wikimedia.org/wiki/File:2017_Sichuan_landslide.gif",
+            "date": "2017-02-19"
+          },
+          {
+            "title": "File:The Xinmo landslide deposit as of 15 May 2018.jpg",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Xinmo_landslide_deposit_as_of_15_May_2018.jpg",
+            "date": "2018-05-15"
+          }
+        ]
+      },
+      {
+        "center": "songping-white",
+        "centerLonLat": [
+          103.6184,
+          32.1085
+        ],
+        "withinM": 5500,
+        "coveredDistanceM": {
+          "lianghekou-songping": 4765,
+          "baila-lower": 2890,
+          "baila-upper": 1381,
+          "songping-white": 0,
+          "songping-ink": 970,
+          "songping-long": 3624
+        },
+        "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=32.1085%7C103.6184&ggsradius=5500&ggslimit=50&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "files": []
+      }
+    ],
+    "queries": [
+      "site:commons.wikimedia.org Diexi Lake Village Diexi town 叠溪海子 叠溪大海子 团结村 松坪沟 两河口",
+      "site:flickr.com Diexi Sichuan lake town 叠溪海子 松坪沟 大海子 两河口 羌寨 2024 2025 Creative Commons",
+      "site:commons.wikimedia.org Songpinggou Maoxian Baishi lake Tuanjie landslide reservoir lake Diexi 四川 茂县 叠溪镇",
+      "site:commons.wikimedia.org Songpinggou Maoxian 四川 茂县 松坪沟 长海 白石海 Upper Lower Baila Haizi",
+      "site:flickr.com \"松坪沟\" 白蜡海 白腊海 长海 墨海 白石海 茂县 2024 2025 2026 CC",
+      "site:commons.wikimedia.org Baila Lake Songping Mo lake Maoxian White Stone Lake Sichuan Mao county 白腊寨 松坪沟景区"
+    ],
+    "category": "https://commons.wikimedia.org/wiki/Category:Diexi_Lake",
+    "sources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+        "originalURL": "https://upload.wikimedia.org/wikipedia/commons/3/38/Diexi_Lake_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "sha256": "bf22868c9ad8bd4a4c95008396f832f22c06cc25809072e09dff1532831f5d07",
+        "shots": [
+          "cc1-0.jpg",
+          "cc1-1000.jpg",
+          "cc1-2330.jpg",
+          "cc1-2780.jpg"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_2.jpg",
+        "originalURL": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Diexi_Lake_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "sha256": "56cc6f175794472ecbee803050029c3ebe7f182a655eddb70fb09ad22f77c696",
+        "shots": [
+          "cc2-0.jpg",
+          "cc2-1000.jpg",
+          "cc2-2330.jpg",
+          "cc2-2780.jpg"
+        ]
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg",
+        "originalURL": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%E5%8F%A0%E6%BA%AA%E6%B5%B7%E5%AD%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        "sha256": "d37bd640c8fde981c924bb19c76793231c0a2a29a85ce0669ca0ee415bb7c174",
+        "shots": [
+          "oldcc-0.jpg",
+          "oldcc-1000.jpg",
+          "oldcc-2330.jpg",
+          "oldcc-2780.jpg"
+        ]
+      }
+    ],
+    "status": "两次叠溪范围查询返回繁忙，后一次 7000 米查询完整。6 项带坐标原片均早于 2021-12-27。Diexi Lake 分类 8 件另核。EditQ 2023 年 3 幅无 GPS，均 CC0 1.0。图 2 和《叠溪海子》同日在路边拍摄，亭子、牦牛所在的岸段未可靠核定位，不作镇北平台。松坪沟 5500 米无结果，九寨沟长海、两河口剔除。",
+    "suggested": {
+      "diexi-upper": {
+        "alt": "叠溪大海子两侧的山坡，山脚伸进水中",
+        "author": "EditQ",
+        "caption": "左边的山脚伸进大海子，右岸的陡坡直落水边",
+        "dateEvidence": "EditQ 的 Commons 原片 EXIF DateTimeOriginal 为 2023 年 9 月 11 日。原题为 Diexi Lake，未分大小海子。根据东岸观景点对面的岸线、山脊和电塔分布推定为大海子，未见原图 GPS。",
+        "height": 675,
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "takenOn": "2023-09-11",
+        "title": "Diexi Lake 1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+        "width": 900
+      }
+    }
+  },
+  "anonymous": {
+    "checkedOn": "2026-12-27",
+    "method": "Playwright Chromium，无登录新上下文，正常 HTTPS 证书验证。实看正文内具体图片，对已加载图片的响应字节取 SHA-256，外部原片未落盘。DOM 从 0 起，图号按作者图注。",
+    "date": [
+      "huo-date0.jpg",
+      "huo-date1.jpg",
+      "huo-date2.jpg",
+      "huo-date3.jpg",
+      "huo-date4.jpg",
+      "huo-date5.jpg",
+      "huo-date6.jpg",
+      "team-date0.jpg"
+    ],
+    "selected": {
+      "diexi": {
+        "page": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "takenOn": "2026-07-18",
+        "figure": "图 10 第 1 张",
+        "width": 1279,
+        "height": 1706,
+        "domIndex": 11,
+        "decodedSHA256": "89442a76a8f566af0b79d81151a070e68d4b85a332cc4c1af6f50528eadf9cf3",
+        "screenshot": "huo-photo11.jpg",
+        "sha256": "83186a782ffe325ca5b7133ec2ffe3bf21a3796d765b625417a60f58bca6291d"
+      },
+      "diexi-lookout": {
+        "page": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "takenOn": "2026-07-18",
+        "figure": "图 10 第 2 张",
+        "width": 1600,
+        "height": 1200,
+        "domIndex": 12,
+        "decodedSHA256": "f8bd37f619c844a3517eaaefba9a46ad96f942b34ade2342db9faea8d6e7e4a3",
+        "screenshot": "huo-photo12.jpg",
+        "sha256": "0fce871b3f5b440e1b29450598f97d07f5cdb519ea823fe10e2a642da0458ed2"
+      },
+      "songping-long": {
+        "page": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "takenOn": "2026-07-19",
+        "figure": "图 22",
+        "width": 1600,
+        "height": 1200,
+        "domIndex": 33,
+        "decodedSHA256": "a12e21373f80480248567019c3989b56d9912bfbe124d72dbc6b6e1075312ab2",
+        "screenshot": "valley-photo33.jpg",
+        "sha256": "d1a3c23f77b3b05e95435e9d00529a7ca62c58a9062e53bf43e1888419fe198b"
+      },
+      "songping-ink": {
+        "page": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "takenOn": "2026-07-19",
+        "figure": "图 25",
+        "width": 1600,
+        "height": 1200,
+        "domIndex": 39,
+        "decodedSHA256": "868a3f556090111219ade7c767a6adbae023555d37ddc47974ac8b8d662dc9b8",
+        "screenshot": "valley-photo39.jpg",
+        "sha256": "175ea7918ec7a396ed0737150b202ff8cff365396a675d7294e94273c03efe1f"
+      },
+      "songping-white": {
+        "page": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "takenOn": "2026-07-19",
+        "figure": "图 30",
+        "width": 1600,
+        "height": 1200,
+        "domIndex": 56,
+        "decodedSHA256": "3af2b941c13c006acafcad5e03a5dcd2e68ea5a47357ab526d4985ed3496f1ad",
+        "screenshot": "valley-photo56.jpg",
+        "sha256": "1f0b6f32ddb7ef04def34c6d5173ff3b5b677cdd4db6f9ab94c11622a26c3fb2"
+      },
+      "diexi-town": {
+        "page": "https://lygl.gingkoc.edu.cn/info.aspx?cid=12&id=3828&pid=11",
+        "takenOn": "2026-07-06",
+        "figure": "正文唯一照片",
+        "width": 661,
+        "height": 496,
+        "domIndex": 1,
+        "decodedSHA256": "51063aee511a99553bc0154c08d5cd5dddd8eb6969af96e9fad8376864dcaeaa",
+        "screenshot": "team-photo1.jpg",
+        "sha256": "6f7b95fb6c931bc97af47c2d0ec6231752abe9ff7d332ec8cdc2cf6e54459560"
+      }
+    }
+  },
+  "alignment": {
+    "status": "地形比对支持大海子东岸，非照片 GPS。未用这些估计角度或高程标注读者地图。",
+    "original": {
+      "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+      "sha256": "bf22868c9ad8bd4a4c95008396f832f22c06cc25809072e09dff1532831f5d07"
+    },
+    "exif": "2023:09:11 13:40:51",
+    "OSM": "© OpenStreetMap contributors, ODbL 1.0",
+    "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=103.620,32.010,103.736,32.11",
+    "osmSha": "869717d5c53a39447d3a98f5b925348dcb99bbd7ae3938eafa2a8a8a7e0da3b9",
+    "station": "https://www.openstreetmap.org/node/4577272890",
+    "lake": "https://www.openstreetmap.org/way/261926600",
+    "alternative": "https://www.openstreetmap.org/way/261926601",
+    "projection": "用 close-diexi 网格和 OSM 湖面在东岸点附近 [103.71043,32.06328]，朝向约 251°、水平视场约 69° 比对。作对照的有小海子平台及上游峡口向西试投影。焦段和角度是试配值。",
+    "comparison": "原片从左至右三座电塔，两两间隔先宽后窄。山肩伸进水中的位置约 x=1810，和后方深谷错开。右岸为直陡坡。小海子镇北站位下方近脊有凉亭，地形和相对水面高度不符。塔的位置与间距、左岸山肩、右岸陡坡及远处谷口共同支持大海子。",
+    "towers": {
+      "11366301599": {
+        "point": [
+          103.6989427,
+          32.0551812
+        ],
+        "azimuth": 230.38,
+        "observedXApprox": 910,
+        "projectedXApprox": 905
+      },
+      "11366301600": {
+        "point": [
+          103.6936748,
+          32.0540355
+        ],
+        "azimuth": 237.07,
+        "observedXApprox": 1267,
+        "projectedXApprox": 1278
+      },
+      "11366301601": {
+        "point": [
+          103.6920923,
+          32.053649
+        ],
+        "azimuth": 238.34,
+        "observedXApprox": 1362,
+        "projectedXApprox": 1346
+      }
+    },
+    "proofs": {
+      "testview2.jpg": "411d6011a608a4569cfb620f057dfd10725151c8a98f4561bc4a67d6518a5d32",
+      "check.jpg": "1dfb22fc418060ca577d63f3ff7130e7361af7b1ae29e9bd83233b89d82f1644",
+      "cc1-z67.jpg": "140b954461a93c4af72836a1303058aeb799b8d0a73c56bef141cc8c318e8b0e",
+      "cc1-0.jpg": "6f7456084f095ade59cd5d7198ce30ed7db2ea7dfafedef01d674e34c4eb04a5",
+      "cc1-1000.jpg": "e4f9ed2fcda8799a9534e656b5bc5a933b5fcbcd55b28861804e36ff45d68715"
+    }
+  }
+}

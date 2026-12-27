@@ -4348,5 +4348,208 @@ const travelGroups ={
         "https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml"
       ]
     ]
+  },
+  "diexi-upper-bank": {
+    "title": "沙湾村与大海子",
+    "area": "close-diexi",
+    "lead": "沿岷江从松潘往南，过了上游的河滩，东岸的山脚下有一小片房屋。往下游看，河道在沙湾村旁渐渐张开，铺成了叠溪两座湖里靠北的那一座。",
+    "aliases": [
+      "叠溪大海子与沙湾村",
+      "大海子与沙湾村",
+      "叠溪上海子东岸"
+    ],
+    "members": [
+      {
+        "id": "diexi-shawan",
+        "place": "diexi-shawan",
+        "label": "沙湾村",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "沙湾村",
+        "overviewPriority": true
+      },
+      {
+        "id": "diexi-upper",
+        "place": "diexi-upper",
+        "label": "叠溪大海子",
+        "kind": "lake",
+        "labelSide": "left",
+        "mapLabel": "大海子",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "岷江上的上、下海子，图 1 及第 2 节",
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full"
+      ],
+      [
+        "沙湾村与国道 213",
+        "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml"
+      ],
+      [
+        "从松潘经叠溪往茂县，行记第七天",
+        "https://gs.ctrip.com/html5/you/travels/3164/4114244.html"
+      ]
+    ],
+    "overviewCore": "core-diexi-upper"
+  },
+  "diexi-banks": {
+    "title": "叠溪镇与团结村 · 小海子两岸",
+    "area": "close-diexi",
+    "lead": "小海子两侧都有房屋。东南面，叠溪镇的房屋沿街排成几行。隔水往西是团结村，浅色屋顶散在坡上的田地里。",
+    "aliases": [
+      "叠溪海子两岸",
+      "叠溪镇与团结村",
+      "小海子两岸",
+      "下海子",
+      "叠溪镇群景"
+    ],
+    "members": [
+      {
+        "id": "diexi-town",
+        "place": "diexi-town",
+        "label": "叠溪镇",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "叠溪镇",
+        "overviewPriority": true
+      },
+      {
+        "id": "diexi-lookout",
+        "place": "diexi-lookout",
+        "label": "叠溪海子观景台",
+        "kind": "viewpoint",
+        "labelSide": "right",
+        "target": "diexi",
+        "mapLabel": "观景台",
+        "overviewPriority": true
+      },
+      {
+        "id": "diexi",
+        "place": "diexi",
+        "label": "叠溪海子",
+        "kind": "lake",
+        "labelSide": "left",
+        "mapLabel": "小海子",
+        "overviewPriority": true
+      },
+      {
+        "id": "tuanjie-diexi",
+        "place": "tuanjie-diexi",
+        "label": "叠溪团结村",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "团结村",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "霍小鹏 · 从叠溪镇到观景台",
+        "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ],
+      [
+        "Li 等 · 团结村的七级阶地，图 1c",
+        "https://esurf.copernicus.org/articles/12/953/2024/"
+      ],
+      [
+        "茂县政府 · 汇入叠溪海子的松坪沟",
+        "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml"
+      ]
+    ],
+    "overviewCore": "core-diexi"
+  },
+  "baila-valley": {
+    "title": "上下白腊海 · 两湖之间的村落",
+    "area": "close-songping",
+    "lead": "从东南向西北看，先是下白腊海，再是上白腊海。两片湖水之间，房屋沿着谷底连成一片，公路就在屋顶之间穿过。",
+    "aliases": [
+      "上白腊海与下白腊海",
+      "松坪沟白腊海",
+      "上下白蜡海",
+      "白腊寨海子"
+    ],
+    "members": [
+      {
+        "id": "baila-lower",
+        "place": "baila-lower",
+        "label": "下白腊海",
+        "kind": "lake",
+        "labelSide": "right",
+        "mapLabel": "下白腊海",
+        "overviewPriority": true
+      },
+      {
+        "id": "baila-upper",
+        "place": "baila-upper",
+        "label": "上白腊海",
+        "kind": "lake",
+        "labelSide": "left",
+        "mapLabel": "上白腊海",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "中国旅游报 · 上白腊海与下白腊海",
+        "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html"
+      ],
+      [
+        "茂县政府 · 松坪沟干流与支谷",
+        "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml"
+      ]
+    ],
+    "overviewCore": "core-baila-lower"
+  },
+  "shuimo-valley": {
+    "title": "从白石海到水磨沟",
+    "area": "close-songping",
+    "lead": "宽的那片是白石海，湖身斜向西北。去长海却要往东北看，支谷从白石海旁岔出去。坐车到长海，沿步道下行，先遇见墨海，再回到白石海。",
+    "aliases": [
+      "长海与墨海",
+      "水磨沟与白石海",
+      "松坪沟长海与墨海",
+      "松坪沟水磨沟口"
+    ],
+    "members": [
+      {
+        "id": "songping-long",
+        "place": "songping-long",
+        "label": "松坪沟长海",
+        "kind": "lake",
+        "labelSide": "right",
+        "mapLabel": "长海",
+        "overviewPriority": true
+      },
+      {
+        "id": "songping-ink",
+        "place": "songping-ink",
+        "label": "松坪沟墨海",
+        "kind": "lake",
+        "labelSide": "right",
+        "mapLabel": "墨海",
+        "overviewPriority": true
+      },
+      {
+        "id": "songping-white",
+        "place": "songping-white",
+        "label": "松坪沟白石海",
+        "kind": "lake",
+        "labelSide": "left",
+        "mapLabel": "白石海",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "茂县政府 · 白石海和水磨沟的位置",
+        "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml"
+      ],
+      [
+        "霍小鹏 · 从长海下行到白石海，图 19 至 30",
+        "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ]
+    ]
   }
 };
