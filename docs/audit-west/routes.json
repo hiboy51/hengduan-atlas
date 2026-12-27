@@ -2097,5 +2097,149 @@
     ],
     "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202412/6b3c5c6b18a74efa9bf2d225c0a954a4.shtml",
     "basis": "换到汇口东北的观景台，不标步行入口。"
+  },
+  {
+    "id": "group:danba-valley",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/dbmj/article/739120",
+    "basis": "丹巴为起点，甲居和中路取不同支线。顺大渡河另看梭坡。"
+  },
+  {
+    "id": "danba",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.peopo.org/news/834267",
+    "basis": "城区依大金川延展。"
+  },
+  {
+    "id": "danba-mouth",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.peopo.org/news/834267",
+    "basis": "大金川和小金川自此汇入大渡河，技术点为三条水线的共节点。"
+  },
+  {
+    "id": "jiaju-one",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+    "basis": "由县城向北的甲居一村，属于甲居藏寨景区。"
+  },
+  {
+    "id": "jiaju",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+    "basis": "主景区的坡地分布。"
+  },
+  {
+    "id": "suopo-view",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/53203dabf421042f/115954061-1.html",
+    "basis": "梭坡古碉群的对岸观景台，独立照片核刻石、山脊和对岸沟口。"
+  },
+  {
+    "id": "moluo",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682028",
+    "basis": "对岸梭坡乡莫洛村，区别观景站位。"
+  },
+  {
+    "id": "zhonglu",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/yzdb/article/671769",
+    "basis": "另向小金川，中路游线包括基卡依村。"
+  },
+  {
+    "id": "zhonglu-view",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://sg.trip.com/moments/detail/danba-704-131295313/",
+    "basis": "观景点靠近碉群，按具名点位朝东北的基卡依村。"
+  },
+  {
+    "id": "jikayi",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+    "basis": "用基卡依村聚落点，未锁定某一座碉楼。"
+  },
+  {
+    "id": "meilong-mouth",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+    "basis": "沿小金川到西北岸支沟口。"
+  },
+  {
+    "id": "banshanmen",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.danba.gov.cn/gsgg/article/718059",
+    "basis": "半扇门镇沿 G350，位于沟口上游。"
+  },
+  {
+    "id": "group:xiaojin-valley",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+    "basis": "小金河谷分县城、交汇口、沃日镇及官寨。"
+  },
+  {
+    "id": "xiaojin",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202612/83372328.html",
+    "basis": "美兴镇县城一带。"
+  },
+  {
+    "id": "menggu-mouth",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://www.sgns.cn/info/weichat/6002-2024-07-14-08-57-38",
+    "basis": "县城东北的两河口，取水道共有点，不取索桥。"
+  },
+  {
+    "id": "wori",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+    "basis": "沿沃日河到沃日镇，广场摊贩与苹果。"
+  },
+  {
+    "id": "wori-tower",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+    "basis": "现场看到的官寨经楼与碉楼，与城镇分别取景。"
+  },
+  {
+    "id": "chenmazi",
+    "categories": [
+      "danba-road"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+    "basis": "国道 350 经沃日接陈麻子桥理小路入口。"
   }
 ]

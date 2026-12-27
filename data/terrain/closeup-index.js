@@ -266,5 +266,16 @@ const closeupForPlace={
   "huangshengguan":"close-huangshengguan",
   "banyou":"close-banyou",
   "ese":"close-zoige-group",
-  "huahu-centre":"close-zoige-group"
+  "huahu-centre":"close-zoige-group",
+  "danba-mouth":"close-danba",
+  "jiaju-one":"close-danba",
+  "jikayi":"close-danba",
+  "zhonglu-view":"close-danba",
+  "suopo-view":"close-danba",
+  "moluo":"close-danba",
+  "banshanmen":"close-meilong-mouth",
+  "xiaojin":"close-xiaojin",
+  "menggu-mouth":"close-xiaojin",
+  "wori":"close-xiaojin",
+  "wori-tower":"close-xiaojin"
 };

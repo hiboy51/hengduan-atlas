@@ -1,0 +1,4303 @@
+{
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "reviewed": "2026-12-27",
+  "queries": {
+    "d1": {
+      "query": "丹巴 甲居 中路 梭坡 河岸 大渡河 观景台 碉楼 大渡河左岸 2026 2025 西岸 丹巴县 site:gov.cn OR site:news.cn OR site:people.com.cn OR site:chinanews.com.cn",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://www.danba.gov.cn/yzdb/article/698599",
+        "https://www.danba.gov.cn/yzdb1/article/719505",
+        "https://www.danba.gov.cn/zzdb/article/234330",
+        "https://www.danba.gov.cn/czdb/article/665734",
+        "https://www.danba.gov.cn/dbmj/article/721174",
+        "https://paper.people.com.cn/hwbwap/html/2022-04/07/content_25911221.htm",
+        "https://www.danba.gov.cn/dbjj/article/636733",
+        "https://dnr.sc.gov.cn/scdnr/stxf1/2022/1/20/44204014ca264cae9a2a0a043aebb4bc/files/%E6%96%B9%E6%A1%88%E8%84%B1%E5%AF%86%E6%96%87%E6%9C%AC.pdf#page=44",
+        "https://www.danba.gov.cn/dbmj/article/725171"
+      ]
+    },
+    "d2": {
+      "query": "丹巴 中路藏寨 梭坡藏寨 甲居藏寨 观景台 拍摄 2026 2025 丹巴县城 进沟 桥 中路乡",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/yzdb/article/739105",
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://www.danba.gov.cn/tzzc/article/665734",
+        "https://www.danba.gov.cn/yzdb1/article/719505",
+        "https://you.ctrip.com/sight/danba704/145523926.html",
+        "https://you.ctrip.com/sight/danba704/128091.html",
+        "https://www.thechinajourney.com/zh/%E4%B8%B9%E5%B7%B4%E8%97%8F%E5%AF%A8-%E7%94%B2%E5%B1%85%E4%B8%AD%E8%B7%AF%E6%A2%AD%E5%9D%A1/",
+        "https://www.sohu.com/a/1077975938_121106884",
+        "https://www.youxiake.com/gonglue/view?id=3289",
+        "https://gallery.darmau.co/albums/danba-zhonglu/741",
+        "https://wlt.sc.gov.cn/scwlt/dgg/2022/1/11/188370c89f154e35b62d2d53503b3a9c/files/698e81cd05cb46e6995cee8a4b02d467.pdf#page=41",
+        "https://www.kingtoptravel.com/wp-content/uploads/2025/08/T110225CH9_12AUG.pdf#page=7",
+        "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/BOND/2025/2025-1/2025-01-14/21837161.PDF#page=1"
+      ]
+    },
+    "d3": {
+      "query": "\"小金县\" \"美兴镇\" 两河 抚边河 沃日河 小金川 汇流 2026 2025 丹巴 夹金山镇 315 350 国道",
+      "searchResultsOnly": [
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100133/201405/3115f097d83246b5a43cc56ce3c5f345.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c101368/202310/474c4ab232974d40a571c369a3d5d5a3.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101589/202304/4efb52dcf93b47169052e0a516cc2729.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100125/201906/394ffd2d6d9c4bfbb9e7f71871dbae89.shtml",
+        "https://cbgc.scol.com.cn/news/176397",
+        "https://zgdzdc.xml-journal.net/cn/article/pdf/preview/10.19388/j.zgdzdc.2022.02.12.pdf#page=2",
+        "https://xiaojin.gov.cn/xjxrmzf/c101589/202508/b4f10aacf52841c88ae63ec17a447660.shtml",
+        "https://m.thepaper.cn/baijiahao_4436643",
+        "https://zh.wikipedia.org/wiki/%E5%B0%8F%E9%87%91%E5%8E%BF"
+      ]
+    },
+    "d7": {
+      "query": "\"梭坡\" \"莫洛村\" 大渡河 东岸 观景台 丹巴县 2024 2025 2026 左岸 古碉群",
+      "searchResultsOnly": [
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://country.people.com.cn/n1/2018/1031/c419842-30372963.html",
+        "https://you.ctrip.com/sight/danba704/22073.html",
+        "https://ditu.amap.com/place/B03440MNLP",
+        "https://search.megbook.com.hk/mall/detail.jsp?proID=4142946",
+        "https://paper.people.com.cn/rmrbhwb/page/2018-10/31/12/rmrbhwb2018103112.pdf#page=1",
+        "https://place.fliggy.com/poi/16057661",
+        "https://www.scpo.cn/kandian/detail/30ab9a70-6162-4b61-8678-9f91d702fb92",
+        "https://www.dili360.com/cng/article/p5350c3d666cca27.htm",
+        "https://k.sina.com.cn/article_6043213407_168341e5f00100m0rj.html",
+        "https://culture.people.com.cn/n/2014/0511/c22219-25001501.html"
+      ]
+    },
+    "d8": {
+      "query": "\"中路\" \"观景台\" 2号 一号 二号 丹巴 2026 2025 罕额依村 机位 小金川 藏寨",
+      "searchResultsOnly": [
+        "https://hotels.ctrip.com/hotels/69424343.html",
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://wlt.sc.gov.cn/scwlt/dgg/2022/1/11/188370c89f154e35b62d2d53503b3a9c/files/698e81cd05cb46e6995cee8a4b02d467.pdf#page=41",
+        "https://www.douyin.com/video/7451461140032376091?source=Googlebot-sdc",
+        "https://club.m.autohome.com.cn/bbs/thread/0b74e7e96dd95b0b/89379263-1.html",
+        "https://wenhui.whb.cn/third/zaker/202103/21/396680.html",
+        "https://gs.ctrip.com/html5/you/travels/100009/3981757.html",
+        "https://you.ctrip.com/sight/danba704/128091.html",
+        "https://post.smzdm.com/p/avg6g43n/",
+        "https://gs.ctrip.com/html5/you/travels/3165/3981757.html"
+      ]
+    },
+    "d9": {
+      "query": "\"甲居一村\" \"大金川\" 西岸 丹巴 甲居 2025 2026 site:gov.cn OR site:cn OR site:scdaily.cn",
+      "searchResultsOnly": [
+        "https://www.dm.ttdm.cn/sichuan/danba.html",
+        "https://www.xiongan.gov.cn/2020-11/21/c_1210896856.htm",
+        "https://wap.dm.ttdm.cn/sichuan/danba.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html"
+      ]
+    },
+    "d10": {
+      "query": "\"小金县\" \"猛固桥\" 抚边河 沃日河 汇合 \"马鞍桥\" 2025 2026 现状 新闻 四川",
+      "searchResultsOnly": [
+        "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://www.wenlvzhichuang.com/news_detail/21520521.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/fa475daa407643c19c32805376d7b7a6.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/867b0fb80f6747d38cebbac1b27b2d86.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_2099823",
+        "https://bkso.baidu.com/item/%E5%B0%8F%E9%87%91%E5%B7%9D/0?fromModule=lemma_inlink",
+        "https://k.sina.com.cn/article_2272673835_p8776402b02700deyw.html",
+        "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=204709912&knowledgeId=163984137&rtag=",
+        "https://bkso.baidu.com/item/%E6%8A%9A%E8%BE%B9%E6%B2%B3/8770377?fromModule=lemma_inlink",
+        "https://www.dailyqd.com/channelzt/2016-10/08/content_356860.htm"
+      ]
+    },
+    "d11": {
+      "query": "\"半扇门镇\" 小金川 丹巴县 半扇门 阿娘寨 2025 2026 国道350 G350 复建 site:gov.cn OR site:news.cn OR site:people.com.cn",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/gsgg/article/718059",
+        "https://www.danba.gov.cn/gsgg/article/616662",
+        "https://www.danba.gov.cn/gsgg/article/718075",
+        "https://www.danba.gov.cn/danba/c102329/202006/381a2d8d5e5f408e9dfdfc17db77c2a7.shtml",
+        "https://www.danba.gov.cn/bmdt/article/665739",
+        "https://files.gzz.gov.cn/upload/fujian/file/2024/1/fujian_2024010915465984.pdf#page=7",
+        "https://sc.people.com.cn/n2/2020/0617/c345509-34092557.html",
+        "https://www.danba.gov.cn/fzgh/article/704627",
+        "https://js.people.com.cn/GB/n2/2020/0617/c360303-34094074.html",
+        "https://www.danba.gov.cn/danba/c102330/202102/148498072d8248618060f96f7fb80338.shtml",
+        "https://sc.people.com.cn/n2/2020/0617/c345509-34093857.html",
+        "https://www.danba.gov.cn/xzdt/article/457512",
+        "https://www.danba.gov.cn/gsgg/article/662602"
+      ]
+    },
+    "d12": {
+      "query": "\"沃日\" \"小金县\" \"陈麻子桥\" 土司官寨 沃日镇 350 2025 2026 经楼 土司 site:gov.cn OR site:cn",
+      "searchResultsOnly": [
+        "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.sina.cn/news/detail/5098904452863426.html",
+        "https://club.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://www.meipian.cn/54s18s0n"
+      ]
+    },
+    "d13": {
+      "query": "\"梭坡\" \"莫洛村\" \"观景台\" after:2021-12-26 大渡河 对岸 丹巴藏寨 实拍 自驾",
+      "searchResultsOnly": [
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://www.rmzxw.com.cn/c/2018-10-31/2204965.shtml?n2m=1",
+        "https://k.sina.com.cn/article_6043213407_168341e5f00100m0rj.html",
+        "https://club.autohome.com.cn/bbs/threadowner/cc8d8e97e1763dfd/33409355-1.html",
+        "https://club.autohome.com.cn/bbs/thread/cc8d8e97e1763dfd/33409355-2.html",
+        "https://club.autohome.com.cn/bbs/thread/e5d8fc6f153bb2ff/33158364-1.html",
+        "https://www.thecover.cn/news/866890",
+        "https://club.autohome.com.cn/bbs/threadowner/e5d8fc6f153bb2ff/33158364-1.html",
+        "https://www.sohu.com/a/360652565_120455300"
+      ]
+    },
+    "d14": {
+      "query": "\"莫洛村\" \"梭坡\" after:2021-12-26 丹巴大渡河 碉楼 site:danba.gov.cn OR site:news.cn OR site:peopledaily.com.cn OR site:people.com.cn OR site:chinanews.com.cn",
+      "searchResultsOnly": [
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682025",
+        "https://www.danba.gov.cn/qtgh/article/653366",
+        "https://www.danba.gov.cn/fzgh/article/653366",
+        "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682028",
+        "https://www.danba.gov.cn/zxgh/article/232895",
+        "https://www.danba.gov.cn/kjgh/article/653238"
+      ]
+    },
+    "d15": {
+      "query": "\"中路\" \"2号观景台\" 丹巴 中路藏寨 机位 after:2021-12-26 碉楼 2号 晨雾 中路乡",
+      "searchResultsOnly": [
+        "https://club.m.autohome.com.cn/bbs/thread/0b74e7e96dd95b0b/89379263-1.html",
+        "https://www.qiantaohotel.com/homeweb/NewHomeWeb/M4689486.html",
+        "https://sg.trip.com/moments/detail/danba-704-131295313/",
+        "https://www.gloomba.com/317%E5%9B%BD%E9%81%93%E6%96%B0%E9%83%BD%E6%A1%A5%E5%88%B0%E8%89%B2%E8%BE%BE%E6%9C%80%E6%96%B0%E8%B7%AF%E5%86%B5.html",
+        "https://www.sohu.com/a/420003819_99942319",
+        "https://mapcarta.com/zh/N12512085504",
+        "https://www.chuanxitravel.com/static/article/99.html",
+        "https://bbs.youxiake.com/y/1035124.html",
+        "https://www.toutiao.com/zixun/7521220649478522906/",
+        "https://www.livablecn.com/sichuan/ganzi/scenicspots.shtml"
+      ]
+    },
+    "d16": {
+      "query": "\"美兴镇\" \"沃日镇\" 小金县 350 国道 丹巴县 after:2021-12-26 小金县城 铜石桥 路段",
+      "searchResultsOnly": [
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201904/1e9c4ab3781b4dd99d3a95fea3e65761.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101589/202304/4efb52dcf93b47169052e0a516cc2729.shtml",
+        "https://cbgc.scol.com.cn/news/176397",
+        "https://www.sohu.com/a/341204463_778528",
+        "https://m.thepaper.cn/newsDetail_forward_4446904",
+        "https://m.cnr.cn/news/20171220/t20171220_524069128.html",
+        "https://news.china.com.cn/txt/2017-12/18/content_41998235.htm",
+        "https://bkso.baidu.com/item/%E7%BE%8E%E5%85%B4%E9%95%87/2892956?fromModule=lemma_inlink",
+        "https://zh.wikipedia.org/wiki/%E5%B0%8F%E9%87%91%E5%8E%BF",
+        "https://www.8264.com/youji/5583593.html"
+      ]
+    },
+    "d17": {
+      "query": "\"阿娘寨\" 半扇门镇 小金川 沿岸 威胁 after:2021-12-26 安置 村址 河谷 变形",
+      "searchResultsOnly": [
+        "https://zgdzdc.xml-journal.net/cn/article/pdf/preview/10.19388/j.zgdzdc.2022.02.12.pdf#page=5",
+        "https://zgdzdc.xml-journal.net/cn/article/pdf/preview/10.19388/j.zgdzdc.2022.02.12.pdf#page=7",
+        "https://sichuan.scol.com.cn/ggxw/202006/57839511.html",
+        "https://zgdzdc.xml-journal.net/fileZGDZDC/journal/article/2020/2095-8706-7-5-114.html",
+        "https://www.danba.gov.cn/danba/c102329/202006/381a2d8d5e5f408e9dfdfc17db77c2a7.shtml",
+        "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620",
+        "https://journal25.magtechjournal.com/Jwk_dzdc/article/2022/2095-8706-9-2-119.html",
+        "https://sichuan.scol.com.cn/ggxw/202006/57830599.html",
+        "https://m.bjnews.com.cn/detail/159237885215924.html",
+        "https://m.thepaper.cn/newsDetail_forward_7880311"
+      ]
+    },
+    "d18": {
+      "query": "\"甲居一村\" \"甲居藏寨\" after:2021-12-26 丹巴 甲居三村 村庄 观景台 site:danba.gov.cn OR site:news.cn OR site:gov.cn OR site:cn",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+        "https://wap.dm.ttdm.cn/sichuan/danba_niexiang_jiajuyicun.html",
+        "https://www.sina.cn/news/detail/5087865568496721.html",
+        "https://xyh.scac.edu.cn/info/1031/1886.htm",
+        "https://www.cflac.org.cn/wywzt/2021/czcfl/lncfwz/202103/t20210325_539100.html",
+        "https://www.cflac.org.cn/wywzt/2021/czcfl/lncfwz/202103/t20210325_539101.html",
+        "https://www.sctyzx.gov.cn/tt/201605/54249613.html",
+        "https://newse.cn/n4891.shtml",
+        "https://www.newse.cn/n4891.shtml"
+      ]
+    },
+    "d19": {
+      "query": "\"沃日河\" \"抚边河\" \"小金川\" 汇合 2025 2026 猛固 县城 四川 site:news.cn OR site:cn 国道",
+      "searchResultsOnly": [
+        "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/fa475daa407643c19c32805376d7b7a6.shtml",
+        "https://img.dpm.org.cn/Uploads/File/2018/06/05/u5b16559428723.pdf#page=6",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/867b0fb80f6747d38cebbac1b27b2d86.shtml",
+        "https://www.sgns.cn/info/weichat/6002-2024-07-14-08-57-38",
+        "https://amosa.com.cn/article?id=57939&mid=63882",
+        "https://www.abazhou.gov.cn/abazhou/c109551/202106/80bb09d297ac4e46bc741d34cf4091dd.shtml",
+        "https://crt.com.cn/news2007/news/TIANJINGDL/1557142912E0B3FA6G5F94AFD4K2AJ.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/201704/30c606e05f254bb4a7c6087c93bd6feb.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/201609/ddc633b5f66149399c61195873658c4d.shtml"
+      ]
+    },
+    "d20": {
+      "query": "\"沃日土司官寨\" \"经楼\" 小金县 2024 2025 2026 after:2022-01-01 site:gov.cn OR site:news.cn OR site:scol.com.cn",
+      "searchResultsOnly": [
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202408/d7cfe428aeff49868e074e97cf7779f6.shtml",
+        "https://abazhou.gov.cn/abazhou/c109755/202308/09bf6ae9bdad4776bf95953cdc498a4f.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201907/465d4677220045689491c12e0e7e0d72.shtml",
+        "https://abazhou.gov.cn/abazhou/c101955/202210/060d9a189f9f4133af19b4ff0a671c4e.shtml",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202109/e217dbbb83cd4431886f356fc7aa4a28.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c100052/201912/625d99af616c4119acc0a99c744f8c75.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100053/202112/10a6aa179df546bb8f166d910a6d0748.shtml",
+        "https://www.gov.cn/guoqing/2014-07/21/dqpqgzdwwbhdwmd.pdf#page=75"
+      ]
+    },
+    "d21": {
+      "query": "\"小金县城\" \"美兴镇\" 小金川 河谷 2025 2026 site:news.cn OR site:scol.com.cn OR site:gov.cn 美兴镇",
+      "searchResultsOnly": [
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201904/1e9c4ab3781b4dd99d3a95fea3e65761.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100125/201906/394ffd2d6d9c4bfbb9e7f71871dbae89.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c100052/202612/2dd5c52a4a2f430a920bb113d252d698.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201904/76eda8c3bb454ed8b5ca7ac15e8ce0a9.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202504/6d7db521a59c47ae875dd05e8392c5a9.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372328.html",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100052/202611/610990b69ea34eb999364baed6397c60.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100056/202603/4dd554b8c7c2417488ae9da265f999cc.shtml",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c100133/201405/3115f097d83246b5a43cc56ce3c5f345.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201904/2d15b0789d9f418baff938b3233d6813.shtml"
+      ]
+    },
+    "d22": {
+      "query": "\"梭坡\" \"观景台\" 大渡河 碉楼 2025 2026 丹巴 2024 远望 大渡河东岸 机位 自驾车",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://www.amap.com/place/B0J345JGBZ",
+        "https://gs.ctrip.com/html5/you/travels/2095008/4027226.html",
+        "https://club.m.autohome.com.cn/bbs/thread/d671ba02da22839f/98049051-1.html",
+        "https://s.zhangyue.com/read?anchorId=&appId=c149949b&bid=13154883&cid=13&rentId=103582",
+        "https://www.douyin.com/video/7451461140032376091?source=Googlebot-sdc",
+        "https://blog.sina.cn/dpool/blog/s/blog_517646d10102eq0d.html?vt=4",
+        "https://wlt.sc.gov.cn/scwlt/dgg/2022/1/11/188370c89f154e35b62d2d53503b3a9c/files/698e81cd05cb46e6995cee8a4b02d467.pdf#page=42",
+        "https://www.cncn.com/xianlu/785773147982",
+        "https://www.meet99.com/jingdian-dbgdq-61665.html"
+      ]
+    },
+    "d23": {
+      "query": "\"阿娘寨\" 滑坡 小金川 丹巴县 2024 2025 河段 site:gov.cn OR site:edu.cn OR site:cn",
+      "searchResultsOnly": [
+        "https://cjournal.hep.com.cn/1671-9727/CN/1159905847053837091",
+        "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620",
+        "https://www.danba.gov.cn/danba/c102329/202006/381a2d8d5e5f408e9dfdfc17db77c2a7.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202006/57830599.html",
+        "https://sichuan.scol.com.cn/ggxw/202006/57839511.html",
+        "https://xbzrkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1671-9727.2024.03.08.pdf#page=10",
+        "https://www.thepaper.cn/newsDetail_forward_7881503",
+        "https://gasggzy.cn/jyxx/002001/002001005/20240615/a4ae5a0b-77a7-4d3b-a02e-ab5eeb25aaea.html",
+        "https://js.people.com.cn/GB/n2/2020/0617/c360303-34094074.html",
+        "https://sc.sina.com.cn/news/m/2020-06-17/detail-iirczymk7440027.shtml?from=sc_cnxh",
+        "https://news.sina.cn/gn/2020-06-17/detail-iircuyvi8916493.d.html",
+        "https://ch.whu.edu.cn/article/doi/10.13203/j.whugis20220418?viewType=citedby-info",
+        "https://sc.people.com.cn/n2/2020/0617/c345509-34092557.html"
+      ]
+    },
+    "d24": {
+      "query": "\"小金县\" \"沃日河\" \"抚边河\" \"汇\" 河 2025 2024 2023 小金川  site:scol.com.cn OR site:chinanews.com.cn OR site:gov.cn -site:xiaojin.gov.cn",
+      "searchResultsOnly": [
+        "https://abazhou.gov.cn/abazhou/c101961/201507/b1188802270c45d7b216f24d998cdf69.shtml",
+        "https://www.abrd.gov.cn/zrdcwh/c104573/201306/960629f9aa7f47e797675b9dc5c9a586.shtml"
+      ]
+    },
+    "d25": {
+      "query": "\"小金县城\" \"美兴镇\" 2025 2026 四川 小金县 记者 -site:xiaojin.gov.cn site:gov.cn OR site:news.cn OR site:scol.com.cn",
+      "searchResultsOnly": [
+        "https://sichuan.scol.com.cn/ggxw/202612/83372328.html",
+        "https://abazhou.gov.cn/abazhou/c109553/202410/b8c761d7ae664a22b1e0056e5a0bf145.shtml",
+        "https://topic.scol.com.cn/2020/20dlxg/aba/202012/58004747.html",
+        "https://sc.news.cn/20240606/46eedd8befa64b92b295e11b7f87b820/c.html",
+        "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104048/202308/3dadb86baa3a44b4bd0262d5c227d3d9.shtml",
+        "https://www.abazhou.gov.cn/abazhou/c109821/202404/c02e130961134c6fb1a278effd482c98.shtml",
+        "https://topic.scol.com.cn/video221102/wj.pdf#page=135"
+      ]
+    },
+    "d26": {
+      "query": "\"小金县城\" 国道350 丹巴 小金 陈麻子桥 丹巴县 2025 2026 自驾 小金川 2025 年 旅行国道350 线路 自驾 2025年10月",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://club.autohome.com.cn/bbs/threadowner/34fbf50e9511556f/116492337-1.html",
+        "https://club.autohome.com.cn/bbs/thread/34fbf50e9511556f/116492337-1.html",
+        "https://cbgc.scol.com.cn/news/176397",
+        "https://www.douyin.com/video/7451461140032376091?source=Googlebot-sdc",
+        "https://club.m.autohome.com.cn/bbs/thread/34fbf50e9511556f/116492337-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html",
+        "https://club.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html"
+      ]
+    },
+    "d27": {
+      "query": "\"梭坡\" \"观景台\" 丹巴 古碉 2025年 2024年 site:meipian.cn OR site:you.ctrip.com OR site:club.autohome.com.cn 丹巴 碉楼 2025年",
+      "searchResultsOnly": [
+        "https://club.autohome.com.cn/bbs/thread/53203dabf421042f/115954061-1.html",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://club.autohome.com.cn/bbs/threadowner/53203dabf421042f/115954061-1.html",
+        "https://www.meipian.cn/50szb9z4",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4140722.html",
+        "https://you.ctrip.com/travels/Danba704/4119947.html",
+        "https://you.ctrip.com/travels/Danba704/4021982.html"
+      ]
+    },
+    "d28": {
+      "query": "\"中路藏寨\" \"观景台\" 2号 2025年 2024年 2023年 拍摄 丹巴 site:meipian.cn OR site:you.ctrip.com OR site:xiachufang.com",
+      "searchResultsOnly": [
+        "https://you.ctrip.com/travels/Sichuan100009/4115559.html",
+        "https://you.ctrip.com/sight/danba704/145523926.html",
+        "https://you.ctrip.com/travels/danba704/3979876.html",
+        "https://you.ctrip.com/sight/danba704/128091.html",
+        "https://you.ctrip.com/travels/Danba704/3979876.html",
+        "https://you.ctrip.com/travels/Chengdu104/4086533.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4162683.html"
+      ]
+    },
+    "d29": {
+      "query": "\"小金川\" \"半扇门\" 2025 年 2024年 水质监测 乡镇 丹巴 小金 河谷 site:gov.cn",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/danba/c104634/202207/4c5ed0d50ff844169a288c9a7bf92ee8.shtml",
+        "https://dnr.sc.gov.cn/scdnr/stxf1/2022/1/20/44204014ca264cae9a2a0a043aebb4bc/files/%E6%96%B9%E6%A1%88%E8%84%B1%E5%AF%86%E6%96%87%E6%9C%AC.pdf#page=44",
+        "https://www.hyjdxq.gov.cn/zdlyxxgk/zhsg/content/post_658438.html",
+        "https://js.119.gov.cn/202506/jsxfww-menu-xfyw_c_4cb5e57ce7264101abe3.html",
+        "https://www.szlh.gov.cn/zwgk/zdlyxxgk/aqsc/dcbg/content/post_12549100.html",
+        "https://www.mem.gov.cn/xw/yjglbgzdt/202506/t20250606_542098.shtml",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/yjgl/yjdt_81607/content/post_12221210.html",
+        "https://www.danba.gov.cn/fzgh/article/704627",
+        "https://www.lianzhou.gov.cn/xxgk/yjgl/gzdt/content/post_2023711.html"
+      ]
+    },
+    "d30": {
+      "query": "\"抚边河\" \"沃日河\" 交汇 2025 小金川 南北 猛固桥 马鞍桥 红色 2023 2024 -site:xiaojin.gov.cn 记者 会师",
+      "searchResultsOnly": [
+        "https://www.sgns.cn/info/weichat/6002-2024-07-14-08-57-38",
+        "https://img.dpm.org.cn/Uploads/File/2018/06/05/u5b16559428723.pdf#page=6",
+        "https://www.wenlvzhichuang.com/news_detail/21520521.html",
+        "https://oss.yanshougs.com/upload/20210901/eb428d8bc132d3581205ae98191bf1bf.pdf#page=14",
+        "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=204709912&knowledgeId=163984137&rtag=",
+        "https://crt.com.cn/news2007/news/TIANJINGDL/1557142912E0B3FA6G5F94AFD4K2AJ.html",
+        "https://pc.sclztv.com/news/69419",
+        "https://abazhou.gov.cn/abazhou/c109551/202106/80bb09d297ac4e46bc741d34cf4091dd.shtml"
+      ]
+    },
+    "d31": {
+      "query": "\"梭坡古碉楼\" \"对岸\" 2025 2024 在大渡河对岸 国道 观景台 2026 年 最新梭坡 旅游 露营",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/dbmj/article/739120",
+        "https://s.zhangyue.com/read?anchorId=&appId=c149949b&bid=13154883&cid=13&rentId=103582",
+        "https://www.sohu.com/a/1077975938_121106884",
+        "https://www.029558.com/content/detail/25187",
+        "https://www.danba.gov.cn/lyzx/article/234330",
+        "https://www.sohu.com/a/1036812596_121106884",
+        "https://www.fjtb.gov.cn/focus/2018hxlw/201808/t20180816_12047865.html"
+      ]
+    },
+    "d32": {
+      "query": "\"中路\" \"2号观景台\" 2025 丹巴 藏寨 摄影 机位 2025.10 四姑娘秋季 川西 2026 旅拍",
+      "searchResultsOnly": [
+        "https://sg.trip.com/moments/detail/danba-704-131295313/",
+        "https://www.sohu.com/a/420003819_99942319",
+        "https://club.m.autohome.com.cn/bbs/thread/0b74e7e96dd95b0b/89379263-1.html",
+        "https://travelnews.qunar.com/ugc/danba-3-day-tibetan-village-hiking-guide",
+        "https://gs.ctrip.com/html5/you/travels/911/4119947.html",
+        "https://hotels.ctrip.com/hotel/undefined10272",
+        "https://gs.ctrip.com/html5/you/travels/704/4119947.html",
+        "https://you.ctrip.com/travels/danba704/4119947.html"
+      ]
+    },
+    "d33": {
+      "query": "\"莫洛\" \"梭坡\" 大渡河 丹巴 2025 2026 观景 传统村落 2025年 莫洛村 碉楼 驻地 site:meipian.cn OR site:danba.gov.cn",
+      "searchResultsOnly": [
+        "https://www.danba.gov.cn/fzgh/article/653366",
+        "https://www.danba.gov.cn/qtgh/article/653366",
+        "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682028",
+        "https://www.danba.gov.cn/zxgh/article/232895",
+        "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682025",
+        "https://www.danba.gov.cn/dffwj/article/681212",
+        "https://www.danba.gov.cn/qygh/article/653238"
+      ]
+    }
+  },
+  "selected": {
+    "entry": {
+      "url": "https://www.danba.gov.cn/dbmj/article/739120",
+      "published": "2026-10-03",
+      "evidence": "丹巴县政府《几条入丹巴自驾路线任选！解锁绝美风光》题下11:31:25，泸定经姑咱入丹巴段与末尾县内线路。",
+      "query": "丹巴 甲居 中路 梭坡 河岸 大渡河 观景台 碉楼 大渡河左岸 2026 2025 西岸 丹巴县 site:gov.cn OR site:news.cn OR site:people.com.cn OR site:chinanews.com.cn",
+      "claim": "沿大渡河往县城方向先经梭坡古碉群，甲居、中路分别是由县城出发的线路。",
+      "limits": "不采车程、路况、建筑数量，甲居和中路分支。",
+      "registered": false
+    },
+    "moluo": {
+      "url": "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682028",
+      "published": "2025-12-12",
+      "evidence": "丹巴县发改局丹发改固投〔2025〕238号，题下10:24:44，建设地点。",
+      "query": "\"莫洛村\" \"梭坡\" after:2021-12-26 丹巴大渡河 碉楼 site:danba.gov.cn OR site:news.cn OR site:peopledaily.com.cn OR site:people.com.cn OR site:chinanews.com.cn",
+      "claim": "莫洛村属梭坡乡。",
+      "limits": "只核地名，不将规划项目当作已建成。",
+      "registered": false
+    },
+    "suopoView": {
+      "url": "https://club.m.autohome.com.cn/bbs/thread/53203dabf421042f/115954061-1.html",
+      "published": "2026-08-27",
+      "evidence": "汽车之家原帖《智界R7自驾游：川西行记day10》，移动版 tdate 00:13:07；“好吧那就网上开始找露营地”段。",
+      "query": "\"梭坡\" \"观景台\" 丹巴 古碉 2025年 2024年 site:meipian.cn OR site:you.ctrip.com OR site:club.autohome.com.cn 丹巴 碉楼 2025年",
+      "claim": "2026年8月25日到梭坡古碉楼观景台的走访记录。",
+      "limits": "只能确认有此观景点。作者夜访，不给照片机位、可见单碉或营地背书。",
+      "registered": false
+    },
+    "jiaju": {
+      "url": "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+      "published": "2022-07-12",
+      "evidence": "丹巴县政府《新时代文明实践 | 四川丹巴县甲居一村：乡村旅游让文明之花遍地盛开》，题下00:35:54标县政府，首段。",
+      "query": "\"甲居一村\" \"甲居藏寨\" after:2021-12-26 丹巴 甲居三村 村庄 观景台 site:danba.gov.cn OR site:news.cn OR site:gov.cn OR site:cn",
+      "claim": "甲居镇甲居一村在县城北，隶属甲居藏寨景区。",
+      "limits": "不把整个甲居藏寨缩成一村，不用宣传里程定位。",
+      "registered": false
+    },
+    "zhonglu": {
+      "url": "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682025",
+      "published": "2025-12-12",
+      "evidence": "丹巴县发改局丹发改固投〔2025〕243号，题下10:19:45，墨尔多山镇中路旅游环线公路罕额依村路段。",
+      "query": "\"莫洛村\" \"梭坡\" after:2021-12-26 丹巴大渡河 碉楼 site:danba.gov.cn OR site:news.cn OR site:peopledaily.com.cn OR site:people.com.cn OR site:chinanews.com.cn",
+      "claim": "中路旅游环线在墨尔多山镇一带。",
+      "limits": "勿沿用旧中路乡行政口径。只认线路，施工状态另核。",
+      "registered": false
+    },
+    "zhongluView": {
+      "url": "https://sg.trip.com/moments/detail/danba-704-131295313/",
+      "published": "2025-04-18",
+      "evidence": "Trip.com 原帖 LizzyonTrip《Discover and explore Zhonglu》，英文原页标 Posted on Apr 18, 2025，Platform 2 与 Watchtowers and Autumn Colors 两处。",
+      "query": "\"中路\" \"2号观景台\" 2025 丹巴 藏寨 摄影 机位 2025.10 四姑娘秋季 川西 2026 旅拍",
+      "claim": "中路2号观景点、白塔观景点的称呼关联，可看碉楼和村庄。",
+      "limits": "底图两点相隔约48米。以明确标 2 号的点为准，不把旁边佛寺点合并，不称固定日落角度。",
+      "registered": false
+    },
+    "half": {
+      "url": "https://www.danba.gov.cn/gsgg/article/718059",
+      "published": "2026-06-01",
+      "evidence": "丹巴县政府〔2026〕27号 G350 丹巴县段灾害绕避整治工程用地公告，题下22:02:29，征地实施主体与发布日。",
+      "query": "\"半扇门镇\" 小金川 丹巴县 半扇门 阿娘寨 2025 2026 国道350 G350 复建 site:gov.cn OR site:news.cn OR site:people.com.cn",
+      "claim": "半扇门镇与G350丹巴段有对应。",
+      "limits": "只核地名及走廊，新工程不作现有路线。",
+      "registered": false
+    },
+    "xiaojin": {
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372328.html",
+      "published": "2026-12-10",
+      "evidence": "四川在线王攀等《常住人口超户籍人口，高原社区用一张“网格”做细服务》题下22:49:28，营盘社区与新街社区段。",
+      "query": "\"小金县城\" \"美兴镇\" 2025 2026 四川 小金县 记者 -site:xiaojin.gov.cn site:gov.cn OR site:news.cn OR site:scol.com.cn",
+      "claim": "小金县城在美兴镇，涉及营盘和新街两社区。",
+      "limits": "用县城聚落点，非镇政府楼。",
+      "registered": false
+    },
+    "wori": {
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+      "published": "2026-12-11",
+      "evidence": "四川在线《守在理小路路口，沃日镇农文体旅加速融合》题下19:24:10，沃日土司官寨前广场及“山谷间，碉楼耸立”段。",
+      "query": "\"沃日土司官寨\" \"经楼\" 小金县 2024 2025 2026 after:2022-01-01 site:gov.cn OR site:news.cn OR site:scol.com.cn",
+      "claim": "沃日镇G350旁的沃日土司官寨经楼与碉楼，邻近理小路路口。",
+      "limits": "不把官寨、镇区、陈麻子桥路口合并定位。",
+      "registered": false
+    },
+    "liRoute": {
+      "url": "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+      "published": "2026-10-14",
+      "evidence": "汽车之家《大探带我去旅行之——穿越理小路、探访双桥沟》，原帖 tdate 17:33:05，理小路起讫、经过结斯沟到小金县城和折返官寨段。",
+      "query": "\"沃日\" \"小金县\" \"陈麻子桥\" 土司官寨 沃日镇 350 2025 2026 经楼 土司 site:gov.cn OR site:cn",
+      "claim": "从理小路经陈麻子桥、沃日镇到县城，回程另停官寨。",
+      "limits": "只核作者行程，临时停车信息不用。",
+      "registered": false
+    },
+    "menggu": {
+      "url": "https://www.sgns.cn/info/weichat/6002-2024-07-14-08-57-38",
+      "published": "2024-07-14",
+      "evidence": "四姑娘山景区《推荐！游玩四姑娘山这些你得了解（内含自驾路线）》题下日期，（3）小金至马尔康路的猛固桥段。",
+      "query": "\"抚边河\" \"沃日河\" 交汇 2025 小金川 南北 猛固桥 马鞍桥 红色 2023 2024 -site:xiaojin.gov.cn 记者 会师",
+      "claim": "抚边河与沃日河在猛固桥一带相会，向西入小金川。",
+      "limits": "仅取地理关系。文字与旧县政府桥梁简介部分近似，不用维修、年代、开放状态。",
+      "registered": false
+    },
+    "danba": {
+      "url": "https://www.peopo.org/news/834267",
+      "evidence": "PeoPo 公民新闻《四川丹巴縣 大小金川匯流》原帖正文时间，现场记录大小金川汇成大渡河。",
+      "published": "2026-02-23",
+      "claim": "PeoPo 公民新闻《四川丹巴縣 大小金川匯流》原帖正文时间，现场记录大小金川汇成大渡河。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 834267",
+      "registered": true
+    },
+    "meilong": {
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+      "evidence": "期刊标注 28 March 2022，正文分析 2020 年洪水改道后对坡脚的冲刷。",
+      "published": "2022-03-28",
+      "claim": "期刊标注 28 March 2022，正文分析 2020 年洪水改道后对坡脚的冲刷。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 827438",
+      "registered": true
+    },
+    "aniang": {
+      "url": "https://cjournal.hep.com.cn/1671-9727/CN/1159905847053837091",
+      "evidence": "《成都理工大学学报（自然科学版）》51（3），449–464，Published 和 Issue Date 同为 2024-06-01。原文摘要、图 8 及正文对团结村、古滑坡和沉积带的讨论。",
+      "published": "2024-06-01",
+      "claim": "《成都理工大学学报（自然科学版）》51（3），449–464，Published 和 Issue Date 同为 2024-06-01。原文摘要、图 8 及正文对团结村、古滑坡和沉积带的讨论。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 11599058470",
+      "registered": true
+    },
+    "villages": {
+      "url": "https://www.danba.gov.cn/gzdb/article/678529",
+      "evidence": "丹巴县政府《丹巴藏寨秋韵浓》标注 2025-11-14，列出甲居、中路等藏寨，记述山谷彩林与石砌碉楼。",
+      "published": "2025-11-14",
+      "claim": "丹巴县政府《丹巴藏寨秋韵浓》标注 2025-11-14，列出甲居、中路等藏寨，记述山谷彩林与石砌碉楼。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 678529",
+      "registered": true
+    },
+    "water": {
+      "url": "https://sdkf.powerchina.cn/col4335/art/2023/art_4335_1780593.html",
+      "evidence": "中电建水电开发集团《四川小金川水电开发有限公司》正文日期，二、2 春堂坝水电站列沃日河为小金川左岸支流。",
+      "published": "2023-09-08",
+      "claim": "中电建水电开发集团《四川小金川水电开发有限公司》正文日期，二、2 春堂坝水电站列沃日河为小金川左岸支流。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains col4335",
+      "registered": true
+    },
+    "chenmazi": {
+      "url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml",
+      "evidence": "理县政府《抢进度保质量 “理小路”建设刷新进展》题下发布时间。末段给出二道桥与陈麻子桥两端、项目全长 94.874 公里、邛崃山隧道全长 7.03 公里。",
+      "published": "2023-10-07",
+      "claim": "理县政府《抢进度保质量 “理小路”建设刷新进展》题下发布时间。末段给出二道桥与陈麻子桥两端、项目全长 94.874 公里、邛崃山隧道全长 7.03 公里。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 7f4f719be",
+      "registered": true
+    },
+    "river": {
+      "url": "https://abazhou.gov.cn/abazhou/c109623/202601/7fabc33d696749009750cc02275bf393.shtml",
+      "evidence": "阿坝州水务局《阿坝州总河长办公室关于州总河长和州级河湖长名单的公告》文首时间，五、十一分别列杂谷脑河属岷江流域，小金川河属大渡河流域。",
+      "published": "2026-01-29",
+      "claim": "阿坝州水务局《阿坝州总河长办公室关于州总河长和州级河湖长名单的公告》文首时间，五、十一分别列杂谷脑河属岷江流域，小金川河属大渡河流域。",
+      "limits": "沿用原文适用范围，不扩展机位、拍摄日期、行政边界或现状。",
+      "query": "data/text-sources.json URL contains 7fabc33d69",
+      "registered": true
+    },
+    "jikayiVisit": {
+      "id": "jikayi",
+      "point": [
+        101.9278849,
+        30.8901051
+      ],
+      "geometry": "https://www.openstreetmap.org/node/11795259366",
+      "sourceKey": "jikayiVisit",
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+      "published": "2026-12-11",
+      "evidence": "《老物件玩出新花样，基卡依村村民有了新生意丨万千气象看四川·产业向新 民生向暖》题下 10:24:33，同组记者原发川观新闻 https://cbgc.scol.com.cn/news/8215033 题下 2026-12-11 10:24。第 2 图与第 3 图之间「9号当天」段，记者在丹巴县墨尔多山镇基卡依村采访。单图作者张立峰。",
+      "claim": "位于丹巴县墨尔多山镇的基卡依村有石砌古碉，村点只表示聚落。",
+      "mapEvidence": "实看 core-jikayi.webp 与 data/imagery/detail-satellite.js 的 core-zhonglu 同景 S2B_48RTV_20260418_0_L2A，2026-04-18，10 米。基卡依村点在坡上成片浅色田块西南缘。图中西北侧谷底是小金川，往西南有转弯，村点向东北有其他田块。OSM node 11795259366 的主名基卡依、别名基卡依村，距中路 2 号观景台约 360 米，两者和碉门均非同点。10 米影像无法辨砌法。基卡依村当前属墨尔多山镇见 jikayiVisit、jikayiCorner。",
+      "photoEvidence": "Commons 与旧地标只核到中路藏寨坡田照，未找到合格可嵌的同村独木梯与门边石墙。新华网 2025-12-03 署名组图无可核单张拍摄日，verify/photos.*。中新社刘忠俊图为墨尔多山镇古碉，未认定同一栋。匿名 Chromium 打开四川在线原稿实看 verify/view-2.jpg、view-3.jpg、view.json，图 2 古碉门面、图 3 拥初登梯，作者均张立峰，按紧邻上下文采访当日。图 4、5 是宣传部供图，拍摄时间不明不采用。第 6 图另核为吴聃摄冬季基卡依村，题注无独立日期，不挪作门口特写。专题两图只用原页图号文字链接，无内嵌许可。封面不另设。",
+      "limits": "图钉仅为基卡依村，不能标某座古碉。四川在线、川观图和正文作「罕额依古碉」，四川日报同日纸稿称「罕额古碉」，不强定专名、不混为罕额依村和考古点。照片出现的拥初系张立峰图说确认，不把李宥当成照片中人。记者与石匠未说过替该碉选石，不作建造者或确切石料认定。未将某一块可见石材直接标成过江石。几篇报道年龄、全县最高碉楼高度不同，均舍。体验仅指 12 月 9 日到访，未核当下是否可入。",
+      "query": [
+        "丹巴 梭坡 莫洛村 古碉 木筋 古碉 砌筑 技艺 采访 2026 2025",
+        "丹巴 过江石 墙 石头 其米巴丹 里外 跨 错缝 2025 2026",
+        "基卡依村 其米巴丹 藏族碉楼营造 手艺 撮泥板 游仪 site:paper.people.com.cn",
+        "其米巴丹 10月15日 石墙 铁锤 丹巴 四川日报"
+      ]
+    },
+    "jikayiEntry": {
+      "url": "https://www.danba.gov.cn/yzdb/article/671769",
+      "published": "2025-09-26",
+      "evidence": "丹巴县政府《丹巴秘境深几许？且看幸福美丽基卡依》署 2025-09-26 11:25:54，中路藏寨与文末县城到村的山路。",
+      "query": "基卡依 中路藏寨 丹巴县 观景点 2025 2026",
+      "claim": "基卡依村在中路藏寨。",
+      "limits": "村域海拔范围不代表图钉。河名与院落精确机位不据此推断。"
+    }
+  },
+  "geometry": {
+    "danba": {
+      "key": "danba",
+      "title": "丹巴县城",
+      "point": [
+        101.8832983,
+        30.879309
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3790429067",
+      "version": 20,
+      "edited": "2024-07-25T17:24:19Z",
+      "tags": {
+        "alt_name": "丹巴",
+        "alt_name:en": "Rongzhag Xian;Danba Xian;Tan-pa Hsien;Rongzhag;Rongdrak",
+        "alt_name:zh": "丹巴",
+        "capital": "6",
+        "gns:ADM1": "32",
+        "gns:DSG": "ADM3",
+        "gns:UFI": "-1902070",
+        "gns:UNI": "10071829",
+        "name": "丹巴县 རོང་བྲག།",
+        "name:bo": "རོང་བྲག།",
+        "name:en": "Danba",
+        "name:fr": "Danba",
+        "name:ko": "단바현",
+        "name:uk": "Даньба",
+        "name:vi": "Đan Ba",
+        "name:zh": "丹巴县",
+        "name:zh-Hans": "丹巴县",
+        "name:zh-Hant": "丹巴縣",
+        "name:zh-Latn-pinyin": "Dānbā Xiàn",
+        "place": "city",
+        "place:CN": "county",
+        "population": "21000",
+        "population:date": "2022",
+        "population:note": "人口为城区人口",
+        "source:name": "GNS",
+        "wikidata": "Q1200054",
+        "wikipedia": "bo:རོང་བྲག།"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-danba"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        104,
+        67153138,
+        "大金川"
+      ],
+      "river": [
+        104,
+        67153138,
+        "大金川"
+      ],
+      "highway": [
+        84,
+        375707288,
+        null
+      ],
+      "road": [
+        21,
+        1352306698,
+        null
+      ],
+      "housing": [
+        83,
+        760524379,
+        null
+      ],
+      "withinHousing": true
+    },
+    "jiaju": {
+      "key": "jiaju",
+      "title": "甲居藏寨",
+      "point": [
+        101.865965,
+        30.939703
+      ],
+      "method": "existing",
+      "source": "https://www.openstreetmap.org/way/525755155",
+      "version": 6,
+      "edited": "2025-01-18T11:58:16Z",
+      "tags": {
+        "description": "Tibetan village",
+        "name": "甲居藏寨",
+        "name:en": "Jiaju Tibetan Village",
+        "tourism": "attraction"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-jiaju"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        1491,
+        67152197,
+        "大金川"
+      ],
+      "river": [
+        1491,
+        67152197,
+        "大金川"
+      ],
+      "highway": [
+        1435,
+        1204548369,
+        "兰州－马关"
+      ],
+      "road": [
+        23,
+        446856283,
+        null
+      ],
+      "housing": [
+        437,
+        1266401559,
+        null
+      ],
+      "withinHousing": false
+    },
+    "zhonglu": {
+      "key": "zhonglu",
+      "title": "中路藏寨",
+      "point": [
+        101.940967,
+        30.894714
+      ],
+      "method": "existing",
+      "source": "https://www.openstreetmap.org/way/525755153",
+      "version": 6,
+      "edited": "2025-09-23T19:28:07Z",
+      "tags": {
+        "leisure": "park",
+        "name": "中路藏寨",
+        "name:en": "Zhonglu Tibetan Village",
+        "subject:wikidata": "Q2200596",
+        "tourism": "attraction",
+        "wikidata": "Q136359468"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-zhonglu"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        1452,
+        446803926,
+        "小金川"
+      ],
+      "river": [
+        1452,
+        446803926,
+        "小金川"
+      ],
+      "highway": [
+        1541,
+        155857590,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        2,
+        111976567,
+        null
+      ],
+      "housing": [
+        44,
+        1432371148,
+        null
+      ],
+      "withinHousing": false
+    },
+    "meilong-mouth": {
+      "key": "meilong-mouth",
+      "title": "梅龙沟口",
+      "point": [
+        102.0234117,
+        30.9827505
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/11800192808",
+      "version": 1,
+      "edited": "2024-04-07T18:20:43Z",
+      "tags": null,
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.96,30.866,102.171,31.105",
+      "grids": [
+        [
+          30,
+          "core-meilong-mouth"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          60,
+          "close-meilong-mouth"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        0,
+        446803926,
+        "小金川"
+      ],
+      "river": [
+        0,
+        446803926,
+        "小金川"
+      ],
+      "highway": [
+        34,
+        446803905,
+        null
+      ],
+      "road": [
+        34,
+        446803905,
+        null
+      ],
+      "housing": [
+        102,
+        1270683248,
+        null
+      ],
+      "withinHousing": false
+    },
+    "chenmazi": {
+      "key": "chenmazi",
+      "title": "陈麻子桥路口",
+      "point": [
+        102.5313417,
+        31.0231411
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/2345209904",
+      "version": 6,
+      "edited": "2026-11-01T13:55:32Z",
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals": "signal",
+        "traffic_signals:direction": "both"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=102.356,30.962,102.608,31.111",
+      "grids": [
+        [
+          30,
+          "core-chenmazi"
+        ],
+        [
+          120,
+          "close-lixiao"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        33,
+        501188151,
+        null
+      ],
+      "river": [
+        77,
+        435757034,
+        "达维河"
+      ],
+      "highway": [
+        0,
+        1213635021,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        0,
+        1213635021,
+        "利川 - 炉霍"
+      ],
+      "housing": [
+        227,
+        1326284432,
+        "纳吉大坪观景平台"
+      ],
+      "withinHousing": false
+    },
+    "danba-mouth": {
+      "key": "danba-mouth",
+      "title": "大小金川汇流",
+      "point": [
+        101.904077,
+        30.8775585
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/811125078",
+      "version": 2,
+      "edited": "2015-10-17T15:47:12Z",
+      "tags": null,
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-danba"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        0,
+        67153138,
+        "大金川"
+      ],
+      "river": [
+        0,
+        67153138,
+        "大金川"
+      ],
+      "highway": [
+        90,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "road": [
+        90,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "housing": [
+        78,
+        375695295,
+        null
+      ],
+      "withinHousing": false
+    },
+    "suopo": {
+      "key": "suopo",
+      "title": "梭坡乡",
+      "point": [
+        101.9319136,
+        30.8509501
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/4336860427",
+      "version": 7,
+      "edited": "2024-04-06T07:45:40Z",
+      "tags": {
+        "alt_name": "梭坡;Suopo;སོག་ཕོ།;Sogpo",
+        "alt_name:bo": "སྲོག་པྲོའམ་གཅེན་པྲོ་",
+        "capital": "8",
+        "name": "梭坡乡",
+        "name:bo": "སོག་པོ་ཤང་།",
+        "name:en": "Sokpo",
+        "name:zh": "梭坡乡",
+        "official_name": "梭坡乡",
+        "place": "town",
+        "place:CN": "township",
+        "source:name": "GNS",
+        "wikidata": "Q11115867",
+        "wikipedia": "zh:梭坡乡"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        175,
+        226870116,
+        "大渡河"
+      ],
+      "river": [
+        175,
+        226870116,
+        "大渡河"
+      ],
+      "highway": [
+        319,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "road": [
+        18,
+        399369893,
+        null
+      ],
+      "housing": [
+        19,
+        435791062,
+        null
+      ],
+      "withinHousing": true
+    },
+    "moluo": {
+      "key": "moluo",
+      "title": "莫洛村",
+      "point": [
+        101.9333947,
+        30.8487193
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/11795035923",
+      "version": 1,
+      "edited": "2024-04-06T07:44:06Z",
+      "tags": {
+        "alt_name": "莫洛村",
+        "name": "莫洛",
+        "name:en": "Moluo",
+        "name:zh": "莫洛",
+        "place": "village",
+        "wikidata": "Q14073284"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        202,
+        226870116,
+        "大渡河"
+      ],
+      "river": [
+        202,
+        226870116,
+        "大渡河"
+      ],
+      "highway": [
+        339,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "road": [
+        15,
+        399369893,
+        null
+      ],
+      "housing": [
+        19,
+        435791062,
+        null
+      ],
+      "withinHousing": true
+    },
+    "suopo-view": {
+      "key": "suopo-view",
+      "title": "梭坡对岸观景点（候）",
+      "point": [
+        101.9287974,
+        30.8495138
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/12512087989",
+      "version": 1,
+      "edited": "2025-01-18T12:00:58Z",
+      "tags": {
+        "tourism": "viewpoint"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        161,
+        226870116,
+        "大渡河"
+      ],
+      "river": [
+        161,
+        226870116,
+        "大渡河"
+      ],
+      "highway": [
+        5,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "road": [
+        5,
+        697624199,
+        "理县 - 石棉"
+      ],
+      "housing": [
+        235,
+        1270318603,
+        null
+      ],
+      "withinHousing": false
+    },
+    "zhonglu-view": {
+      "key": "zhonglu-view",
+      "title": "中路2号观景台",
+      "point": [
+        101.9251695,
+        30.8878635
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/5972239351",
+      "version": 3,
+      "edited": "2025-09-23T21:27:11Z",
+      "tags": {
+        "name": "中路2号观景台",
+        "name:en": "Zhonglu Tibetan Village No.2 Viewpoint",
+        "ref": "2",
+        "subject:wikidata": "Q136359468",
+        "tourism": "viewpoint"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-zhonglu"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        826,
+        446803926,
+        "小金川"
+      ],
+      "river": [
+        826,
+        446803926,
+        "小金川"
+      ],
+      "highway": [
+        968,
+        155857590,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        4,
+        1352306709,
+        null
+      ],
+      "housing": [
+        248,
+        1432390397,
+        null
+      ],
+      "withinHousing": false
+    },
+    "jiaju-one": {
+      "key": "jiaju-one",
+      "title": "甲居一村",
+      "point": [
+        101.8666398,
+        30.9220244
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/11763122497",
+      "version": 1,
+      "edited": "2024-03-26T07:40:14Z",
+      "tags": {
+        "alt_name": "甲居一村",
+        "name": "甲居一",
+        "name:en": "Jiujuyi",
+        "name:zh": "甲居一",
+        "place": "village",
+        "wikidata": "Q14073101"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "grids": [
+        [
+          30,
+          "core-jiaju"
+        ],
+        [
+          48,
+          "close-danba"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        1199,
+        67152197,
+        "大金川"
+      ],
+      "river": [
+        1199,
+        67152197,
+        "大金川"
+      ],
+      "highway": [
+        1065,
+        1204548369,
+        "兰州－马关"
+      ],
+      "road": [
+        7,
+        1352306687,
+        null
+      ],
+      "housing": [
+        26,
+        1266233315,
+        null
+      ],
+      "withinHousing": true
+    },
+    "aniangzhai": {
+      "key": "aniangzhai",
+      "title": "阿娘寨",
+      "point": [
+        102.0313111,
+        30.9837841
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/11800192886",
+      "version": 1,
+      "edited": "2024-04-07T18:20:44Z",
+      "tags": {
+        "alt_name": "阿娘寨村",
+        "name": "阿娘寨",
+        "name:en": "Aniangzhai",
+        "name:zh": "阿娘寨",
+        "place": "village",
+        "source:name": "GNS",
+        "wikidata": "Q14073364"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.96,30.866,102.171,31.105",
+      "grids": [
+        [
+          30,
+          "core-meilong-mouth"
+        ],
+        [
+          60,
+          "close-meilong-mouth"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        544,
+        446803919,
+        "小金川"
+      ],
+      "river": [
+        544,
+        446803919,
+        "小金川"
+      ],
+      "highway": [
+        427,
+        446803905,
+        null
+      ],
+      "road": [
+        182,
+        1270683197,
+        null
+      ],
+      "housing": [
+        19,
+        1270683209,
+        null
+      ],
+      "withinHousing": true
+    },
+    "banshanmen": {
+      "key": "banshanmen",
+      "title": "半扇门镇",
+      "point": [
+        102.052277,
+        30.997001
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3790391141",
+      "version": 8,
+      "edited": "2025-04-05T14:34:07Z",
+      "tags": {
+        "alt_name": "半扇门;Golung",
+        "alt_name:bo": "མེ་ལུང་",
+        "capital": "8",
+        "name": "半扇门镇",
+        "name:bo": "དགུ་རྫོང་གྲོང་རྡལ།",
+        "name:en": "Banshanmen",
+        "name:zh": "半扇门镇",
+        "name:zh-Hans": "半扇门镇",
+        "name:zh-Hant": "半扇門鎮",
+        "official_name": "半扇门镇",
+        "old_name": "半扇门乡",
+        "place": "town",
+        "place:CN": "town",
+        "source:name": "GNS",
+        "wikidata": "Q10905195",
+        "wikipedia": "zh:半扇门镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.96,30.866,102.171,31.105",
+      "grids": [
+        [
+          30,
+          "core-meilong-mouth"
+        ],
+        [
+          60,
+          "close-meilong-mouth"
+        ],
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        157,
+        446803964,
+        null
+      ],
+      "river": [
+        183,
+        158063071,
+        "小金川"
+      ],
+      "highway": [
+        18,
+        446803905,
+        null
+      ],
+      "road": [
+        18,
+        446803905,
+        null
+      ],
+      "housing": [
+        53,
+        446803961,
+        null
+      ],
+      "withinHousing": true
+    },
+    "xiaojin": {
+      "key": "xiaojin",
+      "title": "小金县城",
+      "point": [
+        102.3609841,
+        30.998467
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/244082134",
+      "version": 26,
+      "edited": "2025-09-21T19:18:47Z",
+      "tags": {
+        "alt_name": "小金",
+        "alt_name:en": "Xiaojin County",
+        "alt_name:zh": "小金",
+        "capital": "6",
+        "gns:ADM1": "32",
+        "gns:DSG": "ADM3",
+        "gns:UFI": "-1932154",
+        "gns:UNI": "10071594",
+        "name": "小金县 བཙན་ལྷ།",
+        "name:bo": "བཙན་ལྷ།",
+        "name:en": "Xiaojin",
+        "name:fr": "Xiaojin",
+        "name:ko": "샤오진현",
+        "name:vi": "Tiểu Kim",
+        "name:zh": "小金县",
+        "name:zh-Hans": "小金县",
+        "name:zh-Hant": "小金縣",
+        "name:zh-Latn-pinyin": "Xiǎojīn Xiàn",
+        "place": "city",
+        "place:CN": "county",
+        "population": "19000",
+        "population:date": "2022",
+        "population:note": "人口为城区人口",
+        "wikidata": "Q1169539",
+        "wikipedia": "de:Xiaojin"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=102.356,30.962,102.608,31.111",
+      "grids": [
+        [
+          650,
+          "range-daxue"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        360,
+        386638518,
+        null
+      ],
+      "river": [
+        374,
+        158063068,
+        "小金川"
+      ],
+      "highway": [
+        766,
+        560489659,
+        "焦子坪隧道"
+      ],
+      "road": [
+        19,
+        1213749479,
+        null
+      ],
+      "housing": [
+        122,
+        417672749,
+        null
+      ],
+      "withinHousing": true
+    },
+    "menggu-mouth": {
+      "key": "menggu-mouth",
+      "title": "抚边河与沃日河汇流",
+      "point": [
+        102.4057044,
+        31.0180643
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/1703113285",
+      "version": 3,
+      "edited": "2024-01-22T08:21:10Z",
+      "tags": null,
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=102.356,30.962,102.608,31.111",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        0,
+        158063064,
+        "抚边河"
+      ],
+      "river": [
+        0,
+        158063064,
+        "抚边河"
+      ],
+      "highway": [
+        44,
+        560489658,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        44,
+        560489658,
+        "利川 - 炉霍"
+      ],
+      "housing": [
+        4132,
+        417672749,
+        null
+      ],
+      "withinHousing": false
+    },
+    "wori": {
+      "key": "wori",
+      "title": "沃日镇",
+      "point": [
+        102.5021102,
+        31.0254157
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/1703112632",
+      "version": 8,
+      "edited": "2021-09-26T04:38:16Z",
+      "tags": {
+        "alt_name": "沃日",
+        "capital": "8",
+        "name": "沃日镇",
+        "name:bo": "དབང་ཞིང་",
+        "name:en": "Wori",
+        "name:vi": "Ốc Nhật",
+        "name:zh": "沃日镇",
+        "official_name": "沃日镇",
+        "old_name": "沃日乡",
+        "place": "town",
+        "place:CN": "town",
+        "source": "GNS",
+        "wikidata": "Q14069789",
+        "wikipedia": "zh:沃日镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=102.356,30.962,102.608,31.111",
+      "grids": [
+        [
+          30,
+          "core-chenmazi"
+        ],
+        [
+          120,
+          "close-lixiao"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        136,
+        224500387,
+        "达维河"
+      ],
+      "river": [
+        136,
+        224500387,
+        "达维河"
+      ],
+      "highway": [
+        185,
+        1213635022,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        16,
+        417672704,
+        null
+      ],
+      "housing": [
+        7,
+        763207655,
+        null
+      ],
+      "withinHousing": true
+    },
+    "wori-tower": {
+      "key": "wori-tower",
+      "title": "沃日土司官寨经楼与碉",
+      "point": [
+        102.5001418,
+        31.0259508
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/6034795049",
+      "version": 3,
+      "edited": "2023-03-31T07:48:47Z",
+      "tags": {
+        "historic": "building",
+        "man_made": "tower",
+        "name": "沃日土司官寨经楼与碉楼",
+        "wikidata": "Q21017812",
+        "wikipedia": "zh:沃日土司官寨碉及經樓"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=102.356,30.962,102.608,31.111",
+      "grids": [
+        [
+          30,
+          "core-chenmazi"
+        ],
+        [
+          120,
+          "close-lixiao"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        67,
+        224500387,
+        "达维河"
+      ],
+      "river": [
+        67,
+        224500387,
+        "达维河"
+      ],
+      "highway": [
+        105,
+        1213635022,
+        "利川 - 炉霍"
+      ],
+      "road": [
+        5,
+        1337237733,
+        null
+      ],
+      "housing": [
+        30,
+        763207655,
+        null
+      ],
+      "withinHousing": true
+    },
+    "jikayi": {
+      "point": [
+        101.9278849,
+        30.8901051
+      ],
+      "source": "https://www.openstreetmap.org/node/11795259366",
+      "title": "基卡依村"
+    }
+  },
+  "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+  "roads": {
+    "danba / suopo-view": {
+      "start": 12512085416,
+      "end": 1682120100,
+      "ways": [
+        501109083,
+        501109082,
+        26326404,
+        697624199
+      ],
+      "joints": [
+        [
+          4920035191
+        ],
+        [
+          1274088610
+        ],
+        [
+          288418715
+        ]
+      ],
+      "anchorOffsets": [
+        39,
+        23
+      ]
+    },
+    "suopo-view / moluo": {
+      "start": 1682120100,
+      "end": 4021078913,
+      "ways": [
+        697624199,
+        399163345,
+        1268981185,
+        1268981186,
+        399163813,
+        399369893
+      ],
+      "joints": [
+        [
+          4019075723
+        ],
+        [
+          11178012821
+        ],
+        [
+          11178012820
+        ],
+        [
+          11178012819
+        ],
+        [
+          4019107673
+        ]
+      ],
+      "anchorOffsets": [
+        23,
+        17
+      ]
+    },
+    "danba / jiaju-one": {
+      "start": 12512085416,
+      "end": 11763122494,
+      "ways": [
+        1352306698,
+        375707288,
+        640611995,
+        1229005346,
+        111974740,
+        1000867402,
+        1204548369,
+        155857724,
+        727531247,
+        1352306692,
+        155857718,
+        1352306687
+      ],
+      "joints": [
+        [
+          5348516118
+        ],
+        [
+          9238604453
+        ],
+        [
+          9238604458
+        ],
+        [
+          9238604463
+        ],
+        [
+          9238604451
+        ],
+        [
+          1274075965
+        ],
+        [
+          1274075956
+        ],
+        [
+          6817884308
+        ],
+        [
+          12512085398
+        ],
+        [
+          12512085381,
+          12512085390
+        ],
+        [
+          1682120600
+        ]
+      ],
+      "anchorOffsets": [
+        39,
+        15
+      ]
+    },
+    "jiaju-one / jiaju": {
+      "start": 11763122494,
+      "end": 4021018992,
+      "ways": [
+        155857771,
+        1266401547,
+        155857602,
+        446856283
+      ],
+      "joints": [
+        [
+          1682120846
+        ],
+        [
+          1682120926
+        ],
+        [
+          5255509559
+        ]
+      ],
+      "anchorOffsets": [
+        15,
+        23
+      ]
+    },
+    "danba / zhonglu": {
+      "start": 12512085416,
+      "end": 4019669549,
+      "ways": [
+        501109083,
+        501109082,
+        26326404,
+        375695290,
+        375695287,
+        1352306699,
+        375695285,
+        155857590,
+        446812980,
+        446812981,
+        543658988,
+        632528426,
+        632528427,
+        1352306712,
+        543658988,
+        1274481123,
+        399243993,
+        111976567
+      ],
+      "joints": [
+        [
+          4920035191
+        ],
+        [
+          1274088610
+        ],
+        [
+          3790430422
+        ],
+        [
+          3790430425
+        ],
+        [
+          3790430457
+        ],
+        [
+          12512085420
+        ],
+        [
+          3790430415
+        ],
+        [
+          4440385931
+        ],
+        [
+          4440385930
+        ],
+        [
+          4440385926
+        ],
+        [
+          4440385924
+        ],
+        [
+          5972240695
+        ],
+        [
+          12512085549
+        ],
+        [
+          5972239348
+        ],
+        [
+          1274094424
+        ],
+        [
+          1274094424,
+          5255494901
+        ],
+        [
+          4019669515,
+          4019669565
+        ]
+      ],
+      "anchorOffsets": [
+        39,
+        5
+      ]
+    },
+    "zhonglu / zhonglu-view": {
+      "start": 4019669549,
+      "end": 12512085497,
+      "ways": [
+        111976567,
+        399243993,
+        399362241,
+        1352306709
+      ],
+      "joints": [
+        [
+          4019669515,
+          4019669565
+        ],
+        [
+          4020987201
+        ],
+        [
+          4020987208
+        ]
+      ],
+      "anchorOffsets": [
+        5,
+        5
+      ]
+    },
+    "danba / meilong-mouth": {
+      "start": 12512085416,
+      "end": 11800185307,
+      "ways": [
+        501109083,
+        501109082,
+        26326404,
+        375695290,
+        375695287,
+        1352306699,
+        375695285,
+        155857590,
+        1546389365,
+        155857590,
+        446812977,
+        446803903,
+        446803898,
+        446803907,
+        446803901,
+        446803896,
+        446803902,
+        446803905
+      ],
+      "joints": [
+        [
+          4920035191
+        ],
+        [
+          1274088610
+        ],
+        [
+          3790430422
+        ],
+        [
+          3790430425
+        ],
+        [
+          3790430457
+        ],
+        [
+          12512085420
+        ],
+        [
+          3790430415
+        ],
+        [
+          4440385965,
+          14064812458
+        ],
+        [
+          4440385965,
+          14064812458
+        ],
+        [
+          4440386113
+        ],
+        [
+          4440386116
+        ],
+        [
+          2290211518
+        ],
+        [
+          2290211575
+        ],
+        [
+          4440343706
+        ],
+        [
+          2290211686
+        ],
+        [
+          4440344278
+        ],
+        [
+          4440344280
+        ]
+      ],
+      "anchorOffsets": [
+        39,
+        37
+      ]
+    },
+    "meilong-mouth / banshanmen": {
+      "start": 11800185307,
+      "end": 4440344600,
+      "ways": [
+        446803905
+      ],
+      "joints": [],
+      "anchorOffsets": [
+        37,
+        20
+      ]
+    },
+    "banshanmen / xiaojin": {
+      "start": 4440344600,
+      "end": 11244803126,
+      "ways": [
+        446803905,
+        446803899,
+        446803897,
+        1270683171,
+        1270683153,
+        1270683178,
+        554797103,
+        1270683179,
+        446803897,
+        446803900,
+        1418949458,
+        1418949457,
+        417672610,
+        1241855325,
+        417672610,
+        1409382560,
+        1409382561,
+        417672610,
+        26326403,
+        1441907894,
+        1352480308,
+        1352480306,
+        1213749479
+      ],
+      "joints": [
+        [
+          4440344609
+        ],
+        [
+          4440344611
+        ],
+        [
+          14038590601
+        ],
+        [
+          11800190535
+        ],
+        [
+          11800190892
+        ],
+        [
+          5353985491
+        ],
+        [
+          11800190893
+        ],
+        [
+          5353985490
+        ],
+        [
+          4440345104
+        ],
+        [
+          4440345106
+        ],
+        [
+          13039516585
+        ],
+        [
+          13039516584
+        ],
+        [
+          11539222860,
+          11539222868
+        ],
+        [
+          11539222860,
+          11539222868
+        ],
+        [
+          2247457290
+        ],
+        [
+          12951000276
+        ],
+        [
+          12951000274
+        ],
+        [
+          6547905983
+        ],
+        [
+          5720395620
+        ],
+        [
+          12513778825
+        ],
+        [
+          12513778799
+        ],
+        [
+          11244803120,
+          11244803121
+        ]
+      ],
+      "anchorOffsets": [
+        20,
+        22
+      ]
+    },
+    "xiaojin / menggu-mouth": {
+      "start": 11244803126,
+      "end": 2247457286,
+      "ways": [
+        1213749479,
+        1352480306,
+        1352480308,
+        1441907894,
+        1213748304,
+        1581260903,
+        1581260905,
+        1581260904,
+        1581260906,
+        1581260908,
+        1352480302,
+        1352480301,
+        215337269,
+        697169615,
+        417672679,
+        417672730,
+        231451153,
+        1241855316,
+        1241855318,
+        1241855317,
+        560489658
+      ],
+      "joints": [
+        [
+          11244803120,
+          11244803121
+        ],
+        [
+          12513778799
+        ],
+        [
+          12513778825
+        ],
+        [
+          817346386,
+          817346852
+        ],
+        [
+          14391397663
+        ],
+        [
+          14391397664
+        ],
+        [
+          14391397665
+        ],
+        [
+          14391397666
+        ],
+        [
+          14391397673
+        ],
+        [
+          12513778772
+        ],
+        [
+          12513778771
+        ],
+        [
+          2247457194
+        ],
+        [
+          817348254
+        ],
+        [
+          4181775032
+        ],
+        [
+          6547913308
+        ],
+        [
+          6547913313
+        ],
+        [
+          11539222783
+        ],
+        [
+          11539222797
+        ],
+        [
+          11539222798
+        ],
+        [
+          11539222802
+        ]
+      ],
+      "anchorOffsets": [
+        22,
+        52
+      ]
+    },
+    "menggu-mouth / wori": {
+      "start": 2247457286,
+      "end": 4181770359,
+      "ways": [
+        1441600144,
+        1441600142,
+        1441600143,
+        215337268,
+        1241873691,
+        1241873690,
+        1241873689,
+        1337237732,
+        417672704
+      ],
+      "joints": [
+        [
+          13227378094
+        ],
+        [
+          13227378093
+        ],
+        [
+          2247457293
+        ],
+        [
+          11539388355
+        ],
+        [
+          11539388359
+        ],
+        [
+          11539388358
+        ],
+        [
+          11539388357
+        ],
+        [
+          4181770351
+        ]
+      ],
+      "anchorOffsets": [
+        52,
+        27
+      ]
+    },
+    "wori / chenmazi": {
+      "start": 4181770359,
+      "end": 2345209904,
+      "ways": [
+        417672704,
+        1337237733,
+        417672665,
+        417672677,
+        1241873692,
+        1213635022,
+        1213635021
+      ],
+      "joints": [
+        [
+          4181770351
+        ],
+        [
+          4181770375
+        ],
+        [
+          4181770378
+        ],
+        [
+          11539388360
+        ],
+        [
+          4181770379
+        ],
+        [
+          11243959137
+        ]
+      ],
+      "anchorOffsets": [
+        27,
+        0
+      ]
+    }
+  },
+  "orientation": "原始 WGS84 经度在前，大路与桥据下列线位及版本复核。河段按 OSM 原方向取最近线段叉积正负判左右岸。按每经度 95000 米、每纬度 111200 米近似，仅核地物相对方向。anchorOffsets 是点与校对路网节点的偏移。roadChecks 用已知站点之间的连通图逐段核相对位置，允许步道、忽略单行，不代表现状、最优道路或通行建议。",
+  "routes": [
+    {
+      "type": "main",
+      "ids": [
+        "danba",
+        "danba-mouth",
+        "meilong-mouth",
+        "banshanmen",
+        "xiaojin",
+        "menggu-mouth",
+        "wori-tower",
+        "chenmazi"
+      ],
+      "sources": [
+        "danba",
+        "river",
+        "meilong",
+        "half",
+        "xiaojin",
+        "menggu",
+        "water",
+        "wori",
+        "liRoute"
+      ],
+      "scope": "逆小金川溯河至两河口，再沿沃日河向东。到陈麻子桥才切换结斯沟。水系顺序不代替行车。"
+    },
+    {
+      "type": "up",
+      "ids": [
+        "danba",
+        "jiaju-one",
+        "jiaju"
+      ],
+      "sources": [
+        "jiaju",
+        "entry"
+      ],
+      "scope": "逆大金川到右岸坡面，一村在现有景区点南侧。"
+    },
+    {
+      "type": "side",
+      "ids": [
+        "danba",
+        "zhonglu",
+        "zhonglu-view"
+      ],
+      "sources": [
+        "villages",
+        "zhonglu",
+        "zhongluView"
+      ],
+      "scope": "沿小金川转入中路，446812981 过河桥与水线相交，藏寨和2号点同处小金川左岸，转坡与看碉群另核视域。"
+    },
+    {
+      "type": "south",
+      "ids": [
+        "danba-mouth",
+        "moluo"
+      ],
+      "sources": [
+        "entry",
+        "moluo",
+        "suopoView"
+      ],
+      "scope": "顺大渡河下行。右岸公路观景点候选，左岸村庄需另过桥，1268981185 是位于上游的一座跨河桥。"
+    },
+    {
+      "type": "compare",
+      "ids": [
+        "meilong-mouth",
+        "aniangzhai"
+      ],
+      "sources": [
+        "meilong",
+        "aniang"
+      ],
+      "scope": "仅比较支沟、河道和对岸老滑坡地段。村庄是否发生迁移未证，限制指向。"
+    }
+  ],
+  "bridgeEvidence": [
+    {
+      "bridge": 446812981,
+      "waterway": 446803926,
+      "intersection": [
+        [
+          101.92624392,
+          30.90214798
+        ]
+      ],
+      "tags": {
+        "bridge": "yes",
+        "highway": "tertiary",
+        "layer": "1"
+      },
+      "nodes": [
+        4440385926,
+        4440385930
+      ]
+    },
+    {
+      "bridge": 1268981185,
+      "waterway": 226870116,
+      "intersection": [
+        [
+          101.92200737,
+          30.85706551
+        ]
+      ],
+      "tags": {
+        "bridge": "yes",
+        "highway": "tertiary",
+        "layer": "1"
+      },
+      "nodes": [
+        11178012820,
+        11178012821
+      ]
+    },
+    {
+      "bridge": 1220492095,
+      "waterway": 67152197,
+      "intersection": [
+        [
+          101.87830455,
+          30.90007609
+        ]
+      ],
+      "tags": {
+        "bridge": "yes",
+        "highway": "tertiary",
+        "layer": "1"
+      },
+      "nodes": [
+        11309406897,
+        12368414815,
+        11309406895
+      ]
+    },
+    {
+      "bridge": 1571000694,
+      "waterway": 224500383,
+      "intersection": [
+        [
+          102.40689186,
+          31.01850299
+        ]
+      ],
+      "tags": {
+        "access": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "猛固桥"
+      },
+      "nodes": [
+        14311738245,
+        14311738246
+      ]
+    },
+    {
+      "bridge": 1571000693,
+      "waterway": 158063064,
+      "intersection": [
+        [
+          102.40607492,
+          31.01895372
+        ]
+      ],
+      "tags": {
+        "access": "no",
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "name": "马鞍桥"
+      },
+      "nodes": [
+        14311738243,
+        14311738244
+      ]
+    }
+  ],
+  "references": {
+    "26326403": {
+      "url": "https://www.openstreetmap.org/way/26326403",
+      "version": 22,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "26326404": {
+      "url": "https://www.openstreetmap.org/way/26326404",
+      "version": 22,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "67152197": {
+      "url": "https://www.openstreetmap.org/way/67152197",
+      "version": 23,
+      "edited": "2026-04-30T17:52:29Z"
+    },
+    "67153138": {
+      "url": "https://www.openstreetmap.org/way/67153138",
+      "version": 14,
+      "edited": "2024-03-25T18:24:16Z"
+    },
+    "111974740": {
+      "url": "https://www.openstreetmap.org/way/111974740",
+      "version": 11,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "111976567": {
+      "url": "https://www.openstreetmap.org/way/111976567",
+      "version": 9,
+      "edited": "2024-04-20T18:37:19Z"
+    },
+    "155857590": {
+      "url": "https://www.openstreetmap.org/way/155857590",
+      "version": 17,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "155857602": {
+      "url": "https://www.openstreetmap.org/way/155857602",
+      "version": 2,
+      "edited": "2024-03-26T07:40:17Z"
+    },
+    "155857718": {
+      "url": "https://www.openstreetmap.org/way/155857718",
+      "version": 5,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "155857724": {
+      "url": "https://www.openstreetmap.org/way/155857724",
+      "version": 6,
+      "edited": "2024-03-25T18:24:16Z"
+    },
+    "155857771": {
+      "url": "https://www.openstreetmap.org/way/155857771",
+      "version": 4,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "158063064": {
+      "url": "https://www.openstreetmap.org/way/158063064",
+      "version": 7,
+      "edited": "2024-04-11T04:15:12Z"
+    },
+    "158063068": {
+      "url": "https://www.openstreetmap.org/way/158063068",
+      "version": 12,
+      "edited": "2026-11-01T14:00:41Z"
+    },
+    "158063069": {
+      "url": "https://www.openstreetmap.org/way/158063069",
+      "version": 9,
+      "edited": "2024-10-20T15:53:53Z"
+    },
+    "158063070": {
+      "url": "https://www.openstreetmap.org/way/158063070",
+      "version": 9,
+      "edited": "2026-11-01T14:00:41Z"
+    },
+    "158063071": {
+      "url": "https://www.openstreetmap.org/way/158063071",
+      "version": 8,
+      "edited": "2024-04-07T18:20:50Z"
+    },
+    "215337268": {
+      "url": "https://www.openstreetmap.org/way/215337268",
+      "version": 19,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "215337269": {
+      "url": "https://www.openstreetmap.org/way/215337269",
+      "version": 15,
+      "edited": "2025-01-19T07:29:20Z"
+    },
+    "224500383": {
+      "url": "https://www.openstreetmap.org/way/224500383",
+      "version": 6,
+      "edited": "2024-04-11T04:15:12Z"
+    },
+    "224500387": {
+      "url": "https://www.openstreetmap.org/way/224500387",
+      "version": 10,
+      "edited": "2024-11-23T19:43:52Z"
+    },
+    "226870116": {
+      "url": "https://www.openstreetmap.org/way/226870116",
+      "version": 9,
+      "edited": "2024-04-04T08:18:47Z"
+    },
+    "231451153": {
+      "url": "https://www.openstreetmap.org/way/231451153",
+      "version": 4,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "375695285": {
+      "url": "https://www.openstreetmap.org/way/375695285",
+      "version": 3,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "375695287": {
+      "url": "https://www.openstreetmap.org/way/375695287",
+      "version": 2,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "375695290": {
+      "url": "https://www.openstreetmap.org/way/375695290",
+      "version": 2,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "375707288": {
+      "url": "https://www.openstreetmap.org/way/375707288",
+      "version": 9,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "399163345": {
+      "url": "https://www.openstreetmap.org/way/399163345",
+      "version": 3,
+      "edited": "2024-04-04T08:18:47Z"
+    },
+    "399163813": {
+      "url": "https://www.openstreetmap.org/way/399163813",
+      "version": 6,
+      "edited": "2025-06-24T08:42:30Z"
+    },
+    "399243993": {
+      "url": "https://www.openstreetmap.org/way/399243993",
+      "version": 7,
+      "edited": "2025-09-23T19:28:07Z"
+    },
+    "399362241": {
+      "url": "https://www.openstreetmap.org/way/399362241",
+      "version": 2,
+      "edited": "2017-06-17T05:33:50Z"
+    },
+    "399369893": {
+      "url": "https://www.openstreetmap.org/way/399369893",
+      "version": 3,
+      "edited": "2020-01-03T15:42:33Z"
+    },
+    "417672610": {
+      "url": "https://www.openstreetmap.org/way/417672610",
+      "version": 15,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "417672665": {
+      "url": "https://www.openstreetmap.org/way/417672665",
+      "version": 2,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "417672677": {
+      "url": "https://www.openstreetmap.org/way/417672677",
+      "version": 2,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "417672679": {
+      "url": "https://www.openstreetmap.org/way/417672679",
+      "version": 2,
+      "edited": "2019-06-14T15:13:22Z"
+    },
+    "417672704": {
+      "url": "https://www.openstreetmap.org/way/417672704",
+      "version": 3,
+      "edited": "2024-11-23T19:43:52Z"
+    },
+    "417672730": {
+      "url": "https://www.openstreetmap.org/way/417672730",
+      "version": 3,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "435757034": {
+      "url": "https://www.openstreetmap.org/way/435757034",
+      "version": 7,
+      "edited": "2024-04-11T04:15:12Z"
+    },
+    "446803896": {
+      "url": "https://www.openstreetmap.org/way/446803896",
+      "version": 8,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "446803897": {
+      "url": "https://www.openstreetmap.org/way/446803897",
+      "version": 8,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "446803898": {
+      "url": "https://www.openstreetmap.org/way/446803898",
+      "version": 3,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803899": {
+      "url": "https://www.openstreetmap.org/way/446803899",
+      "version": 3,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803900": {
+      "url": "https://www.openstreetmap.org/way/446803900",
+      "version": 3,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803901": {
+      "url": "https://www.openstreetmap.org/way/446803901",
+      "version": 3,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803902": {
+      "url": "https://www.openstreetmap.org/way/446803902",
+      "version": 2,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803903": {
+      "url": "https://www.openstreetmap.org/way/446803903",
+      "version": 8,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "446803905": {
+      "url": "https://www.openstreetmap.org/way/446803905",
+      "version": 7,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803907": {
+      "url": "https://www.openstreetmap.org/way/446803907",
+      "version": 5,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446803909": {
+      "url": "https://www.openstreetmap.org/way/446803909",
+      "version": 3,
+      "edited": "2023-11-12T14:00:57Z"
+    },
+    "446803919": {
+      "url": "https://www.openstreetmap.org/way/446803919",
+      "version": 2,
+      "edited": "2023-11-12T14:00:57Z"
+    },
+    "446803926": {
+      "url": "https://www.openstreetmap.org/way/446803926",
+      "version": 9,
+      "edited": "2025-09-23T19:28:07Z"
+    },
+    "446812977": {
+      "url": "https://www.openstreetmap.org/way/446812977",
+      "version": 3,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "446812980": {
+      "url": "https://www.openstreetmap.org/way/446812980",
+      "version": 3,
+      "edited": "2024-04-20T18:37:19Z"
+    },
+    "446812981": {
+      "url": "https://www.openstreetmap.org/way/446812981",
+      "version": 3,
+      "edited": "2024-04-20T18:37:19Z"
+    },
+    "446856283": {
+      "url": "https://www.openstreetmap.org/way/446856283",
+      "version": 2,
+      "edited": "2024-03-25T18:24:16Z"
+    },
+    "501109082": {
+      "url": "https://www.openstreetmap.org/way/501109082",
+      "version": 3,
+      "edited": "2025-10-13T14:33:25Z"
+    },
+    "501109083": {
+      "url": "https://www.openstreetmap.org/way/501109083",
+      "version": 5,
+      "edited": "2025-10-13T14:33:25Z"
+    },
+    "543658988": {
+      "url": "https://www.openstreetmap.org/way/543658988",
+      "version": 5,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "554797103": {
+      "url": "https://www.openstreetmap.org/way/554797103",
+      "version": 2,
+      "edited": "2024-04-07T18:20:50Z"
+    },
+    "560489658": {
+      "url": "https://www.openstreetmap.org/way/560489658",
+      "version": 13,
+      "edited": "2025-10-12T10:16:02Z"
+    },
+    "632528426": {
+      "url": "https://www.openstreetmap.org/way/632528426",
+      "version": 2,
+      "edited": "2024-04-20T18:37:19Z"
+    },
+    "632528427": {
+      "url": "https://www.openstreetmap.org/way/632528427",
+      "version": 2,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "640611995": {
+      "url": "https://www.openstreetmap.org/way/640611995",
+      "version": 2,
+      "edited": "2021-11-09T17:33:07Z"
+    },
+    "697169615": {
+      "url": "https://www.openstreetmap.org/way/697169615",
+      "version": 1,
+      "edited": "2019-06-14T15:13:22Z"
+    },
+    "697624199": {
+      "url": "https://www.openstreetmap.org/way/697624199",
+      "version": 9,
+      "edited": "2026-07-24T03:35:19Z"
+    },
+    "727531247": {
+      "url": "https://www.openstreetmap.org/way/727531247",
+      "version": 4,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1000867402": {
+      "url": "https://www.openstreetmap.org/way/1000867402",
+      "version": 1,
+      "edited": "2021-11-09T17:33:07Z"
+    },
+    "1204548369": {
+      "url": "https://www.openstreetmap.org/way/1204548369",
+      "version": 5,
+      "edited": "2024-04-03T06:46:47Z"
+    },
+    "1213635021": {
+      "url": "https://www.openstreetmap.org/way/1213635021",
+      "version": 3,
+      "edited": "2024-10-19T16:42:27Z"
+    },
+    "1213635022": {
+      "url": "https://www.openstreetmap.org/way/1213635022",
+      "version": 4,
+      "edited": "2025-11-18T00:36:46Z"
+    },
+    "1213748304": {
+      "url": "https://www.openstreetmap.org/way/1213748304",
+      "version": 3,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "1213749479": {
+      "url": "https://www.openstreetmap.org/way/1213749479",
+      "version": 1,
+      "edited": "2023-10-07T03:38:32Z"
+    },
+    "1229005346": {
+      "url": "https://www.openstreetmap.org/way/1229005346",
+      "version": 1,
+      "edited": "2023-12-06T08:01:59Z"
+    },
+    "1241855316": {
+      "url": "https://www.openstreetmap.org/way/1241855316",
+      "version": 1,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "1241855317": {
+      "url": "https://www.openstreetmap.org/way/1241855317",
+      "version": 1,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "1241855318": {
+      "url": "https://www.openstreetmap.org/way/1241855318",
+      "version": 1,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "1241855325": {
+      "url": "https://www.openstreetmap.org/way/1241855325",
+      "version": 1,
+      "edited": "2024-01-22T06:10:15Z"
+    },
+    "1241873689": {
+      "url": "https://www.openstreetmap.org/way/1241873689",
+      "version": 1,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "1241873690": {
+      "url": "https://www.openstreetmap.org/way/1241873690",
+      "version": 1,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "1241873691": {
+      "url": "https://www.openstreetmap.org/way/1241873691",
+      "version": 1,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "1241873692": {
+      "url": "https://www.openstreetmap.org/way/1241873692",
+      "version": 1,
+      "edited": "2024-01-22T08:21:10Z"
+    },
+    "1266401547": {
+      "url": "https://www.openstreetmap.org/way/1266401547",
+      "version": 1,
+      "edited": "2024-03-26T07:40:16Z"
+    },
+    "1268981185": {
+      "url": "https://www.openstreetmap.org/way/1268981185",
+      "version": 1,
+      "edited": "2024-04-04T08:18:45Z"
+    },
+    "1268981186": {
+      "url": "https://www.openstreetmap.org/way/1268981186",
+      "version": 1,
+      "edited": "2024-04-04T08:18:45Z"
+    },
+    "1270683153": {
+      "url": "https://www.openstreetmap.org/way/1270683153",
+      "version": 1,
+      "edited": "2024-04-07T18:20:48Z"
+    },
+    "1270683171": {
+      "url": "https://www.openstreetmap.org/way/1270683171",
+      "version": 2,
+      "edited": "2026-07-22T05:36:40Z"
+    },
+    "1270683178": {
+      "url": "https://www.openstreetmap.org/way/1270683178",
+      "version": 1,
+      "edited": "2024-04-07T18:20:48Z"
+    },
+    "1270683179": {
+      "url": "https://www.openstreetmap.org/way/1270683179",
+      "version": 1,
+      "edited": "2024-04-07T18:20:48Z"
+    },
+    "1274481123": {
+      "url": "https://www.openstreetmap.org/way/1274481123",
+      "version": 1,
+      "edited": "2024-04-20T18:37:19Z"
+    },
+    "1337237732": {
+      "url": "https://www.openstreetmap.org/way/1337237732",
+      "version": 1,
+      "edited": "2024-11-23T19:43:52Z"
+    },
+    "1337237733": {
+      "url": "https://www.openstreetmap.org/way/1337237733",
+      "version": 1,
+      "edited": "2024-11-23T19:43:52Z"
+    },
+    "1352306687": {
+      "url": "https://www.openstreetmap.org/way/1352306687",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352306692": {
+      "url": "https://www.openstreetmap.org/way/1352306692",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352306698": {
+      "url": "https://www.openstreetmap.org/way/1352306698",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352306699": {
+      "url": "https://www.openstreetmap.org/way/1352306699",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352306709": {
+      "url": "https://www.openstreetmap.org/way/1352306709",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352306712": {
+      "url": "https://www.openstreetmap.org/way/1352306712",
+      "version": 1,
+      "edited": "2025-01-18T11:58:16Z"
+    },
+    "1352480301": {
+      "url": "https://www.openstreetmap.org/way/1352480301",
+      "version": 1,
+      "edited": "2025-01-19T07:29:20Z"
+    },
+    "1352480302": {
+      "url": "https://www.openstreetmap.org/way/1352480302",
+      "version": 1,
+      "edited": "2025-01-19T07:29:20Z"
+    },
+    "1352480306": {
+      "url": "https://www.openstreetmap.org/way/1352480306",
+      "version": 1,
+      "edited": "2025-01-19T07:29:20Z"
+    },
+    "1352480308": {
+      "url": "https://www.openstreetmap.org/way/1352480308",
+      "version": 1,
+      "edited": "2025-01-19T07:29:20Z"
+    },
+    "1409382560": {
+      "url": "https://www.openstreetmap.org/way/1409382560",
+      "version": 2,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "1409382561": {
+      "url": "https://www.openstreetmap.org/way/1409382561",
+      "version": 2,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "1418949457": {
+      "url": "https://www.openstreetmap.org/way/1418949457",
+      "version": 1,
+      "edited": "2025-07-31T15:05:44Z"
+    },
+    "1418949458": {
+      "url": "https://www.openstreetmap.org/way/1418949458",
+      "version": 3,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "1441600142": {
+      "url": "https://www.openstreetmap.org/way/1441600142",
+      "version": 1,
+      "edited": "2025-10-12T10:16:02Z"
+    },
+    "1441600143": {
+      "url": "https://www.openstreetmap.org/way/1441600143",
+      "version": 2,
+      "edited": "2026-11-01T14:00:41Z"
+    },
+    "1441600144": {
+      "url": "https://www.openstreetmap.org/way/1441600144",
+      "version": 1,
+      "edited": "2025-10-12T10:16:02Z"
+    },
+    "1441907894": {
+      "url": "https://www.openstreetmap.org/way/1441907894",
+      "version": 1,
+      "edited": "2025-10-13T14:33:25Z"
+    },
+    "1546389365": {
+      "url": "https://www.openstreetmap.org/way/1546389365",
+      "version": 1,
+      "edited": "2026-07-31T19:41:07Z"
+    },
+    "1581260903": {
+      "url": "https://www.openstreetmap.org/way/1581260903",
+      "version": 1,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "1581260904": {
+      "url": "https://www.openstreetmap.org/way/1581260904",
+      "version": 1,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "1581260905": {
+      "url": "https://www.openstreetmap.org/way/1581260905",
+      "version": 1,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "1581260906": {
+      "url": "https://www.openstreetmap.org/way/1581260906",
+      "version": 1,
+      "edited": "2026-11-18T13:50:55Z"
+    },
+    "1581260908": {
+      "url": "https://www.openstreetmap.org/way/1581260908",
+      "version": 1,
+      "edited": "2026-11-18T13:50:55Z"
+    }
+  },
+  "terrainCheck": {
+    "suopo-view>moluo": {
+      "site": "suopo-view",
+      "target": "moluo",
+      "start": [
+        101.9287974,
+        30.8495138
+      ],
+      "end": [
+        101.9333947,
+        30.8487193
+      ],
+      "geodesic_m": 448.49,
+      "true_bearing": 101.325,
+      "ui_sphere_m": 447.68,
+      "startGrid_m": 1905.7,
+      "endGrid_m": 1907.5,
+      "grids": [
+        "core-moluo"
+      ],
+      "minGap_m": 6.5,
+      "gapAt_m": 418.6
+    },
+    "zhonglu-view>zhonglu": {
+      "site": "zhonglu-view",
+      "target": "zhonglu",
+      "start": [
+        101.9251695,
+        30.8878635
+      ],
+      "end": [
+        101.940967,
+        30.894714
+      ],
+      "geodesic_m": 1690.64,
+      "true_bearing": 63.301,
+      "ui_sphere_m": 1688.95,
+      "startGrid_m": 2414.6,
+      "endGrid_m": 2360.4,
+      "grids": [
+        "core-zhonglu"
+      ],
+      "minGap_m": -22.0,
+      "gapAt_m": 1243.1
+    },
+    "zhonglu-view>jikayi": {
+      "site": "zhonglu-view",
+      "target": "jikayi",
+      "start": [
+        101.9251695,
+        30.8878635
+      ],
+      "end": [
+        101.9278849,
+        30.8901051
+      ],
+      "geodesic_m": 359.4,
+      "true_bearing": 46.252,
+      "ui_sphere_m": 359.54,
+      "startGrid_m": 2414.6,
+      "endGrid_m": 2329.3,
+      "grids": [
+        "core-jikayi"
+      ],
+      "minGap_m": 1.9,
+      "gapAt_m": 309.5
+    }
+  },
+  "terrainMethod": "WGS84 方位和椭球直距。沿线每约 10 米按三角网插值，取 30 米地表网格，两端离地 1.6 米，含地球曲率，头尾各 25 米外算最小净空。正值不保证实际能见，近峰顶的树冠、地表误差和峰位误差均有影响。地图按球面显示约数。",
+  "omitted": [
+    {
+      "url": "https://files.gzz.gov.cn/upload/fujian/file/2025/6/fujian_2025060616530075.pdf",
+      "reason": "莫洛村规划网页题下2026-06-03、附件目录2025，PDF元数据创建及改动均2015-04-25，正文第4页近期2015—2020；不采其中机位和村庄描述。"
+    },
+    {
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+      "reason": "人民日报海外版2018-10-31，虽有梭坡对岸观景记录已过期。"
+    },
+    {
+      "url": "https://club.m.autohome.com.cn/bbs/thread/0b74e7e96dd95b0b/89379263-1.html",
+      "reason": "中路2号观景台旧游记 tdate 2020-08-21，另用2025年实记。"
+    },
+    {
+      "url": "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+      "reason": "小金县政府猛固桥页面目录201909，原始修订时间未核清，不据此说明两桥现状。"
+    },
+    {
+      "url": "https://www.danba.gov.cn/danba/c104634/202207/4c5ed0d50ff844169a288c9a7bf92ee8.shtml",
+      "reason": "丹巴县水资源综合规划早于窗口，不沿用原有区划表。"
+    }
+  ],
+  "pictures": {
+    "wori-tower": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "川西北——甘南自驾之: 甲居藏寨+沃日土司官寨",
+        "url": "https://www.meipian.cn/5o5sydin",
+        "figure": "正文第 32 张静图，第二站第 2 图，文保碑照片后",
+        "takenOn": "2026-06-26",
+        "dateEvidence": "作者记 2026 年 6 月 26 日自丹巴出发，上午 9 时 40 分到甲居三号台，12 时半到沃日土司官寨。",
+        "author": "学祯（美篇）",
+        "license": "无分发许可，仅新标签页文字外链原文并标图序，不嵌入、不热链。",
+        "reason": "广场上拍，左边经楼右侧石碉，两座同框。第 33 张为正面经楼。"
+      }
+    ],
+    "wori": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "川西北——甘南自驾之: 甲居藏寨+沃日土司官寨",
+        "url": "https://www.meipian.cn/5o5sydin",
+        "figure": "正文第 36 张静图，第二站倒数第 2 图",
+        "takenOn": "2026-06-26",
+        "dateEvidence": "作者记 2026 年 6 月 26 日自丹巴出发，上午 9 时 40 分到甲居三号台，12 时半到沃日土司官寨。",
+        "author": "学祯（美篇）",
+        "license": "无分发许可，仅新标签页文字外链原文并标图序，不嵌入、不热链。",
+        "reason": "官寨旁河边望向河谷，两岸见护坡、临水建筑。只作沃日镇官寨一段河岸，不代镇区全景或桥址。"
+      }
+    ],
+    "suopo-view": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "自驾川藏线317进318回之一",
+        "url": "https://www.meipian.cn/5px4tyhf",
+        "figure": "正文第 3 张静图，梭坡段第 1 张静图（排除视频）",
+        "takenOn": "2026-08-28",
+        "dateEvidence": "首站丹巴，正文 2026 年 8 月 28 日成都出发，途经小金、梭坡后住丹巴，按首日日程关联，未见单图 EXIF。",
+        "author": "lYP（美篇）",
+        "license": "无分发许可，仅新标签页文字外链原文并标图序，不嵌入、不热链。",
+        "reason": "人旁刻石写“梭坡古碉群”，可见铺地、砌石栏和背后村屋。第 4 图有打卡路牌。同组地貌符合西岸无名观景台方向。仅作实际梭坡古碉群观景处，不可报照片 GPS。"
+      },
+      {
+        "type": "external",
+        "role": "observation",
+        "source": "自驾川藏线317进318回之一",
+        "url": "https://www.meipian.cn/5px4tyhf",
+        "figure": "正文第 5 张静图上幅（梭坡段第 3 张静图，排除视频）",
+        "takenOn": "2026-08-28",
+        "dateEvidence": "首站丹巴，正文 2026 年 8 月 28 日成都出发，途经小金、梭坡后住丹巴，按首日日程关联，未见单图 EXIF。",
+        "author": "lYP（美篇）",
+        "license": "无分发许可，仅新标签页文字外链原文并标图序，不嵌入、不热链。",
+        "reason": "对岸护砌沟口贴大渡河，村屋与碉在坡上。山脊、坡屋和梭坡古碉群刻石照同向。图钉 n12512087989 至莫洛村点约 101°，至 w760542974 入 w226870116 约 137°，与照片村屋偏左、沟口偏右及 core-moluo 一致。无单图坐标，缺乏精确拍摄点实测。"
+      }
+    ],
+    "xiaojin": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "中国熊猫大道",
+        "url": "https://www.meipian.cn/54chseye",
+        "figure": "正文第 42 张静图（不计视频），上方标“暮色中小金县城一景”",
+        "takenOn": "2024-04-14",
+        "dateEvidence": "前段 2024.4.13 到映秀，4 月 14 日晨出发向小金。此图右下相机日期 2024/04/14 与行程相符。",
+        "author": "清风明月（美篇）",
+        "license": "无分发许可，仅新标签页文字外链原文并标图序，不嵌入、不热链。",
+        "reason": "坡前密集楼房，可见河谷两侧的山体，不指认某座桥。"
+      }
+    ],
+    "jikayi": [
+      {
+        "type": "commons",
+        "role": "place",
+        "takenOn": "2025-10-19",
+        "source": "Wikimedia Commons",
+        "figure": "单幅",
+        "author": "Marym1718",
+        "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ，注明作者、来源、许可和裁切等修改。",
+        "url": "https://commons.wikimedia.org/wiki/File:Jikayi,_Zhonglu,_Danba_county.jpg",
+        "title": "Jikayi, Zhonglu, Danba county.jpg",
+        "dateEvidence": "作者自摄，日期说明栏 19 October 2025，EXIF 数据生成时间 13:02。",
+        "reason": "可嵌。图题明确 Jikayi village, Zhonglu。田地、白色房屋、石碉和背后山坡。相机在标记东北约896米，近呷仁依、中路，不能据此判断单栋房屋归属。",
+        "camera": [
+          101.9337278,
+          30.8964139
+        ],
+        "file": "Jikayi, Zhonglu, Danba county.jpg"
+      },
+      {
+        "type": "external",
+        "role": "place",
+        "url": "https://www.news.cn/20251018/d05d7bc6c7e94b57b2bcd1422116a44f/c.html",
+        "source": "新华网《我国新增4个联合国旅游组织“最佳旅游乡村”》",
+        "takenOn": "2025-10-17",
+        "author": "阿罗（新华社发）",
+        "license": "未见可分发许可。仅可标明作者、图号，在新标签页用文本外链打开原帖。不可复制、热链或作封面。",
+        "dateEvidence": "2025-10-18报道。正文第2图和第6图各自图注明确完整拍摄日及四川省甘孜藏族自治州丹巴县墨尔多山镇基卡依村。",
+        "figure": "正文第6图（基卡依村第2图）",
+        "reason": "村舍、碉楼分布在画面右坡，左侧谷地向远处延伸。与中路其他村分开，只取村景，摄影点与镜头方位未给。"
+      },
+      {
+        "type": "external",
+        "role": "place",
+        "url": "https://www.news.cn/20251018/d05d7bc6c7e94b57b2bcd1422116a44f/c.html",
+        "source": "新华网《我国新增4个联合国旅游组织“最佳旅游乡村”》",
+        "takenOn": "2025-10-17",
+        "author": "阿罗（新华社发）",
+        "license": "未见可分发许可。仅可标明作者、图号，在新标签页用文本外链打开原帖。不可复制、热链或作封面。",
+        "dateEvidence": "2025-10-18报道。正文第2图和第6图各自图注明确完整拍摄日及四川省甘孜藏族自治州丹巴县墨尔多山镇基卡依村。",
+        "figure": "正文第2图（基卡依村第1图）",
+        "reason": "田间一排排草垛，白墙民居与石碉分布其间。村庄近景备选，不能据此确定具体碉楼或机位。"
+      }
+    ]
+  },
+  "photoCheck": "新匿名会话，原页逐张查作者、拍摄时段、角色和可见地物。先查 Commons 精确坐标 2900 米，部分复查 1400 米及同地类目，再查作者原帖。搜索命中并非采用，判断以候选原页为准。全部审查截图只供本次判断，外链原文不嵌图。图号从正文起，不计头像、头图和视频。两步路总图序计入正文行程地图及数据图。美篇使用正文静图序。",
+  "searches": {
+    "danba-mouth": {
+      "name": "大小金川汇流",
+      "target": [
+        101.904077,
+        30.8775585
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"大金川\" \"小金川\" 丹巴 汇合 拍摄 图片 汇流 after:2022-01-01 / 丹巴 大小金川 汇流 桥头 2024年 2025年 摄影 / site:meipian.cn \"小金川\" \"大金川\" 丹巴 汇合 2025年 2024年 汇流 桥 / site:meipian.cn \"半扇门\" \"丹巴\" 2025年 2024年 沿途 阿娘寨 / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "dbkou",
+        "dmm",
+        "rdb",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://www.peopo.org/news/834267",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://bbs.zol.com.cn/dcbbs/d34048_11821.html",
+        "https://www.peopo.org/news/834267",
+        "https://tabifoto.la.coocan.jp/DB/6/s-danba.htm",
+        "https://www.dili360.com/cng/article/p5350c3d669c7e88.htm",
+        "https://www.geog.com.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=19963#page=1",
+        "https://www.meipian.cn/560jem0q?first_share_to=group_singlemessage&first_share_uid=63942037&share_depth=1",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "commons": {
+        "cc-danba-mouth": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8775585%7C101.904077&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 2
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "阿Ben 2025-05-26 现场视频有 CC BY 3.0 TW 标记，播放前封面在桥上，未见汇流。不能当作单张汇流实拍。县城照片不挪来。"
+    },
+    "suopo": {
+      "name": "梭坡乡",
+      "target": [
+        101.9319136,
+        30.8509501
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"梭坡\" \"观景台\" \"莫洛\" 2024年 2025年 丹巴 游记 摄影 / \"梭坡\" \"观景台\" \"碉\" after:2022-01-01 site:you.ctrip.com / site:meipian.cn \"梭坡\" \"莫洛\" 丹巴 碉楼 2025年 2024年 / site:meipian.cn \"梭坡\" 丹巴 \"观景台\" 2026年 2025年 / \"川西看彩林\" \"梭坡\" \"碉楼\" 丹巴 王康健 / \"梭坡\" \"观景台\" 丹巴 \"2024\" 游记 site:2bulu.com OR site:peopo.org OR site:blog.sina.com.cn / \"莫洛村\" 丹巴 2024年 拍摄 梭坡乡 村照 \"摄\" / \"梭坡乡\" 摄 碉楼 拍摄 2024 2025 2026 site:news.cn OR site:scdaily.cn OR site:scphoto.cn / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "suopo",
+        "sm",
+        "sm2",
+        "ssm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://www.meipian.cn/50szb9z4",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://club.autohome.com.cn/bbs/threadowner/53203dabf421042f/115954061-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://www.prnasia.com/story/396262-1.shtml",
+        "https://www.sctyzx.gov.cn/ywdt/201608/54250995.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://www.meipian.cn/50szb9z4",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/5ewbqa2o",
+        "https://www.meipian.cn/4cn3svf9",
+        "https://www.junkediannao123.com/ywgl/289/",
+        "https://www.thepaper.cn/newsDetail_forward_10864030",
+        "https://paper.people.com.cn/rmrbhwb/page/2018-10/31/12/rmrbhwb2018103112.pdf#page=1",
+        "https://m.thepaper.cn/newsDetail_forward_10793276",
+        "https://epaper.scdaily.cn/shtml/scrb/20250618/1030417.html",
+        "https://k.sina.com.cn/article_1895096900_70f4e24402001acwy.html"
+      ],
+      "commons": {
+        "cc-suopo": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8509501%7C101.9319136&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 9
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链"
+      },
+      "note": "现有图按梭坡古碉群下方的坡村处理。非乡政府和街道照，不重复使用。"
+    },
+    "moluo": {
+      "name": "莫洛村",
+      "target": [
+        101.9333947,
+        30.8487193
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"梭坡\" \"观景台\" \"莫洛\" 2024年 2025年 丹巴 游记 摄影 / \"梭坡\" \"观景台\" \"碉\" after:2022-01-01 site:you.ctrip.com / site:meipian.cn \"梭坡\" \"莫洛\" 丹巴 碉楼 2025年 2024年 / site:meipian.cn \"梭坡\" 丹巴 \"观景台\" 2026年 2025年 / \"川西看彩林\" \"梭坡\" \"碉楼\" 丹巴 王康健 / \"梭坡\" \"观景台\" 丹巴 \"2024\" 游记 site:2bulu.com OR site:peopo.org OR site:blog.sina.com.cn / \"莫洛村\" 丹巴 2024年 拍摄 梭坡乡 村照 \"摄\" / \"梭坡乡\" 摄 碉楼 拍摄 2024 2025 2026 site:news.cn OR site:scdaily.cn OR site:scphoto.cn / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "suopo",
+        "sm",
+        "sm2",
+        "ssm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://www.prnasia.com/story/396262-1.shtml",
+        "https://www.sctyzx.gov.cn/ywdt/201608/54250995.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://www.meipian.cn/50szb9z4",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/5ewbqa2o",
+        "https://www.meipian.cn/4cn3svf9",
+        "https://www.junkediannao123.com/ywgl/289/",
+        "https://www.thepaper.cn/newsDetail_forward_10864030",
+        "https://paper.people.com.cn/rmrbhwb/page/2018-10/31/12/rmrbhwb2018103112.pdf#page=1",
+        "https://m.thepaper.cn/newsDetail_forward_10793276",
+        "https://epaper.scdaily.cn/shtml/scrb/20250618/1030417.html",
+        "https://k.sina.com.cn/article_1895096900_70f4e24402001acwy.html"
+      ],
+      "commons": {
+        "cc-moluo": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8487193%7C101.9333947&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 9
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "梭坡同组实拍未点名莫洛村。莫洛村有碉并不能说明照片中任一座碉就在村里。未获得独立精确地点照。"
+    },
+    "suopo-view": {
+      "name": "梭坡对岸观景点（候）",
+      "target": [
+        101.9287974,
+        30.8495138
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"梭坡\" \"观景台\" \"莫洛\" 2024年 2025年 丹巴 游记 摄影 / \"梭坡\" \"观景台\" \"碉\" after:2022-01-01 site:you.ctrip.com / site:meipian.cn \"梭坡\" \"莫洛\" 丹巴 碉楼 2025年 2024年 / site:meipian.cn \"梭坡\" 丹巴 \"观景台\" 2026年 2025年 / \"川西看彩林\" \"梭坡\" \"碉楼\" 丹巴 王康健 / \"梭坡\" \"观景台\" 丹巴 \"2024\" 游记 site:2bulu.com OR site:peopo.org OR site:blog.sina.com.cn / \"莫洛村\" 丹巴 2024年 拍摄 梭坡乡 村照 \"摄\" / \"梭坡乡\" 摄 碉楼 拍摄 2024 2025 2026 site:news.cn OR site:scdaily.cn OR site:scphoto.cn / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "suopo",
+        "sm",
+        "sm2",
+        "ssm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://club.autohome.com.cn/bbs/threadowner/53203dabf421042f/115954061-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://you.ctrip.com/travels/BameiTown2095008/4027226.html",
+        "https://www.prnasia.com/story/396262-1.shtml",
+        "https://www.sctyzx.gov.cn/ywdt/201608/54250995.html",
+        "https://you.ctrip.com/travels/Sichuan100009/4018986.html",
+        "https://paper.people.com.cn/rmrbhwb/html/2018-10/31/content_1889737.htm",
+        "https://www.meipian.cn/50szb9z4",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/5ewbqa2o",
+        "https://www.meipian.cn/4cn3svf9",
+        "https://www.junkediannao123.com/ywgl/289/",
+        "https://www.thepaper.cn/newsDetail_forward_10864030",
+        "https://paper.people.com.cn/rmrbhwb/page/2018-10/31/12/rmrbhwb2018103112.pdf#page=1",
+        "https://m.thepaper.cn/newsDetail_forward_10793276",
+        "https://epaper.scdaily.cn/shtml/scrb/20250618/1030417.html",
+        "https://k.sina.com.cn/article_1895096900_70f4e24402001acwy.html"
+      ],
+      "commons": {
+        "cc-suopo-view": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8495138%7C101.9287974&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 9
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链",
+        "observation": "仅原帖文字外链"
+      },
+      "note": "实看刻石、牌子、山脊和护砌沟口。选刻石和河谷拼图上幅。观景处可证，但 OSM 节点无名，地形匹配不等于精确实测点。另有 2026-08-25 露营行记为夜访，2022 年携程一篇实为 2021 年 7 月出行。"
+    },
+    "zhonglu-view": {
+      "name": "中路2号观景台",
+      "target": [
+        101.9251695,
+        30.8878635
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"中路\" \"2号观景台\" 丹巴 藏寨 拍摄 2025年 游记 / \"中路\" \"二号观景台\" 丹巴 2024年 游记 site:meipian.cn / site:meipian.cn \"中路藏寨\" \"观景台\" \"二号\" 2025年 2024年 / site:meipian.cn \"中路藏寨\" \"2号\" 2024年 2026年 / \"中路\" \"二号观景台\" 丹巴 2号 2025年 2026年 中路藏寨 2号观景台 打卡 位置 图文 游记 -site:trip.com / \"中路\" 丹巴 \"2号观景台\" 2023年 2024年 拍摄 游记 site:2bulu.com OR site:blog.sina.com.cn OR site:you.ctrip.com / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:2bulu.com \"梭坡\" \"丹巴\" \"中路\" 2024 2025年 甲居 观景台 / site:2bulu.com \"甲居一村\" 丹巴 2023 2024 2025年 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "zhong",
+        "zm",
+        "zm2",
+        "rdb",
+        "rdb2",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://club.autohome.com.cn/bbs/threadowner/0b74e7e96dd95b0b/89379263-1.html",
+        "https://a.xcar.com.cn/bbs/thread-101699934-0.html",
+        "https://www.xcar.com.cn/bbs/viewthread.php?tid=101699934",
+        "https://a.xcar.com.cn/bbs/thread-101699934-0.html",
+        "https://sg.trip.com/moments/detail/danba-704-131295313/"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://www.sohu.com/a/420003819_99942319",
+        "https://club.m.autohome.com.cn/bbs/thread/0b74e7e96dd95b0b/89379263-1.html",
+        "https://www.qiantaohotel.com/homeweb/NewHomeWeb/M4689486.html",
+        "https://sg.trip.com/moments/detail/danba-704-131295313/",
+        "https://bbs.youxiake.com/y/1035124.html",
+        "https://hotels.ctrip.com/hotels/69424343.html",
+        "https://a.xcar.com.cn/bbs/thread-101699934-0.html",
+        "https://www.prnasia.com/story/396262-1.shtml",
+        "https://zdyla.com/post/past-of-danba-middle-road-tibetan-village.html",
+        "https://sichuan.scol.com.cn/ggxw/202303/58829708.html",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75726685",
+        "https://www.2bulu.com/event/d-61995.htm",
+        "https://www.2bulu.com/event/d-278940.htm",
+        "https://www.2bulu.com/event/d-37857.htm"
+      ],
+      "commons": {
+        "cc-zhonglu-view": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8878635%7C101.9251695&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-zhonglu-view": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.8878635%7C101.9251695&gsradius=1400&gslimit=240",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "留缺"
+      },
+      "note": "已有中路藏寨通景照无法定位二号台。爱卡难注册帖确有第二天二号观景台注，页头 3 月 26 日，未给拍摄年。另一汽车之家游记为 2020 年行程，Trip 拦截。无合格台址和外望照。"
+    },
+    "jiaju-one": {
+      "name": "甲居一村",
+      "target": [
+        101.8666398,
+        30.9220244
+      ],
+      "query": "site:commons.wikimedia.org Danba Suopo Zhonglu Jiaju village 丹巴县 梭坡乡 中路 甲居 2号观景台 莫洛 丹巴 2022 2023 / \"甲居一村\" 丹巴 藏寨 游记 摄影 2024年 2025年 观景台 / \"甲居藏寨\" \"一号观景台\" 2025年 丹巴 site:you.ctrip.com / site:meipian.cn \"甲居一村\" \"年\" 甲居观景台 游记 2025 2024 / site:meipian.cn \"甲居\" \"一号观景台\" \"丹巴\" 2026年 2025年 / \"甲居一村\" \"摄\" 甲居一村 2024 2025年 2026年 拍摄 章谷镇 甲居镇 / \"甲居一村\" 实拍 村里 路边 after:2022-01-01 摄 / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:2bulu.com \"梭坡\" \"丹巴\" \"中路\" 2024 2025年 甲居 观景台 / site:2bulu.com \"甲居一村\" 丹巴 2023 2024 2025年 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cdb",
+        "jiaju",
+        "jm",
+        "jiang",
+        "rdb",
+        "rdb2",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://www.meipian.cn/54nmzr90",
+        "https://www.meipian.cn/4zv3g86h",
+        "https://www.meipian.cn/54chseye",
+        "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+        "https://www.sohu.com/a/588309455_121117075",
+        "https://www.meipian.cn/5o5sydin",
+        "https://bbs.8264.com/errortips.htm?returnurl=%2Fthread-5702857-1-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85%E6%98%A5%E8%89%B2_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://commons.wikimedia.org/wiki/Category%3AStone_buildings_in_Sichuan",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85-%E5%AF%A8%E9%97%A8_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%9B%9B%E5%B7%9D_%E4%B8%B9%E5%B7%B4-%E7%94%B2%E5%B1%85_%E8%81%82%E5%91%B7%E5%B0%8F%E5%AD%A6_-_panoramio.jpg",
+        "https://www.sina.cn/news/detail/5087865568496721.html",
+        "https://hotels.ctrip.com/hotels/17297502.html",
+        "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml",
+        "https://www.wingontravel.com/hotel/detail-danba-45880836/ruguoai-hostel/",
+        "https://mm.ctrip.com/html5/hotel/hoteldetail/45836085.html",
+        "https://www.meipian.cn/54nmzr90",
+        "https://www.meipian.cn/4zv3g86h",
+        "https://www.meipian.cn/54chseye",
+        "https://www.sohu.com/a/588309455_121117075",
+        "https://club.autohome.com.cn/bbs/threadowner/213cd790fa8ed34d/35594422-1.html",
+        "https://m.thepaper.cn/newsDetail_forward_8548696",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75726685",
+        "https://www.2bulu.com/event/d-61995.htm",
+        "https://www.2bulu.com/event/d-278940.htm",
+        "https://www.2bulu.com/event/d-37857.htm"
+      ],
+      "commons": {
+        "cc-jiaju-one": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.9220244%7C101.8666398&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 26
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "一村未核。可见一村的报道缺拍摄日，另有网友直接声明借用网络图片。甲居原景区旧图保留，conditional.json 单列一号、三号观景台外链，不能代一村。地图两枚 3 号，其中 12512085323 同时标英文 No.1，编号冲突。"
+    },
+    "aniangzhai": {
+      "name": "阿娘寨",
+      "target": [
+        102.0313111,
+        30.9837841
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / \"半扇门\" \"阿娘寨\" 丹巴 拍摄 2024年 滑坡 2025年 site:news.cn / \"半扇门\" \"阿娘寨\" 丹巴 川西 after:2022-01-01 游记 / \"半扇门镇\" \"摄\" 拍摄 甘孜 丹巴 2025 镇上 / \"阿娘寨\" \"村\" 摄 2025年 2024年 拍摄 丹巴 / site:meipian.cn \"小金川\" \"大金川\" 丹巴 汇合 2025年 2024年 汇流 桥 / site:meipian.cn \"半扇门\" \"丹巴\" 2025年 2024年 沿途 阿娘寨 / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "ban",
+        "ban2",
+        "dmm",
+        "rdb",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://sdxw.iqilu.com/share/YS0yMS0xNDA4MTQ3Nw%3D%3D.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://www.fanshouji.com/si-chuan-sheng-gan-zi-zhou-dan-ba-xian-li-shi-yan-ge-ji",
+        "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620",
+        "https://www.sohu.com/a/731523320_121502789",
+        "https://zh.wikipedia.org/wiki/%E5%8D%8A%E6%89%87%E9%97%A8%E9%95%87",
+        "https://www.fanshouji.com/si-chuan-sheng-gan-zi-zhou-dan-ba-xian-li-shi-yan-ge-ji/",
+        "https://www.sohu.com/picture/969268015",
+        "https://www.xzqh.org/show/china/2023/51/513323.html",
+        "https://www.xzqh.org/html/show/sc/18134.html",
+        "https://sdxw.iqilu.com/share/YS0yMS0xNDA4MTQ3Nw%3D%3D.html",
+        "https://www.meipian.cn/560jem0q?first_share_to=group_singlemessage&first_share_uid=63942037&share_depth=1",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "commons": {
+        "cc-aniangzhai": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.9837841%7C102.0313111&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 1
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "2020 灾害历史照超窗。2026 途经半扇门游记有公路和沟口，混入灾情资料照片，不确认阿娘寨村。帮扶稿系转载，未以发稿日期为拍摄日。"
+    },
+    "banshanmen": {
+      "name": "半扇门镇",
+      "target": [
+        102.052277,
+        30.997001
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / \"半扇门\" \"阿娘寨\" 丹巴 拍摄 2024年 滑坡 2025年 site:news.cn / \"半扇门\" \"阿娘寨\" 丹巴 川西 after:2022-01-01 游记 / \"半扇门镇\" \"摄\" 拍摄 甘孜 丹巴 2025 镇上 / \"阿娘寨\" \"村\" 摄 2025年 2024年 拍摄 丹巴 / site:meipian.cn \"小金川\" \"大金川\" 丹巴 汇合 2025年 2024年 汇流 桥 / site:meipian.cn \"半扇门\" \"丹巴\" 2025年 2024年 沿途 阿娘寨 / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "ban",
+        "ban2",
+        "dmm",
+        "rdb",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3ADanba_County",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://www.fanshouji.com/si-chuan-sheng-gan-zi-zhou-dan-ba-xian-li-shi-yan-ge-ji",
+        "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620",
+        "https://www.sohu.com/a/731523320_121502789",
+        "https://zh.wikipedia.org/wiki/%E5%8D%8A%E6%89%87%E9%97%A8%E9%95%87",
+        "https://www.fanshouji.com/si-chuan-sheng-gan-zi-zhou-dan-ba-xian-li-shi-yan-ge-ji/",
+        "https://www.sohu.com/picture/969268015",
+        "https://www.xzqh.org/show/china/2023/51/513323.html",
+        "https://www.xzqh.org/html/show/sc/18134.html",
+        "https://sdxw.iqilu.com/share/YS0yMS0xNDA4MTQ3Nw%3D%3D.html",
+        "https://www.meipian.cn/560jem0q?first_share_to=group_singlemessage&first_share_uid=63942037&share_depth=1",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "commons": {
+        "cc-banshanmen": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.997001%7C102.052277&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-banshanmen": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.997001%7C102.052277&gsradius=1400&gslimit=240",
+          "result": "cirrussearch-too-busy-error"
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "Commons 两次坐标请求忙，补丹巴类目及中文检索。汽车之家 2026-05-23 明记半扇门处，为梅龙沟口。骑行游记先叙半扇门、隧道，接着已至墨尔多，不定位为镇街。"
+    },
+    "xiaojin": {
+      "name": "小金县城",
+      "target": [
+        102.3609841,
+        30.998467
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / 小金县城 大卫会师 美兴镇 拍摄 2025年 小金县航拍 摄 site:news.cn / \"抚边河\" \"沃日河\" 汇流 小金县 猛固桥 照片 2024 2025 / \"小金县城\" 拍摄 \"小金县\" 摄 图片 2025年 城区 日 摄 / \"猛固桥\" 2025年 小金县 摄 2024年 河流 / site:meipian.cn \"小金县城\" \"2025年\" 小金 2024年 会师广场 / site:meipian.cn \"猛固桥\" 河 2025 小金 2024 2026年 / site:meipian.cn \"甲居一村\" \"年\" 甲居观景台 游记 2025 2024 / site:meipian.cn \"甲居\" \"一号观景台\" \"丹巴\" 2026年 2025年 / site:8264.com \"中路\" \"观景台\" 丹巴 二号 梭坡 \"甲居\" 2024年 2025年 / site:8264.com \"半扇门\" \"小金\" 2024 2025 丹巴 騎行 阿娘寨 村 G350 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "xj",
+        "xjr",
+        "xm",
+        "jm",
+        "rdb",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://www.meipian.cn/54chseye",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://img.dpm.org.cn/Uploads/File/2018/06/05/u5b16559428723.pdf#page=6",
+        "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/867b0fb80f6747d38cebbac1b27b2d86.shtml",
+        "https://www.sgnsgeopark.cn/conservation/databases/571-2022-01-01-12-00-118",
+        "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=204709912&knowledgeId=163984137&rtag=",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202504/6d9af604bf82460b9345d2bbb55273f1.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202408/9c77eb80e0c54a068f9ff3ba19181c9d.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202510/94865d42d78d42d0a25451e3a725824a.shtml",
+        "https://abazhou.gov.cn/abazhou/c109551/202106/80bb09d297ac4e46bc741d34cf4091dd.shtml",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/54nmzr90",
+        "https://www.meipian.cn/4zv3g86h",
+        "https://www.meipian.cn/54chseye",
+        "https://bbs.8264.com/thread-5519179-1-1.html",
+        "https://bbs.8264.com/thread-5702857-1-1.html",
+        "https://www.8264.com/youji/177256.html",
+        "https://bbs.8264.com/thread-5250346-1-1.html",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "commons": {
+        "cc-xiaojin": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.998467%7C102.3609841&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 9
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链"
+      },
+      "note": "采用有图内日期的暮色照片，视频、图标均不计入图序。"
+    },
+    "menggu-mouth": {
+      "name": "抚边河与沃日河汇流",
+      "target": [
+        102.4057044,
+        31.0180643
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / 小金县城 大卫会师 美兴镇 拍摄 2025年 小金县航拍 摄 site:news.cn / \"抚边河\" \"沃日河\" 汇流 小金县 猛固桥 照片 2024 2025 / \"小金县城\" 拍摄 \"小金县\" 摄 图片 2025年 城区 日 摄 / \"猛固桥\" 2025年 小金县 摄 2024年 河流 / site:meipian.cn \"小金县城\" \"2025年\" 小金 2024年 会师广场 / site:meipian.cn \"猛固桥\" 河 2025 小金 2024 2026年 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "xj",
+        "xjr",
+        "xm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://www.meipian.cn/5px4tyhf",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/54chseye"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://img.dpm.org.cn/Uploads/File/2018/06/05/u5b16559428723.pdf#page=6",
+        "https://xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202508/867b0fb80f6747d38cebbac1b27b2d86.shtml",
+        "https://www.sgnsgeopark.cn/conservation/databases/571-2022-01-01-12-00-118",
+        "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_fromV2_=&_from_=&courseId=204709912&knowledgeId=163984137&rtag=",
+        "https://www.xiaojin.gov.cn/xjxrmzf/c101898/201909/49e39d19035e4faa921cc9cd36a0b177.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202504/6d9af604bf82460b9345d2bbb55273f1.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101616/202408/9c77eb80e0c54a068f9ff3ba19181c9d.shtml",
+        "https://xiaojin.gov.cn/xjxrmzf/c101618/202510/94865d42d78d42d0a25451e3a725824a.shtml",
+        "https://abazhou.gov.cn/abazhou/c109551/202106/80bb09d297ac4e46bc741d34cf4091dd.shtml",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "commons": {
+        "cc-menggu-mouth": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.0180643%7C102.4057044&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 4
+        }
+      },
+      "use": {
+        "place": "留缺"
+      },
+      "note": "猛固桥、马鞍桥遗址牌与公路不表现抚边河和沃日河的汇流。"
+    },
+    "wori": {
+      "name": "沃日镇",
+      "target": [
+        102.5021102,
+        31.0254157
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / \"沃日\" 土司官寨 经楼 小金 游记 2024年 2025年 摄影 / \"沃日镇\" 小金 摄 拍摄 \"沃日\" 2025年 2026年 官寨 / 沃日土司官寨 2023年 拍摄 碉楼 2024年 2025年 site:meipian.cn / \"沃日土司\" \"拍摄时间\" 官寨 沃日乡 四川 2023年 after:2022-01-01 / site:meipian.cn \"小金县城\" \"2025年\" 小金 2024年 会师广场 / site:meipian.cn \"猛固桥\" 河 2025 小金 2024 2026年 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "wo",
+        "wo2r",
+        "xm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File:Worixiang.jpg",
+        "https://bbs.zol.com.cn/dcbbs/d33992_18724.html",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://m.thepaper.cn/newsDetail_forward_23850997",
+        "https://www.meipian.cn/5o5sydin",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://bbs.zol.com.cn/dcbbs/d33992_18724.html",
+        "https://abazhou.gov.cn/abazhou/c102078/201612/6d12ce9e3aa947399c85e444bd43188f.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://www.zhiyouaba.cn/aba/article/8?from=card3",
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201907/465d4677220045689491c12e0e7e0d72.shtml",
+        "https://www.meipian.cn/4yja95zn",
+        "https://www.meipian.cn/5o5sydin",
+        "https://bbs.youxiake.com/y/96564.html",
+        "https://www.meipian.cn/514wm8kj",
+        "https://www.doyouhike.net/topic/2435428",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "commons": {
+        "cc-wori": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.0254157%7C102.5021102&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 6
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链"
+      },
+      "note": "Worixiang 2011-06-05 过期。仅官寨旁沿河一景，不能代指镇区街景。"
+    },
+    "wori-tower": {
+      "name": "沃日土司官寨经楼与碉",
+      "target": [
+        102.5001418,
+        31.0259508
+      ],
+      "query": "site:commons.wikimedia.org Xiaojin County Wori 小金县 沃日土司官寨 半扇门 阿娘寨 小金川河 大渡河 汇合 / \"沃日\" 土司官寨 经楼 小金 游记 2024年 2025年 摄影 / \"沃日镇\" 小金 摄 拍摄 \"沃日\" 2025年 2026年 官寨 / 沃日土司官寨 2023年 拍摄 碉楼 2024年 2025年 site:meipian.cn / \"沃日土司\" \"拍摄时间\" 官寨 沃日乡 四川 2023年 after:2022-01-01 / site:meipian.cn \"小金县城\" \"2025年\" 小金 2024年 会师广场 / site:meipian.cn \"猛固桥\" 河 2025 小金 2024 2026年 / site:flickr.com/photos/ Suopo Danba Jiaju Xiaojin Zhonglu 2023 2024 \"Creative Commons\" / site:flickr.com/photos/ Lugu Lake Lige Daluoshui Lake Lugu Yunnan 2023 2024 \"Creative Commons\"",
+      "checks": [
+        "cxj",
+        "wo",
+        "wo2r",
+        "xm",
+        "rcc"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File:Worixiang.jpg",
+        "https://bbs.zol.com.cn/dcbbs/d33992_18724.html",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://m.thepaper.cn/newsDetail_forward_23850997",
+        "https://www.meipian.cn/5o5sydin",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html"
+      ],
+      "searchResults": [
+        "https://commons.wikimedia.org/wiki/Category%3AXiaojin_County",
+        "https://commons.wikimedia.org/wiki/File%3ARilong_Town%EF%BC%8CXiaojin_County%EF%BC%8CSichuan_Province%2C_China.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E6%A3%82%E6%98%9F%E9%97%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File%3AConquest_of_Zeichao.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E9%98%BF%E5%9D%9D%E6%B1%B6%E5%B7%9D%C2%B7%E7%93%A6%E5%AF%BA%E5%9C%9F%E5%8F%B8%E5%AE%98%E5%AF%A8%E7%BB%87%E5%8F%91%E8%BE%AB.jpg",
+        "https://bbs.zol.com.cn/dcbbs/d33992_18724.html",
+        "https://abazhou.gov.cn/abazhou/c102078/201612/6d12ce9e3aa947399c85e444bd43188f.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://www.zhiyouaba.cn/aba/article/8?from=card3",
+        "https://xiaojin.gov.cn/xjxrmzf/c100131/201907/465d4677220045689491c12e0e7e0d72.shtml",
+        "https://www.meipian.cn/4yja95zn",
+        "https://www.meipian.cn/5o5sydin",
+        "https://bbs.youxiake.com/y/96564.html",
+        "https://www.meipian.cn/514wm8kj",
+        "https://www.doyouhike.net/topic/2435428",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "commons": {
+        "cc-wori-tower": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.0259508%7C102.5001418&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 6
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链"
+      },
+      "note": "美篇官寨段第 2 图同框。ZOL 503，四川在线吴聃署名图有报道日，未明示为 12 月 10 日拍摄。"
+    },
+    "jikayi": {
+      "query": [
+        "site:commons.wikimedia.org \"基卡依村\" Danba Jikayi Zhonglu Village Tibet 2024 2025 2026",
+        "\"基卡依村\" \"摄\" \"中路\" 丹巴 2024 2025 2026 site:scph.cn OR site:news.cn OR site:scol.com.cn OR site:gov.cn",
+        "\"基卡依村\" 摄 2024 2025 2026 四川省 丹巴县 中路 甲居 远眺 航拍 摄影 日期",
+        "\"基卡依\" \"中路\" 2026 2025 实拍 第几天 苹果树 藏寨 site:meipian.cn OR site:8264.com OR site:autohome.com.cn",
+        "site:scph.cn \"基卡依\" 中路 丹巴 甘孜 碉楼 摄影师 拍摄时间",
+        "site:commons.wikimedia.org \"中路藏寨\" \"丹巴\" Zhonglu Zangzhai Zhonglu Tibetan Village 2024",
+        "\"中路乡基卡依村\" \"月\" \"拍摄\" 航拍 丹巴 2026 新华社 无人机",
+        "\"基卡依\" \"拍摄\" \"摄\" 2025 丹巴 四川 甘孜 藏寨 site:news.cn OR site:chinanews.com.cn OR site:people.com.cn OR site:scph.cn",
+        "\"基卡依\" \"摄\" 丹巴 2026年 梨花 现场 四川在线 记者 中路 基卡依藏寨 3月 4月 11月 10月"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.8901051%7C101.9278849&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:Jikayi,_Zhonglu.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jikayi,_Zhonglu,_Danba_county.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jika_watchtower,_Jakayi_village,_Zhonglu.jpg",
+        "https://www.scph.cn/media/3888049",
+        "https://club.autohome.com.cn/bbs/threadowner/5a9a7703b3346e15/115972300-1.html",
+        "https://sichuan.scol.com.cn/ggxw/202510/83145540.html",
+        "https://www.news.cn/20251018/d05d7bc6c7e94b57b2bcd1422116a44f/c.html",
+        "https://www.news.cn/local/20251017/47c285e69e644d8a9289e4a41c981865/c.html"
+      ],
+      "result": "首选ccj1，原作者以Jikayi village指认，实见田地、房舍、石碉。机位在村点东北，邻近呷仁依与中路，不能指认单栋归属。ccj0舞台遮挡，ccj2单座建筑，摄影点在克格依附近。另有阿罗两张逐图标日和地名的村景可外链。C视觉3888049单说明10月26日基卡依，拍摄栏10月27日且为巴底镇邛山一村，日期地点双冲突，排除。汽车之家日记有日期但首屏图未载入。四川在线采访日未逐图标注。",
+      "new": 3,
+      "priorSourceRecords": []
+    }
+  },
+  "decision": [
+    "从县城辨三谷。沿大金川向北看右岸的甲居一村，和北面的景区标记相隔近 2 公里。2025、2026 年检索未见比县政府 2022-07-12 原文更合适的甲居一村区位。两处不同。景区照片不复用为一村地点照。",
+    "梭坡原帖的第 3 张静图有刻石与石栏，第 5 张上幅可认河对面山坡、朝右的砌沟口与山脊。三者和右岸路旁观景点、左岸村庄及河道走向相符。图钉为 OSM 无名观景节点，照片无机位实测。夜访原帖只佐证名称。河对面的莫洛村仍缺村内地点照，未把乡治再列为同一站。",
+    "中路二号台为具名点，非寺院。朝中路藏寨景区总点，地表在连线中部高出约 22 米。换到东北约 359 米的基卡依聚落外缘，网格未发现相同遮挡。只示意村落方向，不指认某座碉。拍摄者 Marym1718 的地面照片属于基卡依村，未用作二号台的观景照。网格未计树冠、墙面等实际遮挡。",
+    "梅龙沟保留对岸坡脚，未拿古滑坡范围当阿娘寨现址。半扇门一带公路工程不作当前路况。猛固附近桥梁存在限制标注，仅取两水相会处。更名与左右岸依水务、景区、实拍与线位交叉核对。",
+    "沃日镇与官寨相距约 200 米，从沿河房屋转到经楼与高碉。两者用同一 10 米卫星图、各自照片及图钉。由陈麻子桥可向西到沃日，向东仍到双桥沟、四姑娘山镇。"
+  ],
+  "banks": {
+    "danba": {
+      "way": 67153138,
+      "distanceMeters": 104,
+      "fromPoint": [
+        101.8823469,
+        30.8804274
+      ],
+      "toPoint": [
+        101.8833178,
+        30.8802479
+      ],
+      "side": "右"
+    },
+    "jiaju": {
+      "way": 67152197,
+      "distanceMeters": 1491,
+      "fromPoint": [
+        101.8812991,
+        30.9365457
+      ],
+      "toPoint": [
+        101.8806391,
+        30.9349367
+      ],
+      "side": "右"
+    },
+    "jiaju-one": {
+      "way": 67152197,
+      "distanceMeters": 1199,
+      "fromPoint": [
+        101.8792208,
+        30.9229197
+      ],
+      "toPoint": [
+        101.8809374,
+        30.9187963
+      ],
+      "side": "右"
+    },
+    "zhonglu": {
+      "way": 446803926,
+      "distanceMeters": 1452,
+      "fromPoint": [
+        101.9290947,
+        30.9029361
+      ],
+      "toPoint": [
+        101.9279523,
+        30.9024281
+      ],
+      "side": "左"
+    },
+    "zhonglu-view": {
+      "way": 446803926,
+      "distanceMeters": 826,
+      "fromPoint": [
+        101.917521,
+        30.8913929
+      ],
+      "toPoint": [
+        101.9160571,
+        30.8912531
+      ],
+      "side": "左"
+    },
+    "meilong-mouth": {
+      "way": 446803926,
+      "distanceMeters": 0,
+      "fromPoint": [
+        102.0233374,
+        30.9839164
+      ],
+      "toPoint": [
+        102.0234117,
+        30.9827505
+      ],
+      "side": "右"
+    },
+    "aniangzhai": {
+      "way": 446803919,
+      "distanceMeters": 544,
+      "fromPoint": [
+        102.0279062,
+        30.9877318
+      ],
+      "toPoint": [
+        102.0274534,
+        30.9873966
+      ],
+      "side": "左"
+    },
+    "banshanmen": {
+      "way": 158063071,
+      "distanceMeters": 183,
+      "fromPoint": [
+        102.0525584,
+        30.9987796
+      ],
+      "toPoint": [
+        102.0517073,
+        30.9985711
+      ],
+      "side": "左"
+    },
+    "xiaojin": {
+      "way": 158063068,
+      "distanceMeters": 374,
+      "fromPoint": [
+        102.3602989,
+        31.0017754
+      ],
+      "toPoint": [
+        102.3600262,
+        31.0019325
+      ],
+      "side": "左"
+    },
+    "wori": {
+      "way": 224500387,
+      "distanceMeters": 136,
+      "fromPoint": [
+        102.5023373,
+        31.0267641
+      ],
+      "toPoint": [
+        102.5013361,
+        31.0264837
+      ],
+      "side": "左"
+    },
+    "wori-tower": {
+      "way": 224500387,
+      "distanceMeters": 67,
+      "fromPoint": [
+        102.5002016,
+        31.0265716
+      ],
+      "toPoint": [
+        102.4993451,
+        31.0264261
+      ],
+      "side": "左"
+    },
+    "suopo": {
+      "way": 226870116,
+      "distanceMeters": 175,
+      "fromPoint": [
+        101.9297513,
+        30.8512162
+      ],
+      "toPoint": [
+        101.9307422,
+        30.8493545
+      ],
+      "side": "左"
+    },
+    "moluo": {
+      "way": 226870116,
+      "distanceMeters": 202,
+      "fromPoint": [
+        101.9309604,
+        30.8483568
+      ],
+      "toPoint": [
+        101.9321381,
+        30.847177
+      ],
+      "side": "左"
+    },
+    "suopo-view": {
+      "way": 226870116,
+      "distanceMeters": 161,
+      "fromPoint": [
+        101.9297513,
+        30.8512162
+      ],
+      "toPoint": [
+        101.9307422,
+        30.8493545
+      ],
+      "side": "右"
+    }
+  },
+  "water": {
+    "danba": {
+      "ways": [
+        67152197,
+        67153138,
+        226870116
+      ],
+      "joints": [
+        [
+          811120866
+        ],
+        [
+          811125078
+        ]
+      ]
+    },
+    "xiaojin": {
+      "ways": [
+        158063069,
+        435757034,
+        224500387,
+        224500383,
+        158063070,
+        158063068,
+        446803909,
+        158063071,
+        446803919,
+        446803926,
+        226870116
+      ],
+      "joints": [
+        [
+          1703112971
+        ],
+        [
+          1703113364
+        ],
+        [
+          1703113391
+        ],
+        [
+          1703113285
+        ],
+        [
+          1703113052
+        ],
+        [
+          1703113580
+        ],
+        [
+          4440345116
+        ],
+        [
+          4440344341
+        ],
+        [
+          4440344336
+        ],
+        [
+          811125078
+        ]
+      ]
+    },
+    "fubian": {
+      "ways": [
+        158063064,
+        158063070
+      ],
+      "joints": [
+        [
+          1703113285
+        ]
+      ]
+    }
+  },
+  "branches": {
+    "suopo": "1268981185 是底图右岸道路与左岸村道之间的过河桥。",
+    "zhonglu": "446812981 过小金川，近旁拐入上坡道路，另有支线至 2 号点。",
+    "jiaju": "大金川西岸山坡。北侧另有数座过河桥，不把某座指定为唯一入口。",
+    "mengu": "1571000694 与 1571000693 均 access=no。1571001261 的 bridge=razed。图钉用交会区，不用作开放铁索桥。"
+  },
+  "supplementalQueries": [
+    "中路 二号观景点 白塔 基卡依 2025 2026",
+    "site:danba.gov.cn 梭坡乡 莫洛村 观景 大渡河",
+    "甲居一村 丹巴县 乡村 岸别 2025 2026",
+    "半扇门镇 小金川 G350 村 2025 2026"
+  ]
+}

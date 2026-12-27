@@ -1,0 +1,122 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "jikayi-stones",
+      "topic": "村里的手艺",
+      "title": "丹巴古碉，门边的石缝为什么总在拐弯？",
+      "selected": [
+        "jikayiVisit",
+        "jikayiTools",
+        "jikayiCorner",
+        "jikayiHammer"
+      ],
+      "question": "游客登独木梯时看到的古碉内壁为什么能贴合得那样紧？从门旁的竖缝和转角看石匠的手艺。",
+      "query": [
+        "丹巴 梭坡 莫洛村 古碉 木筋 古碉 砌筑 技艺 采访 2026 2025",
+        "丹巴 过江石 墙 石头 其米巴丹 里外 跨 错缝 2025 2026",
+        "基卡依村 其米巴丹 藏族碉楼营造 手艺 撮泥板 游仪 site:paper.people.com.cn",
+        "其米巴丹 10月15日 石墙 铁锤 丹巴 四川日报",
+        "李宥 爬之前 拥初 罕额 12月9日 基卡依村 罕额依古碉",
+        "site:commons.wikimedia.org Danba suopo zhonglu Jikayi stone tower 丹巴 中路 阴阳碉 基卡依村",
+        "site:news.cn 基卡依 砌石 其米巴丹 碉楼 摄 石匠 丹巴 2025 2026",
+        "沃日土司官寨 经楼 观察 土司 石碉 小金 砌筑 2026 2025"
+      ],
+      "checkedAlso": [
+        "https://commons.wikimedia.org/wiki/Category:Danba_County",
+        "https://commons.wikimedia.org/wiki/Category:Himalayan_Towers",
+        "https://commons.wikimedia.org/wiki/File:Zhonglu_Tibetan_Village.jpg",
+        "https://sc.news.cn/20251203/4d00a6ee314146cc9b36ce1fdbc7e4cd/c.html",
+        "https://sc.news.cn/20250516/095dabca9fb34bceac85e00b63a2c0f6/c.html",
+        "https://www.tibet3.com/news/zangqu/sch/2024-04/16/content_500033810.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20261211/1096781.html",
+        "https://cbgc.scol.com.cn/news/8215033",
+        "https://sichuan.scol.com.cn/ggxw/202610/83340311.html",
+        "https://sichuan.scol.com.cn/ggxw/202602/83209700.html",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html",
+        "https://www.meipian.cn/5o5sydin"
+      ],
+      "result": "采用 2026 年 12 月张立峰和吴聃在基卡依村采访的体验。先看独木梯上凿出的脚踏，回到同一座古碉门旁追踪石缝。扎实的石墙与 10 月的民居改造用同一名石匠的不同采访相接。中路原景区入口可引出同一片坡地的基卡依村，分节只指村点。",
+      "decision": "初选梭坡至中路的师徒故事，在甘孜日报转载页见口述，但最初刊日与单座碉址都未独立确认。改用更晚且地点、实拍都能落实的基卡依村记录。未扩写阴阳碉、梭坡某一座碉或沃日碉上的白圈。沃日经楼与石碉的辨识留给该站原照。理小路小金一端另有汇流补段，见 changes.json。",
+      "limits": "图钉仅为基卡依村，不能标某座古碉。四川在线、川观图和正文作「罕额依古碉」，四川日报同日纸稿称「罕额古碉」，不强定专名、不混为罕额依村和考古点。照片出现的拥初系张立峰图说确认，不把李宥当成照片中人。记者与石匠未说过替该碉选石，不作建造者或确切石料认定。未将某一块可见石材直接标成过江石。几篇报道年龄、全县最高碉楼高度不同，均舍。体验仅指 12 月 9 日到访，未核当下是否可入。",
+      "paragraphEvidence": [
+        [
+          "jikayiVisit 第 2 图下「9号当天」段及前段，2026-12-09 抵达基卡依村，浙江游客李宥体验模拟考古、拥初先示范、内部狭窄、独木梯。概述上窄下宽另见 jikayiTools。",
+          "jikayiVisit 张立峰第 3 图及单图题注。木头斜向上延伸、手、台阶缺口与窗格见原图，未据此推断碉楼内共几层或梯子数量。",
+          "jikayiVisit 同段，石头贴合程度来自游客李宥观察。"
+        ],
+        [
+          "jikayiVisit 第 2 图门槛右侧上下层石缝错开，扁石间可见薄片。jikayiCorner 第 2 图后首段核技法。",
+          "jikayiTools 「生态优良，碉楼蕴藏匠心」首图前后石材挑选、打磨、错缝与黄泥。jikayiCorner 第 2 图下首段明确转角、厚重的过江石和加固。",
+          "jikayiCorner 首图后写其米巴丹在基卡依村长大，19 岁起学石砌。jikayiTools 记者进院所见和工具材料。原文「牛扇骨」，同段列木板与成对撮泥板。",
+          "jikayiHammer 「石头在“生长”，古寨不会老」开头 2026 年 10 月 15 日新墙、敲击声、年轻工匠、村里改造民居请其指导。日期与 12 月 9 日相差 55 日。"
+        ]
+      ],
+      "mapEvidence": "实看 core-jikayi.webp 与 data/imagery/detail-satellite.js 的 core-zhonglu 同景 S2B_48RTV_20260418_0_L2A，2026-04-18，10 米。基卡依村点在坡上成片浅色田块西南缘。图中西北侧谷底是小金川，往西南有转弯，村点向东北有其他田块。OSM node 11795259366 的主名基卡依、别名基卡依村，距中路 2 号观景台约 360 米，两者和碉门均非同点。10 米影像无法辨砌法。基卡依村当前属墨尔多山镇见 jikayiVisit、jikayiCorner。",
+      "photoEvidence": "Commons 与旧地标只核到中路藏寨坡田照，未找到合格可嵌的同村独木梯与门边石墙。新华网 2025-12-03 署名组图无可核单张拍摄日，verify/photos.*。中新社刘忠俊图为墨尔多山镇古碉，未认定同一栋。匿名 Chromium 打开四川在线原稿实看 verify/view-2.jpg、view-3.jpg、view.json，图 2 古碉门面、图 3 拥初登梯，作者均张立峰，按紧邻上下文采访当日。图 4、5 是宣传部供图，拍摄时间不明不采用。第 6 图另核为吴聃摄冬季基卡依村，题注无独立日期，不挪作门口特写。专题两图只用原页图号文字链接，无内嵌许可。封面不另设。",
+      "backToMap": {
+        "1": "jikayi"
+      }
+    }
+  ],
+  "sources": {
+    "jikayiVisit": [
+      "四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉",
+      "https://sichuan.scol.com.cn/ggxw/202612/83372455.html"
+    ],
+    "jikayiTools": [
+      "《人民日报》游仪 · 其米巴丹的铁锤和撮泥板",
+      "https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html"
+    ],
+    "jikayiCorner": [
+      "中新社王鹏 · 丹巴碉楼的石缝和转角处的「过江石」",
+      "https://www.chinanews.com/sh/2025/04-09/10396642.shtml"
+    ],
+    "jikayiHammer": [
+      "《四川日报》邵明亮、张立峰等 · 民居改造，石匠敲了敲新墙",
+      "https://epaper.scdaily.cn/shtml/scrb/20261016/1092105.html"
+    ]
+  },
+  "textDates": {
+    "https://sichuan.scol.com.cn/ggxw/202612/83372455.html": {
+      "published": "2026-12-11",
+      "evidence": "《老物件玩出新花样，基卡依村村民有了新生意丨万千气象看四川·产业向新 民生向暖》题下 10:24:33，同组记者原发川观新闻 https://cbgc.scol.com.cn/news/8215033 题下 2026-12-11 10:24。第 2 图与第 3 图之间「9号当天」段，记者在丹巴县墨尔多山镇基卡依村采访。单图作者张立峰。"
+    },
+    "https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html": {
+      "published": "2026-02-19",
+      "evidence": "《人民日报》2026 年 2 月 19 日第 7 版游仪《雪山下的“非遗”藏寨（文化中国行·视线·最佳旅游乡村）》「生态优良，碉楼蕴藏匠心」小节，碉楼上窄下宽，错缝、黄泥、铁锤与撮泥板的形制和材料。"
+    },
+    "https://www.chinanews.com/sh/2025/04-09/10396642.shtml": {
+      "published": "2025-04-09",
+      "evidence": "中新社记者王鹏《探访四川“千碉之国”：梨花山上开 碉楼引客来》甘孜 4 月 9 日电，见中国新闻网 12:46:49。第 1 图下基卡依村与其米巴丹两段，第 2 图下打磨、错缝、黏土与转角处过江石。取记者署名，不将网页编辑当记者。"
+    },
+    "https://epaper.scdaily.cn/shtml/scrb/20261016/1092105.html": {
+      "published": "2026-10-16",
+      "evidence": "四川日报数字版《古寨不老 文脉长续》副题「四川民族地区传统村落焕发新生」，邵明亮、张立峰、王攀、何勤华。10 月 15 日其米巴丹在基卡依村检查新墙的现场，以及「罕额庄园」段。"
+    }
+  },
+  "illustrations": {
+    "jikayi-stones": {
+      "1": {
+        "role": "illustration",
+        "title": "独木梯上方，一扇小窗透进光来（第 3 图）",
+        "source": "张立峰 · 四川在线",
+        "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+        "takenOn": "2026-12-09",
+        "dateEvidence": "2026-12-11 四川在线原稿第 1 图为考古人员，第二、第三图均署张立峰。正文记 12 月 9 日记者走访基卡依村，紧接着两张现场照片夹叙「9号当天」李宥到访、拥初示范。按此次走访核日期，单图无另标日期。已无登录实看第 3 图「拥初带游客体验碉楼攀爬」。"
+      },
+      "2": {
+        "role": "illustration",
+        "title": "从门槛右边看起，几排扁石一直叠到门楣旁（第 2 图）",
+        "source": "张立峰 · 四川在线",
+        "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+        "takenOn": "2026-12-09",
+        "dateEvidence": "2026-12-11 四川在线原稿第 1 图为考古人员，第二、第三图均署张立峰。正文记 12 月 9 日记者走访基卡依村，紧接着两张现场照片夹叙「9号当天」李宥到访、拥初示范。按此次走访核日期，单图无另标日期。已无登录实看第 2 图「罕额依古碉」。"
+      }
+    }
+  }
+}
