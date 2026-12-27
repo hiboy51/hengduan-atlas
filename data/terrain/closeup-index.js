@@ -251,5 +251,11 @@ const closeupForPlace={
   "gangtuo-old-bridge":"close-gangtuo",
   "gangtuo-bridge":"close-gangtuo",
   "sequ-mouth":"close-gangtuo",
-  "gongya-town":"close-gangtuo"
+  "gongya-town":"close-gangtuo",
+  "zhimenda-bridge":"close-yushu-valley",
+  "yushu-quake":"close-yushu-valley",
+  "baizha-village":"close-baizha",
+  "baizha-salt":"close-baizha",
+  "bamai":"close-baizha",
+  "gaer-temple":"close-baizha"
 };

@@ -83,7 +83,7 @@ const groupNames={
   sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
   jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
   'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟',
-  'lixiao':'理小路','dege-valley':'德格','litang-basin':'理塘','cuopu':'措普沟','jianchuan':'剑川','shaxi':'沙溪','xizhou-shore':'喜洲','heqing-basin':'鹤庆','dulong-valley':'独龙江','benzilan-valley':'奔子栏','cizhong-valley':'茨中','midui-valley':'米堆沟','palung-valley':'玉普与松宗','gangtuo-valley':'岗托与龚垭','gangtuo-crossing':'岗托两桥','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
+  'lixiao':'理小路','dege-valley':'德格','litang-basin':'理塘','cuopu':'措普沟','jianchuan':'剑川','shaxi':'沙溪','xizhou-shore':'喜洲','heqing-basin':'鹤庆','dulong-valley':'独龙江','benzilan-valley':'奔子栏','cizhong-valley':'茨中','midui-valley':'米堆沟','palung-valley':'玉普与松宗','gangtuo-valley':'岗托与龚垭','gangtuo-crossing':'岗托两桥','baizha-valley':'白扎与巴麦','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
   'mangkang-valley':'芒康','yuqu':'左贡','banda-valley':'邦达','rawok':'然乌',
   'yanjing':'盐井','lijiang-basin':'丽江坝','hutiao-villages':'虎跳峡','sanba':'白地',
   'jiantang':'建塘','nixi-valley':'尼西','deqin-valley':'德钦','pihe-valley':'匹河',

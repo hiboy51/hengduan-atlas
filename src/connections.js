@@ -1,4 +1,10 @@
 const placeConnections = {
+  "zhimenda-bridge":[["giana","过河往西，在新寨村找嘉那玛尼石堆"],["zhimenda-village","隔河向东北，看旧渡口旁的村子"]],
+  "yushu-quake":[["wencheng","从城南转进贝纳沟，找崖下的文成公主庙"],["yushu","顺巴塘河往北，看街区在河口分成哪几路"]],
+  "baizha-village":[["baizha-salt","往村南看，找路边那一片盐畦"],["bamai","往西南进峡谷，看巴麦村靠着什么样的山坡"]],
+  "baizha-salt":[["bamai","离开盐田，往西南找林坡下的巴麦村"],["salt","对照芒康盐井，看看那里的盐田怎样架在木梁上"]],
+  "bamai":[["gaer-temple","折回岔口，沿盘山路上到尕尔寺"]],
+  "gaer-temple":[["bamai","向西北看，崖壁下方就是巴麦村"]],
   "jiangda":[["gangtuo","向东穿过矮拉山隧道，找几条山谷交会处的岗托镇"]],
   "gangtuo":[["gangtuo-village","从镇子往东北，找江边的岗托村"],["gangtuo-bridge","沿国道到江边，看公路从哪一座桥过江"]],
   "gangtuo-village":[["sequ-mouth","看村子对岸的色曲从哪条山谷来"],["gangtuo-old-bridge","往下游找第一座桥，看照片里的双拱"]],
@@ -58,14 +64,14 @@ const placeConnections = {
   "guowu":[["labu","向东看拉布乡，比较台地和谷底的房屋"]],
   "labu":[["guowu","沿山谷往西找郭吾村的石屋"]],
   "xiewu":[["zhimenda-village","沿国道 214 向西南下到直门达村"]],
-  "zhimenda-village":[["zhimenda","往西看通天河，找桥横跨河湾的地方"],["giana","过河往结古，在新寨村找石经城"]],
-  "zhimenda":[["giana","离开通天河，沿谷向西到新寨村"],["zhimenda-village","在河湾东侧找旧渡口旁的直门达村"]],
+  "zhimenda-village":[["zhimenda","在村西找通天河的大弯"],["zhimenda-bridge","往西南看并排过河的桥，找国道从哪里过江"]],
+  "zhimenda":[["zhimenda-bridge","顺着河弯往下游，看桥面怎样横过河道"],["zhimenda-village","在河湾东侧找旧渡口旁的直门达村"]],
   "giana":[["jiegu-temple","沿河向西，找北山坡上的结古寺"]],
   "jiegu-temple":[["yushu","转到山下看结古，找两条河汇合的地方"]],
-  "yushu":[["wencheng","从城南转进贝纳沟，找崖下的文成公主庙"],["nangqen","到囊谦县城，看另一条扎曲穿过的河谷"]],
+  "yushu":[["yushu-quake","沿巴塘河西岸向南，找感恩路边的纪念馆"],["nangqen","到囊谦县城，看另一条扎曲穿过的河谷"]],
   "wencheng":[["batang-qinghai","出沟再向东南，看巴塘乡南边铺开的草地"]],
   "batang-qinghai":[["nangqen","回到国道 214 南下，找扎曲河畔的香达镇"]],
-  "nangqen":[["qamdo-town","沿扎曲往下游，在昌都找它和昂曲的汇口"]],
+  "nangqen":[["baizha-village","从香达往南，转进支谷找白扎村的盐田"],["qamdo-town","沿扎曲往下游，在昌都找它和昂曲的汇口"]],
   "mangkang":[["zhuka-village","向西翻过山岭，看竹卡村的跨江桥"],["quzika","沿国道 214 南下，在曲孜卡找临江的台地"]],
   "zuogong":[["tiantuo","沿玉曲河上溯，到田妥看支沟里的房屋"]],
   "tiantuo":[["banda-town","沿河谷往西北，找邦达镇旁的草地"]],
@@ -477,6 +483,10 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "baizha-monkeys":{
+    1:["baizha-village","对照航拍，找白扎村的盐田","从屋顶往南稍偏东看，一条浅色的带子斜着贴在公路旁。要分辨圆池和方格，看薛蒂拍的白扎村全景。"],
+    2:["bamai","到巴麦村看林地和山路","从村子向南看，公路在山脚拐向东南。路旁几处深色的斑块是林子。"]
+  },
   "gangtuo-bags":{
     1:["gangtuo-bridge","在新桥上游找老桥","沿江往西北看，第二道横跨江面的细线是老桥。再往上游找，岸边就是岗托村的红屋顶。"],
     2:["gangtuo-village","从岗托村找对岸的河口","隔着江面，东北方向有一道狭窄的支谷。色曲从那里流出来，河口正对着村边的房子。"]

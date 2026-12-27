@@ -480,6 +480,14 @@
     "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
   },
   {
+    "id": "zhimenda-bridge",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从村子到通天河大桥的关系。桥面中点另据道路轴线与栈道照片核中间国道桥。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
+  },
+  {
     "id": "giana",
     "categories": [
       "yushu"
@@ -502,6 +510,14 @@
     ],
     "basis": "从寺院看结古街区和两河，再回城市河谷。",
     "source": "https://www.news.cn/local/2023-07/27/c_1129769968.htm"
+  },
+  {
+    "id": "yushu-quake",
+    "categories": [
+      "yushu"
+    ],
+    "basis": "从玉树城区沿巴塘河往南，到感恩路一带的纪念馆。",
+    "source": "https://paper.people.com.cn/rmrb/pc/content/202510/09/content_30108316.html"
   },
   {
     "id": "wencheng",
@@ -1881,5 +1897,53 @@
     ],
     "source": "https://www.dege.gov.cn/jczwgkzcwj/article/323800",
     "basis": "印经院和更庆寺分列。"
+  },
+  {
+    "id": "nangqen",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html",
+    "basis": "由香达出发，白扎与尕尔寺另列支线。"
+  },
+  {
+    "id": "group:baizha-valley",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://jtyst.qinghai.gov.cn/jtyst/2024-10/17/article_2024101716042761691.html",
+    "basis": "白扎乡的盐场、巴麦村与尕尔寺公路，村庄与崖壁上的寺院各自取景。"
+  },
+  {
+    "id": "baizha-village",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml",
+    "basis": "白扎盐场在囊谦县城东南、白扎乡的白扎村。"
+  },
+  {
+    "id": "baizha-salt",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+    "basis": "村南盐田，用整片盐畦的范围与路边村屋相对照。"
+  },
+  {
+    "id": "bamai",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://www.cpanet.org.cn/detail_news_135711.html",
+    "basis": "图 1 巴麦村。经峡谷另进村，非盐场周围房屋。"
+  },
+  {
+    "id": "gaer-temple",
+    "categories": [
+      "baizha"
+    ],
+    "source": "https://jtyst.qinghai.gov.cn/jtyst/2024-10/17/article_2024101716042761691.html",
+    "basis": "由村路折回盘山路，终点尕尔寺。"
   }
 ]
