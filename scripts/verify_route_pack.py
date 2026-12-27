@@ -108,8 +108,13 @@ def verify(key, plan, folder, resources, inputs, with_links):
         for slot in (name, name + "-view"):
             if slot in resources.photos and slot not in photos:
                 raise ValueError(f"Missing station photo {slot} in {file}")
+    expected_lines = {}
     for column in plan["library"].values():
         for article in column["articles"]:
+            if "angquFigure" in article:
+                expected_lines = resources.angqu
+                if any(row[0] not in places for row in article["angquFigure"]["stations"]):
+                    raise ValueError(f"Missing comparison point at {article['id']} in {file}")
             if "fieldProfile" in article:
                 summit = article["fieldProfile"]["key"]
                 profiles = declaration("sightProfiles")
@@ -119,6 +124,7 @@ def verify(key, plan, folder, resources, inputs, with_links):
                 for slot in ("earlier", "key", "satellite", "compare"):
                     if slot in image and image[slot] not in (plates if slot in ("satellite", "compare") else photos):
                         raise ValueError(f"Missing {slot} image at {article['id']} §{section} in {file}")
+    same("road and river diagram", declaration("angquLines"), expected_lines)
     reading_only = {p["tile"] for p in plates.values() if "tile" in p} - layers
     same("plate tiles", set(meta["readingOnly"]), reading_only)
     count = 0

@@ -405,6 +405,18 @@
 #hengduan-atlas.folio .sight-comparison .saddle-profile{margin:1.1em 0 .2em}
 #hengduan-atlas.folio .sight-comparison svg{width:100%;flex-basis:100%;height:auto}
 #hengduan-atlas.folio .sight-comparison a{margin-top:.8em}
+#hengduan-atlas.folio .field-route .route-legend{justify-content:flex-start;gap:.5em 2em;margin-top:.6em;font-weight:600}
+#hengduan-atlas.folio .field-route .road{color:var(--rust)}
+#hengduan-atlas.folio .field-route .river{color:var(--water)}
+#hengduan-atlas.folio .field-route span:before{content:"";display:inline-block;width:1.7em;vertical-align:middle;margin-right:.55em;border-top:3px solid currentColor}
+#hengduan-atlas.folio .field-route span.road:before{border-top-style:dashed}
+#hengduan-atlas.folio .field-route svg{display:block;margin:.75rem auto .4rem;width:100%;max-width:456px;height:auto}
+#hengduan-atlas.folio .field-route :is(polyline,path){fill:none;stroke:currentColor;stroke-width:4.1;stroke-linecap:round;stroke-linejoin:round}
+#hengduan-atlas.folio .field-route polyline.road{stroke-width:2.45;stroke-dasharray:5.4 4.3}
+#hengduan-atlas.folio .field-route circle{stroke:var(--ink);fill:var(--paper);stroke-width:2}
+#hengduan-atlas.folio .field-route text{fill:currentColor;font:600 15px system-ui;letter-spacing:normal}
+#hengduan-atlas.folio .field-route .scale{color:var(--muted);stroke-width:1.6;font:500 12px system-ui}
+#hengduan-atlas.folio .field-route a{width:fit-content;color:var(--muted);overflow-wrap:anywhere}
 #hengduan-atlas.folio .field-chart .field-scale{position:relative;display:block;margin:5px 0 14px;height:1.5em;color:var(--muted);font-size:.75rem}
 #hengduan-atlas.folio .field-scale>span{position:absolute;transform:translateX(-50%)}
 #hengduan-atlas.folio .field-scale>span:first-child{transform:none}
