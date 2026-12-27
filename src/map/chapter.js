@@ -10,7 +10,7 @@ function atLatitude(parts,lat){
 }
 const riverVisits=[
   ['bing','丙中洛','怒江 → 萨尔温江 → 安达曼海','怒江绕过丙中洛的山脚，河湾内侧的田地三面临水。'],
-  ['salt','芒康盐井','澜沧江 → 湄公河 → 南海','云岭乡的田地在崖顶。沿澜沧江往上游到芒康盐井，盐田却架在陡坡下的江边。'],
+  ['salt','芒康盐井','澜沧江 → 湄公河 → 南海','云岭乡的田地在崖顶。沿澜沧江往上游到芒康盐井，盐田却架在陡坡下的江边。','lancang'],
   ['yangtze-first-bend','石鼓','金沙江 → 长江 → 东海','在石鼓，原本向南流的江水绕过山脚折向东北。']
 ];
 const parallels=channels.map((channel,i)=>waterSource.filter(part=>part.id===i).map(part=>part.coords));
@@ -137,13 +137,13 @@ function updateRiverReading(){
   const host=root.querySelector('#ha-knowledge');
   const index=state.river==='all'?2:Number(state.river);
   const selected=riverVisits[index];
-  const [destination,name,,copy]=selected;
+  const [destination,name,,copy,photo=destination]=selected;
   const story=host.querySelector('.river-scene');
   if(story?.dataset.subject===state.river) return;
   const unit=document.createElement('section');
   unit.className='river-scene';
   unit.dataset.subject=state.river;
-  const figure=imageFigure(destination==='salt'?'lancang':destination);
+  const figure=imageFigure(photo);
   const text=document.createElement('p');
   text.textContent=copy;
   if(figure) unit.append(figure);

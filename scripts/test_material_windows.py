@@ -93,6 +93,15 @@ class MaterialWindows(unittest.TestCase):
                 row = scopes[f'use/article/wetland-seasons/{section}/satellite/{key}/{key}']
                 self.assertEqual((row['date'], [row['url']]), scenes['seasonal/' + key])
         self.assertTrue(any(scope.startswith('explore/') for scope in scopes))
+        visits = {(use['scope'], use['file']) for row in rows for use in row['uses']
+                  if use.get('scope', '').startswith('use/chapter/rivers/visit/')}
+        self.assertEqual(visits, {
+            ('use/chapter/rivers/visit/' + scope, 'src/map/chapter.js') for scope in (
+                'bing/satellite/bing/core-bing',
+                'salt/story/lancang',
+                'yangtze-first-bend/satellite/yangtze-first-bend/core-yangtze-first-bend',
+            )
+        })
         self.assertTrue(any('article/benzilan-flood-silt/2/chart' in use.get('references', [])
                             for _, use in locations))
 

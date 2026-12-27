@@ -11,6 +11,16 @@ function section(file,from,to){
   return source.slice(start,end).replace(/\/\* @include(?:-line)? (\S+) \*\//g,(_,path)=>read(path)+'\n');
 }
 
+// Validate the uncollapsed itinerary. A duplicate station would otherwise
+// overwrite its earlier caption and make the next index ambiguous.
+class DistinctStops extends Map{
+  set(id,stop){
+    assert.ok(!this.has(id),'Duplicate stop in one itinerary: '+id);
+    return super.set(id,stop);
+  }
+}
+runInNewContext(read('content/exploration-trails.js'),{Map:DistinctStops});
+
 // Evaluate the same static indexes used by both directories without a browser or network.
 const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos}=runInNewContext([
   section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
@@ -102,6 +112,11 @@ const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(
 const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
   '理小路':'lixiao-route','泸沽湖环湖':'lugu-ring','丹巴至小金':'danba-road','松潘至若尔盖':'songzoige','香达至尕尔寺':'baizha','江达至德格':'gangtuo','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
+assert.equal(new Set(travelTrails.map(t=>t.key)).size,travelTrails.length,'Repeated trail key');
+assert.equal(new Set(travelTrails.map(t=>t.title)).size,travelTrails.length,'Repeated trail name');
+for(const region of regionalTrails){
+  assert.equal(new Set(region.routes).size,region.routes.length,'Duplicate trail in '+region.title);
+}
 assert.equal(findTrail(''),undefined,'Clearing a search must leave the route filter inactive');
 for(const [key,parts] of [
   ['川西',['large','small','lixiao-route','north','litang-west','litang-south','songzoige','danba-road']],
