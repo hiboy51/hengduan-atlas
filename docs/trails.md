@@ -17,7 +17,7 @@
 | [玉树河谷](../dist/index.html#trail=yushu) | [从歇武到结古](../dist/index.html#group=yushu-valley)，经过直门达村，在桥边找通天河的弯道。 | 往南另看[玉树巴塘乡](../dist/index.html#place=batang-qinghai)。北边的[称多、郭吾与拉布](../dist/index.html#group=chenduo-valley)单列一段。 |
 | [三江源水系](../dist/index.html#trail=headwaters) | 从玛多县城向西，先看鄂陵湖，再看扎陵湖。两座湖面约差 25 米，黄河从西边较高的扎陵湖流入鄂陵湖。 | [沿通天河看下游](../dist/index.html#trail=headwaters&part=沿通天河看下游)，从曲麻莱大桥看到直门达村。另看[扎曲河谷](../dist/index.html#trail=headwaters&part=沿扎曲看下游)，从杂多经昂赛到囊谦。三段按水系分别读图。 |
 | [藏东](../dist/index.html#trail=changdu) | [从芒康看起](../dist/index.html#group=mangkang-valley)，沿线会经过竹卡、左贡、邦达、八宿、然乌。 | 芒康向南另有[盐井一段](../dist/index.html#group=yanjing)。[从昌都沿江南下](../dist/index.html#group=karuo-valley)可以找另一条通向邦达的路。 |
-| [丽江至德钦](../dist/index.html#trail=diqing) | [丽江坝](../dist/index.html#group=lijiang-basin)的三座古镇各在什么位置？离开坝子后到桥头找金沙江，往北看建塘坝与奔子栏。 | [虎跳峡沿途聚落](../dist/index.html#group=hutiao-villages)分布在江边与山腰。高路徒步和东环线公路分别看。 |
+| [丽江至德钦](../dist/index.html#trail=diqing) | 从[丽江坝](../dist/index.html#group=lijiang-basin)往北，过尼西找老贺龙桥。从[奔子栏](../dist/index.html#group=benzilan-valley)看金沙江大湾，往西到东竹林寺。 | [虎跳峡沿途聚落](../dist/index.html#group=hutiao-villages)分布在江边与山腰。高路和东环线分开走。澜沧江一侧另看[茨中村](../dist/index.html#group=cizhong-valley)的桥和教堂。 |
 | [怒江峡谷](../dist/index.html#trail=nujiang) | 从六库沿江北上到福贡、贡山，看[丙中洛坝和石门关](../dist/index.html#group=bing-villages)之间河谷怎样收窄。 | [到匹河上山](../dist/index.html#group=pihe-valley)，找高出江面的老姆登与知子罗。再回江边沿干线向北。 |
 
 [川西的聚落](../dist/index.html#trail=chuanxi&filter=town)汇集大小环线、理小路、道孚至德格和理塘出发的两条路。同一地点在大区里只列一次，每条游线仍保留自己的起点。[青藏高原东缘](../dist/index.html#trail=plateau&category=town)可以沿玉树河谷、藏东两条线看聚居地，也可以找三江源的河谷。[滇西北的群景](../dist/index.html#trail=dianxibei&category=cluster)收录丽江至德钦、怒江峡谷、贡山至独龙江、剑川至沙溪、喜洲至周城等游线，另有鹤庆坝的聚落与湿地。列表小字标出沿线、进沟、折返和其他走法。旧公路、徒步段和村庄的位置只说明地理关系。实际出行要另查当地通行、开放和保护区规定。

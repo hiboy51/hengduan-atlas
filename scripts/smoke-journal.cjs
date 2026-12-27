@@ -14,7 +14,13 @@ const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
 
 // Independent transcriptions of Figshare v2 (A5:A10, M5:M10) and Hou et al.
 // (section 3.3, Figure 5). The latter gives means, with no numeric error column.
+// Zhao et al., Table 2, Md in µm. This is a downstream series, not depths in Table 3.
 const series={
+  'benzilan-flood-silt':{
+    labels:['奔子栏','夺通村','江东村','塔城','石鼓镇'],values:['54.21','41.00','52.47','35.51','27.05'],
+    title:/中值粒径.*微米/,scale:['0','10','20','30','40','50','60'],version:'3.0',
+    source:'https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML'
+  },
   'baishuitai-layers':{
     labels:['1510 年','1511 年','1512 年','1513 年','1514 年','1515 年'],values:['14','12','5','15','10','15'],
     title:/白层.*毫米/,scale:['0','3','6','9','12','15'],source:'https://doi.org/10.6084/m9.figshare.25249030.v2'

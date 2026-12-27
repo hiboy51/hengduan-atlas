@@ -888,12 +888,52 @@
     "source": "https://www.diqing.gov.cn/artview/309/17127.html"
   },
   {
+    "id": "helong-bridge",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "在尼西与奔子栏之间辨认老吊桥，桥板已撤。",
+    "source": "https://www.diqing.gov.cn/artview/309/17127.html"
+  },
+  {
+    "id": "group:benzilan-valley",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从奔子栏镇区出发，到金沙江大湾观景台，再到东竹林寺一带。",
+    "source": "https://club.m.autohome.com.cn/bbs/thread/27691bfadf78d4de/115783962-1.html"
+  },
+  {
     "id": "benzilan",
     "categories": [
       "diqing"
     ],
     "basis": "经尼西北上至金沙江旁的奔子栏。",
     "source": "https://www.diqing.gov.cn/artview/309/17127.html"
+  },
+  {
+    "id": "jinsha-bend-view",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "公路旁观景台可见金沙江大湾。",
+    "source": "https://m.yunnan.cn/system/2026/07/15/034083485.shtml"
+  },
+  {
+    "id": "jinsha-bend",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从观景台看得荣、德钦两县交界的江弯。",
+    "source": "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"
+  },
+  {
+    "id": "dongzhulin",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "过大湾，公路经东竹林寺门前，再往白马雪山。",
+    "source": "https://club.m.autohome.com.cn/bbs/thread/27691bfadf78d4de/115783962-1.html"
   },
   {
     "id": "baima-pass",
@@ -976,12 +1016,36 @@
     "source": "https://pjhubs.com/2026/11/10/travel52/"
   },
   {
+    "id": "group:cizhong-valley",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "澜沧江西岸的茨中村、沿江台地与教堂。",
+    "source": "https://rbhrc.pku.edu.cn/info/1218/2912.htm"
+  },
+  {
+    "id": "cizhong-bridge",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "从桥上面向村庄。桥名另据地理矢量与署名原片互证，不指认游记中的渡江点。",
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html"
+  },
+  {
     "id": "cizhong",
     "categories": [
       "diqing"
     ],
     "basis": "转到更下游燕门乡看澜沧江畔葡萄村。",
     "source": "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml"
+  },
+  {
+    "id": "cizhong-church",
+    "categories": [
+      "diqing"
+    ],
+    "basis": "教堂院落在村址北侧，实访记录教堂和葡萄园。",
+    "source": "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html"
   },
   {
     "id": "group:hutiao-villages",

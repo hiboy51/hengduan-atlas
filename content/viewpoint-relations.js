@@ -193,5 +193,16 @@ const viewpointRelations={
     "core": "core-jianziwan-pass",
     "angle": 54,
     "zoom": 548
+  },
+  "jinsha-bend-view": {
+    "label": "金沙江大湾观景台",
+    "target": "jinsha-bend",
+    "subject": "金沙江大湾",
+    "explanation": "向东北望，江水绕着山脚兜了个大弯。左边是来水，右边的江水流向奔子栏。",
+    "source": "https://m.yunnan.cn/system/2026/07/15/034083485.shtml",
+    "area": "close-benzilan",
+    "core": "core-jinsha-bend",
+    "angle": 44,
+    "zoom": 316
   }
 };

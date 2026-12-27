@@ -1,4 +1,10 @@
 const placeConnections = {
+  "helong-bridge":[["benzilan","溯江到奔子栏，看镇子占了哪一岸"]],
+  "jinsha-bend-view":[["dongzhulin","接着往西，看东竹林寺旁的树林"]],
+  "jinsha-bend":[["benzilan","顺江到奔子栏，看房屋怎样从沟口铺到江边"],["yangtze-first-bend","再往下游，到石鼓看金沙江折向东北"]],
+  "dongzhulin":[["baima-pass","沿翻山旧路看白马雪山垭口"],["wunongding-village","越过白马雪山，找雾浓顶组的山脊"]],
+  "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"]],
+  "cizhong-church":[["cizhong-bridge","回到江面，看茨中大桥两端的坡地"]],
   "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
   "bapo":[["dugong","往上游回到孔当，找集镇南边的桥"]],
   "dizhengdang":[["dugong","顺江往南，看孔当的房子怎样沿河弯排开"]],
@@ -76,8 +82,8 @@ const placeConnections = {
   "dukzong":[["songzanlin","穿过建塘坝，找城北山坡上的松赞林寺"],["napa","向西北看纳帕海边成片的湿地"]],
   "songzanlin":[["napa","越过西面的山坡，看纳帕海湖盆"]],
   "tangdui":[["nixi","往西北看尼西乡驻地，找公路绕过的山梁"]],
-  "nixi":[["benzilan","向西北下到金沙江，找奔子栏的河湾"]],
-  "benzilan":[["baima-pass","沿翻山旧路看白马雪山垭口"],["wunongding-village","越过白马雪山，找雾浓顶组的山脊"]],
+  "nixi":[["helong-bridge","下到金沙江，找老贺龙桥留下的钢索"]],
+  "benzilan":[["jinsha-bend-view","往上游去观景台，俯看金沙江大湾"],["dongzhulin","离开江边，找东竹林寺的金顶"]],
   "baima-pass":[["wunongding-village","翻过山脊，在澜沧江东侧找雾浓顶的房屋"]],
   "wunongding-village":[["deqin","隔谷向北，看德钦老城的街道怎样绕过山脚"],["wunongding","到村西北的观景台，隔江望梅里雪山"]],
   "wunongding":[["wunongding-village","向东南看观景台附近的雾浓顶村落"]],
@@ -85,7 +91,7 @@ const placeConnections = {
   "feilai":[["mingyong-village","下到澜沧江，过江找明永冰川下的村落"],["xidang","看西当村，找它和雨崩之间的山脊"]],
   "xidang":[["yubeng","从西当温泉翻岭，先看上雨崩的屋舍"],["ninong","顺澜沧江往南，找尼农峡谷的出口"]],
   "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿溪上行，先到下雨崩"]],
-  "cizhong":[["ninong","沿澜沧江上溯，到尼农看山沟怎样接上大江"]],
+  "cizhong":[["cizhong-church","往村北找葡萄架旁的教堂"],["ninong","沿澜沧江上溯，到尼农看山沟怎样接上大江"]],
   "shuangkuidi":[["pihe","沿江往北找匹河，看看哪里有路上东坡"]],
   "pihe":[["laomudeng","从布莱沿盘山路上行，找老姆登村"],["fugong","沿江继续北上，看福贡县城伸展在河谷里的街区"]],
   "laomudeng":[["zhiziluo","沿山腰往南，找旧州府知子罗"]],
@@ -457,6 +463,10 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "benzilan-flood-silt":{
+    1:["benzilan","在奔子栏找跨江的桥","桥北，房屋密集在西岸。桥南，东岸的房屋顺着河弯铺开。"],
+    2:["yangtze-first-bend","在石鼓找江心的沙洲","江水向南流到石鼓，转向东北。沿着转弯后的水面看，浅色的沙洲把江水分成了几股。"]
+  },
   "dulong-portrait":{
     1:["ugong","在怒江边找贡山县城","从怒江边往西看，几道深沟从县城背后伸进山里。"],
     2:["dugong","从孔当找独龙江两岸","从集镇南边的桥往上游看。房子排成一道弧，河湾另一侧是连成片的树林。"],

@@ -1,4 +1,6 @@
 const columnSources = {
+  jinshaBay: ["新华网 · 得荣与德钦交界的金沙江大湾","https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"],
+  baigeMud: ["赵磊、史正涛、叶蕾、喜文飞、苏怀 · 白格洪水过后，奔子栏水文站剖面和沿江采样表","https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML"],
   duRoad: ["中新网陆希成、刘冉阳 · 从怒江翻高黎贡山到独龙江，驿道、公路与隧道","https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"],
   duValley: ["《人民日报》杨文明 · 五次进独龙江，迪政当村到乡里的路","https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"],
   duPost: ["云南网李寿华 · 子光荣在孔当集市分拣快件，往南北两头送","https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"],
@@ -274,7 +276,7 @@ const columnLibrary = {
     related: ["dege-printing-blocks"]
   }, {
     id: "dulong-portrait",
-    title: "在独龙江，拍完证件照，老人又想拍一张",
+    title: "在独龙江，证件照拍完，老伴想合个影",
     summary: "以前，独龙江的村民拍张证件照，得翻过高黎贡山去怒江边的贡山县城，来回要一整天。后来，照相的人把设备带进了村。",
     place: "dugong",
     entry: ["ugong","dugong","bapo","dizhengdang"],
@@ -519,6 +521,43 @@ const columnLibrary = {
     fieldPhotos: {
       2: {key:"lijiang-water", caption:"大研古城的水车，左边的大轮高过屋檐，右边小轮的石座伸进河里"}
     }
+  }, {
+    id: "benzilan-flood-silt",
+    title: "奔子栏，高出江面 13 米的地方，哪来近一米厚的泥沙？",
+    summary: "沿金沙江从奔子栏到石鼓，同一场洪水留下的泥沙，颗粒细了近一半。可要把中间几处也排进来，有一段却越往下游越粗。",
+    place: "benzilan",
+    entry: ["jinsha-bend","benzilan"],
+    image: "benzilan",
+    sections: [
+      ["观测楼旁的泥沙", [
+        "在金沙江大湾，顺着绕过山脚的江水往下游看。到了奔子栏，河谷里铺开一片房屋。",
+        "2018 年 11 月 3 日，上游的白格村再次发生滑坡，滑下来的岩土堵住了金沙江。人们在堰塞体上挖出一道引流槽。12 日傍晚，堰塞湖决口。14 日上午，洪水到了奔子栏水文站。站上记录的水位累计涨了 20 多米。",
+        "第二年 1 月和 2 月，赵磊等人沿江调查。塔城上游的峡谷里，洪水留下的泥沙层大多厚 10 到 20 厘米。奔子栏水文站的观测楼高出金沙江平常的水面 13 米。研究人员在楼旁取样时，量到了近一米厚的泥沙。"
+      ]],
+      ["沿江找更细的泥沙", [
+        "从茂顶村到石鼓镇，研究人员一共采了 148 份泥沙样品。峡谷里，泥沙散落在一处处河岸上。到了塔城以下，河谷宽了，江边低处的台地上，泥沙也连成了片。",
+        "研究人员用激光粒度仪量泥沙的粗细。把颗粒从细到粗分档，各档的含量依次相加，加到一半时，对应的直径就叫中值粒径。翻到论文的沿江采样表，奔子栏这一行是 54.21 微米，石鼓镇是 27.05 微米。",
+        "赵磊等人把这种变化归结为水流的筛选。水流渐缓，粗颗粒先落下来，细颗粒还能被带往更远的地方。",
+        "把目光移到表里的夺通村。这里的中值粒径已经降到 41 微米。下一行是更靠下游的江东村，又回到了 52.47 微米，几乎和奔子栏一样粗。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["jinsha-bend","place"]
+    },
+    fieldChart: {
+      section: 2,
+      source: columnSources.baigeMud,
+      caption: "金沙江五处洪水沉积物的中值粒径 · 微米",
+      decimals: 2,
+      limit: 60,
+      step: 10,
+      note: "由上游到下游排列，采样点间距不等。2018 年 11 月洪水，2019 年 1 月和 2 月采样。",
+      sourceLabel: "赵磊、史正涛、叶蕾、喜文飞、苏怀 · 《沉积学报》表 2 选点重绘",
+      observations: [["奔子栏",54.21],["夺通村",41.0],["江东村",52.47],["塔城",35.51],["石鼓镇",27.05]],
+      licenseUrl: "https://creativecommons.org/licenses/by/3.0/"
+    },
+    sources: [columnSources.jinshaBay, columnSources.baigeMud, columnSources.shiguPlace],
+    related: ["river-capture-evidence"]
   }]},
   wetlands: {title: "湖边细看", articles: [{
     id: "five-flower-water",
@@ -907,7 +946,7 @@ const columnLibrary = {
     title: "酒标上写着茨中，葡萄长在哪个村？",
     summary: "茨中教堂旁就有葡萄架。霄岭酒庄的瓶子上，村名有时小得要凑近看，有时却印得很大。两种字号，各有各的读法。",
     place: "cizhong",
-    entry: ["cizhong"],
+    entry: ["cizhong","cizhong-church"],
     image: "cizhong",
     sections: [
       ["同一个酒庄，两种写法", [

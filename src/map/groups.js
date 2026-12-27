@@ -184,6 +184,8 @@ const groupComposition={
   'xizhou-shore':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'heqing-basin':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'dulong-valley':{side:180,angle:65,desktopZoom:1.12,mobileZoom:1.32},
+  'benzilan-valley':{side:180,angle:60,maxZoom:108,desktopZoom:1.18,mobileZoom:1.17},
+  'cizhong-valley':{side:180,angle:61,maxZoom:232,desktopZoom:1.26,mobileZoom:1.28},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},

@@ -231,5 +231,11 @@ const closeupForPlace={
   "heqing-xinhua":"close-heqing",
   "heqing-dongcaohai":"close-heqing",
   "dizhengdang":"close-dulong",
-  "bapo":"close-dulong"
+  "bapo":"close-dulong",
+  "helong-bridge":"close-helong-bridge",
+  "jinsha-bend":"close-benzilan",
+  "jinsha-bend-view":"close-benzilan",
+  "dongzhulin":"close-benzilan",
+  "cizhong-bridge":"close-cizhong",
+  "cizhong-church":"close-cizhong"
 };

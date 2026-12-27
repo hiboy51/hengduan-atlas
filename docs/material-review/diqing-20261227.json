@@ -1,0 +1,1040 @@
+{
+  "reviewed": "2026-12-27",
+  "sources": {
+    "bench": {
+      "url": "https://society.yunnan.cn/system/2026/10/24/034180712.shtml",
+      "published": "2026-10-24",
+      "evidence": "云南网《奔子栏镇：金沙江畔木碗红》题下 09:42:45，开篇到贺龙桥讲解员段。",
+      "query": "site:diqing.gov.cn OR site:deqin.gov.cn OR site:yunnan.cn \"香格里拉\" \"奔子栏镇\" \"德钦县\" \"金沙江\" 2026 云南网",
+      "claim": "香格里拉市往德钦县奔子栏镇，贺龙桥跨金沙江。原名伏龙桥，桥板已撤，西岸有群雕。",
+      "limits": "不把德钦县奔子栏写成香格里拉市所属。建造年月未统一，不取。"
+    },
+    "oldBridge": {
+      "url": "https://society.yunnan.cn/system/2026/10/13/034170828.shtml",
+      "published": "2026-10-13",
+      "evidence": "云南网《记者再走长征路 | 贺龙桥：金沙江畔的红色丰碑》题下 17:24，新伏龙桥和“老贺龙桥已停止使用”两段。",
+      "query": "德钦县 奔子栏 贺龙桥 三座 桥 尼西乡 上桥 松园 金沙江 2025 2026 书松 大理 云南",
+      "claim": "旧桥与后来的桥并行。原桥已无桥板，桥塔和钢索仍在。",
+      "limits": "新伏龙桥不必照抄底图作新贺龙桥，勿写车辆从老桥通行。"
+    },
+    "three": {
+      "url": "https://www.diqing.gov.cn/artview/309/17127.html",
+      "published": "2026-10-12",
+      "evidence": "迪庆州政府《从长征渡口到“铁公机”立体交通网络》题下 17:04，“在奔子栏镇与尼西乡之间”一段。",
+      "query": "德钦县 奔子栏 贺龙桥 三座 桥 尼西乡 上桥 松园 金沙江 2025 2026 书松 大理 云南",
+      "claim": "尼西到奔子栏方向列老吊桥、水泥桥及国道 214 线香德二级公路金沙江大桥。",
+      "limits": "不同报道关于新旧桥建成时间有异，舍去数字。观景不代实际跨江主线路径。"
+    },
+    "bend": {
+      "url": "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html",
+      "published": "2024-05-29",
+      "evidence": "新华网《飞阅中国丨俯瞰金沙江大湾》10:29:41，第一、第二图说明。",
+      "query": "site:gov.cn OR site:yunnan.cn OR site:news.cn 金沙江大湾 奔子栏 观景台 子庚 四川 月亮湾 2026",
+      "claim": "大湾在德钦与四川得荣交界，观景台与河弯是两个地物。",
+      "limits": "航拍说明只作地理证据，不作站台视野实拍。"
+    },
+    "drive": {
+      "url": "https://club.m.autohome.com.cn/bbs/thread/27691bfadf78d4de/115783962-1.html",
+      "published": "2026-08-05",
+      "evidence": "汽车之家全顺论坛原帖《38-全顺床车---2026夏季云南雪山行自驾游记（下）》，帖子 115783962 的 tdate 与 t_lasteditdate 均为 2026-08-05 17:53:04。7 月 24 日段检索“离开奔子栏镇”“东竹林寺门口”“几个隧道”。",
+      "query": "\"东竹林寺\" \"奔子栏\" \"大湾\" 自驾 书松村 2026 最新 国道214 走过",
+      "claim": "实走序为奔子栏、金沙江大湾、东竹林寺门口，走改道后的隧道路段至雾浓顶。",
+      "limits": "署名未从静态页核到。记述日、照片上传、缓存生成时间都不代首帖。仅次序参考，不采镜头、价格或隧道长度。"
+    },
+    "ridge": {
+      "url": "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11",
+      "published": "2026-07-06",
+      "evidence": "新华网《滇藏公路通车50周年：山河之间 长路向前》题下 15:53:10，第 11 页胡超拼图说明。",
+      "query": "白马雪山 奔子栏 月亮湾 金沙江大拐弯 东竹林寺 2025 2026 德钦 云南网",
+      "claim": "白马雪山隧道开通后可不经垭口越岭。",
+      "limits": "隧道与旧垭口分开，未证老路通行。"
+    },
+    "county": {
+      "url": "https://deqin.gov.cn/lyzj.html",
+      "published": "2026-10-21",
+      "evidence": "德钦县政府旅游资料页日期 16:46，检索“沿奔子栏镇”“东竹林寺”“茨中教堂”。",
+      "query": "\"东竹林寺\" 书松村 奔子栏 214国道 大湾 2025 2026 site:gov.cn OR site:yunnan.cn OR site:news.cn OR site:diqing.gov.cn",
+      "claim": "奔子栏到白马雪山的地势变化；县内寺院与教堂分列。",
+      "limits": "沿用现库，年度概览仅核所属。没有以页面日期给旧典故续期。"
+    },
+    "terrace": {
+      "url": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+      "published": "2025-07-10",
+      "evidence": "北大流域人居系统研究中心《云南省迪庆藏族自治州德钦县燕门乡茨中村》发布日期，水文环境和人文环境段。",
+      "query": "\"澜沧江\" \"茨中\" \"燕门\" 2025 2026 从 德钦县城 出发 茨中教堂 澜沧江西岸 茨中桥 观察 维西",
+      "claim": "村庄在澜沧江西岸阶地，有引水渠，茨中教堂是其中单体地物。",
+      "limits": "不采防洪因果与地势高差，不将院落中心当作教堂塔尖。"
+    },
+    "grape": {
+      "url": "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml",
+      "published": "2026-12-14",
+      "evidence": "云南网《云南德钦：酒香漫库区 产业绘就乡村振兴新图景》20:04:28，第一、二段。",
+      "query": "茨中 茨古 燕门乡 德钦 澜沧江 茨中大桥 2025 2026 葡萄园 云南日报",
+      "claim": "燕门乡茨中村与澜沧江沿线葡萄种植。",
+      "limits": "报道的 1900—3000 米是库区葡萄种植范围，不给村、桥或教堂。"
+    },
+    "bridge": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E5%A4%A7%E6%A1%A5_-_%E8%88%AA%E6%8B%8D_-_2025-05-11.jpg",
+      "takenOn": "2025-05-11",
+      "evidence": "Wikimedia Commons 瑞丽江的河水《澜沧江茨中大桥 - 航拍 - 2025-05-11》原作者条目，说明“澜沧江茨中大桥航拍”，Date 11 May 2025 10:40:48，Own work。",
+      "query": "\"澜沧江\" \"茨中大桥\" 2025 site:commons.wikimedia.org",
+      "claim": "仅用原片名及拍摄记录与 OSM 命名交叉核对。",
+      "limits": "原片日期只用于影像证据，文件记录上传日 2025-12-19 不作首发或拍摄日期。未验画面和许可，不能当文字来源登记。"
+    },
+    "westRoad": {
+      "url": "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html",
+      "published": "2025-07-04",
+      "evidence": "民夫子《甲辰秋游滇西（二十二）德钦茨中教堂·德贡公路》原帖 08:26:23，首段及图注 1、2、27，离开茨中村一段。",
+      "query": "\"澜沧江\" \"茨中\" \"燕门\" 2025 2026 从 德钦县城 出发 茨中教堂 澜沧江西岸 茨中桥 观察 维西",
+      "claim": "从叶枝沿德维线往茨中，途中越澜沧江，另见教堂大门、教堂葡萄园，离村后走德维线再接德贡公路。",
+      "limits": "不证从升平直去茨中、所过桥名或全年畅通。历史旧址写作茨菇，未据此认定地图上茨古或茨姑。"
+    },
+    "view": {
+      "url": "https://m.yunnan.cn/system/2026/07/15/034083485.shtml",
+      "published": "2026-07-15",
+      "evidence": "云南省文化和旅游厅《毕业旅行来迪庆！高原漫游，尽享盛夏风光》云南网题下 09:16:29。线路“梅里雪山观景带”后。",
+      "query": "\"毕业旅行来迪庆\" \"2026\" site:gov.cn OR site:yunnan.cn 云南文旅",
+      "claim": "从梅里观景一带循国道 214 返回，中途有金沙江大湾观景台，可俯瞰马蹄形河弯。",
+      "limits": "未见更早同题刊本。只核方位和途中停留，不转录景区时效信息。"
+    }
+  },
+  "locations": {
+    "helong-bridge": {
+      "key": "helong-bridge",
+      "title": "贺龙桥（老桥）",
+      "point": [
+        99.3884074,
+        28.17150665
+      ],
+      "method": "midpoint",
+      "source": "https://www.openstreetmap.org/way/1531047422",
+      "version": 3,
+      "edited": "2026-07-06T08:56:40Z",
+      "tags": {
+        "access": "no",
+        "bridge": "yes",
+        "bridge:name": "贺龙桥",
+        "bridge:name:en": "Helong Bridge",
+        "bridge:structure": "suspension",
+        "highway": "footway",
+        "layer": "1",
+        "wikidata": "Q21018233",
+        "wikipedia": "zh:賀龍橋"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=99.262,28.08,99.451,28.209",
+      "grids": [
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "river": [
+        2,
+        759020434,
+        "金沙江"
+      ],
+      "water": [
+        2,
+        759020434,
+        "金沙江"
+      ],
+      "road": [
+        66,
+        1100710474,
+        "马鬃山 - 宁洱"
+      ]
+    },
+    "jinsha-bend-view": {
+      "key": "jinsha-bend-view",
+      "title": "金沙江大湾观景台",
+      "point": [
+        99.2743647,
+        28.2595797
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/4420670364",
+      "version": 5,
+      "edited": "2026-02-19T12:06:31Z",
+      "tags": {
+        "name": "金沙江大湾观景台",
+        "name:en": "Great Bend of Jinsha River Viewpoint",
+        "name:zh": "金沙江大湾观景台",
+        "tourism": "viewpoint"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=99.19,28.20,99.37,28.335",
+      "grids": [
+        [
+          30,
+          "core-benzilan"
+        ],
+        [
+          53,
+          "close-benzilan"
+        ],
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "benzilan",
+        [
+          99.29906,
+          28.24462
+        ]
+      ],
+      "distanceOldM": 2945,
+      "river": [
+        816,
+        759020437,
+        "金沙江"
+      ],
+      "water": [
+        816,
+        759020437,
+        "金沙江"
+      ],
+      "road": [
+        70,
+        444602811,
+        null
+      ]
+    },
+    "jinsha-bend": {
+      "key": "jinsha-bend",
+      "title": "金沙江大湾",
+      "point": [
+        99.2821652,
+        28.2631404
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/13580311657",
+      "version": 1,
+      "edited": "2026-02-19T12:17:29Z",
+      "tags": {
+        "alt_name": "金沙江大湾",
+        "name": "金沙江大拐湾",
+        "tourism": "attraction"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=99.19,28.20,99.37,28.335",
+      "grids": [
+        [
+          30,
+          "core-benzilan"
+        ],
+        [
+          53,
+          "close-benzilan"
+        ],
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "benzilan",
+        [
+          99.29906,
+          28.24462
+        ]
+      ],
+      "distanceOldM": 2647,
+      "river": [
+        27,
+        759020434,
+        "金沙江"
+      ],
+      "water": [
+        27,
+        759020434,
+        "金沙江"
+      ],
+      "road": [
+        91,
+        1239901894,
+        "马鬃山 - 宁洱"
+      ]
+    },
+    "dongzhulin": {
+      "key": "dongzhulin",
+      "title": "东竹林寺",
+      "point": [
+        99.23224309,
+        28.26514225
+      ],
+      "method": "multipolygon-net-area-centroid",
+      "source": "https://www.openstreetmap.org/relation/6195269",
+      "version": 8,
+      "edited": "2025-08-13T09:29:22Z",
+      "tags": {
+        "alt_name:en": "Dongzhulin Monastery",
+        "alt_name:zh": "噶丹·东竹林寺",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "tibetan",
+        "historic": "monastery",
+        "name": "东竹林寺",
+        "name:en": "Ganden Döndrubling",
+        "religion": "buddhist",
+        "type": "multipolygon",
+        "wikidata": "Q1240535",
+        "wikipedia": "zh:东竹林寺"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=99.19,28.20,99.37,28.335",
+      "grids": [
+        [
+          53,
+          "close-benzilan"
+        ],
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "river": [
+        4757,
+        759020437,
+        "金沙江"
+      ],
+      "water": [
+        4757,
+        759020437,
+        "金沙江"
+      ],
+      "road": [
+        290,
+        1239901897,
+        "西澜线"
+      ]
+    },
+    "cizhong-bridge": {
+      "key": "cizhong-bridge",
+      "title": "茨中大桥",
+      "point": [
+        98.90979945,
+        28.02828885
+      ],
+      "method": "midpoint",
+      "source": "https://www.openstreetmap.org/way/640631069",
+      "version": 4,
+      "edited": "2026-06-11T09:15:57Z",
+      "tags": {
+        "bridge": "yes",
+        "highway": "tertiary",
+        "layer": "1",
+        "name": "茨中大桥",
+        "source": "Sentinel - s2cloudless-2019_3857"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.82,27.98,98.96,28.17",
+      "grids": [
+        [
+          30,
+          "core-cizhong"
+        ],
+        [
+          60,
+          "close-cizhong"
+        ],
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "cizhong",
+        [
+          98.9061866,
+          28.0287261
+        ]
+      ],
+      "distanceOldM": 359,
+      "river": [
+        41,
+        859176884,
+        "澜沧江"
+      ],
+      "water": [
+        41,
+        859176884,
+        "澜沧江"
+      ],
+      "road": [
+        202,
+        1528490631,
+        "德勐线"
+      ]
+    },
+    "cizhong-church": {
+      "key": "cizhong-church",
+      "title": "茨中教堂院落",
+      "point": [
+        98.90616042,
+        28.03329607
+      ],
+      "method": "polygon",
+      "source": "https://www.openstreetmap.org/way/737769641",
+      "version": 3,
+      "edited": "2026-07-09T07:25:07Z",
+      "tags": {
+        "alt_name": "茨中圣心堂",
+        "amenity": "place_of_worship",
+        "denomination": "roman_catholic",
+        "from": "1906",
+        "name": "茨中天主教堂",
+        "name:en": "Cizhong Catholic Church",
+        "name:es": "Iglesia católica de Cizhong",
+        "name:fr": "Église catholique de Cizhong",
+        "religion": "christian",
+        "wikidata": "Q3585469",
+        "wikimedia_commons": "Category:Sacred Heart Church, Tsedro",
+        "wikipedia": "zh:茨中聖心堂"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.82,27.98,98.96,28.17",
+      "grids": [
+        [
+          30,
+          "core-cizhong"
+        ],
+        [
+          60,
+          "close-cizhong"
+        ],
+        [
+          760,
+          "range-nu"
+        ],
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "cizhong",
+        [
+          98.9061866,
+          28.0287261
+        ]
+      ],
+      "distanceOldM": 508,
+      "river": [
+        376,
+        859176884,
+        "澜沧江"
+      ],
+      "water": [
+        376,
+        859176884,
+        "澜沧江"
+      ],
+      "road": [
+        594,
+        1528490631,
+        "德勐线"
+      ]
+    }
+  },
+  "selection": [
+    {
+      "id": "helong-bridge",
+      "title": "贺龙桥（老桥）",
+      "point": [
+        99.3884074,
+        28.17150665
+      ],
+      "group": "0.45",
+      "status": "new",
+      "aliases": [
+        "老贺龙桥",
+        "伏龙桥"
+      ],
+      "sources": [
+        "bench",
+        "oldBridge",
+        "three"
+      ],
+      "observation": "奔子栏镇叶央村。旧吊桥、新桥与国道桥均跨金沙江，旧桥仅存桥塔、钢索等。",
+      "limit": "原桥非通行点。东边红军桥 373728117、北边镇区悬索桥 500788499 均别处。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "benzilan",
+      "title": "奔子栏镇",
+      "point": [
+        99.3020134,
+        28.243502
+      ],
+      "group": "0.45",
+      "status": "retain",
+      "aliases": [
+        "奔子栏镇"
+      ],
+      "sources": [
+        "bench",
+        "three",
+        "county"
+      ],
+      "observation": "行政区改正为云南德钦。镇点 332546413 与奔子栏社区节点 10220086910 相距约 33 米。",
+      "limit": "本表坐标仅用于复核。旧点在镇区内偏西约 316 米，不因点名中心差异强制移动。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "jinsha-bend-view",
+      "title": "金沙江大湾观景台",
+      "point": [
+        99.2743647,
+        28.2595797
+      ],
+      "group": "0.45",
+      "status": "new",
+      "aliases": [
+        "金沙江大湾观景台"
+      ],
+      "sources": [
+        "view",
+        "bend",
+        "drive"
+      ],
+      "observation": "镇区西北，点在观景区轮廓 1480644373 内，位于弯道目标点西南。",
+      "limit": "视线须核成品。不能取平台多边形任意点或停车场，不拿航拍图充站台视野。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "jinsha-bend",
+      "title": "金沙江大湾",
+      "point": [
+        99.2821652,
+        28.2631404
+      ],
+      "group": "0.45",
+      "status": "target",
+      "aliases": [
+        "金沙江大湾",
+        "金沙江大拐湾"
+      ],
+      "sources": [
+        "bend",
+        "view"
+      ],
+      "observation": "得荣县与德钦县交界，江弯目标点在 OSM 金沙江线约 27 米范围。",
+      "limit": "河弯与平台分开。石鼓长江第一湾、其他月亮湾不同地物。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "dongzhulin",
+      "title": "东竹林寺",
+      "point": [
+        99.23224309,
+        28.26514225
+      ],
+      "group": "0.45",
+      "status": "check-image",
+      "aliases": [
+        "东竹林寺"
+      ],
+      "sources": [
+        "drive",
+        "county"
+      ],
+      "observation": "行程到寺门，建筑范围 6195269 净面积质心定位。",
+      "limit": "组成外圈 2017，内圈 2016，限作技术几何。门口非建筑中心，文保碑 13999497273 偏西近 4 公里，不采用碑点。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "cizhong-bridge",
+      "title": "茨中大桥",
+      "point": [
+        98.90979945,
+        28.02828885
+      ],
+      "group": "0.45",
+      "status": "new",
+      "aliases": [],
+      "sources": [
+        "westRoad",
+        "terrace",
+        "grape",
+        "bridge"
+      ],
+      "observation": "桥线中点与茨中村原点相距约 359 米，OSM 640631069 与澜沧江 859176884 相交。",
+      "limit": "桥名来自地理矢量，原作者条目标题交叉核对，不能把原帖不具名渡江处直接认作此桥。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "cizhong-church",
+      "title": "茨中教堂院落",
+      "point": [
+        98.90616042,
+        28.03329607
+      ],
+      "group": "0.45",
+      "status": "new",
+      "aliases": [
+        "茨中天主教堂"
+      ],
+      "sources": [
+        "terrace",
+        "county",
+        "westRoad"
+      ],
+      "observation": "教堂院落在茨中村图钉北约 508 米，教堂葡萄园可由实访图注 27 核名。",
+      "limit": "村与教堂独立，原 cizhong 别名“茨中教堂”应去重。院落质心非钟楼，葡萄园不做具体地块圈划。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "yanmen",
+      "title": "燕门乡",
+      "point": [
+        98.9061425,
+        28.0314139
+      ],
+      "group": "0.45",
+      "status": "hold",
+      "aliases": [],
+      "sources": [
+        "terrace",
+        "grape"
+      ],
+      "observation": "燕门乡茨中村有据，乡级点在茨中村与教堂之间。",
+      "limit": "迁驻地原公告失链。无必要另立乡点或按原拖拉村作必经站。",
+      "acceptedElevation": null
+    },
+    {
+      "id": "cigu",
+      "title": "茨姑（茨古待核）",
+      "point": [
+        98.8989961,
+        28.0105629
+      ],
+      "group": "0.45",
+      "status": "hold",
+      "aliases": [],
+      "sources": [
+        "westRoad"
+      ],
+      "observation": "底图写茨姑，历史叙述有茨菇、茨古等写法。",
+      "limit": "节点 2021-09-26。村、河谷、旧堂址未能逐一对齐，不作别名或路序。",
+      "acceptedElevation": null
+    }
+  ],
+  "segments": [
+    {
+      "type": "bridge-comparison",
+      "ids": [
+        "nixi",
+        "helong-bridge",
+        "benzilan"
+      ],
+      "sources": [
+        "three",
+        "bench",
+        "oldBridge"
+      ],
+      "scope": "尼西至奔子栏途中比较三座桥，不穿过已撤桥板的老贺龙桥。"
+    },
+    {
+      "type": "ridge",
+      "ids": [
+        "benzilan",
+        "jinsha-bend-view",
+        "dongzhulin",
+        "wunongding-village",
+        "deqin"
+      ],
+      "sources": [
+        "drive",
+        "view",
+        "ridge",
+        "county"
+      ],
+      "scope": "大湾与寺入口先后可查，经隧道往雾浓顶一带。雾浓顶村、观景台、旧城不能互代，车主行程只到雾浓顶。"
+    },
+    {
+      "type": "view",
+      "ids": [
+        "jinsha-bend-view",
+        "jinsha-bend"
+      ],
+      "sources": [
+        "bend",
+        "view"
+      ],
+      "scope": "平台面向东北偏东的江弯。"
+    },
+    {
+      "type": "compare",
+      "ids": [
+        "benzilan",
+        "baima-pass"
+      ],
+      "sources": [
+        "ridge",
+        "county"
+      ],
+      "scope": "旧路翻垭口只作对照。"
+    },
+    {
+      "type": "local",
+      "ids": [
+        "cizhong-bridge",
+        "cizhong",
+        "cizhong-church"
+      ],
+      "sources": [
+        "westRoad",
+        "terrace",
+        "grape",
+        "bridge"
+      ],
+      "scope": "从江面至西岸村庄，再到偏北的院落，对照地形。"
+    },
+    {
+      "type": "reject",
+      "ids": [
+        "deqin",
+        "cizhong"
+      ],
+      "sources": [
+        "westRoad"
+      ],
+      "scope": "从叶枝沿德维线到茨中的实走不证明从升平沿同一路南下。"
+    }
+  ],
+  "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+  "searches": {
+    "benzilan": {
+      "query": "Benzilan 奔子栏镇街道 天际线 航拍 2025 2026 飞阅",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E8%A1%97%E9%81%93_-_2025-05-09_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Aerial_photographs_of_Deqin",
+        "https://www.news.cn/photo/20240524/f8f74000a28f470e9bbf8710074893be/c.html",
+        "https://www.news.cn/20260921/f3bf497a68da4623ac7da5a46d05c47c/c.html"
+      ],
+      "result": "首选镇区河岸，另备街道地面视角。瓦卡桥专题不能代替旧桥。"
+    },
+    "jinsha-bend": {
+      "query": "Jinsha River Benzilan 德钦县金沙江大拐弯 月亮湾 金沙江大湾 2026年7月1日 滇藏公路",
+      "checked": [
+        "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=2",
+        "https://www.news.cn/local/20260706/eef1618556b34ac49d0ebd583618e2c0/c.html",
+        "https://commons.wikimedia.org/wiki/File:云南，月亮湾.jpg",
+        "https://commons.wikimedia.org/wiki/File:德钦县金沙江大拐弯-888616.jpg"
+      ],
+      "result": "Commons 月亮湾2012、另一图2015年已发表。新华社原稿组图2明确年月日、完整江湾，取地点不取观景。"
+    },
+    "jinsha-bend-view": {
+      "query": "金沙江大湾观景台 奔子栏 观景平台 站在观景台上 2026 2025 年 月 日 site:meipian.cn",
+      "checked": [
+        "https://www.meipian.cn/5ndabnbc",
+        "https://www.news.cn/local/20260706/eef1618556b34ac49d0ebd583618e2c0/c.html",
+        "https://www.thepaper.cn/newsDetail_forward_23475373",
+        "https://www.meipian.cn/50evj46k",
+        "https://www.8264.com/youji/5697827.html"
+      ],
+      "result": "分查平台与视线。新华社胡超稿图2从空中见停车场、建筑、大湾同框，非观景机位。老谈当日行程有路标、台面、栏杆和江湾连续实拍。"
+    },
+    "dongzhulin": {
+      "query": "东竹林寺 奔子栏 Dongzhulin Monastery 2025",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_2025-05-09_17.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Dongzhulin_Monastery",
+        "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_2025-05-09_01.jpg"
+      ],
+      "result": "按坐标和寺院建筑选取，西侧塔巴林寺不混用。"
+    },
+    "cizhong-bridge": {
+      "query": "茨中大桥 澜沧江茨中桥 2025 德钦 Cizhong Bridge",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E5%A4%A7%E6%A1%A5_-_%E8%88%AA%E6%8B%8D_-_2025-05-11.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E6%A1%A5_-_2025-05-11.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Bridges_over_Lancang_River_in_Deqin",
+        "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E7%87%95%E9%97%A8%E4%B9%A1%E5%A4%A7%E6%A1%A5_-_2025-05-11.jpg"
+      ],
+      "result": "桥面坐标与大桥东岸落点吻合。排除北侧燕门乡大桥，另选茨中大桥航拍可见两岸。"
+    },
+    "cizhong-church": {
+      "query": "茨中教堂 茨中天主教堂 Sacred Heart Church Tsedro 2025",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_%E8%88%AA%E6%8B%8D_-_2025-05-11_03.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Sacred_Heart_Church,_Tsedro",
+        "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_04.jpg"
+      ],
+      "result": "首选院内钟楼正面。航拍可见葡萄园，不以村镇为教堂替代。"
+    }
+  },
+  "extraSearch": "老贺龙桥 奔子栏 老桥 叶央 金沙江 贺龙桥 Wikimedia Commons 2025 瑞丽江的河水。核贺龙桥 01 及另一张桥塔，不借红军桥。",
+  "images": {
+    "jinsha-bend": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "滇藏公路：一路好风光-新华网",
+        "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=2",
+        "figure": "第2页（第2图）",
+        "takenOn": "2026-07-01",
+        "dateEvidence": "原图图注明完整年月日2026年7月1日。",
+        "author": "江文耀（新华社）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "金沙江大湾主体，未在图注指定观景台。只作江湾地点照。"
+      }
+    ],
+    "jinsha-bend-view": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "2026年云南雨崩徒步（一）青岛～丽江～香格里拉～德钦✌️",
+        "url": "https://www.meipian.cn/5ndabnbc",
+        "figure": "金沙江大湾段第4图（正文静态图95）",
+        "takenOn": "2026-06-07",
+        "dateEvidence": "游记当日段写明抵达金沙江大湾观景平台。同段第4、5张OnePlus原摄水印2026/6/7，末图另有2026/06/07。文中另标网图为早些时候石鼓长江第一湾。",
+        "author": "老谈（美篇原帖作者及图上水印，未另署执机者）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "可见金沙江大湾标志、红色木栏和台面。"
+      },
+      {
+        "type": "external",
+        "role": "observation",
+        "source": "2026年云南雨崩徒步（一）青岛～丽江～香格里拉～德钦✌️",
+        "url": "https://www.meipian.cn/5ndabnbc",
+        "figure": "金沙江大湾段第2图（正文静态图93）",
+        "takenOn": "2026-06-07",
+        "dateEvidence": "游记当日段写明抵达金沙江大湾观景平台。同段第4、5张OnePlus原摄水印2026/6/7，末图另有2026/06/07。文中另标网图为早些时候石鼓长江第一湾。本张按当日同地连续组图归日，未另见独立EXIF。",
+        "author": "老谈（美篇原帖作者及图上水印，未另署执机者）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "正望Ω形大湾，右下栏角、前坡沟脊、江心山及沿江公路与同组第5、6图吻合。"
+      },
+      {
+        "type": "external",
+        "role": "observation",
+        "source": "2026年云南雨崩徒步（一）青岛～丽江～香格里拉～德钦✌️",
+        "url": "https://www.meipian.cn/5ndabnbc",
+        "figure": "金沙江大湾段第5图（正文静态图96）",
+        "takenOn": "2026-06-07",
+        "dateEvidence": "游记当日段写明抵达金沙江大湾观景平台。同段第4、5张OnePlus原摄水印2026/6/7，末图另有2026/06/07。文中另标网图为早些时候石鼓长江第一湾。",
+        "author": "老谈（美篇原帖作者及图上水印，未另署执机者）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "备选，前景有背影、木平台和栏杆，可同时定位观景朝向。"
+      }
+    ],
+    "dongzhulin": [
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "东竹林寺 - 2025-05-09 17.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_2025-05-09_17.jpg",
+        "dimensions": [
+          5328,
+          4000
+        ],
+        "takenOn": "2025-05-09",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-09 18:19:21",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "地面侧看金顶、红墙、白墙与台地。",
+        "cameraLonLat": [
+          99.231102,
+          28.265635
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      },
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "东竹林寺 - 航拍 - 2025-05-09 01.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+        "dimensions": [
+          4032,
+          2268
+        ],
+        "takenOn": "2025-05-09",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-09 18:07:16",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "航拍正殿、围廊与院落，限寺院自身。",
+        "cameraLonLat": [
+          99.232886,
+          28.265217
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      }
+    ],
+    "cizhong-bridge": [
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "澜沧江茨中大桥 - 航拍 - 2025-05-11.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E5%A4%A7%E6%A1%A5_-_%E8%88%AA%E6%8B%8D_-_2025-05-11.jpg",
+        "dimensions": [
+          4032,
+          2268
+        ],
+        "takenOn": "2025-05-11",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:40:48",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "由上游沿澜沧江向下游航拍茨中大桥，桥面贯通两岸，西岸聚落在右。",
+        "cameraLonLat": [
+          98.910048,
+          28.03322
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      },
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "澜沧江茨中桥 - 2025-05-11.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E6%A1%A5_-_2025-05-11.jpg",
+        "dimensions": [
+          5712,
+          4284
+        ],
+        "takenOn": "2025-05-11",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:11:43",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "桥东端向西拍桥面和对岸聚落。",
+        "cameraLonLat": [
+          98.911103,
+          28.028272
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      }
+    ],
+    "cizhong-church": [
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "茨中教堂 - 2025-05-11 01.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_01.jpg",
+        "dimensions": [
+          5303,
+          3981
+        ],
+        "takenOn": "2025-05-11",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:30:29",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "院中地面正对主立面，钟楼、拱门和屋檐完整。",
+        "cameraLonLat": [
+          98.905303,
+          28.033692
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      },
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "茨中教堂 - 航拍 - 2025-05-11 03.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_%E8%88%AA%E6%8B%8D_-_2025-05-11_03.jpg",
+        "dimensions": [
+          4032,
+          2268
+        ],
+        "takenOn": "2025-05-11",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:38:13",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "侧后方航拍教堂，葡萄架与主建筑相邻。",
+        "cameraLonLat": [
+          98.905862,
+          28.032811
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      }
+    ],
+    "helong-bridge": [
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "贺龙桥 - 2025-05-09 01.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E9%BE%99%E6%A1%A5_-_2025-05-09_01.jpg",
+        "dimensions": [
+          5328,
+          4000
+        ],
+        "takenOn": "2025-05-09",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal Taken on 9 May 2025, 13:08:02",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "首选地点。西端附近，红星桥塔、拆去面板的悬索桥、对岸山壁红旗雕塑、沿岸高架路同时可辨；原片说明明确为停用的旧桥。",
+        "cameraLonLat": [
+          99.387932,
+          28.170835
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      },
+      {
+        "type": "embed",
+        "role": "place",
+        "file": "贺龙桥 - 桥面 - 2025-05-09 02.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E9%BE%99%E6%A1%A5_-_%E6%A1%A5%E9%9D%A2_-_2025-05-09_02.jpg",
+        "dimensions": [
+          5328,
+          4000
+        ],
+        "takenOn": "2025-05-09",
+        "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-09 13:06:36",
+        "author": "瑞丽江的河水",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "备选地点细部。桥轴方向，桥面横梁、吊索与对岸红旗，机位坐标只宜作近似定位。",
+        "cameraLonLat": [
+          99.387932,
+          28.170835
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      }
+    ]
+  },
+  "decisions": [
+    "奔子栏原点在镇内，保留位置，保留聚落和景点两类，区县改成德钦，保留原航拍图与俯视镇区的用途。老桥两篇报道建造年份不合，取停用、撤板与桥塔形制。原名伏龙桥，区别于后来并行的新伏龙桥，游线不把已拆桥板的旧桥列成过江通道。",
+    "观景台在江弯西南，平台与水面约 860 米。实看美篇连续照片。观景与地点分别用大湾段第 2、4 图。独立河弯采用新华社第 2 页，不用它指认观景台。东竹林寺定位外轮廓内，措辞只到寺院，未取入口或文保碑。桥、平台、河弯与寺院均用 2026-10-25 产品，阴影处不辨具体建筑。保留各自网格值。",
+    "茨中原有葡萄架和教堂侧影用于村景和文章，院落改用单独的正立面。新桥照据相片和村岸位置辨别朝向。桥名以原片和地理几何核对。葡萄园只随村，不画范围。三处共用茨中核心图。"
+  ]
+}
