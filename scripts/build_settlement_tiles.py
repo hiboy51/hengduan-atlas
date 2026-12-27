@@ -25,6 +25,7 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-dulong": ("独龙江河谷", [98.323, 27.883], (17, 55), 45, 4),
     "close-xizhou": ("喜洲与周城", [100.13, 25.875], (16, 18), 20, 2),
     "close-heqing": ("鹤庆坝", [100.19, 26.612], (14, 14), 20, 2),
     "close-jianchuan": ("剑川古城到沙溪", [99.897, 26.432], (18, 36), 30, 3),

@@ -1593,5 +1593,45 @@
     ],
     "basis": "东南方向的水面在漾弓江流域，只作方位对照，不据泛称草海湿地的路线判断去过东草海。",
     "source": "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html"
+  },
+  {
+    "id": "ugong",
+    "categories": [
+      "dulong"
+    ],
+    "basis": "贡山县城坐落在高黎贡山东侧，西行转独龙江公路，和怒江北上线共用县城。",
+    "source": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+  },
+  {
+    "id": "group:dulong-valley",
+    "categories": [
+      "dulong"
+    ],
+    "basis": "翻山到独龙江流域。隧道与扩建分期，位置只用于旅行地理观察。",
+    "source": "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"
+  },
+  {
+    "id": "dugong",
+    "categories": [
+      "dulong"
+    ],
+    "basis": "乡驻地在孔当，集镇点不是办公楼。",
+    "source": "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"
+  },
+  {
+    "id": "dizhengdang",
+    "categories": [
+      "dulong"
+    ],
+    "basis": "以孔当为起点往北看独龙江乡北部的迪政当村。不以雄当组代替村庄。",
+    "source": "https://www.chinanews.com.cn/sh/2024/03-31/10190518.shtml"
+  },
+  {
+    "id": "bapo",
+    "categories": [
+      "dulong"
+    ],
+    "basis": "另从孔当往南，巴坡村在独龙江边。上一个支段不直连到此。",
+    "source": "https://society.yunnan.cn/system/2026/07/05/034068609.shtml"
   }
 ]

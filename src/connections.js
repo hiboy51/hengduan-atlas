@@ -1,4 +1,7 @@
 const placeConnections = {
+  "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
+  "bapo":[["dugong","往上游回到孔当，找集镇南边的桥"]],
+  "dizhengdang":[["dugong","顺江往南，看孔当的房子怎样沿河弯排开"]],
   "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往南到沙溪，看古戏台对面是哪座寺院"]],
   "jianhu":[["yujin-bridge","顺着水系往南，到沙溪看玉津桥下的河道"]],
   "sideng-square":[["yujin-bridge","沿河往南找玉津桥"],["beilong","另访东北面的北龙村，找旧粮仓改成的书局"]],
@@ -321,7 +324,7 @@ const placeConnections = {
   "yangtze-first-bend":[["longpan","从石鼓顺江向北，看龙蟠乡旁的河岸平地"],["tiger","顺金沙江到虎跳峡，看江面怎样收进陡坡之间"]],
   kawagebo:[['mingyong','沿卡瓦格博东坡向下，找明永冰川的冰舌']],
   "bing":[["bing-town","沿江往北，在开阔的坝子里找丙中洛镇"],["ugong","顺怒江到贡山县城，找河岸与山脚之间的街区"]],
-  "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["naba","沿江向南到普拉底，看房屋聚在河谷的哪一侧"]],
+  "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["dugong","穿过高黎贡山，在独龙江东岸找孔当集镇"]],
   "naba":[["ugong","往上游看贡山县城，找两岸街区之间的桥"],["fugong","向下游看福贡县城，比较街区沿江延伸的长度"]],
   chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
   yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["dege-town","穿过雀儿山隧道，看看德格县城怎样顺着两条河铺开"]],
@@ -454,6 +457,11 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "dulong-portrait":{
+    1:["ugong","在怒江边找贡山县城","从怒江边往西看，几道深沟从县城背后伸进山里。"],
+    2:["dugong","从孔当找独龙江两岸","从集镇南边的桥往上游看。房子排成一道弧，河湾另一侧是连成片的树林。"],
+    3:["dizhengdang","沿独龙江往北到迪政当村","顺着江水往南看，河谷转过一个弯，两边的山脚又靠到了一起。"]
+  },
   "shaxi-paving":{
     1:["sideng-square","在四方街找东边的河弯","从屋顶密集的寺登村往东看。河道在村边拐了个弯，玉津桥就在四方街南边。"],
     2:["beilong","隔着田地看北龙村和寺登村","把地图缩小一点。从北龙村往西南看，黑潓江穿过两村之间的田地。"]

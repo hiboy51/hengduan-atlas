@@ -1,4 +1,9 @@
 const columnSources = {
+  duRoad: ["中新网陆希成、刘冉阳 · 从怒江翻高黎贡山到独龙江，驿道、公路与隧道","https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"],
+  duValley: ["《人民日报》杨文明 · 五次进独龙江，迪政当村到乡里的路","https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"],
+  duPost: ["云南网李寿华 · 子光荣在孔当集市分拣快件，往南北两头送","https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"],
+  duPackages: ["《人民日报》李茂颖 · 送进独龙江的牙刷、冰箱和寄出去的蜂蜜","https://paper.people.com.cn/rmrb/pc/attachement/202412/19/0155dd14-2fd8-46ad-a7a5-66a2b5bf6344.pdf#page=1"],
+  duPortrait: ["《新华每日电讯》陶冶 · 去迪政当村拍证件照和合影","https://www.news.cn/20260313/2e1e43a696c04f0480f0df6e40348243/c.html"],
   shaxiPaving: ["《农民日报》陈艺娇 · 黄印武讲四方街的旧石板，北龙村的水泥路改铺石板","https://m.thepaper.cn/newsDetail_forward_22461981"],
   shaxiMarket: ["《人民日报》张帆、李茂颖 · 四方街到东寨门的小巷、玉津桥与黑潓江","https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1"],
   shaxiGate: ["云南网 · 过玉津桥进寨门，四方街两侧的戏台与兴教寺","https://m.yunnan.cn/system/2022/11/18/032357941.shtml"],
@@ -267,6 +272,34 @@ const columnLibrary = {
     },
     sources: [columnSources.shaxiPaving, columnSources.shaxiMarket, columnSources.shaxiGate, columnSources.shaxiAlbum],
     related: ["dege-printing-blocks"]
+  }, {
+    id: "dulong-portrait",
+    title: "在独龙江，拍完证件照，老人又想拍一张",
+    summary: "以前，独龙江的村民拍张证件照，得翻过高黎贡山去怒江边的贡山县城，来回要一整天。后来，照相的人把设备带进了村。",
+    place: "dugong",
+    entry: ["ugong","dugong","bapo","dizhengdang"],
+    sections: [
+      ["从一条江到另一条江", [
+        "从贡山县城出发，沿怒江往北，去的是丙中洛。到独龙江要往西。两条江各走各的山谷，中间隔着高黎贡山。",
+        "早年沿驿道赶马翻山，得走上好几天。1999 年，简易公路通了，冬春遇上大雪，路还是会断。2014 年，独龙江公路隧道贯通。",
+        "《人民日报》记者杨文明十年里五次进独龙江。他记得，隧道打通后，山路上两辆车迎面碰到，还得找留出来的空地错车。等到公路拓宽，有些拐得最急的弯也裁直了。"
+      ]],
+      ["孔当集市的两辆车", [
+        "翻过高黎贡山，到了独龙江边，乡政府就在孔当。巴坡村人子光荣把快递店开在了孔当集市。天刚亮，他就把头一天运进山的包裹分好，往江两岸送。",
+        "子光荣有一辆皮卡、一辆摩托车。往村里送的东西，小到牙刷，大到冰箱。反过来，山里的蜂蜜也能装进包裹寄出去。",
+        "云报全媒体记者李寿华在 2026 年 11 月记下了两家分店的位置。以孔当为起点，往南是子光荣的家乡巴坡，往北是独龙江乡最北边的村子迪政当。"
+      ]],
+      ["两把椅子并排放", [
+        "去迪政当村的那天，民警余润强包里带着糖。每回进村碰见孩子，他都会分几颗。这一趟，他还带上了拍证件照的设备。同行的新华社记者陶冶跟着他到了李文仕老人家。",
+        "余润强布好景，帮老人调好坐姿，请她把头稍稍往左偏。证件照拍完，老伴问，能不能给他俩也拍一张？",
+        "陶冶拍下的合影里，两位老人并排坐着，老伴的双手拢在膝头。报道里还有一个照片上看不见的动作。两人刚坐定，老伴忽然握住了李文仕的手。结婚几十年，这是他们的第一张正式合影。"
+      ]]
+    ],
+    fieldReferences: {
+      2: ["dugong","place"]
+    },
+    sources: [columnSources.duRoad, columnSources.duValley, columnSources.duPost, columnSources.duPackages, columnSources.duPortrait],
+    related: ["laomudeng-names"]
   }]},
   ranges: {title: "看山与看天", articles: [{
     id: "siguniang-ridge",

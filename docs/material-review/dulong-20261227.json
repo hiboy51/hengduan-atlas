@@ -1,0 +1,572 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "satellite/detail-satellite.js/core-dugong",
+      "old": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RML_20261013_0_L2A",
+      "query": "独龙江乡驻地 孔当集镇 河弯 巴坡 Sentinel 47RML / 47RMM 2026-11-14",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RML_20261013_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RML_20261114_0_L2A",
+        "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml",
+        "https://www.openstreetmap.org/node/2794531354",
+        "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+        "https://www.news.cn/photo/20250523/217f3ab4c6924e979bb8ce730100865d/c.html?page=2"
+      ],
+      "selected": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RML_20261114_0_L2A"
+      ],
+      "note": "旧图钉靠近巴坡，原片没有覆盖乡驻地。在新河谷组内重取孔当 10 米近景，保留独龙江乡 ID。"
+    }
+  ],
+  "sources": {
+    "seat": {
+      "url": "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml",
+      "published": "2026-11-25",
+      "evidence": "云报全媒体李寿华《众人共耕耘 山乡展新颜》云南网 07:57，检索“乡政府所在地孔当集市”“巴坡村、迪政当村”。",
+      "query": "\"独龙江乡政府所在地\" \"孔当\" 乡驻地 2025 2026 独龙江 河谷 孔当村 site:news.cn OR site:people.com.cn OR site:gov.cn OR site:yunnan.cn",
+      "claim": "乡驻地在孔当集镇。巴坡与迪政当分列南北村寨。",
+      "limits": "用集镇代表点，不指定政府办公楼。"
+    },
+    "cross": {
+      "url": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+      "published": "2026-10-14",
+      "evidence": "陆希成、刘冉阳《中国唯一独龙族怒族自治县贡山走过七十载苦与甘》中国新闻网 10:25:36。开篇、独龙江公路隧道和孔玉花段。",
+      "query": "独龙江 孔当村 贡山县城 高黎贡山 隧道 公路 全线 通车 2025 2026 走访 2026",
+      "claim": "由贡山县城往西跨高黎贡山进入独龙江谷。旧有驿道与简易公路，2014 年 4 月 10 日隧道贯通。普卡旺属孔当村。",
+      "limits": "贯通当天未正式通车。2025 年水毁记录不代表当前状况。"
+    },
+    "south": {
+      "url": "https://society.yunnan.cn/system/2026/07/05/034068609.shtml",
+      "published": "2026-07-05",
+      "evidence": "云南网《云南贡山县：一山青绿藏生机》题下 10:10，余晓华草果地段。",
+      "query": "独龙江 孔当 下游 巴坡 马库 向南 2025 2026 云南 贡山 记者",
+      "claim": "独龙江畔巴坡村有草果种植。",
+      "limits": "村址不等于报道中某片林地。"
+    },
+    "road": {
+      "url": "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm",
+      "published": "2024-01-06",
+      "evidence": "《大山深处路通达》人民日报第 4 版。首段、“记者五进独龙江”“最北边的迪政当村”。",
+      "query": "\"独龙江\" \"大山深处路通达\" site:paper.people.com.cn",
+      "claim": "县城至独龙江乡由山路至隧道、再扩建分阶段。记者续访北侧迪政当。",
+      "limits": "旧里程、时耗和车道状况不作通行依据。"
+    },
+    "northVillage": {
+      "url": "https://www.chinanews.com.cn/sh/2024/03-31/10190518.shtml",
+      "published": "2024-03-31",
+      "evidence": "中新社《中缅边境怒江迪政当村：传统与现代相融》中国新闻网 12:27:31，前两段。",
+      "query": "site:chinanews.com.cn \"迪政当村\" 2024年3月31日 传统与现代相融",
+      "claim": "迪政当行政村在独龙江乡最北部。",
+      "limits": "不把村整体描述套在雄当某户。"
+    },
+    "north": {
+      "url": "https://www.yncaw.gov.cn/html/2024/nxrnxs_0313/119458.html",
+      "published": "2024-03-13",
+      "evidence": "云南长安网《太古秘境 独龙江畔 她们美丽“绽放”》题下日期及李玉花段。",
+      "query": "\"独龙江乡\" \"雄当\" 迪政当 自然村 2026 site:yunnan.cn OR site:news.cn OR site:people.com.cn OR site:gov.cn",
+      "claim": "雄当小组隶属独龙江乡迪政当村委会。",
+      "limits": "雄当和迪政当行政村同属一个层级体系，组点不指村委会驻地。"
+    },
+    "upper": {
+      "url": "https://paper.people.com.cn/rmrb/pc/attachement/202602/11/66a6287b-a8f2-4cc4-a55d-bd620b792b11.pdf#page=1",
+      "published": "2026-02-11",
+      "evidence": "人民日报第 20 版副刊，原版 PDF 第 1 页，“从迪政当到雄当”。",
+      "query": "\"雄当\" \"一声\" 李玉花 迪政当 site:paper.people.com.cn 2026",
+      "claim": "作者记录从迪政当到雄当的行程序。",
+      "limits": "不据文学描述推断实时道路状况或通行条件。"
+    },
+    "tributary": {
+      "url": "https://mzzj.yn.gov.cn/html/2024/chanyexing_0410/53447.html",
+      "published": "2024-04-10",
+      "evidence": "贡山县委宣传部《云南独龙江：农文旅融合发展 普卡旺“网红打卡”旅游景点再现新活力》云南省民族宗教事务委员会页面 09:46:25，村民小组和小吊桥段。",
+      "query": "独龙江乡 \"普卡旺\" 孔当村 乡政府 南 4 公里 吊桥 2026 2025 site:gov.cn OR site:yunnan.cn OR site:news.cn OR site:nujiang.cn",
+      "claim": "普卡旺为孔当村民小组，小吊桥跨普卡旺河。",
+      "limits": "此条 web 正文可读，本地直读存在 TLS 问题。不能把小吊桥认作独龙江干流公路桥。地名未对齐前只作备查。"
+    }
+  },
+  "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+  "locations": {
+    "dugong": {
+      "key": "dugong",
+      "title": "独龙江乡驻地（孔当）",
+      "point": [
+        98.3352659,
+        27.8776535
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/2794531354",
+      "version": 7,
+      "edited": "2025-08-31T03:46:11Z",
+      "tags": {
+        "capital": "8",
+        "name": "独龙江乡",
+        "name:en": "Dulongjiang",
+        "name:zh": "独龙江乡",
+        "name:zh-Hans": "独龙江乡",
+        "name:zh-Hant": "獨龍江鄉",
+        "official_name": "独龙江乡",
+        "official_name:zh": "独龙江乡",
+        "official_name:zh-Hans": "独龙江乡",
+        "official_name:zh-Hant": "獨龍江鄉",
+        "place": "town",
+        "place:CN": "township",
+        "wikidata": "Q14287090",
+        "wikipedia": "zh:独龙江乡"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.20,27.815,98.36,27.995",
+      "grids": [
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "dugong",
+        [
+          98.34917,
+          27.74005
+        ]
+      ],
+      "distanceOldM": 15363,
+      "river": [
+        84,
+        37506326,
+        "独龙江"
+      ],
+      "water": [
+        84,
+        37506326,
+        "独龙江"
+      ],
+      "road": [
+        41,
+        293957901,
+        null
+      ]
+    },
+    "dizhengdang": {
+      "key": "dizhengdang",
+      "title": "迪政当村（旧矢量）",
+      "point": [
+        98.3260274,
+        28.0788813
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/5203670275",
+      "version": 1,
+      "edited": "2017-11-01T07:23:41Z",
+      "tags": {
+        "name": "迪政当村",
+        "place": "village"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.19,27.99,98.38,28.22",
+      "grids": [
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "dugong",
+        [
+          98.34917,
+          27.74005
+        ]
+      ],
+      "distanceOldM": 37747,
+      "river": [
+        139,
+        378456540,
+        "独龙江"
+      ],
+      "water": [
+        139,
+        378456540,
+        "独龙江"
+      ]
+    },
+    "bapo": {
+      "key": "bapo",
+      "title": "巴坡村",
+      "point": [
+        98.349729,
+        27.7389879
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/5203595220",
+      "version": 5,
+      "edited": "2025-08-10T02:30:28Z",
+      "tags": {
+        "name": "巴坡村",
+        "name:en": "Bapo",
+        "name:zh": "巴坡村",
+        "name:zh-Hans": "巴坡村",
+        "name:zh-Hant": "巴坡村",
+        "name:zh-Latn-pinyin": "Bā pō cūn",
+        "place": "village"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.28,27.68,98.43,27.82",
+      "grids": [
+        [
+          30,
+          "core-dugong"
+        ],
+        [
+          67,
+          "close-ronglang"
+        ],
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "dugong",
+        [
+          98.34917,
+          27.74005
+        ]
+      ],
+      "distanceOldM": 130,
+      "river": [
+        158,
+        37506357,
+        "独龙江"
+      ],
+      "water": [
+        158,
+        37506357,
+        "独龙江"
+      ],
+      "road": [
+        24,
+        286441259,
+        "独龙河谷路"
+      ]
+    },
+    "pukawang": {
+      "key": "pukawang",
+      "title": "普卡旺（暂核）",
+      "point": [
+        98.3219374,
+        27.840182
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3818659326",
+      "version": 3,
+      "edited": "2025-08-31T03:46:11Z",
+      "tags": {
+        "name": "布卡旺",
+        "name:en": "Bukawang",
+        "name:zh": "布卡旺",
+        "name:zh-Hans": "布卡旺",
+        "name:zh-Hant": "布卡旺",
+        "place": "hamlet",
+        "source:name": "GNS"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.20,27.815,98.36,27.995",
+      "grids": [
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "dugong",
+        [
+          98.34917,
+          27.74005
+        ]
+      ],
+      "distanceOldM": 11453,
+      "river": [
+        647,
+        37506326,
+        "独龙江"
+      ],
+      "water": [
+        59,
+        37506334,
+        "担当洛河"
+      ],
+      "road": [
+        602,
+        281477686,
+        null
+      ]
+    },
+    "xiongdang": {
+      "key": "xiongdang",
+      "title": "迪政当村雄当组",
+      "point": [
+        98.3229251,
+        28.1090059
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/4488539997",
+      "version": 4,
+      "edited": "2026-03-29T03:07:09Z",
+      "tags": {
+        "name": "雄当",
+        "place": "hamlet"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.19,27.99,98.38,28.22",
+      "grids": [
+        [
+          780,
+          "range-gaoligong"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "comparedTo": [
+        "dugong",
+        [
+          98.34917,
+          27.74005
+        ]
+      ],
+      "distanceOldM": 41109,
+      "river": [
+        124,
+        378456540,
+        "独龙江"
+      ],
+      "water": [
+        124,
+        378456540,
+        "独龙江"
+      ]
+    }
+  },
+  "original": {
+    "name": "独龙江乡",
+    "type": "site",
+    "point": [
+      98.34917,
+      27.74005
+    ],
+    "story": "rivers",
+    "description": "乡驻地在高黎贡山西侧的独龙江谷地，怒江大峡谷则在山脉东侧。",
+    "source": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+    "aliases": []
+  },
+  "oldCoordinate": {
+    "point": [
+      98.34917,
+      27.74005
+    ],
+    "river": [
+      128.3549650750008,
+      37506357,
+      "独龙江"
+    ],
+    "road": [
+      32.60117517974061,
+      286441259,
+      "独龙河谷路"
+    ]
+  },
+  "decisions": [
+    "旧乡驻地标记距巴坡村节点约 130 米，孔当约在旧点以北 15.4 千米。以孔当聚落节点 2794531354、居住轮廓 293957909、两张异向地面参照物一致的航拍与 2026-11-14 卫星近景交叉核位。实拍不借给巴坡。保留独龙江乡的原书签，地点移到孔当。独龙江乡与贡山县城的关联替代县城南向的重复提示，普拉底保留通往县城的上游入口。",
+    "巴坡、孔当、迪政当三处均按图钉位置从各自 30 米网格重采海拔。原始 OSM 老节点仅作坐标几何。迪政当村点在居住轮廓 452056144 内，村名、沿河位置据 2024 年采访和 2026 年报道，原图立牌用迪政当，游记正文写迪正当。雄当组、普卡旺、马库暂不纳入。未据旧路况给出可达或时长建议，容朗山口不作为进乡隧道。",
+    "中景 2026-11-14 同次过境，拼接两景 47RML、47RMM，3 个核心分别取当日单景。容朗山口原图幅不动。"
+  ],
+  "search": [
+    {
+      "query": "独龙江乡 驻地 巴坡 搬迁 孔当村 乡政府 2025 2026 巴坡 老乡政府 贡山县",
+      "url": "https://www.jkb.com.cn/news/depth/2026/0811/513041.html",
+      "reason": "原驻巴坡报道直开 404，不写迁址年和旧政府房。"
+    },
+    {
+      "query": "\"普卡旺\" \"布卡旺\" 独龙 村名 贡山 独龙江 普卡旺村 具体位置 经度 纬度",
+      "url": "https://you.m.autohome.com.cn/details/10169",
+      "reason": "2015 年游记直指布卡旺异写，超时限。"
+    }
+  ],
+  "photoSearch": {
+    "dugong": {
+      "query": "独龙江乡 孔当村 雨后 2025年5月5日 无人机照片 2026年9月8日 王冠森 独龙江乡 乡驻地 村貌 Dulongjiang Kongdang",
+      "checked": [
+        "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+        "https://www.news.cn/photo/20250523/217f3ab4c6924e979bb8ce730100865d/c.html?page=2",
+        "https://www.xinhuanet.com/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html"
+      ],
+      "result": "从上轮 external/dugong/place 查起。孔当与巴坡同图幅核对详见定位记录。"
+    },
+    "bapo": {
+      "query": "巴坡村 独龙江 旧址 独龙族 村庄 2024 摄影 site:meipian.cn Bapo Gongshan",
+      "checked": [
+        "https://www.meipian.cn/56hp0iee",
+        "https://www.ccwb.cn/content/202209/29/c600224.html",
+        "https://www.ynxc.gov.cn/html/2026/focus_0410/3033248.html",
+        "https://www.news.cn/20251204/88f885b8c6b948ec95b5dcf42972d6eb/c.html"
+      ],
+      "result": "Commons 两条生物图非村落。杨时平图及怒江州委供图缺拍摄日。新华社草果稿非巴坡村景。取当地游客逐日实拍。"
+    },
+    "dizhengdang": {
+      "query": "迪政当村 迪正当 独龙江 航拍 记者 摄 2025 2026",
+      "checked": [
+        "https://www.meipian.cn/56hp0iee",
+        "https://www.news.cn/gongyi/20250826/76a95dd968a54634a9f8f3b5a418cc3a/c.html",
+        "https://finance.people.com.cn/n1/2021/1003/c1004-32245284-2.html"
+      ],
+      "result": "2021-10新华社俯瞰图超期。2024游记村牌和紧接的木屋只支持村级。"
+    },
+    "pukawang": {
+      "query": "普卡旺 布卡旺 独龙江 孔当村 2025 照片 site:meipian.cn Pukawang",
+      "checked": [
+        "https://www.meipian.cn/56hp0iee",
+        "https://yn.yunnan.cn/system/2024/12/09/033329481.shtml",
+        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+        "https://www.meipian.cn/5fw2ivn0"
+      ],
+      "result": "2025游记取景主要在河水边。2026中新社图指店内手工或公路。选2024村内房屋。"
+    },
+    "xiongdang": {
+      "query": "迪政当 熊当 雄当 村庄 独龙江 村民小组 2024 2025 2026 摄 记者",
+      "checked": [
+        "https://www.meipian.cn/56hp0iee",
+        "https://www.yn.xinhuanet.com/20250129/7e3fc2274b2b40f2896a4b978129a3d8/c.html",
+        "http://www.yn.xinhuanet.com/20250203/7d3cf80e8da0463d8a383360654f4fab/c.html",
+        "https://www.yangtse.com/news/yw/202605/t20260507_350413.html"
+      ],
+      "result": "新华社熊当、雄当两种写法均见原文。所见多为人物或织毯场景，村牌只到迪政当。小组村貌留缺。"
+    }
+  },
+  "comparison": {
+    "subject": "原 external/dugong/place 首图",
+    "confidence": "高，可定位孔当镇区，不能确定无人机坐标。",
+    "caption": "王冠森原图首注只给独龙江乡及9月8日航拍。2025-05-05龚祖金图注点名孔当村。",
+    "comparison": [
+      "北上南下判读。孔当卫星窗口正北朝上，西凸弧形河段凹侧为林坡，东岸内侧为紧贴河弯的密集房排，河湾南端有横桥，东面坡上另有离散建筑组团。王图以前景为南、远景为北时，桥、主河道、东岸弧形房排、坡上楼群相对位置逐一对应。",
+      "龚祖金图从另一侧看同一孔当村，江在右，左侧梯地上有相同成排屋顶，谷底房排与弧形堤线吻合。",
+      "巴坡旧锚点窗口中心邻近弯曲峡谷中小块聚落，缺同样连续的沿河房排与坡上楼群组合。"
+    ],
+    "satellite": {
+      "scene": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RML_20261013_0_L2A",
+      "acquired": "2026-10-13",
+      "resolution": "10m，正北向上。两幅卫星图同日，非航拍日。仅作机位判读。",
+      "kongdang": {
+        "bounds": [
+          98.31926589999999,
+          27.8626535,
+          98.3512659,
+          27.8926535
+        ],
+        "scene": "S2C_47RML_20261013_0_L2A",
+        "scl": {
+          "scene": "S2C_47RML_20261013_0_L2A",
+          "target": 2,
+          "nodata": 0,
+          "defect": 0,
+          "clouds": 0.0,
+          "cloud_shadow": 0.0,
+          "terrain_shadow": 1.6324,
+          "snow": 0.29368,
+          "unclassified": 0.27461,
+          "center_clouds": 0.0,
+          "center_shadow": 3.96002,
+          "center_snow": 0.0
+        }
+      },
+      "bapo": {
+        "bounds": [
+          98.31861111111111,
+          27.713055555555556,
+          98.37972222222223,
+          27.766944444444444
+        ],
+        "source": "data/imagery/detail-satellite.js core-dugong，原有巴坡附近影像"
+      },
+      "bridge": "https://www.openstreetmap.org/way/293950000"
+    }
+  },
+  "photos": {
+    "dugong": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "万里边疆行丨守望极边之地 戍卫独龙江畔-新华网",
+        "url": "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+        "figure": "第1页（第1图）",
+        "takenOn": "2026-09-08",
+        "dateEvidence": "首图图注明9月8日航拍，2026年9月9日新华社首发同组当期采访。",
+        "author": "王冠森（新华社）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "原独龙江乡首图，图注只标乡域。由孔当反向航拍、两处同日卫星图、南端桥和东岸聚落等可定位孔当驻地。不可用作巴坡。"
+      },
+      {
+        "type": "external",
+        "role": "place",
+        "source": "诗意中国丨农历四月-新华网",
+        "url": "https://www.news.cn/photo/20250523/217f3ab4c6924e979bb8ce730100865d/c.html?page=2",
+        "figure": "第2页（第2图）",
+        "takenOn": "2025-05-05",
+        "dateEvidence": "图注5月5日，2025年5月23日首发组图《诗意中国丨农历四月》当月现场。",
+        "author": "龚祖金（新华社发）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "明确孔当村雨后航拍，反向看河堤和坡上楼群。"
+      }
+    ],
+    "bapo": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "云南自驾（十一）——独龙江秘境",
+        "url": "https://www.meipian.cn/56hp0iee",
+        "figure": "“巴坡村”文字后第4张实拍（正文静态图34）",
+        "takenOn": "2024-06-12",
+        "dateEvidence": "游记开头明确第16天日期2024年6月12日，早上出发、途中各村、傍晚聚餐为同日纪行。按分节现场叙述及同号图片水印归日，未另见独立EXIF。2024-09-04是发帖日。",
+        "author": "付少霞（美篇原帖署名和图片水印）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "由村内台阶巷道往下看，背景为江。前3张从路边木料到上坡台阶与本段叙述连贯。"
+      },
+      {
+        "type": "external",
+        "role": "place",
+        "source": "云南自驾（十一）——独龙江秘境",
+        "url": "https://www.meipian.cn/56hp0iee",
+        "figure": "“巴坡村”文字紧上方的全景（正文静态图30）",
+        "takenOn": "2024-06-12",
+        "dateEvidence": "游记开头明确第16天日期2024年6月12日，早上出发、途中各村、傍晚聚餐为同日纪行。按分节现场叙述及同号图片水印归日，未另见独立EXIF。2024-09-04是发帖日。",
+        "author": "付少霞（美篇原帖署名和图片水印）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "江畔聚落图，图下紧贴巴坡村文字，可能是前一节引图，优先用后面第4张可交叉验证的巷道。"
+      }
+    ],
+    "dizhengdang": [
+      {
+        "type": "external",
+        "role": "place",
+        "source": "云南自驾（十一）——独龙江秘境",
+        "url": "https://www.meipian.cn/56hp0iee",
+        "figure": "“迪正当村”段第2张静态图（正文静态图47）",
+        "takenOn": "2024-06-12",
+        "dateEvidence": "游记开头明确第16天日期2024年6月12日，早上出发、途中各村、傍晚聚餐为同日纪行。按分节现场叙述及同号图片水印归日，未另见独立EXIF。2024-09-04是发帖日。",
+        "author": "付少霞（美篇原帖署名和图片水印）",
+        "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+        "reason": "前图蓝牌明确写迪政当，次图为木屋，图文仅支持村庄范围。不可移作雄当小组。"
+      }
+    ]
+  }
+}
