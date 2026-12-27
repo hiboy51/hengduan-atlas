@@ -1,7 +1,7 @@
 const GonggaGroup={
   "title": "贡嘎群峰",
   "area": "close-gongga-group",
-  "lead": "贡嘎主峰东南是龙山，东北是中山峰，再往北还有嘉子峰和日乌且峰。从西南的子梅垭口和西北的雅哈垭口，都能望见主峰。",
+  "lead": "贡嘎主峰南偏东是龙山，东北是中山峰，再往北还有嘉子峰和日乌且峰。从西南的子梅垭口和西北的雅哈垭口，都能望见主峰。",
   "members": [
     {
       "id": "lengga",
@@ -167,7 +167,7 @@ const GonggaGroup={
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095630",
-      "note": "龙山在贡嘎主峰东南侧。小贡嘎和嘉子峰都在主峰以北。"
+      "note": "龙山在贡嘎主峰南偏东。小贡嘎和嘉子峰都在主峰以北。"
     },
     {
       "id": "zimei",

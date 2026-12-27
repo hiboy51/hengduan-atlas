@@ -433,7 +433,7 @@ const columnLibrary = {
   }, {
     id: "mountain-stations",
     title: "看过子梅的贡嘎，还要去雅哈吗？",
-    summary: "只想离贡嘎主峰近一些，子梅垭口更合适。想看一座山怎样藏到另一座山背后，可以再去看看雅哈。先在地图上找一找贡嘎东南侧的龙山。",
+    summary: "只想离贡嘎主峰近一些，子梅垭口更合适。想看一座山怎样藏到另一座山背后，可以再去看看雅哈。先在地图上找一找贡嘎南偏东的龙山。",
     place: "zimei-pass",
     entry: ["zimei-pass","yaha-pass","longshan","balang-shengdu","yunrao-yala","yala"],
     sections: [
