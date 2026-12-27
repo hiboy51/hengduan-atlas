@@ -42,11 +42,13 @@ class DateRules(unittest.TestCase):
     def test_external_trip_interval(self):
         def check(value, label="external/town/1"):
             return dates.photo_date(dict(takenOn=value, dateEvidence="Author itinerary"), label, TODAY)
-        self.assertEqual(check("2021-12-23/2022-01-07"), (date(2021, 12, 23), date(2022, 1, 7)))
-        for bad in ("2021-12-22/2022-01-07", "2023-02/2023-04", "2025-01-01/2026-12-24",
-                    "2024-03-01/2024-02-01", "2024-01-01/2024-02-01/2024-04-01"):
-            with self.assertRaises(ValueError):
-                check(bad)
+        for label in ("external/town/1", "illustration/salt/1"):
+            self.assertEqual(check("2021-12-23/2022-01-07", label), (date(2021, 12, 23), date(2022, 1, 7)))
+            for bad in ("2021-12-22/2022-01-07", "2023-02/2023-04", "2025-01-01/2026-12-24",
+                        "2024-03-01/2024-02-01", "2024-01-01/2024-02-01/2024-04-01",
+                        "2023-07-24/2023-07-24", "2024-02-30/2024-03-02"):
+                with self.subTest(label=label, value=bad), self.assertRaises(ValueError):
+                    check(bad, label)
         with self.assertRaises(ValueError):
             check("2024-09-12/2024-10-01", "landmark/town")
 
