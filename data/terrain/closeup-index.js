@@ -237,5 +237,12 @@ const closeupForPlace={
   "jinsha-bend-view":"close-benzilan",
   "dongzhulin":"close-benzilan",
   "cizhong-bridge":"close-cizhong",
-  "cizhong-church":"close-cizhong"
+  "cizhong-church":"close-cizhong",
+  "rawok-outlet":"close-rawok-outlet",
+  "midui-gate":"close-midui",
+  "midui-houses":"close-midui",
+  "midui-lake":"close-midui",
+  "yupu":"close-palung",
+  "songzong":"close-palung",
+  "bomi":"close-bomi"
 };

@@ -1,4 +1,11 @@
 const placeConnections = {
+  "rawok-outlet":[["midui-gate","顺帕隆藏布往下游，找米堆河汇进来的谷口"]],
+  "midui-gate":[["midui-houses","沿米堆河向南，找林子旁的屋顶"],["yupu","沿大河继续向西，到玉普乡看河拐弯"]],
+  "midui-houses":[["midui-lake","往上游越过林带，看米堆冰川前的湖"]],
+  "midui-lake":[["laigu","到来古村，对照雅弄冰川末端的湖"],["yupu","回到国道，沿帕隆藏布去玉普乡"]],
+  "yupu":[["songzong","沿江往西北，看看松宗镇的谷口有多宽"]],
+  "songzong":[["bomi","再往下游，看波密县城怎样跨过帕隆藏布"]],
+  "bomi":[["songzong","逆流到松宗，对比同一条河上的两座镇子"]],
   "helong-bridge":[["benzilan","溯江到奔子栏，看镇子占了哪一岸"]],
   "jinsha-bend-view":[["dongzhulin","接着往西，看东竹林寺旁的树林"]],
   "jinsha-bend":[["benzilan","顺江到奔子栏，看房屋怎样从沟口铺到江边"],["yangtze-first-bend","再往下游，到石鼓看金沙江折向东北"]],
@@ -57,8 +64,8 @@ const placeConnections = {
   "tiantuo":[["banda-town","沿河谷往西北，找邦达镇旁的草地"]],
   "nujiang-bridge":[["basu","过江向西，找八宿县城沿河的街区"]],
   "basu":[["ranwu","翻过安久拉山，到然乌看镇子和湖湾"]],
-  "ranwu":[["ranwu-lake","从镇边向东南，顺湖岸找两山之间的窄口"]],
-  "ranwu-lake":[["laigu","沿湖上溯，转进来古村旁的冰川谷"]],
+  "ranwu":[["ranwu-lake","从镇边向东南，顺湖岸找两山之间的窄口"],["rawok-outlet","往西到下湖，看湖水从哪里流出去"]],
+  "ranwu-lake":[["laigu","沿湖上溯，转进来古村旁的冰川谷"],["rawok-outlet","顺着湖岸向西，找通往帕隆藏布的水道"]],
   "laigu":[["ranwu-lake","回到下游看然乌湖，比较小湖和长湖的岸线"]],
   "karuo":[["jitang","离开澜沧江，沿色曲河谷找吉塘的街道"],["zhuka-village","顺澜沧江到竹卡村，比较河弯两岸的屋舍"]],
   "jitang":[["banda-town","往南到邦达镇，看两条国道在哪里相接"]],
@@ -463,6 +470,10 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "midui-depths":{
+    1:["midui-gate","在国道边找米堆沟口","沿帕隆藏布找一道从南面来的支谷。国道顺着大河转弯，进山的路在这里分开。"],
+    2:["midui-lake","回到光谢错，比较南北两头","北头的湖岸越收越窄。沿着褐色的水面往南找，右边还有几小片蓝绿色的水。"]
+  },
   "benzilan-flood-silt":{
     1:["benzilan","在奔子栏找跨江的桥","桥北，房屋密集在西岸。桥南，东岸的房屋顺着河弯铺开。"],
     2:["yangtze-first-bend","在石鼓找江心的沙洲","江水向南流到石鼓，转向东北。沿着转弯后的水面看，浅色的沙洲把江水分成了几股。"]

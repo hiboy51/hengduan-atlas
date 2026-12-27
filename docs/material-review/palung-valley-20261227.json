@@ -1,0 +1,1918 @@
+{
+  "reviewed": "2026-12-27",
+  "sources": {
+    "outlet": {
+      "url": "https://lyfz.changdu.gov.cn/cdslyj4/c101234/202203/1ad709201ada440e8737056c737aa833.shtml",
+      "published": "2022-03-20",
+      "evidence": "昌都市旅游发展局《然乌湖出水口》，题下标原创与发布日期，末段。",
+      "query": "\"然乌\" 湖 出口 \"帕隆藏布\" 318 2024 2025 2026 西藏 昌都 波密 site:gov.cn OR site:cas.cn OR site:news.cn",
+      "claim": "出水口之后称帕隆藏布江。以水线与下湖西端岸线相交处代表出水狭口。",
+      "limits": "不采具体成湖年代和未标日期的图片。不等同镇旁的下湖入口。",
+      "registered": false
+    },
+    "corridor": {
+      "url": "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml",
+      "published": "2023-02-19",
+      "evidence": "昌都市发展和改革委员会《新建铁路波密至然乌线环境影响评价公众参与第一次信息公示》，题下 06:50，第一节“项目基本情况”。",
+      "query": "\"波密\" \"玉普乡\" \"松宗镇\" 国道318 帕隆藏布 2026 2025 然乌 西藏 site:gov.cn",
+      "claim": "波密向东溯帕隆藏布，同 G318 走廊经松宗镇、玉普乡到八宿县然乌镇。反向为向西下行。",
+      "limits": "拟建铁路只佐证廊道和地名先后，勿引用铁路里程、车站位置或运营。",
+      "registered": false
+    },
+    "bomi": {
+      "url": "https://www.bomi.gov.cn/bmx/newxz/201901/f647965081aa4805b19c211c61b02612.shtml",
+      "published": "2023-07-04",
+      "evidence": "波密县政府《波密县各乡（镇）基本情况》，题下2023-07-04，扎木镇、松宗镇及玉普乡分段。URL 目录 201901，文内有截至 2022 年末更新的统计，按此版本。",
+      "query": "\"扎木镇\" \"波密县城\" 帕隆藏布 江 堆龙 玉许乡 2026 2025 site:gov.cn OR site:news.cn OR site:chinanews.com.cn",
+      "claim": "波密县政府驻扎木镇，松宗在县城东南的 G318 旁。",
+      "limits": "2019 同名旧文另有网页，不作现状。镇政府、镇域和村庄海拔不混用。",
+      "registered": false
+    },
+    "midui": {
+      "url": "https://e.xzxw.com/xzrb/202405/09/de5ecb88-51c0-4d64-ba55-e22cf6aaa84e.pdf",
+      "published": "2024-05-09",
+      "evidence": "《西藏日报》2024年5月9日第5版“美丽乡愁”，朱郭、谢筱纯、王珊《让冰天雪地变为金山银山》，首段和马厩段，PDF 单页。",
+      "query": "\"米堆村\" \"让冰天雪地变为金山银山\" 西藏日报 2024年5月",
+      "claim": "波密县玉普乡米堆村，村道接 G318，村庄之后有冰川观景台。",
+      "limits": "国道支线。村口、村庄、观景台不能互代。",
+      "registered": false
+    },
+    "tributary": {
+      "url": "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+      "published": "2026-03-14",
+      "evidence": "计毅彪《三赴米堆：两次擦肩，一次热泪盈眶》，央媒头条题下 11:30 及原创标志，第二段和“2021年暮春”回忆段。",
+      "query": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+      "claim": "米堆河从米堆冰川一带汇入帕隆藏布，国道到沟内需转入支路。",
+      "limits": "游记仅核水系和分支，与 401424359 和 398373300 共节点复核。早年自驾记录不作交通现况，不采文中海拔、里程和图像。",
+      "registered": false
+    },
+    "miduiTrail": {
+      "url": "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/f72842432043462180592e984aaf97d7.shtml",
+      "published": "2024-11-20",
+      "evidence": "林芝市文化和旅游局《冬游西藏，林芝A级景区如何免门票畅游？快收藏这份保姆级攻略！》，题下日期，米堆冰川“游览区域依次经过”条。",
+      "query": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+      "claim": "景区大门、米堆村、古树区、夫妻树、玛尼堆、冰川观景台的先后。",
+      "limits": "只核顺序。不用免票信息、交通方式或笼统高度。",
+      "registered": false
+    },
+    "miduiDistance": {
+      "url": "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/4ad6dbe4647d406dbe194a09cd9316cc.shtml",
+      "published": "2024-12-27",
+      "evidence": "林芝市文化和旅游局《哪怕看过再多雪山冰川，也值得为波密再去“亿”次！》，题下日期，米堆冰川“从米堆村到米堆冰川观景台”段。",
+      "query": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+      "claim": "由村庄到观景台路程约 2 公里，用于排查冲突点。",
+      "limits": "没有精确起点，不据此反算村址。",
+      "registered": false
+    },
+    "fork": {
+      "url": "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/zbgg/202412/t20241231_455029.html",
+      "evidence": "西藏自治区交通运输厅 G318 然乌段房建工程施工招标公告标题下日期，第2.2节确认安久拉山、然乌镇、国道559线。G559向南离开G318，OSM 折线显示进来古村另需离开G559。",
+      "published": "2024-12-31",
+      "query": "data/text-sources.json URL contains 455029",
+      "claim": "然乌镇 G318 与 G559 的分、合关系。",
+      "limits": "来古村另有支路。",
+      "registered": true
+    },
+    "laigu": {
+      "url": "https://www.changdu.gov.cn/cdrmzf/c100359/202312/f0d60e1d81664887833510fb79fc032e.shtml",
+      "evidence": "昌都市政府发布的来古村原文，标题下标2023-12-22。首段八宿县然乌镇来古村及冰川、雪山与湖泊，后文三条观光马队分别通向邻近景点。只作地理依据，不引用临时运营或收入。",
+      "published": "2023-12-22",
+      "query": "data/text-sources.json URL contains f0d60e1",
+      "claim": "来古村和湖泊、冰川地理关系。",
+      "limits": "村址非冰川末端。",
+      "registered": true
+    }
+  },
+  "locations": {
+    "ranwu": {
+      "key": "ranwu",
+      "title": "然乌镇",
+      "point": [
+        96.7509168,
+        29.5055749
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/332542334",
+      "version": 15,
+      "edited": "2025-06-01T17:56:00Z",
+      "tags": {
+        "alt_name": "然乌;Ranwu;Raok;Ra'og",
+        "alt_name:en": "Rawok",
+        "capital": "8",
+        "int_name": "Ranwu",
+        "name": "然乌镇",
+        "name:bo": "རྭ་འོག་",
+        "name:en": "Rawu",
+        "name:ko": "란우",
+        "name:ru": "Раву",
+        "name:zh": "然乌镇",
+        "name:zh-Latn-pinyin": "ránwū zhèn",
+        "official_name": "然乌镇",
+        "place": "town",
+        "place:CN": "town",
+        "source:name": "GNS",
+        "wikidata": "Q7297082",
+        "wikipedia": "zh:然乌镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.61,29.425,96.84,29.578",
+      "grids": [
+        [
+          30,
+          "core-ranwu"
+        ],
+        [
+          90,
+          "close-rawok"
+        ]
+      ],
+      "water": [
+        936,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        936,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        23,
+        1448341091,
+        null
+      ],
+      "road": [
+        23,
+        1448341091,
+        null
+      ],
+      "housing": [
+        27,
+        1391415334,
+        null
+      ],
+      "withinHousing": true
+    },
+    "ranwu-outlet": {
+      "key": "ranwu-outlet",
+      "title": "然乌湖下湖西端",
+      "point": [
+        96.64563594,
+        29.48145752
+      ],
+      "method": "western-crossing",
+      "source": "https://www.openstreetmap.org/way/398373300",
+      "version": 13,
+      "edited": "2026-08-11T21:55:59Z",
+      "tags": {
+        "alt_name": "迫龙藏布;Palong Zangbu;Parlung Tsangpo",
+        "alt_name:en": "Ngagong Chu;Nagong Chu",
+        "boat": "no",
+        "code": "AJD39006",
+        "int_name": "Palong Zangbo",
+        "name": "ཕར་ལུང་གཙང་པ 帕隆藏布",
+        "name:bo": "ཕར་ལུང་གཙང་པ",
+        "name:en": "Parlung Zangbo",
+        "name:ru": "Палонг-Зангбо",
+        "name:uk": "Парлунґ-Дзанґбо",
+        "name:zh": "帕隆藏布",
+        "name:zh-Latn-pinyin": "pàlóng zàngbù",
+        "nsdi_code": "JD2524",
+        "source": "EOx Sentinel-2024",
+        "waterway": "river",
+        "zhb_code": "17JD013703"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.61,29.425,96.84,29.578",
+      "grids": [],
+      "water": [
+        0,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        0,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        70,
+        61509345,
+        "沪聂线"
+      ],
+      "road": [
+        70,
+        61509345,
+        "沪聂线"
+      ],
+      "housing": [
+        4433,
+        1391415324,
+        null
+      ],
+      "withinHousing": false
+    },
+    "midui-mouth": {
+      "key": "midui-mouth",
+      "title": "米堆河口",
+      "point": [
+        96.5005402,
+        29.5371135
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/401424359",
+      "version": 6,
+      "edited": "2025-09-08T14:58:13Z",
+      "tags": {
+        "name": "米堆河",
+        "waterway": "stream"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.39,29.365,96.61,29.58",
+      "grids": [],
+      "node": 2614450341,
+      "nodeEdited": "2014-01-08T07:20:12Z",
+      "water": [
+        0,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        0,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        143,
+        1427995585,
+        "沪聂线"
+      ],
+      "road": [
+        125,
+        70519580,
+        null
+      ]
+    },
+    "midui-fork": {
+      "key": "midui-fork",
+      "title": "米堆岔路",
+      "point": [
+        96.5015155,
+        29.5381724
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/841510049",
+      "version": 2,
+      "edited": "2014-01-08T07:23:04Z",
+      "tags": null,
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.39,29.365,96.61,29.58",
+      "grids": [],
+      "water": [
+        134,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        134,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        0,
+        61509345,
+        "沪聂线"
+      ],
+      "road": [
+        0,
+        61509345,
+        "沪聂线"
+      ]
+    },
+    "midui": {
+      "key": "midui",
+      "title": "米堆村（北点）",
+      "point": [
+        96.4934939,
+        29.4982249
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/13128208763",
+      "version": 1,
+      "edited": "2025-09-08T14:58:10Z",
+      "tags": {
+        "alt_name": "Netö;Midoi;Migtö;Midui",
+        "name": "米堆",
+        "name:bo": "གནས་སྟོད",
+        "name:en": "Naidoi",
+        "name:zh": "米堆村",
+        "place": "village",
+        "wikidata": "Q14307454"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.39,29.365,96.61,29.58",
+      "grids": [],
+      "water": [
+        122,
+        401424359,
+        "米堆河"
+      ],
+      "river": [
+        4354,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        4504,
+        61509345,
+        "沪聂线"
+      ],
+      "road": [
+        71,
+        401424349,
+        null
+      ]
+    },
+    "midui-south": {
+      "key": "midui-south",
+      "title": "米堆村（南点）",
+      "point": [
+        96.4933017,
+        29.4822705
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3017439981",
+      "version": 5,
+      "edited": "2021-06-17T03:13:40Z",
+      "tags": {
+        "name": "米堆村",
+        "name:bo": "མིད་སྟོད",
+        "name:en": "Migtö",
+        "name:zh": "米堆村",
+        "place": "village"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.39,29.365,96.61,29.58",
+      "grids": [],
+      "water": [
+        59,
+        401424359,
+        "米堆河"
+      ],
+      "river": [
+        6112,
+        398373300,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        6259,
+        61509345,
+        "沪聂线"
+      ],
+      "road": [
+        15,
+        401424347,
+        null
+      ]
+    },
+    "yupu": {
+      "key": "yupu",
+      "title": "玉普乡",
+      "point": [
+        96.2478476,
+        29.6335255
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3017443734",
+      "version": 8,
+      "edited": "2025-09-08T14:58:12Z",
+      "tags": {
+        "alt_name": "阿西;Axi;玉普;Yupu Xiang;Yupu;Yupug Xiang;Yupuk",
+        "capital": "8",
+        "name": "玉普乡",
+        "name:bo": "གཡུ་ཕུག",
+        "name:en": "Yupug",
+        "name:zh": "玉普乡",
+        "name:zh-Latn-pinyin": "yùpǔ xiāng",
+        "official_name": "玉普乡",
+        "place": "town",
+        "place:CN": "township",
+        "source:name": "GNS",
+        "wikidata": "Q14307456",
+        "wikipedia": "zh:玉普乡"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.16,29.505,96.42,29.745",
+      "grids": [],
+      "water": [
+        83,
+        405509899,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        83,
+        405509899,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        36,
+        70519590,
+        "沪聂线"
+      ],
+      "road": [
+        12,
+        1427995582,
+        null
+      ]
+    },
+    "songzong": {
+      "key": "songzong",
+      "title": "松宗镇",
+      "point": [
+        96.1051136,
+        29.7478952
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/332542296",
+      "version": 13,
+      "edited": "2025-09-08T17:09:10Z",
+      "tags": {
+        "alt_name": "纳玉;松宗;Nayu;Songzong;Sung-tsung;Sung-hsien;Sum Dzong;Sutdzong;Sundzom",
+        "capital": "8",
+        "name": "松宗镇",
+        "name:bo": "གསུམ་འཛོམས",
+        "name:en": "Sumzom",
+        "name:ru": "Сумдзом",
+        "name:zh": "松宗镇",
+        "name:zh-Latn-pinyin": "sōngzōng zhèn",
+        "official_name": "松宗镇",
+        "place": "town",
+        "place:CN": "town",
+        "source:name": "GNS",
+        "wikidata": "Q3966364",
+        "wikipedia": "zh:松宗镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=95.89,29.61,96.17,29.86",
+      "grids": [],
+      "water": [
+        445,
+        405509899,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        445,
+        405509899,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        134,
+        1427995564,
+        "沪聂线"
+      ],
+      "road": [
+        120,
+        900486375,
+        null
+      ],
+      "housing": [
+        302,
+        1428020970,
+        null
+      ],
+      "withinHousing": false
+    },
+    "bomi": {
+      "key": "bomi",
+      "title": "波密县城（扎木镇）",
+      "point": [
+        95.7746189,
+        29.8531319
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/766963429",
+      "version": 15,
+      "edited": "2025-09-09T14:47:28Z",
+      "tags": {
+        "alt_name": "扎木镇;波密县;扎木;Zhamu Zhen;Bome;Bomi Xian;Zhamu;Bowo;Po-mi;Bomi;Zhamo;Tramok",
+        "alt_name:en": "Trapmok;Chabmog;Zhamog",
+        "capital": "8",
+        "int_name": "Tramog",
+        "name": "扎木镇",
+        "name:bo": "ཁྲབ་རྨོག",
+        "name:bo-Latn-wylie": "khrab rmog",
+        "name:cs": "Ča-mo",
+        "name:de": "Zhamog",
+        "name:en": "Tramog",
+        "name:es": "Tramog",
+        "name:fa": "ژامو",
+        "name:ms": "Zhamo",
+        "name:zh": "扎木镇",
+        "name:zh-Latn-pinyin": "zhāmù zhèn",
+        "note": "Tramog is now the Pome Town/City",
+        "official_name": "扎木镇",
+        "place": "town",
+        "place:CN": "town",
+        "source": "KNAB place name database;Fooprint Tibet",
+        "source:name": "GNS",
+        "wikidata": "Q197133",
+        "wikipedia": "zh:扎木镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=95.69,29.768,95.91,29.952",
+      "grids": [],
+      "water": [
+        158,
+        67605162,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "river": [
+        158,
+        67605162,
+        "ཕར་ལུང་གཙང་པ 帕隆藏布"
+      ],
+      "highway": [
+        700,
+        1428302407,
+        null
+      ],
+      "road": [
+        79,
+        177325999,
+        null
+      ],
+      "housing": [
+        748,
+        1428302417,
+        null
+      ],
+      "withinHousing": false
+    },
+    "laigu-fork": {
+      "key": "laigu-fork",
+      "title": "来古支路",
+      "point": [
+        96.8351623,
+        29.4186682
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/272803468",
+      "version": 10,
+      "edited": "2023-10-15T10:22:49Z",
+      "tags": {
+        "description": "通往来古村",
+        "highway": "tertiary",
+        "lanes": "2",
+        "source": "GPS;Esri",
+        "surface": "asphalt"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.76,29.235,96.94,29.435",
+      "grids": [
+        [
+          90,
+          "close-rawok"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "node": 663395184,
+      "nodeEdited": "2022-04-28T02:37:22Z",
+      "water": [
+        494,
+        24344012,
+        null
+      ],
+      "river": [
+        494,
+        24344012,
+        null
+      ],
+      "highway": [
+        0,
+        879028063,
+        "察隅-墨脱"
+      ],
+      "road": [
+        0,
+        272803468,
+        null
+      ],
+      "housing": [
+        1509,
+        1055570949,
+        null
+      ],
+      "withinHousing": false
+    },
+    "laigu": {
+      "key": "laigu",
+      "title": "来古村",
+      "point": [
+        96.8511377,
+        29.2865924
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/2977568284",
+      "version": 3,
+      "edited": "2025-06-01T17:56:00Z",
+      "tags": {
+        "alt_name": "Laigu",
+        "name": "ལ་སྒོ 来古",
+        "name:bo": "ལ་སྒོ",
+        "name:en": "Lago",
+        "name:ru": "Лаго",
+        "name:zh": "来古村",
+        "place": "village",
+        "wikidata": "Q14290287"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.76,29.235,96.94,29.435",
+      "grids": [
+        [
+          30,
+          "core-laigu"
+        ],
+        [
+          90,
+          "close-rawok"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        784,
+        828549394,
+        null
+      ],
+      "river": [
+        784,
+        828549394,
+        null
+      ],
+      "highway": [
+        9514,
+        272807702,
+        "察隅-墨脱"
+      ],
+      "road": [
+        49,
+        777647452,
+        null
+      ],
+      "housing": [
+        6581,
+        1391415321,
+        null
+      ],
+      "withinHousing": false
+    }
+  },
+  "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+  "selection": [
+    {
+      "id": "ranwu",
+      "title": "然乌镇",
+      "point": [
+        96.7509168,
+        29.5055749
+      ],
+      "group": "0.46",
+      "status": "existing",
+      "aliases": [
+        "然乌"
+      ],
+      "sources": [
+        "fork",
+        "corridor"
+      ],
+      "observation": "国道沿谷向西到波密，向东南接湖边支线。",
+      "limit": "镇区在下湖上游，距西端出水口十余公里。",
+      "geometry": "https://www.openstreetmap.org/node/332542334",
+      "grids": [
+        "core-ranwu",
+        "close-rawok"
+      ]
+    },
+    {
+      "id": "ranwu-lake",
+      "title": "然乌湖",
+      "point": [
+        96.7893,
+        29.46
+      ],
+      "group": "0.46",
+      "status": "existing",
+      "aliases": [
+        "然乌措"
+      ],
+      "sources": [
+        "outlet",
+        "fork"
+      ],
+      "observation": "已有湖面取景点在镇区东南，西向另有下湖。",
+      "limit": "保留已有水面取点，和湖西端出水口分列。",
+      "geometry": "r5986519",
+      "grids": [
+        "close-rawok",
+        "core-ranwu-lake"
+      ]
+    },
+    {
+      "id": "laigu",
+      "title": "来古村",
+      "point": [
+        96.8511377,
+        29.2865924
+      ],
+      "group": "0.46",
+      "status": "existing",
+      "aliases": [
+        "来古"
+      ],
+      "sources": [
+        "laigu",
+        "fork"
+      ],
+      "observation": "支路向南到来古村。",
+      "limit": "不当作冰川点。",
+      "geometry": "https://www.openstreetmap.org/node/2977568284",
+      "grids": [
+        "core-laigu",
+        "close-rawok",
+        "regional"
+      ]
+    },
+    {
+      "id": "laigu-fork",
+      "title": "来古支路",
+      "point": [
+        96.8351623,
+        29.4186682
+      ],
+      "group": "0.46",
+      "status": "optional",
+      "aliases": [],
+      "sources": [
+        "fork",
+        "laigu"
+      ],
+      "observation": "G559 与来古支路共节点 663395184。",
+      "limit": "只到支路，不是村址、沟口或冰川边缘。已有 90 米父图，缺独立核心。",
+      "geometry": "https://www.openstreetmap.org/way/272803468",
+      "grids": [
+        "close-rawok",
+        "regional"
+      ]
+    },
+    {
+      "id": "ranwu-outlet",
+      "title": "然乌湖下湖西端",
+      "point": [
+        96.64563594,
+        29.48145752
+      ],
+      "group": "0.46",
+      "status": "priority",
+      "aliases": [
+        "然乌湖出水口"
+      ],
+      "sources": [
+        "outlet",
+        "corridor"
+      ],
+      "observation": "下湖西侧岸线与帕隆藏布水线相交，G318 在近旁。",
+      "limit": "只可称出水狭口。安目错为下面湖盆底图名，整组湖泊不宜同称。",
+      "geometry": "https://www.openstreetmap.org/way/398373300",
+      "grids": []
+    },
+    {
+      "id": "midui-mouth",
+      "title": "米堆河口",
+      "point": [
+        96.5005402,
+        29.5371135
+      ],
+      "group": "0.46",
+      "status": "priority",
+      "aliases": [
+        "米堆河汇口"
+      ],
+      "sources": [
+        "tributary",
+        "midui",
+        "corridor"
+      ],
+      "observation": "米堆河向北汇入帕隆藏布，共节点 2614450341。",
+      "limit": "河道概化，取汇流区，不作实测精确点。和岔路择一。",
+      "geometry": "https://www.openstreetmap.org/way/401424359",
+      "grids": []
+    },
+    {
+      "id": "midui-fork",
+      "title": "米堆岔路",
+      "point": [
+        96.5015155,
+        29.5381724
+      ],
+      "group": "0.46",
+      "status": "alternative",
+      "aliases": [
+        "米堆岔路口"
+      ],
+      "sources": [
+        "midui",
+        "tributary"
+      ],
+      "observation": "G318 共节点 841510049 接支路。",
+      "limit": "河口东北约 150 米。不称景区大门，不宣称私车可通行。",
+      "geometry": "https://www.openstreetmap.org/node/841510049",
+      "grids": []
+    },
+    {
+      "id": "midui",
+      "title": "米堆村（北点）",
+      "point": [
+        96.4934939,
+        29.4982249
+      ],
+      "group": "0.46",
+      "status": "hold",
+      "aliases": [],
+      "sources": [
+        "midui",
+        "miduiDistance",
+        "miduiTrail"
+      ],
+      "observation": "同名北点距观景台节点直线约 3.11 公里。",
+      "limit": "村到台资料约 2 公里，村庄范围、起点与观景台点均待影像复核。",
+      "geometry": "https://www.openstreetmap.org/node/13128208763",
+      "grids": []
+    },
+    {
+      "id": "midui-south",
+      "title": "米堆村（南点）",
+      "point": [
+        96.4933017,
+        29.4822705
+      ],
+      "group": "0.46",
+      "status": "hold",
+      "aliases": [],
+      "sources": [
+        "midui",
+        "miduiDistance",
+        "miduiTrail"
+      ],
+      "observation": "同名南点距观景台节点直线约 1.42 公里，靠近支路和步道的转换地带。",
+      "limit": "不能用路程唯一确定村址，注意两点之间另有住宅道路 401424332。 另有游记提“果拉村”牌，不能当同义名。",
+      "geometry": "https://www.openstreetmap.org/node/3017439981",
+      "grids": []
+    },
+    {
+      "id": "yupu",
+      "title": "玉普乡",
+      "point": [
+        96.2478476,
+        29.6335255
+      ],
+      "group": "0.46",
+      "status": "priority",
+      "aliases": [
+        "玉普"
+      ],
+      "sources": [
+        "corridor",
+        "bomi"
+      ],
+      "observation": "帕隆藏布沿线乡点，G318 在近旁。",
+      "limit": "与阿西村 13128209149 分开，和乡辖的米堆村分开。",
+      "geometry": "https://www.openstreetmap.org/node/3017443734",
+      "grids": []
+    },
+    {
+      "id": "songzong",
+      "title": "松宗镇",
+      "point": [
+        96.1051136,
+        29.7478952
+      ],
+      "group": "0.46",
+      "status": "priority",
+      "aliases": [
+        "松宗"
+      ],
+      "sources": [
+        "corridor",
+        "bomi"
+      ],
+      "observation": "位于玉普与波密县城之间。",
+      "limit": "不以纳玉村 13128415752 替代。乡镇代表点待看近景。",
+      "geometry": "https://www.openstreetmap.org/node/332542296",
+      "grids": []
+    },
+    {
+      "id": "bomi",
+      "title": "波密县城（扎木镇）",
+      "point": [
+        95.7746189,
+        29.8531319
+      ],
+      "group": "0.46",
+      "status": "priority",
+      "aliases": [
+        "波密县城",
+        "扎木镇",
+        "扎木"
+      ],
+      "sources": [
+        "corridor",
+        "bomi"
+      ],
+      "observation": "扎木镇是波密县政府驻地，帕隆藏布穿过该段。",
+      "limit": "镇级点。不替换成扎木村、县级标点或车站施工点。",
+      "geometry": "https://www.openstreetmap.org/node/766963429",
+      "grids": []
+    },
+    {
+      "id": "bomi-county",
+      "title": "波密县节点",
+      "point": [
+        95.7670638,
+        29.8619513
+      ],
+      "group": "0.46",
+      "status": "reject",
+      "aliases": [],
+      "sources": [
+        "bomi"
+      ],
+      "observation": "另有同名县级点。",
+      "limit": "不增第二个县城入口。",
+      "geometry": "https://www.openstreetmap.org/node/4547672829",
+      "grids": []
+    }
+  ],
+  "segments": [
+    {
+      "type": "G318",
+      "ids": [
+        "ranwu",
+        "ranwu-outlet",
+        "midui-mouth",
+        "yupu",
+        "songzong",
+        "bomi"
+      ],
+      "sources": [
+        "corridor",
+        "outlet",
+        "tributary",
+        "bomi"
+      ],
+      "scope": "以帕隆藏布沿河观察顺序为主。若观察转入支沟的公路，以 midui-fork 替换 midui-mouth。其余段用 geometry.roads.318 共节点复核。"
+    },
+    {
+      "type": "G559",
+      "ids": [
+        "ranwu",
+        "ranwu-lake",
+        "laigu-fork",
+        "laigu"
+      ],
+      "sources": [
+        "fork",
+        "laigu"
+      ],
+      "scope": "沿湖往东南、再转入村道。只取湖面、村道口和村址观察顺序，湖面不是道路节点。"
+    },
+    {
+      "type": "tributary",
+      "ids": [
+        "midui-fork",
+        "midui-mouth"
+      ],
+      "sources": [
+        "midui",
+        "tributary",
+        "miduiTrail",
+        "miduiDistance"
+      ],
+      "scope": "同一地点切换观察对象，避免双入口。沟内早先游览顺序为景区大门、米堆村、古树区、夫妻树、玛尼堆、观景台。村址待证，不自动接入。"
+    }
+  ],
+  "use": [
+    "沿 G318 经过米堆沟口岔路，不指认售票口和摆渡站。向西延伸至扎木镇。主图西界为 96.8°E，区域图用外围衔接模型，卫星近景用各点独立产品，米堆和玉普各有中景。2026-10-26 与 29 日两次过境各自标注。来古村的原有入口保留在藏东沿线，另核支路与湖口。",
+    "然乌出水口取西端狭口。昌都文旅局 2022 年原文只作交叉验证，沿用 2024 年昌都市政府对帕隆藏布的说明，将其与水线交点及当年 10 月卫星图比对。米堆沟两同名点相距 1774 米，保留林边聚落的图面特征，另验湖面内点。只依据实拍判断松宗镇与波密县城的雪峰，不指具体峰名。"
+  ],
+  "technical": {
+    "lowerLake": {
+      "relation": 5986447,
+      "outer": 26395230,
+      "line": 398373300,
+      "crossingsWestEast": [
+        [
+          96.64563594,
+          29.48145752
+        ],
+        [
+          96.74121669,
+          29.50371935
+        ]
+      ],
+      "use": "只取最西交点代表下湖出水狭口，东侧交点在然乌镇附近。"
+    },
+    "laigu": {
+      "ways": [
+        879028063,
+        272803468,
+        1215739791,
+        1215739792
+      ],
+      "joints": [
+        [
+          663395184
+        ],
+        [
+          663395023
+        ],
+        [
+          11264198981
+        ]
+      ]
+    },
+    "tributary": {
+      "ways": [
+        401424359,
+        398373300
+      ],
+      "joints": [
+        [
+          2614450341
+        ]
+      ]
+    },
+    "midui": {
+      "ways": [
+        61509345,
+        1427995585,
+        70519580,
+        70519579,
+        70519563,
+        401424334,
+        401424349,
+        401424339,
+        401424347
+      ],
+      "joints": [
+        [
+          841510049
+        ],
+        [
+          841510049
+        ],
+        [
+          841510507
+        ],
+        [
+          841511595
+        ],
+        [
+          841510838
+        ],
+        [
+          841511990
+        ],
+        [
+          4038536626
+        ],
+        [
+          4038536625
+        ]
+      ],
+      "access": "70519563 往内多段标有 access=private 和 vehicle=private。不作为开放道路。"
+    }
+  },
+  "photoCriteria": "Commons 先查地名、地理坐标匹配与原图日期许可。按点查 Wikimedia Commons API generator=geosearch namespace=6 及文件名，不把空间站或卫星图作实拍。可用者复核文件页；余项查原帖、新闻及纸媒，原帖均以无登录浏览器实看。无明确授权按原文文字外链，禁止热链、封面、拷贝。",
+  "photos": {
+    "ranwu-outlet": {
+      "point": [
+        96.64563594,
+        29.48145752
+      ],
+      "title": "然乌湖下湖西端",
+      "search": "然乌湖出水口 下湖 西端 拍摄于 2024 2025 帕隆藏布；Ranwu lake outlet Rawok",
+      "checked": [
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101234/202203/1ad709201ada440e8737056c737aa833.shtml",
+        "https://www.meipian.cn/51rsw15j",
+        "https://www.meipian.cn/3ldhxywf",
+        "https://www.8264.com/youji/5730579.html"
+      ],
+      "place": "Commons 的然乌湖图主要为2007至2013年。昌都旅发局原页面有精确出水口三图，但只标页面时间2022-03-20和来源原创，图组未见摄影者及实际拍摄日期。傻宝宝原帖已用于湖面，不能复用到西端。徒步游记下游段也无此机位。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0,
+      "detail": "第3图帕隆藏布管理范围界碑能印证现场，不能补缺失的时间和作者。"
+    },
+    "midui-mouth": {
+      "point": [
+        96.5005402,
+        29.5371135
+      ],
+      "title": "米堆河口",
+      "search": "米堆河 帕隆藏布 汇口 米堆大桥 318 拍摄；Midoi river confluence",
+      "checked": [
+        "https://www.8264.com/youji/5705001.html",
+        "https://www.meipian.cn/5fvc4kgt",
+        "https://www.8264.com/youji/5730894.html",
+        "https://www.8264.com/youji/5730579.html"
+      ],
+      "place": "Commons 河口未获。游记把景区入口、乘车与冰川分开，未见可证汇流口的画面。骑行攻略只给里程。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "midui-fork": {
+      "point": [
+        96.5015155,
+        29.5381724
+      ],
+      "title": "米堆岔路",
+      "search": "米堆冰川路口 318 骑行 然乌 2025 米堆村 岔路 指路牌",
+      "checked": [
+        "https://www.8264.com/youji/5705001.html",
+        "https://www.8264.com/youji/5730894.html",
+        "https://www.meipian.cn/5gyejahs",
+        "https://www.meipian.cn/5go2vv7g"
+      ],
+      "place": "未见可复用原片。攻略提路线，景区图未标岔路位置和拍摄日；不把村内停车点当公路路口。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "midui": {
+      "point": [
+        96.4934939,
+        29.4982249
+      ],
+      "title": "米堆村（北点）",
+      "search": "米堆村 果拉村 观光车 停车场 2022年4月23日 孙非 2025年 摄；Midui village",
+      "checked": [
+        "https://www.xinhuanet.com/2022-04/24/c_1128591876.htm",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202204/t20220426_295973.html",
+        "https://city.cri.cn/2022-04-26/aa735338-e761-de4a-21f1-3515738220b7.html",
+        "https://www.cnr.cn/xz/jrxz/20190605/t20190605_524639889.shtml",
+        "https://www.8264.com/youji/5705001.html",
+        "https://paper.people.com.cn/hwbwap/html/2022-04/21/content_25914018.htm"
+      ],
+      "place": "旧 Commons 相关图为冰川或过期图。新华社2022-04-24同题文字首发无配图，文旅厅转发含孙非第1图，注4月23日摄。未见单图明确原年，也未证北点。8264因心一牛原帖第12至18图见停车场到果拉村界牌，无实拍年月，不能凭2023发帖推定日期。不以此补任一点。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0,
+      "unresolved": {
+        "url": "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202204/t20220426_295973.html",
+        "author": "新华社记者 孙非",
+        "figure": "第1图",
+        "captionDate": "4月23日",
+        "license": "未见可分发许可，不纳入候选"
+      }
+    },
+    "midui-south": {
+      "point": [
+        96.4933017,
+        29.4822705
+      ],
+      "title": "米堆村（南点）",
+      "search": "米堆村 南点 果拉村 米堆冰川 村中临街 藏式木屋 摄 2024 2025",
+      "checked": [
+        "https://www.8264.com/youji/5705001.html",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202204/t20220426_295973.html",
+        "https://city.cri.cn/2022-04-26/aa735338-e761-de4a-21f1-3515738220b7.html"
+      ],
+      "place": "同名南点亦未确认。8264第18图牌上写果拉村，不能凭距冰川更近把南点指定为米堆村。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "yupu": {
+      "point": [
+        96.2478476,
+        29.6335255
+      ],
+      "title": "玉普乡",
+      "search": "玉普乡 政府驻地 骑行 徒步 2024 松宗镇 住宿 波密 318；Yupu township",
+      "checked": [
+        "https://www.8264.com/youji/5730894.html",
+        "https://www.8264.com/youji/5730579.html",
+        "https://www.bomi.gov.cn/bmx/c106149/202312/c6d6affd3c7f4e0899693c46517eb9b9.shtml",
+        "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202411/27b8a8175f2c4846846e393726ca2d10.shtml"
+      ],
+      "place": "未见可嵌图。8264第40、41日合计两天从然乌镇往波密县，段内里程碑、道路、草地都未给玉普驻地机位；县、地市署名信息也不足。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "songzong": {
+      "point": [
+        96.1051136,
+        29.7478952
+      ],
+      "title": "松宗镇",
+      "search": "松宗镇 镇上 骑行 居住 波密 自行车 2023 2024 2025年 安静的猫；Songzong",
+      "checked": [
+        "https://www.8264.com/youji/5722090.html",
+        "https://www.bilibili.com/opus/829058151349223428",
+        "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202411/27b8a8175f2c4846846e393726ca2d10.shtml"
+      ],
+      "place": "未获近年合规 Commons 图。8264露营日记图上有地点、当日日期和署名，限镇边景色。哔哩哔哩骑行攻略只写在镇上吃饭。",
+      "observation": "既非已核实观景台，亦无目标峰图注，不认定为某峰观景照。",
+      "candidateCount": 1
+    },
+    "bomi": {
+      "point": [
+        95.7746189,
+        29.8531319
+      ],
+      "title": "波密县城（扎木镇）",
+      "search": "波密县城 扎木镇 藏王故里 帕隆藏布江 12月14日 江飞波 拍摄；Pome Dzong Bomi Tramog",
+      "checked": [
+        "https://www.meipian.cn/5grs629s",
+        "https://www.meipian.cn/59840xif",
+        "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+        "https://www.8264.com/youji/5722090.html",
+        "https://toutiao.xzdw.gov.cn/st/202412/t20241217_534960.html",
+        "https://paper.people.com.cn/hwbwap/html/2022-04/21/content_25914018.htm",
+        "https://paper.people.com.cn/rmrb/pc/content/202510/15/content_30109497.html"
+      ],
+      "place": "Commons Bomi两幅2008年原图过期。2025年9月静澜第4张较新，2024年12月中新社第2张更适合沿江建筑，最强独立日期依据为8264第71张水印，2023-06-24。排除纸媒另点图。",
+      "observation": "沿河城区不等同某个固定取景台，未定峰名。",
+      "candidateCount": 4,
+      "paperCheck": "人民日报海外版2022-04-21第10版林芝春景、人民日报2025-10-15第18版护路人图，无法作扎木镇沿江街景。"
+    },
+    "laigu-fork": {
+      "point": [
+        96.8351623,
+        29.4186682
+      ],
+      "title": "来古支路",
+      "search": "来古冰川路口 路牌 S201 岔路 骑行 然乌湖 来古村 拍摄 2024 2025；Rawu fork Laigu",
+      "checked": [
+        "https://you.m.autohome.com.cn/details/232099",
+        "https://www.meipian.cn/51rsw15j",
+        "https://www.meipian.cn/5go2vv7g",
+        "https://www.xzxw.com/xw/xzyw/2025-12/02/content_6734668.html"
+      ],
+      "place": "Commons 坐标周边为早年湖图。汽车之家2018年行程过期；两篇美篇有湖畔与往冰川方向的行车记录，未见到可指认此岔路的正面照片。2025年何华文冰川远景不在路口。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    }
+  },
+  "search": {
+    "outlet": "\"然乌\" 湖 出口 \"帕隆藏布\" 318 2024 2025 2026 西藏 昌都 波密 site:gov.cn OR site:cas.cn OR site:news.cn",
+    "corridor": "\"波密\" \"玉普乡\" \"松宗镇\" 国道318 帕隆藏布 2026 2025 然乌 西藏 site:gov.cn",
+    "bomi": "\"扎木镇\" \"波密县城\" 帕隆藏布 江 堆龙 玉许乡 2026 2025 site:gov.cn OR site:news.cn OR site:chinanews.com.cn",
+    "midui": "\"米堆村\" \"让冰天雪地变为金山银山\" 西藏日报 2024年5月",
+    "tributary": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+    "miduiTrail": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+    "miduiDistance": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+    "fork": "data/text-sources.json URL contains 455029",
+    "laigu": "data/text-sources.json URL contains f0d60e1"
+  },
+  "corridorGeometry": [
+    {
+      "ways": [
+        1448341091,
+        1391415322,
+        61509345
+      ],
+      "joints": [
+        [
+          633504199
+        ],
+        [
+          9699436723
+        ]
+      ]
+    },
+    {
+      "ways": [
+        61509345,
+        1427995585
+      ],
+      "joints": [
+        [
+          841510049
+        ]
+      ]
+    },
+    {
+      "ways": [
+        1427995585,
+        70519573,
+        1427995586,
+        950082129,
+        26407606,
+        1427995590,
+        1427995589,
+        1004831140,
+        1004831141,
+        70519584,
+        950082128,
+        70519590
+      ],
+      "joints": [
+        [
+          841511865
+        ],
+        [
+          9270915777
+        ],
+        [
+          841511041
+        ],
+        [
+          841511414
+        ],
+        [
+          9270973029
+        ],
+        [
+          13128211324
+        ],
+        [
+          13128204489
+        ],
+        [
+          9271063462
+        ],
+        [
+          841510780
+        ],
+        [
+          841510542
+        ],
+        [
+          841511841
+        ]
+      ]
+    },
+    {
+      "ways": [
+        70519590,
+        1427995565,
+        1427995564
+      ],
+      "joints": [
+        [
+          13128209106
+        ],
+        [
+          13128209105
+        ]
+      ]
+    },
+    {
+      "ways": [
+        1427995564,
+        405509898,
+        1235953529,
+        1235953530,
+        1341337459,
+        1341337458,
+        70519614,
+        1341337457,
+        1571356113,
+        1428302411,
+        1428302410,
+        1428302409,
+        1428302408,
+        1428302407
+      ],
+      "joints": [
+        [
+          4077023907
+        ],
+        [
+          841511350
+        ],
+        [
+          841510397
+        ],
+        [
+          8486540793
+        ],
+        [
+          841510107
+        ],
+        [
+          12407583231
+        ],
+        [
+          12407583228
+        ],
+        [
+          12407583229
+        ],
+        [
+          841510398
+        ],
+        [
+          13131104978
+        ],
+        [
+          13131104977
+        ],
+        [
+          13131104954
+        ],
+        [
+          13131104953
+        ]
+      ]
+    }
+  ],
+  "recheck": {
+    "midui-lake": {
+      "status": "accept-as-water",
+      "point": [
+        96.503,
+        29.462
+      ],
+      "crs": "WGS84",
+      "sources": [
+        "miduiName",
+        "miduiSounding"
+      ],
+      "technical": "relation 19579540 光谢错 / Guangxie Cuo。外环 401424156 在北纬29.462°与东经96.4996627°及96.5060012°相交。内环1427995579未相交。该点在外环内且在内环外，最近外环约191米，最近内环约655米。",
+      "visual": "2026-10-26 Sentinel-2 S2C_47RKN_20261026_0_L2A。10米图 core-midui-lake 像素(300.8,299.4)和20米图 close-midui (443.8,570.0)都位于连续的褐色主湖水面。东南侧另有小片蓝绿色水面，西南有浅色条带延伸入灰色覆盖区。",
+      "limit": "中英文能核对光谢错、Guangxie Co与米堆冰川的对应。旧面矢量用于核对湖名与点在面内，不作2026湖岸。湖水旁的灰褐色区域不能仅凭真彩色图分出覆砾冰体、岸滩、漂冰和裸地，浅色条带边缘不是冰水接触线。该点不代表最深点、测深点、出水口、冰舌末端或相机位置。"
+    },
+    "midui": {
+      "status": "hold-name",
+      "sources": [
+        "midui",
+        "miduiTrail",
+        "miduiDistance",
+        "xinhua"
+      ],
+      "positions": "北点n13128208763与南点n3017439981均有name:zh=米堆村，直线相隔1774米。北点关联Wikidata和编辑较新都不足以定位驻地。两点间还有桥边建筑群。",
+      "visual": "2026-10-26 core-midui 上北点约(300,301)、桥头(304,408)、南点(298,479)。南段在林地旁有亮色块及连片建筑纹理，北段田地附近也有斑块，单栋房屋、标牌、站名不清。250米内北、中、南各25、27、86个底图建筑轮廓，统计以旧矢量为准。core-midui-gate 仅覆盖沟口，不能用该图判村。",
+      "conclusion": "可确认景区接驳的游览顺序。北点到观景台直线3114米，仅沿车行路至尽头已约1993米，和约2公里徒步段出发处不合。南点到车行路尽头沿最近路位约112米，尽头沿步道到距观景台11米处约1611米，或沿马道到距观景台44米处约1390米。南点附近最符合游客换乘的片区。",
+      "limit": "车行路线终点不等于挂牌站点，也未必是当期停车处。西藏日报提及马厩搬离。尚无能独立确认村委会、自然村名、米堆村界或果拉村牌坐标的证据，两个点都不直接采用为具名村址。保留沿途名称而不给村址图钉。若需要定位图面可在南点附近看车行路与步道衔接，不标站或马厩。"
+    },
+    "mimei": {
+      "status": "separate",
+      "technical": "n3017443170 [96.4522645,29.5555605] name:zh 米美村，位于沟口西北约5公里，和两个米堆同名点分开。",
+      "limit": "2025年林芝市政府转载另列米堆村和米美村幼儿园。未核该转载最初发布日期，作排异，不出新增条目。"
+    },
+    "guola": {
+      "status": "unlocated",
+      "limit": "游客同时使用米堆村停车场与果拉村指路牌。另一篇2024发帖叙述2018旅行，图像过期。不能从指向前方的路牌推断哪侧属哪村，不能把果拉当行政村、米堆别名或据此判定北点。"
+    }
+  },
+  "miduiSources": {
+    "midui": {
+      "url": "https://e.xzxw.com/xzrb/202405/09/de5ecb88-51c0-4d64-ba55-e22cf6aaa84e.pdf",
+      "published": "2024-05-09",
+      "evidence": "《西藏日报》2024年5月9日第5版“美丽乡愁”，朱郭、谢筱纯、王珊《让冰天雪地变为金山银山》，首段和马厩段，PDF 单页。",
+      "query": "\"米堆村\" \"让冰天雪地变为金山银山\" 西藏日报 2024年5月",
+      "claim": "波密县玉普乡米堆村，村道接 G318，村庄之后有冰川观景台。 报道马厩整治与搬离。",
+      "limits": "国道支线。村口、村庄、观景台不能互代。",
+      "registered": false
+    },
+    "miduiTrail": {
+      "url": "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/f72842432043462180592e984aaf97d7.shtml",
+      "published": "2024-11-20",
+      "evidence": "林芝市文化和旅游局《冬游西藏，林芝A级景区如何免门票畅游？快收藏这份保姆级攻略！》，题下日期，米堆冰川“游览区域依次经过”条。",
+      "query": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+      "claim": "景区大门、米堆村、古树区、夫妻树、玛尼堆、冰川观景台的先后。 原文先述景区大门乘摆渡车进入米堆村，再列游览方式与顺序。",
+      "limits": "只核顺序。不用免票信息、交通方式或笼统高度。",
+      "registered": false
+    },
+    "miduiDistance": {
+      "url": "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/4ad6dbe4647d406dbe194a09cd9316cc.shtml",
+      "published": "2024-12-27",
+      "evidence": "林芝市文化和旅游局《哪怕看过再多雪山冰川，也值得为波密再去“亿”次！》，题下日期，米堆冰川“从米堆村到米堆冰川观景台”段。",
+      "query": "\"米堆\" \"景区\" 318 6 公里 \"米堆村\" 林芝市 西藏旅游 2025 2026 318 西藏日报 人民网",
+      "claim": "由村庄到观景台路程约 2 公里，用于排查冲突点。",
+      "limits": "没有精确起点，不据此反算村址。",
+      "registered": false
+    },
+    "miduiName": {
+      "url": "https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html",
+      "claim": "中文站名使用米堆冰川－光谢错冰湖。",
+      "query": "光谢错 米堆站 站名 科技厅",
+      "limits": "不用于2026年冰水边界、湖深点或水位。",
+      "published": "2023-09-18",
+      "evidence": "《西藏自治区科技厅与中国科学院西北生态环境资源研究院进行座谈》题下日期，正文第二段“米堆冰川－光谢错冰湖灾害站”，核中文版地名。座谈日期另为 9 月 10 日。"
+    },
+    "miduiSounding": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S2214581826010025",
+      "claim": "原文摘要 Study region 将 Guangxie Co 和 Midui Glacier 直接配对。",
+      "query": "Guangxie Co Midui glacier 2026 proglacial",
+      "limits": "不用于2026年冰水边界、湖深点或水位。",
+      "published": "2026-10",
+      "evidence": "Che 等《Three-phase evolution of a proglacial lake and its hydrological impacts on glacier retreat: Insights from Midui Glacier, southeastern Tibetan Plateau》，Journal of Hydrology: Regional Studies 第 68 卷 104104，DOI 10.1016/j.ejrh.2026.104104。取出版月，OpenAlex 同 DOI 的 publishedVersion 记录 publication_date 为 2026-10-20，Crossref 正式版 VOR 许可 10 月 15 日生效，卷期标 12 月，未据许可日推断具体首发日。第 2 节、表 1、第 3.2 节、图 4 和图 5 前后文字、结论。正文数字按 CC BY 4.0 重绘。"
+    },
+    "xinhua": {
+      "url": "https://www.xinhuanet.com/2022-04/24/c_1128591876.htm",
+      "published": "2022-04-24",
+      "evidence": "新华网《西藏波密：冰川旅游带动村民致富》，新华社拉萨4月24日电，格桑边觉、孙非，题下18:21:38。检索“坡屋顶的小院”“观光车项目”。",
+      "claim": "米堆村内有院落和路边商铺，村民参与骑马和观光车服务。",
+      "query": "西藏波密 冰川旅游带动村民致富 米堆村 观光车 孙非",
+      "limits": "报道未直接给出行政村驻地、停车场或村牌的经纬度，未据新闻日期判断照片拍摄日。"
+    }
+  },
+  "checks": {
+    "queries": [
+      "site:commons.wikimedia.org Midui village 米堆村 Midoi Glacier Bomi Guola 2025 2026",
+      "\"米堆村\" \"果拉村\" 米堆冰川 波密 观光车 米美 村口 after:2021-12-26",
+      "\"米美\" \"米堆\" 玉普乡 林芝 冰川 村民小组 after:2021-12-26",
+      "\"米堆村\" 波密 玉普乡 自然村 党支部 观光车 停车场 组 after:2021-12-26",
+      "\"光谢错\" \"米堆\" 西藏 冰川 2025 2026 位置 湖 after:2021-12-26",
+      "\"波密县\" \"果拉\" \"玉普乡\" 组 嘎拉 米美 果拉自然村 2025 2026",
+      "\"玉普乡\" \"米堆村\" \"自然村\" 业拉 米堆组 果拉村 国道318after:2021-12-26",
+      "\"米堆冰川\" \"米堆村\" 停车场 观光车 终点 马场 徒步 公里 当天 2025 2026 site:meipian.cn",
+      "\"米堆冰川\" \"米堆村\" \"停车场\" 游记 观光车 终点 路牌 冰川 下车 2025 自驾 2026 原创",
+      "\"米堆村\" 村委会 波密县 玉普乡 米堆组 自然村 党群 米堆村委会 2025 2026",
+      "\"米堆\" \"米美村\" 波密县 米美自然村 藏语 上村 下村 东南 after:2021-12-26",
+      "\"米堆村\" \"果拉\" \"冰川\" 2024 2025 冰川上村 终点 自驾 \"嘎拉\"",
+      "\"米堆村\" \"米美村\" site:gov.cn 波密 玉普乡 2025 2026 线路 318 组 村道",
+      "site:gov.cn \"米堆冰川\" \"观光车\" 换乘 马帮 乘坐 公里 波密 米堆村 2025 2026",
+      "\"米堆村\" \"米堆冰川\" \"下车\" 马帮 观光车 6 公里 site:meipian.cn 2024 OR 2025 OR 2026",
+      "\"米堆村\" \"马场\" \"停车场\" 米堆冰川 观光车 下车 2025 2026 步行 码头",
+      "\"米堆冰川\" \"果拉村\" \"西藏\" 米美 恰拉村 景区 冰川村 site:gov.cn OR site:cn",
+      "\"冰川\" \"米堆村\" \"果拉\" 西藏 \"组\" “果拉村” 观景台 \"行政村\" 组 路牌 原创 停车场",
+      "site:gov.cn 玉普乡 \"米堆村\" 距国道 318  米美村 距离 公里 2026 2025 2024 2023",
+      "\"米堆冰川\" \"米堆村\" \"观光车\" \"徒步\" 最近 实拍 西藏 林芝 波密  2024..2026 署名 终点 公里",
+      "\"米堆村\" \"波密\" 果啦 国拉 果拉 果纳 组 \"米堆冰川\" 暖冬 原创 2026",
+      "\"米堆村\" \"米美村\" \"林科聪\" 2025 波密 site:bomi.gov.cn OR site:gov.cn 网信波密",
+      "\"米堆冰川-光谢错冰湖灾害\" \"完成维护升级\" 2024 site:news.cn OR site:cas.cn",
+      "\"Guangxie Co\" \"Midui Glacier\" 2026 proglacial lake connected 2022 2023 2024 2025 terminus 2026",
+      "\"米堆村\" \"米堆冰川\" \"村口\" 观光车 下车 近几年 2025 2026 玉普乡 驻村工作队",
+      "\"米堆村\" \"波密\" \"马帮\" 马厩 骑马 村头 观景台 坐车 2025 2026 site:news.cn OR site:people.com.cn OR site:gov.cn",
+      "\"Guola\" \"Midui Glacier\" parking village Yupu Midoi Bomi route \"Mingdui\"",
+      "\"Calving mechanisms of lake-terminating glaciers in the southeastern Tibetan Plateau\" Guangxie Co glacier Midui DOI 2026",
+      "\"米堆冰川\" \"暂\" \"波密县\" 2026 10月1日 文旅 公告 site:gov.cn OR site:xzxw.com OR site:news.cn",
+      "\"米堆冰川\" \"光谢错\" 水下 崩塌 冰湖 末端 最新 site:cas.cn after:2021-12-26"
+    ],
+    "checked": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/Category:Midui_Glacier",
+        "why": "可嵌图先查，既见旧图或冰川题材，未获村址、换乘点、果拉村路标可核机位日期图。"
+      },
+      {
+        "url": "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202204/t20220426_295973.html",
+        "why": "孙非摄第1图，无登录实看街道、矮墙和近坡。图注只给4月23日，不能拿全文年份代替拍摄年份。照片也无南、北可核参照。文字回溯新华社2022-04-24。"
+      },
+      {
+        "url": "https://www.8264.com/youji/5705001.html",
+        "why": "因心一牛，前轮无登录实见第12至18图。牌上能读果拉村。原帖未找到独立拍摄年月和坐标，本轮网页无法重新打开，不作原片依据。"
+      },
+      {
+        "url": "https://bbs.8264.com/thread-5705001-1-1.html",
+        "why": "同上论坛页摘要检索“小广场”“果拉村”，图片上传日不足以登记拍摄日。"
+      },
+      {
+        "url": "https://club.m.autohome.com.cn/bbs/thread/39dfef3d9270ddf5/109165622-1.html",
+        "why": "《千元普桑穷游西藏》帖子 tdate 2024-09-11 10:51:10，t_lasteditdate 2025-04-17。正文写2018年7月21日启程，提及果拉村，影像不在五年内，不采为现况。"
+      },
+      {
+        "url": "https://linzhi.gov.cn/linzhi/xwzx/202508/d668fd4d59844e37be22e76a01adc7a2.shtml",
+        "why": "林芝市政府2025-08-11转载网信波密，检索“米美村幼儿园”。两村并列，缺原发日和定位。"
+      },
+      {
+        "url": "https://linzhi.gov.cn/linzhi/xwzx/202609/b9026f45465a40cba7026d6eaf6cafbb.shtml",
+        "why": "林芝通转载2026-09-08，仅核马帮和观光车，未给车辆停靠点或村界。未用转载日期登记。"
+      },
+      {
+        "url": "https://www.xizang.gov.cn/zwgk/xxfb/zfwj/202205/W020221123629790228279.pdf",
+        "why": "检索摘要“玉许乡”下列米堆和米美，乡名有异，未查清，不取。"
+      },
+      {
+        "url": "https://travellutionmedia.com/destination/greater-china/glaciers-on-tibetan-plateau-part-2/",
+        "why": "并列米堆、米美，无对应点位，发布时间未核清。"
+      },
+      {
+        "url": "https://wlt.xizang.gov.cn/xccx/lytg/202407/t20240704_424314.html",
+        "why": "2024-07-04转载新华网，米堆站、监测与米堆村宣教段，无村点与冰水边界。未以转载续期。"
+      },
+      {
+        "url": "https://www.bomi.gov.cn/bmx/c100228/202507/83e0bc3edec445ff9b818dc359da242b.shtml",
+        "why": "自然资源确权登记公告，不能当冰水边界及米堆村点位。"
+      },
+      {
+        "url": "https://journal.hep.com.cn/jes/EN/10.1007/s12583-025-0376-1",
+        "why": "Peng等，出版页与大学存档在线日期各在2026年9月和8月，不拿期刊日期作图像拍摄日。"
+      },
+      {
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/245278/10/SI_Proglacial%20lake-glacier_Southern%20TP_v4.0_20260304.pdf#page=1",
+        "why": "论文附件图S1(c)图说涉及光谢错局部冰崩。网页可读PDF文字，原图工具未能核实图和采集日，不作当下冰水边界证据。"
+      },
+      {
+        "url": "https://www.news.cn/20240629/30ce5824fe544e51ace086d45613d0e4/c.html",
+        "why": "考察多条冰川，未见对应本点且能核机位的照片。"
+      }
+    ],
+    "method": "先检索最近五年可嵌实拍，再核公开署名照片及游记。米堆沟及冰湖尚未找到兼有日期、明确位置与使用依据的原片。技术底图与资料时限分列。",
+    "permission": "既有图片仅核证，不复制、不热链。OSM 技术几何 © OpenStreetMap contributors, ODbL https://www.openstreetmap.org/copyright 。卫星产品见 geometry.json 的 images 内 source。"
+  },
+  "hydrography": {
+    "source": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+    "method": "WGS84 经度在前。经纬各按每度96900米和111180米作局地近似。图幅从左上边界向右下计像素。建筑物取底图 building 闭合轮廓顶点平均值，仅作聚落密度对照，不代表户数或采集日实存房屋。路径仅追踪底图物理连接，不表示开放或公共步道。way 负号表示逆序。",
+    "lake": {
+      "relation": 19579540,
+      "point": [
+        96.503,
+        29.462
+      ],
+      "polygon": {
+        "401424156": {
+          "crossings": [
+            96.49966270943946,
+            96.50600122897805
+          ],
+          "inside": true,
+          "nearestBoundaryApproxM": 191,
+          "version": 4,
+          "edited": "2025-09-08T14:58:13Z"
+        },
+        "1427995579": {
+          "crossings": [],
+          "inside": false,
+          "nearestBoundaryApproxM": 655,
+          "version": 1,
+          "edited": "2025-09-08T14:58:11Z"
+        }
+      }
+    },
+    "settlements": {
+      "north": {
+        "node": 13128208763,
+        "point": [
+          96.4934939,
+          29.4982249
+        ],
+        "toServiceLineM": 73,
+        "closestPoint": [
+          96.49424193269303,
+          29.498271541713724
+        ],
+        "serviceLineRemainingM": 1993,
+        "straightToLookoutM": 3114,
+        "buildingsWithin250m": [
+          401424286,
+          401424308,
+          401424317,
+          401424320,
+          1164573439,
+          1164573440,
+          1164573441,
+          1164573442,
+          1164573443,
+          1164574260,
+          1164574261,
+          1164574262,
+          1164574263,
+          1164574264,
+          1164574265,
+          1164574266,
+          1164574267,
+          1164574268,
+          1164574269,
+          1164574270,
+          1164574271,
+          1164574272,
+          1164574273,
+          1164574274,
+          1164574275
+        ]
+      },
+      "middleBridge": {
+        "node": 4038536626,
+        "point": [
+          96.4939162,
+          29.4886415
+        ],
+        "toServiceLineM": 0,
+        "closestPoint": [
+          96.4939162,
+          29.4886415
+        ],
+        "serviceLineRemainingM": 855,
+        "straightToLookoutM": 2069,
+        "buildingsWithin250m": [
+          401424205,
+          401424227,
+          401424238,
+          401424246,
+          401424258,
+          401424278,
+          401424283,
+          401424293,
+          401424329,
+          401424330,
+          1004819963,
+          1004819964,
+          1004819965,
+          1004819966,
+          1164573419,
+          1164573421,
+          1164573424,
+          1164573425,
+          1164573426,
+          1164573427,
+          1164573428,
+          1164573429,
+          1164573430,
+          1164573431,
+          1164573432,
+          1164573433,
+          1164573434
+        ]
+      },
+      "south": {
+        "node": 3017439981,
+        "point": [
+          96.4933017,
+          29.4822705
+        ],
+        "toServiceLineM": 15,
+        "closestPoint": [
+          96.49345559868243,
+          29.482255666348124
+        ],
+        "serviceLineRemainingM": 112,
+        "straightToLookoutM": 1430,
+        "buildingsWithin250m": [
+          401424200,
+          401424206,
+          401424213,
+          401424214,
+          401424222,
+          401424237,
+          401424250,
+          401424266,
+          401424267,
+          401424280,
+          401424294,
+          401424298,
+          401424309,
+          401424310,
+          401424312,
+          401424314,
+          401424323,
+          1004819940,
+          1004819942,
+          1004819943,
+          1004819944,
+          1004819946,
+          1004819961,
+          1164573346,
+          1164573348,
+          1164573351,
+          1164573352,
+          1164573353,
+          1164573356,
+          1164573357,
+          1164573358,
+          1164573359,
+          1164573360,
+          1164573361,
+          1164573362,
+          1164573363,
+          1164573364,
+          1164573365,
+          1164573366,
+          1164573367,
+          1164573368,
+          1164573369,
+          1164573370,
+          1164573371,
+          1164573372,
+          1164573373,
+          1164573374,
+          1164573375,
+          1164573376,
+          1164573377,
+          1164573378,
+          1164573379,
+          1164573380,
+          1164573381,
+          1164573382,
+          1164573383,
+          1164573384,
+          1164573385,
+          1164573386,
+          1164573387,
+          1164573388,
+          1164573389,
+          1164573390,
+          1164573391,
+          1164573392,
+          1164573393,
+          1164573394,
+          1164573395,
+          1164573396,
+          1164573397,
+          1164573398,
+          1164573399,
+          1164573400,
+          1164573403,
+          1164573404,
+          1164573405,
+          1164573406,
+          1164573407,
+          1164573408,
+          1164573409,
+          1164573410,
+          1164573411,
+          1164573412,
+          1164573413,
+          1164573414,
+          1164573436
+        ]
+      }
+    },
+    "betweenPinsM": 1774,
+    "mimei": {
+      "node": 3017443170,
+      "point": [
+        96.4522645,
+        29.5555605
+      ]
+    },
+    "viewpoint": {
+      "node": 3130930161,
+      "point": [
+        96.4999412,
+        29.4707881
+      ]
+    },
+    "service": {
+      "chain": [
+        -70519563,
+        -401424334,
+        -401424349,
+        -401424339,
+        -401424347
+      ],
+      "first": [
+        96.5020505,
+        29.5368646
+      ],
+      "last": [
+        96.4935554,
+        29.481302
+      ],
+      "lengthApproxM": 6503
+    },
+    "traces": {
+      "walk": {
+        "fromNode": 4038536427,
+        "viaWay": 950082135,
+        "joint": 4038536409,
+        "continueWay": 950082134,
+        "pathLengthToNearestM": 1611,
+        "gapM": 11,
+        "nearest": [
+          96.5000385,
+          29.4708467
+        ]
+      },
+      "horse": {
+        "fromNode": 4038536427,
+        "viaWay": 950082135,
+        "joint": 8795551521,
+        "continueWay": -950082131,
+        "pathLengthToNearestM": 1390,
+        "gapM": 44,
+        "nearest": [
+          96.4995021,
+          29.470884
+        ]
+      }
+    }
+  },
+  "pictures": {
+    "songzong": {
+      "type": "external",
+      "role": "place",
+      "source": "百变营地2023.6 - 游记攻略",
+      "url": "https://www.8264.com/youji/5722090.html",
+      "figure": "正文第70图，2023.6.22松宗镇口述史红馆走廊一段唯一照片",
+      "takenOn": "2023-06-22",
+      "dateEvidence": "段首2023.6.22，照片水印2023.06.22 18:56，林芝市·松宗派出所，图上29.746487°N、96.104033°E，坐标基准未说明。",
+      "author": "安静的猫bike（原图署“安静的猫”）",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "镇内路边看雪山，近处可见白墙红边建筑和电线。只到松宗镇尺度，不确定具体峰名或室内展馆位置。"
+    },
+    "bomi": {
+      "type": "external",
+      "role": "place",
+      "source": "“冰川之乡”西藏波密雪山壮丽-中国新闻网",
+      "url": "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+      "figure": "组图第2图，县城岸边房屋与雪山",
+      "takenOn": "2024-12-14",
+      "dateEvidence": "原发2024年12月15日新闻组照，5幅逐张注明前一日12月14日不同时间，第2张注明12月14日日落时分从波密县城远眺。图注本身未重写年份，如要求原片独立完整年月日，可用下列第71图。",
+      "author": "中新社记者 江飞波",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "岸边楼房、河水与雪山同框，署名、县城机位明确。非某座固定观景台。"
+    }
+  },
+  "riverBackground": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml",
+  "identifiers": {
+    "rawok-outlet": "ranwu-outlet",
+    "midui-gate": "midui-fork",
+    "midui-houses": "midui-south（只取屋群）",
+    "midui-lake": "relation 19579540"
+  },
+  "outcome": "selection 保留初查结论，采用以 use 和 recheck 为准。取 7 点 2 群。来古岔口原无独立图幅，与既有来古村、湖的关系见藏东游线和本记录技术复查。"
+}

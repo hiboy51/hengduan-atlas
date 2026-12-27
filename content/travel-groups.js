@@ -2790,5 +2790,96 @@ const travelGroups ={
       ]
     ],
     "overviewCore": "core-cizhong"
+  },
+  "midui-valley": {
+    "title": "从帕隆藏布转进米堆沟",
+    "area": "close-midui",
+    "lead": "从北面的国道向南看，一条小河在山间拐了几道弯。顺着它往上游找，先看到谷底的民居，再绕过一片林子，山谷尽头的湖才露出来。",
+    "aliases": [
+      "米堆",
+      "米堆冰川",
+      "米堆村",
+      "米堆河",
+      "米堆冰湖",
+      "光谢错"
+    ],
+    "members": [
+      {
+        "id": "midui-gate",
+        "place": "midui-gate",
+        "label": "米堆沟口",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "midui-houses",
+        "place": "midui-houses",
+        "label": "米堆沟民居",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "midui-lake",
+        "place": "midui-lake",
+        "label": "光谢错",
+        "kind": "lake",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "计毅彪 · 从国道转进米堆河谷",
+        "https://www.yangmei.tv/wenlv/2026/03/14/35539/"
+      ],
+      [
+        "林芝市文旅局 · 米堆村和进山次序",
+        "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/f72842432043462180592e984aaf97d7.shtml"
+      ],
+      [
+        "西藏日报 · 冰川下的米堆村",
+        "https://e.xzxw.com/xzrb/202405/09/de5ecb88-51c0-4d64-ba55-e22cf6aaa84e.pdf"
+      ],
+      [
+        "西藏自治区科技厅 · 米堆冰川与光谢错冰湖的名称",
+        "https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html"
+      ]
+    ]
+  },
+  "palung-valley": {
+    "title": "沿帕隆藏布从玉普到松宗",
+    "area": "close-palung",
+    "lead": "玉普乡的房屋跟着河湾拐弯。沿河往西北，到了松宗镇，河流在山前画出一道大弧。北面山谷里伸出来的平地，比玉普的河岸宽得多。",
+    "aliases": [
+      "玉普乡",
+      "松宗镇",
+      "帕隆藏布河谷",
+      "帕隆藏布上游"
+    ],
+    "members": [
+      {
+        "id": "yupu",
+        "place": "yupu",
+        "label": "玉普乡",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "songzong",
+        "place": "songzong",
+        "label": "松宗镇",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "波密县政府 · 玉普乡和松宗镇",
+        "https://www.bomi.gov.cn/bmx/newxz/201901/f647965081aa4805b19c211c61b02612.shtml"
+      ],
+      [
+        "昌都市发展改革委 · 沿江的村镇顺序",
+        "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml"
+      ]
+    ]
   }
 };

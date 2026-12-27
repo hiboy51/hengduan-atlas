@@ -16,5 +16,6 @@ const satellitePlates={
   "daocheng":{"tile":"close-daocheng","caption":"从稻城县城往西南，沿河谷看到左下角。圆环里有几条直线伸向圆心，卫星图网格间距约 25 米"},
   "meilong-mouth":{"tile":"core-meilong-mouth","caption":"梅龙沟口，左上方的浅色冲沟在画面中央与小金川河相接"},
   "yanyuan-basin":{"tile":"core-yanyuan-basin","caption":"盐源盆地西南，田间的河流绕过一座座伸进盆地的山脚"},
-  "cuopu-lake":{"tile":"core-cuopu-lake","caption":"措普湖，右上方山谷里有积雪，北岸的林带环抱着两片小水面"}
+  "cuopu-lake":{"tile":"core-cuopu-lake","caption":"措普湖，右上方山谷里有积雪，北岸的林带环抱着两片小水面"},
+  "midui-lake":{"tile":"core-midui-lake","caption":"光谢错，米堆冰川从左下方绕过山脚，湖水从上方的缺口流走"}
 };
