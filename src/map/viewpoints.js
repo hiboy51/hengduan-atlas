@@ -63,8 +63,19 @@ function sightSegment(a,b,w,h){
   }
   return [at(low),at(high)];
 }
-function drawSightline(line,badge,a,b,w,h,occupied){
+// Keep the line clear even when the station label is wider than the valley.
+function reserveSightline(a,b,w,h,occupied){
   const segment=sightSegment(a,b,w,h);
+  if(!segment) return null;
+  const [[ax,ay],[bx,by]]=segment;
+  const steps=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)/8));
+  for(let i=0;i<=steps;i++){
+    const x=ax+(bx-ax)*i/steps,y=ay+(by-ay)*i/steps;
+    occupied.push({left:x-4,right:x+4,top:y-4,bottom:y+4});
+  }
+  return segment;
+}
+function drawSightline(line,badge,a,b,w,h,occupied,segment=reserveSightline(a,b,w,h,occupied)){
   line.style.visibility=segment?'visible':'hidden';
   if(!a||!b||!badge.textContent){badge.hidden=true;return;}
   const [[ax,ay],[bx,by]]=segment||[[w/2,0],[w/2,0]];
@@ -74,21 +85,14 @@ function drawSightline(line,badge,a,b,w,h,occupied){
   }
   const length=Math.hypot(bx-ax,by-ay);
   badge.hidden=false;
-  const [width,height]=labelMeasure(badge);
+  // Text zoom can change the badge without resizing the map.
+  const width=badge.offsetWidth,height=badge.offsetHeight;
   const mx=(ax+bx)/2,my=(ay+by)/2;
   const rect=(x,y)=>{
     const left=clamp(x-width/2,5,Math.max(5,w-width-5));
     const top=clamp(y-height/2,5,Math.max(5,h-height-5));
     return {left,top,right:left+width,bottom:top+height};
   };
-  // Reserve the visible segment before placing the distance and secondary peaks.
-  if(segment){
-    const steps=Math.max(1,Math.ceil(length/8));
-    for(let i=0;i<=steps;i++){
-      const x=ax+(bx-ax)*i/steps,y=ay+(by-ay)*i/steps;
-      occupied.push({left:x-3,right:x+3,top:y-3,bottom:y+3});
-    }
-  }
   const side=length<36?[0,-height-14]:[(by-ay)/length,(ax-bx)/length];
   const gap=length<36?1:Math.abs(side[0])*width/2+Math.abs(side[1])*height/2+9;
   const boxes=[];
@@ -174,7 +178,6 @@ function updateViewpointUI(){
   const distance=sightDistanceText(geographicPlaces[state.place],observationTarget(relation));
   if(viewpointDistance.textContent!==distance){
     viewpointDistance.textContent=distance;
-    mapLabelMeasures.delete(viewpointDistance);
   }
   viewpointReadingDistance.textContent=distance+(relation.regional?' · 区域地形示意':' · 地形示意');
   viewpointReadingNote.hidden=!relation.regional;
@@ -214,6 +217,7 @@ function drawViewpoint(projected){
   const separation=Math.hypot(points[0][0]-points[1][0],points[0][1]-points[1][1]);
   viewpointGraphic.classList.toggle('short-sightline',separation<18);
   const occupied=mapLabelObstacles();
+  const segment=reserveSightline(points[0],points[1],w,h,occupied);
   for(const index of [1,0]){
     const {pin,text}=viewpointLabels[index];
     pin.hidden=!inside[index];
@@ -238,6 +242,6 @@ function drawViewpoint(projected){
     occupied.push(placed);
     text.style.transform='translate('+(placed.left-x)+'px,'+(placed.top-y)+'px)';
   }
-  drawSightline(viewpointLine,viewpointDistance,points[0],points[1],w,h,occupied);
+  drawSightline(viewpointLine,viewpointDistance,points[0],points[1],w,h,occupied,segment);
   return true;
 }
