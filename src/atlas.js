@@ -270,7 +270,10 @@ chapters.people[3]='顺着澜沧江找盐井，再看两岸哪里有平地可铺
 chapters.ice[3]='冰蓝色线条是开放街图收录的冰川轮廓。';
 chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。';
 function terrainSourceText(area,real=false){
-  const label=catalogAdditions[state.place]?.sharedCore&&area.id===placeCoreKey(state.place)?places[state.place][0]:area.label;
+  const group=state.group&&selectedGroup();
+  const place=state.place||(state.groupDetail&&selectedGroupMember()?.place);
+  const label=group&&!state.groupDetail&&area.id===group.overviewCore?groupDestination(state.group):
+    catalogAdditions[place]?.sharedCore&&area.id===placeCoreKey(place)?places[place][0]:area.label;
   return label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
   const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,rangeSegment:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,localPose:null,locatorLayout:null,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
@@ -358,7 +361,7 @@ function terrainSourceText(area,real=false){
     return Math.max(1.12,5.8/Math.sqrt(nominal));
   }
   function detailCoreId(){
-    const id=placeCoreKey(state.place);
+    const id=state.group&&!state.groupDetail?selectedGroup()?.overviewCore:placeCoreKey(state.place);
     return detailElevation[id]?.parent===state.area?id:null;
   }
   function clearOrbitDamping(view){

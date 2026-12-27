@@ -180,7 +180,7 @@ const groupComposition={
   'litang-basin':{side:180,angle:56,maxZoom:108,desktopZoom:1.2,mobileZoom:1.5},
   'cuopu':{side:179,angle:59,maxZoom:101,desktopZoom:1.2,mobileZoom:1.28},
   'jianchuan':{side:180,angle:61,desktopZoom:1.3,mobileZoom:1.3},
-  'shaxi':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
+  'shaxi':{side:180,angle:61,maxZoom:232,desktopZoom:1.26,mobileZoom:1.28},
   'xizhou-shore':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'heqing-basin':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
@@ -225,7 +225,9 @@ function groupPose(id,member,detail,direction,from=null){
   const mobile=compactSection.matches;
   const composition=groupComposition[id];
   const shrink=group.regionalScale?(mobile?0.82:0.92):1;
-  const zoom=clamp(shrink*(mobile?450*(composition.mobileZoom||1):550*(composition.desktopZoom||1))/Math.max(6,span),group.regionalScale?1.1:7,composition.maxZoom??77);
+  // Closely spaced stops can use one surveyed 10 m tile for the whole group.
+  const minimumSpan=group.overviewCore?3:6;
+  const zoom=clamp(shrink*(mobile?450*(composition.mobileZoom||1):550*(composition.desktopZoom||1))/Math.max(minimumSpan,span),group.regionalScale?1.1:7,composition.maxZoom??77);
   const yaw=from?.yaw??(180-composition.side)*Math.PI/180;
   const angle=member&&from?clamp(from.angle,35,group.regionalScale?70:Math.max(50,composition.angle)):composition.angle;
   if(!member) return {values:[...uv(...center),zoom,yaw],angle};
@@ -251,7 +253,7 @@ function groupPose(id,member,detail,direction,from=null){
     }
   }
   const target=[center[0]*.12+point[0]*.88,center[1]*.12+point[1]*.88];
-  return {values:[...uv(...target),Math.min(95,zoom*1.45),yaw],angle};
+  return {values:[...uv(...target),group.overviewCore?zoom:Math.min(95,zoom*1.45),yaw],angle};
 }
 function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continuation=null){
   if(!Object.hasOwn(landmarkGroups,id)) return;

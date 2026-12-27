@@ -267,6 +267,13 @@ def check_data():
         members = group["members"]
         ids = {member["id"] for member in members}
         assert len(ids) == len(members) >= 2, f"Duplicate or missing group members: {key}"
+        if "overviewCore" in group:
+            core = group["overviewCore"]
+            assert core in core_elevations and core_elevations[core]["parent"] == group["area"], key
+            for item in members:
+                place = item.get("place")
+                assert place in places and "core-" + shared.get(place, place) == core, (key, item["id"])
+                assert contains(core_elevations[core]["bounds"], coordinates[place]), (key, place)
         if "entryPlace" in group:
             assert any(member.get("place") == group["entryPlace"] for member in members)
         if any("section" in member for member in members):

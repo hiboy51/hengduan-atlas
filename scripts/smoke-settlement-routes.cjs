@@ -115,9 +115,16 @@ async function check(browser,width,height){
     const scroll=()=>dialog.locator('.explore-scroll').evaluate(el=>el.scrollTop);
     const position=await scroll();
     await press(row);
-    const overview=()=>scene('#group='+id,group.area,'',2);
+    const overview=()=>scene('#group='+id,group.area,group.overviewCore||'',2);
     const camera=await overview();
-    assert.ok(camera.zoom<=108,id+' starts beyond the renderer limit and cannot restore its initial zoom');
+    if(group.overviewCore){
+      assert.ok(camera.zoom>=144&&camera.zoom<=340,id+' must fully reveal the common 10 m image');
+      assert.equal(group.overviewCore,'core-'+(catalogAdditions[ids[0]]?.sharedCore||ids[0]));
+      const legend=await page.locator('#ha-grid').textContent();
+      assert.match(legend,/群景 · 网格约 30 米 · 影像约 10 米/,id+' group legend');
+      await globalView('#group='+id,2);
+      assert.deepEqual(await overview(),camera,id+' after global map');
+    }else assert.ok(camera.zoom<=108,id+' starts beyond the renderer limit and cannot restore its initial zoom');
     await overlay.waitFor();
     const initial=await markers();
     assert.deepEqual(initial.map(m=>m.id),ids,id+' map markers');
@@ -125,6 +132,7 @@ async function check(browser,width,height){
     assert.deepEqual(await list.evaluateAll(nodes=>nodes.map(n=>n.dataset.groupSelect)),ids,id+' reading links');
     const visible=initial.filter(m=>m.reachable).map(m=>m.id);
     assert.ok(visible.length,id+' has no reachable markers');
+    if(group.overviewCore)assert.deepEqual(visible,ids,id+' common view must show all labels');
     const missing=ids.filter(key=>!visible.includes(key));
     const dots=await overlay.locator('path[stroke-linecap=round]').evaluateAll(paths=>
       paths.reduce((n,p)=>n+(p.getAttribute('d')?.match(/M/g)?.length||0),0));

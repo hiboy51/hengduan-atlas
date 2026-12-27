@@ -2485,6 +2485,7 @@ const travelGroups ={
     ]
   },
   "shaxi": {
+    "overviewCore": "core-sideng-square",
     "title": "沙溪坝的四方街、石桥和村庄",
     "area": "close-jianchuan",
     "lead": "先在河西找寺登村，四方街就在村子里。从广场穿过东寨门，到河边再转向南，才到玉津桥。另访北龙村时，顺着河道往东北找，田地另一头的屋顶已在河东。",
