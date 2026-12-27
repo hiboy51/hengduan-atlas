@@ -1,4 +1,9 @@
 const columnSources = {
+  xianghuaStreet: ["川观新闻李慧、王鑫、王攀 · 向花村街边的藏房上装饰着什么","https://cbgc.scol.com.cn/news/5574473"],
+  jiesiDress: ["小金县文化体育和旅游局 · 结斯乡的别斯满服饰","https://www.zhiyouaba.cn/aba/article/595"],
+  xiaojinStitches: ["小金县文旅局 · 衣裳上的绣边，挑花时怎样数布上的线","https://www.zhiyouaba.cn/aba/article/11"],
+  xiaojinApprentices: ["川观新闻王攀、刘文佳 · 李琼坪把家传的手艺教给了谁","https://cbgc.scol.com.cn/news/7176471"],
+  xiaojinSchool: ["乐山师范学院甲央卓玛 · 8 月 26 日下午学的是哪种针法","https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm"],
   riwocheRivers: ["类乌齐县自然资源局 · 县域地形图中的三条河，公示稿第 18 页","https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf"],
   riwocheWater: ["类乌齐县政府 · 县城的紫曲和格曲，公开版第 22、23 页","https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf"],
   jiasangkaRoad: ["西藏日报 · 边巴和甲桑卡的养护工区","https://e.xzxw.com/xzrb/202608/03/content_367240.html"],
@@ -221,7 +226,7 @@ const columnLibrary = {
       3: ["jiesi","place"]
     },
     sources: [columnSources.roadValleys, columnSources.qionglaiTunnel, columnSources.woriValleys, columnSources.woriRiver, columnSources.abaRivers, columnSources.leshanRivers],
-    related: ["jiegu-valleys","siguniang-ridge"]
+    related: ["xiaojin-stitches","siguniang-ridge"]
   }, {
     id: "tiger-leaping-gorge",
     title: "虎跳峡，树上的手机与墙上的明信片",
@@ -1522,6 +1527,28 @@ const columnLibrary = {
       ]]
     ],
     sources: [columnSources.engansiluoWorkshop, columnSources.engansiluoHomes],
+    related: ["zhoucheng-knots"]
+  }, {
+    id: "xiaojin-stitches",
+    title: "小金的挑花，不画底稿怎么下针？",
+    summary: "一朵花绣好，翻过布来，背面也有花。李琼坪一家做衣裳的手艺传了四代。到了她这一辈，一群陪孩子念书的母亲也成了她的学生。",
+    place: "xiaojin",
+    entry: ["xiaojin"],
+    sections: [
+      ["从袖口看到布背面", [
+        "沿理小路从大二普下山，就进了结斯沟。2024 年 10 月，川观新闻记者走到沟里的向花村，街道改造快完工了。街边一排藏房上，除了祥云，还有别斯满服饰的图案。",
+        "别斯满是小金县结斯乡一带的嘉绒藏族服饰。上衣的领口、袖口和下摆都可以绣上彩边。小金的绣样里有云纹和羊角花，也有雪山和牦牛。",
+        "有一种绣法叫挑花。绣娘可以不在布上画底稿。图样记在心里，下一针该落在哪里，就数布上横竖交织的经线和纬线。绣好了翻过来，背面也能成图，连线头都看不见。"
+      ]],
+      ["楼上学，楼下照着样品做", [
+        "出结斯沟，在陈麻子桥一带转向西，顺着沃日河下行，就到了小金县城。李琼坪是结斯乡王家寨村人，她和小金县妇联一起，在县城办起了一间工作室。",
+        "李琼坪记得，曾祖母、祖母、母亲都会绣。家里靠这门手艺吃饭，以前不教外人。2014 年前后，她到马尔康一所特殊教育学校教人做别斯满服饰。来学的是学生的母亲。她们守在学校附近照顾孩子，几乎没有收入。李琼坪说，从那时起，她就想多教些人。",
+        "2025 年 8 月 26 日，乐山师范学院的学生来拜访李琼坪。那天下午，他们跟她学了另一种针法，叫插针绣。",
+        "川观新闻 2026 年 1 月的报道里，县城工作室有六名学徒。从日尔乡来的周开梅一边学，一边带着还没上学的小儿子。靠墙的展柜里摆满了绣样。下楼就是工坊，几十个人正照着样品做。",
+        "李琼坪教过的绣娘，还把花绣到了酒店的枕头和拖鞋上。四姑娘山景区附近的小摊上，也有她们做的香包和腰带。"
+      ]]
+    ],
+    sources: [columnSources.xianghuaStreet, columnSources.jiesiDress, columnSources.xiaojinStitches, columnSources.roadValleys, columnSources.woriValleys, columnSources.xiaojinSchool, columnSources.xiaojinApprentices],
     related: ["zhoucheng-knots"]
   }]}
 };

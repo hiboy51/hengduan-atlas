@@ -552,6 +552,10 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "xiaojin-stitches":{
+    1:["xianghua","沿理小路找向花村的房屋","图钉旁，一小片浅色屋顶沿山脚斜排。往东北和西南看，两头的山脚都贴近了谷底的路。"],
+    2:["xiaojin","看看小金县城的街道往哪儿伸","图钉西边，沿河的街区拐了道弯。往东南看，还有一片房屋顺着支沟伸进山里。"]
+  },
   "angqu-detour":{
     1:["jiasangka","在甲桑卡找过河的桥","从图钉往西南看。桥横在一段斜着走的河面上，两头各有一片屋顶。"],
     2:["eluozhen","沿昂曲看俄洛镇两岸","看镇东。河水贴着山嘴转向南，下一道河弯又拐向东。"],
