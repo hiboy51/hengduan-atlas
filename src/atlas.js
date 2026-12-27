@@ -1559,9 +1559,10 @@ function openColumn(key,articleId,sectionId){
     if(observation){
       const inset=document.createElement('div');
       inset.className='continue-trip map-observation';
+      const [target,label,hint,view]=observation;
       const cue=document.createElement('p');
-      cue.textContent=observation[2];
-      const link=tripButton(observation);
+      cue.textContent=hint;
+      const link=tripButton([target,label,view]);
       link.textContent='地图观察 · '+link.textContent;
       inset.append(cue,link);
       section.append(inset);
@@ -1952,7 +1953,8 @@ function renderReferencePreview(){
     state.place=id;
     state.nearbySameKind=false;
     state.passView=passViewFor(id,requestedView??(continuation?'photo':null));
-    state.placeRelation=state.passView?state.passView==='viewpoint':!continuation&&Object.hasOwn(viewpointRelations,id);
+    state.placeRelation=state.passView?state.passView==='viewpoint':
+      requestedView!=='photo'&&!continuation&&Object.hasOwn(viewpointRelations,id);
     state.ridge=null;
     state.extent=false;
     state.indexRiver=null;
