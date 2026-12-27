@@ -15,6 +15,8 @@ const viewpointButtons=['观景视角','查看观景点'].map((label,index)=>{
     if(state.placeRelation===together&&currentPlaceScale()==='local') return;
     state.placeRelation=together;
     setPlaceScope();
+    // A copied link should match the selected view even during the flight.
+    saveNavigationSnapshot();
   });
   viewpointControls.append(button);
   return button;
@@ -166,6 +168,7 @@ function updateViewpointUI(){
   viewpointButtons[1].setAttribute('aria-pressed',String(currentPlaceScale()==='local'&&state.placeRelation!==true));
   viewpointLabels[0].text.textContent='观景点 · '+relation.label;
   const name=relation.subject||places[relation.target][0];
+  if(viewpointLabels[1].text.textContent!==name)markerSlots.delete(viewpointLabels[1].text);
   viewpointLabels[1].text.textContent=name;
   viewpointReadingText.textContent=relation.explanation;
   const distance=sightDistanceText(geographicPlaces[state.place],observationTarget(relation));
@@ -225,7 +228,10 @@ function drawViewpoint(projected){
       top=clamp(top,5,Math.max(5,h-height-5));
       return {left,top,right:left+width,bottom:top+height};
     });
-    const box=markerBox(text,boxes,occupied,4,w,h);
+    // Keep the centre of a river bend clear when its bars run along the line of sight.
+    const side=index===1&&relation.subjectSide;
+    const preferred=side==='left'?2:side==='right'?3:-1;
+    const box=markerBox(text,boxes,occupied,4,w,h,preferred);
     text.hidden=!box;
     if(!box) continue;
     const placed=box;

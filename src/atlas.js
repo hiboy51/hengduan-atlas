@@ -1008,7 +1008,7 @@ function labelMeasure(node){
 // Keep the same side of the geographic anchor until there is a real collision.
 // Try small slides along that edge before choosing a different side.
 const markerSlots=new WeakMap();
-function markerBox(node,boxes,occupied,gap,w,h){
+function markerBox(node,boxes,occupied,gap,w,h,preferred=-1){
   const old=markerSlots.get(node);
   const remember=(index,box,dx=0,dy=0)=>{
     markerSlots.set(node,{index,dx,dy});
@@ -1027,6 +1027,7 @@ function markerBox(node,boxes,occupied,gap,w,h){
       if(fits(r)) return remember(old.index,r,dx,dy);
     }
   }
+  if(boxes[preferred]&&labelFits(boxes[preferred],occupied,gap))return remember(preferred,boxes[preferred]);
   const index=boxes.findIndex(r=>labelFits(r,occupied,gap));
   return index<0?null:remember(index,boxes[index]);
 }
