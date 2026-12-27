@@ -17,8 +17,7 @@ function atlasSearchText(value){
 
 // Cache catalogue terms only, never arbitrary text from the search input.
 const atlasSearchForms=new Map();
-function atlasTermRank(term,query){
-  if(!term) return Infinity;
+function atlasSpellings(term){
   let forms=atlasSearchForms.get(term);
   if(!forms){
     const syllables=Array.from(term,char=>atlasPinyin[char]||char);
@@ -26,6 +25,11 @@ function atlasTermRank(term,query){
     forms=full===term?[term]:[term,full,syllables.map(word=>word[0]).join('')];
     atlasSearchForms.set(term,forms);
   }
+  return forms;
+}
+function atlasTermRank(term,query){
+  if(!term) return Infinity;
+  const forms=atlasSpellings(term);
   if(forms.includes(query)) return 0;
   if(forms.some(form=>form.startsWith(query))) return 1;
   return forms.some(form=>form.includes(query))?2:Infinity;
@@ -117,7 +121,10 @@ function groupDirectoryLink(id,group,member=null){
 
 function renderLandmarkDirectory(){
   const query=atlasSearchText(placeQuery.value);
-  const trail=findTrail(query);
+  // The compact directory and the exploration sheet share route membership
+  // and order, but have different browsing and duplicate-group rules.
+  const search=exploreSearch(placeQuery.value);
+  const order=search.trail||search.filtered?new Map(exploreMatches(search).hits.map(({entry,rank})=>[exploreStopId(entry),rank])):null;
   const items=[];
   const entries=[];
   const showGroups=category.value==='all'||category.value==='site';
@@ -125,7 +132,7 @@ function renderLandmarkDirectory(){
   let groupCount=0;
   if(showGroups){
     for(const {id,group,terms} of groupDirectoryEntries){
-      const rank=trail?trail.stops.get('group:'+id)?.index:atlasSearchRank(group.title,terms,query);
+      const rank=order?order.get('group:'+id):atlasSearchRank(group.title,terms,query);
       if(!Number.isFinite(rank)) continue;
       if(query&&group.entryPlace&&terms.some(term=>atlasTermRank(term,query)===0)) represented.add(group.entryPlace);
       entries.push({node:groupDirectoryLink(id,group),rank});
@@ -135,12 +142,12 @@ function renderLandmarkDirectory(){
   for(const {id,group,member,terms} of groupDirectoryMembers){
     if(!query&&(category.value==='all'||category.value==='site'&&member.directoryUnderGroup)) continue;
     if(category.value!=='all'&&!memberCategories(member).includes(category.value)) continue;
-    const rank=trail?trail.stops.get(member.id)?.index:atlasSearchRank(member.label,terms,query);
+    const rank=order?order.get(member.id):atlasSearchRank(member.label,terms,query);
     if(Number.isFinite(rank)) entries.push({node:groupDirectoryLink(id,group,member),rank});
   }
   for(const [id,[name]] of Object.entries(places)){
     if(category.value!=='all'&&!landmarkCategories[id].includes(category.value)) continue;
-    const rank=trail?trail.stops.get(id)?.index:atlasSearchRank(name,localPlaceTerms[id],query);
+    const rank=order?order.get(id):atlasSearchRank(name,localPlaceTerms[id],query);
     if(!Number.isFinite(rank)) continue;
     items.push({id,rank});
     // In browsing mode a group represents its members. In a search only hide duplicate entry points.
