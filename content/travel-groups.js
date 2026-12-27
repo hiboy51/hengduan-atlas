@@ -4187,12 +4187,12 @@ const travelGroups ={
         "https://e.xzxw.com/xzrb/202608/03/content_367240.html"
       ],
       [
-        "重庆昌步环保科技有限公司 · 西藏自治区生态环境厅公示 · 吉曲与吉拉山分水岭，报告第 81 页",
-        "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf"
-      ],
-      [
         "类乌齐县吉多乡人民政府 · 盘明勇 · 吉多乡的国道 214",
         "https://tougao.12371.cn/gaojian.php?tid=6588237"
+      ],
+      [
+        "类乌齐县自然资源局 · 县域地形图中的三条河，公示稿第 18 页",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf"
       ]
     ]
   },
@@ -4296,6 +4296,10 @@ const travelGroups ={
       [
         "华龙网 · 李春燕、张春霞、李天春 · 扎西贡村的田地和河道",
         "https://news.cqnews.net/1/detail/1244675418856574976/h5/content_1244675418856574976.html"
+      ],
+      [
+        "类乌齐县政府 · 县城的紫曲和格曲，公开版第 22、23 页",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf"
       ]
     ]
   },

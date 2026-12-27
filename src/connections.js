@@ -1,10 +1,10 @@
 const placeConnections = {
   "jiasangka":[["jiduo","离开吉曲，沿窄谷南下到吉多乡"]],
   "jiduo":[["riwoche","越过吉拉山，找紫曲北岸的类乌齐镇"]],
-  "riwoche":[["chajema","往街西头走，看看查杰玛大殿的三色外墙"],["daritong","顺紫曲到达日通，看水道怎样绕过河滩"]],
+  "riwoche":[["chajema","沿街往西，看看查杰玛大殿底层的三色条纹"],["daritong","顺紫曲到达日通，看水道怎样绕过河滩"]],
   "chajema":[["daritong","沿紫曲往东南，到达日通找河滩"]],
   "daritong":[["sangduo","顺河到桑多镇，看两条山谷间的县城"]],
-  "sangduo":[["zhaxigong","沿河往东南，到扎西贡村看河弯旁的平地"],["riwoche","往上游去类乌齐镇，找街西头的大殿"]],
+  "sangduo":[["zhaxigong","沿河往东南，到扎西贡村看河弯旁的平地"],["riwoche","往上游去类乌齐镇，找镇上的大殿"]],
   "zhaxigong":[["jialin","穿过珠角拉山隧道，到加林村看昂曲河弯"]],
   "jialin":[["eluozhen","顺昂曲往东，看俄洛镇的河弯朝哪边拐"]],
   "eluozhen":[["qamdo-town","沿昂曲到昌都，找扎曲从哪一边汇进来"]],
@@ -552,6 +552,11 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "angqu-detour":{
+    1:["jiasangka","在甲桑卡找过河的桥","从图钉往西南看。桥横在一段斜着走的河面上，两头各有一片屋顶。"],
+    2:["eluozhen","沿昂曲看俄洛镇两岸","看镇东。河水贴着山嘴转向南，下一道河弯又拐向东。"],
+    3:["jialin","到加林村看河弯里的地","先找向北凸出的那段河岸。南边山脚和岸线之间，哪一段平地最宽？"]
+  },
   "mieluo-caoguo":{
     1:["mieluo","看米俄洛村的房屋沿江排到哪里","先在卫星图左下方找盘山路。回到近景，顺着西岸往北看，两片房屋之间，有一道山梁伸到水边。"]
   },
