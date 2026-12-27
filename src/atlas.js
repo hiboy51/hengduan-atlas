@@ -179,7 +179,7 @@ Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatelli
 /* @include src/map/terrain.js */
 const geographicPlaces={
   tiger:[100.1141,27.1922],bing:[98.63212,28.00184],salt:[98.59337,29.04726],
-  gongga:[101.87906,29.59585],siguniang:[102.902,31.1064],kawagebo:[98.683,28.436],
+  gongga:[101.87906,29.59585],siguniang:[102.902,31.1064],kawagebo:[98.6843785,28.439403],
   yulong:[100.1767,27.09841],milk:[100.3467,28.3745],shudu:[99.94961,27.91138],
   yulongcuo:[99.11385,31.84806],hailuo:[101.941,29.574],mingyong:[98.718,28.461],baishui:[100.18988,27.10268]
 };

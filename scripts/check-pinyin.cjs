@@ -65,7 +65,7 @@ for(const [query,target] of [
   ['gengqingzhen','dege-town'],['gengqingsi','gengqing-temple'],['degequnjing','dege-valley'],
   ['sinanda','sinanda'],['chenmaziqiao','chenmazi'],['zhimendacun','zhimenda-village'],
   ['changduqunjing','karuo-valley'],['chenduoxiancheng','chenduo'],['basu','basu'],
-  ['baishaguzhen','baisha-town'],['wunongdingcun','wunongding-village'],['habacun','haba-village'],
+  ['baishaguzhen','baisha-town'],['wunongdingcun','wunongding-village'],['feilaisiguanjingtai','feilai'],['habacun','haba-village'],
   ['ben di wan','bendiwan'],['bingzhongluozhen','bing-town'],['qiunatong','qiunatong'],
   ['zhimayongcuo','cuopu-sisters'],['康珠拉错','cuopu-sisters'],['zhukacun','zhuka-village'],['changdu','qamdo-town'],
   ['九寨沟群景','jiuzhai'],['jiuzhaigouqunjing','jiuzhai'],['jzgqj','jiuzhai'],

@@ -51,7 +51,7 @@ const viewpointRelations={
   "feilai": {
     "label": "飞来寺",
     "area": "close-meili",
-    "explanation": "从飞来寺向西望，澜沧江谷对面是卡瓦格博的东坡。",
+    "explanation": "向西看，卡瓦格博的东坡正对着观景台。明永冰川沿山谷伸向澜沧江。",
     "source": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
     "target": "kawagebo",
     "angle": 26
