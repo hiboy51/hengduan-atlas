@@ -239,7 +239,9 @@ function checkFieldChart({section,source,caption,sourceLabel,limit,step,decimals
     if(row.length===3)assert.ok(Number.isFinite(spread)&&spread>=0&&value-spread>=0&&value+spread<=limit,'Invalid spread '+id);
   }
 }
-for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,sources} of articles){
+const profiles=runInNewContext(read('content/sight-profiles.js')+'\nsightProfiles');
+const profileKeys=new Set(Object.keys(profiles));
+for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,fieldProfile,sources} of articles){
   assert.ok(targets.has(place)&&sections.length&&sources.length,'Incomplete article '+id);
   assert.ok(entry.length||articles.some(a=>a.entry.length&&a.related?.includes(id)),'No path from the map to '+id);
   assert.equal(new Set(sources.map(source=>source[1])).size,sources.length,'Repeated source '+id);
@@ -255,8 +257,14 @@ for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldC
   for(const fields of [fieldPhotos,fieldReferences,columnPhotoLinks[id]]){
     for(const n of Object.keys(fields||{}))assert.ok(sections[n-1],'Unknown image section '+id+' '+n);
   }
+  if(fieldProfile){
+    const {section,key,caption,legend}=fieldProfile;
+    assert.ok(profileKeys.delete(key)&&sections[section-1]&&caption&&legend,'Invalid terrain figure '+id);
+    for(const site of [key,...Object.keys(profiles[key].stations)])assert.ok(entry.includes(site),'Missing profile endpoint '+site);
+  }
   if(fieldChart)checkFieldChart(fieldChart,{id,sections,sources});
 }
+assert.equal(profileKeys.size,0,'Unreferenced terrain figure');
 for(const id of Object.keys(columnPhotoLinks))assert.ok(ids.has(id),'Unknown illustration article '+id);
 for(const [id,observations] of Object.entries(articleObservations)){
   const article=articles.find(entry=>entry.id===id);

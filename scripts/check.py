@@ -20,6 +20,7 @@ from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL
 from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
 from build_lixiao_road import check_route
+from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
 
@@ -183,6 +184,7 @@ def check_data():
         assert 25 <= relation.get("angle", 27) <= 55, f"Invalid observation pitch: {name}"
         assert relation["label"] and relation["explanation"] and urlsplit(relation["source"]).scheme == "https"
     print(f"Validated {len(relations)} observation views ({len(station_ids)} catalog viewpoints).")
+    assert SIGHT_DATA.read_text() == render_sight(sight_profiles()), "Run scripts/build_sight_profiles.py to refresh the sightlines."
     saddles = generate_saddles()
     assert SADDLE_DATA.read_text() == render_saddles(saddles), "Run scripts/build_saddles.py to update the pass cross-sections."
     print(f"Validated {sum(data is not None for data in saddles.values())} saddle profiles across {len(saddles)} pass entries.")

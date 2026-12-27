@@ -1380,6 +1380,7 @@ function renderAtlasArticle(story,place){
 
 const mapView=root.querySelector('#ha-map-view');
 const columnView=root.querySelector('#ha-column-view');
+/* @include-line content/sight-profiles.js */
 /* @include content/column-library.js */
 /* @include content/column-photo-links.js */
 const legacyTopics={climate:'ranges',conservation:'rivers'};
@@ -1561,6 +1562,7 @@ function openColumn(key,articleId,sectionId){
     }
     const illustration=columnPhotoLinks[article.id]?.[id];
     if(illustration) section.append(externalPhotoReferences([illustration],'h3'));
+    if(article.fieldProfile?.section===index+1) section.append(sightProfileFigure(article.fieldProfile));
     if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
     const observation=articleObservations[article.id]?.[id];
     if(observation){
