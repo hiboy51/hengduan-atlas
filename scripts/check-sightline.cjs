@@ -15,7 +15,8 @@ function section(name,first,last){
   const member={id:'stop',place:'village'};
   const limit=runInNewContext(
     section('map/terrain.js','function terrainZoomLimit','function drawTerrain')+'\nterrainZoomLimit',
-    {state,selectedGroupMember:()=>member,currentViewpoint:()=>({zoom:825}),
+    {state,selectedGroupMember:()=>member,currentViewpoint:()=>state.place?{zoom:825}:null,
+     viewpointRelations:{lookout:{zoom:825}},
      localFraming:{village:402,shore:230},lakeFraming:{shore:{zoom:310,maxZoom:610}}}
   );
   const shared={coreId:'core-shore'};
@@ -29,6 +30,10 @@ function section(name,first,last){
   assert.equal(limit(shared),402);
   member.detailZoom=460;
   assert.equal(limit(shared),460);
+  state.groupDetail=false;
+  state.groupDirection=true;
+  member.place='lookout';
+  assert.equal(limit({...shared,scenic:true}),825);
 }
 const {markerBox,sightSegment,reserveSightline,drawSightline}=runInNewContext([
   section('atlas.js','function labelFits','function mapLabelObstacles'),

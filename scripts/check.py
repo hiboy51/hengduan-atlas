@@ -309,6 +309,7 @@ def check_data():
             if "place" in member:
                 assert member["place"] in places, f"Group has invalid detail entry: {member}"
             if "target" in member:
+                assert member["kind"] == "viewpoint", f"Group camera requires a viewpoint: {key}/{member['id']}"
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))

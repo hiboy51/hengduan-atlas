@@ -3532,11 +3532,11 @@ const travelGroups ={
         "id": "luyuan",
         "place": "luyuan",
         "label": "泸源崖",
-        "kind": "site",
+        "kind": "viewpoint",
         "overviewPriority": true,
         "labelSide": "right",
         "categories": [
-          "viewpoint"
+          "site"
         ],
         "target": "gemu-peak",
         "section": "达祖到泸源崖"
