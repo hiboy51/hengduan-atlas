@@ -14,9 +14,11 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import zlib
 from pathlib import Path
 
-from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, DETAIL_IMAGERY, expand
+from build import (include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS,
+                   DETAIL_ELEVATION, DETAIL_IMAGERY, expand)
 from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
 from build_lixiao_road import check_route
@@ -485,7 +487,7 @@ def check_page(page, runtime=None):
         print("Skipped JavaScript syntax validation because Node.js is unavailable.")
 
 
-def check_overview(index, page):
+def check_overview(index, page, runtime):
     # Verify the smaller first transfer against the uncompressed fallback and
     # the original atlas, independently of the JS unpacker.
     manifest = json.loads(re.search(r"const pack=(\{[^;]+\});", page)[1])
@@ -498,6 +500,7 @@ def check_overview(index, page):
         return data
     raw, packed = load('raw'), load('gzip')
     assert gzip.decompress(packed) == raw
+    assert zlib.crc32(raw) == manifest["rawCrc32"], "Incorrect raw overview checksum"
     offset = 4 + int.from_bytes(raw[:4], 'little')
     payload = memoryview(raw)[offset:]
     used = []
@@ -514,7 +517,10 @@ def check_overview(index, page):
             line.append([x / scale, y / scale])
         return line
 
-    info = json.loads(raw[4:offset], object_hook=read_path)
+    *words, encoded = raw[4:offset].decode().split('\n')
+    assert all(isinstance(json.loads(word), str) for word in words)
+    header = re.sub(r'\x00(\d+)\x00', lambda m: words[int(m[1])], encoded)
+    info = json.loads(header, object_hook=read_path)
     assert info['css'] == expand(ENTRY).split('<style>', 1)[1].split('</style>', 1)[0]
     layers = {}
     for key, length, n in info['planes']:
@@ -556,6 +562,29 @@ def check_overview(index, page):
             for layer in expected.values():
                 del layer['image']
         assert info[key] == expected, f'Changed {key}'
+    for name in ('context', 'ridge-colors'):
+        declaration, body = (PROJECT / 'data/terrain' / (name + '.js')).read_text().split('=', 1)
+        metadata = json.loads(body.strip().removesuffix(';'))
+        del metadata['height']
+        assert info[declaration.split()[-1]] == metadata
+    # Match each detached URL to its original record by ID, never by order.
+    linked = {'landmarkPhotographs': json.loads(PHOTO_MANIFEST.read_text())}
+    for name in DETAIL_ELEVATION:
+        declaration, body = (PROJECT / 'data/terrain' / name).read_text().split('=', 1)
+        records = json.loads(body.strip().removesuffix(';'))
+        for layer in records.values():
+            del layer['height']
+        linked[declaration.split()[-1]] = records
+    for key, records in linked.items():
+        links, = re.findall(rf'const {key}=opening\.attachFiles\("{key}",(.+?)\);', runtime)
+        assets = json.loads(links)
+        assert info[key] == records and records.keys() == assets.keys(), key
+        photo = key == 'landmarkPhotographs'
+        prefix, suffix = ('photo-', 'webp') if photo else ('', 'json')
+        for ident, item in assets.items():
+            assert item.keys() == ({'src'} if photo else {'bundle', 'bytes'})
+            assert re.fullmatch(rf'tiles/{prefix}{re.escape(ident)}-[0-9a-f]{{12}}\.{suffix}',
+                                item['src' if photo else 'bundle']), ident
     return len(packed), len(raw)
 
 
@@ -567,13 +596,14 @@ def check_streaming_build(index):
     assert entry, "Missing hashed, relative runtime URL."
     runtime = (index.parent / entry[1]).read_bytes()
     assert hashlib.sha256(runtime).hexdigest().startswith(entry[2]), "Runtime digest mismatch."
-    packed, legacy = check_overview(index, page)
+    script = runtime.decode("utf-8")
+    packed, legacy = check_overview(index, page, script)
     common = len(runtime) + index.stat().st_size
     assert runtime and common + packed <= 2700 * 1024, "Compressed overview exceeds 2700 KiB."
     assert common + legacy <= 4 * 1024 * 1024, "Fallback overview exceeds 4 MiB."
     print(f'Overview verified against source. First transfer {common+packed:,} bytes, fallback {common+legacy:,} bytes.')
-    check_page(page, runtime.decode("utf-8"))
-    page += runtime.decode("utf-8")
+    check_page(page, script)
+    page += script
     bundles = set(re.findall(r'"bundle"\s*:\s*"([^"]+)"', page))
     assert bundles, "The web build must reference on-demand tiles."
     sizes = dict(re.findall(r'"bundle":"([^"]+)","bytes":(\d+)', page))

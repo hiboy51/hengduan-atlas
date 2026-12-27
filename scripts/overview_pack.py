@@ -1,9 +1,11 @@
 """Lossless web transport for the first view. No external build dependencies."""
 
 from base64 import b64decode
+from collections import Counter
 import gzip
 from hashlib import sha256
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -20,7 +22,8 @@ PACKED_SOURCES = (
     "content/travel-groups", "content/gongga-group", "content/other-peak-groups",
     "content/mountain-ranges", "content/viewpoint-relations", "content/landmark-categories",
     "content/published-landmark-elevations", "content/peak-elevations", "content/saddle-data",
-    "content/external-landmark-photos",
+    "data/vectors/pass-roads", "data/vectors/provincial-boundaries", "data/vectors/glaciers",
+    "content/external-landmark-photos", "content/column-photo-links", "content/sight-profiles",
 )
 
 
@@ -62,7 +65,26 @@ def pack_lines(records, pixels):
     return {"$path": [start, len(pixels), width, scale, *points[0]]}
 
 
-def overview_pack(destination, overrides, css, imagery_metadata):
+def pack_header(header):
+    """Index repeated JSON string literals, including keys, before gzip or raw transport."""
+    text = json.dumps(header, ensure_ascii=False, separators=(",", ":"))
+    strings = re.compile(r'"(?:[^"\\]|\\.)*"')
+    counts = Counter(strings.findall(text))
+    # Compact JSON escapes line breaks and NULs. They unambiguously separate
+    # dictionary lines and references, even for captions containing escapes.
+    codes = {}
+    for word, count in counts.most_common():
+        if count < 2:
+            break
+        token = f"\0{len(codes)}\0"
+        size = len(word.encode())
+        if count * (size - len(token)) > size + 1:  # Include the dictionary line itself.
+            codes[word] = token
+    body = strings.sub(lambda m: codes.get(m[0], m[0]), text)
+    return "\n".join([*codes, body]).encode()
+
+
+def overview_pack(destination, overrides, css, imagery_metadata, linked_files):
     """Group related bytes for compression and take the regional DEM from the context grid."""
     header = {"css": css, "planes": []}
     pixels = bytearray()
@@ -96,8 +118,8 @@ def overview_pack(destination, overrides, css, imagery_metadata):
         else:
             planes("ridge", layer.pop("height"), 4)
             source = "ridge"
-        overrides[path] = (f"{declaration}=" + json.dumps(layer, separators=(",", ":"))
-                           + f";{key}.height=opening.{source};\n")
+        header[key] = layer
+        overrides[path] = f"{declaration}=opening.{key};{key}.height=opening.{source};\n"
     path = TERRAIN / "elevation.js"
     declaration, dem = literal(path, overrides)
     regional = dem["regional"]
@@ -124,20 +146,28 @@ def overview_pack(destination, overrides, css, imagery_metadata):
     sources = [ROOT / (name + ".js") for name in PACKED_SOURCES]
     sources.append(IMAGERY / "satellite-rims.json")
     header["pathStart"] = len(pixels)
-    for path in [*sources, *imagery_metadata]:
+    for path in [*sources, *imagery_metadata, *linked_files]:
         declaration, records = literal(path, overrides)
         key = declaration.split()[-1]
         if path in imagery_metadata:
             assert all("image" not in item and "bundle" not in item for item in records.values()), path
         assert key not in header, key
+        if path in linked_files:
+            # Keep a keyed manifest in the script, so release checks can see
+            # every asset URL and length without unpacking the overview.
+            files = {ident: {k: item.pop(k) for k in linked_files[path]} for ident, item in records.items()}
+            links = json.dumps(files, separators=(",", ":"))
+            overrides[path] = f'{declaration}=opening.attachFiles("{key}",{links});\n'
+        else:
+            overrides[path] = f"{declaration}=opening.{key};\n"
         header[key] = pack_lines(records, pixels) if path.parent.name == "vectors" else records
-        overrides[path] = f"{declaration}=opening.{key};\n"
 
-    meta = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
+    meta = pack_header(header)
     data = struct.pack("<I", len(meta)) + meta + pixels
     zipped = gzip.compress(data, compresslevel=6, mtime=0)
     return {"gzip": [asset(destination, "overview", "bin", zipped), len(zipped)],
-            "raw": [asset(destination, "overview-raw", "bin", data), len(data)]}
+            "raw": [asset(destination, "overview-raw", "bin", data), len(data)],
+            "rawCrc32": int.from_bytes(zipped[-8:-4], "little")}
 
 
 def story_photographs(destination):

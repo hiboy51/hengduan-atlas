@@ -107,6 +107,8 @@ def landmark_photo_runtime(destination=None):
 EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js", "settlements.js")
 
 
+DETAIL_ELEVATION = ("expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js",
+                    "travel-group-elevation.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS
 DETAIL_IMAGERY = ("expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js",
                   "travel-group-satellite.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS
 
@@ -114,7 +116,7 @@ DETAIL_IMAGERY = ("expanded-satellite.js", "detail-satellite.js", "gongga-group-
 def streaming_assets(destination):
     """Separate the regional overview from layers needed only after navigation."""
     specifications = (
-        ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js", "travel-group-elevation.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "height"),
+        ("data/terrain", ("elevation.js",) + DETAIL_ELEVATION, "height"),
         ("data/imagery", ("satellite.js",) + DETAIL_IMAGERY, "image"),
     )
     files, bundles = {}, {}
@@ -222,7 +224,10 @@ def streaming_page(destination):
     # Use the same reader-facing credits as in the offline page.
     for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js", "content/column-photo-links.js"):
         overrides[PROJECT / source] = expand(PROJECT / source)
-    pack = overview_pack(destination, overrides, css, [PROJECT / "data/imagery" / file for file in DETAIL_IMAGERY])
+    files = {PROJECT / "data/terrain" / name: ("bundle", "bytes") for name in DETAIL_ELEVATION}
+    files[PHOTO_SCRIPT] = ("src",)
+    pack = overview_pack(destination, overrides, css,
+                         [PROJECT / "data/imagery" / file for file in DETAIL_IMAGERY], files)
     overrides[PROJECT / "data/imagery/photographs.js"] = story_photographs(destination)
     executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
     digest = hashlib.sha256(executable).hexdigest()[:12]
