@@ -257,5 +257,14 @@ const closeupForPlace={
   "baizha-village":"close-baizha",
   "baizha-salt":"close-baizha",
   "bamai":"close-baizha",
-  "gaer-temple":"close-baizha"
+  "gaer-temple":"close-baizha",
+  "yousuotun":"close-songpan",
+  "gaotunzi":"close-songpan",
+  "songpan-datun":"close-songpan",
+  "huanglong-jiuzhai-station":"close-songpan",
+  "songpan-monument":"close-songpan",
+  "huangshengguan":"close-huangshengguan",
+  "banyou":"close-banyou",
+  "ese":"close-zoige-group",
+  "huahu-centre":"close-zoige-group"
 };

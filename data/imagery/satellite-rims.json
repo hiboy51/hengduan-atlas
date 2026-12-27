@@ -131,6 +131,27 @@
       "sha256": "cbc37fea11d64fbed8f83c7809d30cf8782960e2ad423a760b0d72283c3faf87",
       "cloudAndShadowPct": 0.35932
     },
+    "close-banyou": {
+      "bounds": [
+        102.91786138388115,
+        33.39831377011219,
+        103.30602750500773,
+        33.72168622988781
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUC_20260813_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUC_20260813_0_L2A"
+      ],
+      "acquired": "2026-08-13",
+      "datatake": "GS2A_20260813T035201_058188_N05.12",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "7cbc7829eb16b56c5f36ae633551376fd1b065a502fffa3a3fce892a86ae8e57",
+      "cloudAndShadowPct": 0.0
+    },
     "close-barkam": {
       "bounds": [
         102.01663096802159,
@@ -920,6 +941,27 @@
       "rendering": "reflectance",
       "nodata": 0,
       "sha256": "abeb8bcccace6be6cdd664aa9ffbe30587aa6cb3d80bb01c8a0cb82e1be81497",
+      "cloudAndShadowPct": 0.0
+    },
+    "close-huangshengguan": {
+      "bounds": [
+        103.36583954060626,
+        32.69581377011219,
+        103.75082712606041,
+        33.019741785443365
+      ],
+      "w": 409,
+      "h": 410,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A"
+      ],
+      "acquired": "2026-08-13",
+      "datatake": "GS2A_20260813T035201_058188_N05.12",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "b5dec385666a3bba7265f260da344cdd2264db1120e96fb7de88e717d8ed533c",
       "cloudAndShadowPct": 0.0
     },
     "close-jian-tang": {

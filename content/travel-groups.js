@@ -30,7 +30,32 @@ const travelGroups ={
         "note": "若尔盖县城在达扎寺镇。这里的高原盆地很开阔，往北直到花湖，地势起伏都很和缓。",
         "detailCore": true,
         "overviewPriority": true,
-        "positionLabel": "镇区图钉"
+        "positionLabel": "镇区图钉",
+        "section": "达扎寺镇"
+      },
+      {
+        "id": "zoige-dazha-monastery",
+        "label": "达扎寺",
+        "kind": "site",
+        "point": [
+          102.9664335,
+          33.5840928
+        ],
+        "source": "https://www.openstreetmap.org/node/4191833410",
+        "note": "达扎寺在若尔盖县城东北部。县城所在的达扎寺镇就因这座寺院得名。",
+        "detailCore": true,
+        "positionLabel": "寺院图钉",
+        "section": "达扎寺镇"
+      },
+      {
+        "id": "huahu-centre",
+        "place": "huahu-centre",
+        "label": "若尔盖花湖游客中心",
+        "kind": "site",
+        "labelSide": "right",
+        "mapLabel": "游客中心",
+        "overviewPriority": true,
+        "section": "向北到花湖"
       },
       {
         "id": "zoige-flower-lake",
@@ -44,7 +69,26 @@ const travelGroups ={
         "note": "花湖是热尔大草原上的天然湖泊。卫星图上，深色的湖水紧挨着浅色的湿草甸。",
         "detailCore": true,
         "overviewPriority": true,
-        "positionLabel": "花湖图钉"
+        "positionLabel": "花湖图钉",
+        "section": "向北到花湖",
+        "labelSide": "left"
+      },
+      {
+        "id": "tangke",
+        "label": "唐克镇",
+        "kind": "town",
+        "place": "tangke",
+        "section": "向西南到唐克",
+        "labelSide": "left"
+      },
+      {
+        "id": "ese",
+        "place": "ese",
+        "label": "俄色村",
+        "kind": "town",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "向西南到唐克"
       },
       {
         "id": "zoige-yellow-river-bend",
@@ -58,7 +102,9 @@ const travelGroups ={
         "note": "白河在这里汇入黄河。黄河在平坦的草地上转过一道宽弯，河曲内侧留出草滩。",
         "detailCore": true,
         "overviewPriority": true,
-        "positionLabel": "汇流点"
+        "positionLabel": "汇流点",
+        "section": "向西南到唐克",
+        "labelSide": "left"
       },
       {
         "id": "zoige-observation",
@@ -72,26 +118,8 @@ const travelGroups ={
         "note": "观景台在两河交汇处东北侧的高地上。向西南望，白河河口和黄河的回弯都在眼前。",
         "detailCore": true,
         "target": "zoige-yellow-river-bend",
-        "positionLabel": "观景台图钉"
-      },
-      {
-        "id": "zoige-dazha-monastery",
-        "label": "达扎寺",
-        "kind": "site",
-        "point": [
-          102.9664335,
-          33.5840928
-        ],
-        "source": "https://www.openstreetmap.org/node/4191833410",
-        "note": "达扎寺在若尔盖县城东北部。县城所在的达扎寺镇就因这座寺院得名。",
-        "detailCore": true,
-        "positionLabel": "寺院图钉"
-      },
-      {
-        "id": "tangke",
-        "label": "唐克镇",
-        "kind": "town",
-        "place": "tangke"
+        "positionLabel": "观景台图钉",
+        "section": "向西南到唐克"
       }
     ],
     "sources": [
@@ -118,6 +146,18 @@ const travelGroups ={
       [
         "中国绿色时报 · 花湖与沼泽湿地",
         "https://www.forestry.gov.cn/c/www/dfdt/694158.jhtml"
+      ],
+      [
+        "阿坝州交通运输局 · 松潘和若尔盖沿线地名",
+        "https://www.abazhou.gov.cn/abazhou/c109639/202510/fec568fd9a5449cc908ea2cca0f0c431.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 唐克镇俄色村",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100050/202606/b0d69631a1544ac297d9ebcdc1c37fc7.shtml"
+      ],
+      [
+        "若尔盖县人民政府 · 花湖景区游客中心",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100050/202508/d61e15c530684cf2a23f3082eebd7dee.shtml"
       ]
     ]
   },
@@ -1110,7 +1150,7 @@ const travelGroups ={
   "songpan-valley": {
     "title": "岷江上游的松潘与川主寺",
     "area": "close-songpan",
-    "lead": "从川主寺镇沿岷江往南，开阔的河谷逐渐收窄。到了松潘古城，城墙沿着山坡向上延伸。",
+    "lead": "岷江在松潘古城和川主寺镇之间拐了好几道弯。沿河往上游看，先在东岸找佑所屯，再看西岸的高屯子。大屯村的房屋又回到东岸，往北是河谷里的黄龙九寨站。",
     "aliases": [
       "松潘",
       "松潘古城",
@@ -1123,14 +1163,63 @@ const travelGroups ={
         "place": "songpan",
         "label": "松潘古城",
         "kind": "town",
-        "overviewPriority": true
+        "overviewPriority": true,
+        "section": "从古城沿岷江北上"
+      },
+      {
+        "id": "yousuotun",
+        "place": "yousuotun",
+        "label": "佑所屯村",
+        "kind": "town",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "从古城沿岷江北上"
+      },
+      {
+        "id": "gaotunzi",
+        "place": "gaotunzi",
+        "label": "高屯子村",
+        "kind": "town",
+        "labelSide": "left",
+        "overviewPriority": true,
+        "section": "从古城沿岷江北上"
+      },
+      {
+        "id": "songpan-datun",
+        "place": "songpan-datun",
+        "label": "大屯村",
+        "kind": "town",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "从古城沿岷江北上"
+      },
+      {
+        "id": "huanglong-jiuzhai-station",
+        "place": "huanglong-jiuzhai-station",
+        "label": "黄龙九寨站",
+        "kind": "site",
+        "labelSide": "left",
+        "overviewPriority": true,
+        "section": "从车站到川主寺镇"
+      },
+      {
+        "id": "songpan-monument",
+        "place": "songpan-monument",
+        "label": "红军长征纪念碑",
+        "kind": "site",
+        "labelSide": "right",
+        "mapLabel": "纪念碑",
+        "overviewPriority": true,
+        "section": "从车站到川主寺镇"
       },
       {
         "id": "chuanzhusi",
         "place": "chuanzhusi",
         "label": "川主寺镇",
         "kind": "town",
-        "overviewPriority": true
+        "overviewPriority": true,
+        "labelSide": "left",
+        "section": "从车站到川主寺镇"
       }
     ],
     "sources": [
@@ -1141,6 +1230,22 @@ const travelGroups ={
       [
         "川主寺镇",
         "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml"
+      ],
+      [
+        "松潘县人民政府 · 十里回族乡的村庄",
+        "https://www.songpan.gov.cn/spxrmzf/c100131/201907/3d4da88113574f069b8d2503ca2742c2.shtml"
+      ],
+      [
+        "松潘县人民政府 · 十里回族乡和川主寺镇的村名",
+        "https://www.songpan.gov.cn/spxrmzf/c100053/202408/399b7863e2904dbf95397db360fdcbf8.shtml"
+      ],
+      [
+        "中国新闻网 · 川青铁路沿线车站",
+        "https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml"
+      ],
+      [
+        "新华社 · 元宝山的红军塑像",
+        "https://www.news.cn/20240830/315752810fb04ea6bb416850229f9bc2/c.html"
       ]
     ]
   },

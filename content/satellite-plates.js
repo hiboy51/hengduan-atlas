@@ -18,5 +18,6 @@ const satellitePlates={
   "yanyuan-basin":{"tile":"core-yanyuan-basin","caption":"盐源盆地西南，田间的河流绕过一座座伸进盆地的山脚"},
   "cuopu-lake":{"tile":"core-cuopu-lake","caption":"措普湖，右上方山谷里有积雪，北岸的林带环抱着两片小水面"},
   "midui-lake":{"tile":"core-midui-lake","caption":"光谢错，米堆冰川从左下方绕过山脚，湖水从上方的缺口流走"},
-  "gangtuo-village":{"tile":"core-gangtuo-village","caption":"岗托村，红屋顶在河弯西岸，两座桥在村子右下方"}
+  "gangtuo-village":{"tile":"core-gangtuo-village","caption":"岗托村，红屋顶在河弯西岸，两座桥在村子右下方"},
+  "banyou":{"tile":"core-banyou","caption":"班佑村，国道从屋顶右侧斜穿草地，左侧的河在村南接连转弯"}
 };
