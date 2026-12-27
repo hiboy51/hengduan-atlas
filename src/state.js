@@ -21,7 +21,7 @@ function navigationPlaceName(id){
   return places[id][0].split(' · ').at(-1).replace(/观景台$/,'');
 }
 function currentDestination(){
-  if(exploreDialog.open) return {explore:true,name:exploreInput.value.trim()?'搜索结果':exploreBrowse?'地标列表':'探索'};
+  if(exploreDialog.open) return {explore:true,name:exploreInput.value.trim()?'搜索结果':explorePhoto?'实拍筛选':exploreBrowse?'地标列表':'探索'};
   if(!columnView.hidden) return columnArticle?{name:'正文',article:columnArticle,section:columnSection}:{name:'专题目录',directory:true};
   const scope=state.placeContext?'全局位置':'';
   if(state.group) return {name:(selectedGroupMember()?.label||groupDestination(state.group))+scope,group:state.group,member:state.groupMember};

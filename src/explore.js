@@ -15,6 +15,11 @@ exploreDialog.innerHTML=`
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
+    <div class="explore-tools">
+      <button type="button" data-photo-toggle aria-controls="explore-photos" aria-expanded="false">实拍筛选</button>
+      <button type="button" data-photo-clear aria-label="清空实拍筛选" hidden>清空筛选</button>
+    </div>
+    <div id="explore-photos" hidden></div>
     <nav class="explore-trails" aria-label="路线与主题"></nav>
     <div class="explore-types" aria-label="地标分类" role="group"></div>
     <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
@@ -35,6 +40,7 @@ const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).ma
 const exploreCovers={site:'tiger',peak:'kawagebo',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'feilai-view',town:'liuku',cluster:'jiuzhai-shuzheng'};
 let exploreKind='all';
 let exploreBrowse=false;
+let explorePhoto=null;
 let lastExplore=null;
 let freshExplore=false;
 
@@ -63,7 +69,7 @@ function syncExplorationExits(){
   placeExit.hidden=!(state.mode==='places'&&(state.place||state.group||state.preview));
   const query=lastExplore?.query.trim();
   const shortQuery=query&&Array.from(query).length>14?Array.from(query).slice(0,13).join('')+'…':query;
-  const label=query?'继续查找「'+shortQuery+'」':lastExplore?.browse?
+  const label=query?'继续查找「'+shortQuery+'」':lastExplore?.photo?'继续筛选实拍':lastExplore?.browse?
     '继续浏览'+(lastExplore.kind==='all'?'全部地标':exploreLabels[lastExplore.kind]):'';
   for(const nav of [placeExit,articleExit]){
     const resume=nav.firstElementChild;
@@ -191,7 +197,7 @@ function matchesExploreTerm(entry,stop,{word,kind,section}){
   return Number.isFinite(atlasSearchRank(entry.name,entry.terms,word))||
     Boolean(stop?.caption&&Number.isFinite(atlasTermRank(atlasSearchText(stop.caption),word)));
 }
-function exploreMatches({query,trail,tests,filtered},kind='all'){
+function exploreMatches({query,trail,tests,filtered},kind='all',photo=null){
   const hits=[];
   let otherHits=0;
   for(const entry of exploreEntries){
@@ -207,6 +213,7 @@ function exploreMatches({query,trail,tests,filtered},kind='all'){
       if(!Number.isFinite(rank)&&tests.length>1&&tests.every(test=>matchesExploreTerm(entry,null,test)))rank=6;
       if(!Number.isFinite(rank))continue;
     }
+    if(photo&&!photoMatches(entry,photo))continue;
     if(kind!=='all'&&!entry.kinds.includes(kind)){otherHits++;continue;}
     hits.push({entry,rank,stop});
   }
@@ -219,29 +226,35 @@ function exploreMatches({query,trail,tests,filtered},kind='all'){
 function exploreRoute(){
   if(!exploreDialog.open)return null;
   const {trail,tests}=exploreSearch(exploreInput.value);
-  if(!trail)return null;
-  const route=new URLSearchParams({trail:trail.key});
+  if(!trail&&(!explorePhoto||exploreInput.value.trim()))return null;
+  const route=new URLSearchParams(trail?{trail:trail.key}:{});
   for(const {kind,section} of tests){
     if(kind&&!route.has('filter'))route.set('filter',kind);
     else if(section&&!route.has('part'))route.set('part',section);
     else return null;
   }
   if(exploreKind!=='all')route.set('category',exploreKind);
+  if(explorePhoto){
+    route.set('photo',explorePhoto.role);
+    route.set('media',explorePhoto.media);
+  }
   return '#'+route;
 }
 function sharedExplore(route){
-  if(!route.has('trail')||['topic','place','group','preview','view','range','river','story'].some(key=>route.has(key)))return null;
+  if(['topic','place','group','preview','view','range','river','story','article'].some(key=>route.has(key)))return null;
   const trail=[...travelTrails,...regionalTrails].find(item=>item.key===route.get('trail'));
-  if(!trail)return null;
+  const photo=photoSelection(route.get('photo'),route.get('media'));
+  if(!trail&&(route.has('trail')||!photo))return null;
   const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
-  const terms=[trail.title];
-  if(part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
-  if(Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
-  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',browse:true,scroll:0};
+  const terms=trail?[trail.title]:[];
+  if(trail&&part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
+  if(trail&&Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
+  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',photo,browse:true,scroll:0};
 }
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
-  return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
+  return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,
+    photo:explorePhoto,photoOpen:!photoOptions.hidden,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
 }
 function restoreExplore(saved){
   if(!saved||mapView.hidden){
@@ -260,6 +273,8 @@ function restoreExplore(saved){
   exploreInput.value=saved.query;
   exploreKind=saved.kind;
   exploreBrowse=saved.browse;
+  explorePhoto=photoSelection(saved.photo?.role,saved.photo?.media);
+  photoOptions.hidden=!saved.photoOpen;
   renderExplore();
   if(!exploreDialog.open){
     exploreDialog.showModal();
@@ -288,9 +303,58 @@ function visitExplore(entry){
     openExploreDestination(entry,exploreKind);
   });
 }
+const photoToggle=exploreDialog.querySelector('[data-photo-toggle]');
+const photoClear=exploreDialog.querySelector('[data-photo-clear]');
+const photoOptions=exploreDialog.querySelector('#explore-photos');
+function syncPhotoOptions(){
+  const {role='any',media}=explorePhoto||{};
+  photoToggle.setAttribute('aria-expanded',String(!photoOptions.hidden));
+  photoToggle.textContent=explorePhoto?
+    [role!=='any'&&photoRoles[role],photoMedia[media]].filter(Boolean).join(' · '):'实拍筛选';
+  photoToggle.setAttribute('aria-label',explorePhoto?'实拍筛选，'+photoToggle.textContent:'实拍筛选');
+  photoClear.hidden=!explorePhoto;
+  for(const option of photoOptions.querySelectorAll('button')){
+    option.setAttribute('aria-pressed',String(option.dataset.role===role||
+      Boolean(media&&option.dataset.media===media)));
+  }
+}
+for(const [dimension,label,options] of [['role','照片',photoRoles],['media','查看',photoMedia]]){
+  const group=document.createElement('div'),title=document.createElement('span');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',label);
+  title.textContent=label;
+  group.append(title);
+  for(const [key,name] of Object.entries(options)){
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset[dimension]=key;
+    button.textContent=name;
+    button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-pressed')==='true')return;
+      explorePhoto={role:'any',media:'has',...explorePhoto,[dimension]:key};
+      renderExplore();
+      saveNavigationSnapshot();
+    });
+    group.append(button);
+  }
+  photoOptions.append(group);
+}
+photoToggle.addEventListener('click',()=>{
+  photoOptions.hidden=!photoOptions.hidden;
+  syncPhotoOptions();
+  saveNavigationSnapshot();
+});
+photoClear.addEventListener('click',()=>{
+  explorePhoto=null;
+  photoOptions.hidden=true;
+  renderExplore();
+  photoToggle.focus({preventScroll:true});
+  saveNavigationSnapshot();
+});
 function renderExplore(){
   const search=exploreSearch(exploreInput.value),{query}=search;
-  const browsing=exploreBrowse||Boolean(query);
+  const browsing=exploreBrowse||Boolean(query)||Boolean(explorePhoto);
+  syncPhotoOptions();
   exploreClear.hidden=!exploreInput.value;
   exploreDialog.classList.toggle('explore-browsing',browsing);
   for(const button of exploreTypes.children){
@@ -304,16 +368,18 @@ function renderExplore(){
     status.textContent='';
     return;
   }
-  const {hits,otherHits}=exploreMatches(search,exploreKind);
+  const {hits,otherHits}=exploreMatches(search,exploreKind,explorePhoto);
   status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
   if(!hits.length){
-    if(query&&otherHits){
+    if(explorePhoto&&(exploreKind==='cluster'||search.tests.some(test=>test.kind==='cluster'))){
+      exploreList.textContent='实拍分在各个地标下。清空实拍筛选可看整组。';
+    }else if((query||explorePhoto)&&otherHits){
       const retry=document.createElement('button');
       retry.type='button';
-      retry.textContent='在全部分类中搜索「'+exploreInput.value+'」 · '+otherHits+' 条';
+      retry.textContent=(query?'在全部分类中搜索「'+exploreInput.value+'」':'查看全部分类')+' · '+otherHits+' 条';
       retry.addEventListener('click',()=>exploreTypes.querySelector('[data-kind=all]').click());
       exploreList.append(retry);
-    }else exploreList.textContent='试试地名、别名或拼音首字母。';
+    }else exploreList.textContent=explorePhoto?'换一种照片，或清空实拍筛选再试。':'试试地名、别名或拼音首字母。';
   }
   for(const {entry,stop} of hits){
     const row=document.createElement('button');
@@ -442,6 +508,8 @@ exploreClear.addEventListener('click',()=>{
 });
 exploreReset.addEventListener('click',()=>{
   exploreBrowse=!exploreDialog.classList.contains('explore-browsing');
+  explorePhoto=null;
+  photoOptions.hidden=true;
   exploreKind='all';
   exploreInput.value='';
   renderExplore();

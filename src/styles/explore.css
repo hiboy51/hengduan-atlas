@@ -76,3 +76,45 @@
   #atlas-explore .explore-trails button:nth-child(-n+3){grid-column:span 20}
 }
 #atlas-explore.explore-browsing .explore-trails{display:none}
+
+/* The facet opens in the scrolling sheet so the keyboard and a short
+   landscape screen never pin the results below the fold. */
+#atlas-explore .explore-tools{
+  display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;margin-top:-9px
+}
+#hengduan-atlas.folio #atlas-explore .explore-tools button{
+  padding-inline:0;font:600 min(.9rem,19px)/1.5 system-ui,sans-serif
+}
+#hengduan-atlas.folio #atlas-explore [data-photo-clear]{
+  color:var(--muted);font-weight:400;font-size:min(.85rem,18px)
+}
+#atlas-explore [data-photo-toggle]::after{
+  content:"";display:inline-block;vertical-align:middle;margin:-.3em 3px 0 .5em;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  width:.42em;height:.42em;transform:rotate(45deg)
+}
+#atlas-explore [data-photo-toggle][aria-expanded=true]::after{transform:rotate(225deg);margin-top:.18em}
+#atlas-explore #explore-photos{
+  border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:8px
+}
+#atlas-explore #explore-photos [role=group]{
+  display:flex;align-items:stretch;background:var(--surface);color:var(--muted);
+  font:min(.875rem,19px)/1.45 system-ui,sans-serif
+}
+#atlas-explore #explore-photos [role=group] span{
+  flex:none;align-self:center;padding-inline:.42em;font-size:.9em
+}
+#hengduan-atlas.folio #atlas-explore #explore-photos button{
+  flex:1 1 0;min-width:0;color:var(--ink);padding:5px 1px;font:inherit;overflow-wrap:anywhere
+}
+#hengduan-atlas.folio #atlas-explore #explore-photos button[aria-pressed=true]{
+  color:var(--paper);background:var(--rust);font-weight:700;
+  border:3px solid var(--surface);box-shadow:inset 0 0 0 2px var(--rust),inset 0 0 0 3px var(--paper)
+}
+#hengduan-atlas.folio #atlas-explore #explore-photos button[aria-pressed=false]:hover{background:var(--wash)}
+@container explore-list (max-width:17.5rem){
+  #atlas-explore #explore-photos [role=group]:has([data-media]){
+    display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr))
+  }
+  #atlas-explore #explore-photos [role=group]:has([data-media]) span{grid-row:span 2}
+}

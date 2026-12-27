@@ -12,15 +12,18 @@ function section(file,from,to){
 }
 
 // Evaluate the same static indexes used by both directories without a browser or network.
-const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId}=runInNewContext([
+const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos}=runInNewContext([
   section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
   read('content/landmark-geography.js'),
   read('content/viewpoint-relations.js'),
+  'const landmarkPhotographs='+read('data/imagery/landmark-photos.json')+', photographs={river:{url:"tiger"}};',
+  read('content/external-landmark-photos.js'),
+  read('src/explore-photos.js'),
   section('src/map/groups.js','/* @include content/gongga-group.js','function groupMemberPoint'),
   section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
   section('src/map/directory.js','const extraAliases','function groupDirectoryLink'),
   section('src/explore.js','const exploreEntries','function exploreSnapshot'),
-  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId})'
+  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos})'
 ].join('\n'),{category:{add(){}},Option:class{}});
 
 const vocabulary=[
@@ -309,4 +312,52 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
     });
     assert.ok(first<last,'Wrong direction for '+from+' to '+to);
   }
+}
+
+// A photo filter is an intersection with the current journey. Compare the
+// actual rendered roles with the index, keeping the original stop order.
+{
+  const photos=JSON.parse(read('data/imagery/landmark-photos.json'));
+  const external=runInNewContext(read('content/external-landmark-photos.js')+'\n;landmarkExternalPhotos');
+  assert.equal(photoSelection('__proto__','none'),null);
+  assert.equal(photoSelection('place','constructor'),null);
+  assert.equal(photoSelection('observation',null),null);
+  const ids=(query,role,media,kind='all')=>Array.from(
+    exploreMatches(exploreSearch(query),kind,photoSelection(role,media)).hits,hit=>exploreStopId(hit.entry));
+  const sets={};
+  for(const role of ['any','place','observation']){
+    const byType={inline:[],links:[],none:[],has:[]};
+    for(const entry of exploreEntries){
+      if(entry.group)continue;
+      const id=exploreStopId(entry);
+      const links=external[id]||[];
+      const place=photos[id]||id==='tiger',view=photos[id+'-view']||place?.alsoObservation;
+      const observation=entry.kinds.includes('viewpoint')||viewpointRelations[id]||entry.member?.target;
+      if(view||links.some(link=>link.role!=='place'))assert.ok(observation,'Not a viewpoint: '+id);
+      if(role==='observation'&&!observation)continue;
+      const local=role==='any'?place||view:role==='place'?place:view;
+      const linked=links.some(link=>role==='any'||link.role===role||link.role==='both');
+      byType[local?'inline':linked?'links':'none'].push(id);
+      if(local||linked)byType.has.push(id);
+      const panel=stationPhotos(id);
+      assert.equal(Boolean(panel.place),Boolean(place),id);
+      assert.equal(Boolean(panel.view||panel.both),Boolean(view),id);
+    }
+    for(const [media,list] of Object.entries(byType)){
+      const results=ids('',role,media);
+      assert.deepEqual(results,list,role+' '+media);
+      assert.equal(new Set(results).size,results.length);
+      for(const {title,stops} of [...travelTrails,...regionalTrails]){
+        assert.deepEqual(ids(title,role,media),Array.from(stops.keys()).filter(key=>list.includes(key)),title+' '+role+' '+media);
+      }
+    }
+    sets[role]=byType;
+    console.log(role+': '+byType.inline.length+' inline, '+byType.links.length+' link only, '+byType.none.length+' without this photo role.');
+  }
+  for(const id of ['bing','minor-rock'])for(const role of ['place','observation'])assert.ok(sets[role].links.includes(id));
+  assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','feilai','lugu-south-view','luyuan','lige-lookout']);
+  assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','feilai']);
+  assert.deepEqual(ids('汤堆','any','has'),[]);
+  assert.deepEqual(ids('虎跳峡','any','inline').filter(id=>id==='tiger'),['tiger']);
+  assert.equal(ids('','any','none','cluster').length,0);
 }

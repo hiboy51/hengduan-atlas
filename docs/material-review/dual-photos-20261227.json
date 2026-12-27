@@ -1,0 +1,135 @@
+{
+  "dateBeijing": "2026-12-27",
+  "eligibleFrom": "2021-12-27",
+  "previous": [
+    "docs/material-review/photos.json:1241,3058",
+    "docs/material-review/settlement-sources.json:1578",
+    "docs/material-review/current.json:143,150",
+    "docs/material-review/valley-photos-20261227.json:35"
+  ],
+  "rows": [
+    {
+      "scope": "external/minor-rock/observation",
+      "query": "site:commons.wikimedia.org \"黑石城\" 四川 \"贡嘎\" 高尔寺山 OR Gonga OR Minya Konka / site:flickr.com \"黑石城\" \"贡嘎\" OR \"貢嘎\" 2024 2025 2026 高爾寺山 雅江 \"Creative Commons\" / \"黑石城\" \"贡嘎\" \"拍摄于\" 贡嘎群山 新都桥 日落 2022 2023 2024 2025 2026 site:meipian.cn OR site:500px.com.cn OR site:zol.com.cn OR site:fengniao.com / \"黑石城\" \"贡嘎\" \"我们\"  日落 山顶 \"月\" 2025年 2024年 川西 site:meipian.cn 贡嘎山 黑石城观景台 / \"黑石城\" 贡嘎 夕阳 主峰 \"2024\" 川西 高尔寺山 site:2bulu.com 赏  记录 看到 / \"黑石城\" \"贡嘎\" 2025年 拍摄地点 2024年 \"摄影\" 日落 摄于 日照金山 黑石城山顶 site:xitek.com OR site:itphotograph.com OR site:bbs.8264.com OR site:club.autohome.com.cn / \"黑石城\" \"貢嘎\" 高爾寺山 瑪尼堆 觀景台 摄影 2024 10/28 site:flickr.com OR site:pixnet.net OR site:blog.udn.com / \"黑石城\" \"贡嘎\" 川西 黑石城日落 实拍 自驾 2025 2026 1日  2024 黑石城顶 site:mafengwo.cn OR site:ctrip.com OR site:youxiake.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.992928%7C101.41737&ggsradius=2200&ggslimit=250&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22%E9%BB%91%E7%9F%B3%E5%9F%8E%22+%E5%9B%9B%E5%B7%9D&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Gongga%22+%22Heishicheng%22&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://www.flickr.com/photos/152918949@N03/albums/72177720323603101/",
+        "https://www.flickr.com/photos/152918949@N03/54346058800/",
+        "https://www.flickr.com/photos/152918949@N03/54352558899/",
+        "https://www.flickr.com/photos/152918949@N03/54358711520/",
+        "https://www.flickr.com/photos/152918949@N03/54338044721/"
+      ],
+      "selected": [
+        "https://www.flickr.com/photos/152918949@N03/54352558899/"
+      ],
+      "note": "Commons 2200m 仅 2008 年空间站地球照片。Flickr 何鳳娟《2024 10/22~11/01 川西貢嘎雪山 黨嶺》20 张。匿名实看第 7 图石堆（原地点照），第 8 图 DSC9518 暮照群峰和第 9 图 DSC9512 局部均单图明载 2024-10-28。第 8 图有连续雪峰，按图题、同日地点照、网格轮廓比对可用于该处望贡嘎。第 9 图右界没到主峰，舍。黑石城同地机位可辨，不作精确点位声明。保留全部权利，仅原帖文字链接。",
+      "takenOn": "2024-10-28",
+      "evidence": {
+        "title": "黑石城_DSC9518 拷貝",
+        "license": "All rights reserved。仅原帖新标签文字链接，禁复制、嵌图与热链。",
+        "dateEvidence": "匿名单图页作者栏下 Taken on October 28, 2024，另列上传 2025-02-26。公开页未展示相机 EXIF，/meta/ 需登录。",
+        "figure": "单图 54352558899；《2024 10/22~11/01 川西貢嘎雪山 黨嶺》第 8/20 图（2026-12-27 顺序）",
+        "album": "https://www.flickr.com/photos/152918949@N03/albums/72177720323603101/",
+        "reason": "作者图题明确黑石城，标签有高爾寺山、貢嘎雪山、日照金山等，也有雅拉，另以同日第7图黑石城石堆和本图连续雪峰轮廓复核。前景为褐色草脊。贡嘎主峰在图幅自左约 78% 处，峰顶贴云，雪坡明亮。用于黑石城望贡嘎群峰。",
+        "limitations": "站位证据为地点名、同日同组实景、约 17° 宽的多峰轮廓次序与方位间隔。未获得相机 GPS 或摄影杆位置，不声称恰在图钉或可验证到米。仅凭地形排列不能区分黑石城范围内的相邻站位。",
+        "technical": {
+          "originOsm": "n5102238976",
+          "originMarker": [
+            101.41737,
+            29.992928
+          ],
+          "targetMarker": [
+            101.87906,
+            29.59585
+          ],
+          "initialAzimuthDeg": 134.6277,
+          "sphereKm": 62.724,
+          "note": "图钉方向与球面距离仅供核图。按现用地形网格取 33.5 公里外的远峰轮廓，与原帖缩览比较。非地面实测，未计折射，未做近景通视判定。",
+          "imageXRangePx": [
+            79,
+            783
+          ],
+          "skylineAzimuthDeg": [
+            117.8,
+            120.2,
+            121,
+            125.4,
+            128.8,
+            130.8,
+            134.6
+          ],
+          "readXPx": [
+            211,
+            273,
+            290,
+            398,
+            481,
+            531,
+            628
+          ]
+        }
+      }
+    },
+    {
+      "scope": "external/nuorilang-lookout/place",
+      "query": "site:commons.wikimedia.org \"诺日朗瀑布\" \"观景台\" OR \"platform\" Nuorilang Waterfalls Viewing deck overlook trail 2023 2024 2025 2026 / site:flickr.com \"nuorilang\" \"viewing\" Jiuzhaigou \"观景台\" 2022 2023 2024 2025 OR 2026 platform / \"诺日朗\" \"对面山坡\" \"观景台\" 拍照 2024年 九寨沟 2025年 栈道 site:meipian.cn OR site:blog.sina.com.cn OR site:club.autohome.com.cn / \"诺日朗瀑布\" \"观景台\" 远处 爬上 马路对面 观景平台 照片 游人 2025  2026 \"这就是\" site:meipian.cn / \"諾日朗瀑布\" \"觀景台\" 馬路 俯瞰 俯視 上方 2024 2025 九寨溝 拍照 site:pixnet.net OR site:blog.udn.com OR site:hiking.biji.co OR site:blogspot.com / \"诺日朗\" \"马路对面\" \"观景台\" 观景台上 爬 楼梯 向上  九寨沟 site:qunar.com OR site:ctrip.com OR site:2bulu.com after:2021-12-26 / \"诺日朗瀑布\" \"观景台\" 爬 \"栈道\" 俯视 \"站\"  2026 游记 2024 2025 九寨沟 site:mafengwo.cn OR site:youxiake.com OR site:blog.wenxuecity.com / \"Nuorilang\" \"observation deck\" \"across the road\" stairs platform view photos Jiuzhaigou 2025 2024 2026 travel blog boardwalk photo / \"诺日朗瀑布\" \"对面的观景台\" 拿 栈道 全景 游记  2024 2025 年 俯瞰  九寨沟 照片 / \"诺日朗瀑布\" \"观景台\" \"公路对面\"  木栈道 2024 2025 年 游记 拍摄 九寨沟 自由行 2023年 2026年 after:2021-12-26 / \"诺日朗瀑布\" \"观景台\" \"马路\"  游人  攀登 台阶 上面 打卡  照片 site:meipian.cn after:2022-01-01 / \"諾日朗瀑布\" \"觀景台\" 俯瞰 2025 2024  走上 對面 穿越  九寨溝 崎嶇  公路 旅行 after:2022-01-01 / \"諾日朗\"  \"觀瀑台\"  上方 台階 2026年 2025年 2024年 階梯 旅遊 \"九寨溝\" after:2021-12-26 / \"九寨沟\" \"诺日朗\" \"高处的观景台\" 2025 2024  照片 观景平台 跨过马路 拍摄瀑布全景  俯瞰 / \"诺日朗\" \"观瀑台\" 九寨沟 拍照 上到 对面 2025 2026 site:meipian.cn / \"Nuorilang Falls\" \"viewing platform\" uphill stairs opposite 2025 travel photos observation deck road Jiuzhaigou China blog photograph / \"诺日朗瀑布\" \"观景台上\" 对面 上层 游客 拍摄 2026 游记 俯瞰 / \"노일랑폭포\" 전망대 구채구 도로 2025 전망대 여행 사진",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.165516%7C103.905131&ggsradius=900&ggslimit=250&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22%E8%AF%BA%E6%97%A5%E6%9C%97%22+%22%E8%A7%82%E6%99%AF%E5%8F%B0%22&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Nuorilang%22+%22platform%22&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/wiki/File:1_nuorilang_jiuzhaigou_2023.jpg",
+        "https://commons.wikimedia.org/wiki/File:20250513_Norilang_Pubu.jpg",
+        "https://you.ctrip.com/travels/jiuzhaigou25/4159840.html",
+        "https://you.ctrip.com/travels/jiuzhaigou25/4173693.html",
+        "https://bbs.youxiake.com/y/1082397.html",
+        "https://blog.udn.com/article/article_print.jsp?f_ART_ID=184386860&f_CODE=1789198307489&uid=shine016",
+        "https://hk.trip.com/moments/detail/jiuzhaigou-25-120883288",
+        "https://www.meipian.cn/5ftxqdfl"
+      ],
+      "selected": [],
+      "note": "Commons 900m 33 件，核有明确时限内拍摄日的两幅。Chensiyuan 2023-08-24，DJI FC8482，空中俯视上游和瀑前，Yumeto 2025-05-13，nova 11，近看瀑壁，两幅均 CC BY-SA 4.0，均无该台本体。携程 4159840 相邻 3 张（nuoc-i369 至 371）瀑面和带标牌木步道，不能定位对面上层观景台。4173693 与游侠客未见明确指向上层台体的可核照片。UDN、Trip.com 需验证或拦截，未通过。美篇含跨年回顾，单幅日期无凭。保留既有观景链接，地点留缺。"
+    },
+    {
+      "scope": "external/tangdui/place",
+      "query": "site:commons.wikimedia.org 汤堆村 尼西 OR Nixi village Tangdui pottery Shangri-La Yunnan Tang dui / site:flickr.com \"Tangdui\" Nixi village Yunnan Tibetan \"village\" Creative Commons 2022 2023 2024 2025 2026 / \"汤堆村\" \"拍摄的\" 村貌 村庄 村寨 尼西乡 \"摄\" 藏房 桃花 香格里拉  after:2021-12-26 / \"汤堆村\" \"村貌\" 尼西乡  摄 2022年 2023年 2024年 2025年 2026年 图片 -陶器 -制陶 / \"汤堆村\" 乡村 山村 风景 秋色 摄影 田野 桃花 途中 农家 2025 2026 2024 site:meipian.cn OR site:club.autohome.com.cn OR site:2bulu.com / \"Tangdui village\" Shangri-la Photo visit Tibetan Nixi Yunnan homes pottery 2024 2025 2026 \"village\" Trek blog photograph Xinhua / \"汤堆\" 村子 俯瞰 树林 全景 \"尼西\" 香格里拉 2025年 2024年 2023年 2026年 游记 -陶器 site:ctrip.com OR site:mafengwo.cn OR site:qunar.com / \"尼西\" \"湯堆村\" 香格里拉 村落 \"黑陶\" 2025 2026 滇藏 景色 白塔 日記 / \"汤堆\" \"摄\" 村庄 桃花 藏房 2026 2025 2024 2023 尼西乡 site:xgll.com.cn OR site:diqing.gov.cn OR site:news.cn OR site:xianggelila.gov.cn / \"汤堆村\" \"月\" \"日\" 尼西乡 云南 村庄 2026 村落 秋景 人居环境 香格里拉 site:yn.cn OR site:ynnews.cn OR site:xgll.com.cn OR site:yunnan.cn / \"汤堆村\" \"村落\" 哈木谷 谷底 \"香格里拉\" 道路 桃花 2026 2025 藏族村庄  旅拍 摄影 \"尼西乡\" -陶器 -作坊  after:2021-12-26 / \"汤堆\" \"尼西\" \"桃花\" 2026 2025 盛开 藏房 桃源 风光 图片 图为 摄 \"月\" 日 春 / \"Nixi\" \"Tangdui\" valley \"photographed\" \"village\" Shangri-la Tibetan houses bird view 2025 2024 2026  getty images alamy village road Tangdui scenery / \"尼西\" \"汤堆\" 村全貌 2026尼西乡 黑陶鸟瞰 行摄 尼西村 藏寨 \"月\" 旅行 2024 2025  site:weibo.com OR site:sohu.com OR site:163.com OR site:sina.com.cn / \"汤堆村\" \"摄于\" 尼西 桃花 全景 2025 2026 2024 云南 乡村 迪庆 / \"汤堆村\" \"拍摄\" 村貌 桃花 \"月\" 2025 2026 site:news.cn OR site:chinanews.com.cn OR site:people.com.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.9967352%7C99.541932&ggsradius=2200&ggslimit=250&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Tangdui%22&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22%E6%B1%A4%E5%A0%86%22&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=Tangdui&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%E6%B1%A4%E5%A0%86&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=Nixi+Shangri-La&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude",
+        "https://commons.wikimedia.org/wiki/File:G214%E5%9B%BD%E9%81%93%E9%A6%99%E6%A0%BC%E9%87%8C%E6%8B%89%E6%AE%B5_-_2025-05-09_01.jpg",
+        "https://cetinbostanoglu.com/nixi.html",
+        "https://xianggelila.gov.cn/zwxx/xzdt/202604/20260407_239741.html",
+        "https://www.ccwb.cn/content/202612/10/c944209.html",
+        "https://kunming.cn/en/c/2023-11-21/13780810.shtml",
+        "https://www.tkww.hk/a/202611/19/AP6afea660e4b0bcb39b1993a3.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+        "https://www.xgll.com.cn/cityMini/site/content/1186720260416105649.html",
+        "https://www.xgll.com.cn/cityMini/site/content/3383620261116103627.html",
+        "https://www.xgll.com.cn/cityMini/site/content/1186920251124102511.html",
+        "https://yn.yunnan.cn/system/2025/04/09/033443783.shtml",
+        "https://www.xgll.com.cn/cityMini/site/content/1231220260316111646.html",
+        "https://www.xgll.com.cn/xwzx/2025-04/09/content_438366.htm",
+        "https://k.sina.com.cn/article_1249458720_4a793a2002001dao0.html",
+        "https://finance.sina.com.cn/jjxw/2024-06-20/doc-inazihiu2477117.shtml",
+        "https://www.xianggelila.gov.cn/zwxx/xzdt/202604/20260407_239741.html",
+        "https://www.xgll.com.cn/cityMini/site/content/1497620260326102620.html"
+      ],
+      "selected": [],
+      "note": "Commons 2200m 两图。2008 尼西村照过期。瑞丽江的河水 2025-05-09 12:14:28，iPhone 16 Pro Max，CC BY-SA 4.0，公路和汽车，距村钉约 2.18km。关键词检索部分服务忙，已补查多语网页。云南网 2025-04-09 李志纲第1图坡上房屋与花枝，香格里拉网 2026-03-16 第1图藏房、田地与谷壁，2026-03-26 李竞若单图田地与屋群均无单图拍摄日。3月以来只说花期。新浪落榜进士 2025-12-16 首图单栋房屋。对公开页面实际展示图片核元数据，to1/3/4/5/7/11 均无可核原摄日期。海外摄影集 2015 过期，黑陶制作、个人宅院不补全村，未查到开放许可及合格外链。"
+    },
+    {
+      "scope": "external/shuangqiao/place",
+      "query": "Commons “Shuangqiao” “snow”",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Shuangqiao%22+%22snow%22&gsrnamespace=6&gsrlimit=80&prop=imageinfo&iiprop=extmetadata%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude"
+      ],
+      "selected": [],
+      "note": "仅补查 Commons “Shuangqiao” “snow” 13 件，多为北京交通和街景，无二月双桥沟。上轮 Polyphys 2022-02-04 及张浪 2024-12-02 冬季补图不重复登记。"
+    }
+  ]
+}
