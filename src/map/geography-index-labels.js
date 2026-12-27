@@ -11,7 +11,7 @@ function currentGeographyLabels(ridge=state.ridge,river=state.indexRiver){
   if(reach)return [reach.from,reach.to].map((place,i)=>({place,label:reach.labels[i]}));
   const candidates=ridge?geographyIndexLabels.ranges[ridge]:geographyIndexLabels.rivers[river];
   return (candidates||[]).filter(({group,anchor,place})=>
-    group?Object.hasOwn(landmarkGroups,group)&&geographicPlaces[anchor]:geographicPlaces[place]);
+    group?Object.hasOwn(landmarkGroups,group)&&geographicPlaces[anchor]:places[place]&&geographicPlaces[place]);
 }
 function appendGeographyIndexLabels(){
   const entries=currentGeographyLabels();
