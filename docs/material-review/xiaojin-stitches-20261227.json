@@ -1,0 +1,559 @@
+{
+  "checkedOn": "2026-12-27",
+  "window": "2021-12-27/2026-12-27",
+  "timeZone": "Asia/Shanghai",
+  "previous": [
+    "docs/material-review/lixiao-photo-recheck-20261227.json",
+    "docs/material-review/lixiao-photos-20261227.json"
+  ],
+  "scope": "理小路经过向花村，经陈麻子桥去小金县城。分开核街道改造、针法、学校访谈与县城学徒。上一轮向花村实拍仍缺，衣饰原图不填地标。",
+  "licensed": {
+    "queries": [
+      "site:commons.wikimedia.org 小金县 结斯乡 别斯满 服饰 藏绣 李琼坪 嘉绒藏族 服饰",
+      "site:commons.wikimedia.org Tibetan Jiarong embroidery Xiaojin Aba Rgyalrong Tibetan dress embroidery garment Sichuan China",
+      "site:flickr.com Xiaojin Jiarong Embroidery Tibetan ethnic costume Creative Commons Aba embroidery 小金藏绣",
+      "\"小金\" \"藏绣\" 结斯 著作权 共享协议 创用CC 图库 免费 图片 公共领域 服饰 刺绣",
+      "site:openverse.org Rgyalrong Jiarong embroidery Xiaojin CC Tibetan garment embroidery",
+      "site:commons.wikimedia.org Jiarong dress Gyarong costume Tibetan fabric rGyalrong Xiaojin brocade Sichuan"
+    ],
+    "checks": [
+      {
+        "id": "xianghua",
+        "lonLat": [
+          102.5681902,
+          31.1965985
+        ],
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.1965985%7C102.5681902&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "radiusM": 4000,
+        "count": 0,
+        "file": "cc-xianghua.json",
+        "result": "地理邻域无文件。"
+      },
+      {
+        "id": "jiesi",
+        "lonLat": [
+          102.5376255,
+          31.107909
+        ],
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.107909%7C102.5376255&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "radiusM": 4000,
+        "count": 0,
+        "file": "cc-jiesi.json",
+        "result": "地理邻域无文件。"
+      },
+      {
+        "id": "xiaojin",
+        "lonLat": [
+          102.3609841,
+          30.998467
+        ],
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.998467%7C102.3609841&ggsradius=5000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "radiusM": 5000,
+        "count": 13,
+        "file": "cc-xiaojin.json",
+        "result": "4 公里请求繁忙。5 公里 13 项均为 Panoramio 旧照或派生版，来源栏注明原件 2008 年已上传，足以排除。"
+      }
+    ],
+    "categories": [
+      "https://commons.wikimedia.org/wiki/Category:Embroidery_of_Sichuan",
+      "https://commons.wikimedia.org/wiki/Category:Xiaojin_County"
+    ],
+    "other": [
+      {
+        "url": "https://www.flickr.com/photos/stanzim/50967292051",
+        "reason": "Stanley Zimny，Tibetan Costumes。拍摄于 2011-10-16，未标明小金别斯满。"
+      }
+    ],
+    "result": "未发现标明小金别斯满并有可用授权的窗内实拍。轩视界 419570、419579 属 RM 授权，未获得许可。",
+    "selected": []
+  },
+  "screenshots": {
+    "article": "xiaojin-stitches",
+    "section": 1,
+    "byline": "张红，来源小金县美兴小学，未单署摄影。",
+    "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+    "imageNo": 4,
+    "firstImage": "教室全景",
+    "evidence": [
+      "edu-z60.jpg",
+      "edu-photo4.jpg",
+      "edu-photo5.jpg",
+      "edu-photo6.jpg"
+    ],
+    "image": {
+      "n": "5",
+      "w": 600,
+      "h": 335,
+      "exif": {
+        "SourceFile": "-",
+        "DateTimeOriginal": "2025:03:25 11:06:40",
+        "FileType": "JPEG"
+      },
+      "snap": "edu-photo5.jpg",
+      "imageSHA256": "ea14d5ff3b97a75692661bc8164486ef77b15d5299c6dcebfcdaf80fb5477c18",
+      "source": "https://img1.scjyxw.com/php/upload/image/20250325/1742883638815840.jpg"
+    },
+    "second": {
+      "post": "乐山师范学院马克思主义学院 · 一针一线绣传承",
+      "photoNo": 2,
+      "bounds": "2025-08-25/2025-08-28",
+      "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+      "anonymous": "匿名桌面网页，正文 26 日上午乡政府前合影后，26 日下午采访师傅段与 27 日活动段之间。仅作展柜合影。",
+      "sha256": "baf4a89751c6a288663ce15767dd0e3a1d628f4812dc37968ddda1ea424fb1eb"
+    }
+  },
+  "items": [
+    {
+      "role": "封面",
+      "id": "xiaojin-stitches",
+      "query": [
+        "site:commons.wikimedia.org 小金县 结斯乡 别斯满 服饰 藏绣 李琼坪 嘉绒藏族 服饰",
+        "site:commons.wikimedia.org Tibetan Jiarong embroidery Xiaojin Aba Rgyalrong Tibetan dress embroidery garment Sichuan China",
+        "site:flickr.com Xiaojin Jiarong Embroidery Tibetan ethnic costume Creative Commons Aba embroidery 小金藏绣",
+        "\"小金\" \"藏绣\" 结斯 著作权 共享协议 创用CC 图库 免费 图片 公共领域 服饰 刺绣",
+        "site:openverse.org Rgyalrong Jiarong embroidery Xiaojin CC Tibetan garment embroidery",
+        "site:commons.wikimedia.org Jiarong dress Gyarong costume Tibetan fabric rGyalrong Xiaojin brocade Sichuan"
+      ],
+      "checked": [
+        "https://sj.scpo.cn/detail/419579",
+        "https://sj.scpo.cn/detail/419570",
+        "https://m.sohu.com/a/970938437_121106884",
+        "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+        "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm"
+      ],
+      "references": [
+        "show",
+        "stitch",
+        "weaver",
+        "edu",
+        "cdp"
+      ],
+      "decision": "未得开放嵌图许可，外部稿件不制封面。",
+      "selected": null
+    },
+    {
+      "role": "第 1 节",
+      "id": "xiaojin-stitches",
+      "query": [
+        "site:ihchina.cn 小金 别斯满 嘉绒藏族 服饰 制作 技艺 传承人",
+        "site:scich.cn  小金县 别斯满 传承人 刺绣 保护 工作室",
+        "site:abazhou.gov.cn 小金 李琼坪 嘉绒 刺绣 \"别斯满\" 图",
+        "site:xiaojin.gov.cn 别斯满 服饰 参观 工作室 小金 传承人 非遗 工坊",
+        "\"别斯满\" \"服饰\" \"摄\" 小金 结斯 2026年 2025年 2024年 传统 走秀 表演",
+        "\"别斯满服饰\" \"小金\" \"摄\" 传承 非遗 四川省 非遗展 演示 结斯 刺绣",
+        "\"别斯满\" \"刺绣\" 结斯 现场 拍摄 记者 图为 衣裳 传承 2024年 2025年",
+        "\"小金藏绣\" \"摄\" 传承人 李琼坪 小金县 藏族 刺绣 展示 2024 2025 2023",
+        "\"小金县\" \"嘉绒藏绣\" \"摄\" 结斯乡 非遗 工作室 2025年 2024年 2026年",
+        "\"小金藏族刺绣\" \"刺绣\" 传承人 2023年 2024年 现场 工作室 非遗 体验 小金县",
+        "\"别斯满\" \"服饰\" 结斯乡 服饰展示 走秀 嘉绒服饰 活动 2025年 藏族文化节",
+        "\"别斯满\" 服饰 制作技艺 走秀 2024年 小金县 王家寨 展演 群众性文化活动",
+        "\"别斯满服饰\" 藏族 现场 2026年 2025年 \"非遗\" 李琼坪 传承人 代表团 采访"
+      ],
+      "checked": [
+        "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+        "https://sj.scpo.cn/detail/419579",
+        "https://sj.scpo.cn/detail/419570",
+        "https://www.scjjrb.cn/2024/10/04/99414199.html",
+        "https://www.ihchina.cn/Article/Index/detail?id=14240",
+        "https://www.cqwl.org/web/article/1433822607346987008/web/content_1433822607346987008.html",
+        "https://news.sicau.edu.cn/info/1078/82105.htm",
+        "https://www.shijianpu.com/shsjhd/15086.html",
+        "https://jsnews.jschina.com.cn/kjwt/202608/t20260810_s6a7945b6e4b0f3986ee84073.shtml",
+        "https://epaper.file.routeryun.com/scjjrb/other/5d6538428f00d.pdf#page=1",
+        "https://culture.zangdiyg.cn/detail/25471"
+      ],
+      "references": [
+        "edu",
+        "show",
+        "stitch",
+        "fest",
+        "ich",
+        "exhibit",
+        "craft",
+        "college",
+        "campus",
+        "paper",
+        "cert"
+      ],
+      "decision": "第 4 图能同时看清浅蓝袖口和蓝色衣襟上的花纹。未据花纹判定挑花针法，也不指作结斯乡课堂。",
+      "selected": {
+        "role": "illustration",
+        "title": "美兴小学，老师的袖口和学生的蓝色衣襟上都能看见花枝（正文第 4 图）",
+        "source": "小金县美兴小学 · 张红撰文 · 四川教育在线",
+        "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+        "takenOn": "2025-03-25",
+        "dateEvidence": "《非遗薪火映童心，小金县美兴小学让别斯满服饰“绣”进校园》正文从二年一班的课堂全景起数，第 4 图 EXIF DateTimeOriginal 为 2025:03:25 11:06:40。第 3、5、6 图依次为当日 11:06:19、11:06:49、11:07:03。原文署名张红，来源为小金县美兴小学，照片未单列摄影者。图中只见衣襟、袖口和花纹，未见下针及布背。"
+      }
+    },
+    {
+      "role": "第 2 节",
+      "id": "xiaojin-stitches",
+      "query": [
+        "\"李琼坪\" \"刺绣\" \"摄\" 工作室 小金 采访 工坊 嘉绒 -site:zhiyouaba.cn -site:scol.com.cn -site:scpo.cn",
+        "\"李琼坪\" \"工作室\" 小金县 刺绣 参观 学习 走进",
+        "\"李琼萍\" 小金县 刺绣 工作室 \"实地\" 传承人 参访 参观 after:2021-12-26",
+        "\"李琼坪\" \"别斯满\" 传承人 嘉绒 小金非遗 -site:scol.com.cn -site:cdp.edu.cn -site:zhiyouaba.cn",
+        "\"李琼坪\" \"别斯满\" 刺绣 传承人 嘉绒 非遗 小金县 工作坊 手工艺 培训 记者 after:2022-01-01",
+        "\"李琼坪\" \"藏绣\" 阿坝州 工作室 藏绣工坊 扎花 非遗 四川在线 小金县 2026",
+        "\"小金县\" \"李琼坪\" 工作室 考察 调研 培训 别斯满 手艺 摄",
+        "\"小金\" \"李琼萍\" 绣 工坊 摄 拍摄 传习所  非遗",
+        "\"小金\" \"李琼平\" 刺绣 绣娘 嘉绒 藏绣",
+        "\"别斯满\" \"工作室\" 绣娘 探访 小金 2025 2026",
+        "\"何杉杉\" \"结斯乡\" \"6月\" 2025 访企拓岗 \"小金县\" 教师 非遗",
+        "\"何杉杉\" \"小金\" 调研 别斯满 6月 访企 西部 成都职业技术学院 2025年 政府 结斯乡 谢其凤",
+        "\"别斯满\" \"工作室\" \"6月\" 2025年 \"李琼坪\" 小金县 四川 西部",
+        "\"薪火雅言\" 小金 团团带娃 7月 推普实践团 2026年 别斯满 李琼坪",
+        "\"薪火雅言\" \"小金\" 7月 8月 金审 非遗 服饰 2026年 走访 老师",
+        "\"别斯满\" \"工坊\" 参观 走访 走进 传承人  老师 店铺 小金",
+        "\"别斯满\" \"工作室\" 参观 走访 老师 传承人 -site:cdp.edu.cn",
+        "\"别斯满\" \"传习\" \"刺绣\" 小金 传承人 培训 别斯满藏绣",
+        "\"小金\" \"别斯满\" 李老师 绣坊 传承人 徒弟 拜访 走访 社会实践",
+        "\"别斯满服饰\" \"李\" 2025年 \"小金县\" 座谈 采访 -site:cdp.edu.cn",
+        "\"李琼坪\" 传承人  2022年 2023年 2024年 四川 小金县 制作技艺 -site:scpo.cn -site:cdp.edu.cn -site:tibet3.com",
+        "\"李琼坪\" 实践 采访 大师 工作室 四川 县城 扎花 刺绣 结斯乡 工作坊 培训 调研 -site:cdp.edu.cn",
+        "\"李琼坪\" \"楼下\" 工作室  周开梅 袖口 非遗 工坊 记者 图片",
+        "\"李琼坪\" 周开梅 拍摄 女工 \"工坊\" 作品 参观 视频 -site:scol.com.cn",
+        "\"李琼坪\" \"工坊\" 工作室 学徒 藏绣 绣坊 传习所 图 在小金 活动",
+        "\"别斯满\" 制作基地 非遗工坊 实践 学习 2025年 参观 李琼坪",
+        "\"李琼坪\" 刺绣 何文平 小金县 座谈 工作室 未经许可 摄影 服饰 传习",
+        "\"小金县\" \"藏绣\" \"工坊\" 美兴镇 结斯 传习 服装 体验 姐妹",
+        "\"李琼坪\" \"非遗工坊\"  小金 藏绣 公司 合作社 \"图\" 培训 藏族服饰 作坊",
+        "\"别斯满\" \"小金县\" 摄于 服饰 拍摄时间 结斯 刺绣 服装 店 传习所",
+        "\"李四妹\" \"别斯满\" 小金 工坊 刺绣 服饰 培训 工坊 现场 摄 拍摄",
+        "\"别斯满服饰非遗工坊\" \"阿坝\" 现场 拍摄 小金 采访 文化馆 2026年 2025年",
+        "\"小金\" \"李四妹\" 传统手艺  刺绣 服装 体验 工作室 传承 2024年 2023年 2022年 2025年",
+        "\"小金\" \"别斯满\" \"工坊\" 参观 \"拍摄\" 小金县 采访 小金县文化馆 李琼坪 摄 传承活动",
+        "\"别斯满服饰非遗工坊激活千年嘉绒之美\" 阿坝州文化馆 小金县文化馆 发布 阿坝非遗",
+        "\"小金\" \"李四妹\" \"服饰\" 工作室 实践 小金县 美兴镇 刺绣 服装店"
+      ],
+      "checked": [
+        "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm",
+        "https://m.sohu.com/a/970938437_121106884",
+        "https://sj.scpo.cn/detail/419570",
+        "https://www.shijianpu.com/shsjhd/15086.html",
+        "https://jsnews.jschina.com.cn/kjwt/202608/t20260810_s6a7945b6e4b0f3986ee84073.shtml",
+        "https://www.tibet3.com/news/zangqu/sch/2026-06/15/content_500478595.html",
+        "https://news.chengdu.cn/2023/1027/2383340.shtml?phone=yes",
+        "https://abrd.gov.cn/zrdcwh/c104594/202512/1682863ae8d54b1e8d1ff87fddc0ac57.shtml",
+        "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm"
+      ],
+      "references": [
+        "cdp",
+        "weaver",
+        "stitch",
+        "college",
+        "campus",
+        "xjy",
+        "honor",
+        "valley",
+        "lsv"
+      ],
+      "decision": "课堂动作和楼下生产时的实拍未取得可靠拍摄日。选用乐山师院正文第 2 图展柜前的合影。保留活动日期区间，联合署名，不写具体拍摄日。",
+      "selected": {
+        "role": "illustration",
+        "title": "合影背后的展柜里，一排圆形花样各装一框（正文第 2 图）",
+        "source": "甲央卓玛、李媛 · 乐山师范学院马克思主义学院",
+        "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+        "takenOn": "2025-08-25/2025-08-28",
+        "dateEvidence": "乐山师范学院探途实践团队署名图文，首段写本次实地调研为 2025 年 8 月 25 至 28 日。正文第 2 图在 26 日下午拜访李琼坪一段，合影背后可见一排方框里的圆形花样。照片未单列日期，按整个调研时段登记，只看展柜。"
+      }
+    },
+    {
+      "role": "地点",
+      "id": "xianghua",
+      "query": [
+        "向花村 结斯乡 别斯满 村寨 摄影 张连珍 7月31日（上轮复查）"
+      ],
+      "checked": [
+        "https://sc.weather.com.cn/gqtj/3641052_list.shtml",
+        "https://sj.scpo.cn/detail/419579",
+        "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml"
+      ],
+      "references": [
+        "weather",
+        "show",
+        "prefecture"
+      ],
+      "decision": "仅复查上轮留缺与服饰相关候选。服饰特写不说明向花村聚落。",
+      "selected": null
+    },
+    {
+      "role": "地点",
+      "id": "jiesi",
+      "query": [
+        "\"别斯满\" \"服饰\" 结斯乡 服饰展示 走秀 嘉绒服饰 活动 2025年 藏族文化节",
+        "\"别斯满\" 服饰 制作技艺 走秀 2024年 小金县 王家寨 展演 群众性文化活动",
+        "\"别斯满服饰\" 藏族 现场 2026年 2025年 \"非遗\" 李琼坪 传承人 代表团 采访"
+      ],
+      "checked": [
+        "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm",
+        "https://abazhou.gov.cn/abazhou/c101960/202504/9fc5dd1405dd4488ac7880413cd603b4.shtml",
+        "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml"
+      ],
+      "references": [
+        "cdp",
+        "corridor",
+        "prefecture"
+      ],
+      "decision": "工作室或人物合影不抵结斯乡聚落照。",
+      "selected": null
+    },
+    {
+      "role": "地点",
+      "id": "xiaojin",
+      "query": [
+        "\"李琼坪\" \"刺绣\" \"摄\" 工作室 小金 采访 工坊 嘉绒 -site:zhiyouaba.cn -site:scol.com.cn -site:scpo.cn",
+        "\"李琼坪\" \"工作室\" 小金县 刺绣 参观 学习 走进",
+        "\"李琼萍\" 小金县 刺绣 工作室 \"实地\" 传承人 参访 参观 after:2021-12-26"
+      ],
+      "checked": [
+        "https://xiaojin.gov.cn/xjxrmzf/c100050/202206/270ca48b503a4a2ba85aef9935a31cae.shtml",
+        "https://www.tibet3.com/news/zangqu/sch/2026-06/15/content_500478595.html",
+        "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+        "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm",
+        "https://m.sohu.com/a/970938437_121106884"
+      ],
+      "references": [
+        "county",
+        "xjy",
+        "edu",
+        "cdp",
+        "weaver"
+      ],
+      "decision": "实访与课堂室内照仅用于专栏，无法说明县城街区。",
+      "selected": null
+    }
+  ],
+  "sources": {
+    "edu": {
+      "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+      "title": "非遗薪火映童心，小金县美兴小学让别斯满服饰“绣”进校园-阿坝-四川教育在线-四川教育新闻门户网站",
+      "decision": "小金县美兴小学张红原稿，正文第 4 图领口与袖口同框。第 3 至 6 图有同日连续 EXIF。只链正文，署稿件作者。"
+    },
+    "weaver": {
+      "url": "https://m.sohu.com/a/970938437_121106884",
+      "title": "了不起的阿坝非遗丨别斯满服饰非遗工坊激活千年嘉绒之美_技艺_传承_李四妹",
+      "decision": "阿坝文旅《了不起的阿坝非遗》匿名点击“展开剩余”。第 2 图绣绷与线轴，第 3、4 图绣架与缝纫机，均无 EXIF 拍摄日，文中无活动日期及房间定位。2025-12-30 为发稿。见 weaver-visible-meta.json、weaver-visible2.jpg 至 weaver-visible4.jpg。"
+    },
+    "cdp": {
+      "url": "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm",
+      "title": "探秘别斯满服饰，共话非遗传承——我院人物形象设计专业教师赴小金县调研-成都职业技术学院-创意设计学院",
+      "decision": "何杉杉将结斯乡非遗工作室与小金县李琼坪大师工作室分开写。后两图可辨展柜、图册、证书和左侧服装人台。2025-07-01 是发稿日，未发现实访日或照片拍摄时间，仅供交叉定位。"
+    },
+    "college": {
+      "url": "https://www.shijianpu.com/shsjhd/15086.html",
+      "title": "薪火相传，籽籽同心｜南京审计大学金审学院 “薪火雅言” 实践团在嘉绒藏区架起推普连心桥 - 社会实践网",
+      "decision": "南京审计大学金审学院薪火雅言实践团图 3 是室外合影，衣襟可见。没有工作室或下针，只有暑期线索。"
+    },
+    "campus": {
+      "url": "https://jsnews.jschina.com.cn/kjwt/202608/t20260810_s6a7945b6e4b0f3986ee84073.shtml",
+      "title": "在服务中磨砺青春担当 南京审计大学金审学院“行走的思政课”走进川西_中国江苏网",
+      "decision": "中国江苏网记录 2026 年暑期实践，访问李琼坪段落图片未解码，未给出走访起止日。"
+    },
+    "show": {
+      "url": "https://sj.scpo.cn/detail/419579",
+      "title": "结斯乡向花村-别斯满服饰秀 图片 | 轩视界",
+      "decision": "轩视界 419579 结斯乡向花村别斯满服饰秀。RM 版权，匿名详情无摄影姓名、拍摄日，预览无 EXIF 时间。"
+    },
+    "stitch": {
+      "url": "https://sj.scpo.cn/detail/419570",
+      "title": "别斯满古老刺绣服饰 图片 | 轩视界",
+      "decision": "轩视界 419570 标明李琼坪服饰店。RM 版权，匿名详情无摄影姓名、拍摄日，预览无 EXIF 时间，无法等同楼下工坊。"
+    },
+    "exhibit": {
+      "url": "https://www.cqwl.org/web/article/1433822607346987008/web/content_1433822607346987008.html",
+      "title": "锦绣巴蜀——第二届川渝民间工艺双创精品展作品选登（第3期/共4期)",
+      "decision": "重庆文联网《圣境·慧光绣缘》为李琼坪与何文平合作的唐卡形式作品。无拍摄日期，非衣物绣边或工坊实景。"
+    },
+    "fest": {
+      "url": "https://www.scjjrb.cn/2024/10/04/99414199.html",
+      "title": "国庆假期前三天 小金县实现旅游收入1.24亿元-四川经济网-经济门户",
+      "decision": "四川经济网正文第 2 图为 2024 年国庆双桥沟门前展演，裙摆可见，袖边不清。"
+    },
+    "ich": {
+      "url": "https://www.ihchina.cn/Article/Index/detail?id=14240",
+      "title": "藏族编织、挑花刺绣工艺 - 中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+      "decision": "国家级项目 Ⅶ-106 为阿坝州藏族编织、挑花刺绣工艺条目，无可核到小金别斯满的原片。"
+    },
+    "xjy": {
+      "url": "https://www.tibet3.com/news/zangqu/sch/2026-06/15/content_500478595.html",
+      "title": "大地阶梯 雪山回响——四姑娘山世界地质公园的机遇、变迁与共生-中国藏族网通",
+      "decision": "中国藏族网通写到李琼坪与王家寨村，配图为长坪沟、双桥沟。"
+    },
+    "craft": {
+      "url": "https://news.sicau.edu.cn/info/1078/82105.htm",
+      "title": "艺术与传媒学院教师研究成果获中国工艺美术学会“乡土奖”-四川农业大学新闻网",
+      "decision": "四川农业大学张池的论文获奖报道，指向湖南吉首的学术年会。"
+    },
+    "honor": {
+      "url": "https://news.chengdu.cn/2023/1027/2383340.shtml?phone=yes",
+      "title": "四川“十大魅力乡镇”“十大乡土文化能人”“十大乡村代言人”新鲜出炉 有你认识吗？_原创_红星新闻网",
+      "decision": "红星新闻网列有李琼坪，活动为 2023 年剑阁颁奖晚会。"
+    },
+    "prefecture": {
+      "url": "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
+      "title": "路畅歌扬别斯满 文旅融合兴结斯——小金县结斯乡深耕别斯满文化旅游走廊建设_阿坝藏族羌族自治州人民政府",
+      "decision": "阿坝州政府介绍别斯满文化旅游走廊，未见现场制作或衣襟特写。"
+    },
+    "corridor": {
+      "url": "https://abazhou.gov.cn/abazhou/c101960/202504/9fc5dd1405dd4488ac7880413cd603b4.shtml",
+      "title": "小金县加快推进别斯满文旅走廊建设_阿坝藏族羌族自治州人民政府",
+      "decision": "州政府另一篇走廊建设稿，未见带拍摄日期的别斯满原照。"
+    },
+    "county": {
+      "url": "https://xiaojin.gov.cn/xjxrmzf/c100050/202206/270ca48b503a4a2ba85aef9935a31cae.shtml",
+      "title": "小金县做好“6道加法”加速全域旅游经济_小金县人民政府",
+      "decision": "小金县政府介绍服饰展示厅和展演，未给出本次目标图片。"
+    },
+    "valley": {
+      "url": "https://abrd.gov.cn/zrdcwh/c104594/202512/1682863ae8d54b1e8d1ff87fddc0ac57.shtml",
+      "title": "关于沃日河旅游黄金走廊文化和旅游深度融合发展的调研报告_基层人大_阿坝藏族羌族自治州人民代表大会常务委员会",
+      "decision": "沃日河旅游黄金走廊调研报告没有工坊实景。"
+    },
+    "weather": {
+      "url": "https://sc.weather.com.cn/gqtj/3641052_list.shtml",
+      "title": "一场阵雨过后 小金县结斯乡向花村景色怡人-高清图集-中国天气网",
+      "decision": "上轮所列中国天气网张连珍 2023-07-31 向花村组图。匿名正文有题注，9 张照片均未解码。"
+    },
+    "paper": {
+      "url": "https://epaper.file.routeryun.com/scjjrb/other/5d6538428f00d.pdf#page=1",
+      "decision": "四川经济日报第 8 版日期为 2019-08-28，超过时间窗，作业本故事及原片排除。"
+    },
+    "cert": {
+      "url": "https://culture.zangdiyg.cn/detail/25471",
+      "decision": "Chromium 报证书日期错误，止于此。"
+    },
+    "lsv": {
+      "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+      "sha256": "baf4a89751c6a288663ce15767dd0e3a1d628f4812dc37968ddda1ea424fb1eb",
+      "decision": "乐山师院原帖。正文第 2 图位于 2025-08-26 下午拜访李琼坪段内。何杉杉稿末组照片显示展柜上层的绿框圆花、竖放蓝色图册、红色圆花、金色圆花排列，以及下一层成排证书，左侧服装人台位置也一致。可辅助定位工作室，未见楼下作业。"
+    }
+  },
+  "article": {
+    "sources": {
+      "https://cbgc.scol.com.cn/news/5574473": {
+        "evidence": "李慧、王鑫、王攀，川观新闻原创，题下 2024-10-28 21:54，首段明确 10 月 24 日向花村街道改造时的成排藏式建筑、祥云和别斯满服饰装饰。次日《四川日报》同题见报。只用街上实见的细节，不推定房龄、工匠或纹样寓意。",
+        "published": "2024-10-28"
+      },
+      "https://www.zhiyouaba.cn/aba/article/595": {
+        "published": "2026-01-31",
+        "evidence": "智游阿坝《别斯满服饰：藏满合璧的嘉绒瑰宝》，题下发布时间 2026-01-31，来源小金县文化体育和旅游局。首段说明流传在小金县结斯乡的嘉绒藏族服饰，后文列李琼坪与村寨改造中的服饰元素。"
+      },
+      "https://www.zhiyouaba.cn/aba/article/11": {
+        "published": "2025-07-18",
+        "evidence": "智游阿坝《小金藏族刺绣》，题下发布时间 2025-07-18，来源小金县文旅局。视觉特征段列云纹、羊角花、雪山和牦牛。技艺段写挑花可不依赖底稿，数布的经纬线，成品双面有图、看不见线头。下一段写别斯满服饰领口、袖口、下摆的彩绣。挑花具体做法只用于这一种技艺。"
+      },
+      "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml": {
+        "evidence": "州公路局《2022年度部门决算》正文公开时间和页头均为2023-09-25。查项目绩效中省道450线理县至小金段。",
+        "published": "2023-09-25"
+      },
+      "https://cbgc.scol.com.cn/news/7176471": {
+        "evidence": "川观新闻王攀、刘文佳《Women的阿坝②|让藏绣扬名妇女增收，她破不外传陈规收徒上千名》题下 2026-01-14 15:59。人物名片载李琼坪为结斯乡王家寨村人。问及家传规矩时，她回忆曾祖母、祖母与母亲，2014 年前后在马尔康教学生的母亲。随后写绣娘做的酒店用品、四姑娘山景区周边的香包和腰带。县城工作室段写县妇联和李琼坪共办工作室、六名学徒、日尔乡周开梅带小儿子学艺、靠墙的展柜和楼下照样品制作的工人。",
+        "published": "2026-01-14"
+      },
+      "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm": {
+        "published": "2025-08-29",
+        "evidence": "乐山师范学院马克思主义学院，甲央卓玛，题下 2025 年 8 月 29 日 19:48。文首和 8 月 26 日下午段分别核实践时段、拜访李琼坪及学插针绣的时间。图片联合署名甲央卓玛、李媛。"
+      },
+      "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml": {
+        "evidence": "李忠东、李馨宇，《自然资源科普与文化》2026 年第 2 期第 32–41 页。期刊原始出版日期见 https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32 ，不取上网日期。沃日河及其北侧支沟，结合地形与沟口位置辨向。",
+        "published": "2026-04-20"
+      }
+    },
+    "photos": {
+      "xiaojin-stitches": {
+        "1": {
+          "role": "illustration",
+          "title": "美兴小学，老师的袖口和学生的蓝色衣襟上都能看见花枝（正文第 4 图）",
+          "source": "小金县美兴小学 · 张红撰文 · 四川教育在线",
+          "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+          "takenOn": "2025-03-25",
+          "dateEvidence": "《非遗薪火映童心，小金县美兴小学让别斯满服饰“绣”进校园》正文从二年一班的课堂全景起数，第 4 图 EXIF DateTimeOriginal 为 2025:03:25 11:06:40。第 3、5、6 图依次为当日 11:06:19、11:06:49、11:07:03。原文署名张红，来源为小金县美兴小学，照片未单列摄影者。图中只见衣襟、袖口和花纹，未见下针及布背。"
+        },
+        "2": {
+          "role": "illustration",
+          "title": "合影背后的展柜里，一排圆形花样各装一框（正文第 2 图）",
+          "source": "甲央卓玛、李媛 · 乐山师范学院马克思主义学院",
+          "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+          "takenOn": "2025-08-25/2025-08-28",
+          "dateEvidence": "乐山师范学院探途实践团队署名图文，首段写本次实地调研为 2025 年 8 月 25 至 28 日。正文第 2 图在 26 日下午拜访李琼坪一段，合影背后可见一排方框里的圆形花样。照片未单列日期，按整个调研时段登记，只看展柜。"
+        }
+      }
+    },
+    "obs": {
+      "xiaojin-stitches": {
+        "1": [
+          "xianghua",
+          "沿理小路找向花村的房屋",
+          "图钉旁，一小片浅色屋顶沿山脚斜排。往东北和西南看，两头的山脚都贴近了谷底的路。"
+        ],
+        "2": [
+          "xiaojin",
+          "看看小金县城的街道往哪儿伸",
+          "图钉西边，沿河的街区拐了道弯。往东南看，还有一片房屋顺着支沟伸进山里。"
+        ]
+      }
+    }
+  },
+  "crossCheck": [
+    {
+      "query": [
+        "向花村 结斯乡 刺绣 藏寨 别斯满 采访 2026",
+        "小金藏族刺绣 挑花",
+        "挑里看面 纱",
+        "别斯满 插针绣",
+        "李琼坪 头帕 对折八层",
+        "李琼坪 作业本 王家寨",
+        "李琼萍 结斯乡传承人"
+      ],
+      "accepted": [
+        "https://cbgc.scol.com.cn/news/5574473",
+        "https://www.zhiyouaba.cn/aba/article/595",
+        "https://www.zhiyouaba.cn/aba/article/11",
+        "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml",
+        "https://cbgc.scol.com.cn/news/7176471",
+        "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml"
+      ],
+      "excluded": [
+        "https://sip.scpo.cn/home/info/11911",
+        "https://culture.zangdiyg.cn/detail/25471",
+        "https://www.sohu.com/a/788058673_115960",
+        "https://www.thepaper.cn/newsDetail_forward_27546927",
+        "https://cbgc.scol.com.cn/news/5207141",
+        "https://www.hbqj.gov.cn/xwzx/jrqj/qjyw/202405/t20240530_5221660.html"
+      ],
+      "why": "作业本画样的原稿是 2019 年。头帕折法未追到最初刊载。资料汇编和采风中见到的绣样不能推作向花村墙面纹样。没有套用陈茂平的经历。人名依县文旅局及专访，不用美兴小学稿另写的李琼萍。"
+    },
+    {
+      "query": [
+        "向花村 结斯乡 改造 藏房 拍摄日期",
+        "李琼坪 六名学徒 四川日报 2026 工作室 拍摄",
+        "site:mkszyxy.lsnu.edu.cn 小金 插针绣",
+        "site:sj.scpo.cn 别斯满 刺绣"
+      ],
+      "checked": [
+        "https://sj.scpo.cn/detail/419578",
+        "https://cbgc.scol.com.cn/news/5574473",
+        "https://cbgc.scol.com.cn/news/7176471",
+        "https://www.zhiyouaba.cn/aba/article/595",
+        "https://www.zhiyouaba.cn/aba/article/11",
+        "https://www.cdp.edu.cn/cysjxy/info/1035/1673.htm",
+        "https://sc.weather.com.cn/gqtj/3641052_list.shtml"
+      ],
+      "why": "2024 年 10 月 24 日街景只用原文首段。文旅局与 2026 川观专访照片未核拍摄时间，轩视界未确认授权。中国天气网九张未显示。何杉杉所访两处工作室不合并。未把教学现场和采访当作同日。"
+    },
+    {
+      "query": [
+        "黄正江 大坝村 生菜",
+        "小金 向花村 牦牛 寄养 2026"
+      ],
+      "checked": [
+        "https://epaper.scdaily.cn/shtml/scrb/20240627/1014267.html",
+        "https://sichuan.scol.com.cn/ggxw/202311/82419113.html"
+      ],
+      "why": "蔬菜基地海拔不能套用作村址，玫瑰花采访在别村。本篇集中在服饰。"
+    }
+  ],
+  "context": "文章只从小金县城直入。理小路保留原有 13 站，文末接小金和四姑娘山两个方向。结古两条扎曲另由昂曲等文章引入。周城扎染把线拆掉，对照小金绣花把线留在布上。向花村和县城同用 2026 年 5 月 5 日 S2A_48RTV_20260505_0_L2A 的 10 米像元，不在图上标绣样、摊位、居民住址及工作室。"
+}

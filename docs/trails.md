@@ -72,6 +72,8 @@ node scripts/check-route-urls.cjs
 
 在[甲桑卡和俄洛之间](../dist/index.html#topic=rivers&article=angqu-detour&section=2)，沿虚线找吉多乡、类乌齐镇和桑多镇，再看蓝色河道从山的哪一边绕回来。
 
+从[理小路两头的水](../dist/index.html#topic=people&article=lixiao-road)接着读[小金的挑花](../dist/index.html#topic=crafts&article=xiaojin-stitches)。在向花村找顺山脚排列的房屋，再看小金县城沿河弯曲的街道。
+
 ## 从地物反查
 
 - 从[川西大环线](../dist/index.html#trail=large)和[川西小环线](../dist/index.html#trail=small)分别找沿途湖泊。在「探索」中输入“川西小环线 海子”，直接看木格措。
