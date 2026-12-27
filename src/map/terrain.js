@@ -1222,10 +1222,11 @@ function northCompassBearing(view){
 // Otherwise the first touch or Back can silently shrink a saved close-up.
 function terrainZoomLimit({coreId,scenic}){
   if(!coreId) return scenic?175:108;
-  const member=state.groupDetail?selectedGroupMember():null;
+  const member=state.groupDetail||state.groupDirection?selectedGroupMember():null;
   const id=member?.place||member?.id||state.place||coreId.slice('core-'.length);
   const framing=lakeFraming[id];
-  const requested=scenic?currentViewpoint()?.zoom:member?.detailZoom??framing?.zoom??localFraming[id];
+  const requested=scenic?(currentViewpoint()||viewpointRelations[member?.place])?.zoom:
+    member?.detailZoom??framing?.zoom??localFraming[id];
   return Math.max(requested??0,framing?.maxZoom??340);
 }
 
