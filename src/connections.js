@@ -445,6 +445,20 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "ranwu-silt":{
+    1:["laigu","到来古村找冰舌前的湖","先把地图缩小，从村子往西北看。沿着冰面上弯曲的暗带往下游找，冰舌前方横着一片水。"],
+    2:["ranwu-lake","回到下游看然乌湖","沿湖往东南看，先是一段宽水面，到浅色滩地附近收成细细的水道，再往上游又宽了起来。"]
+  },
+  "baishuitai-layers":{
+    1:["baishuitai","在林间找白水台","从山林里那片亮白色的坡地向东南看，谷底渐渐展宽，田块连到了白地村。"]
+  },
+  "bipeng-streams":{
+    1:["longwang-hai","在龙王海找林带","沿湖岸往山坡上看。深绿的林地连成一片，山沟把林子分成一条条伸向高处的窄带。"]
+  },
+  "karuo-jar":{
+    1:["qamdo-town","从昌都城区认准澜沧江","先找两条河交汇的地方。顺着汇合后向南去的河道看，两岸的楼房在哪里开始稀疏？"],
+    2:["karuo","沿江看卡若镇旁的河谷","找到镇旁的河弯，沿江再往东南看。两面山坡向河边靠拢，房屋落在支沟敞开的地方。"]
+  },
   "dege-printing-blocks":{
     1:["dege-press","从印经院看县城的两条河谷","缩小地图，向西找支谷接上色曲河的地方。顺着色曲河往北看，街区一直伸到山脚下。"]
   },
