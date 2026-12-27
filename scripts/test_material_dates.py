@@ -82,6 +82,40 @@ class DateRules(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dates.image_period(record, 'bad', TODAY)
 
+    def test_deadlines_keep_all_mosaic_products_and_tile_locations(self):
+        main = S2.replace('20261025', '20220201')
+        other = main.replace('47RPL', '47RQL')
+        scenes = {'map.js/close-lake': ('2022-02-01', [main, other]),
+                  'rim/close-lake': ('2022-02-01', [main, other])}
+        with patch.object(dates, 'media_uses', return_value=[('article/lake/2/satellite/lake/close-lake',
+                                                              'map.js/close-lake')]):
+            self.assertFalse(dates.expiring_materials(TODAY, 30, {}, {}, scenes, []))
+            rows = dates.expiring_materials(TODAY, 45, {}, {}, scenes, [])
+        self.assertEqual({item['url'] for item in rows}, {main, other})
+        self.assertEqual(len(rows), 2)
+        for item in rows:
+            self.assertEqual(item['firstExpired'], '2027-02-02')
+            self.assertEqual([use['scope'] for use in item['uses']],
+                             ['satellite/map.js/close-lake', 'use/article/lake/2/satellite/lake/close-lake',
+                              'satellite/rim/close-lake'])
+
+    def test_deadlines_use_earliest_date_and_keep_all_locations(self):
+        url = 'https://example.org/road'
+        photos = {'external/pass/1': dict(url=url, role='place', takenOn='2022-01-01/2022-01-10'),
+                  'external/pass/2': dict(url=url, role='observation', takenOn='2022-02-02')}
+        sources = {url: dict(published='2022-01')}
+        positions = [dict(file='docs/audit-west/routes.json', id=key) for key in ('gate', 'pass')]
+        with patch.object(dates, 'media_uses', return_value=[]):
+            def report(days):
+                return dates.expiring_materials(TODAY, days, sources, photos, {}, [(url, p) for p in positions])
+            self.assertFalse(report(9))
+            self.assertEqual(len(report(10)), 2)
+            records = report(90)
+        self.assertEqual([item['firstExpired'] for item in records],
+                         ['2027-01-02', '2027-01-02', '2027-02-03'])
+        self.assertEqual(next(item['uses'] for item in records if item['kind'] == 'text'), positions)
+        self.assertEqual({item['label'] for item in records if item['kind'] == 'photo'}, set(photos))
+
     def test_unregistered_new_sources_cannot_ship(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(dates, 'ROOT', Path(folder)), \
                 patch.object(dates, 'satellite_records', return_value=[]), \

@@ -1,5 +1,8 @@
 """Validate the atlas's rolling five-calendar-year publication and capture window."""
+import argparse
+import ast
 from calendar import monthrange
+from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -114,28 +117,179 @@ def satellite_records():
         yield "rim/" + key, record
 
 
+def photo_scope(label, photo):
+    if label.startswith("external/"):
+        # Gallery order in the atlas can change whenever a second photo is added.
+        return label.rsplit("/", 1)[0] + "/" + photo["role"]
+    return label
+
+
+def photo_locator(photo):
+    """Keep the original post's section as well as its picture number."""
+    title = photo.get("title", "")
+    # Two sections of a travelogue can both contain a "第 2 图".
+    locator = re.search(r"（(.*图.*)）$|((?:第\s*[\d、\s]+|首|末)图)$", title)
+    return "@" + (locator[1] or locator[2]) if locator else ""
+
+
+def static_object(text):
+    """Read only literal JS data, without running the atlas or requiring Node."""
+    # Leave strings (including colons in a caption) intact. Turn bare object
+    # keys and references such as columnSources.roadValleys into string keys.
+    tokens = r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|columnSources\.(\w+)|(\w+)(?=\s*:)|\b(null|true|false)\b"""
+
+    def replace(match):
+        if match[4]:
+            return {"null": "None", "true": "True", "false": "False"}[match[4]]
+        return match[1] or repr(match[2] or match[3])
+
+    try:
+        return ast.literal_eval(re.sub(tokens, replace, text))
+    except (ValueError, SyntaxError) as error:
+        raise ValueError("Expected a static image or chapter declaration") from error
+
+
+def chapter_articles():
+    body = (ROOT / "content/articles.js").read_text(encoding="utf-8")
+    return static_object(body.split("=", 1)[1].split(";\n", 1)[0].removesuffix(";"))
+
+
+def column_articles():
+    body = (ROOT / "content/column-library.js").read_text(encoding="utf-8")
+    match = re.search(r"\bconst\s+columnLibrary\s*=\s*", body)
+    if not match:
+        raise ValueError("Missing column library")
+    library = static_object(body[match.end():].strip().removesuffix(";"))
+    for topic in library.values():
+        yield from topic["articles"]
+
+
+def media_uses(photos, tiles):
+    """Yield each display position and the photo or satellite record it uses."""
+    external = defaultdict(list)
+    galleries = defaultdict(set)
+    illustrations = set()
+    for label, photo in photos.items():
+        if label.startswith(("external/", "illustration/")):
+            scope = photo_scope(label, photo)
+            locator = photo_locator(photo)
+            previous = galleries[scope, photo["url"]]
+            if previous and (not locator or "" in previous or locator in previous):
+                raise ValueError(f"Identify each original picture for {scope}: {photo['url']}")
+            previous.add(locator)
+            if locator:
+                yield scope + locator, label
+            if label.startswith("external/"):
+                external[scope].append(label)
+            else:
+                illustrations.add(scope)
+
+    plates = read_literal(ROOT / "content/satellite-plates.js")
+
+    def picture(slot, key, kinds=("story", "landmark", "satellite")):
+        # Match imageFigure in src/atlas.js. A field plate has an explicit type.
+        for kind in kinds:
+            label = f"{kind}/{key}"
+            if label in photos:
+                return f"{slot}/{label}", label
+            if kind == "satellite" and key in plates:
+                tile = plates[key]["tile"]
+                if tile in tiles:
+                    return f"{slot}/{label}/{tile}", tiles[tile]
+        raise ValueError(f"Missing image for {slot}: {key}")
+
+    for article in column_articles():
+        slug = article["id"]
+        if article.get("image"):
+            yield picture("cover/" + slug, article["image"])
+        sections = {str(index + 1) for index in range(len(article["sections"]))}
+        illustrations.difference_update(f"illustration/{slug}/{number}" for number in sections)
+        for name in ("fieldPhotos", "fieldReferences"):
+            if not article.get(name, {}).keys() <= sections:
+                raise ValueError(f"Missing section for {name} in {slug}")
+        for section, plate in article.get("fieldPhotos", {}).items():
+            slot = f"article/{slug}/{section}"
+            if "satellite" in plate:
+                yield picture(slot, plate["satellite"], ("satellite",))
+            else:
+                yield picture(slot, plate.get("key"), ("landmark",))
+        for section, (place, role) in article.get("fieldReferences", {}).items():
+            slot = f"article/{slug}/{section}"
+            source = f"external/{place}/{role}"
+            if not external[source]:
+                raise ValueError(f"Missing {source} photo for {slot}")
+            for label in external[source]:
+                yield f"{slot}/{source}" + photo_locator(photos[label]), label
+    if illustrations:
+        raise ValueError(f"Missing sections for illustrations: {sorted(illustrations)}")
+
+    atlas = (ROOT / "src/atlas.js").read_text(encoding="utf-8")
+    covers = re.search(r"\bconst\s+chapterCovers\s*=\s*(\{[^{}]*\})", atlas)
+    if not covers:
+        raise ValueError("Missing chapter covers")
+    covers = static_object(covers[1])
+    for chapter, key in covers.items():
+        if key:
+            yield picture(f"chapter/{chapter}/cover", key)
+    # Overview renders its own plate and returns before the regular article loop.
+    overview_body = atlas.partition("function updateOverviewPlate(")[2].partition("\nfunction ")[0]
+    overview = re.search(r"""\bconst id\s*=\s*['"]([a-z0-9-]+)['"]""", overview_body)
+    if not overview:
+        raise ValueError("Missing overview plate")
+    yield picture("chapter/overview/plate", overview[1], ("landmark", "satellite"))
+    for chapter, article in chapter_articles().items():
+        key = article.get("image")
+        if chapter != "overview" and key and key != covers.get(chapter):
+            yield picture(f"chapter/{chapter}/{article['imageAfter'] + 1}", key)
+
+
 # These are links to geometry and attribution, never editorial sources.
 MAP_OBJECT = re.compile(r"https://www\.openstreetmap\.org/(?:(?:node|way|relation)/\d+|copyright|\?mlat=[\d.]+&mlon=[\d.]+#map=[\d./]+)")
 URL = re.compile(r"""https?://[^\s"'<>\x60]+""")
 
 
-def cited_urls():
+def nested_urls(data, key=""):
+    """Keep the object path for each occurrence, including repeated links."""
+    if isinstance(data, (dict, list)):
+        for field, child in (data.items() if isinstance(data, dict) else enumerate(data)):
+            yield from nested_urls(child, f"{key}/{field}")
+    elif isinstance(data, str) and data.startswith(("https://", "http://")):
+        yield data, key.lstrip("/")
+
+
+def citation_locations():
     # The trail labels appear in the atlas. Their selection evidence stays in the audit.
     for name in ("routes", "seasons", "snow"):
         path = ROOT / f"docs/audit-west/{name}.json"
         for item in json.loads(path.read_text(encoding="utf-8")):
             if not item.get("basis", "").strip() or not item.get("source"):
                 raise ValueError(f"{path}: missing evidence for {item['id']}")
-            yield item["source"], str(path.relative_to(ROOT))
+            yield item["source"], dict(file=str(path.relative_to(ROOT)), id=item["id"],
+                                       categories=item.get("categories", []))
     files = [p for directory in ("content", "src", "design/v012")
              for p in (ROOT / directory).rglob("*") if p.suffix in {".js", ".html", ".css"}]
-    for path in files:
+    for path in sorted(files):
         if path.name in {"external-landmark-photos.js", "column-photo-links.js"}:
             continue  # Checked individually, including role-specific references.
         body = path.read_text(encoding="utf-8")
         if path == ROOT / "src/index.html":
             # The attribution dialog lists legal notices and map datasets.
             body = re.sub(r'<dialog [^>]*id="ha-attribution".*?</dialog>', "", body, flags=re.S)
+        paths = defaultdict(list)
+        if path.name in {"extra-landmarks.js", "travel-groups.js", "gongga-group.js",
+                         "other-peak-groups.js", "published-landmark-elevations.js",
+                         "peak-elevations.js", "viewpoint-relations.js", "mountain-ranges.js"}:
+            for url, key in nested_urls(read_literal(path)):
+                paths[url].append(key)
+        aliases = defaultdict(list)
+        if path.name == "column-library.js":
+            for article in column_articles():
+                for key in article.get("sources", []):
+                    aliases[key].append("article/" + article["id"])
+        elif path.name == "sources.js":
+            for chapter, article in chapter_articles().items():
+                for key in article.get("references", []):
+                    aliases[key].append("chapter/" + chapter)
         for match in URL.finditer(body):
             url = match[0]
             if url == "http://www.w3.org/2000/svg":
@@ -150,7 +304,20 @@ def cited_urls():
                 "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
             }:
                 continue
-            yield url, str(path.relative_to(ROOT))
+            use = dict(file=str(path.relative_to(ROOT)), line=body.count("\n", 0, match.start()) + 1)
+            if paths[url]:
+                use["key"] = paths[url].pop(0)
+            if aliases:
+                line = body[body.rfind("\n", 0, match.start()) + 1:match.start()]
+                alias = re.match(r"\s*(\w+)\s*:", line)
+                if alias:
+                    use.update(key=alias[1], references=aliases[alias[1]])
+            yield url, use
+
+
+def cited_urls():
+    for url, use in citation_locations():
+        yield url, use["file"]
 
 
 def first_expired(first):
@@ -162,35 +329,87 @@ def first_expired(first):
     return last + timedelta(days=1)
 
 
-def check_materials(today=None, report=False):
+PHOTO_FILES = {
+    "landmark": "data/imagery/landmark-photos.json",
+    "story": "data/imagery/photographs.js",
+    "external": "content/external-landmark-photos.js",
+    "illustration": "content/column-photo-links.js",
+}
+
+
+def expiring_materials(today, days, sources, photos, scenes, citations):
+    """Report one deadline per publication, original photo or satellite product."""
+    locations = defaultdict(list)
+    for url, use in citations:
+        locations[url].append(use)
+    tiles = {key.split("/")[1]: key for key in scenes if not key.startswith("rim/")}
+    uses = defaultdict(list)
+    for scope, label in media_uses(photos, tiles):
+        if scope.startswith(("external/", "illustration/")):
+            continue  # Recorded with the photo's own file and locator below.
+        path = "content/column-library.js"
+        if scope.startswith("chapter/"):
+            path = "content/articles.js" if scope.split("/")[2].isdigit() else "src/atlas.js"
+        uses[label].append(dict(file=path, scope="use/" + scope))
+
+    deadlines = []
+
+    def add(kind, url, value, positions, **metadata):
+        first = period(value.split("/")[0])[0]
+        day = first_expired(first)
+        if (day - today).days <= days:
+            deadlines.append(dict(kind=kind, url=url, date=value, firstExpired=day.isoformat(),
+                                  uses=positions, **metadata))
+
+    for url, item in sources.items():
+        add("text", url, item["published"], locations[url])
+    for label, photo in photos.items():
+        scope = photo_scope(label, photo)
+        if label.startswith(("external/", "illustration/")) and photo_locator(photo):
+            scope = "use/" + scope + photo_locator(photo)
+        position = dict(file=PHOTO_FILES[label.split("/")[0]], key=label, scope=scope)
+        positions = [position] + uses[label]
+        positions.extend(use for use in locations[photo["url"]] if use["file"] == "content/viewpoint-relations.js")
+        add("photo", photo["url"], photo["takenOn"], positions, label=label, title=photo.get("title", ""))
+    # An adjacent input may never be the first product on any tile.
+    products = defaultdict(list)
+    for label, (acquired, urls) in scenes.items():
+        name, tile = label.split("/")
+        path = "data/imagery/" + ("satellite-rims.json" if name == "rim" else name)
+        for url in urls:
+            products[(url, acquired)].append(dict(file=path, key=tile, scope="satellite/" + label))
+            products[(url, acquired)].extend(uses[label])
+    for (url, acquired), positions in products.items():
+        add("satellite", url, acquired, positions + locations[url])
+    return sorted(deadlines, key=lambda item: (item["firstExpired"], item.get("label", item["url"])))
+
+
+def check_materials(today=None, report=False, days=30, as_json=False):
     today = today or today_in_china()
-    issues, deadlines = [], set()
+    issues = []
 
     def verify(fn, *args):
         try:
-            result = fn(*args, today)
-            if report:
-                if fn == image_period:
-                    first, label = date.fromisoformat(result), args[0]["source"]
-                else:
-                    first, label = result[0], args[1]
-                deadlines.add((first_expired(first), label))
+            fn(*args, today)
         except ValueError as error:
             issues.append(str(error))
 
-    imagery = {}
+    imagery, scenes = set(), {}
     for label, record in satellite_records():
         verify(image_period, record, label)
-        for link in record.get("sources") or [record.get("source")]:
-            if isinstance(link, str):
-                imagery[link] = record.get("acquired")
-    photos = {}
-    for label, photo in photo_records():
+        links = record.get("sources") or [record.get("source")]
+        imagery.update(link for link in links if isinstance(link, str))
+        scenes[label] = (record.get("acquired"), links)
+    photos = dict(photo_records())
+    photo_urls = set()
+    for label, photo in photos.items():
         verify(photo_date, photo, label)
         if not isinstance(photo.get("url"), str) or not photo["url"].startswith("https://"):
             issues.append(f"{label}: missing source URL")
-        photos[label] = photo.get("url")
-    citations = set(cited_urls())
+        else:
+            photo_urls.add(photo["url"])
+    locations = list(citation_locations())
+    citations = {(url, use["file"]) for url, use in locations}
     sources = json.loads((ROOT / "data/text-sources.json").read_text())
     referenced = {url for url, _ in citations}
     for link, item in sources.items():
@@ -200,19 +419,32 @@ def check_materials(today=None, report=False):
             issues.append(f"Missing publication evidence {link}")
         verify(require_recent, item.get("published"), link)
     for url, path in sorted(citations):
-        if path == "content/viewpoint-relations.js" and url in photos.values():
+        if path == "content/viewpoint-relations.js" and url in photo_urls:
             continue  # A verified photo may also document the view direction.
         if url not in sources and url not in imagery:
             issues.append(f"{path}: missing source record for {url}")
     if issues:
         raise ValueError("Material review failed:\n" + "\n".join(issues))
+    deadlines = expiring_materials(today, days, sources, photos, scenes, locations) if report or as_json else []
+    if as_json:
+        counts = dict(text=len(sources), photo=len(photos), satellite=len(imagery))
+        print(json.dumps(dict(today=today.isoformat(), cutoff=cutoff(today).isoformat(), days=days,
+                              counts=counts, deadlines=deadlines), ensure_ascii=False, indent=2))
+        return
     print(f"Verified {cutoff(today)} … {today}: {len(sources)} dated references, "
           f"{len(photos)} photo entries and {len(imagery)} satellite product URLs.")
-
-    for day, label in sorted(deadlines):
-        if day <= today + timedelta(days=30):
-            print(f"Replace before {day}: {label}")
+    for item in deadlines:
+        label = item.get("label", item["url"])
+        if item["kind"] == "satellite":
+            label += " · " + ", ".join(use["scope"] for use in item["uses"] if "scope" in use)
+        print(f"Replace before {item['firstExpired']}: {label}")
 
 
 if __name__ == "__main__":
-    check_materials(report=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--days", type=int, default=30, help="days of advance warning (default: 30)")
+    parser.add_argument("--json", action="store_true", help="list dates and affected records in JSON")
+    args = parser.parse_args()
+    if args.days < 0:
+        parser.error("--days must be non-negative")
+    check_materials(report=True, days=args.days, as_json=args.json)

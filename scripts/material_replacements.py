@@ -2,7 +2,6 @@
 import argparse
 from datetime import date
 import json
-import re
 from pathlib import Path
 
 if __package__:
@@ -14,48 +13,54 @@ DIRECTORY = dates.ROOT / 'docs/material-review'
 REGISTER = DIRECTORY / 'current.json'
 
 
+def summary_scope(scope):
+    """Map a detailed image use back to its original source-list entry."""
+    if not scope.startswith('use/'):
+        return scope
+    name = scope[4:].partition('@')[0]
+    if name.startswith(('external/', 'illustration/')):
+        return name
+    if name.startswith('cover/') or (name.startswith('article/') and '/satellite/' not in name):
+        return '/'.join(name.split('/')[:2])
+    return None
+
+
 def inventory():
-    # Numbers within an external gallery are not stable when a second picture is added.
     entries = {('text', url) for url in json.loads((dates.ROOT / 'data/text-sources.json').read_text())}
-    embedded = {}
-    for key, photo in dates.photo_records():
-        if key.startswith('external/'):
-            key = key.rsplit('/', 1)[0] + '/' + photo['role']
-        elif key.startswith('landmark/'):
-            embedded[key.split('/')[1]] = photo['url']
-            if photo.get('alsoObservation'):
-                entries.add((key + '-view', photo['url']))
-        entries.add((key, photo['url']))
-    for key, scene in dates.satellite_records():
-        entries.update(('satellite/' + key, url) for url in scene.get('sources', [scene['source']]))
-    # An article can reuse a photograph from a landmark. Track the article's
-    # source too, so removing a section link cannot be hidden by its map entry.
-    library = (dates.ROOT / 'content/column-library.js').read_text(encoding='utf-8')
-    references = dates.read_literal(dates.ROOT / 'content/external-landmark-photos.js')
-    for article in re.split(r"\bid\s*:\s*", library)[1:]:
-        slug = re.match(r"""['"]([a-z0-9-]+)['"]""", article)[1]
-        for key in re.findall(r"""\bimage\s*:\s*['"]([a-z0-9-]+)['"]""", article):
-            entries.add(('cover/' + slug, embedded[key]))
-        for fields in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
-            for key in re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", fields):
-                if key not in embedded:
-                    raise ValueError(f'Missing embedded photo {key} for {slug}')
-                entries.add(('article/' + slug, embedded[key]))
-        for group in re.findall(r"\bfieldReferences\s*:\s*\{([^{}]+)\}", article):
-            pattern = r"""\[\s*['"]([a-z0-9-]+)['"]\s*,\s*['"](place|observation|both)['"]\s*\]"""
-            pairs = re.findall(pattern, group)
-            if len(pairs) != group.count('[') or not pairs:
-                raise ValueError(f'Invalid article photo references in {slug}')
-            for place, role in pairs:
-                matches = [x for x in references.get(place, []) if x['role'] == role]
-                if not matches:
-                    raise ValueError(f'Missing {place} {role} photo for {slug}')
-                entries.update(('article/' + slug, x['url']) for x in matches)
+    photos = dict(dates.photo_records())
+    urls, tiles = {}, {}
+    for label, photo in photos.items():
+        scope = dates.photo_scope(label, photo)
+        if scope.startswith('landmark/') and photo.get('alsoObservation'):
+            entries.add((scope + '-view', photo['url']))
+        entries.add((scope, photo['url']))
+        urls[label] = [photo['url']]
+    for label, scene in dates.satellite_records():
+        urls[label] = scene.get('sources', [scene['source']])
+        entries.update(('satellite/' + label, url) for url in urls[label])
+        # A rim and the corresponding central tile share an ID. Only the latter
+        # supplies satellitePlate in the reader.
+        if not label.startswith('rim/'):
+            tiles[label.split('/')[1]] = label
+    for scope, label in dates.media_uses(photos, tiles):
+        detail = 'use/' + scope
+        summary = summary_scope(detail)
+        for url in urls[label]:
+            if (detail, url) in entries:
+                raise ValueError(f'Duplicate picture for {scope}: identify each original photo')
+            entries.add((detail, url))
+            if summary:
+                entries.add((summary, url))
     return entries
 
 
 def roles(scope):
     """Compare the subject and view, independently of where a picture is hosted."""
+    scope = scope.removeprefix('use/').partition('@')[0]
+    if scope.startswith('article/') and scope.count('/') >= 4:
+        _, slug, number, source = scope.split('/', 3)
+        if source.startswith(('landmark/', 'external/')):
+            return {(f'article/{slug}/{number}/{place}', role) for place, role in roles(source)}
     if scope.startswith('external/'):
         _, place, role = scope.split('/')
         kinds = {'place', 'observation'} if role == 'both' else {role}
@@ -68,7 +73,11 @@ def roles(scope):
 
 def reviewed_changes(removed, active, rows):
     """Validate the new review at the time of the switch. Old decisions stay historical."""
-    pending = set(removed)
+    # A single retirement of the last picture on a page also removes its
+    # coarse URL summary. Require one review per actual use, not another for
+    # the summary. Existing reviews and unnumbered single images stay valid.
+    covered_summaries = {(summary_scope(key), url) for key, url in removed if key.startswith('use/')}
+    pending = removed - covered_summaries
     active_roles = {}
     for key, url in active:
         active_roles.setdefault(url, set()).update(roles(key))
@@ -104,7 +113,7 @@ def reviewed_changes(removed, active, rows):
 
 def check_replacements(update=False, review=None):
     saved = json.loads(REGISTER.read_text(encoding='utf-8'))
-    previous = {tuple(item) for item in saved['sources']}
+    previous = {tuple(item) for item in saved['sources'] + saved.get('uses', [])}
     current = inventory()
     for path in saved['reviews']:
         if not (DIRECTORY / path).is_file():
@@ -126,12 +135,20 @@ def check_replacements(update=False, review=None):
         rows = report['items']
         saved['reviews'].append(name)
     reviewed_changes(removed, current, rows)
-    saved['sources'] = sorted(current)
-    # One identity per line makes individual substitutions easy to review in a diff.
-    entries = ',\n'.join('    '+json.dumps(pair, ensure_ascii=False) for pair in saved['sources'])
-    history = json.dumps(saved['reviews'], ensure_ascii=False)
-    REGISTER.write_text('{\n  "reviews": '+history+',\n  "sources": [\n'+entries+'\n  ]\n}\n',
-                        encoding='utf-8')
+    saved['sources'] = sorted(pair for pair in current if not pair[0].startswith('use/'))
+    uses = sorted(pair for pair in current if pair[0].startswith('use/'))
+    if uses or 'uses' in saved:
+        saved['uses'] = uses
+    # Preserve other register metadata. Keep one source per line for review.
+    fields = []
+    for key, value in saved.items():
+        if key in ('sources', 'uses'):
+            rows = ',\n'.join('    ' + json.dumps(pair, ensure_ascii=False) for pair in value)
+            content = '[\n' + rows + '\n  ]'
+        else:
+            content = json.dumps(value, ensure_ascii=False)
+        fields.append('  ' + json.dumps(key, ensure_ascii=False) + ': ' + content)
+    REGISTER.write_text('{\n' + ',\n'.join(fields) + '\n}\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

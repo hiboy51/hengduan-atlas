@@ -1,4 +1,5 @@
 """A removal requires a fresh search, even if the remaining dates are valid."""
+from contextlib import contextmanager
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -67,26 +68,127 @@ class ReplacementTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Missing material review'):
                     review.check_replacements()
 
-    def test_article_and_landmark_are_separate_uses(self):
+    @contextmanager
+    def atlas(self, photos, scenes=()):
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / 'content').mkdir()
-            (root / 'data').mkdir()
+            for folder in ('content', 'data', 'src'):
+                (root / folder).mkdir()
             (root / 'data/text-sources.json').write_text('{}')
-            (root / 'content/column-library.js').write_text(
-                "const x = [{id:'ice',image:'peak-view',fieldPhotos:{2:{key:'peak-view',caption:'雪线'}},"
-                "fieldReferences:{1:['peak','observation']}}]")
-            (root / 'content/external-landmark-photos.js').write_text(
-                'const refs = '+json.dumps(dict(peak=[dict(role='observation', url=self.old[1])])))
-            photos = [(self.new[0], dict(url=self.new[1])),
-                      ('external/peak/1', dict(url=self.old[1], role='observation')),
-                      ('illustration/ice/3', dict(url=self.old[1], role='illustration'))]
+            (root / 'content/satellite-plates.js').write_text(
+                'const plates={"peak":{"tile":"core-peak"}};')
+            (root / 'src/atlas.js').write_text(
+                "const chapterCovers={ice:'peak-view'}; function updateOverviewPlate(){const id='peak-view';}")
+            (root / 'content/articles.js').write_text(
+                "const articles={overview:{image:'unused'},ice:{image:'peak-view',imageAfter:0}};")
+
+            def write_library(article):
+                body = "const columnLibrary={topic:{articles:[{sections:[1,2,3]," + article + "}]}};"
+                (root / 'content/column-library.js').write_text(body)
+
             with patch.object(review.dates, 'ROOT', root), \
                     patch.object(review.dates, 'photo_records', return_value=photos), \
-                    patch.object(review.dates, 'satellite_records', return_value=[]):
-                self.assertEqual(review.inventory(), {self.old, self.new, ('article/ice', self.old[1]),
-                                                      ('article/ice', self.new[1]), ('cover/ice', self.new[1]),
-                                                      ('illustration/ice/3', self.old[1])})
+                    patch.object(review.dates, 'satellite_records', return_value=scenes):
+                yield write_library
+
+    def test_article_and_landmark_are_separate_uses(self):
+        photos = [(self.new[0], dict(url=self.new[1])),
+                  ('external/peak/1', dict(url=self.old[1], role='observation')),
+                  ('illustration/ice/3', dict(url=self.old[1], role='illustration', title='陶罐（第 7 图）'))]
+        with self.atlas(photos) as write_library:
+            write_library(
+                "id:'ice',image:'peak-view',fieldPhotos:{2:{key:'peak-view',caption:'雪线'}},"
+                "fieldReferences:{1:['peak','observation']}")
+            self.assertEqual(review.inventory(), {
+                self.old, self.new, ('article/ice', self.old[1]), ('article/ice', self.new[1]),
+                ('cover/ice', self.new[1]), ('illustration/ice/3', self.old[1]),
+                ('use/illustration/ice/3@第 7 图', self.old[1]),
+                ('use/article/ice/1/external/peak/observation', self.old[1]),
+                ('use/article/ice/2/landmark/peak-view', self.new[1]),
+                ('use/cover/ice/landmark/peak-view', self.new[1]),
+                ('use/chapter/ice/cover/landmark/peak-view', self.new[1]),
+                ('use/chapter/overview/plate/landmark/peak-view', self.new[1]),
+            })
+
+    def test_same_post_tracks_each_section_target_and_original_picture(self):
+        url = self.old[1]
+        first = dict(url=url, role='place', title='入口（「上山」一段第 2 图）')
+        second = first | dict(title='洞门（「下山」一段第 2 图）')
+        photos = [(self.new[0], dict(url=self.new[1])), ('external/gate/1', first), ('external/tunnel/1', second)]
+        with self.atlas(photos) as write_library:
+            original = "id:'road',fieldReferences:{1:['gate','place'],2:['tunnel','place']}"
+            write_library(original)
+            before = review.inventory()
+            detail = ('use/article/road/2/external/tunnel/place@「下山」一段第 2 图', url)
+            row = self.item | dict(scope=detail[0], checked=[url], selected=[url])
+            for changed in (original.replace(",2:['tunnel','place']", ''), original.replace('tunnel', 'gate')):
+                write_library(changed)
+                after = review.inventory()
+                self.assertEqual(before - after, {detail})
+                with self.assertRaisesRegex(ValueError, 'does not match'):
+                    review.reviewed_changes({detail}, after, [row])
+            write_library(original)
+            second['title'] = '洞口（「下山」一段第 2 图）'
+            self.assertEqual(before, review.inventory())
+            second['title'] = '洞口（「下山」一段第 3 图）'
+            after = review.inventory()
+            lost = before - after
+            other = 'use/external/tunnel/place@「下山」一段第 2 图'
+            self.assertEqual(lost, {detail, (other, url)})
+            with self.assertRaisesRegex(ValueError, 'Search for replacements'):
+                review.reviewed_changes(lost, after, [row])
+            review.reviewed_changes(lost, after, [row, row | dict(scope=other)])
+
+    def test_pair_on_one_page_cannot_silently_lose_one_picture(self):
+        pair = dict(url=self.old[1], role='place', title='车站和街道（「下山」一段第 11、12 图）')
+        photos = [(self.new[0], dict(url=self.new[1])), ('external/town/1', pair)]
+        with self.atlas(photos) as write_library:
+            write_library("id:'road',fieldReferences:{3:['town','place']}")
+            before = review.inventory()
+            pair['title'] = '车站（「下山」一段第 11 图）'
+            after = review.inventory()
+            lost = before - after
+            self.assertEqual(len(lost), 2)  # Both the map and section 3 used this pair.
+            self.assertTrue(all(scope.endswith('第 11、12 图') for scope, _ in lost))
+            with self.assertRaisesRegex(ValueError, 'Search for replacements'):
+                review.reviewed_changes(lost, after, [])
+            photos.append(('external/town/2', pair | dict(title='街道')))
+            with self.assertRaisesRegex(ValueError, 'Identify each original picture'):
+                review.inventory()
+
+    def test_satellite_plate_tracks_all_inputs_and_excludes_surround(self):
+        inputs = [self.old[1], self.new[1]]
+        scenes = [('map.js/core-peak', dict(source=inputs[0], sources=inputs)),
+                  ('rim/core-peak', dict(source='https://example.org/surround'))]
+        with self.atlas([(self.new[0], dict(url=self.new[1]))], scenes) as write_library:
+            write_library("id:'ice',fieldPhotos:{2:{satellite:'peak'}}")
+            before = review.inventory()
+            write_library("id:'ice'")
+            after = review.inventory()
+            scope = 'use/article/ice/2/satellite/peak/core-peak'
+            self.assertEqual(before - after, {(scope, link) for link in inputs})
+            with self.assertRaisesRegex(ValueError, 'Search for replacements'):
+                review.reviewed_changes(before - after, after, [])
+            write_library("id:'ice',fieldPhotos:{2:{satellite:'missing'}}")
+            with self.assertRaisesRegex(ValueError, 'Missing image for article/ice/2'):
+                review.inventory()
+
+    def test_add_detail_preserves_metadata_and_does_not_invent_review(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            register = root / 'current.json'
+            review_path = root / 'previous.json'
+            review_path.write_text('{}')
+            original = dict(sources=[list(self.old)], reviews=[review_path.name], metadata={'edition': 5})
+            register.write_text(json.dumps(original))
+            detail = ('use/external/peak/observation@第 7 图', self.old[1])
+            with patch.object(review, 'DIRECTORY', root), patch.object(review, 'REGISTER', register), \
+                    patch.object(review, 'inventory', return_value={self.old, detail}):
+                review.check_replacements(update=True)
+                review.check_replacements()
+                self.assertEqual(json.loads(register.read_text()), original | dict(uses=[list(detail)]))
+            # The disappearing summary and its only use require one decision.
+            review.reviewed_changes({self.old, detail}, {self.new}, [self.item | dict(scope=detail[0])])
 
     def test_cover_and_plate_do_not_replace_each_other(self):
         cover = ('cover/ice', self.old[1])
