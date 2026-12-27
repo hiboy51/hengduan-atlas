@@ -397,6 +397,9 @@
   filter:drop-shadow(0 1px 0 var(--error-shadow))
 }
 #hengduan-atlas.folio .field-track>i{position:absolute;inset-block:-2px;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+#hengduan-atlas.folio .sight-comparison .saddle-profile{margin:1.1em 0 .2em}
+#hengduan-atlas.folio .sight-comparison svg{width:100%;flex-basis:100%;height:auto}
+#hengduan-atlas.folio .sight-comparison a{margin-top:.8em}
 #hengduan-atlas.folio .field-chart .field-scale{position:relative;display:block;margin:5px 0 14px;height:1.5em;color:var(--muted);font-size:.75rem}
 #hengduan-atlas.folio .field-scale>span{position:absolute;transform:translateX(-50%)}
 #hengduan-atlas.folio .field-scale>span:first-child{transform:none}

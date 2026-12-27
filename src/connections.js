@@ -236,11 +236,11 @@ const placeConnections = {
   longshan:[['gongga','往西北看龙山和贡嘎主峰之间的山脊']],
   'zimei-pass': [
     ['yaha-pass', '换到雅哈垭口，从西北看贡嘎'],
-    ['hailuo', '转到东坡看海螺沟冰川']
+    ['longshan', '到贡嘎东南侧找龙山，看看两峰之间的山脊']
   ],
   'yaha-pass': [
     ['zimei-pass', '换到子梅垭口，从西南看贡嘎'],
-    ['zesangla', '换到西北面的泽桑拉，看贡嘎离这里有多远']
+    ['longshan', '到主峰后面找龙山，看看两峰隔多远']
   ],
   zesangla:[['yaha-pass','换到更近的雅哈垭口，找贡嘎前方的山脊']],
   'juli-platform':[['yaha-pass','移到雅哈垭口，同样向东南看贡嘎主峰']],
@@ -522,7 +522,7 @@ const placeConnections = {
 // A section can offer a concrete observation on the same map.
 const articleObservations={
   "mountain-stations":{
-    1:["zimei-pass","从子梅朝东北看贡嘎","顺着虚线找到贡嘎主峰，再换到雅哈垭口。两次都看一眼指北针，分清峰顶在垭口的哪一边。"],
+    1:["zimei-pass","从子梅朝东北看贡嘎","地图上的虚线指向贡嘎主峰。到龙山看两峰之间的山脊，再回子梅，换到雅哈垭口比较看主峰的方向。"],
     2:["wunongding","从雾浓顶向西看卡瓦格博","沿梅里雪山东坡找到澜沧江谷。再到飞来寺看同一座山，比较两处观景台到峰顶的距离。"],
     3:["balang-shengdu","从八郎生都望向雅拉","找一找观景台与雪山之间隔着的山梁。换到云绕雅拉，看哪一道山梁还横在眼前。"]
   },

@@ -36,6 +36,30 @@ const series={
     source:'https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full'
   }
 };
+async function checkProfiles(view){
+  const chart=view.locator('#ha-column-section-1 .sight-comparison');
+  assert.deepEqual(await chart.locator('strong').allTextContents(),['子梅垭口 → 龙山','雅哈垭口 → 龙山']);
+  const notes=await chart.locator('small').allTextContents();
+  assert.match(notes[0],/1\.6 米.*2\.5 倍/);
+  assert.match(notes[1],/10\.2 公里.*低于.*140 米/);
+  assert.match(notes[2],/22\.1 公里.*高出.*200 米/);
+  assert.match(await chart.locator('a').textContent(),/90 米网格/);
+  const rows=await chart.locator('svg').evaluateAll(plots=>plots.map(svg=>{
+    const trace=svg.querySelector('polyline').points;
+    const line=svg.querySelector('.saddle-profile-cross');
+    const x=svg.querySelector('circle:not(.saddle-profile-pass)').cx.baseVal.value;
+    const {x1,x2,y1,y2}=line;
+    const length=x2.baseVal.value-x1.baseVal.value;
+    const gap=Array.from(trace,p=>p.y-y1.baseVal.value-(y2.baseVal.value-y1.baseVal.value)*(p.x-x1.baseVal.value)/length);
+    const index=Array.from(trace,p=>p.x).indexOf(x);
+    return {n:trace.length,width:svg.getBoundingClientRect().width,length,delta:gap[index],
+      visible:line.getBoundingClientRect().width>0&&getComputedStyle(line).stroke!=='none'};
+  }));
+  assert.deepEqual(rows.map(t=>t.n),[195,283]);
+  assert.ok(rows.every(t=>t.visible&&t.width>140&&Math.abs(t.width-rows[0].width)<1));
+  assert.ok(Math.abs(rows[0].length/rows[1].length-17.4/25.3)<.005);
+  assert.ok(rows[0].delta>3&&rows[1].delta<-4,'Ridge should cross the line only from Yaha');
+}
 async function checkSeries(view,id){
   const {labels,values,title,scale,source,reference,version='4.0'}=series[id];
   const chart=view.locator('#ha-column-section-2 .field-chart');
@@ -102,7 +126,7 @@ async function check(browser,width){
   const press=node=>mobile?node.tap():node.click();
   let count=0,links=0,figures=0;
   for(const {articles} of Object.values(library))for(const article of articles){
-    const {id,title,summary,sections,image,fieldChart,fieldPhotos,fieldReferences,sources,related=[]}=article;
+    const {id,title,summary,sections,image,fieldChart,fieldProfile,fieldPhotos,fieldReferences,sources,related=[]}=article;
     await page.evaluate(hash=>location.hash=hash,routes.get(id));
     await page.waitForFunction(title=>document.querySelector('#ha-column-title').textContent===title,title);
     if(mobile&&!await page.locator('[data-long-read]').count())await press(page.locator('.journal-tools button:last-child'));
@@ -155,11 +179,12 @@ async function check(browser,width){
         assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
       }
     }
-    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'||series[id]?1:0);
+    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'||series[id]||id==='mountain-stations'?1:0);
+    if(id==='mountain-stations')await checkProfiles(view);
     if(series[id])await checkSeries(view,id);
     else if(fieldChart)await checkChart(view);
-    if(fieldChart||fieldPhotos||illustrations[id]){
-      const figure=view.locator(fieldChart?'.field-chart':illustrations[id]?'[data-reference-role=illustration]':'.field-photo').first();
+    if(fieldChart||fieldProfile||fieldPhotos||illustrations[id]){
+      const figure=view.locator(fieldChart||fieldProfile?'.field-chart':illustrations[id]?'[data-reference-role=illustration]':'.field-photo').first();
       await figure.evaluate(el=>el.scrollIntoView({block:'center'}));
       await page.screenshot({path:'dist/'+id+width+'.jpg',quality:88});
     }

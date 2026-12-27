@@ -87,6 +87,47 @@ function addConnections(id){
   placeFacts.append(next);
 }
 
+function sightProfileFigure({key,caption,legend}){
+  const {eye,stations}=sightProfiles[key];
+  const rows=Object.values(stations);
+  // Shared axes and an identical 2.5x vertical exaggeration for both views.
+  const scale=300/Math.max(...rows.map(row=>row.distance));
+  const samples=rows.flatMap(row=>row.heights);
+  const top=Math.max(...samples);
+  const y=z=>Math.round((12+(top-z)*scale*2.5)*10)/10;
+  const height=Math.ceil(y(Math.min(...samples)))+10;
+  const chart=saddleElement('figure','field-chart sight-comparison');
+  chart.append(saddleElement('figcaption','',caption),saddleElement('small','',legend));
+  for(const [id,{distance,heights,ridge,clearance}] of Object.entries(stations)){
+    const row=saddleElement('div','saddle-profile');
+    const n=heights.length-1;
+    const x=i=>Math.round((10+i*distance*scale/n)*10)/10;
+    const svg=saddleSvgElement('svg',{viewBox:'0 0 320 '+height,'aria-hidden':'true'});
+    const points=heights.map((z,i)=>x(i)+','+y(z)).join(' ');
+    const station=heights[0]+eye, peak=heights[n];
+    const line=station+(peak-station)*ridge/n;
+    const km=d=>'约 '+(d/1000).toFixed(1)+' 公里';
+    svg.append(
+      saddleSvgElement('polygon',{points:x(0)+','+height+' '+points+' '+x(n)+','+height,fill:'currentColor',opacity:.065}),
+      saddleSvgElement('polyline',{points,class:'saddle-profile-trace'}),
+      saddleSvgElement('line',{x1:x(0),x2:x(n),y1:y(station),y2:y(peak),class:'saddle-profile-cross'}),
+      saddleSvgElement('line',{x1:x(ridge),x2:x(ridge),y1:y(heights[ridge]),y2:y(line),stroke:'currentColor','stroke-width':1.4}),
+      saddleSvgElement('circle',{cx:x(ridge),cy:y(heights[ridge]),r:3}),
+      saddleSvgElement('circle',{cx:x(0),cy:y(station),r:3.5,class:'saddle-profile-pass'}),
+      saddleSvgElement('circle',{cx:x(n),cy:y(peak),r:3.5,class:'saddle-profile-pass'})
+    );
+    row.append(saddleElement('strong','',places[id][0]+' → 龙山'),saddleElement('span','',km(distance)),svg);
+    const delta=Math.round(Math.abs(clearance)/10)*10;
+    const summary='距垭口'+km(distance*ridge/n)+'，山脊'+(clearance>0?'低于':'高出')+'连线约 '+delta+' 米。';
+    chart.append(row,saddleElement('small','',summary));
+  }
+  const credit=saddleElement('a','','Copernicus GLO-30 · 剖面取自 90 米网格');
+  credit.href=saddleDEM.href;
+  credit.target='_blank';
+  credit.rel='noopener noreferrer';
+  chart.append(credit);
+  return chart;
+}
 // Only studies that report a spread for each sample get an error bar.
 function fieldChartFigure({observations,source,caption,limit,step,decimals,note,sourceLabel,referenceValue,licenseUrl}){
   const figure=document.createElement('figure');

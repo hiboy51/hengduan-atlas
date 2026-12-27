@@ -1,4 +1,5 @@
 const columnSources = {
+  gonggaLongshan: ["四川在线 · 海螺沟一带的贡嘎主峰、龙山与中山峰","https://sichuan.scol.com.cn/ggxw/202409/82618049.html"],
   gonggaSides: ["在成都遥望雪山 · 子梅和雅哈两处垭口的贡嘎群峰","https://cbgc.scol.com.cn/news/5431645"],
   yalaSides: ["四川在线 · 八郎生都和云绕雅拉的远近两望","https://sichuan.scol.com.cn/ggxw/202507/83086779.html"],
   jikayiVisit: ["四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉","https://sichuan.scol.com.cn/ggxw/202612/83372455.html"],
@@ -432,14 +433,14 @@ const columnLibrary = {
   }, {
     id: "mountain-stations",
     title: "看过子梅的贡嘎，还要去雅哈吗？",
-    summary: "子梅和雅哈隔了约 25 公里。把两处垭口在地图上连起来，线几乎正南正北。贡嘎在这条线的东边，从一个垭口换到另一个，能绕到主峰的另一面吗？",
+    summary: "只想离贡嘎主峰近一些，子梅垭口更合适。想看一座山怎样藏到另一座山背后，可以再去看看雅哈。先在地图上找一找贡嘎东南侧的龙山。",
     place: "zimei-pass",
-    entry: ["zimei-pass","yaha-pass","balang-shengdu","yunrao-yala","yala"],
+    entry: ["zimei-pass","yaha-pass","longshan","balang-shengdu","yunrao-yala","yala"],
     sections: [
       ["贡嘎，人到了北边，镜头转向东南", [
-        "站在子梅垭口，朝东北看贡嘎。换到北边的雅哈垭口，得把镜头转向东南。两个垭口都在贡嘎以西，一个正对山的西南面，另一个已经能看西北面了。",
-        "以主峰为顶点，把两处垭口和峰顶各连一条线，张开的角约有 77°。用手指挡住远处的山尖，头往旁边一挪，山尖就露了出来。换垭口也有这样的效果。记住前一道山脊上最深的缺口，到另一处再找，缺口背后对着哪座峰？",
-        "如果只想离主峰近些，子梅占了先。按地图上两端的标记算，子梅到主峰直线约 17.6 公里，雅哈约 22.2 公里。想看山脊怎样一层层错开，第二个垭口才值得留时间。"
+        "在子梅垭口朝东北看，贡嘎主峰在约 17.6 公里外。雅哈垭口几乎在子梅正北方，两地直线相隔约 25 公里。到雅哈得转向东南，主峰也远了，离垭口约 22.2 公里。把两处垭口分别连到主峰，两条线在峰顶张开约 77°。",
+        "再看龙山。地图上，从子梅瞄准贡嘎主峰，往右偏约 11° 才对准龙山。换到雅哈，两座山的方向只差约 3°。从雅哈到龙山的那条线，恰好撞上了贡嘎主峰西南侧的山脊。",
+        "把地形沿这两条线切开。从子梅出发，山脊还在虚线下方。换到雅哈，山脊已经从虚线上冒了出来。站在垭口能不能看见峰尖，还要看脚边的坡和峰顶附近的起伏。"
       ]],
       ["梅里，白塔入了画，还是这面山", [
         "从飞来寺观景台向西，卡瓦格博隔着澜沧江谷，直线约 19 公里。移到东偏北的雾浓顶，距离增加到约 22 公里。两条线在主峰处张开的角却不到 3°。两地望见的都是东坡。",
@@ -455,7 +456,9 @@ const columnLibrary = {
       2: ["wunongding","place"],
       3: ["yunrao-yala","observation"]
     },
-    sources: [columnSources.gonggaSides, columnSources.mlPlatform, columnSources.mlWeatherAlt, columnSources.yalaSides],
+    fieldProfile: {section:1,key:'longshan',caption:'两处垭口与龙山之间的山脊',
+      legend:'从左边的垭口看向右边的龙山。实线是地面，虚线从地面上方 1.6 米连到龙山图钉处的地面。实线中间的圆点标出仰角最大的山脊，选点时略去两端各 1 公里。两图同一比例，高度放大 2.5 倍。'},
+    sources: [columnSources.gonggaSides, columnSources.gonggaLongshan, columnSources.mlPlatform, columnSources.mlWeatherAlt, columnSources.yalaSides],
     related: ["feilai-morning","siguniang-ridge"]
   }]},
   rivers: {title: "江河去向", articles: [{
