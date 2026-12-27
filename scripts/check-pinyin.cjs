@@ -199,7 +199,7 @@ function checkFieldChart({section,source,caption,sourceLabel,limit,step,decimals
   const ticks=limit/step;
   assert.ok(Number.isFinite(limit)&&limit>0&&ticks>=1&&ticks<=10&&Math.abs(ticks-Math.round(ticks))<1e-9,'Invalid scale '+id);
   assert.ok(Number.isInteger(decimals)&&decimals>=0&&decimals<=4,'Invalid precision '+id);
-  if(licenseUrl!==undefined)assert.equal(licenseUrl,'https://creativecommons.org/licenses/by/4.0/',id);
+  if(licenseUrl!==undefined)assert.match(licenseUrl,/^https:\/\/creativecommons\.org\/licenses\/by\/[34]\.0\/$/,id);
   if(referenceValue!==undefined)assert.ok(Number.isFinite(referenceValue)&&referenceValue>0&&referenceValue<limit,'Invalid comparison '+id);
   const labels=new Set();
   for(const row of observations){

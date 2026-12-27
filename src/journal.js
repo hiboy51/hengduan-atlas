@@ -136,7 +136,8 @@ function fieldChartFigure({observations,source,caption,limit,step,decimals,note,
   if(licenseUrl){
     const license=link.cloneNode(false);
     license.href=licenseUrl;
-    license.textContent='CC BY 4.0';
+    const version=new URL(licenseUrl).pathname.split('/').filter(Boolean).at(-1);
+    license.textContent='CC BY '+version;
     figure.append(license);
   }
   return figure;

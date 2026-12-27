@@ -299,7 +299,8 @@ def citation_locations():
                 continue
             if path.name == "atlas.js" and url == "https://dataspace.copernicus.eu/terms-and-conditions":
                 continue
-            if (path.name == "column-library.js" and url == "https://creativecommons.org/licenses/by/4.0/"
+            if (path.name == "column-library.js" and url in {
+                    "https://creativecommons.org/licenses/by/3.0/", "https://creativecommons.org/licenses/by/4.0/"}
                     and re.search(r'\blicenseUrl:\s*["\x27]$', body[max(0, match.start()-40):match.start()])):
                 continue  # Chart licence only. The data source is still checked.
             if path.name in {"elevations.js", "saddle.js"} and url in {
