@@ -1,0 +1,53 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "article/midui-depths",
+      "query": "Guangxie Co 2010 2021 bathymetry 14.1 34.78 Fig. 4 Fig. 5",
+      "checked": [
+        "https://www.sciencedirect.com/science/article/pii/S2214581826010025"
+      ],
+      "published": "2026-10",
+      "selected": [
+        "https://www.sciencedirect.com/science/article/pii/S2214581826010025"
+      ],
+      "note": "4.2 节与图 4b、4d 的剖面，2010、2021 年 7 月最大测深在不同地点。图 5 旁的蓄水量来自插值估算。删去让读者在本页并排看两张剖面图的指令。第 1 节另引有拍摄区间的实景，只看冰舌和湖面。"
+    },
+    {
+      "scope": "article/pedicularis-buzz",
+      "query": "Yulong meadows 3200 Xu 2016 2019 Pinus Quercus",
+      "checked": [
+        "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/ecog.07956"
+      ],
+      "published": "2025-07-18",
+      "selected": [
+        "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/ecog.07956"
+      ],
+      "note": "Study site 段核三片湿草甸的平均高度和四次花季。与峰顶 5590.2 米分别说明，地图只从峰顶向下找林带，不推定样地。"
+    },
+    {
+      "scope": "article/bipeng-streams",
+      "query": "Bipenggou organic carbon sediment hard white paper 1.79 1.22",
+      "checked": [
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full"
+      ],
+      "published": "2023-06-06",
+      "selected": [
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full"
+      ],
+      "note": "2.1、2.2 与 3.3 节、图 5。保留硬白纸、样区和取样位置，去掉混样层次和筛前操作细节。先逐溪求上段与下段的比值再平均，9 至 10 月最高，融雪期最接近 1。地图的两处湖泊只说明所在沟谷。"
+    },
+    {
+      "scope": "article/river-capture-evidence",
+      "query": "丽江断裂 右旋 擦痕 阶步 中甸断裂 图4 金沙江 褶皱轴部",
+      "checked": [
+        "https://www.cugb.edu.cn/bdkx/51329.jhtml"
+      ],
+      "published": "2026-05-25",
+      "selected": [
+        "https://www.cugb.edu.cn/bdkx/51329.jhtml"
+      ],
+      "note": "原团队说明与图 4。分开写野外指向右行错动的证据与 X 形共轭断裂、构造褶皱及两弯的解释。未用这项研究替代大理盆地的沉积物溯源。"
+    }
+  ]
+}

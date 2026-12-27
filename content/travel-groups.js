@@ -765,8 +765,16 @@ const travelGroups ={
     ],
     "sources": [
       [
-        "文化和旅游部 · 玉龙雪山与蓝月谷",
-        "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html"
+        "云南省林草局 · 玉龙雪山景区和白水河",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+      ],
+      [
+        "丽江融媒 · 蓝月谷里的四个湖",
+        "https://www.lijiang.cn/article/154860.html"
+      ],
+      [
+        "丽江广播 · 玉龙雪山东麓",
+        "https://www.lijiang.cn/article/129554.html"
       ],
       [
         "云南宣传 · 从丽江黑龙潭看玉龙",
@@ -3038,7 +3046,7 @@ const travelGroups ={
     "sources": [
       [
         "计毅彪 · 从国道转进米堆河谷",
-        "https://www.yangmei.tv/wenlv/2026/03/14/35539/"
+        "https://k.sina.cn/article_2478804404_93bf8db400101iwne.html"
       ],
       [
         "林芝市文旅局 · 米堆村和进山次序",

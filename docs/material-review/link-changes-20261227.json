@@ -1,0 +1,166 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "text",
+      "old": "https://dnr.yn.gov.cn/html/2025/shengtingdongtai_0623/4049856.html",
+      "query": "site:dnr.yn.gov.cn 5590.2 玉龙雪山 2025 年 6 月 23 日",
+      "note": "旧栏目和原页均报 404。云南省自然资源厅原稿已迁至新版省厅动态。两次回读摘要相同，保留扇子陡峰顶 5590.2 米和原发日。",
+      "checked": [
+        "https://dnr.yn.gov.cn/html/2025/shengtingdongtai_0623/4049856.html",
+        "https://dnr.yn.gov.cn/xwdt/stdt/index_14.html",
+        "https://dnr.yn.gov.cn/xwdt/stdt/202506/t20250623_3673403.html"
+      ],
+      "selected": [
+        "https://dnr.yn.gov.cn/xwdt/stdt/202506/t20250623_3673403.html"
+      ]
+    },
+    {
+      "scope": "text",
+      "old": "https://epaper.neamco.com/gmrb/html/2024-08/09/nw.D110000gmrb_20240809_4-16.htm",
+      "query": "泸定桥 2024年08月09日 光明日报 16 site:gmw.cn",
+      "note": "旧电子报连接两次失败。按原文题名、日期和版次核到光明网同一版。只用于桥址和铁索桥。",
+      "checked": [
+        "https://epaper.neamco.com/gmrb/html/2024-08/09/nw.D110000gmrb_20240809_4-16.htm",
+        "https://news.gmw.cn/2024-08/09/content_37489636.htm"
+      ],
+      "selected": [
+        "https://news.gmw.cn/2024-08/09/content_37489636.htm"
+      ]
+    },
+    {
+      "scope": "text",
+      "old": "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+      "query": "三赴米堆 计毅彪 -site:yangmei.tv",
+      "note": "原刊两次证书过期，转至同署名同文阅读入口。核对米堆沟口、318、村庄、冰碛垄和 2021 年春的行程，只用于路线和见闻。未引游记中的峰高、冰舌高度。",
+      "checked": [
+        "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+        "https://k.sina.cn/article_2478804404_93bf8db400101iwne.html"
+      ],
+      "selected": [
+        "https://k.sina.cn/article_2478804404_93bf8db400101iwne.html"
+      ]
+    },
+    {
+      "scope": "text",
+      "old": "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html",
+      "query": "\"蓝月谷\" \"玉龙雪山\" 2025 2026 冰川公园 索道 site:lijiang.gov.cn OR site:gov.cn 玉龙县 丽江 景区 游览 / site:mct.gov.cn \"蓝月谷\" \"玉龙雪山\" 丽江 2024 2025 2026 纳西 / \"蓝月谷\" \"白水河\" \"听涛\" 玉龙 东麓 湖泊 2026 2025 2024 site:gov.cn OR site:yunnan.cn OR site:lijiang.cn OR site:ynxc.gov.cn OR site:news.cn / 白水河 四个湖泊 蓝月谷 玉龙雪山 东麓 2025 2026 云南 记者 丽江 雪山管理局  after:2023-01-01 / \"云南丽江蓝月谷\" \"虎遵会\" \"多个大小不一\" site:m.people.cn OR site:people.com.cn OR site:peopleapp.com / \"很美很惊艳\" \"梦幻蓝月谷\" \"赵庆祖\" 丽江融媒 7月17日 7月16日 / \"玉液湖\" \"蓝月谷\" \"白水河\" 东麓 2025年 2026年 听涛 生态修复 项目 研究 蓝月谷 白水河 级联 玉龙雪山 -site:people.com.cn",
+      "checked": [
+        "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html",
+        "https://yn.people.com.cn/n2/2026/1008/c372453-41716279.html",
+        "https://www.lijiang.cn/article/109868.html",
+        "https://www.ynxc.gov.cn/html/2025/dongtailunbo_0804/3028683.html",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+        "https://www.lijiang.cn/article/154860.html",
+        "https://www.lijiang.cn/article/129554.html"
+      ],
+      "selected": [
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+        "https://www.lijiang.cn/article/154860.html",
+        "https://www.lijiang.cn/article/129554.html"
+      ],
+      "note": "可替换。云南规划文本第 12、25 页把玉龙雪山景区蓝月谷与白水河对应，丽江融媒 2025 原稿列同谷四湖，2024 丽江广播节目明确玉龙雪山东麓。结合图中既有水面核地形，不依枚举顺序说明上下游。2026-10-08 人民网虎遵会稿检索页有湖泊串联描述，原站 HTTPS 证书域名不符，不采用转载页。未取照片或湖面高程。"
+    },
+    {
+      "scope": "use/external/banda-town/place@邦达镇第 1 图",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/a72c8229dcfbacd9/110798948-1.html#:~:text=该分路了",
+      "query": "\"Pomda\" OR \"Bamda\" OR \"Banda\" Tibet road junction G214 G318 site:flickr.com OR site:commons.wikimedia.org / \"邦達\" OR \"邦达\" 318 西藏 八宿 214 site:flickr.com OR site:commons.wikimedia.org OR site:openverse.org after:2022-01-01 / \"邦达\" \"雕塑\" 318 214 路口 八宿 旅行 交汇 2024 OR 2025 OR 2026 / \"邦达\" \"路牌\" 昌都 拉萨 318 \"左贡\" 自行车 川藏 2023 OR 2024 OR 2025 OR 2026 after:2021-12-27 / \"邦达广场\" 骑行 318 2025 川藏 2024 site:meipian.cn OR site:you.ctrip.com OR site:2bulu.com OR site:8264.com after:2021-12-27 / \"邦达\" \"牵着\" \"广场\" 马 318 业拉山 after:2022-01-01 游记 自驾 / \"邦达\" \"三岔路口\" 318 川藏线 after:2022-01-01 拉萨 昌都 自驾 打卡 马帮 / \"邦达\" \"茶马古道\" \"雕塑\" 八宿 2024 2025 \"318\" 摄影 after:2022-01-01 -site:ctrip.com / \"邦达\" \"分道扬镳\" \"214\" 2023 2024 川藏线 八宿 after:2022-01-01 site:meipian.cn OR site:2bulu.com OR site:you.ctrip.com / \"左贡到邦达\" 2025 \"邦达\" 318 骑行 日记 镇 骑行 码表 site:2bulu.com OR site:8264.com OR site:meipian.cn 2025年 / \"邦达镇\" \"广场\" 骑行 \"2025年\" 牵马 西藏 骑行318 2023年 2024年 左贡 site:meipian.cn / \"天上康巴\" \"邦达\" 2024年 2025年 藏区 川藏游记 2026 after:2022-01-01 / \"邦达\" \"岔路口\" \"业拉山\" 2025 318 2023 自驾 旅游 照片 -攻略 after:2022-01-01 / site:2bulu.com \"邦达镇\" 广场 业拉山 海拔 318 自驾 骑行 西藏 2025年 / site:2bulu.com \"左贡\" \"邦达\" 骑行 2025 2026 邦达镇 业拉山 骑行日记 川藏线 / site:2bulu.com  \"邦达\" \"昌都\" 214 转弯 318 2023 2024 2025 八宿 / site:meipian.cn \"邦达镇\" \"广场\" \"雕塑\" 2023年 2024年 2025年 318 214 打卡 / \"邦达镇\" \"雕像\" 318 \"马\" 骑行 2023年 2024年 2025年 2026年 交汇 318 214 -site:autohome.com.cn / site:meipian.cn \"邦达\" \"国道\" \"分开\" 2025年 2024年 318 214 昌都 拉萨 / 夏星 走了107公里 上轮候选重查 EXIF / \"第20次从北京去西藏\" \"夏星\" 进藏 什么时候 2026年4月 2026年5月 川藏线 进藏 途经 走了107公里 / site:chexun.com \"第20次从北京去西藏\" \"月\" 出发 2026年 进藏 2025年夏星 时间 这次 / \"第20次\" 夏星 2025 西藏 \"邦达镇\" 热闹非凡 2026年 出发 自驾 大雪 施工 什么时候 旅途 / \"左贡到邦达\" 2025年 2026年 2024年 晚上 骑行 今日 邦达路牌 site:51bike.com OR site:mafengwo.cn OR site:you.ctrip.com OR site:meipian.cn OR site:qunar.com / \"邦达镇\" \"拐弯\" 昌都 八宿 2023 2024 2025 门店 -酒店 三岔口 214 业拉山 游记 after:2021-12-27 / \"邦达镇\" \"摄于\" 广场 2024年 OR 2025年 OR 2026年 路牌 路口 G318 八宿 after:2021-12-26 / \"邦达镇\" \"交汇处\" \"拍摄\" 2025年 2024年 2026年 骑行 昌都 三岔口 骑游 318 site:toutiao.com OR site:sohu.com OR site:163.com OR site:meipian.cn / \"邦达\" \"214\" \"318\" \"分手\" 2025年 八宿 镇子 318国道 广场 转弯 西藏 site:meipian.cn OR site:you.ctrip.com OR site:qunar.com / \"邦达\" \"昌都\" \"路牌\" \"拉萨\" 路口 公路 进藏 照片 西藏 2025年 after:2022-01-01 -site:autohome.com.cn -攻略 / \"邦达\" \"分路\" \"八宿\" 318 骑行 路口 2025年 OR 2024年 OR 2023年 自驾 site:meipian.cn OR site:8264.com OR site:2bulu.com / \"邦达\" \"镇中心\" \"广场\" 川藏 骑行 318国道 2023 OR 2024 OR 2025 OR 2026 旅行 照片 after:2021-12-27 / \"跟随玉曲河直到\" \"邦达\" \"该分路了\" -site:autohome.com.cn 西藏 2024 / \"西藏自驾之旅\" \"云和山的彼端\" 川蜀 兄弟 318 2024 -site:autohome.com.cn / site:mafengwo.cn OR site:xcar.com.cn OR site:8264.com OR site:you.ctrip.com \"邦达\" \"分路\" 八宿 318 旅行 藏区 川藏线 昌都 2024 2025 2026 / \"邦达镇\" \"路口\" \"拉萨\" 八宿住宿 新藏线 路牌 骑行 2026 2025 2024 site:youxiake.com OR site:blog.sina.com.cn OR site:blog.wenxuecity.com OR site:mafengwo.cn OR site:you.ctrip.com OR site:zhihu.com / 西藏 八宿 邦达镇 邦达广场 318 214 交汇处 路口 路牌 2025年 / \"BANGDA SQUARE\" OR \"Banda square\" OR \"Bamda Square\" Tibet China Sichuan site:commons.wikimedia.org OR site:flickr.com OR site:openverse.org OR site:unsplash.com / \"邦达广场\" OR \"幫達鎮\" OR \"邦達廣場\" 西藏 骑行 藏人 馬 site:commons.wikimedia.org OR site:flickr.com OR site:pixabay.com OR site:pexels.com / \"Pangda\" OR \"Pangta\" OR \"Pangda square\" \"Basu\" China Horse site:unsplash.com OR site:commons.wikimedia.org OR site:flickr.com Tibet / \"邦达广场\" site:meipian.cn / \"邦达广场\" site:2bulu.com OR site:foooooot.com OR site:liangbulu.com OR site:ridewithgps.com OR site:biketo.com / \"邦达广场\" -site:autohome.com.cn -site:qunar.com -site:trip.com -site:2bulu.com -site:ctrip.com 2024 2025 2026 西藏 / \"邦达广场\" \"2025\" OR \"2024\" -site:autohome.com.cn -site:qunar.com -site:trip.com / \"邦达\" \"马云\"  骑行318 西藏 马塑像 after:2021-12-27 / \"邦达\" \"马踏\" 318 骑行 西藏 广场 马塑像 业拉山 / \"邦达\" \"马帮\" \"骑行\" 纪念碑 site:meipian.cn OR site:8264.com OR site:mafengwo.cn OR site:2bulu.com OR site:qunar.com / \"邦达广场\" \"318\" site:gov.cn OR site:news.cn OR site:tibet.cn OR site:photochina.com.cn OR site:people.com.cn OR site:chinanews.com.cn / \"左贡—邦达\" \"骑行\" 2024 OR 2025 OR 2026 记录 里程 散步 318 车队 -攻略 -计划 / \"骑行\" \"邦达-八宿\" 2025 OR 2026 OR 2024 \"邦达镇\" 日记 出发 道路 早上 -攻略 / \"邦达至八宿\" 骑行 2024年 OR 2025年 OR 2026年 左贡 酒店 业拉山 路口 车轮 站牌 照片 / \"邦达\" \"毛哥\" 骑行 2025 OR 2026 OR 2024 318 川藏 旅馆 拍照 酒店 游记 -攻略 / \"邦达镇\" \"修车\"  2025 八宿 自驾 镇中间 广场 住宿 旅馆 纪实 2024 2026 -攻略 -site:autohome.com.cn / \"邦达\" \"路口\" 2024年骑行川藏线 OR 2025年骑行川藏线 OR 2026年骑行川藏线 骑友 318 照片 -攻略 -site:autohome.com.cn / \"邦达\" \"八宿\" \"骑行\" 2026 业拉山 site:2bulu.com/community OR site:ridewithgps.com OR site:foooooot.com OR site:8264.com/youji OR site:meipian.cn / \"万里走单骑~昌都篇\" \"2024\" \"33天\" site:you.ctrip.com/travels/ / \"万里走单骑~昌都篇\" 携程 \"33天\" 2024年4月 出发 作者 / \"万里走单骑\" \"夫妻\" \"如美\" 西风 四月 携程 巴塘 33天 \"2024-04\" / \"万里走单骑~川西篇\" \"2024\" 夫妻 携程 33天 D1 4月 自驾 / \"进入邦达镇开始堵车\" \"邦达\" \"西风\" 2024年4月 D9 昌都 业拉山 / \"2022北京自驾西藏4\" \"邦达\" 如美 西藏 site:you.ctrip.com/travels/ / \"邦达\" \"转盘\" \"邦达镇\" site:you.ctrip.com/travels/ 2022 OR 2023 OR 2024 OR 2025 / \"邦达镇\" \"环岛\" 2024 OR 2025 OR 2026 site:you.ctrip.com/travels/ OR site:meipian.cn OR site:2bulu.com OR site:8264.com / \"邦达镇\" \"十字路口\" 藏区 雕塑 骑马 昌都 西藏 骑行 游记 after:2021-12-26 -site:autohome.com.cn / \"夏星\" \"途安\" \"当惹雍错\" 2026 \"月\" 西藏 五月 羌塘 开车 4月 旅途 文部 / \"夏星\" \"第20次进藏\" 2026年 途安 实际时间 旅行 拉萨 五月 高原 \"天\" 羌塘 席卷 / site:chexun.com \"我开着\" \"途安\" \"羌塘\" 几月 雪 2026 黑道路 加油 途安第20次 西藏 \"月份\" / \"夏星\" 2026年5月 大众途安 西藏 \"五一\" 20岁 拉萨 进藏 老车 车讯网 / \"夏星\" 20次进藏 改装途安 “4月”  2026年春 5月 北京拉萨出发 自驾西藏 第20次 今年 车讯网 西藏纪行 个人感想",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/a72c8229dcfbacd9/110798948-1.html",
+        "https://commons.wikimedia.org/wiki/File%3ABamda.jpg",
+        "https://you.ctrip.com/travels/daocheng342/4057888.html",
+        "https://club.autohome.com.cn/bbs/thread/0b788760f941d0a0/106927496-1.html",
+        "https://www.qiantuhuwai.com/%E9%AA%91%E8%A1%8C318%E5%B7%9D%E8%97%8F%E7%BA%BF%E5%B7%A6%E8%B4%A1%E5%88%B0%E9%82%A6%E8%BE%BE/",
+        "https://club.autohome.com.cn/bbs/threadowner/1cd6fc68c255cc59/115246307-1.html",
+        "https://www.meipian.cn/5nslz4tt",
+        "https://bbs.8264.com/thread-5743631-1-1.html",
+        "https://www.meipian.cn/5ly6v3mo",
+        "https://bbs.youxiake.com/y/1046810.html",
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://touch.go.qunar.com/poi/9493754",
+        "https://www.8264.com/youji/5714365.html",
+        "https://www.meipian.cn/4spzqlse",
+        "https://post.smzdm.com/p/a25rkqen/",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://you.ctrip.com/travels/Qamdo559/4137000.html",
+        "https://you.ctrip.com/travels/changdu559/t3-c5",
+        "https://you.ctrip.com/travels/Basu120403/4070481.html",
+        "https://www.zjhcofi.com/2025/10/12/ST-Line-Motorcycling/",
+        "https://post.smzdm.com/p/azz250op/",
+        "https://www.fanshouji.com/mo-lyu-di-13-tian-cong-zuo-gong-dao-sha-mu-cun-qi-xing-213",
+        "https://www.molv.com.cn/youji/2026111.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=pL3YMPNL6d9bmcugmZSvqg%3D%3D&type=1"
+      ],
+      "selected": [],
+      "note": "上轮核对旧帖的邦达段两种入口均为占位。夏星在路口拍到广场雕像，实显图无拍摄日期，且车身挡住路面。六道河 2023-06-17 写到两条国道分开，图中只有蓝顶房屋、土路和河边房屋。饼游天下该日组图所见是河谷、白塔和云层，未见可辨公路岔口。保留缺项。 携程汝今能持否的 2024-04-11 日记中，进入邦达镇段第 1 图拍到业拉山观景台等三地里程牌，看不见昌都与拉萨分向、岔路或雕像。大老虎是假的在 13:53 记到镇，紧接照片已经拍到业拉山莲花广场。车讯网夏星的岔口雕像机位吻合，实显照片无原拍日期，跨年叙述也不能确定这张的年份。未找到可嵌或可外链的同用途原片。"
+    },
+    {
+      "scope": "use/external/shangrila-town/place@第六天第 2 图",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/75e9b79b4673a54c/115400269-1.html#:~:text=顺便到亚丁广场逛了一下",
+      "query": "\"Riwa\" OR \"Rìwǎ\" \"Yading\" plaza \"Daocheng\" street site:flickr.com OR site:commons.wikimedia.org OR site:unsplash.com / \"稻城\" \"日瓦\" OR \"亞丁廣場\" 街道 site:flickr.com OR site:commons.wikimedia.org OR site:openverse.org after:2022-01-01 / \"亚丁广场\" \"日瓦\" 稻城 夜景 逛 2024 OR 2025 OR 2026 -酒店 -景区入口 after:2021-12-27 / \"亞丁廣場\" 稻城 日瓦 香格里拉鎮 2024 OR 2025 OR 2026 after:2021-12-27 / \"亚丁广场\" \"香格里拉镇\" 温泉 游记 广场 夜市 美篇 四川 after:2021-12-27 -site:autohome.com.cn -site:trip.com -site:ctrip.com / \"亚丁广场\" \"稻城\" 夜晚 现场 活动 文化 旅游节 2025 OR 2026 -酒店 -宾馆 -预订 / \"亚丁广场\" \"稻城\" 徒步 出发 香格里拉 2024 OR 2025 OR 2026 site:meipian.cn OR site:2bulu.com OR site:8264.com OR site:you.ctrip.com / \"亚丁广场\" 日瓦镇 \"亚丁广场\" 稻城县 广场 舞蹈 广场舞 照片 after:2021-12-27 -宾馆 -酒店 -携程 / \"缥缈的峯\" 2026年 \"亚丁\" 魔法 轨迹 大环 贡嘎 10月 site:2bulu.com OR site:8264.com / \"亚丁广场\" \"香格里拉镇\"  甘孜 广场 地点 -酒店 -预订 -宾馆 稻城县 摄影活动 主会场 市集 / \"缥缈的峯\" \"亚丁\" 轨迹 稻城 \"蛇湖\" 2026年10月 梅里 魔法  贡嘎 / \"缥缈的峯\" \"贡嘎\" 2026 \"魔法\" 冷嘎措 新都桥 徒步 十月 轨迹 / \"缥缈的峯\" \"梅里\" 稻城 梅里 2026年11月 亚丁 8264 两步路",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/75e9b79b4673a54c/115400269-1.html",
+        "https://www.flickr.com/photos/59767751%40N00/sets/72157716227389931",
+        "https://joessem.com/archives/western-sichuan.html",
+        "https://www.8264.com/youji/5773964.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=76085288"
+      ],
+      "selected": [
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=76085288"
+      ],
+      "note": "原帖第六天第 2 图复查只见占位。缥缈的峯的两步路原帖第九节第 7 图，前景山形石刻“亚丁广场”，两侧沿墙为展板。两次匿名浏览均实见原图，EXIF DateTimeOriginal 2026:10:21 11:50:08 +08:00。保留地点用途，撤下旧图特有的岩壁描述。未见转载许可，只作原帖文字链接。"
+    },
+    {
+      "scope": "use/external/maobiliang/place@停车场介绍下第 1 图",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html#:~:text=猫鼻梁公路服务区停车场边上树立",
+      "query": "猫鼻梁 公路服务区 斯古拉神山 题字石 清风明月 中国熊猫大道 2024；Commons 猫鼻梁周边 1200 米；猫鼻梁 停车场 羊马",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html#:~:text=猫鼻梁公路服务区停车场边上树立",
+        "https://www.meipian.cn/54chseye",
+        "https://www.meipian.cn/55i1y1rs",
+        "https://www.meipian.cn/5gyld5n5",
+        "https://you.ctrip.com/travels/Kangding344/4150209.html"
+      ],
+      "selected": [
+        "https://www.meipian.cn/54chseye"
+      ],
+      "note": "旧帖的石碑照两次只见占位图。Commons 邻域 18 张未得近五年同机位许可图。清风明月的原图左下有拍摄时间，服务区说明后首幅（正文第 28 图），同一块石碑可辨。另稿欠原拍日期或拍的是房屋。只换地点图，保留两幅看山观景照。"
+    },
+    {
+      "scope": "use/external/yangtze-first-bend/observation@第 3 图",
+      "old": "https://www.lijiang.cn/article/136388.html",
+      "query": "Commons 图钉 26.86887, 99.96353 周围 3 公里及 First Turn of Changjiang 分类 / 长江第一湾 石鼓 观景台 客栈 一湾饭店 沙洲 徒步 2024 2025 2026 / 长江第一湾 石鼓 上山 山腰 游记 20元 / First Bend Shigu viewing platform 2024 2025 Yunnan travel",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=metadata%7Cextmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggscoord=26.86887%7C99.96353&ggsradius=3000&ggsnamespace=6&ggslimit=50",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=metadata%7Cextmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CGPSLatitude%7CGPSLongitude&generator=categorymembers&gcmtitle=Category%3AFirst+Turn+of+Changjiang&gcmnamespace=6&gcmlimit=50",
+        "https://commons.wikimedia.org/wiki/Category:First_Turn_of_Changjiang",
+        "https://you.ctrip.com/travels/ShangriLa106/4123283.html",
+        "https://gs.ctrip.com/html5/you/travels/106/4123283.html",
+        "https://gs.ctrip.com/html5/you/travels/1213/4099268.html",
+        "https://touch.travel.qunar.com/youji/7845746"
+      ],
+      "selected": [
+        "https://touch.travel.qunar.com/youji/7845746"
+      ],
+      "note": "原链接两次匿名回看图片受限。本轮未再访问。按上轮图的长沙洲、河道与两侧山口复核，取小猪xxhh 游记第六天石鼓镇第三个观景点较低平台段第 2 图。只提供原帖链接。保留陈欣波的航拍作地点照。"
+    },
+    {
+      "scope": "use/article/river-capture-evidence/1/external/yangtze-first-bend/observation@第 3 图",
+      "old": "https://www.lijiang.cn/article/136388.html",
+      "query": "Commons 图钉 26.86887, 99.96353 周围 3 公里及 First Turn of Changjiang 分类 / 长江第一湾 石鼓 观景台 客栈 一湾饭店 沙洲 徒步 2024 2025 2026 / 长江第一湾 石鼓 上山 山腰 游记 20元 / First Bend Shigu viewing platform 2024 2025 Yunnan travel",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=metadata%7Cextmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggscoord=26.86887%7C99.96353&ggsradius=3000&ggsnamespace=6&ggslimit=50",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=metadata%7Cextmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CGPSLatitude%7CGPSLongitude&generator=categorymembers&gcmtitle=Category%3AFirst+Turn+of+Changjiang&gcmnamespace=6&gcmlimit=50",
+        "https://commons.wikimedia.org/wiki/Category:First_Turn_of_Changjiang",
+        "https://you.ctrip.com/travels/ShangriLa106/4123283.html",
+        "https://gs.ctrip.com/html5/you/travels/106/4123283.html",
+        "https://gs.ctrip.com/html5/you/travels/1213/4099268.html",
+        "https://touch.travel.qunar.com/youji/7845746"
+      ],
+      "selected": [
+        "https://touch.travel.qunar.com/youji/7845746"
+      ],
+      "note": "第 1 节沿用石鼓观景照的同一张地面实拍。第六天低平台段第 2 图可见沙洲两侧的分流和上游山口。与本节俯视影像分开，不把两次不同水位下的沙洲当作固定范围。"
+    }
+  ]
+}
