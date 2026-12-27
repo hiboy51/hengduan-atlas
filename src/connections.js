@@ -1,7 +1,7 @@
 const placeConnections = {
-  "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往西南到沙溪，看古戏台正对着什么"]],
+  "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往南到沙溪，看古戏台对面是哪座寺院"]],
   "jianhu":[["yujin-bridge","顺着水系往南，到沙溪看玉津桥下的河道"]],
-  "sideng-square":[["yujin-bridge","穿过东寨门，沿河往南找玉津桥"],["beilong","另访东北面的北龙村，找旧粮仓改成的书局"]],
+  "sideng-square":[["yujin-bridge","沿河往南找玉津桥"],["beilong","另访东北面的北龙村，找旧粮仓改成的书局"]],
   "yujin-bridge":[["jianhu","往上游找到剑湖，看看水从哪里来"]],
   "beilong":[["sideng-square","越过田地往西南看，回到寺登村四方街"]],
   "xizhou":[["zhoucheng","沿苍山脚下往北，看周城村的田地分布在哪一边"]],
@@ -454,6 +454,13 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "shaxi-paving":{
+    1:["sideng-square","在四方街找东边的河弯","从屋顶密集的寺登村往东看。河道在村边拐了个弯，玉津桥就在四方街南边。"],
+    2:["beilong","隔着田地看北龙村和寺登村","把地图缩小一点。从北龙村往西南看，黑潓江穿过两村之间的田地。"]
+  },
+  "zhoucheng-knots":{
+    1:["zhoucheng","看苍山脚下的周城村","从村屋往西北看，山坡陡起来。缩小地图，往东看田地怎样铺向洱海。"]
+  },
   "ranwu-silt":{
     1:["laigu","到来古村找冰舌前的湖","先把地图缩小，从村子往西北看。沿着冰面上弯曲的暗带往下游找，冰舌前方横着一片水。"],
     2:["ranwu-lake","回到下游看然乌湖","沿湖往东南看，先是一段宽水面，到浅色滩地附近收成细细的水道，再往上游又宽了起来。"]
