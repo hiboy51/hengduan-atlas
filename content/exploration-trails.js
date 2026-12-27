@@ -34,6 +34,14 @@ const travelTrails=[
     ['从玛多向西看两湖','sanjiang-maduo eling zhaling'],
     ['沿通天河看下游','tongtian-bridge zhimenda zhimenda-village'],
     ['沿扎曲看下游','sanjiang-zaduo sanjiang-angsai nangqen']]],
+  ['shaxi','剑川至沙溪','剑川到沙溪 沙溪古镇游 沙溪沿线 剑川沙溪',[
+    ['从县城去剑湖','group:jianchuan jianchuan-old-town jianhu'],
+    ['回县城再去沙溪','group:shaxi sideng-square yujin-bridge'],
+    ['另访北龙村','beilong']]],
+  ['xizhou','喜洲至周城','喜洲到周城 洱海西岸 洱海西线 大理喜洲周城',[
+    ['从镇上往北','group:xizhou-shore xizhou zhoucheng']]],
+  ['heqing','鹤庆坝','鹤庆坝子 鹤庆水乡 鹤庆草海',[
+    ['山脚与坝中对照','group:heqing-basin heqing-xinhua heqing-dongcaohai']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],
@@ -92,7 +100,7 @@ const travelTrails=[
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
   ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系']],
-  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷']]
+  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();
   for(const name of routes){

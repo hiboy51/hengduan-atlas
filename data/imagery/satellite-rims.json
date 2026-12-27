@@ -792,6 +792,28 @@
       "sha256": "38e9331bd90dfe4c7cc67a4535759e4579e78f7ef4391084d784a5c173d4531b",
       "cloudAndShadowPct": 0.0
     },
+    "close-heqing": {
+      "bounds": [
+        99.99915145787709,
+        26.441369325667747,
+        100.3808485421229,
+        26.7830751187767
+      ],
+      "w": 432,
+      "h": 432,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPK_20261025_1_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPK_20261025_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNK_20261025_1_L2A"
+      ],
+      "acquired": "2026-10-25",
+      "datatake": "GS2A_20261025T040201_059232_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "abeb8bcccace6be6cdd664aa9ffbe30587aa6cb3d80bb01c8a0cb82e1be81497",
+      "cloudAndShadowPct": 0.0
+    },
     "close-jian-tang": {
       "bounds": [
         99.36772222222223,
@@ -813,6 +835,29 @@
       "nodata": 0,
       "sha256": "f297d67c576405b44de607dc60969ec6e22057a9fa0d80498e040bf9c643c900",
       "cloudAndShadowPct": 0.0616
+    },
+    "close-jianchuan": {
+      "bounds": [
+        99.68008333333334,
+        26.15692699508981,
+        100.11408333333333,
+        26.706961893799082
+      ],
+      "w": 492,
+      "h": 696,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNK_20261023_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNK_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPJ_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPK_20261023_0_L2A"
+      ],
+      "acquired": "2026-10-23",
+      "datatake": "GS2C_20261023T035821_011128_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "9faabf989fbac31c17305af6dd7df03b542dcf02dea86441832f54f4b03a8bb5",
+      "cloudAndShadowPct": 0.0
     },
     "close-jianziwan": {
       "bounds": [
@@ -1733,6 +1778,28 @@
       "nodata": 0,
       "sha256": "5ab70e8aa0e636eb2bb6c0b2156304334bc7f36dcfda04682c58fbf4ad92aa1a",
       "cloudAndShadowPct": 0.19502
+    },
+    "close-xizhou": {
+      "bounds": [
+        99.93019166814808,
+        25.686369325667744,
+        100.32980833185191,
+        26.063630674332256
+      ],
+      "w": 455,
+      "h": 477,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPJ_20261023_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPJ_20261023_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNJ_20261023_0_L2A"
+      ],
+      "acquired": "2026-10-23",
+      "datatake": "GS2C_20261023T035821_011128_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "e93af393d7e498f71cb4f45e074db63fd08690938e216927bffa229e3fb501ff",
+      "cloudAndShadowPct": 0.0
     },
     "close-yading": {
       "bounds": [

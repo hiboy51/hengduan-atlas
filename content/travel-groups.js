@@ -2442,5 +2442,189 @@ const travelGroups ={
         "https://m.bjnews.com.cn/detail/172831165219996.html"
       ]
     ]
+  },
+  "jianchuan": {
+    "title": "金华山下的古城与剑湖",
+    "area": "close-jianchuan",
+    "lead": "金华山东侧的街巷往南铺开，城东南是剑湖。从县城出发，经过甸南到湖边。回到古城后，往西南另走一程，才能看到沙溪坝里的黑潓江。",
+    "aliases": [
+      "剑川古城",
+      "剑湖",
+      "剑川县城",
+      "金华山"
+    ],
+    "members": [
+      {
+        "id": "jianchuan-old-town",
+        "place": "jianchuan-old-town",
+        "label": "剑川古城",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "jianhu",
+        "place": "jianhu",
+        "label": "剑湖",
+        "kind": "lake",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "人民日报 · 剑川城门与街道",
+        "https://paper.people.com.cn/rmrb/html/2023-04/29/nw.D110000renmrb_20230429_1-07.htm"
+      ],
+      [
+        "国家林草局西南院 · 剑湖与黑惠江",
+        "https://www.forestry.gov.cn/c/kmy/cgzs/641121.jhtml"
+      ],
+      [
+        "大理文旅 · 先到剑湖，再从县城往沙溪",
+        "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+      ]
+    ]
+  },
+  "shaxi": {
+    "title": "沙溪坝的四方街、石桥和村庄",
+    "area": "close-jianchuan",
+    "lead": "先在河西找寺登村，四方街就在村子里。从广场穿过东寨门，到河边再转向南，才到玉津桥。另访北龙村时，顺着河道往东北找，田地另一头的屋顶已在河东。",
+    "aliases": [
+      "沙溪古镇",
+      "寺登村",
+      "沙溪镇",
+      "黑潓江",
+      "黑惠江",
+      "东寨门",
+      "沙溪坝"
+    ],
+    "members": [
+      {
+        "id": "sideng-square",
+        "place": "sideng-square",
+        "label": "寺登村四方街",
+        "kind": "site",
+        "overviewPriority": true,
+        "mapLabel": "四方街"
+      },
+      {
+        "id": "yujin-bridge",
+        "place": "yujin-bridge",
+        "label": "玉津桥",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "beilong",
+        "place": "beilong",
+        "label": "北龙村",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "人民日报 · 寺登村集市和巷道",
+        "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1"
+      ],
+      [
+        "云南网 · 四方街两边与寨门外的河道",
+        "https://m.yunnan.cn/system/2022/11/18/032357941.shtml"
+      ],
+      [
+        "人民日报 · 北龙村的旧粮仓",
+        "https://paper.people.com.cn/rmrb/pad/content/202608/19/content_30175806.html"
+      ],
+      [
+        "大理文旅 · 沙溪镇内的走法",
+        "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+      ]
+    ]
+  },
+  "xizhou-shore": {
+    "title": "从喜洲到周城，顺苍山脚下往北",
+    "area": "close-xizhou",
+    "lead": "先看湖岸，再看山脚。喜洲古镇的街巷四周散着田块，往西北到周城，村子紧靠大山，成片的田地留在村东。",
+    "aliases": [
+      "喜洲古镇",
+      "周城村",
+      "洱海西岸",
+      "苍山东麓"
+    ],
+    "members": [
+      {
+        "id": "xizhou",
+        "place": "xizhou",
+        "label": "喜洲古镇",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "zhoucheng",
+        "place": "zhoucheng",
+        "label": "周城村",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "大理文旅 · 喜洲、蝴蝶泉和周城",
+        "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+      ],
+      [
+        "云南网 · 喜洲的村镇与稻田",
+        "https://society.yunnan.cn/system/2025/06/28/033528652.shtml"
+      ],
+      [
+        "北京大学 · 周城村与苍山洱海",
+        "https://rbhrc.pku.edu.cn/info/1218/2937.htm"
+      ],
+      [
+        "云南网 · 院落里的扎染",
+        "https://dali.yunnan.cn/system/2026/06/15/034045501.shtml"
+      ]
+    ]
+  },
+  "heqing-basin": {
+    "title": "鹤庆坝里的新华村和东草海",
+    "area": "close-heqing",
+    "lead": "新华村在坝子西边的凤凰山脚下。往东南看，田地中间那片细长的水面是东草海。两地同在鹤庆坝，山脚的村庄和水边的村庄之间还隔着大片农田。",
+    "aliases": [
+      "鹤庆坝",
+      "鹤庆草海",
+      "草海镇",
+      "新华村",
+      "东草海"
+    ],
+    "members": [
+      {
+        "id": "heqing-xinhua",
+        "place": "heqing-xinhua",
+        "label": "新华村",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "heqing-dongcaohai",
+        "place": "heqing-dongcaohai",
+        "label": "东草海",
+        "kind": "lake",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "云南网 · 新华村的银器铺",
+        "https://m.yunnan.cn/system/2025/08/01/033568598.shtml"
+      ],
+      [
+        "鹤庆融媒 · 漾弓江流域的东草海",
+        "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html"
+      ],
+      [
+        "云南网 · 鹤庆的东草海和西草海",
+        "https://m.yunnan.cn/system/2025/12/08/033764607.shtml"
+      ]
+    ]
   }
 };

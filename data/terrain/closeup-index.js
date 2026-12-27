@@ -220,5 +220,14 @@ const closeupForPlace={
   "qiunatong":"close-nu-villages",
   "dege-town":"close-dege",
   "gengqing-temple":"close-dege",
-  "sangdui-town":"close-sangdui-town"
+  "sangdui-town":"close-sangdui-town",
+  "jianchuan-old-town":"close-jianchuan",
+  "jianhu":"close-jianchuan",
+  "sideng-square":"close-jianchuan",
+  "yujin-bridge":"close-jianchuan",
+  "beilong":"close-jianchuan",
+  "xizhou":"close-xizhou",
+  "zhoucheng":"close-xizhou",
+  "heqing-xinhua":"close-heqing",
+  "heqing-dongcaohai":"close-heqing"
 };

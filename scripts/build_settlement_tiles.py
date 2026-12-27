@@ -25,6 +25,9 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-xizhou": ("喜洲与周城", [100.13, 25.875], (16, 18), 20, 2),
+    "close-heqing": ("鹤庆坝", [100.19, 26.612], (14, 14), 20, 2),
+    "close-jianchuan": ("剑川古城到沙溪", [99.897, 26.432], (18, 36), 30, 3),
     "close-lixiao": ("理小路", [102.8012752, 31.2208142], (64, 56), 60, 4),
     "close-chenduo": ("称多至拉布", [97.114, 33.32], (18, 23), 20, 2),
     "close-yushu-valley": ("歇武至玉树巴塘", [97.18, 32.995], (46, 45), 40, 4),
