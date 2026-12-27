@@ -90,6 +90,21 @@ const travelTrails=[
     ['沿北岸向西','group:lugu-north dazu luyuan xiaoluoshui nisai'],
     ['从尼塞看山','gemu-peak'],
     ['转入里格湾','group:lige-bay lige-lookout lige-peninsula lige-village']]],
+  ['zagunaoriver','汶川至理县','汶川到理县 理县到汶川 威州至理县 杂谷脑河谷 汶理线 桃坪到甘堡',[
+    ['从威州溯杂谷脑河','group:zagunao weizhou'],
+    ['从桃坪经薛城到甘堡','taoping xuecheng ganbao'],
+    ['过县城接理小路','lixian erdaoqiao']]],
+  ['yezhi-road','茨中至康普','茨中到康普 茨中到同乐 叶枝到同乐 德维线 澜沧江东岸',[
+    ['从茨中村过江','group:cizhong-valley cizhong cizhong-church cizhong-bridge'],
+    ['南下叶枝','group:yezhi-valley yezhi'],
+    ['东侧支路去同乐','tongle'],
+    ['回江边再南下去岔枝村','shouguo']]],
+  ['batang-mangkang','巴塘至芒康','巴塘到芒康 芒康到巴塘 巴塘到竹巴龙 川藏南线入藏 金沙江到宗拉山',[
+    ['巴塘县城到金沙江东岸','batang group:zhubalong zhubalong-east'],
+    ['并排看江上两桥','zhubalong-bridge zhubalong-south'],
+    ['西岸往北看乡驻地','zhubalong-west'],
+    ['回到国道，经海通沟上山','group:zongla jiasuding zongla-pass'],
+    ['翻山下到县城','mangkang']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
     ['沿巴塘河往城南','yushu-quake'],
@@ -149,9 +164,9 @@ const travelTrails=[
 // A region collects distinct approaches. Preserve stops on the side roads
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
-  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金']],
-  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺']],
-  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖']]
+  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金','汶川至理县']],
+  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康']],
+  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖','茨中至康普']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();
   for(const name of routes){

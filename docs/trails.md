@@ -40,13 +40,16 @@ node scripts/check-route-urls.cjs
 
 | 游线 | 从哪里看起 | 换一条支路 |
 | --- | --- | --- |
+| [汶川至理县](../dist/index.html#trail=zagunaoriver) | 从[威州](../dist/index.html#place=weizhou)沿杂谷脑河上行，在桃坪找寨后的深沟，过薛城到甘堡看石屋。 | 穿过[理县县城](../dist/index.html#place=lixian)，继续到朴头镇二道桥，就能接上理小路。 |
 | [理小路](../dist/index.html#trail=lixiao) | 在[四个村](../dist/index.html#trail=lixiao&filter=village)里选庄房村。往东看，能找到[毕棚沟口](../dist/index.html#place=bipeng-gate)向南岔开的山谷。 | [从小金一侧看村落](../dist/index.html#trail=lixiao&part=小金段&filter=village)，对照向花村和大坝村。选[理小路群景](../dist/index.html#group=lixiao)看地表公路和隧道两头。 |
 | [道孚至德格](../dist/index.html#trail=north) | 道孚经炉霍到甘孜，再往西经马尼干戈和新路海。在[雀儿山](../dist/index.html#group=chola-crossing)看山脚分开的两条路，隧道以西看[德格县城与印经院](../dist/index.html#group=dege-valley)。 | [雀儿山旧垭口](../dist/index.html#place=chola-old-pass)只看旧路怎样越过山脊。 |
 | [理塘至巴塘](../dist/index.html#trail=litang-west) | 从[理塘城北](../dist/index.html#group=litang-basin)往西，到毛垭草原找无量河的弯道。 | 离开国道看[措普沟群景](../dist/index.html#group=cuopu)，从章德草原看到措普寺。出沟后接回国道，往巴塘。 |
+| [巴塘至芒康](../dist/index.html#trail=batang-mangkang) | 在[金沙江](../dist/index.html#group=zhubalong)分清两岸，四川的竹巴龙和西藏的朱巴龙同音。两座桥在同一段江面上。 | 从西岸桥头往北才到乡驻地。回国道经海通沟、[加素顶](../dist/index.html#place=jiasuding)翻宗拉山，去芒康县城。 |
 | [理塘至亚丁](../dist/index.html#trail=litang-south) | 沿国道 227 到桑堆镇，往东南去吉乙村找红草地，再到稻城县城。 | [沿途聚落](../dist/index.html#trail=litang-south&filter=town)从勒通古镇到亚丁村。香格里拉镇也叫日瓦，进山的路从镇里的仁村起。 |
 | [剑川至沙溪](../dist/index.html#trail=shaxi) | 从[剑川古城](../dist/index.html#group=jianchuan)看东南面的剑湖。回县城后再去沙溪。 | [沙溪坝](../dist/index.html#group=shaxi)先看四方街，穿过东寨门到河边，往南到玉津桥。另访北龙村的旧粮仓。 |
 | [喜洲至周城](../dist/index.html#trail=xizhou) | 喜洲四周的田块和村子一直铺到洱海边。 | 往北到[周城村](../dist/index.html#place=zhoucheng)，比较这回田地在村子的哪一侧。 |
 | [鹤庆坝](../dist/index.html#trail=heqing) | 新华村在凤凰山下，往东南找东草海。 | 在[群景](../dist/index.html#group=heqing-basin)上对照村庄和湿地，东草海属于漾弓江流域。 |
+| [茨中至康普](../dist/index.html#trail=yezhi-road) | 从[茨中](../dist/index.html#group=cizhong-valley)过桥，沿澜沧江东岸向南，到叶枝看土司衙署。 | 两条支路都往东边山里去。先到[同乐老寨](../dist/index.html#place=tongle)看木楞房，回江边再往南，到岔枝村看寿国寺。 |
 | [贡山至独龙江](../dist/index.html#trail=dulong) | [贡山县城](../dist/index.html#place=ugong)是两条线共用的分岔点。沿怒江北上去丙中洛，走独龙江公路往西，经[独龙江隧道](../dist/index.html#group=dulong-tunnel)穿过高黎贡山。 | [独龙江河谷](../dist/index.html#group=dulong-valley)以孔当为起点，往北看迪政当，往南看巴坡。 |
 | [然乌至波密](../dist/index.html#trail=palung) | 从[然乌湖出水口](../dist/index.html#place=rawok-outlet)顺帕隆藏布，到[玉普和松宗](../dist/index.html#group=palung-valley)，在扎木镇看跨河的街区。 | [米堆沟](../dist/index.html#group=midui-valley)单走支线。过村子看光谢错，回国道再往波密。 |
 | [江达至德格](../dist/index.html#trail=gangtuo) | 从字曲河谷穿过矮拉山，依次看[岗托镇和岗托村](../dist/index.html#group=gangtuo-valley)。过江后从龚垭沿色曲上行，去更庆镇的印经院。 | [岗托的两座桥](../dist/index.html#group=gangtuo-crossing)在同一段河湾，老桥供对照，新桥接国道。 |

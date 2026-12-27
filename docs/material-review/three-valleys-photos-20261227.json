@@ -1,0 +1,667 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "method": "按图钉查 Commons 周边地面实拍，核作者、许可、拍摄时间和实际目标，再查署名原帖。网址为查过的条目，匿名逐图实见范围另列，散列取实见截图。只在内嵌许可范围内转换和缩放，外链不复制到图集。各站无独立观景台。",
+  "places": {
+    "weizhou": {
+      "name": "汶川县城（威州镇）",
+      "target": [
+        103.5823756,
+        31.4800844
+      ],
+      "map": "https://www.openstreetmap.org/node/1700680482",
+      "query": "site:commons.wikimedia.org 汶川 威州镇 汶川县城 Wenchuan 2025 2024 / site:commons.wikimedia.org 薛城 桃坪羌寨 理县 杂谷脑 甘堡藏寨 Taoping Qiang Village Ganbao 2024 2025",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4800844%7C103.5823756&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_02.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E5%B2%B7%E6%B1%9F%E5%A4%A7%E6%A1%A5.jpg"
+      ],
+      "commons": {
+        "cc-weizhou": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4800844%7C103.5823756&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 14
+        }
+      },
+      "use": {
+        "place": "Commons 可内嵌",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_03.jpg"
+      ],
+      "note": "原有 wenchuan 是映秀，未沿用。1917—1919 年的威州老街影像虽于 2026 年上传，仍是历史照片。东街在威州镇县城内。03 图街道开阔，前方两座高楼清楚。01 图近处车牌抢眼，岷江大桥一张近处栏杆有拖影。"
+    },
+    "taoping": {
+      "name": "桃坪羌寨",
+      "target": [
+        103.4567704,
+        31.5570036
+      ],
+      "map": "https://www.openstreetmap.org/node/4440824693",
+      "query": "site:commons.wikimedia.org 汶川 威州镇 汶川县城 Wenchuan 2025 2024 / site:commons.wikimedia.org 薛城 桃坪羌寨 理县 杂谷脑 甘堡藏寨 Taoping Qiang Village Ganbao 2024 2025 / site:news.cn 桃坪羌寨 摄 2025 2026 碉楼 这是 11月 游客 / site:meipian.cn 桃坪羌寨 2025年 2026年 拍摄于 / \"拍摄的桃坪羌寨\" 2025 2026 记者 摄 杂谷脑河 after:2023-01-01 / site:cicphoto.com \"桃坪羌寨\" 2025 2026 游客 / \"理县\" \"薛城\" \"2026年羌历新年\" \"摄\"  薛城古镇 非遗 11月6日 site:chinanews.com.cn OR site:sc.chinanews.com.cn OR site:chinanews.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.5570036%7C103.4567704&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5570036%7C103.4567704&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=57643198%7C56351361%7C45152245&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html",
+        "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=6",
+        "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=7",
+        "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=8",
+        "https://www.news.cn/20241125/b2b9b4ba9d2c4718bb519c194ee538d5/c.html",
+        "https://www.chinanews.com/tp/2026/11-06/10727560.shtml",
+        "https://www.meipian.cn/547627y6"
+      ],
+      "commons": {
+        "cc-taoping": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.5570036%7C103.4567704&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-taoping": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5570036%7C103.4567704&gsradius=1400&gslimit=240",
+          "result": 3
+        },
+        "cc2-taoping": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=57643198%7C56351361%7C45152245&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=6"
+      ],
+      "note": "Commons 2012—2015 年。2026 年安源组图偏重人物和仪式。2025 年新华网春景视频未用；2024 年 A7 古碉楼图未注拍摄日。王曦组图第 6 图能看见寨内石阶和古碉楼，墙面与民居关系比第 7 图清楚。"
+    },
+    "xuecheng": {
+      "name": "薛城镇",
+      "target": [
+        103.309391,
+        31.5528583
+      ],
+      "map": "https://www.openstreetmap.org/node/1700680528",
+      "query": "site:commons.wikimedia.org 汶川 威州镇 汶川县城 Wenchuan 2025 2024 / site:commons.wikimedia.org 薛城 桃坪羌寨 理县 杂谷脑 甘堡藏寨 Taoping Qiang Village Ganbao 2024 2025 / \"薛城镇\" \"筹边楼\" 2025年 2026年 拍摄 薛城古镇 site:meipian.cn / 理县 \"薛城\" \"筹边楼\" 2024年 实拍 游记 2025 site:you.ctrip.com / \"筹边楼\" \"薛城\" site:meipian.cn / \"薛城镇\" \"筹边楼\" 自驾 游记 2025 after:2022-01-01 / \"薛城镇\" \"薛城\" \"筹边楼\" 2025 活动 摄 理县 8月20日 长街宴 摄影 / \"理县\" \"薛城古镇\" 游记 \"薛城\" 2024 2025 摄影 site:blog.sina.com.cn OR site:club.autohome.com.cn OR site:sohu.com / \"薛城\" \"筹边楼\" \"理县\" 摄影 摄于 文保 site:xhs.cn OR site:lofter.com OR site:weibo.com OR site:blog.sina.com.cn OR site:2bulu.com / \"理县薛城镇\" \"摄\" \"薛城古镇\" 薛城老街 四川 2025 2024 摄于 非遗 集市 / \"理县\" \"薛城\" \"2026年羌历新年\" \"摄\"  薛城古镇 非遗 11月6日 site:chinanews.com.cn OR site:sc.chinanews.com.cn OR site:chinanews.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.5528583%7C103.309391&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5528583%7C103.309391&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5528583%7C103.309391&gsradius=900&gslimit=100",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=54411549%7C54411552%7C45293888%7C45293889%7C54411539%7C54411542&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+        "https://www.chinanews.com/tp/2026/11-06/10727560.shtml",
+        "https://m.12371.gov.cn/content/2025-07/22/content_495735.html",
+        "https://www.ablixian.gov.cn/lxrmzf/c100052/202508/88cce7be2fd54dbe863a061dc7efe3de.shtml",
+        "https://www.ablixian.gov.cn/lxrmzf/c100051/202605/f916b5af57cf4340ac97ff0375aa665c.shtml",
+        "https://www.sohu.com/a/607444832_121314565"
+      ],
+      "commons": {
+        "cc-xuecheng": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.5528583%7C103.309391&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-xuecheng": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5528583%7C103.309391&gsradius=1400&gslimit=240",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "narrow-xuecheng": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.5528583%7C103.309391&gsradius=900&gslimit=100",
+          "result": 6
+        },
+        "cc2-xuecheng": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=54411549%7C54411552%7C45293888%7C45293889%7C54411539%7C54411542&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 6
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml"
+      ],
+      "note": "2015 年筹边楼不合时限。2025 年长街宴和 2026 年图书馆活动页未见对应现场照片，另有中国网证书不符。推荐 2026-11-06 中新社第 2 图，署名单位是理县县委宣传部，可见木楼与人群，限古镇老街，不作筹边楼单体照。另有安源舞龙照可选。"
+    },
+    "ganbao": {
+      "name": "甘堡藏寨",
+      "target": [
+        103.198533,
+        31.4868476
+      ],
+      "map": "https://www.openstreetmap.org/node/12293320152",
+      "query": "site:commons.wikimedia.org 汶川 威州镇 汶川县城 Wenchuan 2025 2024 / site:commons.wikimedia.org 薛城 桃坪羌寨 理县 杂谷脑 甘堡藏寨 Taoping Qiang Village Ganbao 2024 2025 / \"甘堡藏寨\" 2025年 2026年 拍摄于 site:meipian.cn / \"甘堡藏寨\" 摄 2025 2026 site:news.cn 石头房 / \"甘堡藏寨\" 2025年 site:meipian.cn / \"甘堡藏寨\" 游记 自驾 拍摄于 2024年 2025年 \"甘堡\" after:2022-01-01 / \"理县\" \"薛城\" \"2026年羌历新年\" \"摄\"  薛城古镇 非遗 11月6日 site:chinanews.com.cn OR site:sc.chinanews.com.cn OR site:chinanews.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4868476%7C103.198533&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.cicphoto.com/cn/view14362786",
+        "https://you.ctrip.com/travels/AbaPrefecture744/4083553.html",
+        "https://you.ctrip.com/travels/lixian1445566/4023919.html",
+        "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+        "https://www.chinanews.com/tp/2026/11-06/10727560.shtml"
+      ],
+      "commons": {
+        "cc-ganbao": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4868476%7C103.198533&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 2
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://www.cicphoto.com/cn/view14362786"
+      ],
+      "note": "坐标邻域仅 2021 年 10 月空间站俯视图。2026 年羌年组图人物近景不及刘辉第 3 图能交代村前河道和坡地。CICPHOTO 以轮播计图，点两次下一张，看见 3/15 和 CIC362786-1222934。第 4 图为无人机，不顶替地面照。"
+    },
+    "lixian": {
+      "name": "理县县城（杂谷脑镇）",
+      "target": [
+        103.1654927,
+        31.4385338
+      ],
+      "map": "https://www.openstreetmap.org/node/4721795955",
+      "query": "site:commons.wikimedia.org 汶川 威州镇 汶川县城 Wenchuan 2025 2024 / site:commons.wikimedia.org 薛城 桃坪羌寨 理县 杂谷脑 甘堡藏寨 Taoping Qiang Village Ganbao 2024 2025 / \"理县县城\" 2025年 骑行 杂谷脑河 site:meipian.cn / \"理县县城\" 2026年 摄 街景 \"杂谷脑\" 汶川 自驾 site:you.ctrip.com / \"理县县城\" 2025年 site:meipian.cn / \"理县县城\" \"理县\" 骑行 317 2025年 拍摄 住宿 日记 after:2023-01-01 / site:cicphoto.com \"理县县城\" 理县 杂谷脑 / \"理县县城\" \"红叶广场\" 拍摄 理县 摄 2024 2025 2026 理县 摄影 / \"理县县城\" \"理县\" 骑行 汶川 理县 2024 2025 site:2bulu.com OR site:blog.sina.com.cn OR site:club.autohome.com.cn / \"理县县城\" \"摄\" \"杂谷脑镇\" 摄影 城区 理县 2026 摄于 2025 2024 \"理县\" 阿坝 / \"理县\" \"杂谷脑镇\" \"城\" 马拉松 摄 2025 吉庆广场 理县马拉松 四川 理县 城区 摄影 记者 图片 / \"理县县城\" \"月\" 乡镇 \"摄\"  2026年  理县县城 摄影  2025年  理县县城全景 \"杂谷脑河\" / \"理县县城\" 理县城 夜景 2025 四川 杂谷脑河 2024 site:weibo.com OR site:meipian.cn OR site:sohu.com OR site:news.cn / site:meipian.cn “理县县城” 住在理县 2024 317 国道 “理县城” 街道 杂谷脑 2023 / \"理县\" \"杂谷脑镇\" \"现场\" 2025 2026 摄 开幕 县城 广场 阿坝 羌年 街道 中国新闻网 / \"理县县城\"  摄影 \"2026\" \"理县\" \"杂谷脑\" 理县城区 \"图为\" 理县城内 理县夜景 理县县城风貌 / \"理县\" \"杂谷脑镇\" \"拍摄\" “理县县城” 图片 摄 2024 理县政府 楼房 2023 2025 洪水 / \"理县\" \"理县县城\" 2025 蜂鸟 携程 自驾 2025年 住在县城 2025年 日记 理县 散步 住宿 夜景 川西 / \"2022年1月25日\" \"雪后\" 杂谷脑河峡谷 理县县城 作者 东方IC 双年 图片 视觉中国 摄影 / \"理县县城\" \"夜景\" 摄 2024 2025 理县 城区 杂谷脑 三湘大道  理县城夜景 三湘大桥 四川 阿坝  / site:icphoto.cn 理县县城 阿坝 杂谷脑理县 四川理县县城 2022 2025 雪后 杂谷脑河",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4385338%7C103.1654927&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://gs.ctrip.com/html5/you/travels/1445566/3956881.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75959519",
+        "https://club.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://www.sohu.com/a/519115003_204321",
+        "https://www.meipian.cn/5nyjkob3",
+        "https://www.meipian.cn/54meqshn",
+        "https://www.ablixian.gov.cn/lxrmzf/c100050/202609/0cf21fe40727471c8e47c5bb393a12e5.shtml",
+        "https://www.fanshouji.com/chuan-xi-you-ji-zou-jin-ji-xiang-zhi-di-li-xiang-zhi-xian/",
+        "https://club.autohome.com.cn/bbs/threadowner/14b653eaff81bb6d/113562988-1.html"
+      ],
+      "commons": {
+        "cc-lixian": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.4385338%7C103.1654927&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 13
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [],
+      "note": "Commons 主要是 2011 年街景。携程王毅原游记写 2020 年 6 月，搜狐雪景为东方 IC 转载且只有高空俯看图。两步路指向县城背后的雪山。2026 年三湘大道政务照片只有调研人群和工地，未见县城。微精选无图。2025 年 9 月 12 日汽车之家 D5 第 1—6 图匿名加载失败，2026 年中秋自驾帖复看报 405；不能拿行程文字代替已看图。"
+    },
+    "yezhi": {
+      "name": "叶枝村土司衙署",
+      "target": [
+        99.04672804,
+        27.70223981
+      ],
+      "map": "https://www.openstreetmap.org/way/737769638",
+      "query": "site:commons.wikimedia.org 叶枝土司衙署 同乐傈僳族 寿国寺 维西 德钦 / site:commons.wikimedia.org Yezhi Tongle village Weixi Shouguo temple Yunnan 2024",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.70223981%7C99.04672804&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.70223981%7C99.04672804&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=195344612%7C195344611%7C195344613%7C195343953%7C195344866%7C195344869%7C195344259&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category:Yezhi,_Deqin",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E8%AE%AE%E4%BA%8B%E5%A0%82_2026-06-25_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E8%AE%AE%E4%BA%8B%E5%A0%82_2026-06-25_02.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E8%AE%AE%E4%BA%8B%E5%A0%82_2026-06-25_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E9%97%A8%E6%A5%BC%E3%80%81%E7%85%A7%E5%A3%81_2026-06-25.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E9%97%A8%E6%A5%BC_2026-06-25_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E9%97%A8%E6%A5%BC_2026-06-25_02.jpg",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7pv.html"
+      ],
+      "commons": {
+        "cc-yezhi": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.70223981%7C99.04672804&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-yezhi": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.70223981%7C99.04672804&gsradius=1400&gslimit=240",
+          "result": 149
+        },
+        "cc2-yezhi": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=195344612%7C195344611%7C195344613%7C195343953%7C195344866%7C195344869%7C195344259&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 7
+        }
+      },
+      "use": {
+        "place": "Commons 可内嵌",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E8%AE%AE%E4%BA%8B%E5%A0%82_2026-06-25_02.jpg"
+      ],
+      "note": "2026-06-25 原片议事堂正对院子。门楼和照壁照另有其景，主图选更能看清围院的内景。议事堂第 02 张同时收入两侧厢房、天井和远山。01 更近但较难看清合院。"
+    },
+    "tongle": {
+      "name": "同乐老寨",
+      "target": [
+        99.0614797,
+        27.6595264
+      ],
+      "map": "https://www.openstreetmap.org/node/3757020873",
+      "query": "site:commons.wikimedia.org 叶枝土司衙署 同乐傈僳族 寿国寺 维西 德钦 / site:commons.wikimedia.org Yezhi Tongle village Weixi Shouguo temple Yunnan 2024",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.6595264%7C99.0614797&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category:Views_of_Tongle_Village,_Deqin",
+        "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_02.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_05.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_07.jpg",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7pt.html"
+      ],
+      "commons": {
+        "cc-tongle": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.6595264%7C99.0614797&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 75
+        }
+      },
+      "use": {
+        "place": "Commons 可内嵌",
+        "observation": "选图朝老寨，不表示从寨内向外看。"
+      },
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_03.jpg"
+      ],
+      "note": "同乐村 Commons 另有 Zhangmoon618 于 2022 年拍摄的画面。本轮选 2025 年 5 月地面远景，避开同批航拍和田地近景。村外朝向老寨，山坡上密集的深色三角屋顶与独立报道 B4、B10 的老寨特征一致，不能当成山下新居或寨内向外看。03 兼见树丛、山坡和屋顶。该系列多幅共用定位，不能锁定一个观景台。"
+    },
+    "shouguo": {
+      "name": "寿国寺",
+      "target": [
+        99.01450875,
+        27.64042148
+      ],
+      "map": "https://www.openstreetmap.org/way/1527792363",
+      "query": "site:commons.wikimedia.org 叶枝土司衙署 同乐傈僳族 寿国寺 维西 德钦 / site:commons.wikimedia.org Yezhi Tongle village Weixi Shouguo temple Yunnan 2024",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.64042148%7C99.01450875&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_02.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_03.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_04.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%B1%B1%E9%97%A8_-_2025-05-11_02.jpg",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7ps.html"
+      ],
+      "commons": {
+        "cc-shouguo": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.64042148%7C99.01450875&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 80
+        }
+      },
+      "use": {
+        "place": "Commons 可内嵌",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_01.jpg"
+      ],
+      "note": "在院子里看大殿、香炉与台阶。屋顶航拍、山门、殿内壁画均不替换此图。院中正对大殿。从图名、作者说明和大殿正面可辨地点。山门及大殿多张使用相同的位置记录，不能用相机坐标反推大殿中心。"
+    },
+    "zhubalong-east": {
+      "name": "巴塘竹巴龙乡驻地",
+      "target": [
+        99.0125576,
+        29.7764993
+      ],
+      "map": "https://www.openstreetmap.org/node/3225966914",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"竹巴龙村\" 金沙江 巴塘 2025 2026 摄 村庄 聚落 竹巴龙乡 / \"朱巴龙乡\" \"乡政府\" 乡驻地 芒康 2025 2026 摄 金沙江 两岸 巴塘 竹巴龙乡 / \"金沙江\" \"金沙江大桥\" \"巴塘\" \"西藏欢迎您\" 新桥旧桥 下游 上游 过江 川藏线 两座 2025 / site:chexun.com \"第20次\" \"北京\" \"西藏\" 夏星 2026年 5月 出发 到达成都 第一天 行程 / 夏星 车讯网 第20次进藏 北京 2026年 开车 自驾 起止 时间 \"进藏\" 今年 2026 4月 5月",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7764993%7C99.0125576&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.7764993%7C99.0125576&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://www.chexun.com/2026-06-05/114392015.html"
+      ],
+      "commons": {
+        "cc-zhubalong-east": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7764993%7C99.0125576&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-zhubalong-east": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.7764993%7C99.0125576&gsradius=1400&gslimit=240",
+          "result": 3
+        },
+        "cc-zhubalong-bridge": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "未确定从所标桥面、乡驻地向另一桥或对岸的精确拍摄机位。"
+      },
+      "selected": [],
+      "note": "乡政府办公地址不等于桥头，不能用打卡牌。夏星第 2 天第 1 图近岸见农田和零星楼房，可供两岸组合叙述，不能核到竹巴龙乡驻地核心。"
+    },
+    "zhubalong-bridge": {
+      "name": "竹巴龙金沙江大桥（北桥）",
+      "target": [
+        99.00991145,
+        29.77019718
+      ],
+      "map": "https://www.openstreetmap.org/way/1456188099",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"金沙江大桥\" \"竹巴龙\" \"两座\" 2025 2026 骑行 川藏线 318 游记 自驾 过桥 after:2023-01-01 / \"金沙江大桥\" \"巴塘\" \"芒康\" \"2025年\" 318 site:meipian.cn 巴塘过桥 / \"金沙江大桥\" \"竹巴龙\" \"上游\" \"下游\" 打卡 巴塘 芒康 2024 新旧大桥 桥墩 / \"金沙江大桥\" \"下游\" \"巴塘\" 15孔 川藏 金沙江 318 上游大桥 下游大桥 长度 巴塘 芒康 重建 / \"竹巴龙\" \"金沙江大桥\" \"巴塘\" \"上游\" 318 大桥 跨径 上游桥 交通 设计 两座 2024 2025 / \"金沙江\" \"金沙江大桥\" \"巴塘\" \"西藏欢迎您\" 新桥旧桥 下游 上游 过江 川藏线 两座 2025 / \"巴塘\" \"金沙江下游\" 大桥 \"竹巴\" 下游 G318 泄洪 2023年 重建 桥 / \"金沙江\" \"竹巴笼\" 上游桥 左岸桥台 跨径  国道318 巴塘 竹巴笼大桥 悬臂 灾后恢复重建 川藏界桥 / \"巴塘\" \"上游桥\" \"下游桥\" 国道318 四川 西藏 桥 \"桥\" 建成 2024 2025 巴塘县 金沙江 / site:chexun.com \"第20次\" \"北京\" \"西藏\" 夏星 2026年 5月 出发 到达成都 第一天 行程 / 夏星 车讯网 第20次进藏 北京 2026年 开车 自驾 起止 时间 \"进藏\" 今年 2026 4月 5月 / \"宗拉山\" 骑行 \"垭口\" 巴塘 芒康 2024年 2023年 site:meipian.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+        "https://club.autohome.com.cn/bbs/threadowner/96e6c4d2990990c4/116295677-1.html",
+        "https://www.bilibili.com/opus/920145865024208919",
+        "https://www.meipian.cn/53u4syol",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.meipian.cn/5e7rijqp",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://www.chexun.com/2026-06-05/114392015.html"
+      ],
+      "commons": {
+        "cc-zhubalong-bridge": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "未确定从所标桥面、乡驻地向另一桥或对岸的精确拍摄机位。"
+      },
+      "selected": [],
+      "note": "北桥在乡驻地南，约 330 米外另有南桥。老桥 2009 年上传及 2012 年江面照均排除。夏星第 2 天第 2 图近有断桥，后方两座桥可同时辨认。单张正面过桥照缺明确方位，桥名、门架与现有道路标注均不能独立锁定北桥。"
+    },
+    "zhubalong-south": {
+      "name": "金沙江大桥（南桥）",
+      "target": [
+        99.00939543,
+        29.76723796
+      ],
+      "map": "https://www.openstreetmap.org/way/1456188098",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"金沙江大桥\" \"竹巴龙\" \"两座\" 2025 2026 骑行 川藏线 318 游记 自驾 过桥 after:2023-01-01 / \"金沙江大桥\" \"巴塘\" \"芒康\" \"2025年\" 318 site:meipian.cn 巴塘过桥 / \"金沙江大桥\" \"竹巴龙\" \"上游\" \"下游\" 打卡 巴塘 芒康 2024 新旧大桥 桥墩 / \"金沙江大桥\" \"下游\" \"巴塘\" 15孔 川藏 金沙江 318 上游大桥 下游大桥 长度 巴塘 芒康 重建 / \"竹巴龙\" \"金沙江大桥\" \"巴塘\" \"上游\" 318 大桥 跨径 上游桥 交通 设计 两座 2024 2025 / \"金沙江\" \"金沙江大桥\" \"巴塘\" \"西藏欢迎您\" 新桥旧桥 下游 上游 过江 川藏线 两座 2025 / \"巴塘\" \"金沙江下游\" 大桥 \"竹巴\" 下游 G318 泄洪 2023年 重建 桥 / \"金沙江\" \"竹巴笼\" 上游桥 左岸桥台 跨径  国道318 巴塘 竹巴笼大桥 悬臂 灾后恢复重建 川藏界桥 / \"巴塘\" \"上游桥\" \"下游桥\" 国道318 四川 西藏 桥 \"桥\" 建成 2024 2025 巴塘县 金沙江 / site:chexun.com \"第20次\" \"北京\" \"西藏\" 夏星 2026年 5月 出发 到达成都 第一天 行程 / 夏星 车讯网 第20次进藏 北京 2026年 开车 自驾 起止 时间 \"进藏\" 今年 2026 4月 5月 / \"宗拉山\" 骑行 \"垭口\" 巴塘 芒康 2024年 2023年 site:meipian.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.76723796%7C99.00939543&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.76723796%7C99.00939543&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.76723796%7C99.00939543&gsradius=900&gslimit=100",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+        "https://club.autohome.com.cn/bbs/threadowner/96e6c4d2990990c4/116295677-1.html",
+        "https://www.bilibili.com/opus/920145865024208919",
+        "https://www.meipian.cn/53u4syol",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.meipian.cn/5e7rijqp",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://www.chexun.com/2026-06-05/114392015.html"
+      ],
+      "commons": {
+        "cc-zhubalong-south": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.76723796%7C99.00939543&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-zhubalong-south": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.76723796%7C99.00939543&gsradius=1400&gslimit=240",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "narrow-zhubalong-south": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.76723796%7C99.00939543&gsradius=900&gslimit=100",
+          "result": 3
+        },
+        "cc-zhubalong-bridge": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.77019718%7C99.00991145&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "未确定从所标桥面、乡驻地向另一桥或对岸的精确拍摄机位。"
+      },
+      "selected": [],
+      "note": "南桥与北桥不同。小桥流水人家 2025-07-29 的图中可见“四川欢迎您”和跨江桥，茉莉第 7 天拍到另一座桥。无明确题注、原片定位把门架和某一桥面对应，暂不将它们指定给南桥。"
+    },
+    "zhubalong-west": {
+      "name": "芒康朱巴龙乡驻地",
+      "target": [
+        99.0086762,
+        29.7781558
+      ],
+      "map": "https://www.openstreetmap.org/node/8062854737",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"朱巴龙乡\" \"乡政府\" 乡驻地 芒康 2025 2026 摄 金沙江 两岸 巴塘 竹巴龙乡 / \"竹巴龙村\" 金沙江 巴塘 2025 2026 摄 村庄 聚落 竹巴龙乡 / \"金沙江\" \"金沙江大桥\" \"巴塘\" \"西藏欢迎您\" 新桥旧桥 下游 上游 过江 川藏线 两座 2025 / site:chexun.com \"第20次\" \"北京\" \"西藏\" 夏星 2026年 5月 出发 到达成都 第一天 行程 / 夏星 车讯网 第20次进藏 北京 2026年 开车 自驾 起止 时间 \"进藏\" 今年 2026 4月 5月",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7781558%7C99.0086762&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+        "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://www.chexun.com/2026-06-05/114392015.html"
+      ],
+      "commons": {
+        "cc-zhubalong-west": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7781558%7C99.0086762&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 3
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "未确定从所标桥面、乡驻地向另一桥或对岸的精确拍摄机位。"
+      },
+      "selected": [],
+      "note": "朱巴龙乡指西岸乡驻地，不能取更南的朱巴龙村。小桥流水人家第 73 图是指往朱巴龙乡的路牌，不是乡驻地。夏星两岸图内西岸建筑清楚，但桥北西岸有两片相邻居民面，原摄影说明未指认其一。"
+    },
+    "jiasuding": {
+      "name": "加素顶",
+      "target": [
+        98.6661881,
+        29.7422762
+      ],
+      "map": "https://www.openstreetmap.org/node/3016305100",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"加素顶村\" 芒康 骑行 2025 2024 拍摄 加色顶 海通沟 / \"加素顶\" \"村\" 芒康 村子 照片 \"加色顶\" 川藏 海通沟 翻越 骑行 2024 2025 site:meipian.cn OR site:2bulu.com OR site:8264.com / \"加素顶\" 海通沟 明洞 芒康 骑行 上坡 2026  加素顶村 -攻略 -bilibili -今日头条 / \"宗拉山\" 骑行 \"垭口\" 巴塘 芒康 2024年 2023年 site:meipian.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7422762%7C98.6661881&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.sina.cn/news/detail/5286674080205660.html",
+        "https://www.bilibili.com/opus/920145865024208919",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.chexun.com/2026-05-27/114387529.html"
+      ],
+      "commons": {
+        "cc-jiasuding": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7422762%7C98.6661881&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": 4
+        }
+      },
+      "use": {
+        "place": "留缺",
+        "observation": "无指定观景目标，未采用观景实拍。"
+      },
+      "selected": [],
+      "note": "Commons 为 2007 年、2011 年旧图。Mf乐在骑中所摄沿途照没有逐图说明，第 5 图近处是自行车和公路，远处屋群无法确证为该聚落，帖子日期不作拍摄日。C12 配图是大桥、里程牌、芒康站。新竹海 6 号明洞、兵站都不能替代聚落。"
+    },
+    "zongla-pass": {
+      "name": "宗拉山垭口",
+      "target": [
+        98.623907,
+        29.710157
+      ],
+      "map": "https://www.openstreetmap.org/node/633554202",
+      "query": "site:commons.wikimedia.org 竹巴龙 朱巴龙 金沙江大桥 巴塘 芒康 加素顶 宗拉山 2025 / site:commons.wikimedia.org Zhubalong Batang bridge Zongla pass Markam G318 / \"宗拉山垭口\" 2025年 碑 打卡 2026年 site:meipian.cn / \"宗拉山垭口\" \"2025年\" 拍照 到达 骑行 2024 \"巴塘\" site:2bulu.com OR site:blog.sina.com.cn OR site:club.autohome.com.cn / \"宗拉山\" \"2025年\" 到达垭口 拍摄 骑行 巴塘 芒康 打卡 2025 自驾 标牌 4150米 / \"宗拉山\" 骑行 \"垭口\" 巴塘 芒康 2024年 2023年 site:meipian.cn / \"加素顶村\" 芒康 骑行 2025 2024 拍摄 加色顶 海通沟 / \"金沙江\" \"金沙江大桥\" \"巴塘\" \"西藏欢迎您\" 新桥旧桥 下游 上游 过江 川藏线 两座 2025",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.710157%7C98.623907&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.710157%7C98.623907&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.710157%7C98.623907&gsradius=900&gslimit=100",
+        "https://sichuan.scol.com.cn/ggxw/202408/82598272.html",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://club.autohome.com.cn/bbs/threadowner/9890a2de3e547cb4/112460941-1.html",
+        "https://club.autohome.com.cn/bbs/thread/9890a2de3e547cb4/112460941-1.html",
+        "https://www.meipian.cn/5lfno3df",
+        "https://www.meipian.cn/5nslz4tt",
+        "https://www.sina.cn/news/detail/5286674080205660.html",
+        "https://www.chexun.com/2026-05-27/114387529.html"
+      ],
+      "commons": {
+        "cc-zongla-pass": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.710157%7C98.623907&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "result": "cirrussearch-too-busy-error"
+        },
+        "coord-zongla-pass": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.710157%7C98.623907&gsradius=1400&gslimit=240",
+          "result": 0
+        },
+        "narrow-zongla-pass": {
+          "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.710157%7C98.623907&gsradius=900&gslimit=100",
+          "result": "cirrussearch-too-busy-error"
+        }
+      },
+      "use": {
+        "place": "仅原帖文字外链",
+        "observation": "外望芒康县城的实拍未核到地面机位。"
+      },
+      "selected": [
+        "https://www.meipian.cn/5fz4kpcq"
+      ],
+      "note": "美篇 2025-07-29 当天蓝牌可读山名和标高，可用于地点，读数限标牌。2026 年杜柏禄第 5 天是视频拼图，夏星有蓝牌与车辆的合影，均不如蓝牌近景清楚。汽车之家图片未加载，四川在线第 2 图远眺县城拍摄高度未明，同组有航拍，页面亦声明未经授权不得链接，不作地面观景。"
+    }
+  },
+  "extraLixian": {
+    "li15": {
+      "qs": [
+        "\"2022年1月25日\" \"雪后\" 杂谷脑河峡谷 理县县城 作者 东方IC 双年 图片 视觉中国 摄影"
+      ],
+      "links": [
+        "https://www.sohu.com/a/519115003_204321",
+        "https://paper.people.com.cn/rmrb/images/2022-01/27/04/rmrb2022012704.pdf#page=1",
+        "https://paper.people.com.cn/rmrb/images/2022-01/25/07/rmrb2022012507.pdf#page=1",
+        "https://paper.people.com.cn/rmrbhwb/images/2022-01/25/01/rmrbhwb2022012501.pdf#page=1"
+      ]
+    },
+    "li16": {
+      "qs": [
+        "\"理县县城\" \"夜景\" 摄 2024 2025 理县 城区 杂谷脑 三湘大道  理县城夜景 三湘大桥 四川 阿坝 "
+      ],
+      "links": [
+        "https://www.vjshi.com/watch/24472277.html",
+        "https://www.bidcenter.com.cn/news-201677139-4.html",
+        "https://club.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://www.vjshi.com/so/shipinsucai.html?page=6&wd=%E6%AD%A6%E9%83%BD",
+        "https://club.autohome.com.cn/bbs/threadowner/b155ede968334b36/116421287-1.html"
+      ]
+    },
+    "li17": {
+      "qs": [
+        "site:icphoto.cn 理县县城 阿坝 杂谷脑理县 四川理县县城 2022 2025 雪后 杂谷脑河"
+      ],
+      "links": [
+        "https://www.icphoto.cn/",
+        "https://www.icphoto.cn/?version=2",
+        "https://www.icphoto.cn/staticpage/"
+      ]
+    }
+  },
+  "anonymous": {
+    "weizhou": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_03.jpg",
+      "use": "Commons 可内嵌",
+      "figure": "汶川县东街夜景 03.jpg",
+      "sha256": "aae0fd0d3e2ff0d90284df1d44afc9a3f6533be84107d89b2c8c48517df28e16"
+    },
+    "taoping": {
+      "url": "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=6",
+      "use": "仅原帖文字外链",
+      "figure": "第 6 图",
+      "sha256": "3a39c20e44c80a64267f02e60d66418009890a134cd10721f0e6f3d9f23150d6"
+    },
+    "xuecheng": {
+      "url": "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+      "use": "仅原帖文字外链",
+      "figure": "第 2 图",
+      "sha256": "4cb837b429ea96e758c96d762afa989f1b9616be049f5f3f04bcebf81083875b"
+    },
+    "ganbao": {
+      "url": "https://www.cicphoto.com/cn/view14362786",
+      "use": "仅原帖文字外链",
+      "figure": "第 3 图",
+      "sha256": "1834f15d56293d9637da9f6d68246f9722b0d714beba54fc83da1cbcbb749433"
+    },
+    "yezhi": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%B6%E6%9E%9D%E5%9C%9F%E5%8F%B8%E8%A1%99%E7%BD%B2_%E8%AE%AE%E4%BA%8B%E5%A0%82_2026-06-25_02.jpg",
+      "use": "Commons 可内嵌",
+      "figure": "叶枝土司衙署 议事堂 2026-06-25 02.jpg",
+      "sha256": "a5b57312500f310d120276a792c1bc0a742cbd8e8bc6f4a62012e6d27ce1b131"
+    },
+    "tongle": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%90%8C%E4%B9%90%E6%9D%91_-_2025-05-11_03.jpg",
+      "use": "Commons 可内嵌",
+      "figure": "同乐村 - 2025-05-11 03.jpg",
+      "sha256": "88a32af240bef1fe3c821f5cdbaf86a702126dc7b9abdd71d86895e3de643da6"
+    },
+    "shouguo": {
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%AF%BF%E5%9B%BD%E5%AF%BA_-_%E5%A4%A7%E6%AE%BF_-_2025-05-11_01.jpg",
+      "use": "Commons 可内嵌",
+      "figure": "寿国寺 - 大殿 - 2025-05-11 01.jpg",
+      "sha256": "e5cd5dee861d9c9e69c7b54e20480016f1db6e0758cc5b6a401adae3a25afd39"
+    },
+    "zongla-pass": {
+      "url": "https://www.meipian.cn/5fz4kpcq",
+      "use": "仅原帖文字外链",
+      "figure": "7 月 29 日「宗拉山」路牌图，正文第 68 图",
+      "sha256": "e9d6261a94ba9021a1ea5299ecc481cb4f6527a17278b6faaffba36fd59c7257"
+    },
+    "conditional/banks": {
+      "url": "https://www.chexun.com/2026-05-27/114387529.html",
+      "figure": "「第2天：巴塘到怒江」第 1 图",
+      "use": "仅两岸组合场景。近右东岸有田地和少量楼房，左侧西岸山脚有建筑。桥北西岸有两片相邻居民面，原文没有把照片中每座楼指认到两个乡驻地，不作两个独立地标照。",
+      "sha256": "c9f79d90372aa8861c549bd9ae2ac477af8f56e7a957cc1d5a7fc1f05e65e601"
+    },
+    "conditional/bridges": {
+      "url": "https://www.chexun.com/2026-05-27/114387529.html",
+      "figure": "「第2天：巴塘到怒江」第 2 图",
+      "use": "仅双桥同框场景。此前一张从路边望两岸，第二张明确拍到两桥和遗存，可与卫星双桥分隔、四川在线图中不同桥墩间距比对。不用来说明行车或单桥新旧。",
+      "sha256": "6f375860048810281f83fd29d23fc03e6f3608d20f71da02392a04093975c627"
+    },
+    "conditional/xuecheng-alternate": {
+      "url": "https://www.chinanews.com/tp/2026/11-06/10727560.shtml",
+      "figure": "第 3 图",
+      "use": "实看与署名、拍摄日期齐备。若要求摄影师个人署名，选此替代机关供图。舞龙画面里街巷不及灯笼照完整。",
+      "sha256": "18d24c46b187de08d99ff318457d3c54361769a8bdff72e7ee16153f5d8135c1"
+    },
+    "conditional/crossing": {
+      "url": "https://www.meipian.cn/5fz4kpcq",
+      "figure": "7 月 29 日「四川欢迎您」牌坊，正文第 74 图",
+      "use": "仅跨江场景，勿作南北单桥身份标定。没有坐标，不能单凭红色门架或路牌确认南、北。",
+      "sha256": "c6f9f43c1b23f3a9372d2244d26cbc35f8473ccc72c2fabf10aaace43c763d35"
+    }
+  },
+  "article": {
+    "taoping-channels/1": "采用桃坪羌寨第 6 图展示老寨环境。未找到能同时标定井口与山泉来路的实景。",
+    "tongle-roofs/1": "采用摄于 2025-05-11 的同乐老寨地面远景。只辨屋顶与坡面。",
+    "zhubalong-banks": {
+      "query": "夏星 第20次 川藏南线 金沙江 两桥 巴塘 五月 自驾 离开巴干乡 邦阳山",
+      "checked": [
+        "https://www.chexun.com/2026-05-25/114387137.html",
+        "https://www.chexun.com/2026-05-27/114387529.html",
+        "https://www.chexun.com/2026-06-05/114392015.html"
+      ],
+      "selected": {
+        "1": {
+          "role": "illustration",
+          "title": "近处的旧桥只剩一截，后面两座桥横过金沙江（「第2天：巴塘到怒江」第 2 图）",
+          "source": "夏星 · 车讯网",
+          "url": "https://www.chexun.com/2026-05-27/114387529.html",
+          "takenOn": "2026-05",
+          "dateEvidence": "同一趟行程的第 1 篇（https://www.chexun.com/2026-05-25/114387137.html）记 2006 年 5 月买车，满 20 周岁出发。返程篇（https://www.chexun.com/2026-06-05/114392015.html）记在巴干乡过夜后，次日翻越邦阳山垭口时已是 5 月。第 2 篇标明截至 2026 年 5 月。按作者当次行程限定到月，未细分到日。夏星《第20次从北京去西藏》川藏南线篇，「第2天：巴塘到怒江」第 2 图。"
+        },
+        "2": {
+          "role": "illustration",
+          "title": "金沙江两岸的楼房，近处的绿地沿江岸铺开（「第2天：巴塘到怒江」第 1 图）",
+          "source": "夏星 · 车讯网",
+          "url": "https://www.chexun.com/2026-05-27/114387529.html",
+          "takenOn": "2026-05",
+          "dateEvidence": "同一趟行程的第 1 篇（https://www.chexun.com/2026-05-25/114387137.html）记 2006 年 5 月买车，满 20 周岁出发。返程篇（https://www.chexun.com/2026-06-05/114392015.html）记在巴干乡过夜后，次日翻越邦阳山垭口时已是 5 月。第 2 篇标明截至 2026 年 5 月。按作者当次行程限定到月，未细分到日。夏星《第20次从北京去西藏》川藏南线篇，「第2天：巴塘到怒江」第 1 图。"
+        }
+      },
+      "limits": "两图均无单图 EXIF。由同一趟自驾的起止限定到 2026 年 5 月。第二天第 1 图向北看两岸，第 2 图反向向南看断桥和双桥。只供文中环境比较，未补作四个地点的单独照片。文章编号与拍摄日分开，网址中的日期不计原发日。"
+    }
+  }
+}

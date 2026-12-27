@@ -1,0 +1,1614 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "scope": "三条聚落游线、4 幅群景、14 个地点与三篇分节回图。旧属地只用于核对游记。路网仅核地点与相邻次序，不推断通车、方向车道和进站时间。",
+  "method": "先查聚落、道路和较新地名资料，再按原图钉 WGS84 核对 OSM 点及闭合面重心。技术图形保留原始年份、版本和署名。检查地形时以图集同一 30 米网格三角插值得到 displaySample，四舍五入到 10 米。glo30_bilinear_m 只作独立复算。数值指图钉附近的地形。桥面的离水高度及河流水位均无测量。",
+  "sourceScope": "selected 记录文献是否出现在现行五年资料表。逐项采用范围见地点、群景、审定表和下列专栏记录。未采用的候选只作检索记录，出版日期与内容不用于读者结论。",
+  "trails": {
+    "A": {
+      "itinerary": "汶川县城沿杂谷脑河到朴头镇二道桥",
+      "query": [
+        "汶川 桃坪 薛城 甘堡 理县 317 骑行",
+        "理县 甘堡藏寨 杂谷脑河 石头 2025 site:gov.cn",
+        "2026 薛城隧道 G317 改建 通车 理县 site:gov.cn",
+        "卓克基 西索 梭磨河 官寨 马尔康 2025",
+        "威州镇 汶川县城 国道317 K139+736",
+        "理县县城 杂谷脑镇 理县概况",
+        "阿坝州三家园示范镇之理县杂谷脑镇 阿坝新闻网 梁敏 陈玉昌"
+      ],
+      "checked": [
+        {
+          "source": "A1",
+          "url": "https://abazhou.gov.cn/abxxgk/c105335/202509/c0b91fab0ae04f2b8b5e3b8f4d1b7760.shtml",
+          "published": "2025-09-11",
+          "why": "页首发布时间，汶川县境内 G317 桩号 K139+736 起段至理县交界。",
+          "selected": true
+        },
+        {
+          "source": "A2",
+          "url": "https://www.abazhou.gov.cn/abazhou/c109691/202606/c0ef6062713d4f3e82d4d9a47bc3d09c.shtml",
+          "published": "2026-06-23",
+          "why": "题下日期及首段，威州镇与桩号。",
+          "selected": true
+        },
+        {
+          "source": "A3",
+          "url": "https://www.shudaoit.com/upload/2/20250613/15f000d4-ff2f-4295-b6e6-f290dcfc2b0f.pdf#page=1",
+          "published": "2025-06",
+          "why": "末页落款到月，首页 2.1 高速与 G317 平行，杂谷脑河沿线乡镇次序、鹧鸪山与卓克基。仅核交通走廊。",
+          "selected": false
+        },
+        {
+          "source": "A4",
+          "url": "https://www.bilibili.com/opus/785487842940813314",
+          "published": "2023-04-17",
+          "why": "作者栏 09:33。D2 映秀至汶川，D3、D4、D5 线路及里程逐段列两寨、薛城、县城、二道桥、古尔沟、米亚罗、梭磨、卓克基和市区。只取次序。里程、海拔与道路共线说法不稳定。",
+          "selected": false
+        },
+        {
+          "source": "A5",
+          "url": "https://zhuanti.mct.gov.cn/xcss2024_xcygj/sichuan/detail/7181.html",
+          "published": "2024-07-16",
+          "why": "题下发布时间。行程路线给三站次序和官寨、西索先后，分景点说明定位薛城筹边楼、甘堡坡地石屋。毕棚沟属游览安排，不能理解成国道穿过沟内。",
+          "selected": true
+        },
+        {
+          "source": "A6",
+          "url": "https://abazhou.gov.cn/abazhou/c109718/202608/2a3e3030922c492a862c460444427a08.shtml",
+          "published": "2026-08-11",
+          "why": "题下日期，首段与自然景观段明确临河及路网。",
+          "selected": true
+        },
+        {
+          "source": "A7",
+          "url": "https://www.news.cn/20241125/b2b9b4ba9d2c4718bb519c194ee538d5/c.html",
+          "published": "2024-11-25",
+          "why": "题下 10:10:23、成都电第二段，杂谷脑河畔羌寨和碉楼。",
+          "selected": true
+        },
+        {
+          "source": "A8",
+          "url": "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml",
+          "published": "2024-10-01",
+          "why": "题下日期。国道317汶川至壤塘段途经景区景点列两寨、古尔沟、米亚罗、鹧鸪山和卓克基，非即时通行依据。",
+          "selected": true
+        },
+        {
+          "source": "A9",
+          "url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202605/f916b5af57cf4340ac97ff0375aa665c.shtml",
+          "published": "2026-05-18",
+          "why": "发布时间与首段，薛城镇筹边楼。",
+          "selected": true
+        },
+        {
+          "source": "A10",
+          "url": "https://abazhou.gov.cn/abazhou/c109697/202611/78e51610d45442f2bb304816866f43ab.shtml",
+          "published": "2026-11-27",
+          "why": "题下日期。理县 G317 薛城隧道项记当日管制，区分桃坪至薛城高速、薛南路旧国道及车型。不可据旧路书绘成沿原隧道连续行驶。",
+          "selected": false
+        },
+        {
+          "source": "A11",
+          "url": "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104048/202308/3dadb86baa3a44b4bd0262d5c227d3d9.shtml",
+          "published": "2023-08-23",
+          "why": "题下日期。汶川、理县行分列威州和映秀、杂谷脑、古尔沟、米亚罗等镇。",
+          "selected": false
+        },
+        {
+          "source": "A12",
+          "url": "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml",
+          "published": "2023-10-07",
+          "why": "题下日期，末段项目起讫为朴头镇二道桥与结斯沟陈麻子桥。只取起讫，省道编号为工程时口径。",
+          "selected": true
+        },
+        {
+          "source": "A13",
+          "url": "https://wlt.xizang.gov.cn/xwzx_69/wlyw/wldt/202606/t20260603_543453.html",
+          "published": "2026",
+          "why": "末注原刊年期及文章编号，官网全文 2026-06-03。第一节首段官寨与西索隔河，第二节村寨坡向及纳足沟、梭磨河。未用省道路号和村域高程。",
+          "selected": false
+        },
+        {
+          "source": "A14",
+          "url": "https://www.sohu.com/a/564571418_115960",
+          "published": "2022-07-06",
+          "why": "阿坝新闻网署名账号，题下 18:07 和文末制作人。杂谷脑镇简介首段明确理县县城所在地及 G317。2027-07-07 起过期。",
+          "selected": true
+        },
+        {
+          "source": "A15",
+          "url": "https://sichuan.scol.com.cn/ggxw/202302/58819382.html",
+          "published": "2023-02-23",
+          "why": "标题下 23:47:27。县城东北角住处一段明记东西向沿杂谷脑河布局。",
+          "selected": false
+        }
+      ],
+      "limits": [
+        [
+          "https://www.ablixian.gov.cn/lxrmzf/c100125/201908/9f52e38451304566911dd3137cfff364.shtml",
+          "县城所在地为杂谷脑镇，但旧址标2026-03-06，缺实质修订证据。"
+        ],
+        [
+          "https://www.ablixian.gov.cn/lxrmzf/c100131/201908/8884b44402cf4725a58ed892ca3844fe.shtml",
+          "标2026-03-23，正文仍使用2018年年报数据，不单独据此定县城。"
+        ]
+      ]
+    },
+    "B": {
+      "itinerary": "茨中大桥沿德维公路到叶枝，东岸进同乐村",
+      "query": [
+        "茨中 叶枝 同乐 南下 澜沧江 维西 公路 游记",
+        "民夫子 甲辰 寿国寺 同乐 叶枝 茨中",
+        "德钦县 叶枝镇 同乐村 行政区划 划归 维西",
+        "德维公路 叶枝段 改线 澜沧江 同乐",
+        "维西县城 保和镇 永春河 攀天阁 澜沧江 2025",
+        "德钦县同乐村 古乐欢歌傈僳情 云南日报 2025年7月3日"
+      ],
+      "checked": [
+        {
+          "source": "B1",
+          "url": "https://rbhrc.pku.edu.cn/info/1218/2912.htm",
+          "published": "2025-07-10",
+          "why": "页首发布日期，区位环境的水文环境段，西岸二级阶地。",
+          "selected": true
+        },
+        {
+          "source": "B2",
+          "url": "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html",
+          "published": "2025-07-04",
+          "why": "题下 08:26:23，首段、图注 1、2。叶枝走德维线、跨澜沧江到茨中教堂。德贡公路是后续行程。",
+          "selected": true
+        },
+        {
+          "source": "B3",
+          "url": "https://blog.sina.com.cn/s/blog_4cbd72290102z7pv.html",
+          "published": "2025-07-03",
+          "why": "题下 08:26:30，前三段。同乐到镇上再看衙署，江边坝地、叶枝村内的院落。",
+          "selected": true
+        },
+        {
+          "source": "B4",
+          "url": "https://blog.sina.com.cn/s/blog_4cbd72290102z7pt.html",
+          "published": "2025-07-02",
+          "why": "题下 08:26:18，开头、图注 1 至 5 和末尾。寿国寺沿澜沧江东岸走山路到老寨，再到叶枝镇。木楞房与山下新住宅分开。",
+          "selected": true
+        },
+        {
+          "source": "B5",
+          "url": "https://blog.sina.com.cn/s/blog_4cbd72290102z7ps.html",
+          "published": "2025-07-01",
+          "why": "题下 08:26:12，首二段。由维西县城北上到康普乡岔枝村寿国寺。",
+          "selected": true
+        },
+        {
+          "source": "B6",
+          "url": "https://deqin.gov.cn/file/diqing/deqin/file/20250718/1752799291679096415.pdf#page=4",
+          "published": "2025-06",
+          "why": "封面编制时间到月，正文第一章背景第1至2页引国函〔2024〕114号及云南省通知，叶枝镇、巴迪乡划归德钦。",
+          "selected": false
+        },
+        {
+          "source": "B7",
+          "url": "https://deqin.gov.cn/xwzx/dqxw/202504/20250430_226810.html",
+          "published": "2025-04-30",
+          "why": "落款日。工程范围首段，自叶枝镇北侧起沿江向南，经同乐北侧跨江接东岸 S237，区分过境方案和沿江进镇的原线。",
+          "selected": false
+        },
+        {
+          "source": "B8",
+          "url": "https://www.xgll.com.cn/xwzx/2025-01/09/content_435262.htm",
+          "published": "2025-01-09",
+          "why": "题下 10:03:16。保和镇永宁及维西县城区四社区段。",
+          "selected": false
+        },
+        {
+          "source": "B9",
+          "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk13/202511/t20251117_1133996_wh.html",
+          "published": "2025-07-24",
+          "why": "文末落款，资金支持段标明澜沧江支流永春河。",
+          "selected": false
+        },
+        {
+          "source": "B10",
+          "url": "https://www.yndaily.com/html/2025/yunxinwen_0703/136056.html",
+          "published": "2025-07-03",
+          "why": "题下 20:34:31 和首段明确同日云南日报6—7版原刊。同乐村一节开头三段，德钦县叶枝镇、向南山坡、三角坡顶与木楞房。",
+          "selected": true
+        },
+        {
+          "source": "B11",
+          "url": "https://www.yndaily.com/html/2026/zhoushi_0514/142415.html",
+          "published": "2026-05-14",
+          "why": "题下 03:12:15，第二段明确叶枝镇划归德钦县。限现属与旧称，不推定迁入或工程全线建成。",
+          "selected": true
+        }
+      ],
+      "limits": [
+        [
+          "https://www.ynxc.gov.cn/html/2025/focus_0703/3025964.html",
+          "转发云南日报。改用能核到当日6—7版的云南日报原文 B10。"
+        ],
+        [
+          "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/155/107012.html",
+          "未打开政府原文，不用检索摘要中同乐与叶枝村南北邻接表述。"
+        ],
+        [
+          "https://www.xgll.com.cn/xwzx/2022-06/09/content_393909.htm",
+          "全文未开，未据摘要为维西县城画进城路。"
+        ]
+      ]
+    },
+    "C": {
+      "itinerary": "巴塘县城跨金沙江到芒康县城",
+      "query": [
+        "site:gov.cn 巴塘 芒康 竹巴龙 金沙江 大桥 海通沟 宗拉山 改建",
+        "朱巴龙乡 芒康县 金沙江 site:changdu.gov.cn",
+        "川藏情深 金沙江畔琴声悠扬 四川在线",
+        "水磨沟村 巴塘 竹巴龙 国道318",
+        "海通沟 宗拉山 拉乌山 芒康 2025 2026 自驾游记",
+        "宗拉山 加素顶 海通沟 村 芒康",
+        "加素顶 318 海通沟 2025 芒康县 加色顶 宗拉山"
+      ],
+      "checked": [
+        {
+          "source": "C1",
+          "url": "https://www.batang.gov.cn/gsgg1/article/601910",
+          "published": "2024-08-14",
+          "why": "页首 10:44:46，首段工程名称及征收范围。核对夏邛镇、竹巴龙乡相关村，仅证项目涉及土地。",
+          "selected": true
+        },
+        {
+          "source": "C2",
+          "url": "https://www.batang.gov.cn/xzhen/article/278487",
+          "published": "2022-07-21",
+          "why": "题下 08:18:29，办公地址及乡情首段，巴塘竹巴龙村与乡的西界。2027-07-22 起过期。",
+          "selected": true
+        },
+        {
+          "source": "C3",
+          "url": "https://www.sc.gov.cn/10462/zfwjts/2023/4/10/0c40abdd6d864a89906e512a02372c4a/files/%E5%B7%9D%E5%BA%9C%E8%A7%842%E5%8F%B7%E5%85%AC%E5%BC%80%E7%89%88.pdf#page=5",
+          "published": "2023-04-04",
+          "why": "川府规〔2023〕2号署日，附件第19行。国道318线、巴塘县竹巴龙乡金沙江大桥旁和相邻芒康县。",
+          "selected": false
+        },
+        {
+          "source": "C4",
+          "url": "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+          "published": "2024-09-14",
+          "why": "标题下 00:05:05。公路分局伍加智回忆段及紧接的双桥说明，乡长土登曲批采访前后清楚分列东岸竹巴龙、西岸朱巴龙。",
+          "selected": true
+        },
+        {
+          "source": "C5",
+          "url": "https://mangkang.changdu.gov.cn/mkx/c101895/202506/e4c56eed7cac48e5871d4d2168d6f37f.shtml",
+          "published": "2025-06-27",
+          "why": "发布时间、附件表中西藏自治区昌都市芒康县朱巴龙乡文件名。",
+          "selected": true
+        },
+        {
+          "source": "C6",
+          "url": "https://www.news.cn/local/20251218/a636e1f21aa745e5beba8f445f7a2cbe/c.html",
+          "published": "2025-12-18",
+          "why": "题下 18:08:03，卡麦换流站段，芒康县朱巴龙乡。仅用于核字，站址不能指代乡驻地。",
+          "selected": false
+        },
+        {
+          "source": "C7",
+          "url": "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
+          "published": "2025-07-23",
+          "why": "游记末发布时间，川藏交界金沙江大桥小节，巴塘县城、竹巴龙金沙江大桥、海通沟、芒康县城。仅取次序。",
+          "selected": true
+        },
+        {
+          "source": "C8",
+          "url": "https://club.autohome.com.cn/bbs/threadowner/96e6c4d2990990c4/116295677-1.html",
+          "published": "2026-09-29",
+          "why": "作者栏 17:22:03。2026年7月行程第五天末两段，巴塘、金沙江桥区两桥、海通沟、宗拉山和芒康。不采共线编号、路况和检查站。",
+          "selected": false
+        },
+        {
+          "source": "C9",
+          "url": "https://sichuan.scol.com.cn/ggxw/202408/82598272.html",
+          "published": "2024-08-30",
+          "why": "题下 19:42:58，现场首段和国道图注，芒康县宗拉山垭口在 G318。",
+          "selected": true
+        },
+        {
+          "source": "C10",
+          "url": "https://club.autohome.com.cn/bbs/thread/abf2d4ed0fbf5b9f/108818975-1.html",
+          "published": "2024-07-29",
+          "why": "题下 17:36:46，第四天7月10日实走正文跨江后到宗拉山、芒康、拉乌山、如美，未采用该日开头列序混乱的计划。",
+          "selected": false
+        },
+        {
+          "source": "C11",
+          "url": "https://you.ctrip.com/travels/tibet100003/4114456.html",
+          "published": "2023-10-09",
+          "why": "游记末发布时间。9月22日下午至23日早上，如美在芒康县城以西、如美出发经拉乌山，后文红拉山在214往盐井方向。",
+          "selected": false
+        },
+        {
+          "source": "C12",
+          "url": "https://www.bilibili.com/opus/920145865024208919",
+          "published": "2024-04-14",
+          "why": "作者栏14:35，开头交代上年骑行轨迹。第38节最后两段，在加素顶村后爬坡翻过山口下到芒康县城。仅取聚落名和先后，桥名加色顶中桥不据以改村名。该节金沙江流向、同音乡名和海拔不采。",
+          "selected": true
+        }
+      ],
+      "limits": [
+        [
+          "https://sichuan.scol.com.cn/ggxw/202112/58380473.html",
+          "2021-12-30 四川在线《国道318线竹巴龙金沙江大桥正式建成通车》报2021年12月底已通，与C4记载两桥2022、2023年建成口径不一。2026-12-31起超期，不采用具体年份。"
+        ],
+        [
+          "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/202208/W020220809661723665372.pdf#page=111",
+          "2022年8月环评旧写芒康县竹巴龙乡。按 C5 C6 新资料取朱巴龙乡。"
+        ],
+        [
+          "https://files.gzz.gov.cn/upload/fujian/file/2024/1/fujian_2024010915465984.pdf#page=28",
+          "水磨沟村建设项目写 G318 沿线，封面未见刊期。不按上传日期采用，水磨沟服务区与村庄关系未核。"
+        ]
+      ]
+    }
+  },
+  "choices": [
+    "汶川县城用威州，映秀镇沿用旧图钉。薛城标镇，北侧孟屯沟接杂谷脑河，文旅部写筹边楼时说的南沟不可混用。不标楼。理小路只在二道桥接续，毕棚沟另进。理县段不把施工期公告写成通行建议。",
+    "村名与乡镇调整交叉检索「2024 叶枝 巴迪 维西 德钦 云南日报」。2026 年 5 月 14 日原报补足行政调整证据。避开不能直开的方案。沿德维公路在两个不同路口转向东侧山坡，不把改线方案写成既成路线，不把叶枝土司衙署作为新县城标志。寿国寺定位寺院整体。",
+    "金沙江两桥只按北、南区分。两面中心约相距 330 米。西岸驻地另在北面，村点和乡点有别。经海通沟看加素顶，只取聚落写法和越岭先后，不从加色顶桥名推定行政层级。宗拉山按 2024 年 8 月 30 日四川在线实地报道列约 4150 米，标牌照与之相合。剖面仍取 30 米网格。"
+  ],
+  "columns": [
+    {
+      "id": "taoping-channels",
+      "query": [
+        "桃坪羌寨 暗沟 井口 Bouchra",
+        "桃坪 羌寨 山泉 活动石板 出水口 磨坊"
+      ],
+      "sources": [
+        "http://jilu.china.com.cn/2026-08/26/content_43482183.htm",
+        "https://www.news.cn/20241125/b2b9b4ba9d2c4718bb519c194ee538d5/c.html",
+        "https://qxcm.tsjc.tsinghua.edu.cn/pc/gjxw/2024-10-11/3dasrh2zmAdcppjF.html",
+        "https://abazhou.gov.cn/abazhou/c109718/202608/2a3e3030922c492a862c460444427a08.shtml"
+      ],
+      "choice": "保留当事人游记、取水与出水口旧磨坊，未定位具体井口或写成今天仍有五座磨坊。旧山名不唯一，不采用。中国网记录中国按 HTTP 原文无登录核读。HTTPS 证书主机名不合。回地图检查房前河弯和寨后深沟，不将河水当作山泉。第 1 节实拍只认碉楼、石阶与房屋。"
+    },
+    {
+      "id": "tongle-roofs",
+      "query": [
+        "同乐村 老寨 屋顶 压石 木楞房",
+        "同乐村 汉英 秋收 玉米秆 粮草架"
+      ],
+      "sources": [
+        "https://www.yndaily.com/html/2025/yunxinwen_0703/136056.html",
+        "https://paper.people.com.cn/rmrb/html/2024-08/31/nw.D110000renmrb_20240831_1-08.htm",
+        "https://zjnews.zjol.com.cn/zjnews/202410/t20241023_30597418.shtml"
+      ],
+      "choice": "《人民日报》石阶见闻与《浙江日报》秋收采访分开，未把在老屋做饭写成常住。屋顶合照从南面坡地望向老寨。回图从老寨看南侧沟谷，方向相反。不可据此图辨认石块、屋主或粮仓。"
+    },
+    {
+      "id": "zhubalong-banks",
+      "query": [
+        "竹巴龙 朱巴龙 普布 拉姆 乡政府",
+        "两座金沙江大桥 竹巴龙 巴塘 跨江"
+      ],
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202409/82607944.html",
+        "https://www.batang.gov.cn/xzhen/article/278487",
+        "https://mangkang.changdu.gov.cn/mkx/c101895/202506/e4c56eed7cac48e5871d4d2168d6f37f.shtml"
+      ],
+      "choice": "按四川在线受访者的经历，跨江时间限当时个案，不推算通用自驾时长。读者回图看到两岸乡驻地和桥位，不标商店、学校和娘家。与岗托村相接，只比两地怎样过江。"
+    }
+  ],
+  "geometry": {
+    "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright · Copernicus DEM GLO-30 used as a bilinear cross-check. Approximate geometry only, not a travel guide.",
+    "points": {
+      "weizhou": {
+        "id": 1700680482,
+        "label": "汶川县",
+        "pin": [
+          103.5823756,
+          31.4800844
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 1325.7,
+        "river": [
+          560896242,
+          86.8,
+          "left",
+          103.5823406,
+          31.4808662
+        ],
+        "photo_to_pin_m_bearing_deg": [
+          64.4,
+          16.5
+        ],
+        "confluence": [
+          2118839739,
+          [
+            103.5821266,
+            31.4808592
+          ],
+          [
+            89.1,
+            344.6
+          ],
+          [
+            "杂谷脑河",
+            "岷江",
+            "岷江"
+          ]
+        ],
+        "map": "https://www.openstreetmap.org/node/1700680482",
+        "version": 26,
+        "method": "node",
+        "target": "威州镇城区，不用映秀镇",
+        "displaySample": 1330,
+        "core": "core-weizhou",
+        "scene": "S2C_48RUV_20261030_0_L2A",
+        "middle": "close-zagunao"
+      },
+      "taoping": {
+        "id": 4440824693,
+        "label": "桃坪羌寨",
+        "pin": [
+          103.4567704,
+          31.5570036
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 1441.3,
+        "river": [
+          157818597,
+          59.7,
+          "left",
+          103.4570351,
+          31.5565148
+        ],
+        "map": "https://www.openstreetmap.org/node/4440824693",
+        "version": 1,
+        "method": "node",
+        "target": "羌寨景点节点，不用桃坪镇或高速收费站",
+        "displaySample": 1440,
+        "core": "core-taoping",
+        "scene": "S2C_48RUV_20261030_0_L2A",
+        "middle": "close-zagunao"
+      },
+      "xuecheng": {
+        "id": 1700680528,
+        "label": "薛城镇",
+        "pin": [
+          103.309391,
+          31.5528583
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 1601.4,
+        "river": [
+          157818779,
+          109.5,
+          "right",
+          103.3086544,
+          31.5536189
+        ],
+        "confluence": [
+          1700695489,
+          [
+            103.3091245,
+            31.5539519
+          ],
+          [
+            123.9,
+            348.2
+          ],
+          [
+            "杂谷脑河",
+            "杂谷脑河",
+            "孟屯沟"
+          ]
+        ],
+        "map": "https://www.openstreetmap.org/node/1700680528",
+        "version": 7,
+        "method": "node",
+        "target": "镇区地名点，未核筹边楼单体",
+        "displaySample": 1600,
+        "core": "core-xuecheng",
+        "scene": "S2C_48RUV_20261030_0_L2A",
+        "middle": "close-zagunao"
+      },
+      "ganbao": {
+        "id": 12293320152,
+        "label": "甘堡藏寨",
+        "pin": [
+          103.198533,
+          31.4868476
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 1810.0,
+        "river": [
+          157818779,
+          232.2,
+          "left",
+          103.1984722,
+          31.4847553
+        ],
+        "map": "https://www.openstreetmap.org/node/12293320152",
+        "version": 1,
+        "method": "node",
+        "target": "藏寨具名位置，不用甘堡乡",
+        "displaySample": 1810,
+        "core": "core-ganbao",
+        "scene": "S2C_48RUV_20261030_0_L2A",
+        "middle": "close-zagunao"
+      },
+      "lixian": {
+        "id": 4721795955,
+        "label": "理县",
+        "pin": [
+          103.1654927,
+          31.4385338
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 1866.0,
+        "river": [
+          157818779,
+          160.5,
+          "right",
+          103.1658158,
+          31.4399544
+        ],
+        "map": "https://www.openstreetmap.org/node/4721795955",
+        "version": 19,
+        "method": "node",
+        "target": "杂谷脑镇城区，县城城市节点",
+        "displaySample": 1870,
+        "core": "core-lixian",
+        "scene": "S2C_48RUV_20261030_0_L2A",
+        "middle": "close-zagunao"
+      },
+      "yezhi": {
+        "id": 737769638,
+        "label": "叶枝土司衙署",
+        "pin": [
+          99.04672804,
+          27.70223981
+        ],
+        "error_m": 0.0005,
+        "glo30_bilinear_m": 1800.7,
+        "river": [
+          26334137,
+          487.6,
+          "left",
+          99.0417806,
+          27.7022279
+        ],
+        "photo_to_pin_m_bearing_deg": [
+          13.6,
+          48.3
+        ],
+        "map": "https://www.openstreetmap.org/way/737769638",
+        "version": 4,
+        "method": "polygon",
+        "target": "叶枝村内衙署院落，不能代替整个镇或新县城",
+        "displaySample": 1800,
+        "core": "core-yezhi",
+        "scene": "S2A_47RML_20261114_0_L2A",
+        "middle": "close-yezhi-valley"
+      },
+      "tongle": {
+        "id": 3757020873,
+        "label": "同乐",
+        "pin": [
+          99.0614797,
+          27.6595264
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 2225.1,
+        "river": [
+          26334137,
+          2541.5,
+          "left",
+          99.0432608,
+          27.6757373
+        ],
+        "photo_to_pin_m_bearing_deg": [
+          454.4,
+          347.1
+        ],
+        "map": "https://www.openstreetmap.org/node/3757020873",
+        "version": 4,
+        "method": "node",
+        "target": "东岸山坡居民面内的村落兼景点节点，与山下新居分开",
+        "displaySample": 2230,
+        "core": "core-tongle",
+        "scene": "S2A_47RML_20261114_0_L2A",
+        "middle": "close-yezhi-valley"
+      },
+      "shouguo": {
+        "id": 1527792363,
+        "label": "康普寿国寺",
+        "pin": [
+          99.01450875,
+          27.64042148
+        ],
+        "error_m": 0.0004,
+        "glo30_bilinear_m": 2087.0,
+        "river": [
+          26334137,
+          1007.2,
+          "left",
+          99.0058728,
+          27.6355735
+        ],
+        "photo_to_pin_m_bearing_deg": [
+          107.3,
+          39.5
+        ],
+        "map": "https://www.openstreetmap.org/way/1527792363",
+        "version": 1,
+        "method": "polygon",
+        "target": "岔枝村内寺院整体，不用单体建筑或村址",
+        "displaySample": 2090,
+        "core": "core-shouguo",
+        "scene": "S2A_47RML_20261114_0_L2A",
+        "middle": "close-yezhi-valley"
+      },
+      "zhubalong-east": {
+        "id": 3225966914,
+        "label": "竹巴龙乡",
+        "pin": [
+          99.0125576,
+          29.7764993
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 2482.3,
+        "river": [
+          435138226,
+          189.9,
+          "left",
+          99.0106067,
+          29.7767092
+        ],
+        "map": "https://www.openstreetmap.org/node/3225966914",
+        "version": 11,
+        "method": "node",
+        "target": "巴塘县东岸乡驻地，竹巴龙村另有节点",
+        "displaySample": 2480,
+        "core": "core-zhubalong-east",
+        "scene": "S2A_47RMN_20261025_0_L2A",
+        "middle": "close-zhubalong"
+      },
+      "zhubalong-bridge": {
+        "id": 1456188099,
+        "label": "竹巴龙金沙江大桥",
+        "pin": [
+          99.00991145,
+          29.77019718
+        ],
+        "error_m": 0.0004,
+        "glo30_bilinear_m": 2470.0,
+        "road": [
+          1099873992,
+          0.8,
+          "right",
+          99.009913,
+          29.7702045
+        ],
+        "map": "https://www.openstreetmap.org/way/1456188099",
+        "version": 1,
+        "method": "polygon",
+        "target": "北桥面，OSM 过桥路标旧国道编号",
+        "displaySample": 2470,
+        "core": "core-zhubalong-east",
+        "scene": "S2A_47RMN_20261025_0_L2A",
+        "middle": "close-zhubalong"
+      },
+      "zhubalong-south": {
+        "id": 1456188098,
+        "label": "金沙江大桥",
+        "pin": [
+          99.00939543,
+          29.76723796
+        ],
+        "error_m": 0.0006,
+        "glo30_bilinear_m": 2469.0,
+        "road": [
+          1099873993,
+          1.8,
+          "right",
+          99.0093946,
+          29.7672542
+        ],
+        "map": "https://www.openstreetmap.org/way/1456188098",
+        "version": 1,
+        "method": "polygon",
+        "target": "南桥面，G318 过江",
+        "displaySample": 2470,
+        "core": "core-zhubalong-east",
+        "scene": "S2A_47RMN_20261025_0_L2A",
+        "middle": "close-zhubalong"
+      },
+      "zhubalong-west": {
+        "id": 8062854737,
+        "label": "朱巴龙乡",
+        "pin": [
+          99.0086762,
+          29.7781558
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 2496.6,
+        "river": [
+          435138226,
+          189.7,
+          "right",
+          99.0106376,
+          29.7782237
+        ],
+        "map": "https://www.openstreetmap.org/node/8062854737",
+        "version": 6,
+        "method": "node",
+        "target": "芒康县西岸乡驻地，靠 S201。朱巴龙村在南，不能混用",
+        "displaySample": 2500,
+        "core": "core-zhubalong-east",
+        "scene": "S2A_47RMN_20261025_0_L2A",
+        "middle": "close-zhubalong"
+      },
+      "jiasuding": {
+        "id": 3016305100,
+        "label": "加素顶",
+        "pin": [
+          98.6661881,
+          29.7422762
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 3599.9,
+        "map": "https://www.openstreetmap.org/node/3016305100",
+        "version": 6,
+        "method": "node",
+        "target": "山脚小聚落，不定行政级别，海通沟内另有兵站，不代用",
+        "displaySample": 3600,
+        "core": "core-jiasuding",
+        "scene": "S2C_47RMN_20261225_0_L2A",
+        "middle": "close-zongla"
+      },
+      "zongla-pass": {
+        "id": 633554202,
+        "label": "宗拉",
+        "pin": [
+          98.623907,
+          29.710157
+        ],
+        "error_m": 0.0,
+        "glo30_bilinear_m": 4148.7,
+        "map": "https://www.openstreetmap.org/node/633554202",
+        "version": 4,
+        "method": "node",
+        "target": "G318 地表山口节点，OSM 名宗拉，新闻用全名",
+        "displaySample": 4150,
+        "core": "core-zongla-pass",
+        "scene": "S2C_47RMN_20261225_0_L2A",
+        "middle": "close-zongla"
+      }
+    },
+    "road": {
+      "A-G317": [
+        {
+          "from": "weizhou",
+          "to": "taoping",
+          "start": [
+            103.5823403,
+            31.4814206
+          ],
+          "end": [
+            103.4572172,
+            31.5568148
+          ],
+          "length_check_m": 16843,
+          "nodes": 318
+        },
+        {
+          "from": "taoping",
+          "to": "xuecheng",
+          "start": [
+            103.4572172,
+            31.5568148
+          ],
+          "end": [
+            103.3083564,
+            31.5540319
+          ],
+          "length_check_m": 16034,
+          "nodes": 214
+        },
+        {
+          "from": "xuecheng",
+          "to": "ganbao",
+          "start": [
+            103.3083564,
+            31.5540319
+          ],
+          "end": [
+            103.1992882,
+            31.4848498
+          ],
+          "length_check_m": 14110,
+          "nodes": 216
+        },
+        {
+          "from": "ganbao",
+          "to": "lixian",
+          "start": [
+            103.1992882,
+            31.4848498
+          ],
+          "end": [
+            103.1653747,
+            31.4397111
+          ],
+          "length_check_m": 7645,
+          "nodes": 120
+        },
+        {
+          "from": "lixian",
+          "to": "erdaoqiao",
+          "start": [
+            103.1653747,
+            31.4397111
+          ],
+          "end": [
+            103.0712086,
+            31.407029
+          ],
+          "length_check_m": 14101,
+          "nodes": 250
+        }
+      ],
+      "A-without-Xuecheng-tunnel": [
+        {
+          "from": "taoping",
+          "to": "xuecheng",
+          "start": [
+            103.4566212,
+            31.5570239
+          ],
+          "end": [
+            103.3093541,
+            31.5524409
+          ],
+          "length_check_m": 16379,
+          "nodes": 279
+        },
+        {
+          "from": "xuecheng",
+          "to": "ganbao",
+          "start": [
+            103.3093541,
+            31.5524409
+          ],
+          "end": [
+            103.198083,
+            31.486435
+          ],
+          "length_check_m": 15217,
+          "nodes": 230
+        }
+      ],
+      "B-S237": [
+        {
+          "from": "cizhong-bridge",
+          "to": "yezhi",
+          "start": [
+            98.9118546,
+            28.0282596
+          ],
+          "end": [
+            99.0483664,
+            27.7013587
+          ],
+          "length_check_m": 48787,
+          "nodes": 800,
+          "lancang_crossings": []
+        },
+        {
+          "from": "yezhi",
+          "to": 13999497158,
+          "start": [
+            99.0483664,
+            27.7013587
+          ],
+          "end": [
+            99.0352688,
+            27.6721183
+          ],
+          "length_check_m": 4622,
+          "nodes": 64,
+          "lancang_crossings": []
+        },
+        {
+          "from": 13999497158,
+          "to": 549713128,
+          "start": [
+            99.0352688,
+            27.6721183
+          ],
+          "end": [
+            99.0053914,
+            27.6550965
+          ],
+          "length_check_m": 3991,
+          "nodes": 53,
+          "lancang_crossings": []
+        }
+      ],
+      "B-Tongle": [
+        {
+          "from": 13999497158,
+          "to": "tongle",
+          "start": [
+            99.0352688,
+            27.6721183
+          ],
+          "end": [
+            99.061393,
+            27.6595317
+          ],
+          "length_check_m": 6171,
+          "nodes": 591,
+          "lancang_crossings": []
+        }
+      ],
+      "B-Shouguosi": [
+        {
+          "from": 549713128,
+          "to": "shouguo",
+          "start": [
+            99.0053914,
+            27.6550965
+          ],
+          "end": [
+            99.0149781,
+            27.6396934
+          ],
+          "length_check_m": 3310,
+          "nodes": 245,
+          "lancang_crossings": []
+        }
+      ],
+      "C-G318-G215-link": [
+        {
+          "from": "batang",
+          "to": "zhubalong-east",
+          "start": [
+            99.1061902,
+            30.0070728
+          ],
+          "end": [
+            99.0132693,
+            29.7769923
+          ],
+          "length_check_m": 30807,
+          "nodes": 544
+        },
+        {
+          "from": "zhubalong-east",
+          "to": "zhubalong-south",
+          "start": [
+            99.0132693,
+            29.7769923
+          ],
+          "end": [
+            99.0094045,
+            29.7672546
+          ],
+          "length_check_m": 1289,
+          "nodes": 20
+        },
+        {
+          "from": "zhubalong-south",
+          "to": "jiasuding",
+          "start": [
+            99.0094045,
+            29.7672546
+          ],
+          "end": [
+            98.6671396,
+            29.7417196
+          ],
+          "length_check_m": 54305,
+          "nodes": 1194
+        },
+        {
+          "from": "jiasuding",
+          "to": "zongla-pass",
+          "start": [
+            98.6671396,
+            29.7417196
+          ],
+          "end": [
+            98.623907,
+            29.710157
+          ],
+          "length_check_m": 9802,
+          "nodes": 251,
+          "s202_junction": [
+            [
+              9673505033,
+              [
+                98.6647814,
+                29.7412283
+              ]
+            ]
+          ]
+        },
+        {
+          "from": "zongla-pass",
+          "to": "mangkang",
+          "start": [
+            98.623907,
+            29.710157
+          ],
+          "end": [
+            98.5949344,
+            29.6959423
+          ],
+          "length_check_m": 5378,
+          "nodes": 132
+        }
+      ],
+      "C-north": [
+        {
+          "from": "zhubalong-east",
+          "to": 11308789249,
+          "start": [
+            99.0129222,
+            29.7765974
+          ],
+          "end": [
+            99.0118612,
+            29.7699007
+          ],
+          "length_check_m": 1103,
+          "nodes": 24
+        },
+        {
+          "from": 11308789249,
+          "to": 10068876994,
+          "start": [
+            99.0118612,
+            29.7699007
+          ],
+          "end": [
+            99.0079593,
+            29.7705092
+          ],
+          "length_check_m": 383,
+          "nodes": 2
+        },
+        {
+          "from": 10068876994,
+          "to": "zhubalong-west",
+          "start": [
+            99.0079593,
+            29.7705092
+          ],
+          "end": [
+            99.0091788,
+            29.7781405
+          ],
+          "length_check_m": 967,
+          "nodes": 26
+        }
+      ],
+      "C-west": [
+        {
+          "from": "zhubalong-west",
+          "to": "jiasuding",
+          "start": [
+            99.0091788,
+            29.7781405
+          ],
+          "end": [
+            98.6671396,
+            29.7417196
+          ],
+          "length_check_m": 55402,
+          "nodes": 1209
+        }
+      ]
+    },
+    "s202_peering": [
+      [
+        9673505033,
+        [
+          98.6647814,
+          29.7412283
+        ],
+        [
+          178.9,
+          229.5
+        ]
+      ]
+    ],
+    "s237_connections": {
+      "13999497158": [
+        [
+          99.0352688,
+          27.6721183
+        ],
+        [
+          [
+            43541217,
+            "德勐线",
+            "S237",
+            "primary"
+          ],
+          [
+            1536765237,
+            null,
+            null,
+            "unclassified"
+          ]
+        ]
+      ],
+      "549713128": [
+        [
+          99.0053914,
+          27.6550965
+        ],
+        [
+          [
+            43541217,
+            "德勐线",
+            "S237",
+            "primary"
+          ],
+          [
+            43617056,
+            "岔枝公路",
+            null,
+            "unclassified"
+          ]
+        ]
+      ]
+    },
+    "pass_routes": [
+      [
+        [
+          30,
+          [
+            98.62408,
+            29.710377
+          ],
+          4150.8
+        ],
+        [
+          204,
+          [
+            98.62532,
+            29.710465
+          ],
+          4147.1
+        ],
+        [
+          407,
+          [
+            98.625428,
+            29.708773
+          ],
+          4141.5
+        ],
+        [
+          601,
+          [
+            98.627035,
+            29.709572
+          ],
+          4129.6
+        ],
+        [
+          809,
+          [
+            98.626703,
+            29.711092
+          ],
+          4115.3
+        ],
+        [
+          1020,
+          [
+            98.626948,
+            29.712978
+          ],
+          4105.5
+        ],
+        [
+          1270,
+          [
+            98.627528,
+            29.715163
+          ],
+          4090.6
+        ],
+        [
+          1436,
+          [
+            98.627957,
+            29.716617
+          ],
+          4080.8
+        ],
+        [
+          1610,
+          [
+            98.627828,
+            29.718157
+          ],
+          4069.8
+        ]
+      ],
+      [
+        [
+          36,
+          [
+            98.623648,
+            29.709922
+          ],
+          4145.7
+        ],
+        [
+          253,
+          [
+            98.62146,
+            29.709535
+          ],
+          4132.9
+        ],
+        [
+          509,
+          [
+            98.618882,
+            29.710005
+          ],
+          4117.8
+        ],
+        [
+          614,
+          [
+            98.617853,
+            29.710303
+          ],
+          4110.5
+        ],
+        [
+          824,
+          [
+            98.615693,
+            29.710293
+          ],
+          4100.2
+        ],
+        [
+          1098,
+          [
+            98.613729,
+            29.7086915
+          ],
+          4086.1
+        ],
+        [
+          1211,
+          [
+            98.614163,
+            29.70783
+          ],
+          4081.2
+        ],
+        [
+          1413,
+          [
+            98.6123288,
+            29.7071459
+          ],
+          4070.7
+        ],
+        [
+          1632,
+          [
+            98.610713,
+            29.705808
+          ],
+          4055.3
+        ]
+      ]
+    ],
+    "tongle_N_S_profile": [
+      [
+        300,
+        2316.4
+      ],
+      [
+        250,
+        2303.9
+      ],
+      [
+        200,
+        2287.2
+      ],
+      [
+        150,
+        2271.8
+      ],
+      [
+        100,
+        2256.6
+      ],
+      [
+        50,
+        2239.5
+      ],
+      [
+        0,
+        2225.1
+      ],
+      [
+        -50,
+        2209.1
+      ],
+      [
+        -100,
+        2187.9
+      ],
+      [
+        -150,
+        2167.0
+      ],
+      [
+        -200,
+        2144.8
+      ],
+      [
+        -250,
+        2120.0
+      ],
+      [
+        -300,
+        2138.2
+      ],
+      [
+        -350,
+        2163.7
+      ],
+      [
+        -400,
+        2188.7
+      ],
+      [
+        -450,
+        2201.0
+      ],
+      [
+        -500,
+        2214.2
+      ],
+      [
+        -550,
+        2233.1
+      ],
+      [
+        -600,
+        2249.7
+      ],
+      [
+        -650,
+        2272.3
+      ],
+      [
+        -700,
+        2312.4
+      ],
+      [
+        -750,
+        2353.0
+      ],
+      [
+        -800,
+        2388.1
+      ]
+    ]
+  },
+  "imagery": {
+    "queries": "Earth Search 的 sentinel-2-l2a。按四幅中景中心和边缘、11 幅核心及 4 幅外圈逐景检查产品、SCL、阴影、标签周边与明暗差。样本和产品见 data/imagery/scene-review.json、satellite-rims.json 和下列接缝。",
+    "url": "https://earth-search.aws.element84.com/v1/search",
+    "credits": {
+      "provider": "https://registry.opendata.aws/copernicus-dem/",
+      "license": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=20",
+      "credit": "Copernicus DEM GLO-30, © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018. 欧盟与 ESA 计划提供，已裁切和重采样。"
+    },
+    "counts": {
+      "uniqueSearchIDs": 468,
+      "uniqueSCLids": 102,
+      "mediumWindows": 61,
+      "selectedProducts": 10,
+      "DEMTiles": 5,
+      "maps": 15,
+      "images": 31
+    },
+    "scenes": {
+      "close-zagunao": "S2C_48RUV_20261030_0_L2A",
+      "close-yezhi-valley": "S2A_47RML_20261114_0_L2A",
+      "close-zhubalong": "S2A_47RMN_20261025_0_L2A",
+      "close-zongla": "S2C_47RMN_20261225_0_L2A"
+    },
+    "seams": {
+      "close-zagunao": {
+        "sourcePixels": {
+          "S2C_48RUV_20261030_0_L2A": 278412,
+          "S2C_48SUA_20261030_0_L2A": 40836
+        },
+        "missing": 0,
+        "clearOverlap": [
+          {
+            "scenes": [
+              "S2C_48RUV_20261030_0_L2A",
+              "S2C_48SUA_20261030_0_L2A"
+            ],
+            "adjacentPairs": 750,
+            "clearOverlapPixels": 70738,
+            "medianDN": [
+              8.0,
+              14.0,
+              24.0
+            ],
+            "absoluteDN75": [
+              41.0,
+              41.0,
+              46.0
+            ]
+          }
+        ]
+      },
+      "close-yezhi-valley": {
+        "sourcePixels": {
+          "S2A_47RML_20261114_0_L2A": 126139,
+          "S2A_47RNL_20261114_0_L2A": 59956
+        },
+        "missing": 0,
+        "clearOverlap": [
+          {
+            "scenes": [
+              "S2A_47RML_20261114_0_L2A",
+              "S2A_47RNL_20261114_0_L2A"
+            ],
+            "adjacentPairs": 456,
+            "clearOverlapPixels": 46757,
+            "medianDN": [
+              7.0,
+              4.0,
+              2.0
+            ],
+            "absoluteDN75": [
+              65.0,
+              46.0,
+              32.0
+            ]
+          }
+        ]
+      },
+      "close-zhubalong": {
+        "sourcePixels": {
+          "S2A_47RMN_20261025_0_L2A": 83931,
+          "S2A_47RMP_20261025_0_L2A": 39996,
+          "S2A_47RNN_20261025_0_L2A": 29362,
+          "S2A_47RNP_20261025_0_L2A": 13992
+        },
+        "missing": 0,
+        "clearOverlap": [
+          {
+            "scenes": [
+              "S2A_47RMN_20261025_0_L2A",
+              "S2A_47RMP_20261025_0_L2A"
+            ],
+            "adjacentPairs": 303,
+            "clearOverlapPixels": 31399,
+            "medianDN": [
+              4.0,
+              6.0,
+              10.0
+            ],
+            "absoluteDN75": [
+              49.0,
+              34.0,
+              31.0
+            ]
+          },
+          {
+            "scenes": [
+              "S2A_47RMN_20261025_0_L2A",
+              "S2A_47RNN_20261025_0_L2A"
+            ],
+            "adjacentPairs": 277,
+            "clearOverlapPixels": 27643,
+            "medianDN": [
+              -5.0,
+              -10.0,
+              -18.0
+            ],
+            "absoluteDN75": [
+              44.0,
+              33.0,
+              35.0
+            ]
+          },
+          {
+            "scenes": [
+              "S2A_47RMP_20261025_0_L2A",
+              "S2A_47RNP_20261025_0_L2A"
+            ],
+            "adjacentPairs": 132,
+            "clearOverlapPixels": 24536,
+            "medianDN": [
+              -10.0,
+              -17.0,
+              -28.0
+            ],
+            "absoluteDN75": [
+              55.0,
+              44.0,
+              50.0
+            ]
+          },
+          {
+            "scenes": [
+              "S2A_47RNN_20261025_0_L2A",
+              "S2A_47RNP_20261025_0_L2A"
+            ],
+            "adjacentPairs": 106,
+            "clearOverlapPixels": 21632,
+            "medianDN": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "absoluteDN75": [
+              58.0,
+              44.0,
+              38.0
+            ]
+          }
+        ]
+      },
+      "close-zongla": {
+        "sourcePixels": {
+          "S2C_47RMN_20261225_0_L2A": 156618,
+          "S2C_47RMP_20261225_0_L2A": 40074
+        },
+        "missing": 0,
+        "clearOverlap": [
+          {
+            "scenes": [
+              "S2C_47RMN_20261225_0_L2A",
+              "S2C_47RMP_20261225_0_L2A"
+            ],
+            "adjacentPairs": 444,
+            "clearOverlapPixels": 45044,
+            "medianDN": [
+              -2.0,
+              -2.0,
+              -2.0
+            ],
+            "absoluteDN75": [
+              68.0,
+              48.0,
+              36.0
+            ]
+          }
+        ]
+      }
+    },
+    "limits": [
+      "杂谷脑 12 月 24 日云影约 87%，12 月 4 日超中景限量，11 月两次薛城、甘堡在山影，选 10 月 30 日。外幅 7 千米留边避开大块云影，东南角仍有少量云。",
+      "同乐较新的 12 月 27 日和 2 日中央山影约 17% 与 12%，11 月 14 日约 4%。中景从西邻 47RML 取全幅。",
+      "竹巴龙 10 月 25 日可辨两道桥，核心共享。按 OSM 轴线附近亮度对照，出行和建造年不取自影像。南桥有未分类像元。",
+      "12 月 25 日加素顶暗部少于 27 日，山口折返可辨。宗拉山垭口的山口剖面仍为网格值。"
+    ]
+  }
+}

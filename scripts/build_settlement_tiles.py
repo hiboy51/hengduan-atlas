@@ -25,6 +25,10 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-zongla": ("加素顶至宗拉山", [98.645, 29.726], (15, 15), 20, 2),
+    "close-zhubalong": ("竹巴龙与朱巴龙", [99.011, 29.773], (12, 12), 20, 2),
+    "close-yezhi-valley": ("叶枝至寿国寺", [99.034, 27.671], (12, 16), 20, 2),
+    "close-zagunao": ("杂谷脑河谷", [103.375, 31.498], (51, 24), 40, 4),
     "close-dulong-tunnel": ("独龙江隧道两侧", [98.485, 27.823], (14, 16), 20, 2),
     "close-xiaojin": ("小金县城和沃日河谷", [102.428, 31.016], (23, 16), 20, 2),
     "close-baizha": ("白扎盐场和尕尔寺峡谷", [96.535, 31.89], (22, 22), 20, 2),

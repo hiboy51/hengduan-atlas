@@ -21,5 +21,6 @@ const publishedLandmarkElevations={
   "huanglong-jiuzhai-station":{"metres":2977,"label":"车站海拔","source":"中国新闻网 · 川青铁路黄龙九寨站","url":"https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml","approximate":false},
   "banyou":{"metres":3500,"label":"村庄海拔","source":"新华每日电讯 · 班佑村","url":"https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html","approximate":false},
   "baima-pass":{"metres":4292,"label":"垭口海拔","source":"香格里拉网 · 白马雪山垭口","url":"https://www.xgll.com.cn/cityMini/site/content/1566620260430102820.html","approximate":true},
-  "yela-pass":{"metres":4600,"label":"垭口海拔","source":"西藏日报 · 业拉山垭口","url":"https://e.xzxw.com/xzrb/202602/27/content_347785.html","approximate":true}
+  "yela-pass":{"metres":4600,"label":"垭口海拔","source":"西藏日报 · 业拉山垭口","url":"https://e.xzxw.com/xzrb/202602/27/content_347785.html","approximate":true},
+  "zongla-pass":{"metres":4150,"label":"垭口海拔","source":"四川在线 · 宗拉山垭口","url":"https://sichuan.scol.com.cn/ggxw/202408/82598272.html","approximate":true}
 };
