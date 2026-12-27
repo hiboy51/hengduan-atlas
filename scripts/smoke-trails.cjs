@@ -34,6 +34,11 @@ function required(ids,baseline){
 const small=required(reviewed('川西小环线'),
   'wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass zheduotang kangding moxi hailuo '+
   'moshi xinduqiao muge luding-bridge siguniang-town yala balang-pass yajiageng');
+const lakes=required(reviewed('海子'),
+  'jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color '+
+  'diexi-upper diexi baila-lower baila-upper songping-long songping-ink songping-white dagu-tear-lake zoige-flower-lake '+
+  'longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake '+
+  'cuopu-sisters xingyicuo genie-eye milk yading-five-color pearl');
 const groups=required(regionalStops('dianxibei').filter(id=>id.startsWith('group:')).map(id=>id.slice(6)),
   'lijiang-basin jiantang nixi-valley benzilan-valley baima-roads deqin-valley cizhong-valley hutiao-villages sanba '+
   'pihe-valley fugong-valley shiyueliang-valley bing-villages jianchuan shaxi xizhou-shore heqing-basin dulong-tunnel '+
@@ -64,7 +69,7 @@ async function check(browser,width){
     const press=locator=>mobile?locator.tap():locator.click();
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
     for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',small.length,'balang-pass'],['赏秋',24,'qisehai'],
-      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',28,'genie-eye']]){
+      ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',lakes.length,'genie-eye']]){
       await dialog.locator('[data-trail="'+name+'"]').click();
       assert.equal(await rows.count(),count,name);
       assert.deepEqual(await order(),reviewed(name),name);
@@ -114,8 +119,8 @@ async function check(browser,width){
     await press(dialog.locator('[data-reset]'));
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
-    assert.equal(await rows.count(),28);
-    assert.deepEqual(await order(),reviewed('海子'),'海子 · 景点');
+    assert.equal(await rows.count(),lakes.length);
+    assert.deepEqual(await order(),lakes,'海子 · 景点');
     await row('cuopu-sisters').waitFor();
     await row('genie-eye').click();
     await page.waitForSelector('#ha-scene>canvas[data-core=core-genie-eye]');

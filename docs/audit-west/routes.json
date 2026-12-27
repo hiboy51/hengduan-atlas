@@ -2873,5 +2873,141 @@
     ],
     "source": "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
     "basis": "往东进昌都，昂曲和扎曲会合。"
+  },
+  {
+    "id": "songpan",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "沿国道 213 和岷江，从松潘向茂县方向下行。",
+    "source": "https://abazhou.gov.cn/abazhou/c109639/202410/564281b8df3144a7923ed44e0cd55428.shtml"
+  },
+  {
+    "id": "group:diexi-upper-bank",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "松潘至茂县之间看沿线的叠溪海子。大海子东岸与沙湾聚落位置另核。",
+    "source": "https://gs.ctrip.com/html5/you/travels/3164/4114244.html"
+  },
+  {
+    "id": "diexi-shawan",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "叠溪镇沙湾村一带的国道 213。沙湾地名点和安置点、平桥沟分列，不推断迁居进度。",
+    "source": "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml"
+  },
+  {
+    "id": "diexi-upper",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "岷江上游的大海子，别称上海子。",
+    "source": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full"
+  },
+  {
+    "id": "group:diexi-banks",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "团结村在岷江边上，对照小海子及东南岸台地上的叠溪镇。",
+    "source": "https://esurf.copernicus.org/articles/12/953/2024/"
+  },
+  {
+    "id": "diexi-town",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "镇在台地上，从镇上步行到观景台。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+  },
+  {
+    "id": "diexi-lookout",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "沿步道经碉楼，在观景台看下海子。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+  },
+  {
+    "id": "diexi",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "下游的小海子，对应较早版本的叠溪海子。",
+    "source": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full"
+  },
+  {
+    "id": "tuanjie-diexi",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "岷江西侧的团结村。按隔水观察入线，不暗示从海子横穿。",
+    "source": "https://lcj.sc.gov.cn/scslyt/gsgg/2024/11/26/4eb0aed2ab2c4c84b316aefd9eb9720f/files/%E9%99%84%E4%BB%B6.G0611%E7%BA%BF%E5%B7%9D%E4%B8%BB%E5%AF%BA%E8%87%B3%E6%B1%B6%E5%B7%9D%E6%AE%B5%E9%AB%98%E9%80%9F%E5%85%AC%E8%B7%AF%E5%AF%B9%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E3%80%81%E8%87%AA%E7%84%B6%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F%E5%92%8C%E4%B8%BB%E8%A6%81%E4%BF%9D%E6%8A%A4%E5%AF%B9%E8%B1%A1%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E4%B8%93%E9%A2%98%E6%8A%A5%E5%91%8A.pdf"
+  },
+  {
+    "id": "lianghekou-songping",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "往松坪沟内看两河口村一带的谷地，点取聚落。省道在这一带有隧道。",
+    "source": "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml"
+  },
+  {
+    "id": "group:baila-valley",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "松坪沟的上下白腊海，入沟沿省道先下后上。",
+    "source": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html"
+  },
+  {
+    "id": "baila-lower",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "下白腊海在两湖的东南。",
+    "source": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html"
+  },
+  {
+    "id": "baila-upper",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "上白腊海在两湖的西北。",
+    "source": "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html"
+  },
+  {
+    "id": "group:shuimo-valley",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "白石海在松坪沟，长海和墨海在水磨沟。",
+    "source": "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml"
+  },
+  {
+    "id": "songping-long",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "乘车上行至长海，沿步道下行。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+  },
+  {
+    "id": "songping-ink",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "长海往下，经墨海。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+  },
+  {
+    "id": "songping-white",
+    "categories": [
+      "diexi-songping"
+    ],
+    "basis": "水磨沟入口旁的白石海，按下行次序列在末尾。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
   }
 ]

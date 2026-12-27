@@ -248,5 +248,16 @@ const viewpointRelations={
     "area": "close-lugu",
     "angle": 29,
     "zoom": 107
+  },
+  "diexi-lookout": {
+    "label": "碉楼旁的观景台",
+    "target": "diexi",
+    "subject": "叠溪小海子",
+    "explanation": "向西略偏北俯看小海子。山嘴从右边伸进湖里，左边的水湾一直通到对岸的谷口。",
+    "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+    "area": "close-diexi",
+    "core": "core-diexi",
+    "angle": 47,
+    "zoom": 344
   }
 };

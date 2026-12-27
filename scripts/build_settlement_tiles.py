@@ -25,6 +25,7 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-songping": ("白腊海至水磨沟", [103.631, 32.114], (11, 13), 20, 2),
     "close-eluozhen": ("加林村至俄洛镇", [97.061, 31.189], (14, 12), 20, 2),
     "close-riwoche": ("类乌齐镇至扎西贡村", [96.588, 31.248], (26, 37), 30, 3),
     "close-jiaduo": ("甲桑卡乡至吉多乡", [96.316, 31.758], (14, 23), 20, 2),
@@ -58,6 +59,7 @@ OVERVIEWS = {
 TOWNS = ("zheduotang", "huangshengguan", "banyou", "jiangda", "rawok-outlet", "bomi", "helong-bridge", "basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
 # Reuse the existing valley extents, but take the new point's own crop.
 IN_EXISTING = {
+    "close-diexi": ("diexi-upper", "lianghekou-songping"),
     "close-baima-pass": ("baima1-se",),
     "close-chola-old-pass": ("chola-east", "chola-west"),
     "close-lugu": ("daluoshui", "luyuan", "dazu", "luowa", "wuzhiluo", "langfang", "lugu-south-view", "shekua", "puluo", "lugu-goddess-bay"),

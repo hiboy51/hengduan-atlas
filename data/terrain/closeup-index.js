@@ -323,5 +323,16 @@ const closeupForPlace={
   "sangduo":"close-riwoche",
   "zhaxigong":"close-riwoche",
   "jialin":"close-eluozhen",
-  "eluozhen":"close-eluozhen"
+  "eluozhen":"close-eluozhen",
+  "diexi-shawan":"close-diexi",
+  "diexi-upper":"close-diexi",
+  "diexi-town":"close-diexi",
+  "diexi-lookout":"close-diexi",
+  "tuanjie-diexi":"close-diexi",
+  "lianghekou-songping":"close-diexi",
+  "baila-lower":"close-songping",
+  "baila-upper":"close-songping",
+  "songping-white":"close-songping",
+  "songping-ink":"close-songping",
+  "songping-long":"close-songping"
 };

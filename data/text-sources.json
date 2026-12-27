@@ -311,6 +311,10 @@
     "evidence": "Earth Surface Dynamics 论文页标注 22 May 2024。图 2、图 7 标出盐源盆地。",
     "published": "2024-05-22"
   },
+  "https://esurf.copernicus.org/articles/12/953/2024/": {
+    "evidence": "Li 等，Earth Surface Dynamics 12，953 页起，题下正式刊期。摘要、图 1c、3.1 节和团结村阶地一节。2018 年 10 至 11 月野外调查，团结村辨出 7 级阶地，湖泥之上有河流砾石，部分再覆黄土和古土壤。多次堵河及溃决为作者解释。照片年代不足，不作实拍入库。",
+    "published": "2024-09-02"
+  },
   "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml": {
     "evidence": "昌都市发展和改革委员会《新建铁路波密至然乌线环境影响评价公众参与第一次信息公示》，题下 06:50，第一节“项目基本情况”。",
     "published": "2023-02-19"
@@ -358,6 +362,10 @@
   "https://ggf.cern.ac.cn/content?id=49136": {
     "evidence": "原刊四川在线记者徐莉莎《川观科考队⑤》2022-07-25 23:43:43，见 https://sichuan.scol.com.cn/ggxw/202207/58576015.html 。贡嘎山站 2022-07-27 为转载，按首发登记。",
     "published": "2022-07-25"
+  },
+  "https://gs.ctrip.com/html5/you/travels/3164/4114244.html": {
+    "evidence": "携程作者 xinyi2009123《梦幻九寨--九寨沟九日游》文尾 2025-01-02 发布，署 2023 年 10 月。D7 过松洲古城，在茂县境内公路旁停看叠溪海子，再往县城。D8 从墨海返景区门口到白石海，记又称公棚海。",
+    "published": "2025-01-02"
   },
   "https://health.yunnan.cn/system/2025/10/24/033699416.shtml": {
     "evidence": "云南网标注发布时间 2025-10-24，写到澜沧江西岸与碧罗雪山山脊。",
@@ -442,6 +450,10 @@
   "https://kmb.cas.cn/kyjz/202503/t20250313_7553146.html": {
     "evidence": "中国科学院昆明分院所载昆明植物研究所分类室原作者报告，题下署 2025-03-12，文末署名徐苑卿、王红。蜂振传粉段和图 2 解释盔、喙及传力。",
     "published": "2025-03-12"
+  },
+  "https://lcj.sc.gov.cn/scslyt/gsgg/2024/11/26/4eb0aed2ab2c4c84b316aefd9eb9720f/files/%E9%99%84%E4%BB%B6.G0611%E7%BA%BF%E5%B7%9D%E4%B8%BB%E5%AF%BA%E8%87%B3%E6%B1%B6%E5%B7%9D%E6%AE%B5%E9%AB%98%E9%80%9F%E5%85%AC%E8%B7%AF%E5%AF%B9%E5%A4%A7%E7%86%8A%E7%8C%AB%E5%9B%BD%E5%AE%B6%E5%85%AC%E5%9B%AD%E8%87%AA%E7%84%B6%E8%B5%84%E6%BA%90%E3%80%81%E8%87%AA%E7%84%B6%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F%E5%92%8C%E4%B8%BB%E8%A6%81%E4%BF%9D%E6%8A%A4%E5%AF%B9%E8%B1%A1%E5%BD%B1%E5%93%8D%E8%AF%84%E4%BB%B7%E4%B8%93%E9%A2%98%E6%8A%A5%E5%91%8A.pdf": {
+    "evidence": "四川省林业科学研究院《G0611 线川主寺至汶川段高速公路对大熊猫国家公园自然资源、自然生态系统和主要保护对象影响评价专题报告》封面二〇二四年十月。2.4.4.1 叠溪段 E 线方案在岷江西侧依次穿越木耳寨村、团结村、龙池村，K 线另提岷江与黑水河交汇的两河口。",
+    "published": "2024-10"
   },
   "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf": {
     "evidence": "云南省林业和草原局组织编制《丽江玉龙雪山—泸沽湖风景名胜区总体规划（2025—2035年）》规划文本封面 2026 年 9 月。PDF 第 12、25 页（正文第 3、16 页）玉龙雪山景区和「2）蓝月谷」，另见第 28—31 页和第 99 页泸沽湖旅游村、里格村及半岛。",
@@ -562,6 +574,10 @@
   "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml": {
     "evidence": "芒康县政府《行政区划》标题下标注 2026年03月09日。正文称县城海拔3870米，G318与G214交汇，东与巴塘隔江相望。只引县城值，县域平均4300米不用。",
     "published": "2026-03-09"
+  },
+  "https://maoxian.gov.cn/mxrmzf/c100052/202504/9dd9e2ed491848c088125013afb906a0.shtml": {
+    "evidence": "茂县人民政府《茂县叠溪镇地质灾害避险搬迁项目建设有序推进》题下 2025-04-21。现场报道第二段指明叠溪镇较场村安置点，末段提及叠溪镇沙湾村 G213 线。",
+    "published": "2025-04-21"
   },
   "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml": {
     "evidence": "原文发布日期 · 岷江叠溪镇段、叠溪海子湖长、松坪沟、大桦木沟基本情况",
@@ -947,6 +963,10 @@
     "evidence": "原文发布日期 · 云南省体育局 · 攀登哈巴雪山",
     "published": "2024-10-24"
   },
+  "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1": {
+    "evidence": "霍小鹏，科学网《叠溪-松坪沟周末行记》题下 2026-7-25 16:39。第四节图 9 前与图 10 后实地记镇在岷江台地，步道过碉楼到观景台，面前是下海子。第五节图 19、20 前及图 30 图注把白石海定位在水磨沟入口旁。图 21 至 25 间记录从长海下行经过墨海。",
+    "published": "2026-07-25"
+  },
   "https://wap.xinmin.cn/content/32206142.html": {
     "evidence": "《新民晚报》唐敏《黄龙五彩池，最壮观的露天钙化彩池群》正文发布时间，分列争艳池与五彩池。",
     "published": "2022-07-26"
@@ -1203,6 +1223,10 @@
     "evidence": "曹燕《“染”出大理旅游好风景》，中国旅游报原文题下日期和记者署名。检索“扎花”“双手浸泡”“裂缝”，受访者段银开与胡超照片里的段银妹分列。",
     "published": "2026-01-29"
   },
+  "https://www.ctnews.com.cn/dongtai/m/content/2025-11/27/content_181530.html": {
+    "evidence": "中国旅游报社，记者陈晨《初冬松坪沟 风光美如画》题下 2025-11-27 17:31:44。“据介绍”一段并列白石海、墨海、上白腊海、下白腊海、长海等。",
+    "published": "2025-11-27"
+  },
   "https://www.ctnews.com.cn/zt/content/2023-04/28/content_141332.html": {
     "evidence": "中国旅游新闻网《四川·康定市“云上甘孜 春日多彩”之旅》署名日期。第 2 项单列木格措海拔 3780 米，和文首整个景区的海拔范围分开。",
     "published": "2023-04-28"
@@ -1346,6 +1370,10 @@
   "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full": {
     "evidence": "Frontiers in Earth Science 第 11 卷，Shuo Wang 等《Geochemistry of a paleo-oxbow lake sediments and its implications for the late Holocene extreme overbank flooding history of the Yellow River within the Zoige Basin, NE Tibetan Plateau》，DOI 10.3389/feart.2023.1144283。按正文及 PDF 首页 Published。§3.1 和图 1C、图 2，小河切开旧河道。§5 六期沉积环境与 §6 第 1 条结论，裁弯与草甸形成的估计年代。",
     "published": "2023-02-23"
+  },
+  "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1414763/full": {
+    "evidence": "Ma、Chen、Xu，Frontiers in Earth Science 12:1414763，刊头 13 May 2024。第 2 节 Regional settings 图 1 后写岷江上游松潘、下游茂县。In addition 开头一段说明 1933 年地震形成的两座湖，上海子又名大海子，下海子又名小海子。",
+    "published": "2024-05-13"
   },
   "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full": {
     "evidence": "Jianfeng Hou、Fei Li、Zhihui Wang 等，Frontiers in Ecology and Evolution 11，1093448，期刊原页和 PDF 首页 PUBLISHED。2.1—2.3 节查毕棚沟取样与估算，3.3 节核上、下段储量比。图 5 在 PDF 第 7 页，注记 2015-07-11 至 2016-08-02，核过柱序与显著性字母。",
@@ -1526,6 +1554,10 @@
   "https://www.luhuo.gov.cn/lylx/article/451133": {
     "evidence": "原文发布日期 · 炉霍县旅游线路",
     "published": "2024-03-30"
+  },
+  "https://www.maoxian.gov.cn/mxrmzf/c100050/202210/c560eff0acf7438c93dd478888a1314d.shtml": {
+    "evidence": "茂县人民政府《茂县十年磅礴巨变 谱写交通华章》题下 2022-10-19。“外通内畅交通网络逐步形成”段列 S448 叠溪至松坪沟公路恢复重建工程，文中另列松坪沟白石海码头。",
+    "published": "2022-10-19"
   },
   "https://www.mdpi.com/2072-4292/15/7/1755": {
     "evidence": "Remote Sensing 15(7), 1755 · Published · 达古冰川人工覆盖实验",
