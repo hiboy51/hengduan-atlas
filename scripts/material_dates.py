@@ -78,8 +78,8 @@ def photo_date(photo, label, today):
     if not isinstance(photo.get("dateEvidence"), str) or not photo["dateEvidence"].strip():
         raise ValueError(f"{label}: missing capture date evidence")
     taken = photo.get("takenOn")
-    if label.startswith("external/") and isinstance(taken, str) and "/" in taken:
-        # An original travel account can establish the trip dates without a day for this shot.
+    if label.startswith(("external/", "illustration/")) and isinstance(taken, str) and "/" in taken:
+        # A linked original may date a whole trip or event, including a numbered figure.
         dates = taken.split("/")
         if len(dates) != 2 or any(len(d) != 10 for d in dates) or dates[0] >= dates[1]:
             raise ValueError(f"{label}: invalid capture interval {taken}")
