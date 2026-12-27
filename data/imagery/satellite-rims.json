@@ -68,6 +68,27 @@
       "sha256": "2bb6ae4e5a226da0d32ce120c27f0d789a367e33a12a6ceaed1cad2132bcf7a1",
       "cloudAndShadowPct": 0.0
     },
+    "close-baizha": {
+      "bounds": [
+        96.25566666666666,
+        31.652760864880438,
+        96.81433333333334,
+        32.12723913511956
+      ],
+      "w": 600,
+      "h": 600,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SKR_20260504_2_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47SKR_20260504_2_L2A"
+      ],
+      "acquired": "2026-05-04",
+      "datatake": "GS2A_20260504T042221_056744_N05.12",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "d598a757bc1257db639922a3a99521cfe4d70dbd714ed5680ab5ab23eb758d01",
+      "cloudAndShadowPct": 0.0
+    },
     "close-balagezong": {
       "bounds": [
         99.2336221107757,

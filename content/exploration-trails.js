@@ -59,8 +59,14 @@ const travelTrails=[
     ['对照河口和两座桥','group:gangtuo-crossing sequ-mouth gangtuo-old-bridge gangtuo-bridge'],
     ['由新桥过江沿色曲北上','gongya-town group:dege-valley dege-town'],
     ['进城后转入支谷','dege-press gengqing-temple']]],
+  ['baizha','香达至尕尔寺','囊谦到尕尔寺 囊谦到白扎 香达到尕尔寺 白扎乡沿线 尕尔寺峡谷',[
+    ['从囊谦县城向南','nangqen'],
+    ['转进白扎村看盐田','group:baizha-valley baizha-village baizha-salt'],
+    ['沿峡谷另去巴麦村','bamai'],
+    ['折回岔路再上山','gaer-temple']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
-    ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
+    ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
+    ['沿巴塘河往城南','yushu-quake'],
     ['结古以南的支路','wencheng batang-qinghai'],
     ['回国道往昌都','nangqen'],
     ['北段另游称多','group:chenduo-valley chenduo guowu labu']]],
@@ -117,7 +123,7 @@ const travelTrails=[
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
-  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格']],
+  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();

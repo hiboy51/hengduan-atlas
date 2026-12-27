@@ -1,0 +1,144 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "baizha-monkeys",
+      "topic": "村里的手艺",
+      "title": "白扎村的猴子尝到了什么？",
+      "selected": [
+        "baizhaLens",
+        "baizhaAerial",
+        "baizhaFields",
+        "baizhaHands",
+        "baizhaSalt",
+        "baizhaForest",
+        "baizhaMacaques"
+      ],
+      "question": "盐场的猴子尝到的是水还是土？橘红的盐田能晒出白盐吗？",
+      "query": [
+        "白扎村 古盐场 晒盐 颜色 丁巴江才 江羊巴桑 2025 2026 囊谦 同位素 白扎盐泉 卤水",
+        "白扎盐场 猴子舔红土 喝泉水 布扎西 余晖 2024 孔令磊 2026",
+        "site:commons.wikimedia.org Baizha Salt fields Nangqen",
+        "site:commons.wikimedia.org Baizha forest macaque Nangqen 白扎林场 巴麦村",
+        "白扎林场 藏猕猴 6月3日 摄 2026 2025 2023 记者 巴麦村 久安",
+        "白扎擦卡 盐畦 朱天羽 摄 采风 2023 7月24日 中国野生动物摄影大展 玉树",
+        "site:chinanews.com.cn 白扎盐场 薛蒂 2025 8月22日"
+      ],
+      "checkedAlso": [
+        "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Baizha%20Nangqen",
+        "https://www.ctnews.com.cn/wenhua/content/2024-08/26/content_164010.html",
+        "https://www.news.cn/photo/2022-07/12/c_1128824906_4.htm",
+        "https://qh.people.com.cn/n2/2023/0605/c182775-40444054.html",
+        "https://isl.cas.cn/kxcbn/kpwz/202005/t20200523_6798980.html",
+        "https://www.tibet.cn/cn/in/yc/202508/t20250827_7848804.html",
+        "https://www.cpanet.org.cn/detail_news_135618.html"
+      ],
+      "result": "木栏旁看单个圆池，升高再看路边成排的格子和不同颜色。传说的两种说法分别对应盐场的卤水和垫底红黏土。西南另到巴麦村辨白扎林场。",
+      "decision": "保留饮泉和舔土两种讲法，不取一种代替发现史。与旧篇芒康盐井只用红土垫底对看，略去本地商路、制盐年代、未经交叉核实的盐矿成因。白扎村地标照片在首节复用，地面圆池放在另一个实拍链接，两个机位各看一种细节。",
+      "limits": "不能只看水色推断产盐颜色。盐场的海拔不代替村点。林场的猴群记录与传说不能互证，2023 年图不是 2024 年记者那次遇见，不指认它们舔土或取盐。不许诺见猴或提供投喂位置。巴麦返回到村，非遇猴地点。",
+      "paragraphEvidence": [
+        [
+          "baizhaLens 正文第 4 图，两位游客动作、橘红色近圆盐畦与木栏。地名及释义也见原注。",
+          "baizhaAerial 第 1/8 图，飞越盐田俯看公路与方圆盐畦，不说单个池子是哪一口。",
+          "baizhaFields 开头 6 月 26 日段，取余晖当日同一坡上的三种状态。",
+          "baizhaHands “白扎盐场出产的盐有白盐与红盐两种”图说，盐工江羊巴桑示范制白盐，卤水与初制白盐颜色。"
+        ],
+        [
+          "baizhaFields “藏语中”段系喝泉水说，7 月 8 日刊。baizhaSalt 第 1 图下为舔土说，8 月 23 日刊。两段都限民间传说。",
+          "baizhaSalt 首图下第 2 段，盐泉中抽取卤水。baizhaFields 白扎村党支部书记布扎西所述早年盐畦与红盐的关系。",
+          "baizhaForest “8月3日下午”“沿路继续前行”段，白扎林场的路和山林下的草地。巴麦村位于林场，按两村图点判西南。另图 baizhaMacaques 只指 2023 年那次林场观察。"
+        ]
+      ],
+      "mapEvidence": "实看 core-baizha-village.webp 和 core-bamai.webp，Sentinel-2 S2A_47SKR_20260504_2_L2A，2026-05-04。白扎村图点 (96.6015011,31.9354334) 南稍偏东有浅色斜条，OSM salt_pond w882612718 边界在 96.60112–96.60416°E，31.93252–31.93499°N，另一个点 n9918185617 为纪念物，非此处盐田定位依据。10 米卫星图不能辨单格形状。巴麦村 (96.4824995,31.83143) 在西南，见南侧路弯及两侧深色林地。",
+      "photoEvidence": "白扎村引用薛蒂 2025-08-22 航拍第 1 图，按村落和盐田的相对位置判读。朱天羽第 4 图依活动期 2023-07-24 至 30 日，不借第 1 图拍摄日。白扎林场 2023-06-03 一图署名以组图总注为据，勿与 2024 年的游记混淆。三幅均在无登录浏览器实见，仅文字链接。各处 Commons 检索未得对应可嵌实拍，封面留空。",
+      "backToMap": {
+        "1": "baizha-village",
+        "2": "bamai"
+      }
+    }
+  ],
+  "sources": {
+    "baizhaLens": [
+      "中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦，第 4 图",
+      "https://www.cpanet.org.cn/detail_news_135711.html"
+    ],
+    "baizhaAerial": [
+      "中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田，第 1 图",
+      "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"
+    ],
+    "baizhaFields": [
+      "《青海日报》余晖 · 盐畦里的三种颜色与猴子喝泉水的传说",
+      "https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml"
+    ],
+    "baizhaHands": [
+      "中国西藏网毕然、龙真多吉 · 江羊巴桑手里的白盐",
+      "https://wlt.xizang.gov.cn/ztzl_69/wenlv/202508/t20250828_497524.html"
+    ],
+    "baizhaSalt": [
+      "青海新闻网孔令磊 · 猴子舔红土的传说与盐泉取卤",
+      "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"
+    ],
+    "baizhaForest": [
+      "《青海日报》 · 跟随巴麦村的久安到白扎林场看藏猕猴",
+      "https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml"
+    ],
+    "baizhaMacaques": [
+      "《青海日报》张多钧、程宦宁、刘程锦 · 白扎林场的藏猕猴，第 2 图",
+      "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml"
+    ]
+  },
+  "textDates": {
+    "https://www.cpanet.org.cn/detail_news_135711.html": {
+      "published": "2023-08-07",
+      "evidence": "《江源玉树 秘境囊谦 | 摄影家采风创作作品选登》题下发布日期，正文第 4 图朱天羽《体验古法采盐工艺》及其下题注。机位、木栏和游客的动作核实拍。"
+    },
+    "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml": {
+      "published": "2025-08-23",
+      "evidence": "中新网《青海囊谦：千年白扎盐场秋景如画》题下 14:25:48，薛蒂组图第 1/8 图说明，拍于 8 月 22 日。卫星图无法分清单畦形状，方圆布局核此照片。"
+    },
+    "https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml": {
+      "published": "2024-07-08",
+      "evidence": "青海新闻网《【文化中国行】历久弥新古老盐田——“寻迹青海”系列报道之四》题下来源《青海日报》、余晖，07:10:40。检索“6月26日”“白扎擦卡”“丁巴江才”“布扎西”，以传说、现场及村民口述分列。"
+    },
+    "https://wlt.xizang.gov.cn/ztzl_69/wenlv/202508/t20250828_497524.html": {
+      "published": "2025-08-27",
+      "evidence": "中国西藏网《玉树囊谦：探访澜沧江畔千年盐田》原文 https://www.tibet.cn/cn/in/yc/202508/t20250827_7848804.html 题下 2025-08-27 18:29:00。展示页取西藏自治区文化和旅游厅次日转载，日期仍按原发。毕然摄影说明“白扎盐场出产的盐有白盐与红盐两种”段，卤水与初制白盐。"
+    },
+    "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml": {
+      "published": "2024-08-23",
+      "evidence": "青海新闻网孔令磊《青海囊谦：中外嘉宾探寻千年古盐场的“前世今生”》，07:37:04，首张白扎盐场图下两段。"
+    },
+    "https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml": {
+      "published": "2024-08-12",
+      "evidence": "《【生态观察】澜沧江畔追青逐绿》青海新闻网题下标来源青海日报，08:55:38。“齐心合力 保护野生动物”节“8月3日下午”“沿路继续前行”及其间一段，同行者久安、巴麦村所在的白扎林场、沿途山林和草地。"
+    },
+    "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml": {
+      "published": "2023-06-05",
+      "evidence": "《白扎林场邂逅野生藏猕猴》青海新闻网题下标来源青海日报，07:41。三图末尾总注 6 月 3 日，白扎林场，摄影张多钧、程宦宁、刘程锦，照片另次拍摄。"
+    }
+  },
+  "illustrations": {
+    "baizha-monkeys": {
+      "1": {
+        "role": "illustration",
+        "title": "白扎盐场，圆池边露出一圈碎石（第 4 图）",
+        "source": "朱天羽 · 中国摄影家协会网",
+        "url": "https://www.cpanet.org.cn/detail_news_135711.html",
+        "takenOn": "2023-07-24/2023-07-30",
+        "dateEvidence": "8 月 7 日原文明确系首届中国野生动物摄影大展期间赴囊谦的采风作品，主办方 https://www.cpanet.org.cn/detail_news_135618.html 于 2023 年 7 月 26 日发布活动期为 7 月 24 日至 30 日。未给单图确切日。"
+      },
+      "2": {
+        "role": "illustration",
+        "title": "白扎林场，树丛前一只藏猕猴蹲在石头上（第 2 图）",
+        "source": "张多钧、程宦宁、刘程锦 · 青海日报",
+        "url": "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml",
+        "takenOn": "2023-06-03",
+        "dateEvidence": "《青海日报》2023-06-05《白扎林场邂逅野生藏猕猴》无登录实看第 2 图「休憩」，图组总注记者 6 月 3 日在白扎林场，三人共同署名。与 2024 年久安同行的那次记录分开。"
+      }
+    }
+  }
+}

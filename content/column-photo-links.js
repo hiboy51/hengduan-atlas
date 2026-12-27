@@ -150,5 +150,23 @@ const columnPhotoLinks={
       "takenOn": "2026-02-08",
       "dateEvidence": "新华社 2026-03-29 岗托村原稿「从“佳话”到“家常”」一节的第 2 幅现场照片，第 1 幅为红色主题雕塑。单图图注给出 2026 年 2 月 8 日、魏泽潘在左侧帮顾客固定所购商品及记者党黎署名，已无登录实看。"
     }
+  },
+  "baizha-monkeys": {
+    "1": {
+      "role": "illustration",
+      "title": "白扎盐场，圆池边露出一圈碎石（第 4 图）",
+      "source": "朱天羽 · 中国摄影家协会网",
+      "url": "https://www.cpanet.org.cn/detail_news_135711.html",
+      "takenOn": "2023-07-24/2023-07-30",
+      "dateEvidence": "8 月 7 日原文明确系首届中国野生动物摄影大展期间赴囊谦的采风作品，主办方 https://www.cpanet.org.cn/detail_news_135618.html 于 2023 年 7 月 26 日发布活动期为 7 月 24 日至 30 日。未给单图确切日。"
+    },
+    "2": {
+      "role": "illustration",
+      "title": "白扎林场，树丛前一只藏猕猴蹲在石头上（第 2 图）",
+      "source": "张多钧、程宦宁、刘程锦 · 青海日报",
+      "url": "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml",
+      "takenOn": "2023-06-03",
+      "dateEvidence": "《青海日报》2023-06-05《白扎林场邂逅野生藏猕猴》无登录实看第 2 图「休憩」，图组总注记者 6 月 3 日在白扎林场，三人共同署名。与 2024 年久安同行的那次记录分开。"
+    }
   }
 };

@@ -190,6 +190,7 @@ const groupComposition={
   'palung-valley':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'gangtuo-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.3},
   'gangtuo-crossing':{side:180,angle:63,maxZoom:282,desktopZoom:1.28,mobileZoom:1.43},
+  'baizha-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.18},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},

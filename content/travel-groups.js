@@ -2984,5 +2984,70 @@ const travelGroups ={
       ]
     ],
     "overviewCore": "core-gangtuo-village"
+  },
+  "baizha-valley": {
+    "title": "从白扎盐田到尕尔寺",
+    "area": "close-baizha",
+    "lead": "东北一头，白扎村和盐畦分列在路两边。向西南进入峡谷，先在林坡间找巴麦村。去尕尔寺要从村里折回岔路，公路在东边的山坡上盘旋上升。",
+    "aliases": [
+      "白扎乡",
+      "囊谦盐场",
+      "白扎盐田",
+      "巴麦村",
+      "尕尔寺大峡谷"
+    ],
+    "members": [
+      {
+        "id": "baizha-village",
+        "place": "baizha-village",
+        "label": "白扎村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "baizha-salt",
+        "place": "baizha-salt",
+        "label": "白扎盐场",
+        "kind": "site",
+        "overviewPriority": true,
+        "mapLabel": "盐场",
+        "labelSide": "right"
+      },
+      {
+        "id": "bamai",
+        "place": "bamai",
+        "label": "巴麦村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "gaer-temple",
+        "place": "gaer-temple",
+        "label": "尕尔寺",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right"
+      }
+    ],
+    "sources": [
+      [
+        "青海省交通运输厅 · 巴麦村到尕尔寺的公路",
+        "https://jtyst.qinghai.gov.cn/jtyst/2024-10/17/article_2024101716042761691.html"
+      ],
+      [
+        "青海新闻网 · 白扎村的卤水和盐田",
+        "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"
+      ],
+      [
+        "中国摄影家协会网 · 巴麦村和白扎村",
+        "https://www.cpanet.org.cn/detail_news_135711.html"
+      ],
+      [
+        "中新网 · 白扎村的屋顶与盐田",
+        "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"
+      ]
+    ]
   }
 };

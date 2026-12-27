@@ -25,6 +25,7 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-baizha": ("白扎盐场和尕尔寺峡谷", [96.535, 31.89], (22, 22), 20, 2),
     "close-gangtuo": ("岗托镇、岗托村和龚垭镇", [98.576, 31.64], (16, 26), 20, 2),
     "close-palung": ("玉普乡与松宗镇", [96.175, 29.665], (24, 25), 30, 3),
     "close-midui": ("米堆沟口到光谢错", [96.494, 29.47], (16, 21), 20, 2),

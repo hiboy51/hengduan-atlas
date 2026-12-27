@@ -1,4 +1,11 @@
 const columnSources = {
+  baizhaLens: ["中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦，第 4 图","https://www.cpanet.org.cn/detail_news_135711.html"],
+  baizhaAerial: ["中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田，第 1 图","https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
+  baizhaFields: ["《青海日报》余晖 · 盐畦里的三种颜色与猴子喝泉水的传说","https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml"],
+  baizhaHands: ["中国西藏网毕然、龙真多吉 · 江羊巴桑手里的白盐","https://wlt.xizang.gov.cn/ztzl_69/wenlv/202508/t20250828_497524.html"],
+  baizhaSalt: ["青海新闻网孔令磊 · 猴子舔红土的传说与盐泉取卤","https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"],
+  baizhaForest: ["《青海日报》 · 跟随巴麦村的久安到白扎林场看藏猕猴","https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml"],
+  baizhaMacaques: ["《青海日报》张多钧、程宦宁、刘程锦 · 白扎林场的藏猕猴，第 2 图","https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml"],
   gangtuoBank: ["四川在线吴聃、何海洋 · 从德格隔江看岗托村的红屋顶","https://sichuan.scol.com.cn/spsc/202409/82601150.html"],
   gangtuoSpans: ["中新网任思雨 · 岗托的吊桥和两座公路桥","https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"],
   gangtuoShop: ["新华社边巴次仁、党黎、格桑朗杰 · 纪念馆里的牛皮筏木架，魏泽潘店里的编织袋","https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"],
@@ -510,7 +517,7 @@ const columnLibrary = {
     title: "直门达，缆索上为什么吊着一条「鱼」？",
     summary: "通天河上，一条沉甸甸的「鱼」横着过河。岸边的浅水里，另一条鱼小得落进网里都难看见。",
     place: "zhimenda",
-    entry: ["zhimenda-village","zhimenda"],
+    entry: ["zhimenda-village","zhimenda","zhimenda-bridge"],
     sections: [
       ["铅鱼横着走，河水往下流", [
         "直门达水文站用一条「铅鱼」测流。要算出通天河每秒流过多少水，只在岸边测一次流速，行吗？",
@@ -1007,7 +1014,7 @@ const columnLibrary = {
       2: ["salt","place"]
     },
     sources: [columnSources.salt, columnSources.saltPans, columnSources.people, columnSources.saltStalactite],
-    related: ["cizhong-wine-labels","jiegu-valleys"]
+    related: ["baizha-monkeys","jiegu-valleys"]
   }, {
     id: "cizhong-wine-labels",
     title: "酒标上写着茨中，葡萄长在哪个村？",
@@ -1115,5 +1122,29 @@ const columnLibrary = {
     ],
     sources: [columnSources.zhouWorkshop, columnSources.zhouStitches, columnSources.zhouHands, columnSources.zhouFoothills],
     related: ["nixi-black-pottery"]
+  }, {
+    id: "baizha-monkeys",
+    title: "白扎村的猴子尝到了什么？",
+    summary: "囊谦的白扎盐场，当地人叫它「白扎擦卡」，意思是「猴子的盐场」。村里人讲起祖先怎么跟着猴子找到盐，故事有两个版本。一个要尝泉水，一个得舔红土。",
+    place: "baizha-village",
+    entry: ["baizha-village","baizha-salt","bamai"],
+    sections: [
+      ["深红的卤水，雪白的盐", [
+        "看摄影师朱天羽在白扎村拍的照片。木栏边，一个人举着相机，另一个蹲在石头上，把手机横了过来。两人面前，是一口近乎正圆的橘红色水池。",
+        "再看薛蒂从空中拍的白扎村。这样的圆池挨在一起，一直排到坡脚。紧靠公路的另一片盐田却是方格，红褐色里夹着几格亮白。",
+        "2024 年 6 月 26 日，《青海日报》记者余晖沿小路往坡上走。有的盐畦还空着，露出棕红的泥。有的刚注进卤水，在太阳底下闪着光。还有的已经晒干，亮白的盐粒结成了片。",
+        "光看水色，猜不准收上来的是红盐还是白盐。第二年，中国西藏网记者拍下了盐工江羊巴桑做白盐的过程。他面前的卤水是深红褐色，刚制出来的盐却是雪白的。"
+      ]],
+      ["盐泉和红土，盐工都用得上", [
+        "余晖记下的传说里，猴子常聚在一处喝泉水。人也去尝，才尝出了咸味。青海新闻网记者孔令磊记下的却是另一种讲法。猴子凑到一块儿，是在舔红土。",
+        "盐工从盐泉里取卤。至于红土，白扎村的布扎西告诉记者，早年囊谦人用红黏土垫盐畦的底。晒盐时，黏土混进了盐粒里，盐就带上了一点红。",
+        "白扎村西南，同在白扎乡的巴麦村就坐落在白扎林场里。2024 年 8 月 3 日下午，《青海日报》记者跟着巴麦村的久安，沿白扎林场的山路往前走。几十只藏猕猴从林子里跑了出来，三五成群地在草地上晒太阳。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["baizha-village","place"]
+    },
+    sources: [columnSources.baizhaLens, columnSources.baizhaAerial, columnSources.baizhaFields, columnSources.baizhaHands, columnSources.baizhaSalt, columnSources.baizhaForest, columnSources.baizhaMacaques],
+    related: ["salt-and-caravan-valleys"]
   }]}
 };
