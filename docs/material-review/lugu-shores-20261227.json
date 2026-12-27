@@ -1,0 +1,86 @@
+{
+  "id": "lugu-shores",
+  "topic": "湖边细看",
+  "title": "泸沽湖的岸线，到了草海怎么画？",
+  "selected": [
+    "lige",
+    "caohai",
+    "luguWinter",
+    "luguFlower",
+    "luguPlant",
+    "luguDiver"
+  ],
+  "question": "湖边这一段黑岩和树，有什么办法让下水取样的研究者找到水底的泉？",
+  "query": [
+    "女神湾 泸沽湖 赵家湾 盐源 2026 2025 site:gov.cn OR site:news.cn OR site:chinanews.com.cn",
+    "泸沽湖 波叶海菜花 茎 受粉 泉水 女神湾 2026 2025 植物学 研究",
+    "“潜入泸沽湖湖底” “7月17日至19日” 文露敏 2024年7月28日 29日 26日",
+    "site:epaper.scdaily.cn 泸沽湖 熊勤犁 2024年7月 潜水 湖底 女神湾 取样",
+    "site:commons.wikimedia.org 泸沽湖 女神湾 赵家湾 Goddess Bay Lake Lugu 2025 2026",
+    "site:commons.wikimedia.org Goddess Bay 潜水 熊勤犁 波叶海菜花 泸沽湖 Ottelia acuminata crispa Lugu",
+    "女神湾 泸沽湖 摄 2025 2026 树 悬崖 走婚桥 泉 水下 熊勤犁 site:cas.cn OR site:scol.com.cn"
+  ],
+  "checkedAlso": [
+    "https://commons.wikimedia.org/wiki/File:泸沽湖《我在泸沽湖女神湾等你看日落》.jpg",
+    "https://commons.wikimedia.org/wiki/File:波葉海菜花_20190928185642_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:波葉海菜花_20190928185642_02.jpg",
+    "https://cbgc.scol.com.cn/news/5239075",
+    "https://epaper.scdaily.cn/shtml/scrb/20240730/314055.shtml",
+    "https://sichuan.scol.com.cn/ggxw/202408/82579469.html",
+    "https://sichuan.scol.com.cn/ggxw/202602/83204555.html",
+    "https://cbgc.scol.com.cn/news/6745013"
+  ],
+  "result": "沿用 lugu-shores 文章地址、前两节、两张既有插图、已核来源、旧入口与相关篇。替换第三节，补一个湖岸入口和一个分节回图，并增加记者随行拍摄的女神湾取水现场文字链接。旧图不改用途。",
+  "decision": "旧稿第三节已有花和根，末段再次教读者画白点。改写为潜水者在船旁如何看花、用满瓶取水，最后用黑岩和树辨认岸段。保留原来的波叶海菜花证据。宋伟慧在走婚桥辨鸟的同次采访未插入，避免截断专栏辨认湖岸的主线。未把女神湾当作格姆女神山或北岸泸源崖。",
+  "limits": "7 月 17 至 19 日为整个科考时段，第 2 图按科考时间窗登记，不指定哪一天。约 50 米只按该次报道描述离岸距离，不能推导方位、水深或潜点坐标，不从卫星指认黑岩、那棵树、泉眼或花丛。采样瓶和人员限报道所述科研活动，不作游人下水建议。",
+  "paragraphEvidence": [
+    [
+      "沿用原第 1 节。docs/material-review/column-evidence.json 的 lugu-shores 与既有实拍 lige-lookout-view。",
+      "原地标半岛和观景台照片及地图，未改。"
+    ],
+    [
+      "原第 2 节 lugu-walking-bridge 二月实拍和 caohai，未改。",
+      "原 luguWinter 王明全受访的湿地疏浚段，未改。"
+    ],
+    [
+      "原 luguFlower、luguPlant 的夏季、波叶海菜花、黄蕊白花与根。",
+      "luguDiver 「7月17日至19日」和第 2 图题注，成都生物所熊勤犁、女神湾、岸上装满水与置换水样两段。不引密度解释。",
+      "luguDiver 「下潜，带回水样和数据」猪槽船和「他重点要防备的」两段，水下长茎。",
+      "luguDiver 同节「他的目的地」「游了10分钟」两段。距岸约 50 米、岸边黑岩和树、曾用定位仪、百余次下潜后凭经验识别。"
+    ]
+  ],
+  "mapEvidence": "实看 core-lugu-goddess-bay.webp 及 close-lugu.webp，同景 S2B_47RPL_20261025_0_L2A，2026-10-25，对应 10 米与 20 米。节点 6678218824 在泸沽湖东部，长半岛西北岸一小凹湾，湾口向西，南侧岸线弯向西南。女神湾居民点 8414016725 另在东南。以景点定位湾岸，非图中黑岩或水下采样站。湖岸地物仅靠图幅大形。",
+  "photoEvidence": "检索 Commons 先看可嵌。Liuxingy 2023-07-28 女神湾图有 EXIF 与 CC BY-SA 4.0，实看 仅摊位和招牌，没有湖岸或取样。两幅波叶海菜花为 2019，其余泛指海菜花，均不代替。无登录 Chromium 实看四川在线首图之后第 2 图，韦维摄，岸边可见潜水者与船。只登记原文文字链接。未新设封面。",
+  "backToMap": {
+    "1": [
+      "lige-peninsula",
+      "从上方看里格半岛",
+      "从尽头的小山丘往北找，半岛最窄处，两道弧线几乎碰在一起。"
+    ],
+    "2": [
+      "lugu-dacaohai",
+      "到大草海找分岔的水道",
+      "从草丛间的深色水面往东找，看看哪几条水道连在一起。"
+    ],
+    "3": [
+      "lugu-goddess-bay",
+      "在山嘴旁找女神湾",
+      "沿着山嘴西北侧的岸线往南找，哪里向里凹出一个小湾？"
+    ]
+  },
+  "illustration": {
+    "3": {
+      "role": "illustration",
+      "title": "女神湾，右下角是一条船，左上方靠岸的浅水里是熊勤犁（第 2 图）",
+      "source": "韦维 · 四川在线",
+      "url": "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
+      "takenOn": "2024-07-17/2024-07-19",
+      "dateEvidence": "2024-07-29 四川在线原稿署摄影韦维，正文总注 7 月 17 至 19 日跟随中国科学院成都生物研究所团队夏季科考。实看第 2 图「熊勤犁在泸沽湖女神湾潜水」，按这次现场的起讫日期登记，未推到其中某一天。匿名原页，首图为泸沽湖全景。"
+    }
+  },
+  "additionalSource": [
+    "四川在线文露敏、韦维 · 女神湾取水，走婚桥听鸟",
+    "https://sichuan.scol.com.cn/ggxw/202407/82577011.html"
+  ],
+  "reviewed": "2026-12-27"
+}

@@ -228,5 +228,25 @@ const viewpointRelations={
     "core": "core-jikayi",
     "angle": 50,
     "zoom": 339
+  },
+  "luyuan": {
+    "label": "泸源崖",
+    "target": "gemu-peak",
+    "subject": "格姆女神山",
+    "explanation": "向西偏北望，近处的山嘴挡住一段湖岸。格姆女神山的岩壁在更高处，露在林坡上方。",
+    "source": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
+    "area": "close-lugu",
+    "angle": 29,
+    "zoom": 148
+  },
+  "lugu-south-view": {
+    "label": "南岸山坡",
+    "target": "lugu",
+    "subject": "泸沽湖",
+    "explanation": "向北偏西俯看泸沽湖。湖面近处有岛，远处的北岸升起一座平顶似的山，那是格姆女神山。",
+    "source": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_and_Liwubi_Island.jpg",
+    "area": "close-lugu",
+    "angle": 29,
+    "zoom": 107
   }
 };

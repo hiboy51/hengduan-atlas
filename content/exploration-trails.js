@@ -78,6 +78,16 @@ const travelTrails=[
     ['转入中路藏寨','zhonglu zhonglu-view jikayi'],
     ['回到小金川往上游','meilong-mouth banshanmen group:xiaojin-valley xiaojin menggu-mouth'],
     ['沿沃日河到理小路口','wori wori-tower chenmazi']]],
+  ['lugu-ring','泸沽湖环湖','环泸沽湖 泸沽湖环线 环湖看泸沽湖 泸沽湖环湖线 泸沽湖村落',[
+    ['从南岸山上看湖','group:lugu-south lugu-south-view lugu'],
+    ['沿南岸向东','daluoshui langfang puluo shekua'],
+    ['在草海过木桥','group:lugu-grass miwa lugu-walking-bridge lugu-dacaohai'],
+    ['桥西北端另去五支洛','group:lugu-houlong wuzhiluo luowa'],
+    ['隔着后龙山看另一面','lugu-goddess-bay'],
+    ['回桥头向北进镇','lugu-town'],
+    ['沿北岸向西','group:lugu-north dazu luyuan xiaoluoshui nisai'],
+    ['从尼塞看山','gemu-peak'],
+    ['转入里格湾','group:lige-bay lige-lookout lige-peninsula lige-village']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
     ['沿巴塘河往城南','yushu-quake'],
@@ -138,7 +148,7 @@ const travelTrails=[
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金']],
   ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺']],
-  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江']]
+  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();
   for(const name of routes){

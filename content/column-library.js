@@ -112,6 +112,7 @@ const columnSources = {
   cuopuMud: ["刘梦佳等 · 措普湖湖底近两百年的沉积记录","https://cjournal.hep.com.cn/1000-2383/CN/10.3799/dqkx.2022.107"],
   cuopuPair: ["甘孜旅游 · 措普湖边的志玛拥措和康珠拉措","https://www.sohu.com/a/1045471267_121106884"],
   cuopu: ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖","https://m.bjnews.com.cn/detail/172831165219996.html"],
+  luguDiver: ["四川在线文露敏、韦维 · 女神湾取水，走婚桥听鸟","https://sichuan.scol.com.cn/ggxw/202407/82577011.html"],
   lige: ["新华社 · 长江第一湾与泸沽湖里格半岛","https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html"],
   caohai: ["四川人大网 · 走婚桥下的水草与水面","https://www.scspc.gov.cn/xfjj/202412/157821.html"],
   luguWinter: ["四川在线石小宏 · 在走婚桥边采访湿地保护人员","https://sichuan.scol.com.cn/ggxw/202412/82861490.html"],
@@ -714,10 +715,10 @@ const columnLibrary = {
     related: ["mountain-flood-chain","river-capture-evidence"]
   }, {
     id: "lugu-shores",
-    title: "泸沽湖，到了走婚桥，湖岸在哪里",
+    title: "泸沽湖的岸线，到了草海怎么画？",
     summary: "画一张泸沽湖的明信片，从里格半岛起笔最容易。两道湖湾几乎碰到一起，中间留一笔细细的陆地。到了湖东的大草海，这条线就难画了。",
     place: "lugu",
-    entry: ["lugu","lige-peninsula","lige-lookout","lugu-dacaohai","lugu-walking-bridge"],
+    entry: ["lugu","lige-peninsula","lige-lookout","lugu-dacaohai","lugu-walking-bridge","lugu-goddess-bay"],
     sections: [
       ["从里格的两道弧线起笔", [
         "先沿半岛左边的湖湾画，画到最细的地方，稍稍放开，绕过尽头长着树的小山丘。再贴着另一边的房屋往回走，就把里格接回了北岸。",
@@ -727,16 +728,18 @@ const columnLibrary = {
         "转到东岸的走婚桥。二月里，桥边满是枯黄的草。顺着桥边的水画过去，水道忽然拐进草丛，消失了。再抬头，桥还在往前伸，看不出哪儿才算上了岸。地图上，草海里这样的水道还有好几条。",
         "湿地里，草长得太密，水也有走不动的时候。保护区工作人员王明全告诉四川在线记者，从 2022 年 7 月起，当地在五万多平方米的范围内清理杂草、疏通河道，好让水重新流动起来。"
       ]],
-      ["白花开在水面上", [
-        "夏天再来，湖面上还有黄蕊的小白花，叫波叶海菜花。花朵摇在水面上，顺着水下的茎往下找，根却在湖底。",
-        "画到这一段，倒可以把岸线空出来。先画水里那些细小的白点，再顺着草丛间的缝隙，留几笔水。"
+      ["一块黑岩，一棵树", [
+        "走婚桥以西，后龙山把草海和女神湾隔开。山那边又是开阔的湖面。到了夏天，水面上浮着黄蕊的小白花。那是波叶海菜花，根扎在湖底。",
+        "2024 年 7 月，中国科学院成都生物研究所的熊勤犁来女神湾采水。还没下水，他先把塑料采样瓶灌满湖水。空瓶带到水下，水压会把瓶身压扁。",
+        "熊勤犁从岸边停着的猪槽船之间游出去，得绕开那些小白花。花底下拖着长长的茎，容易缠住手脚。他要找的是离岸约五十米的一处泉眼。到了泉眼旁，他才把瓶里的湖水换成泉水。",
+        "在水上怎么认出下潜的地方？刚开始，熊勤犁要看定位仪。潜过上百次，他凭岸边的景物就能认出潜点。崖边凸出一块黑岩，旁边长着一棵树。"
       ]]
     ],
     fieldPhotos: {
-      1: {key:"lige-lookout-view",caption:"从里格观景台望去，半岛尽头的小山丘下聚着一排屋舍"},
-      2: {key:"lugu-walking-bridge",caption:"二月的走婚桥，左边的水道转到枯草背后，桥面还在往前延伸"}
+      1: {key:"lige-lookout-view", caption:"从里格观景台望去，半岛尽头的小山丘下聚着一排屋舍"},
+      2: {key:"lugu-walking-bridge", caption:"二月的走婚桥，左边的水道转到枯草背后，桥面还在往前延伸"}
     },
-    sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant],
+    sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant, columnSources.luguDiver],
     related: ["seasonal-wetlands"]
   }, {
     id: "ranwu-silt",

@@ -3306,5 +3306,341 @@ const travelGroups ={
         "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html"
       ]
     ]
+  },
+  "lugu-south": {
+    "title": "大洛水与南岸村落",
+    "area": "close-lugu",
+    "lead": "从南岸山坡俯看，西边的房子围着一块向湖面伸出的平地，那是大洛水。沿岸向东，蒗放和普洛分居湖湾两头。到普洛，去舍垮的路就离开了水边。",
+    "aliases": [
+      "大洛水",
+      "大落水",
+      "蒗放",
+      "普洛",
+      "舍垮",
+      "宁蒗",
+      "泸沽湖村落"
+    ],
+    "members": [
+      {
+        "id": "lugu-south-view",
+        "place": "lugu-south-view",
+        "label": "泸沽湖南岸观景点",
+        "kind": "viewpoint",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "target": "lugu",
+        "mapLabel": "南岸观景点"
+      },
+      {
+        "id": "lugu",
+        "place": "lugu",
+        "label": "泸沽湖",
+        "kind": "lake",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "daluoshui",
+        "place": "daluoshui",
+        "label": "大洛水村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "langfang",
+        "place": "langfang",
+        "label": "蒗放村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "puluo",
+        "place": "puluo",
+        "label": "普洛村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "shekua",
+        "place": "shekua",
+        "label": "舍垮村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right"
+      }
+    ],
+    "sources": [
+      [
+        "云南省林业和草原局 · 大落水、蒗放与普洛",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+      ],
+      [
+        "两步路 · 骑行过普洛，转向舍垮和密洼",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
+      ],
+      [
+        "盐源县林草局 · 舍垮村与草海南岸",
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
+      ]
+    ]
+  },
+  "lugu-grass": {
+    "title": "从密洼村到泸沽湖镇",
+    "area": "close-lugu-walking-bridge",
+    "lead": "南岸的密洼村和北面的镇区之间，是大草海。从密洼向东找一道斜穿草丛的木桥，沿桥走到西北端。这里可以往西去五支洛，也能往北去镇上。",
+    "aliases": [
+      "大草海",
+      "走婚桥",
+      "草海南岸",
+      "密洼村",
+      "泸沽湖镇",
+      "盐源"
+    ],
+    "members": [
+      {
+        "id": "miwa",
+        "place": "miwa",
+        "label": "密洼村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "lugu-walking-bridge",
+        "place": "lugu-walking-bridge",
+        "label": "走婚桥",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "lugu-dacaohai",
+        "place": "lugu-dacaohai",
+        "label": "大草海",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "lugu-town",
+        "place": "lugu-town",
+        "label": "泸沽湖镇",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      }
+    ],
+    "sources": [
+      [
+        "盐源县林草局 · 草海两岸的村镇",
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
+      ],
+      [
+        "两步路 · 从南岸过桥去泸沽湖镇",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
+      ],
+      [
+        "四川人大网 · 走婚桥与身边的湿地",
+        "https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html"
+      ],
+      [
+        "川观新闻 · 九月的草海",
+        "https://cbgc.scol.com.cn/news/6753930"
+      ]
+    ],
+    "overviewCore": "core-lugu-walking-bridge"
+  },
+  "lugu-houlong": {
+    "title": "五支洛、洛洼北与女神湾",
+    "area": "close-lugu",
+    "lead": "从五支洛沿草海北岸向西，先到洛洼北。背后的山脊一直伸向西南。把目光移到山的另一侧，在面向大湖的岸线上找女神湾。",
+    "aliases": [
+      "后龙山",
+      "五支洛",
+      "洛洼北",
+      "女神湾",
+      "草海北岸"
+    ],
+    "members": [
+      {
+        "id": "wuzhiluo",
+        "place": "wuzhiluo",
+        "label": "五支洛村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "luowa",
+        "place": "luowa",
+        "label": "洛洼北村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "lugu-goddess-bay",
+        "place": "lugu-goddess-bay",
+        "label": "泸沽湖女神湾",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "mapLabel": "女神湾"
+      }
+    ],
+    "sources": [
+      [
+        "盐源县林草局 · 后龙山与草海北岸",
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
+      ],
+      [
+        "四川在线 · 洛洼北和达祖",
+        "https://liangshan.scol.com.cn/sdxw/202406/82541836.html"
+      ],
+      [
+        "四川在线 · 女神湾的夏季科考",
+        "https://sichuan.scol.com.cn/ggxw/202407/82577011.html"
+      ]
+    ]
+  },
+  "lugu-north": {
+    "title": "从达祖到格姆女神山",
+    "area": "close-lugu",
+    "lead": "从达祖沿北岸往西，公路时而贴着水，时而翻过山嘴。到泸源崖朝西偏北看格姆女神山，再找山下两个隔着山嘴的村子，东边是小洛水，西边是尼塞。",
+    "aliases": [
+      "达祖",
+      "格姆女神山",
+      "泸源崖",
+      "尼塞",
+      "小落水",
+      "小洛水"
+    ],
+    "members": [
+      {
+        "id": "dazu",
+        "place": "dazu",
+        "label": "达祖村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "section": "达祖到泸源崖"
+      },
+      {
+        "id": "luyuan",
+        "place": "luyuan",
+        "label": "泸源崖",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "categories": [
+          "viewpoint"
+        ],
+        "target": "gemu-peak",
+        "section": "达祖到泸源崖"
+      },
+      {
+        "id": "xiaoluoshui",
+        "place": "xiaoluoshui",
+        "label": "小洛水村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "section": "格姆女神山下"
+      },
+      {
+        "id": "nisai",
+        "place": "nisai",
+        "label": "尼塞村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "section": "格姆女神山下"
+      },
+      {
+        "id": "gemu-peak",
+        "place": "gemu-peak",
+        "label": "格姆女神山",
+        "kind": "peak",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "section": "格姆女神山下"
+      }
+    ],
+    "sources": [
+      [
+        "盐源县林草局 · 达祖村和泸源崖",
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
+      ],
+      [
+        "云南省林业和草原局 · 尼塞、小落水和里格湾",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+      ],
+      [
+        "两步路 · 从达祖翻山到小洛水和里格",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
+      ],
+      [
+        "宁蒗新闻 · 格姆女神山的林坡和岩壁",
+        "https://society.yunnan.cn/system/2024/10/25/033278959.shtml"
+      ]
+    ]
+  },
+  "lige-bay": {
+    "title": "里格村与半岛",
+    "area": "close-lugu",
+    "overviewCore": "core-lige-peninsula",
+    "lead": "里格湾里有两片相隔很近的房子。西边那片在谷口，东边那片围着半岛尽头的小丘。到北面的观景台，可以俯看半岛两侧的湖湾。",
+    "aliases": [
+      "里格村",
+      "里格半岛",
+      "里格观景台",
+      "泸沽湖里格湾"
+    ],
+    "members": [
+      {
+        "id": "lige-lookout",
+        "place": "lige-lookout",
+        "label": "里格观景台",
+        "kind": "viewpoint",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "target": "lige-peninsula",
+        "mapLabel": "里格观景台"
+      },
+      {
+        "id": "lige-peninsula",
+        "place": "lige-peninsula",
+        "label": "里格半岛",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "mapLabel": "里格半岛"
+      },
+      {
+        "id": "lige-village",
+        "place": "lige-village",
+        "label": "里格村",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      }
+    ],
+    "sources": [
+      [
+        "云南省林业和草原局 · 里格村与里格湾",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+      ],
+      [
+        "新华社 · 里格半岛",
+        "https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html"
+      ],
+      [
+        "两步路 · 里格观景台与环湖公路",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
+      ]
+    ]
   }
 };
