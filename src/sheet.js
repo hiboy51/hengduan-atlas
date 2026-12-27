@@ -15,7 +15,9 @@
 
   function isPlaceReading() {
     if (!compact.matches || map.hidden || root.dataset.view !== 'places' || map.dataset.mobileView !== 'reading') return false;
-    const route = new URLSearchParams(location.hash.slice(1));
+    const snapshot = history.state?.atlas;
+    const background = snapshot?.route === location.hash && snapshot.background;
+    const route = new URLSearchParams((background || location.hash).slice(1));
     return route.has('place') || (route.has('group') && route.has('member'));
   }
 

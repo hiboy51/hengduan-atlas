@@ -102,7 +102,14 @@ const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);
 assert.deepEqual(results('理小路 聚落'),['sinanda','zhuangfang','xianghua','jiesi','daba','siguniang-town']);
-assert.deepEqual(results('理小路 小金段 村庄'),['xianghua','daba']);
+for(const q of ['理小路 小金段 村庄','理小路 小金段 cun zhuang','村庄 理小路 小金段',
+  'lǐ xiǎo lù xiǎo jīn duàn cūn zhuāng','小金段 村庄 理小路','lxl cz xjd'])
+  assert.deepEqual(results(q),['xianghua','daba'],q);
+assert.deepEqual(results('理小路 接国道 350 向东'),['shuangqiao','siguniang-town']);
+assert.deepEqual(results('滇西北 丽江至德钦 聚落'),results('丽江至德钦','town'));
+assert.equal(exploreSearch('理小路 群景').trail.key,'lixiao');
+assert.equal(exploreSearch('hz qj').trail.key,'lake');
+assert.equal(exploreSearch('sq hz').trail.key,'autumn');
 assert.deepEqual(results('lxl xjd'),['daerpu','xianghua','jiesi','daba','chenmazi']);
 assert.deepEqual(results('川西小环线 海子'),['muge']);
 assert.deepEqual(results('海子 川西小环线'),['muge']);
@@ -111,7 +118,11 @@ assert.equal(results('九寨沟 湖泊').length,8);
 assert.deepEqual(results('藏东 冰川'),[]);
 assert.equal(exploreMatches(exploreSearch('理小路 村庄'),'lake').otherHits,4);
 assert.ok(!results('滇西北 村庄').includes('nixi'));
+const keys=new Set();
 for(const t of [...travelTrails,...regionalTrails]){
+  assert.match(t.key,/^[a-z][a-z0-9-]*$/);
+  assert.ok(!keys.has(t.key),'Duplicate shared trail key '+t.key);
+  keys.add(t.key);
   const order=[...t.stops.keys()];
   assert.deepEqual(results(t.title),order,t.title);
   for(const [filter,kind] of [['群景','cluster'],['聚落','town'],['湖泊','lake']]){
@@ -120,6 +131,11 @@ for(const t of [...travelTrails,...regionalTrails]){
       assert.deepEqual(results(text),expected,text);
     }
     assert.deepEqual(results(t.title,kind),expected,t.title+kind);
+  }
+  for(const caption of new Set(Array.from(t.stops.values(),s=>s.caption).filter(Boolean))){
+    const query=t.title+' '+caption;
+    const section=order.filter(id=>t.stops.get(id).caption===caption);
+    assert.deepEqual(results(query),section,query);
   }
 }
 

@@ -131,6 +131,8 @@ python3 scripts/build_landmark_elevations.py
 
 ## 沿聚落游览
 
+[沿村镇找路 · 游线和主题直达](docs/trails.md)列出各条支路。试搜“理小路 村庄”或“滇西北 群景”，复制出现 `#trail=` 的完整网页地址，同行的人可从同一个列表出发。离线版可以打开[理小路四村](dist/index.html#trail=lixiao&filter=village)与[滇西北群景](dist/index.html#trail=dianxibei&category=cluster)。用 `node scripts/smoke-trail-links.cjs` 复查直达、连续阅读和返回，加 `--2d` 复查二维模式。
+
 在「探索」选择「玉树河谷」「藏东」「丽江至德钦」「怒江峡谷」或「理小路」。搜“青藏高原东缘”并列前两条路线，搜“滇西北”可同时找到丽江至德钦和怒江峡谷。每条路线都能再按「群景」「聚居地」等类型筛选。支路、旧路、徒步段见各站的小字。
 
 [理小路群景](dist/index.html#group=lixiao)从理县二道桥到小金陈麻子桥。金色实线沿地表公路，虚线连接理小隧道两端。沿途缩放可分开相邻地名，也可在阅读栏按顺序选择 13 站。道路 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，ODbL 1.0。另见[游线、实拍与卫星资料](docs/material-review/settlements.md)。

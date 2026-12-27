@@ -118,8 +118,9 @@ function currentMapPose(){
 }
 
 function navigationSnapshot(){
+  const background=atlasRoute(),trail=exploreRoute();
   return {
-    route:atlasRoute(),depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
+    route:trail||background,background:trail?background:null,depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
     map:flight?.locatorReset?{...state,locatorLayout:null}:{...state},...currentMapPose(),
@@ -245,7 +246,7 @@ function restoreAtlasLocation(snapshot,initial=false){
   const back=snapshot?.depth<navigationDepth;
   clearTimeout(navigationSaveTimer);
   const requested=new URLSearchParams(location.hash.slice(1));
-  const route=readingDestination(requested);
+  let route=readingDestination(requested);
   // A tab left open on the old three-scale map can reload on this version.
   // Restore the saved close-up instead of interpreting a valley pose as one.
   if(snapshot?.map&&Object.hasOwn(snapshot.map,'placeNearby')){
@@ -256,6 +257,9 @@ function restoreAtlasLocation(snapshot,initial=false){
     };
   }
   const validSnapshot=route===requested&&snapshot?.route===location.hash;
+  const shared=validSnapshot?null:sharedExplore(route);
+  if(validSnapshot&&snapshot.background&&snapshot.explore)route=new URLSearchParams(snapshot.background.slice(1));
+  if(shared)route=new URLSearchParams();
   overviewReturn.disabled=false;
   overviewDepth=validSnapshot?snapshot.overviewDepth??null:null;
   backTarget=validSnapshot?snapshot.backTarget:null;
@@ -352,7 +356,7 @@ function restoreAtlasLocation(snapshot,initial=false){
     navigationInProgress=false;
   }
   labelReturnButtons();
-  restoreExplore(validSnapshot?snapshot.explore:null);
+  restoreExplore(validSnapshot?snapshot.explore:shared);
   if(!validSnapshot) saveNavigationSnapshot();
   if(!initial) uiMotion.changed(previousPage,back);
 }

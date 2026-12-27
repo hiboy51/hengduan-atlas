@@ -115,41 +115,67 @@ for(const entry of exploreEntries){
 function exploreStopId(entry){
   return entry.group?'group:'+entry.id:entry.member?.id||entry.id;
 }
+// Precompute the spellings of the small, fixed route vocabulary. Keep
+// "海子" as a category when another route is supplied in the same search.
+const exploreRoutes=[...regionalTrails,...travelTrails].flatMap(trail=>{
+  const parts=new Map();
+  for(const {caption} of trail.stops.values()){
+    if(caption)for(const text of atlasSpellings(atlasSearchText(caption)))parts.set(text,caption);
+  }
+  const names=trail.terms||[trail.title];
+  const parent=regionalTrails.find(region=>region.routes.includes(trail.title));
+  const titles=parent?[...names,parent.title+trail.title,trail.title+parent.title]:names;
+  return titles.flatMap(name=>atlasSpellings(name).map(text=>({text,trail,parts,alias:name!==trail.title})));
+}).sort((a,b)=>Number(exploreFilters.has(a.text))-Number(exploreFilters.has(b.text))||
+  b.text.length-a.text.length||Number(a.alias)-Number(b.alias));
+
+function routeTerms(parts,left,right){
+  // Recognize the complete spellings on either side of the route, including
+  // spaced syllables and headings containing road numbers.
+  const rest=left+right;
+  if(!rest)return [];
+  if(parts.has(rest))return [{section:parts.get(rest)}];
+  if(exploreFilters.has(rest))return [{kind:exploreFilters.get(rest)}];
+  for(const [word,kind] of exploreFilters){
+    const part=rest.startsWith(word)?rest.slice(word.length):rest.endsWith(word)?rest.slice(0,-word.length):'';
+    if(part&&parts.has(part)&&(!left||!right||word===left||word===right))return [{section:parts.get(part)},{kind}];
+  }
+  return null;
+}
 function exploreSearch(value){
   const query=atlasSearchText(value);
-  let trail=findTrail(query);
-  if(trail||exploreNames.has(query))return {query,trail,tests:[],filtered:false};
-  let words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
-  // Prefer the full name, including spaced pinyin. Match the longest route
-  // at either end before treating fragments as place names or section labels.
-  for(let n=words.length-1;n>0&&!trail;n--){
-    const start=words.slice(0,n).join(''),end=words.slice(-n).join('');
-    const first=findTrail(start),last=findTrail(end);
-    const reverse=last&&(!first||exploreFilters.has(start)&&!exploreFilters.has(end));
-    trail=reverse?last:first;
-    if(trail)words=reverse?words.slice(0,-n):words.slice(n);
-  }
-  if(!trail&&query){
-    for(const term of exploreFilters.keys()){
-      if(!query.endsWith(term))continue;
-      trail=findTrail(query.slice(0,-term.length));
-      if(trail){words=[term];break}
+  const whole=findTrail(query);
+  if(whole||!query)return {query,trail:whole,tests:[],filtered:false};
+  const named=exploreNames.has(query);
+  const words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
+  let fallback;
+  for(const {text,trail,parts} of exploreRoutes){
+    const i=query.indexOf(text);
+    if(i<0)continue;
+    const left=query.slice(0,i),right=query.slice(i+text.length);
+    const tests=routeTerms(parts,left,right);
+    if(tests&&(!named||tests.some(test=>test.kind==='cluster')))return {query,trail,tests,filtered:true};
+    if(named||fallback||left&&right)continue;
+    // Unrecognized fragments require a real word boundary. A partial
+    // pinyin match inside a longer place name must never activate a route.
+    let n=0;
+    const offset=left?left.length:text.length;
+    for(let k=0;k<words.length-1;k++){
+      n+=words[k].length;
+      if(n===offset)fallback={trail,words:left?words.slice(0,k+1):words.slice(k+1)};
     }
   }
-  const joined=words.join('');
-  if(exploreFilters.has(joined))words=[joined];
-  // A short initial like "cz" could also be a place. Only expand it when
-  // qualified by a route or another word.
-  const tests=words.map(word=>{
-    const short=!trail&&words.length===1&&/^[a-z]{1,3}$/.test(word);
-    const kind=short?null:exploreFilters.get(word);
-    const section=!kind&&trail&&Array.from(trail.stops.values()).some(stop=>atlasTermRank(atlasSearchText(stop.caption),word)===0);
-    return {word,kind,section};
+  if(named)return {query,tests:[],filtered:false};
+  const terms=fallback?.words||(exploreFilters.has(query)?[query]:words);
+  const tests=terms.map(word=>{
+    const short=!fallback&&terms.length===1&&/^[a-z]{1,3}$/.test(word);
+    return {word,kind:short?null:exploreFilters.get(word)};
   });
-  return {query,trail,tests,filtered:tests.some(test=>test.kind)};
+  return {query,trail:fallback?.trail,tests,filtered:tests.some(test=>test.kind)};
 }
+
 function matchesExploreTerm(entry,stop,{word,kind,section}){
-  if(section)return atlasTermRank(atlasSearchText(stop.caption),word)===0;
+  if(section)return stop.caption===section;
   if(kind==='village'){
     if(!entry.kinds.includes('town'))return false;
     const names=[entry.name,...(entry.member?.aliases||catalogAdditions[entry.id]?.aliases||[])];
@@ -182,6 +208,31 @@ function exploreMatches({query,trail,tests,filtered},kind='all'){
   return {hits,otherHits};
 }
 
+// Links carry only known route keys, category names and section headings.
+// Free-form input and the map behind the dialog stay in this tab's history.
+function exploreRoute(){
+  if(!exploreDialog.open)return null;
+  const {trail,tests}=exploreSearch(exploreInput.value);
+  if(!trail)return null;
+  const route=new URLSearchParams({trail:trail.key});
+  for(const {kind,section} of tests){
+    if(kind&&!route.has('filter'))route.set('filter',kind);
+    else if(section&&!route.has('part'))route.set('part',section);
+    else return null;
+  }
+  if(exploreKind!=='all')route.set('category',exploreKind);
+  return '#'+route;
+}
+function sharedExplore(route){
+  if(!route.has('trail')||['topic','place','group','preview','view','range','river','story'].some(key=>route.has(key)))return null;
+  const trail=[...travelTrails,...regionalTrails].find(item=>item.key===route.get('trail'));
+  if(!trail)return null;
+  const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
+  const terms=[trail.title];
+  if(part&&Array.from(trail.stops.values()).some(s=>s.caption===part))terms.push(part);
+  if(Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
+  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',browse:true,scroll:0};
+}
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
   return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
@@ -343,7 +394,15 @@ function openExplore(fresh=false){
   saveNavigationSnapshot();
   restoreExplore(!fresh&&lastExplore?lastExplore:{fresh,query:'',kind:'all',browse:false,scroll:0});
   navigationDepth++;
-  history.pushState({atlas:navigationSnapshot()},'',atlasRoute());
+  const snapshot=navigationSnapshot();
+  history.pushState({atlas:snapshot},'',snapshot.route);
+}
+function dismissExplore(){
+  if(navigationDepth)return history.back();
+  // A shared trail opened in a new tab has no preceding atlas entry.
+  restoreExplore(null);
+  saveNavigationSnapshot();
+  labelReturnButtons();
 }
 exploreTrigger.addEventListener('click',event=>{
   event.stopImmediatePropagation();
@@ -390,11 +449,11 @@ exploreDialog.querySelector('form').addEventListener('submit',event=>{
 exploreScroll.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
 exploreDialog.addEventListener('cancel',event=>{
   event.preventDefault();
-  history.back();
+  dismissExplore();
 });
-exploreDialog.querySelector('[data-dismiss]').addEventListener('click',()=>history.back());
+exploreDialog.querySelector('[data-dismiss]').addEventListener('click',dismissExplore);
 exploreDialog.addEventListener('click',event=>{
   if(event.target!==exploreDialog) return;
   const rect=exploreDialog.getBoundingClientRect();
-  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) history.back();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) dismissExplore();
 });
