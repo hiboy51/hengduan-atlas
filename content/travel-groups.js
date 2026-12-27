@@ -606,7 +606,8 @@ const travelGroups ={
       "飞来寺",
       "雾浓顶",
       "明永冰川",
-      "雨崩"
+      "雨崩",
+      "雾浓顶观景台"
     ],
     "members": [
       {
@@ -622,7 +623,7 @@ const travelGroups ={
         "kind": "viewpoint",
         "place": "feilai",
         "target": "kawagebo",
-        "note": "飞来寺在澜沧江东岸，隔谷正对梅里雪山。"
+        "note": "观景台在寺院西南约 900 米，向西正对卡瓦格博的东坡。"
       },
       {
         "id": "wunongding",
@@ -634,7 +635,7 @@ const travelGroups ={
         ],
         "target": "kawagebo",
         "source": "https://www.openstreetmap.org/node/551208116",
-        "note": "在飞来寺以东，从这里可越过澜沧江谷远眺梅里群峰。"
+        "note": "在飞来寺以东，望向梅里群峰时，雾浓顶村落在观景台的斜后方。"
       },
       {
         "id": "mingyong",
@@ -681,6 +682,14 @@ const travelGroups ={
       [
         "德钦县 · 雨崩、明永冰川与奔子栏",
         "https://deqin.gov.cn/lyzj.html"
+      ],
+      [
+        "左贡县人民政府 · 梅里雪山北坡",
+        "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml"
+      ],
+      [
+        "OpenStreetMap · 卡瓦格博峰位",
+        "https://www.openstreetmap.org/node/3213727594"
       ]
     ]
   },

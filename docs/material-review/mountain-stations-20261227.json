@@ -1,0 +1,932 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "start": "先核上次留缺和原用途，照片以 Commons 授权、现场署名和拍摄日期为序，外链无登录核图号。手持相机的确切点位与峰高分开。",
+  "items": [
+    {
+      "scope": "text",
+      "old": "https://deqin.gov.cn/zfxxgk_deqin_swj/fdzdgknr/tzgg/202511/20251111_234429.html",
+      "query": "德钦 卡瓦格博 6740 米 县长 2026 site:news.cn",
+      "checked": [
+        "https://deqin.gov.cn/zfxxgk_deqin_swj/fdzdgknr/tzgg/202511/20251111_234429.html",
+        "https://www.news.cn/shshpd/20260720/15016c09eb78465d9b34895d47fc0ee1/c.html",
+        "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml"
+      ],
+      "selected": [
+        "https://www.news.cn/shshpd/20260720/15016c09eb78465d9b34895d47fc0ee1/c.html"
+      ],
+      "note": "初校采用德钦县水务局 2025 年文献，搜索缓存能读，实访两次 404，匿名浏览器显示页面没有找到。改用 2026 年 7 月 20 日新华网访谈，左贡 2024 年资料保留作交叉验证。沿用文献海拔，非新测绘结果。"
+    }
+  ],
+  "queries": [
+    "子梅 雅哈 贡嘎 群峰 山名 观景 四川",
+    "飞来寺 雾浓顶 白塔 晨光 2026 云南日报",
+    "八郎生都 云绕雅拉 雪山 2025 2026 四川在线",
+    "幺妹峰 马再鸣 C视觉 3623710"
+  ],
+  "geometry": "© OpenStreetMap contributors · ODbL 1.0。WGS84 椭球测地线、起点真北方位。界面取半径 6371 公里球面。参考图钉的精度限于山脊和平台。两端连线用 1.6 米眼高和峰高文献值，近似考虑曲率，不加折射，不能推断现场能见度。midGap 为距站 200 米到峰前 1 千米范围的最小仰角余量（度）。",
+  "coordinates": {
+    "wunongding": {
+      "osm": "https://www.openstreetmap.org/node/551208116",
+      "version": 6,
+      "updated": "2026-02-20T11:23:20Z",
+      "position": [
+        98.9109957,
+        28.4501087
+      ],
+      "offset_m": 0.45
+    },
+    "feilai": {
+      "osm": "https://www.openstreetmap.org/node/3154070663",
+      "version": 7,
+      "updated": "2026-02-20T11:23:20Z",
+      "position": [
+        98.8761837,
+        28.4411978
+      ],
+      "offset_m": 0.0
+    },
+    "wunongding-village": {
+      "osm": "https://www.openstreetmap.org/node/3156066153",
+      "version": 2,
+      "updated": "2026-02-20T11:23:20Z",
+      "position": [
+        98.916976,
+        28.4457511
+      ],
+      "offset_m": 0.0
+    },
+    "kawagebo": {
+      "osm": "https://www.openstreetmap.org/node/3213727594",
+      "version": 14,
+      "updated": "2026-01-16T13:57:09Z",
+      "position": [
+        98.6843785,
+        28.439403
+      ],
+      "offset_m": 400.59
+    },
+    "zimei-pass": {
+      "osm": "https://www.openstreetmap.org/node/710090121",
+      "version": 8,
+      "updated": "2025-08-24T07:35:23Z",
+      "position": [
+        101.7210901,
+        29.5178889
+      ],
+      "offset_m": 0.01
+    },
+    "yaha-pass": {
+      "osm": "https://www.openstreetmap.org/node/5099543048",
+      "version": 4,
+      "updated": "2026-12-04T02:49:51Z",
+      "position": [
+        101.723027,
+        29.7426593
+      ],
+      "offset_m": 0.0
+    },
+    "yala": {
+      "osm": "https://www.openstreetmap.org/node/3324926374",
+      "version": 9,
+      "updated": "2025-07-16T14:36:32Z",
+      "position": [
+        101.699816,
+        30.3808177
+      ],
+      "offset_m": 2.49
+    },
+    "muya-stupa": {
+      "osm": "https://www.openstreetmap.org/node/4337039976",
+      "version": 7,
+      "updated": "2026-08-31T02:23:57Z",
+      "position": [
+        101.5263678,
+        30.3234153
+      ],
+      "offset_m": 0.0
+    },
+    "yunrao-yala": {
+      "osm": "https://www.openstreetmap.org/node/11626344266",
+      "version": 3,
+      "updated": "2026-08-31T02:01:28Z",
+      "position": [
+        101.6626657,
+        30.3853887
+      ],
+      "offset_m": 0.0
+    },
+    "balang-shengdu": {
+      "osm": "https://www.openstreetmap.org/node/12597947174",
+      "version": 2,
+      "updated": "2025-02-19T03:48:40Z",
+      "position": [
+        101.4615455,
+        30.3291596
+      ],
+      "offset_m": 0.0
+    }
+  },
+  "observations": {
+    "feilai": {
+      "start": [
+        98.8761837,
+        28.4411978
+      ],
+      "end": [
+        98.6843785,
+        28.439403
+      ],
+      "geodesic_m": 18790.13,
+      "true_bearing": 269.439,
+      "ui_sphere_m": 18754.86,
+      "startGrid_m": 3436.3,
+      "endGrid_m": 6607.5,
+      "grids": [
+        "core-feilai",
+        "core-xidang",
+        "close-meili",
+        "core-mingyong",
+        "core-kawagebo"
+      ],
+      "midGap": 3.053,
+      "reference": 6740
+    },
+    "wunongding": {
+      "start": [
+        98.911,
+        28.45011
+      ],
+      "end": [
+        98.6843785,
+        28.439403
+      ],
+      "geodesic_m": 22230.41,
+      "true_bearing": 266.994,
+      "ui_sphere_m": 22189.0,
+      "startGrid_m": 3554.0,
+      "endGrid_m": 6607.5,
+      "grids": [
+        "core-feilai",
+        "core-xidang",
+        "core-mingyong-village",
+        "close-meili",
+        "core-mingyong",
+        "core-kawagebo"
+      ],
+      "midGap": 2.794,
+      "reference": 6740
+    },
+    "zimei-pass": {
+      "start": [
+        101.72109,
+        29.517889
+      ],
+      "end": [
+        101.87906,
+        29.59585
+      ],
+      "geodesic_m": 17579.77,
+      "true_bearing": 60.518,
+      "ui_sphere_m": 17567.46,
+      "startGrid_m": 4558.2,
+      "endGrid_m": 7396.1,
+      "grids": [
+        "core-zimei-pass",
+        "close-gongga",
+        "core-dagong",
+        "core-xiaogong",
+        "core-gongga"
+      ],
+      "midGap": 2.769,
+      "reference": 7508.9
+    },
+    "yaha-pass": {
+      "start": [
+        101.723027,
+        29.7426593
+      ],
+      "end": [
+        101.87906,
+        29.59585
+      ],
+      "geodesic_m": 22203.02,
+      "true_bearing": 137.094,
+      "ui_sphere_m": 22220.62,
+      "startGrid_m": 4570.4,
+      "endGrid_m": 7396.1,
+      "grids": [
+        "core-yaha-pass",
+        "close-gongga-west",
+        "close-gongga",
+        "core-daddomain",
+        "core-xiaogong",
+        "core-gongga"
+      ],
+      "midGap": 2.332,
+      "reference": 7508.9
+    },
+    "yunrao-yala": {
+      "start": [
+        101.6626657,
+        30.3853887
+      ],
+      "end": [
+        101.6998,
+        30.3808
+      ],
+      "geodesic_m": 3605.18,
+      "true_bearing": 98.102,
+      "ui_sphere_m": 3598.42,
+      "startGrid_m": 4678.0,
+      "endGrid_m": 5767.2,
+      "grids": [
+        "core-yunrao-yala",
+        "core-yala"
+      ],
+      "midGap": 13.345,
+      "reference": 5820
+    },
+    "balang-shengdu": {
+      "start": [
+        101.4615455,
+        30.3291596
+      ],
+      "end": [
+        101.6998,
+        30.3808
+      ],
+      "geodesic_m": 23610.57,
+      "true_bearing": 75.908,
+      "ui_sphere_m": 23570.95,
+      "startGrid_m": 4216.8,
+      "endGrid_m": 5767.2,
+      "grids": [
+        "core-balang-shengdu",
+        "core-tagong",
+        "core-muya-stupa",
+        "close-yala",
+        "core-yunrao-yala",
+        "core-yala"
+      ],
+      "midGap": 2.013,
+      "reference": 5820
+    }
+  },
+  "comparison": {
+    "vertex": "目标峰水平夹角，度",
+    "kawagebo": 2.46,
+    "gongga": 76.58,
+    "yala": 22.09,
+    "rule": "飞来寺和雾浓顶都望东坡。子梅和雅哈从不同侧看。八郎生都与云绕雅拉比远近，不以画幅猜镜头或推距离。两垭口相距约 24.9 千米。报道的 17.5/22/4.2 千米与图钉口径分开。"
+  },
+  "sources": [
+    [
+      "迪庆发布 · 飞来寺观景台",
+      "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html"
+    ],
+    [
+      "云南宣传 · 雾浓顶观景视野",
+      "https://www.ynxc.gov.cn/html/2026/whxdfocus_0930/3037912.html"
+    ],
+    [
+      "德钦县 · 雨崩、明永冰川与奔子栏",
+      "https://deqin.gov.cn/lyzj.html"
+    ],
+    [
+      "左贡县人民政府 · 梅里雪山北坡",
+      "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml"
+    ],
+    [
+      "OpenStreetMap · 卡瓦格博峰位",
+      "https://www.openstreetmap.org/node/3213727594"
+    ],
+    "https://sichuan.scol.com.cn/ggxw/202507/83086779.html",
+    "https://cbgc.scol.com.cn/news/5431645",
+    "https://www.news.cn/shshpd/20260720/15016c09eb78465d9b34895d47fc0ee1/c.html"
+  ],
+  "summit": {
+    "decision": {
+      "role": "山峰地图代表点；无权威峰顶实测坐标",
+      "point": [
+        98.6843785,
+        28.439403
+      ],
+      "name": "梅里雪山主峰卡瓦格博",
+      "url": "https://www.openstreetmap.org/node/3213727594",
+      "elevationM": 6740,
+      "elevationKind": "保留文献值，非网格，非实测新高程",
+      "support": [
+        "zuogong",
+        "deqin",
+        "water",
+        "xing",
+        "yunnan"
+      ],
+      "prefer": "具名峰点、近期图像的局部亮脊转折及同一片高脊互相吻合。点位按OSM记录留位数，实际判断只有山脊邻域量级。图集如只采用DSM最高点须另限“网格高点”，不能以其替代文献高程。",
+      "uncertain": "未发现五年内权威实测峰顶经纬度或统一的厘米、米级误差。没有6910米的可靠依据。太子雪山、梅里雪山等名称可指山群，不按OSM alt_name全量引入。原位置无测绘来源，不归因为GCJ-02偏移，不做商业坐标转换。",
+      "range": "选择具名OSM点与GLO高点，几何差异可使飞来寺和雾浓顶各约0.2km、0.3°变化。小数为程序复算，中尺度说明宜取约19、22km和西，精确入口按现有显示约18.8、22.2km。",
+      "origins": "飞来寺 3154070663 [98.8761837,28.4411978]。现有 feilai 旧钉距此896m。若旧钉不换，至OSM峰应显示19.3km，不得抄新平台值。雾浓顶 551208116 [98.9109957,28.4501087]，项目[98.911,28.45011]近似可用。雾浓顶组西北约759m才是台。照片机位按实拍另算。"
+    },
+    "evidence": {
+      "ridge": "原钉(301,301)位在南面雪坡内侧。OSM(315,263)、DSM(296,275)系core-kawagebo的像素边缘坐标，距约219m。四邻域≥6600米为同一连片76格，OSM和网格高点间沿直线最近邻采样最低6600.54米。西南约1.98km另有OSM n13057432226 舍曲腊卡，未核权威命名，不作新增。",
+      "image": "原始10/12月两景红波段对照。亮坡局部北凸转角在cols82–84 rows70–72。OSM落(82.11,73.45)，DSM在(63.70,85.36)，旧钉(68.60,111.33)。5/7月光斑弱，仍见两翼，10/12月反差最清楚。向西南延伸雪脊也有高点，不能从亮度断定峰顶高程。影像共用近同一视向，不能将多日视为多角度定高。",
+      "technical": "GLO30源瓦片与图集195×222个核心格节点取整全同。EDM=2为外源，FLM=7为SRTM30plus，手册表7注5为NASA SRTMGL1.003，HEM=−32767编辑像元无可用高度误差。6400米高点所在连片796格全为FLM7。Mapzen Skadi全球此区也以SRTM为主要源，约41米外的6649米高点不能独立重复算票。",
+      "figure": "Water 2024 16(7)937第4页图1。pdftoppm -r 300 -f 4 -l 4 -singlefile -x 465 -y 1750 -W 1130 -H 1260 -png runoff.pdf figmap。图轴98°42′与48′对应x≈363.5、1035.5，28°30′与24′对应y≈328.5、1000.5。峰符中心(260.5,746.5)，约98.6847,28.4378，三角形自身已约320×330m，制图误差未定，不另推主峰精确坐标。",
+      "dates": "OSM n3213727594 2014初建，2015-10-30定位改用Bing，2025-08-12 v13小幅移点，changeset170322442记 OpenTopoMap、OSM Standard 及 add a name，2026 v14位置沿用。均无实测保证。peakwiki路点22无原发日期和点源，不作近五年文字。"
+    },
+    "queries": {
+      "ka0": "卡瓦格博 \"6910\" \"6740\" 位置 德钦 梅里雪山 坐标 新测 2026 2025 site:gov.cn OR site:ac.cn OR site:news.cn",
+      "ka1": "卡瓦格博峰 地理坐标 东经 98° 北纬28度 卡瓦格博 梅里雪山 北纬 6740 after:2021-12-26",
+      "ka2": "梅里雪山 \"卡瓦格博\" 6740 东经 98 位置 2026 2025 site:gov.cn OR site:news.cn OR site:ac.cn",
+      "ka3": "Kawagebo peak coordinates Mingyong Glacier eastern slope 28°26′ summit altitude 6740 research paper after:2021-12-26",
+      "ka4": "Kawa Karpo Kawagarbo 6910 summit 6740 Peak Meili geolocation coordinates ridge Yunnan study after:2021-12-26",
+      "ka5": "梅里雪山 卡瓦格博 6910米 6740米 缅茨姆 玛兵扎拉 地图 最高峰 实测 海拔 2026 2025",
+      "kb0": "\"卡瓦格博\" \"6910米\" 海拔 云南省 梅里 海拔 云南雪山东坡 最高峰",
+      "kb1": "\"梅里雪山\" \"6910\" 最高峰 \"米\" 德钦 卡瓦格博 官方 测绘 数据 最高点",
+      "kb2": "\"明永冰川\" 卡瓦格博 海拔 冰川 6740 位置 2025 2026 site:ac.cn OR site:edu.cn OR site:geogsci.com OR site:jlakes.org OR site:geog.com.cn OR site:cnki.net",
+      "kb3": "\"Kawagebo\" \"Mingyong\" 6740 site:frontiersin.org OR site:nature.com OR site:copernicus.org OR site:sciencedirect.com OR site:wiley.com after:2021-12-26",
+      "kb4": "\"卡瓦格博\" 28°26 98°41 云南 2023 2024 2025 2026 经纬 海拔 \"米\" -百科",
+      "kb5": "S3 mapzen skadi tiles elevation global China 30m SRTM void filled source github Copernicus GLO30 original DSM AWS N28",
+      "kc0": "Copernicus DEM product handbook FLM \"7\" SRTM90 SRTM30 AW3D30 EDM 2 filling mask v3.0 2022 WorldDEM handbook pdf",
+      "kc1": "site:copernicus.eu \"Filling Mask\" \"SRTM\" \"7\" Copernicus DEM FLM source code raster EDM",
+      "kc2": "site:github.com/tilezen/joerd skadi SRTM EGM96 HGT files 1 arc second China technical",
+      "kc3": "Kawagebo mountain geomorphology massif summit \"6740\" Mingyong Glacier monsoon after:2021-12-26 2023 2024 2025 2026 research Yunnan",
+      "kc4": "梅里雪山 卡瓦格博 峰顶 地震 重力测量 海拔 6740 峰位 实测 贡山 冰川 位置 2026 2025 最新 明永 site:yn.gov.cn OR site:gov.cn OR site:cas.cn OR site:edu.cn",
+      "kd0": "\"飞来寺\" \"雾浓顶\" \"卡瓦格博\" 主峰 平台 德钦 2026 2025 site:gov.cn OR site:news.cn OR site:xgll.com.cn OR site:yn.cn",
+      "kd1": "\"卡瓦格博\" \"雾浓顶\" 观景台 2025 2026 迪庆 德钦 观景平台 site:yunnan.cn OR site:news.cn OR site:cnr.cn OR site:people.com.cn",
+      "kd2": "\"梅里雪山\" \"主峰\"  \"雾浓顶\" 十三白塔 朝西 云南德钦 原文 实拍 2026 after:2021-12-26",
+      "kd3": "site:gov.cn \"飞来寺\" \"卡瓦格博\" 主峰 隔江 日照金山 迪庆 德钦 2025 2026",
+      "kd4": "\"明永冰川\" \"卡瓦格博\" \"东坡\" 德钦 2026 2025 site:news.cn OR site:gov.cn OR site:ac.cn"
+    },
+    "visited": [
+      "https://deqin.gov.cn/zfxxgk_deqin_swj/fdzdgknr/tzgg/202511/20251111_234429.html",
+      "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml",
+      "https://www.mdpi.com/2073-4441/16/7/937",
+      "https://m.voc.com.cn/xhn/news/202401/19238645.html",
+      "https://society.yunnan.cn/system/2026/09/30/034162950.shtml",
+      "https://news.cri.cn/n/20230314/d335cffc-f179-85c2-c3d1-bd736e772703.html",
+      "https://www.dili360.com/cng/article/p62cfe593a82f782.htm",
+      "https://www.xgll.com.cn/xwzx/2025-09/04/content_444672.htm",
+      "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+      "https://www.deqin.gov.cn/zfxxgk_deqin/fdzdgknr/gzdt/202601/20260114_236886.html",
+      "https://m.yunnan.cn/system/2026/07/15/034083485.shtml",
+      "https://www.changdu.gov.cn/cdrmzf/c100670/202602/529da9248a194500bc470bef34497dde.shtml",
+      "https://www.yn.news.cn/20261222/72040e437cd3449798c6e8d4f71fc700/c.html",
+      "https://www.peakwiki.org/peak.php?pid=22",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804466/",
+      "https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2019JD030492?af=R",
+      "https://link.springer.com/article/10.1186/s40562-026-00486-x",
+      "https://americanalpineclub.org/publications/aaj/kawagebo-range-success-on-cogar-lakpa/"
+    ],
+    "skipped": [
+      "2026-05-22 Wu等10.1186/s40562-026-00486-x 由Crossref核日期，检索片段支持明永冰川与峰位关系。出版商正文/整篇PDF访问503，未采作主证。",
+      "2026-12-22 云南新华网延时稿域名证书失败，未取。2026-02-28 昌都图说记6740，已有更适用德钦、左贡来源。",
+      "早年百科、论坛或无日期PeakWiki与PeakBook不作文字或选点来源。平台文献不同标高不用于峰值。飞来寺3300米概述与台点网格不能替用。"
+    ]
+  },
+  "station": {
+    "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.858,28.422,98.931,28.468",
+    "osm": {
+      "551208116": {
+        "type": "node",
+        "id": 551208116,
+        "lat": 28.4501087,
+        "lon": 98.9109957,
+        "timestamp": "2026-02-20T11:23:20Z",
+        "version": 6,
+        "changeset": 178814367,
+        "user": "jedriogokuann",
+        "uid": 23354069,
+        "tags": {
+          "material": "wood",
+          "name": "雾浓顶观景台",
+          "name:en": "Wunongding Viewpoint",
+          "name:zh": "雾浓顶观景台",
+          "note": "日出时人多，木质观景台有晃动",
+          "tourism": "viewpoint"
+        }
+      },
+      "3154070663": {
+        "type": "node",
+        "id": 3154070663,
+        "lat": 28.4411978,
+        "lon": 98.8761837,
+        "timestamp": "2026-02-20T11:23:20Z",
+        "version": 7,
+        "changeset": 178814367,
+        "user": "jedriogokuann",
+        "uid": 23354069,
+        "tags": {
+          "name": "飞来寺观景台",
+          "name:en": "Flying Temple Viewpoint",
+          "name:zh": "飞来寺观景台",
+          "tourism": "viewpoint"
+        }
+      },
+      "3156066153": {
+        "type": "node",
+        "id": 3156066153,
+        "lat": 28.4457511,
+        "lon": 98.916976,
+        "timestamp": "2026-02-20T11:23:20Z",
+        "version": 2,
+        "changeset": 178814367,
+        "user": "jedriogokuann",
+        "uid": 23354069,
+        "tags": {
+          "alt_name": "雾农顶;雾露底",
+          "name": "雾浓顶",
+          "place": "hamlet"
+        }
+      },
+      "4420648074": {
+        "type": "node",
+        "id": 4420648074,
+        "lat": 28.4463021,
+        "lon": 98.8802566,
+        "timestamp": "2026-02-20T11:23:20Z",
+        "version": 4,
+        "changeset": 178814367,
+        "user": "jedriogokuann",
+        "uid": 23354069,
+        "tags": {
+          "alt_name": "觉沃南卡扎西;那卡扎西;飞来寺组",
+          "full_name": "飞来寺村",
+          "name": "飞来寺",
+          "name:en": "Namka Tashi",
+          "name:etymology": "飞来寺",
+          "name:etymology:wikidata": "Q55611543",
+          "name:etymology:wikipedia": "en:Feilai Temple (Deqin County)",
+          "name:zh": "飞来寺",
+          "place": "hamlet",
+          "source:name": "GNS"
+        }
+      },
+      "740111689": {
+        "type": "way",
+        "id": 740111689,
+        "timestamp": "2026-02-22T12:20:21Z",
+        "version": 4,
+        "changeset": 178896468,
+        "user": "jedriogokuann",
+        "uid": 23354069,
+        "nodes": [
+          4420648080,
+          4420648083,
+          4420648085,
+          4420648086,
+          4420648088,
+          6929537516,
+          4420648089,
+          6929537542,
+          6929537541,
+          6929537540,
+          6929537522,
+          6851082861,
+          6929537538,
+          6929537537,
+          6929537536,
+          6929537535,
+          4420648080
+        ],
+        "tags": {
+          "amenity": "parking",
+          "name": "飞来寺观景台停车场"
+        }
+      },
+      "740111694": {
+        "type": "way",
+        "id": 740111694,
+        "timestamp": "2026-04-16T02:02:47Z",
+        "version": 4,
+        "changeset": 181392430,
+        "user": "warudo",
+        "uid": 22855163,
+        "nodes": [
+          6929537560,
+          6929537561,
+          3154070710,
+          6929537562,
+          6929537564,
+          6929537563,
+          6929537560
+        ],
+        "tags": {
+          "alt_name:zh": "归巴顶寺",
+          "amenity": "place_of_worship",
+          "building": "yes",
+          "denomination": "tibetan",
+          "name": "飞来寺",
+          "name:en": "Feilai Monastery",
+          "name:zh": "飞来寺",
+          "religion": "buddhist",
+          "wikidata": "Q55611543",
+          "wikimedia_commons": "Category:Feilai Temple (Deqin County)",
+          "wikipedia": "en:Feilai Temple (Deqin County)"
+        }
+      }
+    },
+    "oldInsideBuilding": true,
+    "coords": {
+      "old": [
+        98.8813,
+        28.4479
+      ],
+      "platform": [
+        98.8761837,
+        28.4411978
+      ],
+      "photo": [
+        98.87646388888888,
+        28.44061388888889
+      ],
+      "village": [
+        98.8802566,
+        28.4463021
+      ]
+    },
+    "distanceApproxM": {
+      "oldToPlatform": 898,
+      "photoToPlatform": 70,
+      "oldToPhoto": 938
+    },
+    "choice": "旧点在佛寺建筑w740111694内。飞来寺观景台n3154070663与停车场w740111689紧邻，距实拍相机约70米。飞来寺村n4420648074、山后平台及酒店另分。全景图中文说明注明观景台，未公布精确相机点，不拿地点照GPS代替。两幅实拍均更适合n3154070663。"
+  },
+  "grass": {
+    "relation": "https://www.openstreetmap.org/relation/21297744",
+    "river": "https://www.openstreetmap.org/way/376106004",
+    "old": {
+      "outer": [
+        {
+          "inside": false,
+          "edge_m": 124.2
+        }
+      ],
+      "inner": [
+        {
+          "inside": false,
+          "edge_m": 538.7
+        }
+      ]
+    },
+    "new": {
+      "point": [
+        101.522,
+        30.3273
+      ],
+      "offsetOld": {
+        "geodesic_m": 232.59,
+        "true_bearing": 109.489,
+        "ui_sphere_m": 232.26
+      },
+      "grass": {
+        "outer": [
+          {
+            "inside": true,
+            "edge_m": 105.2
+          }
+        ],
+        "inner": [
+          {
+            "inside": false,
+            "edge_m": 402.7
+          }
+        ]
+      },
+      "nearest": {
+        "highway": [
+          102.7,
+          "1554027160",
+          "track",
+          ""
+        ],
+        "waterway": [
+          128.9,
+          "376106004",
+          "river",
+          "力丘河"
+        ],
+        "building": [
+          359.1,
+          "1553581331",
+          "yes",
+          ""
+        ]
+      },
+      "other": {
+        "muya-stupa": {
+          "geodesic_m": 601.58,
+          "true_bearing": 135.713,
+          "ui_sphere_m": 601.94
+        },
+        "tagong-monastery": {
+          "geodesic_m": 663.4,
+          "true_bearing": 191.285,
+          "ui_sphere_m": 665.29
+        }
+      },
+      "sat": {
+        "core-tagong": {
+          "col": 320,
+          "row": 308,
+          "median": [
+            57.0,
+            63.0,
+            38.0
+          ],
+          "min": [
+            48,
+            57,
+            31
+          ],
+          "max": [
+            61,
+            67,
+            45
+          ]
+        },
+        "core-tagong-monastery": {
+          "col": 213,
+          "row": 135,
+          "median": [
+            70.0,
+            60.0,
+            38.0
+          ],
+          "min": [
+            64,
+            54,
+            33
+          ],
+          "max": [
+            74,
+            63,
+            46
+          ]
+        }
+      }
+    },
+    "restrictions": "地标移至力丘河东的草地，网格约 3730 米。非塔公实拍坐标。寺与塔的地表剖面不能支持院内可见承诺，移除。金塔到雅拉不再补拍摄位。"
+  },
+  "lineChecks": {
+    "tagong-monastery->muya-stupa": {
+      "geodesic_m": 592.23,
+      "true_bearing": 68.2,
+      "ui_sphere_m": 591.48,
+      "startGrid_m": 3728.4,
+      "endGrid_m": 3744.0,
+      "tests_m": {
+        "0": {
+          "clearance_m": -30.0,
+          "distance_m": 154.3,
+          "lon": 101.52214,
+          "lat": 30.321948,
+          "terrain_m": 3763.7,
+          "grid": "core-tagong-monastery"
+        },
+        "1.6": {
+          "clearance_m": -29.6,
+          "distance_m": 154.3,
+          "lon": 101.52214,
+          "lat": 30.321948,
+          "terrain_m": 3763.7,
+          "grid": "core-tagong-monastery"
+        },
+        "20": {
+          "clearance_m": -24.8,
+          "distance_m": 154.3,
+          "lon": 101.52214,
+          "lat": 30.321948,
+          "terrain_m": 3763.7,
+          "grid": "core-tagong-monastery"
+        },
+        "30": {
+          "clearance_m": -22.2,
+          "distance_m": 154.3,
+          "lon": 101.52214,
+          "lat": 30.321948,
+          "terrain_m": 3763.7,
+          "grid": "core-tagong-monastery"
+        }
+      }
+    },
+    "wunongding->wunongding-village": {
+      "geodesic_m": 758.96,
+      "true_bearing": 129.53,
+      "ui_sphere_m": 759.13,
+      "startGrid_m": 3554.0,
+      "endGrid_m": 3527.0,
+      "tests_m": {
+        "0": {
+          "clearance_m": -10.2,
+          "distance_m": 259.6,
+          "lon": 98.913044,
+          "lat": 28.448619,
+          "terrain_m": 3556.0,
+          "grid": "core-wunongding-village"
+        },
+        "1.6": {
+          "clearance_m": -9.7,
+          "distance_m": 259.6,
+          "lon": 98.913044,
+          "lat": 28.448619,
+          "terrain_m": 3556.0,
+          "grid": "core-wunongding-village"
+        },
+        "20": {
+          "clearance_m": -3.7,
+          "distance_m": 229.7,
+          "lon": 98.912809,
+          "lat": 28.448791,
+          "terrain_m": 3556.6,
+          "grid": "core-wunongding-village"
+        },
+        "30": {
+          "clearance_m": -1.3,
+          "distance_m": 164.8,
+          "lon": 98.912297,
+          "lat": 28.449164,
+          "terrain_m": 3557.2,
+          "grid": "core-wunongding-village"
+        }
+      }
+    }
+  },
+  "photoReview": {
+    "feilai": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"飞来寺观景台\" \"飞来寺\" \"寺院\" 距离 位置 近 公路 梅里雪山 在 2025年 2026年 site:gov.cn OR site:ynxc.gov.cn OR site:xgll.com.cn",
+        "\"飞来寺观景台\" \"白塔\" 拍摄于 实拍 平台 2025 2026 梅里雪山 观景台位置 飞来寺 村",
+        "\"飞来寺\" \"飞来寺观景台\" 寺院 1公里 寺庙 归巴顶寺 德钦县 2026 2025 2024 游记 site:meipian.cn OR site:autohome.com.cn OR site:you.ctrip.com"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg"
+      ],
+      "result": "地点和观景两种原片均复看。作者瑞丽江的河水，2025-05-10，CC BY-SA 4.0，08:13平台及07:00全景。站位错位约898米见feilai-check.json。两点在同一core-feilai，平台附近可见红色地坪。摄影参数仅对应该张图。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg"
+      ]
+    },
+    "wunongding": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"雾浓顶\" \"十三\" \"摄于\" 德钦 白塔 2025 2026 2024 2023 摄 观景台",
+        "\"雾浓顶\" \"观景台\" \"拍摄时间\" 机位 白塔 德钦 2025 2026 site:scph.cn OR site:news.cn OR site:autohome.com.cn",
+        "\"雾浓顶\" \"白塔\" 2025年 2024年 游记 日记 观景台 飞来寺 自驾 site:meipian.cn OR site:you.ctrip.com OR site:club.autohome.com.cn",
+        "\"雾浓顶\" \"白塔\" 十三塔 摄影 2026 2025 2024年 站在雾浓顶 机位 云南日报"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=28.4457511%7C98.916976&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://club.autohome.com.cn/bbs/threadowner/800ce563a30b9f17/107019638-1.html",
+        "https://www.meipian.cn/4zdq668n"
+      ],
+      "result": "保留菩提树99朝西望梅里群峰。春深日暖图1补观景台本身，白塔排列与经幡可辨。后文自述对比网络航拍，后面的拼图不用。雾浓顶n551208116符合旧点。",
+      "new": 1,
+      "priorSourceRecords": [
+        "https://club.autohome.com.cn/bbs/threadowner/800ce563a30b9f17/107019638-1.html#:~:text=已经是旅游的淡季"
+      ]
+    },
+    "wunongding-village": {
+      "query": [
+        "\"雾浓顶村\" \"摄\" 2026 2025 德钦县 巨水村 雾浓顶组 农田 摄影"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=28.4457511%7C98.916976&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E9%92%A6%E5%8E%BF%E5%B7%A8%E6%B0%B4%E6%9D%91_-_%E8%88%AA%E6%8B%8D_-_2025-05-10_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E9%92%A6%E5%8E%BF%E5%B7%A8%E6%B0%B4%E6%9D%91_-_%E8%88%AA%E6%8B%8D_-_2025-05-10_02.jpg"
+      ],
+      "result": "巨水村两图2025-05-10照片确有，实际在溪谷拍摄，位置约98.9015,28.4597，距雾浓顶组n3156066153约2.1千米，不能代表山脊东侧雾浓顶组。",
+      "new": 0,
+      "priorSourceRecords": []
+    },
+    "zimei-pass": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26"
+      ],
+      "checked": [
+        "https://club.autohome.com.cn/bbs/thread/44ac336e17331ecc/102988565-1.html"
+      ],
+      "result": "已有雪脊游人地点照和朝东北看贡嘎的观景照，见existing.json。两种用途均保留。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://www.scph.cn/media/3639813",
+        "https://www.scph.cn/media/3874102"
+      ]
+    },
+    "yaha-pass": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"雅哈垭口\" \"摄于\" \"垭口\" 平台 鸿 高山 摄影 2025 2026 地点 垭口 观景台",
+        "\"雅哈垭口\" 垭口 甘孜 甲根坝 观景台 停车场 日记 2024年 2025年 2026年 site:meipian.cn OR site:autohome.com.cn OR site:scph.cn",
+        "\"雅哈垭口\" \"拍摄\" \"雅哈\" 月 2026 坑洼 指示牌 游记 2025年 2024年 甲根坝 雅哈垭口"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.7426593%7C101.723027&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://club.autohome.com.cn/bbs/thread/44ac336e17331ecc/102988565-1.html"
+      ],
+      "result": "现有子夜朝东南望贡嘎的拼接图不充垭口地面照，Commons邻域4图均旧。2022年7月行程到子梅、未去雅哈。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://nightchina.net/?p=13104"
+      ]
+    },
+    "tagong": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"塔公草原\" \"雅拉雪山\" \"拍摄时间\" 木雅金塔 甘孜 草原 2025 2026 site:scph.cn",
+        "\"塔公草原\" \"雅拉雪山\" 摄 甘孜 远眺 摄影师 2025年 2026年 新华社 木雅金塔 site:news.cn OR site:scol.com.cn",
+        "\"塔公草原\" \"雅拉雪山\" \"摄\" site:people.com.cn OR site:chinanews.com.cn OR site:news.cn 2025 2024 2023 拍摄"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.328%7C101.51972&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_Tagong.jpg",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_Tagong_(76325).jpg",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_front_view,_Tagong.jpg"
+      ],
+      "result": "塔公草原地点照保留。木雅金塔2025年10月17日三张开放照片实见建筑，不见雅拉。八郎生都、鱼子西、格底拉姆已有各自观景图和地点图，不借给塔公。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://www.scph.cn/media/3423765"
+      ]
+    },
+    "yunrao-yala": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"云绕雅拉\" 观景台 实拍 \"拍摄\" 日 2026 2025 site:scph.cn OR site:scol.com.cn OR site:gov.cn OR site:meipian.cn",
+        "\"八郎生都\" \"雅拉雪山\" 实拍 2026 2025 2024 云海 日落 site:scph.cn OR site:news.cn OR site:scol.com.cn",
+        "\"云绕雅拉\" 观景台 木栈道 2026年 2025年 到达 日记 景区 机位 实拍 川西 自驾"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.3853887%7C101.6626657&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.scph.cn/media/4983723",
+        "https://club.autohome.com.cn/bbs/threadowner/f163c5954d03d6b7/116109134-1.html"
+      ],
+      "result": "四川在线蒋涛第7图与朝东观景相合。开放图过期，C视觉4983723实际为江油观雾山，车主行记缺行程日。不补平台本身。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台"
+      ]
+    },
+    "balang-shengdu": {
+      "query": [
+        "site:commons.wikimedia.org Zimei Pass Feilaisi Wunongding Yaha Tagong Yala Mount Gongga after:2021-12-26",
+        "\"塔公草原\" \"雅拉雪山\" \"拍摄时间\" 木雅金塔 甘孜 草原 2025 2026 site:scph.cn",
+        "\"塔公草原\" \"雅拉雪山\" 摄 甘孜 远眺 摄影师 2025年 2026年 新华社 木雅金塔 site:news.cn OR site:scol.com.cn",
+        "\"塔公草原\" \"雅拉雪山\" \"摄\" site:people.com.cn OR site:chinanews.com.cn OR site:news.cn 2025 2024 2023 拍摄"
+      ],
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.328%7C101.51972&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_Tagong.jpg",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_Tagong_(76325).jpg",
+        "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_front_view,_Tagong.jpg"
+      ],
+      "result": "塔公草原地点照保留。木雅金塔2025年10月17日三张开放照片实见建筑，不见雅拉。八郎生都、鱼子西、格底拉姆已有各自观景图和地点图，不借给塔公。",
+      "new": 0,
+      "priorSourceRecords": [
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为八郎生都观景平台全景",
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山"
+      ]
+    }
+  },
+  "use": {
+    "wunongding": {
+      "type": "external",
+      "role": "place",
+      "source": "美篇《2023三江并流大环线秘境之旅记实之二》",
+      "author": "春深日暖",
+      "url": "https://www.meipian.cn/4zdq668n",
+      "figure": "正文第1图（不计题头）",
+      "takenOn": "2023-11-30",
+      "dateEvidence": "标题2023，开篇11月30日13:40到达雾浓顶观景台，紧接白塔图。作者图上水印与署名一致。文章发布2023-12-24，非拍摄日。",
+      "license": "未见可分发许可。仅可标明作者、图号，在新标签页用文本外链打开原帖。不可复制、热链或作封面。",
+      "reason": "一列白塔、经幡、平台铺面，左后侧有施工吊车，限2023年的站点形态。图中远山不作主峰判读，非村庄或飞来寺机位，另保留原有雾浓顶看梅里观景照。",
+      "result": "仅链接，正文第 1 图，塔列在左，经幡在右，非村内。"
+    },
+    "siguniang": {
+      "role": "place",
+      "title": "幺妹峰的峰顶和雪壁已经照到阳光，山脚还在阴影里",
+      "source": "马再鸣 · C视觉",
+      "url": "https://www.scph.cn/media/3623710",
+      "takenOn": "2025-11-09",
+      "dateEvidence": "C视觉图 3623710 的拍摄时间栏和原图说明",
+      "result": "回到匿名原页，对照原图雪壁已经亮，删旧说法左侧山壁尚在阴影。"
+    }
+  },
+  "article": {
+    "title": "看过子梅的贡嘎，还要去雅哈吗？",
+    "read": "各节按图钉推算，外链分别限于雅哈望贡嘎的拼接画面、雾浓顶步道、云绕望山。八郎生都航拍未作平视实拍。",
+    "targets": [
+      "zimei-pass",
+      "wunongding",
+      "balang-shengdu"
+    ]
+  }
+}

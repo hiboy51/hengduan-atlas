@@ -142,9 +142,9 @@ const placeConnections = {
   "benzilan":[["jinsha-bend-view","往上游去观景台，俯看金沙江大湾"],["dongzhulin","离开江边，找东竹林寺的金顶"]],
   "baima-pass":[["wunongding-village","翻过山脊，在澜沧江东侧找雾浓顶的房屋"]],
   "wunongding-village":[["deqin","隔谷向北，看德钦老城的街道怎样绕过山脚"],["wunongding","到村西北的观景台，隔江望梅里雪山"]],
-  "wunongding":[["wunongding-village","向东南看观景台附近的雾浓顶村落"]],
+  "wunongding":[["feilai","到西偏南的飞来寺，离卡瓦格博再近三公里多"],["wunongding-village","向东南找观景台附近的雾浓顶村落"]],
   "deqin":[["feilai","向西南到飞来寺，从山脊隔江望卡瓦格博"]],
-  "feilai":[["mingyong-village","下到澜沧江，过江找明永冰川下的村落"],["xidang","看西当村，找它和雨崩之间的山脊"]],
+  "feilai":[["wunongding","换到雾浓顶，比较两地看卡瓦格博的方向"],["mingyong-village","下到澜沧江，过江找明永冰川下的村落"]],
   "xidang":[["yubeng","从西当温泉翻岭，先看上雨崩的屋舍"],["ninong","顺澜沧江往南，找尼农峡谷的出口"]],
   "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿溪上行，先到下雨崩"]],
   "cizhong":[["cizhong-church","往村北找葡萄架旁的教堂"],["ninong","沿澜沧江上溯，到尼农看山沟怎样接上大江"]],
@@ -287,17 +287,17 @@ const placeConnections = {
   ],
   'balang-shengdu':[
     ['yala','靠近雅拉主峰看两侧山脊'],
-    ['yunrao-yala','从西侧的云绕雅拉再看同一座峰']
+    ['yunrao-yala','到更靠近主峰的云绕雅拉看雪壁']
   ],
   'yala-youcuo':[['yala','沿湖南侧的陡坡向上看雅拉主峰']],
   tagong:[
     ['tagong-monastery','向南找镇上院墙围起的塔公寺'],
-    ['muya-stupa','看草原上的木雅金塔和远处的雪山']
+    ['muya-stupa','向东南找草地边的木雅金塔']
   ],
-  'tagong-monastery':[['muya-stupa','向东偏北看街巷外草地上的木雅金塔']],
+  'tagong-monastery':[['muya-stupa','往东偏北到街巷外的木雅金塔']],
   'muya-stupa':[
-    ['yala','越过草原东侧的山梁，找雅拉主峰'],
-    ['tagong-monastery','向西偏南看镇中密集的屋顶和塔公寺']
+    ['yala','沿东偏北的方向，找山梁背后的雅拉主峰'],
+    ['tagong-monastery','往西偏南到塔公镇，找屋顶间的塔公寺']
   ],
   bamei:[
     ['moshi','向东南看墨石公园草地上的灰黑色石林'],
@@ -521,6 +521,11 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "mountain-stations":{
+    1:["zimei-pass","从子梅朝东北看贡嘎","顺着虚线找到贡嘎主峰，再换到雅哈垭口。两次都看一眼指北针，分清峰顶在垭口的哪一边。"],
+    2:["wunongding","从雾浓顶向西看卡瓦格博","沿梅里雪山东坡找到澜沧江谷。再到飞来寺看同一座山，比较两处观景台到峰顶的距离。"],
+    3:["balang-shengdu","从八郎生都望向雅拉","找一找观景台与雪山之间隔着的山梁。换到云绕雅拉，看哪一道山梁还横在眼前。"]
+  },
   "jikayi-stones":{
     1:["jikayi","看基卡依村与小金川之间的山坡","沿着浅色田块往西北看。田地尽头，山坡一直落到河边。顺着谷底往西南找，小金川在山脚转了个弯。"]
   },

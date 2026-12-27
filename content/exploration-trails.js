@@ -110,7 +110,7 @@ const travelTrails=[
     ['向北去奔子栏','group:nixi-valley tangdui nixi helong-bridge'],
     ['奔子栏往白马雪山','group:benzilan-valley benzilan jinsha-bend-view jinsha-bend dongzhulin'],
     ['翻岭旧路','baima-pass'],
-    ['雾浓顶到飞来寺','group:deqin-valley wunongding-village deqin feilai'],
+    ['雾浓顶到飞来寺','group:deqin-valley wunongding-village wunongding deqin feilai'],
     ['过江去明永','mingyong-village mingyong'],
     ['从西当翻岭到雨崩','xidang yubeng'],
     ['另从尼农沿峡谷进山','ninong'],

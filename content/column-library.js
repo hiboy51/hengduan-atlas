@@ -1,4 +1,6 @@
 const columnSources = {
+  gonggaSides: ["在成都遥望雪山 · 子梅和雅哈两处垭口的贡嘎群峰","https://cbgc.scol.com.cn/news/5431645"],
+  yalaSides: ["四川在线 · 八郎生都和云绕雅拉的远近两望","https://sichuan.scol.com.cn/ggxw/202507/83086779.html"],
   jikayiVisit: ["四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉","https://sichuan.scol.com.cn/ggxw/202612/83372455.html"],
   jikayiTools: ["《人民日报》游仪 · 其米巴丹的铁锤和撮泥板","https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html"],
   jikayiCorner: ["中新社王鹏 · 丹巴碉楼的石缝和转角处的「过江石」","https://www.chinanews.com/sh/2025/04-09/10396642.shtml"],
@@ -401,7 +403,7 @@ const columnLibrary = {
       3: {key:"feilai",caption:"8:13，红色栏杆外，刚才那排雪峰还在远处"}
     },
     sources: [columnSources.mlPlatform, columnSources.mlDeqin, columnSources.mlWeatherAlt, columnSources.mlRay],
-    related: ["siguniang-ridge","hailuogou-monitoring"]
+    related: ["mountain-stations","hailuogou-monitoring"]
   }, {
     id: "daocheng-sky",
     title: "稻城海子山，宇宙线观测站里有条船",
@@ -427,6 +429,34 @@ const columnLibrary = {
       3: {satellite:"daocheng"}
     },
     sources: [columnSources.starIce, columnSources.prStar, columnSources.redStar, columnSources.xinhuaStar, columnSources.starRing, columnSources.ringCal]
+  }, {
+    id: "mountain-stations",
+    title: "看过子梅的贡嘎，还要去雅哈吗？",
+    summary: "子梅和雅哈隔了约 25 公里。把两处垭口在地图上连起来，线几乎正南正北。贡嘎在这条线的东边，从一个垭口换到另一个，能绕到主峰的另一面吗？",
+    place: "zimei-pass",
+    entry: ["zimei-pass","yaha-pass","balang-shengdu","yunrao-yala","yala"],
+    sections: [
+      ["贡嘎，人到了北边，镜头转向东南", [
+        "站在子梅垭口，朝东北看贡嘎。换到北边的雅哈垭口，得把镜头转向东南。两个垭口都在贡嘎以西，一个正对山的西南面，另一个已经能看西北面了。",
+        "以主峰为顶点，把两处垭口和峰顶各连一条线，张开的角约有 77°。用手指挡住远处的山尖，头往旁边一挪，山尖就露了出来。换垭口也有这样的效果。记住前一道山脊上最深的缺口，到另一处再找，缺口背后对着哪座峰？",
+        "如果只想离主峰近些，子梅占了先。按地图上两端的标记算，子梅到主峰直线约 17.6 公里，雅哈约 22.2 公里。想看山脊怎样一层层错开，第二个垭口才值得留时间。"
+      ]],
+      ["梅里，白塔入了画，还是这面山", [
+        "从飞来寺观景台向西，卡瓦格博隔着澜沧江谷，直线约 19 公里。移到东偏北的雾浓顶，距离增加到约 22 公里。两条线在主峰处张开的角却不到 3°。两地望见的都是东坡。",
+        "倒是近处的景物变了。飞来寺的照片里，红色栏杆横在群山下面。到雾浓顶，沿着白塔旁的步道挪几步，看看塔尖和远处的山脊怎样错开。"
+      ]],
+      ["雅拉，先看草丘，还是先看雪壁？", [
+        "在八郎生都，草地铺到一重重山梁上，雅拉立在它们后面。到了云绕雅拉，可以把目光放到一面雪壁上。顺着蒋涛照片里那条明暗交界线，找找哪些地方是白雪，哪些地方露出了深色的岩石。",
+        "按图上的标记量，八郎生都距雅拉主峰约 24 公里，云绕雅拉约 4 公里。看照片时，倒很难凭山峰占了多大一块画面猜出哪儿更近。用长焦镜头，远处的一座峰也能填满画面。要比两处站位的差别，试着用同一部手机、同一档焦距横着拍，各留一张不裁边的照片。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["yaha-pass","observation"],
+      2: ["wunongding","place"],
+      3: ["yunrao-yala","observation"]
+    },
+    sources: [columnSources.gonggaSides, columnSources.mlPlatform, columnSources.mlWeatherAlt, columnSources.yalaSides],
+    related: ["feilai-morning","siguniang-ridge"]
   }]},
   rivers: {title: "江河去向", articles: [{
     id: "jiegu-valleys",
