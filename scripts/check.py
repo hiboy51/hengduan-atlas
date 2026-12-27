@@ -6,10 +6,12 @@ from material_dates import check_materials, require_recent
 from base64 import b64decode
 import gzip
 import hashlib
+from itertools import accumulate
 import json
 from urllib.parse import urlsplit
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 from pathlib import Path
@@ -479,16 +481,44 @@ def check_overview(index, page):
     raw, packed = load('raw'), load('gzip')
     assert gzip.decompress(packed) == raw
     offset = 4 + int.from_bytes(raw[:4], 'little')
-    info = json.loads(raw[4:offset])
+    payload = memoryview(raw)[offset:]
+    used = []
+
+    def read_path(entry):
+        if "$path" not in entry:
+            return entry
+        start, end, width, scale, x, y = entry["$path"]
+        assert width in (2, 4) and scale > 0 and 0 <= start <= end <= len(payload)
+        used.append((start, end))
+        line = [[x / scale, y / scale]]
+        for dx, dy in struct.iter_unpack("<hh" if width == 2 else "<ii", payload[start:end]):
+            x, y = x + dx, y + dy
+            line.append([x / scale, y / scale])
+        return line
+
+    info = json.loads(raw[4:offset], object_hook=read_path)
     assert info['css'] == expand(ENTRY).split('<style>', 1)[1].split('</style>', 1)[0]
     layers = {}
     for key, length, n in info['planes']:
         restored = bytearray(length)
         for i in range(n):
-            restored[i::n] = raw[offset:offset + length//n]
+            channel = raw[offset:offset + length//n]
+            if key == "ridge":
+                values = accumulate(channel)
+                if i == 3:
+                    values = accumulate(values)
+                if i in (1, 2):
+                    values = map(int.__add__, values, restored[i-1::n])
+                channel = bytes(value % 256 for value in values)
+            restored[i::n] = channel
             offset += length//n
         layers[key] = restored
-    assert offset == len(raw)
+    pos = info["pathStart"]
+    assert offset + len(payload) - pos == len(raw)
+    for start, end in used:
+        assert start == pos
+        pos = end
+    assert pos == len(payload)
     if 'crop' in info:
         start, stride, width, rows = info['crop']
         layers['region'] = b''.join(layers['context'][i:i+width] for i in range(start, start+rows*stride, stride))

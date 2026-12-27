@@ -1,7 +1,30 @@
 // Pause the real responses halfway. No timers fake a byte count on the page.
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {resolve}=require('node:path');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
+
+// Compare what the browser actually unpacked with the original coordinates and
+// all four terrain channels. The compressed and compatibility paths run once each.
+async function checkOverview(page){
+  const {ridge,...lines}=await page.evaluate(async()=>{
+    const {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,ridge}=await window.testOpening;
+    delete window.testOpening;
+    let bytes='';
+    for(let i=0;i<ridge.length;i+=16384)bytes+=String.fromCharCode(...ridge.subarray(i,i+16384));
+    return {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,ridge:btoa(bytes)};
+  });
+  function source(name){
+    const text=readFileSync(resolve(__dirname,'../data/'+name+'.js'),'utf8');
+    return JSON.parse(text.slice(text.indexOf('=')+1).trim().replace(/;$/,''));
+  }
+  for(const [key,file] of Object.entries({
+    waterSource:'three-rivers',principalRiverPaths:'principal-rivers',rangeWater:'range-water',
+    localWater:'local-water',lixiaoRoad:'lixiao'
+  }))assert.deepEqual(lines[key],source('vectors/'+file),file);
+  assert.ok(ridge===source('terrain/ridge-colors').height,'Terrain colours differ from source');
+}
 // Block selected transfers before the headers. Observe the signal handed
 // to fetch, then deliberately deliver a stale failure after revisiting.
 async function checkSwitch(browser,width){
@@ -114,12 +137,14 @@ async function check(browser,width){
     await page.waitForFunction(()=>document.querySelector('.atlas-loading-progress')?.value>=49);
     assert.ok(await page.locator('.atlas-loading-percent').innerText().then(text=>/^(49|50)%$/.test(text)));
     assert.equal(await page.locator('.atlas').evaluate(n=>n.inert),true);
+    await page.evaluate(()=>{window.testOpening=window.atlasOpening});
     await resume(true);
     const canvas=page.locator('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas');
     await canvas.waitFor();
     const packs=await page.evaluate(()=>performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.endsWith('.bin')));
     assert.equal(packs.length,1);
     assert.equal(packs[0].includes('overview-raw-'),!mobile);
+    await checkOverview(page);
     const notice=page.locator('#ha-layer-load');
     const change=id=>page.evaluate(id=>location.hash=id,id);
     const stalled=()=>page.waitForFunction(()=>{

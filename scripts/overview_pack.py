@@ -36,6 +36,32 @@ def literal(path, overrides):
     return declaration.strip(), json.loads(expression.strip().removesuffix(";"))
 
 
+def pack_lines(records, pixels):
+    """Replace each path by its byte range, keeping its exact first point and decimal scale."""
+    if isinstance(records, dict):
+        return {k: pack_lines(v, pixels) for k, v in records.items()}
+    if not isinstance(records, list) or not records:
+        return records
+    if not (isinstance(records[0], list) and len(records[0]) == 2
+            and isinstance(records[0][0], (float, int))):
+        return [pack_lines(value, pixels) for value in records]
+
+    for digits in range(5, 10):
+        scale = 10 ** digits
+        points = [(round(x * scale), round(y * scale)) for x, y in records]
+        if all([x / scale, y / scale] == p for (x, y), p in zip(points, records)):
+            break
+    else:
+        return records  # Leave unusually precise paths as unmodified JSON.
+    steps = [n - p for here, prev in zip(points[1:], points) for n, p in zip(here, prev)]
+    if any(d < -(2**31) or d >= 2**31 for d in steps):
+        return records
+    width = 2 if all(-32768 <= d < 32768 for d in steps) else 4
+    start = len(pixels)
+    pixels.extend(struct.pack(f"<{len(steps)}{'h' if width == 2 else 'i'}", *steps))
+    return {"$path": [start, len(pixels), width, scale, *points[0]]}
+
+
 def overview_pack(destination, overrides, css, imagery_metadata):
     """Group related bytes for compression and take the regional DEM from the context grid."""
     header = {"css": css, "planes": []}
@@ -46,7 +72,15 @@ def overview_pack(destination, overrides, css, imagery_metadata):
         assert len(raw) % channels == 0
         header["planes"].append([key, len(raw), channels])
         for i in range(channels):
-            pixels.extend(raw[i::channels])
+            plane = raw[i::channels]
+            if key == "ridge":
+                # Adjacent colours change slowly. Keep differences modulo 256,
+                # never quantize the source. Two passes help the shading channel.
+                if i in (1, 2):
+                    plane = bytes((n - p) & 255 for n, p in zip(plane, raw[i-1::channels]))
+                for _ in range(2 if i == 3 else 1):
+                    plane = bytes((n - p) & 255 for n, p in zip(plane, b'\0' + plane))
+            pixels.extend(plane)
         return raw
 
     # Keep on-demand tile URLs in the program. All first-view rasters
@@ -89,13 +123,14 @@ def overview_pack(destination, overrides, css, imagery_metadata):
     # the vector data. The existing loader restores these before startAtlas.
     sources = [ROOT / (name + ".js") for name in PACKED_SOURCES]
     sources.append(IMAGERY / "satellite-rims.json")
+    header["pathStart"] = len(pixels)
     for path in [*sources, *imagery_metadata]:
         declaration, records = literal(path, overrides)
         key = declaration.split()[-1]
         if path in imagery_metadata:
             assert all("image" not in item and "bundle" not in item for item in records.values()), path
         assert key not in header, key
-        header[key] = records
+        header[key] = pack_lines(records, pixels) if path.parent.name == "vectors" else records
         overrides[path] = f"{declaration}=opening.{key};\n"
 
     meta = json.dumps(header, ensure_ascii=False, separators=(",", ":")).encode()
