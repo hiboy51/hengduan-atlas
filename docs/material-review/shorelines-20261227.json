@@ -1,0 +1,1385 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "previous": "依次检查上次照片、地点和专栏留缺。没有用卫星图替代照片、地表水位或观测。",
+  "queries": [
+    "格聂之眼 季节性水塘 出水口 补给 河流",
+    "格聂之眼 水源 雪水 地表径流 2025 2026 理塘",
+    "磐羊湖 毕棚沟 水流 入水口 出水口 河道",
+    "磐羊湖 上游 拉娜湖 地质 研究",
+    "冷嘎措 水源 湖 补给 地理 贡嘎山 水流",
+    "九寨 五彩池 长海 地下 岩溶 年水位差",
+    "刘馨泽 黄龙 漏水 新的泉水"
+  ],
+  "selection": [
+    [
+      "格聂之眼",
+      "https://sichuan.scol.com.cn/ggxw/202608/83307887.html",
+      "季节性浅塘。报道直径不能代替本景的岸线。2021 年 7、10 月的材料在窗口之外。"
+    ],
+    [
+      "九寨沟五彩池",
+      "https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21",
+      "九寨沟管理局 2023 年说明。五彩池和长海年内水位差可达 5 和 9 米，非每年固定、非两个湖面之差。长海没有地表出水口，可经地下岩溶补给五彩池。仅展示两处水面，不推画地下水通道。"
+    ],
+    [
+      "黄龙五彩池",
+      "https://sichuan.scol.com.cn/ggxw/202606/83270572.html",
+      "2026 年 6 月 13 日封面新闻工程师访谈。彩池区下渗、低处出泉，不据此指定某道池埂和泉眼。池群整体在卫星图中可见，池埂以原实拍为准。"
+    ],
+    [
+      "冷嘎措",
+      "https://cbgc.scol.com.cn/news/5186312",
+      "康定贡嘎西坡，观景照仅以原帖用途为准，媒体约 4500 米不替代图钉地形约 4530 米。"
+    ],
+    [
+      "毕棚沟磐羊湖",
+      "https://sichuan.scol.com.cn/ggxw/202610/83342655.html",
+      "十月秋景，不能推出与龙王海之间有连续明渠。保留上下游，西南岸仅指颜色与地形。"
+    ]
+  ],
+  "methods": [
+    "© OpenStreetMap contributors，ODbL 1.0。对应面用于核地标位置和邻域，不能代替卫星过境时的真实水岸。五点均在相应面中。",
+    "对照图集原图及同产品原生 10 米网格。取 600 米方窗 B03、B04、B08 和 20 米 SCL。按反射率计算 NDWI=(B03−B08)/(B03+B08)，剔除无数据，比较轮廓内像元中心大于 0 及 0.2 两种候选。黄龙 39 个 20 米格中有 34 个分为雪冰，九寨沟五彩池和冷嘎措的场景分类没有水类。积雪、钙华、阴影和混合像元均会改变结果，不能仅据分类图认定水体、枯竭、结冰或换算面积。",
+    "格聂之眼现有图钉附近 9×9 格内浅圈约 8×8、暗心约 2×2。另检两轮 32 个产品，按云、日照和日期筛选，局部核 10 景。6 景主要窗口通过，仍无清晰的水面证据。不能推断全年无水。",
+    "屏上偏差按同机位、同一地形混合权重和同一相机的三维投影比较。近景由原先多抬高 34 米改成地表，不改变坐标、海拔、地表几何或其他标签的偏移。原样本和预试只估算辨认尺度。实装通过在浏览器额外读取投影，量角标中心和地表投影差。测桌面滚轮、触屏双指放大，两者均先转向。"
+  ],
+  "products": {
+    "genie-eye": {
+      "bounds": [
+        99.7425,
+        29.78388888888889,
+        99.7761111111111,
+        29.81277777777778
+      ],
+      "w": 325,
+      "h": 322,
+      "step": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNP_20250612_0_L2A",
+      "acquired": "2025-06-12",
+      "footprint": "scl",
+      "sha256": "d32e2a70d12c608516a95b27e6557c44b78cbad3c7edee5654d879820fda4e5c",
+      "key": "genie-eye",
+      "point": [
+        99.7593317,
+        29.7983587
+      ],
+      "pixel": [
+        162.75280165292313,
+        160.71725923075843
+      ],
+      "color": [
+        65,
+        58,
+        20
+      ]
+    },
+    "jiuzhai-five-color": {
+      "bounds": [
+        103.9088888888889,
+        33.03055555555556,
+        103.95194444444445,
+        33.06638888888889
+      ],
+      "w": 402,
+      "h": 399,
+      "step": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_48SUB_20250617_0_L2A",
+      "acquired": "2025-06-17",
+      "footprint": "scl",
+      "sha256": "efb9e13026e589645f292d1d1333c9aa1ec0474ea45bc48763fe5055d7f6f698",
+      "key": "jiuzhai-five-color",
+      "point": [
+        103.930391,
+        33.04856
+      ],
+      "pixel": [
+        200.76035612897388,
+        198.5226046511513
+      ],
+      "color": [
+        171,
+        228,
+        218
+      ]
+    },
+    "huanglong-five-color": {
+      "bounds": [
+        103.81166666666667,
+        32.70805555555555,
+        103.85444444444444,
+        32.74388888888889
+      ],
+      "w": 401,
+      "h": 399,
+      "step": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48SUB_20260813_0_L2A",
+      "acquired": "2026-08-13",
+      "footprint": "scl",
+      "rendering": "reflectance",
+      "sha256": "1f3fc111581688e5f5ada863744dc17a7dec8de2bcf2a1ec43336772fb7578d1",
+      "key": "huanglong-five-color",
+      "point": [
+        103.833112,
+        32.725942
+      ],
+      "pixel": [
+        201.0291116883302,
+        199.83652093018725
+      ],
+      "color": [
+        166,
+        194,
+        187
+      ]
+    },
+    "lenggacuo": {
+      "bounds": [
+        101.6525,
+        29.624166666666667,
+        101.71472222222222,
+        29.678055555555556
+      ],
+      "w": 602,
+      "h": 600,
+      "step": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RQN_20240806_0_L2A",
+      "acquired": "2024-08-06",
+      "footprint": "scl",
+      "rendering": "reflectance",
+      "sha256": "b1b78046d0f9a57819a340fc2c3371633c3574e206213592facaa2678997b67f",
+      "key": "lenggacuo",
+      "point": [
+        101.6836,
+        29.6511
+      ],
+      "pixel": [
+        300.8924999999735,
+        300.12371134021686
+      ],
+      "color": [
+        0,
+        15,
+        2
+      ]
+    },
+    "panyang-lake": {
+      "bounds": [
+        102.84861111111111,
+        31.21,
+        102.89055555555555,
+        31.246111111111112
+      ],
+      "w": 399,
+      "h": 402,
+      "step": 10,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTV_20240821_0_L2A",
+      "acquired": "2024-08-21",
+      "footprint": "scl",
+      "rendering": "reflectance",
+      "sha256": "b1386b7e7490fbe8e1289950cc3e0b390bd2c91dae69aa830f93eb2d00a8d76f",
+      "key": "panyang-lake",
+      "point": [
+        102.86964,
+        31.228045
+      ],
+      "pixel": [
+        200.0390463576744,
+        201.11750769230105
+      ],
+      "color": [
+        11,
+        29,
+        18
+      ]
+    }
+  },
+  "native": {
+    "genie-eye": {
+      "osmUrl": "https://www.openstreetmap.org/way/759957643/history/5",
+      "osmTimestamp": "2025-10-21T06:30:56Z",
+      "osmShapeWidthHeight": [
+        67.23,
+        66.04
+      ],
+      "osmCenterInside": true,
+      "utm": 32647,
+      "origin": [
+        573080,
+        3296980
+      ],
+      "nativePinPx": [
+        30.448,
+        29.613
+      ],
+      "centerInOSM": {
+        "n": 33,
+        "width": 7,
+        "height": 6
+      },
+      "anyInOSM": {
+        "n": 49,
+        "width": 8,
+        "height": 8
+      },
+      "allValid": 33,
+      "scl20m": {
+        "4": 1,
+        "5": 8
+      },
+      "rawNDWIpositive": {
+        "n": 0
+      },
+      "rawNDWI020": {
+        "n": 0
+      },
+      "rawNIRdark": {
+        "n": 0
+      },
+      "rawNDWIp10_50_90": [
+        -0.556,
+        -0.325,
+        -0.249
+      ],
+      "NIRminmedianmax": [
+        0.1906,
+        0.3062,
+        0.3376
+      ],
+      "pinScl": 4
+    },
+    "jiuzhai-five-color": {
+      "osmUrl": "https://www.openstreetmap.org/way/193668233/history/6",
+      "osmTimestamp": "2026-08-21T02:31:43Z",
+      "osmShapeWidthHeight": [
+        54.2,
+        107.43
+      ],
+      "osmCenterInside": true,
+      "utm": 32648,
+      "origin": [
+        399840,
+        3657480
+      ],
+      "nativePinPx": [
+        29.399,
+        30.128
+      ],
+      "centerInOSM": {
+        "n": 36,
+        "width": 6,
+        "height": 10
+      },
+      "anyInOSM": {
+        "n": 56,
+        "width": 6,
+        "height": 12
+      },
+      "allValid": 36,
+      "scl20m": {
+        "4": 1,
+        "5": 7
+      },
+      "rawNDWIpositive": {
+        "n": 20,
+        "width": 4,
+        "height": 6
+      },
+      "rawNDWI020": {
+        "n": 13,
+        "width": 4,
+        "height": 6
+      },
+      "rawNIRdark": {
+        "n": 0
+      },
+      "rawNDWIp10_50_90": [
+        -0.308,
+        0.123,
+        0.266
+      ],
+      "NIRminmedianmax": [
+        0.1288,
+        0.1823,
+        0.267
+      ],
+      "pinScl": 5
+    },
+    "huanglong-five-color": {
+      "osmUrl": "https://www.openstreetmap.org/way/344950975/history/7",
+      "osmTimestamp": "2026-08-20T02:44:14Z",
+      "osmShapeWidthHeight": [
+        163.71,
+        168.39
+      ],
+      "osmCenterInside": true,
+      "utm": 32648,
+      "origin": [
+        390360,
+        3621800
+      ],
+      "nativePinPx": [
+        29.527,
+        29.247
+      ],
+      "centerInOSM": {
+        "n": 146,
+        "width": 16,
+        "height": 16
+      },
+      "anyInOSM": {
+        "n": 186,
+        "width": 18,
+        "height": 18
+      },
+      "allValid": 146,
+      "scl20m": {
+        "7": 5,
+        "11": 34
+      },
+      "rawNDWIpositive": {
+        "n": 76,
+        "width": 9,
+        "height": 12
+      },
+      "rawNDWI020": {
+        "n": 62,
+        "width": 7,
+        "height": 12
+      },
+      "rawNIRdark": {
+        "n": 1,
+        "width": 1,
+        "height": 1
+      },
+      "rawNDWIp10_50_90": [
+        -0.581,
+        0.062,
+        0.511
+      ],
+      "NIRminmedianmax": [
+        0.0543,
+        0.195,
+        0.4309
+      ],
+      "pinScl": 11
+    },
+    "lenggacuo": {
+      "osmUrl": "https://www.openstreetmap.org/way/531486942/history/5",
+      "osmTimestamp": "2026-01-28T14:24:48Z",
+      "osmShapeWidthHeight": [
+        123.84,
+        113.69
+      ],
+      "osmCenterInside": true,
+      "utm": 32647,
+      "origin": [
+        759480,
+        3283440
+      ],
+      "nativePinPx": [
+        29.644,
+        30.348
+      ],
+      "centerInOSM": {
+        "n": 88,
+        "width": 12,
+        "height": 11
+      },
+      "anyInOSM": {
+        "n": 112,
+        "width": 13,
+        "height": 13
+      },
+      "allValid": 88,
+      "scl20m": {
+        "5": 16,
+        "7": 5
+      },
+      "rawNDWIpositive": {
+        "n": 76,
+        "width": 12,
+        "height": 10
+      },
+      "rawNDWI020": {
+        "n": 72,
+        "width": 11,
+        "height": 9
+      },
+      "rawNIRdark": {
+        "n": 88,
+        "width": 12,
+        "height": 11
+      },
+      "rawNDWIp10_50_90": [
+        -0.021,
+        0.856,
+        0.988
+      ],
+      "NIRminmedianmax": [
+        0.0001,
+        0.0013,
+        0.0546
+      ],
+      "pinScl": 5
+    },
+    "panyang-lake": {
+      "osmUrl": "https://www.openstreetmap.org/way/992074185/history/2",
+      "osmTimestamp": "2024-02-08T09:44:58Z",
+      "osmShapeWidthHeight": [
+        211.64,
+        248.6
+      ],
+      "osmCenterInside": true,
+      "utm": 32648,
+      "origin": [
+        296780,
+        3457140
+      ],
+      "nativePinPx": [
+        30.673,
+        30.819
+      ],
+      "centerInOSM": {
+        "n": 246,
+        "width": 21,
+        "height": 25
+      },
+      "anyInOSM": {
+        "n": 300,
+        "width": 22,
+        "height": 26
+      },
+      "allValid": 245,
+      "scl20m": {
+        "2": 2,
+        "4": 3,
+        "5": 42,
+        "6": 9,
+        "7": 8
+      },
+      "rawNDWIpositive": {
+        "n": 211,
+        "width": 21,
+        "height": 24
+      },
+      "rawNDWI020": {
+        "n": 197,
+        "width": 19,
+        "height": 23
+      },
+      "rawNIRdark": {
+        "n": 219,
+        "width": 19,
+        "height": 24
+      },
+      "rawNDWIp10_50_90": [
+        -0.068,
+        0.73,
+        0.991
+      ],
+      "NIRminmedianmax": [
+        0.0001,
+        0.004,
+        0.2671
+      ],
+      "pinScl": 5
+    }
+  },
+  "genieAlternatives": [
+    {
+      "scene": "S2B_47RNP_20260928_1_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 1.72533,
+      "snow": 0.0,
+      "unclassified": 0.26838,
+      "center_clouds": 0.0,
+      "center_shadow": 0.46136,
+      "center_snow": 0.0,
+      "nirMin": 0.1298,
+      "nirLow": 0
+    },
+    {
+      "scene": "S2A_47RNP_20261025_0_L2A",
+      "target": 5,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 4.66989,
+      "snow": 0.0,
+      "unclassified": 0.19554,
+      "center_clouds": 0.0,
+      "center_shadow": 0.92272,
+      "center_snow": 0.0,
+      "nirMin": 0.1487,
+      "nirLow": 0
+    },
+    {
+      "scene": "S2C_47RNP_20261023_0_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.57128,
+      "terrain_shadow": 5.06096,
+      "snow": 0.0,
+      "unclassified": 0.30289,
+      "center_clouds": 0.0,
+      "center_shadow": 1.26874,
+      "center_snow": 0.0
+    },
+    {
+      "scene": "S2C_47RNP_20260725_1_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 0.60962,
+      "snow": 0.0,
+      "unclassified": 0.07668,
+      "center_clouds": 0.0,
+      "center_shadow": 0.03845,
+      "center_snow": 0.0,
+      "nirMin": 0.2256,
+      "nirLow": 0
+    },
+    {
+      "scene": "S2C_47RNP_20260814_0_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 0.76298,
+      "snow": 0.0,
+      "unclassified": 0.10352,
+      "center_clouds": 0.0,
+      "center_shadow": 0.03845,
+      "center_snow": 0.0,
+      "nirMin": 0.2434,
+      "nirLow": 0
+    },
+    {
+      "scene": "S2C_47RNP_20260903_0_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 1.13488,
+      "terrain_shadow": 1.02753,
+      "snow": 0.0,
+      "unclassified": 0.21471,
+      "center_clouds": 0.0,
+      "center_shadow": 0.23068,
+      "center_snow": 0.0
+    },
+    {
+      "scene": "S2B_47RNP_20260521_0_L2A",
+      "target": 5,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 18.34215,
+      "cloud_shadow": 11.61337,
+      "terrain_shadow": 0.90484,
+      "snow": 0.0,
+      "unclassified": 0.47159,
+      "center_clouds": 8.76586,
+      "center_shadow": 0.5767,
+      "center_snow": 0.0
+    },
+    {
+      "scene": "S2B_47RNP_20251023_0_L2A",
+      "target": 7,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.01917,
+      "cloud_shadow": 16.04938,
+      "terrain_shadow": 4.67756,
+      "snow": 0.0,
+      "unclassified": 0.52143,
+      "center_clouds": 3.49865,
+      "center_shadow": 0.34602,
+      "center_snow": 0.0
+    },
+    {
+      "scene": "S2B_47RNP_20250923_0_L2A",
+      "target": 7,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 1.93237,
+      "snow": 0.0,
+      "unclassified": 0.3374,
+      "center_clouds": 0.0,
+      "center_shadow": 0.46136,
+      "center_snow": 0.0,
+      "nirMin": 0.0555,
+      "nirLow": 10,
+      "positive": 0,
+      "likely": 0
+    },
+    {
+      "scene": "S2C_47RNP_20250710_0_L2A",
+      "target": 4,
+      "nodata": 0,
+      "defect": 0,
+      "clouds": 0.0,
+      "cloud_shadow": 0.0,
+      "terrain_shadow": 0.64412,
+      "snow": 0.0,
+      "unclassified": 0.09585,
+      "center_clouds": 0.0,
+      "center_shadow": 0.03845,
+      "center_snow": 0.0,
+      "nirMin": 0.1554,
+      "nirLow": 0
+    }
+  ],
+  "genieSearch": [
+    {
+      "id": "S2B_47RNP_20251023_0_L2A",
+      "date": "2025-10-23",
+      "cloud": 0.872841,
+      "sun": 46.156289051058,
+      "snow": 0.601796
+    },
+    {
+      "id": "S2B_47RNP_20250923_0_L2A",
+      "date": "2025-09-23",
+      "cloud": 4.056397,
+      "sun": 55.9854562730681,
+      "snow": 1.337656
+    },
+    {
+      "id": "S2C_47RNP_20251107_0_L2A",
+      "date": "2025-11-07",
+      "cloud": 0.89586,
+      "sun": 41.5637970306594,
+      "snow": 50.842482
+    },
+    {
+      "id": "S2C_47RNP_20251127_0_L2A",
+      "date": "2025-11-27",
+      "cloud": 0.000962,
+      "sun": 36.6687116465784,
+      "snow": 41.63948
+    },
+    {
+      "id": "S2B_47RNP_20251112_0_L2A",
+      "date": "2025-11-12",
+      "cloud": 7.292707,
+      "sun": 40.1606613813549,
+      "snow": 32.201704
+    },
+    {
+      "id": "S2C_47RNP_20251117_1_L2A",
+      "date": "2025-11-17",
+      "cloud": 9.418248,
+      "sun": 38.8873799207106,
+      "snow": 28.144014
+    },
+    {
+      "id": "S2C_47RNP_20250710_0_L2A",
+      "date": "2025-07-10",
+      "cloud": 15.125544,
+      "sun": 71.0388243255222,
+      "snow": 1.164721
+    },
+    {
+      "id": "S2A_47RNP_20251119_0_L2A",
+      "date": "2025-11-19",
+      "cloud": 18.391104,
+      "sun": 38.4109197471127,
+      "snow": 24.034658
+    },
+    {
+      "id": "S2B_47RNP_20250715_0_L2A",
+      "date": "2025-07-15",
+      "cloud": 22.714506,
+      "sun": 70.4955203726836,
+      "snow": 0.624414
+    },
+    {
+      "id": "S2B_47RNP_20251003_0_L2A",
+      "date": "2025-10-03",
+      "cloud": 22.548777,
+      "sun": 52.7591362326096,
+      "snow": 0.529862
+    },
+    {
+      "id": "S2A_47RNP_20251030_0_L2A",
+      "date": "2025-10-30",
+      "cloud": 22.535087,
+      "sun": 43.9566904686297,
+      "snow": 21.328214
+    },
+    {
+      "id": "S2C_47RNP_20251028_0_L2A",
+      "date": "2025-10-28",
+      "cloud": 28.211784,
+      "sun": 44.5763334926799,
+      "snow": 15.130869
+    },
+    {
+      "id": "S2A_47RNP_20261025_0_L2A",
+      "date": "2026-10-25",
+      "cloud": 0,
+      "sun": 45.6001183296259,
+      "snow": 9.412626
+    },
+    {
+      "id": "S2B_47RNP_20261028_0_L2A",
+      "date": "2026-10-28",
+      "cloud": 0.014416,
+      "sun": 44.6398036116948,
+      "snow": 8.387381
+    },
+    {
+      "id": "S2C_47RNP_20261122_0_L2A",
+      "date": "2026-11-22",
+      "cloud": 0.000435,
+      "sun": 37.7576977739174,
+      "snow": 23.944068
+    },
+    {
+      "id": "S2B_47RNP_20260928_1_L2A",
+      "date": "2026-09-28",
+      "cloud": 3.869599,
+      "sun": 54.4696102737883,
+      "snow": 0.904134
+    },
+    {
+      "id": "S2B_47RNP_20261127_0_L2A",
+      "date": "2026-11-27",
+      "cloud": 0.000355,
+      "sun": 36.7111074751916,
+      "snow": 49.580237
+    },
+    {
+      "id": "S2B_47RNP_20261018_1_L2A",
+      "date": "2026-10-18",
+      "cloud": 2.856573,
+      "sun": 47.8666783812508,
+      "snow": 13.295481
+    },
+    {
+      "id": "S2C_47RNP_20261023_0_L2A",
+      "date": "2026-10-23",
+      "cloud": 2.568993,
+      "sun": 46.2339995559684,
+      "snow": 9.94942
+    },
+    {
+      "id": "S2A_47RNP_20261114_0_L2A",
+      "date": "2026-11-14",
+      "cloud": 2.08852,
+      "sun": 39.704480507692,
+      "snow": 24.032862
+    },
+    {
+      "id": "S2B_47RNP_20260521_0_L2A",
+      "date": "2026-05-21",
+      "cloud": 6.899433,
+      "sun": 71.5873462500877,
+      "snow": 14.112143
+    },
+    {
+      "id": "S2C_47RNP_20261013_0_L2A",
+      "date": "2026-10-13",
+      "cloud": 6.955362,
+      "sun": 49.5257943514514,
+      "snow": 20.462155
+    },
+    {
+      "id": "S2C_47RNP_20260725_1_L2A",
+      "date": "2026-07-25",
+      "cloud": 11.312747,
+      "sun": 69.38839142508951,
+      "snow": 0.597633
+    },
+    {
+      "id": "S2A_47RNP_20260528_0_L2A",
+      "date": "2026-05-28",
+      "cloud": 13.406418,
+      "sun": 72.2536734045821,
+      "snow": 5.57255
+    },
+    {
+      "id": "S2C_47RNP_20261102_0_L2A",
+      "date": "2026-11-02",
+      "cloud": 10.402212,
+      "sun": 43.0917722221042,
+      "snow": 4.456123
+    },
+    {
+      "id": "S2C_47RNP_20260526_1_L2A",
+      "date": "2026-05-26",
+      "cloud": 18.450321,
+      "sun": 72.05165561729851,
+      "snow": 7.770771
+    },
+    {
+      "id": "S2B_47RNP_20261107_1_L2A",
+      "date": "2026-11-07",
+      "cloud": 15.647802,
+      "sun": 41.6208801147821,
+      "snow": 3.854377
+    },
+    {
+      "id": "S2C_47RNP_20260516_1_L2A",
+      "date": "2026-05-16",
+      "cloud": 23.922502,
+      "sun": 70.9748520266534,
+      "snow": 9.67389
+    },
+    {
+      "id": "S2C_47RNP_20260705_1_L2A",
+      "date": "2026-07-05",
+      "cloud": 24.035311,
+      "sun": 71.4043103855871,
+      "snow": 0.528475
+    },
+    {
+      "id": "S2B_47RNP_20261008_0_L2A",
+      "date": "2026-10-08",
+      "cloud": 34.987134,
+      "sun": 51.1863483042558,
+      "snow": 27.612042
+    },
+    {
+      "id": "S2C_47RNP_20260814_0_L2A",
+      "date": "2026-08-14",
+      "cloud": 36.929408,
+      "sun": 66.2960099776763,
+      "snow": 0.057226
+    },
+    {
+      "id": "S2C_47RNP_20260903_0_L2A",
+      "date": "2026-09-03",
+      "cloud": 39.909527,
+      "sun": 61.836216320210696,
+      "snow": 0.381821
+    }
+  ],
+  "beforeAndTrial": {
+    "genie-eye": {
+      "name": "genie-eye",
+      "boundsProxy": "light ring in 9px crop, G>130",
+      "proxySize": [
+        8,
+        8
+      ],
+      "desktop": {
+        "current": {
+          "offset": 14.838,
+          "pxPerSample": [
+            7.37,
+            6.17
+          ],
+          "proxyScreenPx": [
+            59.0,
+            49.4
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            7.37,
+            6.17
+          ],
+          "proxyScreenPx": [
+            59.0,
+            49.4
+          ],
+          "pinWidth": 38
+        }
+      },
+      "mobile": {
+        "current": {
+          "offset": 6.661,
+          "pxPerSample": [
+            3.34,
+            2.79
+          ],
+          "proxyScreenPx": [
+            26.7,
+            22.3
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            3.34,
+            2.79
+          ],
+          "proxyScreenPx": [
+            26.7,
+            22.3
+          ],
+          "pinWidth": 38
+        }
+      },
+      "greenUnder80In7x7": {
+        "n": 4,
+        "width": 2,
+        "height": 2
+      },
+      "assets": {
+        "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/NP/2025/6/S2A_47RNP_20250612_0_L2A/B03.tif",
+        "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/NP/2025/6/S2A_47RNP_20250612_0_L2A/B08.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/NP/2025/6/S2A_47RNP_20250612_0_L2A/SCL.tif"
+      },
+      "date": "2025-06-12T04:10:13.787000Z",
+      "osmWay": 759957643
+    },
+    "jiuzhai-five-color": {
+      "name": "jiuzhai-five-color",
+      "boundsProxy": "10m NDWI>0 inside OSM",
+      "proxySize": [
+        4,
+        6
+      ],
+      "desktop": {
+        "current": {
+          "offset": 17.637,
+          "pxPerSample": [
+            9.33,
+            8.08
+          ],
+          "proxyScreenPx": [
+            37.3,
+            48.5
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            9.33,
+            8.08
+          ],
+          "proxyScreenPx": [
+            37.3,
+            48.5
+          ],
+          "pinWidth": 38
+        }
+      },
+      "mobile": {
+        "current": {
+          "offset": 7.93,
+          "pxPerSample": [
+            4.23,
+            3.66
+          ],
+          "proxyScreenPx": [
+            16.9,
+            21.9
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            4.23,
+            3.66
+          ],
+          "proxyScreenPx": [
+            16.9,
+            21.9
+          ],
+          "pinWidth": 38
+        }
+      },
+      "assets": {
+        "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2025/6/S2C_48SUB_20250617_0_L2A/B03.tif",
+        "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2025/6/S2C_48SUB_20250617_0_L2A/B08.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2025/6/S2C_48SUB_20250617_0_L2A/SCL.tif"
+      },
+      "date": "2025-06-17T03:59:25.649000Z",
+      "osmWay": 193668233
+    },
+    "huanglong-five-color": {
+      "name": "huanglong-five-color",
+      "boundsProxy": "10m NDWI>0 inside OSM",
+      "proxySize": [
+        9,
+        12
+      ],
+      "desktop": {
+        "current": {
+          "offset": 7.308,
+          "pxPerSample": [
+            2.74,
+            1.94
+          ],
+          "proxyScreenPx": [
+            24.7,
+            23.3
+          ],
+          "pinWidth": 10
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            5.61,
+            4.35
+          ],
+          "proxyScreenPx": [
+            50.5,
+            52.3
+          ],
+          "pinWidth": 38
+        }
+      },
+      "mobile": {
+        "current": {
+          "offset": 3.298,
+          "pxPerSample": [
+            1.24,
+            0.88
+          ],
+          "proxyScreenPx": [
+            11.2,
+            10.5
+          ],
+          "pinWidth": 10
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            2.54,
+            1.97
+          ],
+          "proxyScreenPx": [
+            22.9,
+            23.6
+          ],
+          "pinWidth": 38
+        }
+      },
+      "assets": {
+        "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2026/8/S2A_48SUB_20260813_0_L2A/B03.tif",
+        "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2026/8/S2A_48SUB_20260813_0_L2A/B08.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/S/UB/2026/8/S2A_48SUB_20260813_0_L2A/SCL.tif"
+      },
+      "date": "2026-08-13T03:59:22.880000Z",
+      "osmWay": 344950975
+    },
+    "lenggacuo": {
+      "name": "lenggacuo",
+      "boundsProxy": "10m NDWI>0 inside OSM",
+      "proxySize": [
+        12,
+        10
+      ],
+      "desktop": {
+        "current": {
+          "offset": 12.26,
+          "pxPerSample": [
+            6.28,
+            5.38
+          ],
+          "proxyScreenPx": [
+            75.4,
+            53.8
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            6.28,
+            5.38
+          ],
+          "proxyScreenPx": [
+            75.4,
+            53.8
+          ],
+          "pinWidth": 38
+        }
+      },
+      "mobile": {
+        "current": {
+          "offset": 5.513,
+          "pxPerSample": [
+            2.85,
+            2.43
+          ],
+          "proxyScreenPx": [
+            34.1,
+            24.3
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            2.85,
+            2.43
+          ],
+          "proxyScreenPx": [
+            34.1,
+            24.3
+          ],
+          "pinWidth": 38
+        }
+      },
+      "assets": {
+        "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/QN/2024/8/S2B_47RQN_20240806_0_L2A/B03.tif",
+        "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/QN/2024/8/S2B_47RQN_20240806_0_L2A/B08.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/47/R/QN/2024/8/S2B_47RQN_20240806_0_L2A/SCL.tif"
+      },
+      "date": "2024-08-06T04:00:13.481000Z",
+      "osmWay": 531486942
+    },
+    "panyang-lake": {
+      "name": "panyang-lake",
+      "boundsProxy": "10m NDWI>0 inside OSM",
+      "proxySize": [
+        21,
+        24
+      ],
+      "desktop": {
+        "current": {
+          "offset": 11.219,
+          "pxPerSample": [
+            5.7,
+            4.63
+          ],
+          "proxyScreenPx": [
+            119.6,
+            111.2
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            5.7,
+            4.63
+          ],
+          "proxyScreenPx": [
+            119.6,
+            111.2
+          ],
+          "pinWidth": 38
+        }
+      },
+      "mobile": {
+        "current": {
+          "offset": 5.047,
+          "pxPerSample": [
+            2.58,
+            2.09
+          ],
+          "proxyScreenPx": [
+            54.1,
+            50.3
+          ],
+          "pinWidth": 38
+        },
+        "temporary": {
+          "offset": 0.0,
+          "pxPerSample": [
+            2.58,
+            2.09
+          ],
+          "proxyScreenPx": [
+            54.1,
+            50.3
+          ],
+          "pinWidth": 38
+        }
+      },
+      "assets": {
+        "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/TV/2024/8/S2A_48RTV_20240821_0_L2A/B03.tif",
+        "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/TV/2024/8/S2A_48RTV_20240821_0_L2A/B08.tif",
+        "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/48/R/TV/2024/8/S2A_48RTV_20240821_0_L2A/SCL.tif"
+      },
+      "date": "2024-08-21T03:59:37.586000Z",
+      "osmWay": 992074185
+    }
+  },
+  "integrated": {
+    "legend": "每条为倍率、俯角和角标宽度 CSS 像素，角标为镂空四角。",
+    "data": {
+      "360": {
+        "runtime": "e10fb131028f50a301d3599cc0240911217fde4e6d236282088fa7f75ed72946",
+        "actions": [
+          "进入近景",
+          "首次转向",
+          "中心放大到上限"
+        ],
+        "maxDeltaPx": 8e-06,
+        "states": 21,
+        "readings": {
+          "genie-eye-genie-south": [
+            855.0,
+            58.0,
+            38
+          ],
+          "genie-eye-genie-south-zoom": [
+            1050.0,
+            58.0,
+            38
+          ],
+          "jiuzhai-five-color-jiuzhai": [
+            1050.0,
+            59.0,
+            38
+          ],
+          "jiuzhai-five-color-jiuzhai-zoom": [
+            1240.0,
+            59.0,
+            38
+          ],
+          "huanglong-five-color": [
+            630.0,
+            57.0,
+            38
+          ],
+          "huanglong-five-color-zoom": [
+            810.0,
+            57.0,
+            38
+          ],
+          "lenggacuo": [
+            730.0,
+            59.0,
+            38
+          ],
+          "lenggacuo-zoom": [
+            930.0,
+            59.0,
+            38
+          ],
+          "panyang-lake": [
+            650.0,
+            58.0,
+            38
+          ],
+          "panyang-lake-zoom": [
+            875.0,
+            58.0,
+            38
+          ],
+          "huanglong-five-color-huanglong-pools": [
+            630.0,
+            57.0,
+            38
+          ],
+          "huanglong-five-color-huanglong-pools-zoom": [
+            810.0,
+            57.0,
+            38
+          ],
+          "panyang-lake-bipeng": [
+            650.0,
+            58.0,
+            38
+          ],
+          "panyang-lake-bipeng-zoom": [
+            875.0,
+            58.0,
+            38
+          ]
+        }
+      },
+      "1378": {
+        "runtime": "e10fb131028f50a301d3599cc0240911217fde4e6d236282088fa7f75ed72946",
+        "actions": [
+          "进入近景",
+          "首次转向",
+          "中心放大到上限"
+        ],
+        "maxDeltaPx": 1.5e-05,
+        "states": 21,
+        "readings": {
+          "genie-eye-genie-south": [
+            855.0,
+            58.0,
+            38
+          ],
+          "genie-eye-genie-south-zoom": [
+            1050.0,
+            58.0,
+            38
+          ],
+          "jiuzhai-five-color-jiuzhai": [
+            1050.0,
+            59.0,
+            38
+          ],
+          "jiuzhai-five-color-jiuzhai-zoom": [
+            1240.0,
+            59.0,
+            38
+          ],
+          "huanglong-five-color": [
+            630.0,
+            57.0,
+            38
+          ],
+          "huanglong-five-color-zoom": [
+            809.9,
+            57.0,
+            38
+          ],
+          "lenggacuo": [
+            730.0,
+            59.0,
+            38
+          ],
+          "lenggacuo-zoom": [
+            930.0,
+            59.0,
+            38
+          ],
+          "panyang-lake": [
+            650.0,
+            58.0,
+            38
+          ],
+          "panyang-lake-zoom": [
+            875.0,
+            58.0,
+            38
+          ],
+          "huanglong-five-color-huanglong-pools": [
+            630.0,
+            57.0,
+            38
+          ],
+          "huanglong-five-color-huanglong-pools-zoom": [
+            809.9,
+            57.0,
+            38
+          ],
+          "panyang-lake-bipeng": [
+            650.0,
+            58.0,
+            38
+          ],
+          "panyang-lake-bipeng-zoom": [
+            875.0,
+            58.0,
+            38
+          ]
+        }
+      }
+    }
+  }
+}

@@ -84,6 +84,7 @@ async function check(browser,width){
     await click('#atlas-explore [data-destination=long-lake]');
     const lake=await checkView('long-lake',165,49);
     await next('jiuzhai-five-color',1050,59,lake);
+    assert.equal(await page.locator('.closeup-anchor.small-water:visible').count(),1);
     await read();
     await click('#ha-place-facts .trip-article');
     const article=page.locator('#ha-column-view');
@@ -101,6 +102,11 @@ async function check(browser,width){
       document.querySelector('#hengduan-atlas').hasAttribute('data-long-read')===mobile&&
       Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,{id,y,mobile});
     assert.equal(new URL(page.url()).hash,'#topic=wetlands&article=lakes-and-pools');
+    const poolY=await fromArticle(article.locator('#ha-column-section-1 [data-trip-target=huanglong-five-color]'));
+    await checkView('huanglong-five-color',630,57);
+    assert.equal(await page.locator('.closeup-anchor.small-water:visible').count(),1);
+    await click('[data-primary-back]:visible');
+    await restored('lakes-and-pools',poolY);
     const lakeY=await fromArticle(article.locator('#ha-column-section-3 [data-trip-target=long-lake]'));
     await checkView('long-lake',165,49);
     assert.equal(new URL(page.url()).hash,'#place=long-lake');

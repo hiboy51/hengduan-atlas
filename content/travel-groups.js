@@ -459,7 +459,7 @@ const travelGroups ={
   },
   "genie-south": {
     "title": "格聂南线",
-    "lead": "格聂峰东侧，老冷古寺坐落在深谷里，新冷古寺在东南面较开阔的谷段。再往东，草甸上的小湖是格聂之眼。湖西南是乃干多村，东北是下则通和伊拉卡垭口。",
+    "lead": "格聂峰东侧，老冷古寺坐落在深谷里，新冷古寺在东南面较开阔的谷段。再往东，草甸上的浅塘是格聂之眼。浅塘西南是乃干多村，东北是下则通和伊拉卡垭口。",
     "area": "close-genie-south",
     "entryPlace": "genie",
     "aliases": [
@@ -518,7 +518,7 @@ const travelGroups ={
           29.7983587
         ],
         "source": "https://www.openstreetmap.org/way/759957643",
-        "note": "从上方看，格聂峰东侧的草甸里嵌着一片近圆的小湖。图钉标在湖内。"
+        "note": "格聂之眼是伊拉卡草甸上的季节性浅塘。找公路弯道东边的浅色圆环，卫星图上，圆心只有几个深色像素，分不清哪儿是水边。"
       },
       {
         "id": "naiganduo",
@@ -585,6 +585,10 @@ const travelGroups ={
       [
         "格聂镇 · 格聂之眼",
         "https://www.gzlt.gov.cn/xzdt/article/550489"
+      ],
+      [
+        "四川在线 · 伊拉卡草甸的季节性浅塘",
+        "https://sichuan.scol.com.cn/ggxw/202608/83307887.html"
       ],
       [
         "四川省政府 · 首批传统村落名录",
@@ -908,7 +912,7 @@ const travelGroups ={
         "label": "五彩池",
         "kind": "lake",
         "section": "则查洼沟",
-        "note": "五彩池在长海北侧，两处水面隔着一段山坡。据九寨沟景区介绍，长海的水从地下流入五彩池。",
+        "note": "五彩池藏在公路西侧的林子里。沿沟往南，隔着一段山坡是长海。九寨沟管理局介绍，长海的水沿地下岩溶通道渗入五彩池。",
         "point": [
           103.930391,
           33.04856
@@ -953,6 +957,10 @@ const travelGroups ={
       [
         "《环境科学前沿》· 日则沟湖泊与震后水体变化",
         "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.990185/full"
+      ],
+      [
+        "九寨沟管理局 · 长海的地下补给与五彩池水位",
+        "https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21"
       ]
     ]
   },
