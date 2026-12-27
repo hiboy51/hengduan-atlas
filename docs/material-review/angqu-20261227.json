@@ -1,0 +1,422 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "queries": [
+    [
+      "甲桑卡 吉曲 昂曲 类乌齐 河长 河流",
+      "昂曲（类乌齐县段） 色曲 2026 昌都市 河湖长名录",
+      "Jiqu Angqu Lancang river upstream Qamdo 2025"
+    ],
+    [
+      "吉多乡 节曲 吉拉山 支流 甲桑卡",
+      "吉曲支流 节曲 before:2022-01-01",
+      "路线先沿类乌齐县甲桑卡乡附近吉曲布设",
+      "甲桑卡 类乌齐 G214 青藏界 施工 公路改建 水保 环境影响评价",
+      "吉拉山 钟弄 节曲",
+      "吉多乡 达孜村 格然多 河流 甲桑卡"
+    ],
+    [
+      "紫曲 若曲 格曲 类乌齐 金河 水系 起点",
+      "紫曲河 格曲河 桑多 交汇 汇合 2025 2026",
+      "类乌齐县城 紫曲河大桥 桑多镇 2025 2026",
+      "类乌齐县 国土空间总体规划 批后公布 昂曲 紫曲",
+      "site:changdu.gov.cn 金河 色曲 汇入 澜沧江 昌都 2025 2026"
+    ],
+    [
+      "site:mee.gov.cn 2019 受理 宗通卡 昂曲 吉曲 甲桑卡 俄洛",
+      "类乌齐县 农村生活污水治理 水系 紫曲 格曲河下游",
+      "格曲河 紫曲河 吉曲河 三大水系 类乌齐县 简介 历史沿革"
+    ]
+  ],
+  "sources": [
+    {
+      "id": "H1",
+      "published": "2025-12-19",
+      "author": "昌都市水利局",
+      "title": "昌都市级河湖长名录",
+      "url": "https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml",
+      "evidence": "网站原发。调整后的名录连续列昂曲的卡若区段和类乌齐县段，另列色曲（金河）丁青县、类乌齐县段及卡若区、察雅县段。",
+      "limit": "分段责任名单只证两条河分别跨区县，不确定各段别名、改称位置或镇旁支流。不要误取表中另列的同名色曲。",
+      "sha256": "a7c60b55b20a26571b905f2e2a537a992097fa7a258f7aada956908efbed7628",
+      "inAtlas": true
+    },
+    {
+      "id": "H2",
+      "published": "2024-06",
+      "author": "类乌齐县人民政府",
+      "title": "类乌齐县国土空间总体规划（2021—2035年）公开版",
+      "url": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf",
+      "evidence": "封面 2024-06，印发通知落款 2024-11-25，县网 11-27。印刷页 4（PDF 8）县域三水系，页 22–23（PDF 26–27）中心城区第四节蓝绿网络、第五节城市蓝线均列紫曲、格曲，后者明确依据水利主管部门河道外缘界线。",
+      "limit": "印刷页 21 另说沿紫曲、昂曲布局，与后两节、县图及河网不一致，不能由此让昂曲流过桑多。公开版未保留 H3 的地形小图。",
+      "notice": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b.shtml",
+      "sha256": "25fdd6c1ee5ba21cc568c1377b4625098949a70da2be20a0194a15082a83a793",
+      "inAtlas": true
+    },
+    {
+      "id": "H3",
+      "published": "2023-05",
+      "author": "类乌齐县自然资源局",
+      "title": "类乌齐县国土空间总体规划（2021–2035年）公众征求意见稿",
+      "url": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf",
+      "evidence": "封面 2023-05，第 40 页公示起 05-09，县网 05-10。第 18 页 §4.1 左上地形图北端沿甲桑卡所在谷地的水系标昂曲河，西面紫曲河过类乌齐镇，与格曲河在桑多一带会合。右侧主图分列三廊。",
+      "limit": "仅用于公开版未收的山水分布图，与 H2 为同一规划不同版本，不能计成两份独立调查。文本图层另写加桑卡乡，按 A2、A3 定乡名。图不划河名分段，也不定吉多图钉旁小溪名称。第 36 页空间结构沿用了与实际河网不符的昂曲表述。",
+      "notice": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5.shtml",
+      "sha256": "1db79b81acf193aaa9255743ab40ef457ac74135e267a5c78a45b2ea445271db",
+      "inAtlas": true
+    },
+    {
+      "id": "H4",
+      "published": "2023-06",
+      "author": "马竞一、张小鹏、王梦君、宗路平",
+      "title": "西藏江河源区自然保护地体系建设现状、问题和策略",
+      "url": "https://journals.caf.ac.cn/data/article/sdkxygl/preview/pdf/LKGL202303017.pdf",
+      "evidence": "《湿地科学与管理》19 卷 3 期，刊期及首页收稿 2023-02-02。印刷 84 页（PDF 第 3 页）表 1 色曲源头行将色曲列为澜沧江一级支流，格曲列作色曲支流，紫曲河国家湿地公园在色曲上游。",
+      "limit": "与 H1、OSM 的下游拓扑印证，仅取表中这一行。不能证明若曲与紫曲可通用，亦不作澜沧江源头之争的依据。",
+      "doi": "10.3969/j.issn.1673-3290.2023.03.18",
+      "sha256": "7e4ffd714186e81106bfc5abc1b77285350edb3a795a2dc791b9dc8cef2ebbb3",
+      "inAtlas": false
+    }
+  ],
+  "reused": {
+    "A2": {
+      "title": "关于道路运输入藏动物及动物产品实施指定通道管理的通告",
+      "url": "https://nynct.xizang.gov.cn/xwzx/gsgg/202401/P020240112710584595383.pdf",
+      "published": "2024-01-11"
+    },
+    "A3": {
+      "title": "二十五载风雪路",
+      "url": "https://e.xzxw.com/xzrb/202608/03/content_367240.html",
+      "published": "2026-08-03"
+    },
+    "A6": {
+      "title": "昌都市自然资源局关于开展西藏类乌齐紫曲河国家湿地公园自然资源确权登记的公告（首次登记）",
+      "url": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml",
+      "published": "2025-11-27"
+    },
+    "A9": {
+      "title": "跟着重庆援藏队走昌都 | 类乌齐扎西贡村：民生工程 “渝”见民心",
+      "url": "https://news.cqnews.net/1/detail/1244675418856574976/h5/content_1244675418856574976.html",
+      "published": "2024-05-28"
+    },
+    "A10": {
+      "title": "火红产业势头劲",
+      "url": "https://nynct.xizang.gov.cn/xwzx/xzsn/202608/t20260810_553300.html",
+      "published": "2026-08-05"
+    },
+    "A11": {
+      "title": "昌都市路况信息(2025年）",
+      "url": "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml",
+      "published": "2025-11-20"
+    },
+    "A12": {
+      "title": "和合共生蕴华章——解码“藏东明珠”昌都的文化自信样本",
+      "url": "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+      "published": "2025-07-25"
+    },
+    "A14": {
+      "title": "藏东“小瑞士”，彩色类乌齐",
+      "url": "https://www.changdu.gov.cn/cdrmzf/c100359/202407/19c084420bbb44ecb3caa55f4fd5fd38.shtml",
+      "published": "2024-07-08"
+    },
+    "A15": {
+      "title": "类乌齐县特色产业园区污水处理设施配套项目环境影响报告书",
+      "url": "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf",
+      "published": "2022-06"
+    },
+    "A16": {
+      "title": "西藏类乌齐：风雪见证初心 行动诠释担当",
+      "url": "https://tougao.12371.cn/gaojian.php?tid=6588237",
+      "published": "2026-03-17"
+    }
+  },
+  "findings": [
+    {
+      "segment": "甲桑卡—加林—俄洛—昌都",
+      "evidence": [
+        "H1",
+        "H2",
+        "H3",
+        "A10",
+        "A11",
+        "A12",
+        "OSM r9395018"
+      ],
+      "decision": "同一条连续主河道。甲桑卡相对居上，G214 中途离开，沿另一谷地行进，后在加林、俄洛一带回到下游。区域资料可统一用昂曲。吉曲仅确认为该处 OSM 标注，避免指定甲桑卡为正式上游段或称任何村界改名。",
+      "avoid": "甲桑卡旁更近还有未命名溪道，要区分乡旁大河与离图钉最近的水线。未核会合河道的第一个公路桩点。"
+    },
+    {
+      "segment": "吉多乡",
+      "evidence": [
+        "A16",
+        "N31E096",
+        "OSM w324818645"
+      ],
+      "decision": "乡旁无名溪向北接入甲桑卡下游的河道，公路往吉多方向溯支谷，吉拉山两侧分向北侧昂曲与南侧紫曲。",
+      "avoid": "A15 没有把吉多乡驻地点明为节曲岸边。未获独立同机位水名证据，省略节曲、钟弄和精确分界处地名，不借吉多村或吉曲乡定位。"
+    },
+    {
+      "segment": "类乌齐镇—达日通—桑多—扎西贡",
+      "evidence": [
+        "H2",
+        "H3",
+        "H4",
+        "A6",
+        "A9",
+        "A14"
+      ],
+      "decision": "镇和达日通一线同在紫曲河谷。县城图点北偏东有来自西面的格曲与紫曲汇合，下游接县城和扎西贡。县级规划及村庄报道的紫曲口径有据，OSM 则将合流后画作若曲。",
+      "avoid": "汇合后宜只说位置或归属具体来源。未证两名可互换或存在法定改名节点。此河不流经俄洛、昌都城区昂曲汇口。"
+    }
+  ],
+  "a15": {
+    "sha256": "b771b9bcd0b1d9fe861af3f3ab68232d546022bd62164eba61678ef5b87c42ad",
+    "basis": "封面 2022-06，印刷 2 页提到 2021-04 受托与 2022-03 征求意见稿，2022-08-01 受理。报告本身在窗内，不代表各背景段独立新写。",
+    "issues": [
+      "印刷 17 页（PDF 28）§2.5.1 称紫曲通往昂曲，印刷 81 页（PDF 92）§4.1.4 列紫曲为澜沧江一级支流。实际连续河道在昌都城区会口下游另入干流，排除经过昂曲。",
+      "印刷 81 页平均比降 5.3% 对照印刷 125 页（PDF 136）表 6.2-1 局部预测参数 5.3‰、县旧规划同段 5.3‰。前一数乘 168 km 对应 8904 m，明显可疑。",
+      "同一处年径流 106 亿立方米与均流 392 m³/s 难以对应，按 365 天后者约 123.62 亿立方米。统计口径未交代，不修定数值。",
+      "印刷 100 页（PDF 111）对往年监测断面名称另作说明。排口材料只可说明本工程河名用法。",
+      "固定厂址报告突入公路起讫、沿线水文，疑源自路线材料。逆查专名和特征句未定位到更早的甲桑卡、吉曲、节曲、钟弄几句，不能认定它们已超期，也不当新独立调查使用。"
+    ],
+    "overlap": {
+      "earlierPeriod": "2021-12",
+      "notice": "2023-03-03",
+      "url": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202303/327e8dc3db8d46f6aaaabc7d043799e7/files/48f8d0a06fc845248462ea73d1acdfb6.pdf",
+      "noticeUrl": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202303/327e8dc3db8d46f6aaaabc7d043799e7.shtml",
+      "sha256": "44b80f5612bc01299acc33dbab19f67e681fc4a822e52a430042973469ec4769",
+      "title": "昌都市类乌齐县农村生活污水治理专项规划（2021–2030 年）",
+      "where": "封面 2021 年 12 月，整月跨窗口，公示及文件元数据不能续期。§2.1.2 印刷 12–13 页，PDF 18–19。",
+      "matchingRunsAtLeast12Characters": [
+        14,
+        30,
+        65,
+        12,
+        91,
+        23
+      ],
+      "interpretation": "去空白及页码，同条紫曲说明有多处逐字匹配。不能由此判断直接转载方向，合规上按未确认原发处理。"
+    }
+  },
+  "notAdopted": [
+    {
+      "url": "https://www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201912/W020191206534805296564.pdf",
+      "published": "2019-11",
+      "reason": "生态环境部公开的宗通卡工程报告 PDF 8 载本期完成年月，2019 年 12 月公示。PDF 5 将吉曲乡以上称吉曲，PDF 45 昂曲各段和流经乡镇。只见检索索引及繁体镜像摘页，不作本次依据。"
+    },
+    {
+      "url": "https://www.mee.gov.cn/ywdt/gsgg/gongshi/wqgs_1/201808/W020180824577698033170.pdf",
+      "published": null,
+      "reason": "2018 年公开的早期报告 PDF 34 有另一种两名关系，已超期，不赋新摘录时间。"
+    },
+    {
+      "url": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c105853/202509/6284878c901043cc80d1910ff9f0ba20.shtml",
+      "published": "2025-09-28",
+      "reason": "类乌齐历史沿革第二段格、紫、吉与旧版简介一致，不以新统计续期。首段县域三廊另有 H2。",
+      "old": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c105852/202007/944a290926574615bcac903041c68b10.shtml"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Angqu_River_Basin_map.png",
+      "published": "2023-04-29",
+      "reason": "作者自绘，说明河名沿用旧版河湖大典，不计独立新勘测。"
+    },
+    {
+      "url": "https://you.m.autohome.com.cn/details/250038",
+      "published": null,
+      "reason": "正文 2019 年行程，原发时间字段未见有效日期。吉多村和吉多乡也非同地。"
+    },
+    {
+      "url": "https://www.changdu.gov.cn/cdrmzf/c101565/202312/66efd7c81a0a47f39f42927e19d80191/files/3e1a51bfe219492ea6ebf32d9411a118.pdf",
+      "published": null,
+      "reason": "检索曾命中县城紫曲河桥名，匿名原 PDF 404，未用。"
+    },
+    {
+      "url": "https://www.mmgpmedia.com/static/content/HQ/2021-10-21/900809014164992000.html",
+      "published": "2021-10-21",
+      "reason": "采风报道早于窗口。"
+    }
+  ],
+  "technical": {
+    "topologySHA256": "ede4c3d87805d6253e2104cf44127f40dc4469c372017684ca365edde5b8859d",
+    "modelSHA256": "c37e062a0ca496fba665b19c3167de3f056a5554235d1792746cdb3931a8fea3",
+    "relation": "https://www.openstreetmap.org/relation/9395018",
+    "terrain": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E096_00_DEM/Copernicus_DSM_COG_10_N31_00_E096_00_DEM.tif",
+    "verticesInAngquMainStreamPaths": {
+      "jiasangka-jialin": 855,
+      "jialin-eluozhen": 23,
+      "eluozhen-qamdo": 86
+    },
+    "network": "本次实际线路、地形检验、技术底图摘要与图钉见 upper-valleys-20261227.json。哈希对应逐节点复核表和分水岭计算结果。"
+  },
+  "scope": "专栏《在甲桑卡离开的河，怎么又在俄洛遇上了？》与甲桑卡至吉多群景。A 号见 upper-valleys-20261227.json。",
+  "items": [
+    {
+      "scope": "text",
+      "old": "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf",
+      "query": "类乌齐县 甲桑卡 吉曲 紫曲 格曲 三水 规划 吉拉山 河湖长名录 分水岭 昂曲 卡若",
+      "checked": [
+        "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf",
+        "https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf",
+        "https://journals.caf.ac.cn/data/article/sdkxygl/preview/pdf/LKGL202303017.pdf",
+        "https://tougao.12371.cn/gaojian.php?tid=6588237",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202303/327e8dc3db8d46f6aaaabc7d043799e7/files/48f8d0a06fc845248462ea73d1acdfb6.pdf"
+      ],
+      "selected": [
+        "https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf",
+        "https://tougao.12371.cn/gaojian.php?tid=6588237"
+      ],
+      "note": "撤下厂址报告，按县规划图、公开版城区水网、水利局名录与清雪报道核准分段。吉多至类乌齐镇之间另用 30 米 DEM 两次计算越岭。图上吉曲来自 OSM 对应线段，未取存在冲突的旧文。"
+    }
+  ],
+  "pictures": {
+    "method": "核验承接 upper-valleys-20261227.json 的九地原帖、开放图库及五次实名来源回访，按地点、封面和三节插图分用途判断。原帖无匿名 HTTPS 读取、未署作者或日期不明均不采用。",
+    "cover": "查 Commons 甲桑卡、吉多及类乌齐镇。未见有明确机位及日期、可用于这段国道或桥梁封面的可嵌实拍，不用其他河流或异地桥。",
+    "sections": [
+      {
+        "section": 1,
+        "query": [
+          "甲桑卡 第一工区 边巴 排水渠 现场 摄",
+          "甲桑卡乡 桥 养护工人"
+        ],
+        "checked": [
+          "https://e.xzxw.com/xzrb/202608/03/content_367240.html",
+          "https://www.changdu.gov.cn/cdrmzf/c100358/202205/3b2bd2b6ea814311a11fcf60aa1956df.shtml"
+        ],
+        "decision": "A3 无可用工区插图，另文的检查站不符。用 2026-11-28 核心卫星图认桥和东岸房屋，不凭卫星定位排水沟。"
+      },
+      {
+        "section": 2,
+        "query": [
+          "类乌齐 甲桑卡 吉曲 县域地形图 俄洛镇 2025 实拍",
+          "site:commons.wikimedia.org Qamdo Eluo Riwoche"
+        ],
+        "checked": [
+          "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml",
+          "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf"
+        ],
+        "decision": "没有单一现场照片能呈现绕行山地的两条线。用有署名的 OSM 节点和当前聚落坐标重绘，河名依各自原始图件。五个圆点仅表位置。"
+      },
+      {
+        "section": 3,
+        "query": [
+          "俄洛镇 加林村 2026年 7月 辣椒 摄 胡俊 采访团",
+          "加林村 朝天椒 辣椒面 光明日报 罗雨欣"
+        ],
+        "checked": [
+          "https://nynct.xizang.gov.cn/xwzx/xzsn/202608/t20260810_553300.html",
+          "https://epaper.gmw.cn/gmrb/html/content/202608/05/content_21270.html",
+          "https://zw.china.com.cn/2026-07/09/content_118589774.shtml",
+          "https://nynct.xizang.gov.cn/xwzx/tpxw/202607/t20260715_550027.html"
+        ],
+        "decision": "光明日报原刊与人民网配图无可追溯的拍摄日。中国网胡俊正文第 3 图可锁定 7 月 8 日采访团活动，HTTP 可见，HTTPS 证书域名错误。未用。改用 11 月 20 日加林村卫星图认河弯，不标基地、车间或烧烤店。"
+      }
+    ]
+  },
+  "streetFollowUp": {
+    "previous": "upper-valleys-20261227.json · 类乌齐镇与查杰玛大殿分查",
+    "query": [
+      "\"甲桑卡\" \"吉曲\" 国道 214 河谷 桥 摄 2024 2025 2026",
+      "site:commons.wikimedia.org Riwoche 查杰玛 类乌齐镇"
+    ],
+    "checked": [
+      "https://www.meipian.cn/5nb02bj0",
+      "https://www.openstreetmap.org/way/406899173",
+      "https://www.openstreetmap.org/way/1421311279",
+      "https://www.openstreetmap.org/way/406899176"
+    ],
+    "selected": {
+      "role": "place",
+      "title": "类乌齐镇街上的蓝牌，两支箭头分别指向玉树和查杰玛大殿（正文第 9 图）",
+      "source": "静慢时光 · 美篇",
+      "url": "https://www.meipian.cn/5nb02bj0",
+      "takenOn": "2026-06-19",
+      "dateEvidence": "《2026.6.19类乌齐一玉树》从「今日行程」以下第一幅起数，查杰玛大殿段首图。原图左下水印西藏自治区昌都市、2026 年 6 月 19 日 09:31，右下署名。"
+    },
+    "verified": "无登录电脑和手机原帖查看，按正文照片容器计第 9 张。玉树直行，查杰玛大殿右转，和国道自东向西经过镇区、向北岔到殿前的街道相符。只作镇街地点原帖，不取正文公路编号、民间传说、殿址及里程，不断言拍摄点在具体路口。第 19 张不能定位为甲桑卡乡驻地桥。专栏仍用第 2 节路线对照图。",
+    "screens": [
+      {
+        "name": "detail-proof.png",
+        "sha256": "15e7c8ff1c1ddcc88571b251642c4e46cfe28aa0c1bb532a42b6eeafd850373d"
+      },
+      {
+        "name": "phone-proof.png",
+        "sha256": "53e36505cd1c19e5333942d6554fb87ae986c278f8e2f8821210fed88b6267e3"
+      }
+    ]
+  },
+  "pepperCheck": {
+    "url": "https://karuo.changdu.gov.cn/krqrmzf/c101746/202504/aaf3966f520f45fb9e939261b5786ad4.shtml",
+    "note": "补核第 11 项只写到俄洛镇。未把三村共同管理的工厂定位在加林村。"
+  },
+  "additionalPhotoChecks": [
+    {
+      "role": "专栏第 1 节 · 路边排水渠及桥位",
+      "keywords": [
+        "site:commons.wikimedia.org (\"Jiasangka\" OR \"Riwoche\" OR \"Ngom Chu\" OR \"俄洛镇\") \"2025\" Tibet river road",
+        "\"甲桑卡\" \"排水\" 边巴 甲桑卡乡 养护 图为 记者 摄 河 2026",
+        "\"甲桑卡\" 214 国道 \"摄\" 甲桑卡乡 吉曲 河桥",
+        "\"甲桑卡\" \"吉曲\" 国道 214 河谷 桥 摄 2024 2025 2026"
+      ],
+      "covered": [
+        "https://www.xzxw.com/xw/xzyw/2026-08/03/content_6941441.html",
+        "https://e.xzxw.com/xzrb/202608/03/content_367240.html",
+        "https://www.douyin.com/video/7687081155526495524",
+        "https://www.meipian.cn/5nb02bj0"
+      ],
+      "evidence": "《西藏日报》正文有 7 人及上限 500 米，未见可核原片。抖音题自注 2017，地点瓦日村。美篇第 19 图 2026-06-19 11:06 标吉曲，桥前国道紧贴岩壁，不能定作乡驻地西南的小桥，亦非工人清渠。第 20 图为其他机位隧道口。"
+    },
+    {
+      "role": "专栏第 2 节 · 过吉拉山换谷与昂曲重逢",
+      "keywords": [
+        "site:commons.wikimedia.org (\"Jiasangka\" OR \"Riwoche\" OR \"Ngom Chu\" OR \"俄洛镇\") \"2025\" Tibet river road",
+        "类乌齐县 吉拉山 国道214 昂曲 紫曲 河谷 摄 2024 2025 \"吉多\"",
+        "\"昂曲\" \"河\" \"俄洛镇\" 昌都 214  摄于 桥 图 2024 2025 2026"
+      ],
+      "covered": [
+        "https://tougao.12371.cn/gaojian.php?tid=6588237",
+        "https://www.meipian.cn/5nb02bj0",
+        "https://club.autohome.com.cn/bbs/thread/4890e5ce5e03bdcd/94343106-1.html"
+      ],
+      "evidence": "吉拉山垭口除雪图说明「近日」，未证具体拍摄时日及换谷。美篇第 8 图带紫曲字样与 09:22 水印，机位未定，不能确认对应的村庄或汇口。汽车之家旧行程过期。保留技术矢量示意的独立用途。"
+    },
+    {
+      "role": "专栏第 3 节 · 加林辣椒与俄洛桥加工厂",
+      "keywords": [
+        "site:pic.gmw.cn \"唐玲玲\" \"加林村\" 俄洛辣椒",
+        "\"俄洛\" \"辣椒\" \"月\" \"摄\" 7月 8日 2026 车间 site:people.com.cn OR site:china.com.cn OR site:xizang.gov.cn",
+        "site:commons.wikimedia.org 西藏 俄洛镇 昂曲 山谷 辣椒",
+        "\"俄洛镇\" \"辣椒加工厂\" \"镇政府\" 加林村 厂房",
+        "\"加林村\" \"加工车间\" \"俄洛桥辣椒\" 厂址 山腰 种植基地",
+        "\"加林村\" \"辣椒\" 唐玲玲 拍摄 摄 7月 8月 \"图为\" 西藏"
+      ],
+      "covered": [
+        "https://epaper.gmw.cn/gmrb/html/content/202608/05/content_21270.html",
+        "https://nynct.xizang.gov.cn/xwzx/tpxw/202607/t20260715_550027.html",
+        "http://zw.china.com.cn/2026-07/09/content_118589774.shtml",
+        "https://karuo.changdu.gov.cn/krqrmzf/c101746/202504/aaf3966f520f45fb9e939261b5786ad4.shtml"
+      ],
+      "evidence": "唐玲玲、罗雨欣照片未核拍摄日。中国网胡俊采访团第 3 图与 7 月 8 日走访可互证，但上轮匿名实看 HTTP 原帖，HTTPS 证书主机不匹配，不收为外链。种植基地不能定位到加林图钉，镇政府旁与山腰两种设施描述未证是否完全相同。政府方案第 11 项只记镇级位置与三村主体。"
+    },
+    {
+      "role": "专题封面",
+      "keywords": [
+        "site:commons.wikimedia.org (\"Jiasangka\" OR \"Riwoche\" OR \"Ngom Chu\" OR \"俄洛镇\") \"2025\" Tibet river road",
+        "site:commons.wikimedia.org 西藏 俄洛镇 昂曲 山谷 辣椒",
+        "\"昂曲\" \"河\" \"俄洛镇\" 昌都 214  摄于 桥 图 2024 2025 2026",
+        "\"甲桑卡\" \"吉曲\" 国道 214 河谷 桥 摄 2024 2025 2026"
+      ],
+      "covered": [
+        "https://www.meipian.cn/5nb02bj0",
+        "https://www.douyin.com/video/7687081155526495524",
+        "https://club.autohome.com.cn/bbs/thread/4890e5ce5e03bdcd/94343106-1.html"
+      ],
+      "evidence": "未得可嵌的同一水道与道路分合照片。第 19 图仅能确认作者标吉曲的桥梁，且无授权。其余命中过期或机位不符。"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "reviews": ["text.json", "photos.json", "satellite.json", "other-updates.json", "columns-20261227.json", "zhuka-20261227.json", "yanjing-20261227.json", "valley-sources-20261227.json", "dege-text-20261227.json", "dulong-20261227.json", "mountain-stations-20261227.json", "confluences-20261227.json", "link-changes-20261227.json", "workshops-replacement-20261227.json", "anon-withdrawals-20261227.json"],
+  "reviews": ["text.json", "photos.json", "satellite.json", "other-updates.json", "columns-20261227.json", "zhuka-20261227.json", "yanjing-20261227.json", "valley-sources-20261227.json", "dege-text-20261227.json", "dulong-20261227.json", "mountain-stations-20261227.json", "confluences-20261227.json", "link-changes-20261227.json", "workshops-replacement-20261227.json", "anon-withdrawals-20261227.json", "angqu-20261227.json"],
   "sources": [
     ["article/baishuitai-layers", "https://www.cicphoto.com/cn/view14427933"],
     ["article/baizha-monkeys", "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
@@ -182,6 +182,7 @@
     ["external/ranwu-lake/place", "https://www.meipian.cn/4c24rspj"],
     ["external/ranwu-lake/place", "https://www.meipian.cn/51rsw15j"],
     ["external/ranwu/place", "https://www.meipian.cn/4c24rspj"],
+    ["external/riwoche/place", "https://www.meipian.cn/5nb02bj0"],
     ["external/salt/place", "https://www.news.cn/photo/2023-10/22/c_1129930472_2.htm"],
     ["external/salt/place", "https://www.news.cn/photo/2023-10/22/c_1129930472_6.htm"],
     ["external/sangdui-town/place", "https://www.sohu.com/a/607562973_100061833"],
@@ -1146,7 +1147,6 @@
     ["text", "https://e.xzxw.com/xzrb/202608/03/content_367240.html"],
     ["text", "https://e.xzxw.com/xzsb/202504/14/content_303051.html"],
     ["text", "https://e.xzxw.com/xzsb/202612/16/content_380977.html"],
-    ["text", "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf"],
     ["text", "https://ent.scol.com.cn/wh/202508/83097927.html"],
     ["text", "https://epaper.gmw.cn/gmrb/html/2025-12/21/nw.D110000gmrb_20251221_5-01.htm"],
     ["text", "https://epaper.scdaily.cn/shtml/scrb/20240524/1013325.html"],
@@ -1189,7 +1189,9 @@
     ["text", "https://kib.cas.cn/xwzx/kyjz/202411/t20241119_7442500.html"],
     ["text", "https://kmb.cas.cn/kyjz/202503/t20250313_7553146.html"],
     ["text", "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"],
+    ["text", "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf"],
     ["text", "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml"],
+    ["text", "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf"],
     ["text", "https://liangshan.scol.com.cn/sdxw/202406/82541836.html"],
     ["text", "https://lssf.cas.cn/sszs/gykj/zwgc/sbzs/202504/t20250425_5066112.html"],
     ["text", "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml"],
@@ -1602,6 +1604,8 @@
     ["text", "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml"]
   ],
   "uses": [
+    ["use/article/angqu-detour/1/satellite/jiasangka/core-jiasangka", "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SKR_20261128_0_L2A"],
+    ["use/article/angqu-detour/3/satellite/jialin/core-jialin", "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RLQ_20261120_0_L2A"],
     ["use/article/baishuitai-layers/1/external/baishuitai/place@第 1 图", "https://www.cicphoto.com/cn/view14427933"],
     ["use/article/baizha-monkeys/1/external/baizha-village/place@第 1 图", "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
     ["use/article/banda-road/1/external/yela-pass/place@第 29 图", "https://www.wenxuecity.com/blog/202411/69153/17876.html#:~:text=在山顶垭口"],
@@ -1789,6 +1793,7 @@
     ["use/external/ranwu-lake/place@正文第 23 图，含路线图", "https://www.meipian.cn/4c24rspj"],
     ["use/external/ranwu-lake/place@正文第 46 图，不含视频", "https://www.meipian.cn/51rsw15j"],
     ["use/external/ranwu/place@正文第 22 图", "https://www.meipian.cn/4c24rspj"],
+    ["use/external/riwoche/place@正文第 9 图", "https://www.meipian.cn/5nb02bj0"],
     ["use/external/salt/place@第 2 图", "https://www.news.cn/photo/2023-10/22/c_1129930472_2.htm"],
     ["use/external/salt/place@第 6 图", "https://www.news.cn/photo/2023-10/22/c_1129930472_6.htm"],
     ["use/external/sangdui-town/place@从开篇骑行合影起第 19 图", "https://www.sohu.com/a/607562973_100061833"],

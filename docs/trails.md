@@ -70,6 +70,8 @@ node scripts/check-route-urls.cjs
 
 - [川西小环线](../dist/index.html#trail=small)从折多山垭口下山，到[折多塘村](../dist/index.html#place=zheduotang)看山脚变宽的谷底。沿折多河继续去康定，看两条河在城里相遇。
 
+在[甲桑卡和俄洛之间](../dist/index.html#topic=rivers&article=angqu-detour&section=2)，沿虚线找吉多乡、类乌齐镇和桑多镇，再看蓝色河道从山的哪一边绕回来。
+
 ## 从地物反查
 
 - 从[川西大环线](../dist/index.html#trail=large)和[川西小环线](../dist/index.html#trail=small)分别找沿途湖泊。在「探索」中输入“川西小环线 海子”，直接看木格措。

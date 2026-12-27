@@ -1,4 +1,11 @@
 const columnSources = {
+  riwocheRivers: ["类乌齐县自然资源局 · 县域地形图中的三条河，公示稿第 18 页","https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202305/25530cf3f7724075a990cdbb627094e5/files/a638074620024377ad58ae163da2578c.pdf"],
+  riwocheWater: ["类乌齐县政府 · 县城的紫曲和格曲，公开版第 22、23 页","https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102127/202411/46468d96264945c0a5492c6d2a7c970b/files/271ae184ba0347ca9ab4fc8274894e19.pdf"],
+  jiasangkaRoad: ["西藏日报 · 边巴和甲桑卡的养护工区","https://e.xzxw.com/xzrb/202608/03/content_367240.html"],
+  riwocheTour: ["昌都市文旅局 · 扎西贡村到类乌齐镇的沿途见闻","https://lyfz.changdu.gov.cn/cdslyj4/c101252/202503/c2ce12a6ee6d4188ab3be9119b38c6e2.shtml"],
+  jiduoSnow: ["西藏类乌齐 · 吉多乡的吉拉山路段","https://tougao.12371.cn/gaojian.php?tid=6588237"],
+  jialinChilli: ["光明日报 · 加林村的辣椒面和烧烤摊","https://nynct.xizang.gov.cn/xwzx/xzsn/202608/t20260810_553300.html"],
+  angquDistricts: ["昌都市水利局 · 昂曲的两个区县河段","https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml"],
   mieluoShade: ["《新华每日电讯》吉哲鹏、胡了然、易嘉欣 · 益马底河两侧的阴坡和余占忠运果的小车","https://www.news.cn/20251215/51537aa74ba44036bec42fbabcc771e9/c.html"],
   mieluoHarvest: ["怒江大峡谷网武泽宇 · 米俄洛村的采摘比赛和临河木桥","https://www.nujiang.cn/2024/1112/173807.html"],
   mieluoRoad: ["怒江大峡谷网鄢婕、杨健强、李子荣 · 十月普说骑摩托车上山要多久","https://www.nujiang.cn/2025/0811/186732.html"],
@@ -597,7 +604,7 @@ const columnLibrary = {
       3: ["qamdo-town","place"]
     },
     sources: [columnSources.jieguRivers, columnSources.jieguCity, columnSources.jieguHead, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.angPaper, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka, columnSources.zhukaRoad],
-    related: ["yushu-otters","salt-and-caravan-valleys"]
+    related: ["angqu-detour","salt-and-caravan-valleys"]
   }, {
     id: "river-capture-evidence",
     title: "在石鼓看金沙江，去大理找它带来的泥沙",
@@ -791,6 +798,35 @@ const columnLibrary = {
     fieldReferences: {
       1: ["taoping","place"]
     }
+  }, {
+    id: "angqu-detour",
+    title: "在甲桑卡离开的河，怎么又在俄洛遇上了？",
+    summary: "国道 214 翻过吉拉山，换了一条河谷。再穿过珠角拉山隧道，车窗外又是先前那条河。公路翻了山，河水走的哪条路？",
+    place: "jiasangka",
+    entry: ["jiasangka","jiduo","riwoche","sangduo","jialin","eluozhen"],
+    sections: [
+      ["甲桑卡，公路和河道在这里分开", [
+        "从青海囊谦往昌都走，到了甲桑卡，村边有座桥。桥下这条河一眼就能认出来，国道两旁窄窄的排水沟倒很容易错过。",
+        "2026 年夏天，《西藏日报》记者在甲桑卡看见，边巴带着工友在沟里清碎石。七个人一天最多能清出 500 米。碰上堵得厉害的地方，光一处就得干上一整天。",
+        "离开村子，公路和河道并排往南走了一段。到了山谷分岔处，河水拐向东南，公路却折向西南，进了吉多乡。"
+      ]],
+      ["过了山，又遇见那条河", [
+        "过吉拉山，迎面是另一片河谷。顺紫曲往下游走，先到类乌齐镇。再往下，格曲从西边的山谷出来。两条河在桑多镇相遇，类乌齐县城就铺在谷底。",
+        "把手指放在图上的甲桑卡，沿蓝线往东南走。水从东北侧绕过群山，吉多和县城都落在了另一边。国道兜到南边，再穿过珠角拉山隧道，才又回到昂曲河谷。",
+        "同一段河，换张地图还会换个名字。甲桑卡旁这段水，开放街图上标作吉曲，类乌齐县规划公示稿的地形图上写的是昂曲河。到了俄洛，沿着昂曲再往下游走，就能在昌都看见它和扎曲汇在一起。"
+      ]],
+      ["在烧烤摊上认出一个地名", [
+        "到了俄洛，「俄洛桥」几个字还会出现在烧烤和辣椒的名字里。往上游找一处河弯，南岸是加林村。加林、郭穷和约达三个村子合建了辣椒加工厂。如今的「俄洛桥」是厂里的商标。",
+        "过去，农户在家里把辣椒捶碎、研磨，烧烤摊也自己做辣椒面。厂里负责人王泽给《光明日报》记者算过一笔账。当时商户自己磨，一斤成本二十元，改从厂里拿货，一斤十六元。"
+      ]]
+    ],
+    fieldPhotos: {
+      1: {satellite:"jiasangka"},
+      3: {satellite:"jialin"}
+    },
+    angquFigure: {"section":2,"caption":"甲桑卡到俄洛","description":"国道 214 和河道在甲桑卡以南分开。公路从西南绕经吉多、类乌齐镇和桑多镇，河水从东北绕过山地。两条线到俄洛又靠到一起。","stations":[["jiasangka",53,22],["jiduo",68,84],["riwoche",24,190],["sangduo",70,241,"桑多镇"],["eluozhen",285,252]]},
+    sources: [columnSources.jiasangkaRoad, columnSources.jiduoSnow, columnSources.riwocheRivers, columnSources.riwocheWater, columnSources.angquDistricts, columnSources.riwocheTour, columnSources.jialinChilli, columnSources.qamdoBanks],
+    related: ["jiegu-valleys"]
   }]},
   wetlands: {title: "湖边细看", articles: [{
     id: "five-flower-water",

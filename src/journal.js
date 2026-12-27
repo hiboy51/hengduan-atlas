@@ -118,16 +118,16 @@ function angquFigure({caption,description,stations}){
   }
   // At 111.2 km per latitude degree, 20 km spans 64.4 viewBox units.
   map.append(saddleSvgElement('path',{class:'scale',d:'M308 56 V23 M302 33 L308 20 L314 33 M16 269 V275 H80.4 V269'}));
-  label('北',302,8,'scale');
+  label('北',302,9,'scale');
   label('20 公里',22,288,'scale');
-  label('吉曲',107,39,'river');
+  label('吉曲',122,43,'river');
   label('昂曲',232,174,'river');
   for(const [id,x,y,name] of stations){
     const [cx,cy]=project(catalogAdditions[id].point);
     map.append(saddleSvgElement('circle',{cx,cy,r:4.2}));
     label(name||catalogAdditions[id].name,x,y,'station');
   }
-  const credit=saddleElement('a','','© OpenStreetMap contributors · ODbL 1.0 ↗');
+  const credit=saddleElement('a','','© OpenStreetMap contributors · ODbL 1.0\u00a0↗');
   credit.href=root.querySelector('#ha-osm-credit').href;
   credit.target='_blank';
   credit.rel='noopener noreferrer';
