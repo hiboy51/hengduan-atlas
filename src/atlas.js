@@ -606,18 +606,13 @@ function imageFigure(key){
   const data=photographs[key]||landmarkPhotographs[key]||satellitePlate(key);
   return data?photoFigure(data):null;
 }
+/* @include src/explore-photos.js */
 function landmarkPhotos(id,member=null){
-  const place=landmarkPhotographs[id]||(id==='tiger'?photographs.river:null);
-  const view=landmarkPhotographs[id+'-view'];
+  const {place,view,both,references}=stationPhotos(id);
+  if(both)return [photoFigure(place,'both','景点与观景实拍')];
   const isScenicSite=landmarkCategories[id]?.includes('site')||member?.kind==='site';
   const siteLabel=isScenicSite?'景点实拍':'地标实拍';
-  if(place&&(place.alsoObservation||place.url===view?.url)){
-    return [photoFigure(place,'both','景点与观景实拍')];
-  }
   const photos=[place?photoFigure(place,'place',siteLabel):null,view?photoFigure(view,'observation','观景实拍'):null].filter(Boolean);
-  const references=Object.hasOwn(landmarkExternalPhotos,id)
-    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='both'?!view||!place:item.role==='observation'?!view:!place))
-    :[];
   if(references.length){
     const links=externalPhotoReferences(references);
     // A station photograph alone cannot show readers which peak to look for.
