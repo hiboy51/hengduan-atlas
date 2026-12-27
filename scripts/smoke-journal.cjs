@@ -14,8 +14,13 @@ const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
 
 // Independent transcriptions of Figshare v2 (A5:A10, M5:M10) and Hou et al.
 // (section 3.3, Figure 5). The latter gives means, with no numeric error column.
-// Zhao et al., Table 2, Md in µm. This is a downstream series, not depths in Table 3.
 const series={
+  // Che et al., text following Fig. 5. July volumes in 10,000 cubic metres.
+  'midui-depths':{
+    labels:['2010 年','2021 年'],values:['113','497'],title:/蓄水量.*万立方米/,
+    scale:['0','100','200','300','400','500'],source:'https://www.sciencedirect.com/science/article/pii/S2214581826010025'
+  },
+  // Zhao et al., Table 2, Md in µm. This is a downstream series, not depths in Table 3.
   'benzilan-flood-silt':{
     labels:['奔子栏','夺通村','江东村','塔城','石鼓镇'],values:['54.21','41.00','52.47','35.51','27.05'],
     title:/中值粒径.*微米/,scale:['0','10','20','30','40','50','60'],version:'3.0',

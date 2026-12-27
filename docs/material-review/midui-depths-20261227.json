@@ -1,0 +1,91 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "midui-depths",
+      "topic": "冰川脚下",
+      "title": "米堆冰川前的湖，哪一头更深？",
+      "selected": [
+        "miduiJourney",
+        "miduiName",
+        "miduiSounding"
+      ],
+      "question": "为什么水面是原来的两倍多，水量却是四倍多？",
+      "query": [
+        "米堆冰川 米堆沟 冰湖 冰碛垄 1988 湖盆研究 2025 2026",
+        "Midui Glacier 1988 proglacial lake USV depth 2026 feedback",
+        "site:gov.cn 光谢错 米堆站 2026 2025 监测",
+        "site:commons.wikimedia.org Midui Glacier 2026 2025 湖",
+        "site:news.cn 米堆冰川 拍摄 光谢错 摄 米堆村 2026 2025",
+        "米堆冰川 观景台 湖 2026 2025 机位 实拍 site:meipian.cn"
+      ],
+      "checkedAlso": [
+        "https://api.crossref.org/works/10.1016%2Fj.ejrh.2026.104104",
+        "https://api.openalex.org/works/https://doi.org/10.1016/j.ejrh.2026.104104",
+        "https://commons.wikimedia.org/wiki/Category:Midui_Glacier",
+        "https://commons.wikimedia.org/wiki/File:Tibet_Midui_Glacier,Autumn_colour.jpg",
+        "https://commons.wikimedia.org/wiki/File:MiduiBingchuan.jpg",
+        "https://www.news.cn/20240629/30ce5824fe544e51ace086d45613d0e4/c.html",
+        "https://www.meipian.cn/5go2vv7g",
+        "https://wlt.xizang.gov.cn/xccx/lytg/202407/t20240704_424314.html",
+        "https://e.xzxw.com/xzrb/202405/09/de5ecb88-51c0-4d64-ba55-e22cf6aaa84e.pdf"
+      ],
+      "result": "用隔岸看湖的游记提出问题，拿两次七月测深结果辨认南北两处深窝，核两张湖底地形图重建的体积。",
+      "decision": "删去游记中无可靠口径的冰舌和山峰高度。仅归于计毅彪当次实见。图用已退冰后重建的全湖蓄水量，避开 1988 年以前模型推算量、表述矛盾的幂次、不同加权方法的平均水深。同期影像面积只作倍数比较。延伸回然乌湖上游来古的冰前湖，不另占已有地标的专栏入口。未按直线距离挂松宗、波密。",
+      "limits": "2010 和 2021 各自最深的实测点不同，不能将差值说成同一处水位升降或每年加深。低分辨率地图不能复原测线。OpenAlex 出版日可能沿用建档日，故只取 VOR 和出版记录共同落在的月份；正式期刊标 2026 年 12 月。原站全文可经公开 web 阅读，临时 Chromium 访问 ScienceDirect 有 403，未把论文页面当外链实拍。无当日通行承诺。新 core-midui-lake 实见湖岸。缩放范围仍待生成页。",
+      "paragraphEvidence": [
+        [
+          "miduiJourney 2015 年秋、2019 年秋与 2021 年暮春三段，第二次在帕隆藏布边用长焦拍雪峰。",
+          "miduiJourney “2021年暮春”“徒步前往冰湖”“终于登临第三道”“观景台上”各段，湖水颜色及石碑限作者当次记录。",
+          "miduiName 正文第 2 段核光谢错。miduiSounding §2 南北流向、终碛堆积拦水、出口、帕隆藏布。"
+        ],
+        [
+          "miduiSounding 表 1、§3.2、Fig.4 及结论，2010 年 7 月超声测深，110 点最深 14.1 米。",
+          "同上，2021 年 7 月单波束测深，2 航线 48,266 点，最大 34.78 米。",
+          "miduiSounding Fig.4、Fig.5 前后两段，西北到东南的两深区，北深南浅转为南深北浅，冰舌退缩提供扩展空间。",
+          "miduiSounding Fig.3、Fig.5 及结论。同期面积 0.22 与 0.48 km²，后者为前者 2.18 倍。体积 1.13×10⁶、4.97×10⁶ m³，约 4.40 倍。"
+        ]
+      ],
+      "chartEvidence": "取图 5 后明确数值。两次 7 月的测点经插值推估各格深度，按式 1 算全湖蓄水量。除以一万转成 113、497 万立方米，无体积误差列。原文署名 Yanjun Che 等，出版社 article license、Crossref VOR 均 CC BY 4.0。只据正文数值重绘，不复制论文图像。",
+      "mapEvidence": "OSM relation 19579540 光谢错，外环 401424156 与 29.462°N 纬线相交 96.49966 和 96.50600°E，内环在北。取 (96.503,29.462) 湖内，非最深点。2026-10-26，S2C_47RKN_20261026_0_L2A，close-midui 中景与 core-midui-lake 10 米图看湖面及西南来冰，湖岸的灰色条带未据此划出冰舌末端。core-midui-gate 取国道岔路，未重复标旁边 150 米处的汇口。",
+      "photoEvidence": "封面和两节实拍分查。Commons 2007、2008 两张及 Panoramio 旧图不可用，游记对应湖边回忆为 2021 年暮春，研究团队拍摄无人船在 2021 年 7 月，均早于窗口。新华网 2024 湖边设备实拍为措嘉，非光谢错。其余无合适当日署名图可核，不用官媒发布日推测拍摄日。保留湖面卫星图与蓄水量小图。",
+      "backToMap": {
+        "1": "midui-gate",
+        "2": "midui-lake"
+      }
+    }
+  ],
+  "sources": {
+    "miduiJourney": [
+      "计毅彪 · 第三次到米堆，过村子看见冰川前的湖",
+      "https://www.yangmei.tv/wenlv/2026/03/14/35539/"
+    ],
+    "miduiName": [
+      "西藏自治区科技厅 · 米堆冰川与光谢错冰湖的名称",
+      "https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html"
+    ],
+    "miduiSounding": [
+      "Yanjun Che 等 · 米堆冰川退缩，光谢错两次测深与蓄水量估算",
+      "https://www.sciencedirect.com/science/article/pii/S2214581826010025"
+    ]
+  },
+  "textDates": {
+    "https://www.yangmei.tv/wenlv/2026/03/14/35539/": {
+      "published": "2026-03-14",
+      "evidence": "计毅彪《三赴米堆：两次擦肩，一次热泪盈眶》，央媒头条题下 11:30 及原创标志，第二段和“2021年暮春”回忆段。"
+    },
+    "https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html": {
+      "published": "2023-09-18",
+      "evidence": "《西藏自治区科技厅与中国科学院西北生态环境资源研究院进行座谈》题下日期，正文第二段“米堆冰川－光谢错冰湖灾害站”，核中文版地名。座谈日期另为 9 月 10 日。"
+    },
+    "https://www.sciencedirect.com/science/article/pii/S2214581826010025": {
+      "published": "2026-10",
+      "evidence": "Che 等《Three-phase evolution of a proglacial lake and its hydrological impacts on glacier retreat: Insights from Midui Glacier, southeastern Tibetan Plateau》，Journal of Hydrology: Regional Studies 第 68 卷 104104，DOI 10.1016/j.ejrh.2026.104104。取出版月，OpenAlex 同 DOI 的 publishedVersion 记录 publication_date 为 2026-10-20，Crossref 正式版 VOR 许可 10 月 15 日生效，卷期标 12 月，未据许可日推断具体首发日。第 2 节、表 1、第 3.2 节、图 4 和图 5 前后文字、结论。正文数字按 CC BY 4.0 重绘。"
+    }
+  },
+  "illustrations": {}
+}

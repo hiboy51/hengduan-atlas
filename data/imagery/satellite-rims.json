@@ -221,6 +221,28 @@
       "sha256": "bbfbd3596c0c9b26ffb99b623747af5e318dd4261de80c9c927640b1bef8cfe1",
       "cloudAndShadowPct": 0.0
     },
+    "close-bomi": {
+      "bounds": [
+        95.58820998078502,
+        29.691369325667747,
+        95.96123446365942,
+        30.014741785443366
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46RGU_20261029_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46RGU_20261029_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46RGT_20261029_0_L2A"
+      ],
+      "acquired": "2026-10-29",
+      "datatake": "GS2C_20261029T041901_011214_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "a0a6aa738db38829f3d9a63c02441f3e053ade73f80cf2fdee610b885ce91459",
+      "cloudAndShadowPct": 0.05081
+    },
     "close-chenduo": {
       "bounds": [
         96.88149999999999,
@@ -1300,6 +1322,27 @@
       "sha256": "d9bb8652198f1b483a34c44c1ad0d7d552b451a277f7d265c8d2e144b860e3c7",
       "cloudAndShadowPct": 0.0
     },
+    "close-midui": {
+      "bounds": [
+        96.28757119910235,
+        29.267758214556633,
+        96.700762134231,
+        29.672241785443365
+      ],
+      "w": 455,
+      "h": 512,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A"
+      ],
+      "acquired": "2026-10-26",
+      "datatake": "GS2C_20261026T040841_011171_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "012bd09a692099ec078c5921ff51460bb0c4bcb5685b81581fea409d691fe042",
+      "cloudAndShadowPct": 0.16484
+    },
     "close-minshan": {
       "bounds": [
         103.60055428000001,
@@ -1452,6 +1495,30 @@
       "sha256": "cb3925f31dcc404e6ce04ecba93e2f98beabbca7ebf47217b049c13dedb27c79",
       "cloudAndShadowPct": 0.0
     },
+    "close-palung": {
+      "bounds": [
+        95.90609977449235,
+        29.427014213279033,
+        96.44390022550765,
+        29.903541342276522
+      ],
+      "w": 591,
+      "h": 603,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46RGT_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_46RGU_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKP_20261026_0_L2A"
+      ],
+      "acquired": "2026-10-26",
+      "datatake": "GS2C_20261026T040841_011171_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "497b2e3a317ff900cffa6f3c0e1ae29a8e3e4c5f619baccf577b6b8abdddc45c",
+      "cloudAndShadowPct": 0.09484
+    },
     "close-pudacuo": {
       "bounds": [
         99.71559268,
@@ -1518,6 +1585,27 @@
       "nodata": 0,
       "sha256": "c77c828e8091434b8805513791675b4b72c577c3934de0d5c7a65c9a0b48d392",
       "cloudAndShadowPct": 0.07554
+    },
+    "close-rawok-outlet": {
+      "bounds": [
+        96.4597795096986,
+        29.319702659001077,
+        96.8313316014125,
+        29.6430751187767
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RKN_20261026_0_L2A"
+      ],
+      "acquired": "2026-10-26",
+      "datatake": "GS2C_20261026T040841_011171_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "5b1217a8c6f42aba1d0dba55a9374cd129199cf79f9bdd9c78a5997209c4bbca",
+      "cloudAndShadowPct": 0.18831
     },
     "close-riwa": {
       "bounds": [

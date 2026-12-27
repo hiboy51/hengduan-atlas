@@ -47,6 +47,11 @@ const travelTrails=[
     ['穿过高黎贡山到孔当','group:dulong-valley dugong'],
     ['从孔当向北','dizhengdang'],
     ['从孔当向南','bapo']]],
+  ['palung','然乌至波密','然乌到波密 然乌湖到波密 帕隆藏布上游 帕隆藏布河谷 川藏南线波密段 318然乌波密段',[
+    ['从镇子往湖的下游','ranwu rawok-outlet'],
+    ['在国道边找岔路','group:midui-valley midui-gate'],
+    ['往南进米堆沟','midui-houses midui-lake'],
+    ['回国道沿江向西','group:palung-valley yupu songzong bomi']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],
@@ -105,7 +110,7 @@ const travelTrails=[
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
-  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系']],
+  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();

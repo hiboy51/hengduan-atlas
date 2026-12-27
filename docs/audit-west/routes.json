@@ -1697,5 +1697,85 @@
     ],
     "basis": "另从孔当往南，巴坡村在独龙江边。上一个支段不直连到此。",
     "source": "https://society.yunnan.cn/system/2026/07/05/034068609.shtml"
+  },
+  {
+    "id": "ranwu",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml",
+    "basis": "反向读沿江次序，从八宿县的然乌镇往波密。"
+  },
+  {
+    "id": "rawok-outlet",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml",
+    "basis": "然乌湖与帕隆藏布。按下湖和河道交点，在镇西定位出湖口。"
+  },
+  {
+    "id": "group:midui-valley",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+    "basis": "国道去波密途中，从帕隆藏布转向米堆河。"
+  },
+  {
+    "id": "midui-gate",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+    "basis": "国道 318 旁的进沟岔路，距主河道约百余米。"
+  },
+  {
+    "id": "midui-houses",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/f72842432043462180592e984aaf97d7.shtml",
+    "basis": "米堆村、树林与冰川观景台的先后。只标山谷南段的房屋，不定站址。"
+  },
+  {
+    "id": "midui-lake",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://www.yangmei.tv/wenlv/2026/03/14/35539/",
+    "basis": "在米堆冰川前看冰湖。湖名另核西藏科技厅，湖内点由原始水面多边形和卫星图复核。"
+  },
+  {
+    "id": "group:palung-valley",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml",
+    "basis": "返回帕隆藏布，沿干流西行，依次看玉普、松宗。"
+  },
+  {
+    "id": "yupu",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml",
+    "basis": "然乌往波密，沿江先到玉普乡。"
+  },
+  {
+    "id": "songzong",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml",
+    "basis": "在玉普与扎木之间的松宗镇看谷口。"
+  },
+  {
+    "id": "bomi",
+    "categories": [
+      "palung"
+    ],
+    "source": "https://www.bomi.gov.cn/bmx/newxz/201901/f647965081aa4805b19c211c61b02612.shtml",
+    "basis": "县城位于波密县的扎木镇。"
   }
 ]

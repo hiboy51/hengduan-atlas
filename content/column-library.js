@@ -1,4 +1,7 @@
 const columnSources = {
+  miduiJourney: ["计毅彪 · 第三次到米堆，过村子看见冰川前的湖","https://www.yangmei.tv/wenlv/2026/03/14/35539/"],
+  miduiName: ["西藏自治区科技厅 · 米堆冰川与光谢错冰湖的名称","https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html"],
+  miduiSounding: ["Yanjun Che 等 · 米堆冰川退缩，光谢错两次测深与蓄水量估算","https://www.sciencedirect.com/science/article/pii/S2214581826010025"],
   jinshaBay: ["新华网 · 得荣与德钦交界的金沙江大湾","https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"],
   baigeMud: ["赵磊、史正涛、叶蕾、喜文飞、苏怀 · 白格洪水过后，奔子栏水文站剖面和沿江采样表","https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML"],
   duRoad: ["中新网陆希成、刘冉阳 · 从怒江翻高黎贡山到独龙江，驿道、公路与隧道","https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"],
@@ -671,7 +674,7 @@ const columnLibrary = {
     title: "然乌湖，水浑的时候，盐度反倒低",
     summary: "三月的照片里，湖面还结着冰，近岸的水已经泛青。另一张夏天的照片里，湖水却是灰褐色。要分清湖水的颜色和它的含盐量，可以先看一张滤膜。",
     place: "ranwu-lake",
-    entry: ["ranwu","ranwu-lake","laigu"],
+    entry: ["ranwu","ranwu-lake","laigu","rawok-outlet"],
     sections: [
       ["从冰舌到湖岸", [
         "从然乌湖沿曲尺河往上游找。到了来古村附近，在雅弄冰川的末端，还能看见一片湖。冰舌上盖着碎石，冰融化时，水裹着细碎的岩屑先流进这片冰前湖，再经曲尺河流向然乌湖。",
@@ -687,7 +690,7 @@ const columnLibrary = {
       2: ["ranwu-lake","place"]
     },
     sources: [columnSources.ranwuField, columnSources.ranwuWater],
-    related: ["cuopu-sisters"]
+    related: ["midui-depths","cuopu-sisters"]
   }, {
     id: "baishuitai-layers",
     title: "白水台，第 165 道暗纹里的植物根",
@@ -788,6 +791,42 @@ const columnLibrary = {
     },
     sources: [columnSources.icePioneer, columnSources.iceSoil],
     related: ["hailuogou-monitoring"]
+  }, {
+    id: "midui-depths",
+    title: "米堆冰川前的湖，哪一头更深？",
+    summary: "从米堆村穿过树林，翻上碎石垄，湖水才露出来。湖的哪一头更深？两次测量，隔了十一年，答案从北边换到了南边。",
+    place: "midui-lake",
+    entry: ["midui-gate","midui-houses","midui-lake"],
+    sections: [
+      ["翻过第三道石垄", [
+        "计毅彪第三次到米堆，才看见这片湖。头一回碰上下雨，山路泥泞。第二回赶时间，只在国道 318 旁的帕隆藏布江边，用长焦镜头拍下了远处的雪峰。",
+        "他在游记里写道，2021 年暮春，车子从国道拐进山谷，沿米堆河往上走。到了谷地敞开的地方，山上两道冰瀑已经看得见了。可要看到湖，还得过村子、穿树林。直到登上第三道碎石垄，他才看见脚下那片泛黄的湖水。",
+        "这片湖叫光谢错。冰川留下的碎石堆成一道坝，把水拦在山里。湖的南头接着米堆冰川，北边是下山的水路。"
+      ]],
+      ["湖底有两处深窝", [
+        "2010 年 7 月，研究人员朝湖底发出声波，记下听到回声要等多久。用声波在水里的速度乘上这段时间，就得到声波走过的路程。它跑了一个来回，所以要再除以二，才是水深。那次量了 110 个点，最深的一处在北边，深 14.1 米。",
+        "2021 年 7 月，一艘无人船带着测深仪在湖上跑了两条航线，记下四万八千多个水深读数。这一回，测得最深的地方在南边，靠近当时的冰舌，深 34.78 米。",
+        "把两张湖底地形图并排看。从西北往东南，湖底都是先凹下去，再抬起来，接着又凹下去。原先北边的窝深。随着冰舌后退，湖水往南伸，南边的深窝也显了出来。",
+        "只看岸线，光谢错的水面扩大到原来的两倍多。把水深也算进去，研究人员估算，湖里蓄的水已经有原来的四倍多。"
+      ]]
+    ],
+    fieldPhotos: {
+      1: {satellite:"midui-lake"}
+    },
+    fieldChart: {
+      section: 2,
+      source: columnSources.miduiSounding,
+      caption: "光谢错两次测深估算的蓄水量 · 万立方米",
+      decimals: 0,
+      limit: 500,
+      step: 100,
+      note: "两次都在 7 月测深。研究者用测点推算周围的水深，再按湖底地形估算全湖水量。",
+      sourceLabel: "Yanjun Che 等 · 2026 年，依图 5 旁的估算值重绘",
+      observations: [[2010,113],[2021,497]],
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    },
+    sources: [columnSources.miduiJourney, columnSources.miduiName, columnSources.miduiSounding],
+    related: ["ranwu-silt"]
   }]},
   life: {title: "山野生灵", articles: [{
     id: "seasonal-wetlands",
