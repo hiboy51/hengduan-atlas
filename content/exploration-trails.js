@@ -1,12 +1,12 @@
 // Ordered reading lists. Keep sample routes distinct from side trips. See docs/audit-west/.
 const travelTrails=[
-  ['川西大环线','大环线',[
+  ['large','川西大环线','大环线',[
     ['沿线','kangding honghaizi yuzixi xinduqiao yajiang letong litang-monastery shangrila-town xinlong garze-town seda-town daofu moshi danba jiaju shuangqiao'],
     ['其他走法','barkam zheduo-pass luhuo'],['沿线延伸','daocheng yading-village seda jianziwan-pass siguniang-town']]],
-  ['川西小环线','小环线',[
+  ['small','川西小环线','小环线',[
     ['沿线','wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass kangding moxi hailuo'],
     ['其他走法','moshi xinduqiao muge luding-bridge'],['沿线延伸','siguniang-town yala balang-pass yajiageng']]],
-  ['理小路','理县到小金 理县至小金 理小公路 国道662 g662',[
+  ['lixiao','理小路','理县到小金 理县至小金 理小公路 国道662 g662',[
     ['全线','group:lixiao'],
     ['理县段','erdaoqiao sinanda bipeng-gate'],
     ['从沟口另进毕棚沟','longwang-hai panyang-lake'],
@@ -14,12 +14,12 @@ const travelTrails=[
     ['穿过邛崃山','lixiao-east lixiao-west'],
     ['小金段','daerpu xianghua jiesi daba chenmazi'],
     ['接国道 350 向东','shuangqiao siguniang-town']]],
-  ['玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
+  ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],
     ['回国道往昌都','nangqen'],
     ['北段另游称多','group:chenduo-valley chenduo guowu labu']]],
-  ['藏东','川藏南线 藏东南线 昌都沿线 芒康到然乌 川藏线藏东段 g318',[
+  ['changdu','藏东','川藏南线 藏东南线 昌都沿线 芒康到然乌 川藏线藏东段 g318',[
     ['从芒康向西','group:mangkang-valley mangkang zhuka-village'],
     ['沿玉曲河上行','group:yuqu zuogong tiantuo'],
     ['翻业拉山旧路','group:banda-valley banda-town yela-pass nujiang-bends nujiang-bridge'],
@@ -27,7 +27,7 @@ const travelTrails=[
     ['离开干线进村','laigu'],
     ['芒康向南的支线','group:yanjing quzika upper-yanjing salt'],
     ['昌都南下接邦达','group:karuo-valley qamdo-town karuo jitang']]],
-  ['丽江至德钦','丽江到德钦 丽江至梅里 丽江到香格里拉 滇藏线 迪庆沿线',[
+  ['diqing','丽江至德钦','丽江到德钦 丽江至梅里 丽江到香格里拉 滇藏线 迪庆沿线',[
     ['丽江坝向北','group:lijiang-basin old-lijiang lijiang-black-dragon shuhe baisha-town'],
     ['坝西另看拉市海','lashizhen lashihai'],
     ['沿金沙江到桥头','longpan qiaotou'],
@@ -41,7 +41,7 @@ const travelTrails=[
     ['桥头另走东环线','group:hutiao-villages tiger'],
     ['虎跳峡高路','bendiwan hetaoyuan'],
     ['回公路往白地','haba-village group:sanba baidi baishuitai']]],
-  ['怒江峡谷','怒江大峡谷 怒江美丽公路 六库至丙中洛 六库到丙中洛 怒江沿线 g219',[
+  ['nujiang','怒江峡谷','怒江大峡谷 怒江美丽公路 六库至丙中洛 六库到丙中洛 怒江沿线 g219',[
     ['六库往北','liuku shuangkuidi pihe'],
     ['从匹河上山','group:pihe-valley laomudeng zhiziluo'],
     ['回到江边往福贡','group:fugong-valley fugong lazhudi'],
@@ -49,29 +49,29 @@ const travelTrails=[
     ['丙中洛沿线','group:bing-villages bing bing-town nu-shimen'],
     ['过桥进村','wuli'],
     ['回公路再上山','qiunatong']]],
-  ['赏秋','赏秋名胜 秋景 彩林 红叶',[
+  ['autumn','赏秋','赏秋名胜 秋景 彩林 红叶',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color zoige-flower-lake longwang-hai panyang-lake qisehai muge hulu-hai pearl luorong shuangqiao huanglong-five-color jiaju zhonglu xinduqiao jiagenba hailuo sangdui-wetland']]],
-  ['雪山名胜','川西雪山',[
+  ['snow','雪山名胜','川西雪山',[
     ['','gongga siguniang genie yang xian xianuo yala chola xuebaoding zhongshan edgar riwuqie reddomain daddomain xiaogongga jiazi longshan siguniang-da siguniang-er siguniang-san']]],
-  ['观雪山','观雪山点位 看雪山',[
+  ['view','观雪山','观雪山点位 看雪山',[
     ['望贡嘎','juli-platform zimei-pass yaha-pass minor-rock lengga zesangla'],
     ['望雅拉','yunrao-yala balang-shengdu yuzixi ge-di-la-mu'],['望幺妹峰','maobiliang'],
     ['看山区域','pearl chonggu-temple luorong siguniang-changping tagong yala-youcuo genie-eye']]],
-  ['高原草甸','草甸 草原',[
+  ['meadow','高原草甸','草甸 草原',[
     ['谷底草甸','luorong siguniang-changping chonggu zhangde-grassland maoya-grassland'],['高地草场','genie-eye tagong zesangla']]],
-  ['海子','川西海子',[
+  ['lake','海子','川西海子',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color diexi dagu-tear-lake zoige-flower-lake longwang-hai panyang-lake longzhucuo yulongcuo honghaizi qisehai muge lenggacuo yala-youcuo hulu-hai cuopu-lake cuopu-sisters xingyicuo genie-eye milk yading-five-color pearl']]]
-].map(([title,aliases,parts])=>{
+].map(([key,title,aliases,parts])=>{
   const stops=new Map();
   for(const [caption,ids] of parts) for(const id of ids.split(' ')) stops.set(id,{caption,index:stops.size});
-  return {title,terms:[title,...aliases.split(' ')],stops};
+  return {key,title,terms:[title,...aliases.split(' ')],stops};
 });
 // A region collects distinct approaches. Preserve stops on the side roads
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
-  ['青藏高原东缘',['玉树河谷','藏东']],
-  ['滇西北',['丽江至德钦','怒江峡谷']]
-].map(([title,routes])=>{
+  ['plateau','青藏高原东缘',['玉树河谷','藏东']],
+  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷']]
+].map(([key,title,routes])=>{
   const stops=new Map();
   for(const name of routes){
     const route=travelTrails.find(trail=>trail.title===name);
@@ -79,7 +79,7 @@ const regionalTrails=[
       if(!stops.has(id))stops.set(id,{caption:name+' · '+stop.caption,index:stops.size});
     }
   }
-  return {title,stops};
+  return {key,title,routes,stops};
 });
 function findTrail(query){
   if(!query)return undefined;

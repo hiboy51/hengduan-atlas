@@ -94,6 +94,145 @@ for(const {id,group,terms} of groupDirectoryEntries){
   exploreEntries.push({id,group,name:group.title,terms,kinds:['site','cluster'],note:groupKindLabel});
 }
 
+// Only catalogue spellings go into the indexes. A village must be a settlement
+// named as such, not a bridge or viewpoint with a village in its address.
+const exploreFilterTerms={
+  village:['村庄','村寨','村子','乡村'],town:['聚居地','聚落','村镇'],
+  site:['景点'],peak:['山峰'],pass:['垭口','山口'],ice:['冰川'],
+  viewpoint:['观景台','观景点'],cluster:['群景'],lake:['湖泊','海子']
+};
+const exploreFilters=new Map();
+for(const [kind,terms] of Object.entries(exploreFilterTerms)){
+  for(const term of terms)for(const spelling of atlasSpellings(term)){
+    if(!exploreFilters.has(spelling))exploreFilters.set(spelling,kind);
+  }
+}
+const exploreNames=new Set();
+for(const entry of exploreEntries){
+  const names=entry.group?entry.terms:[entry.name,entry.name.split(' · ').at(-1)];
+  for(const name of names)for(const form of atlasSpellings(atlasSearchText(name)))exploreNames.add(form);
+}
+function exploreStopId(entry){
+  return entry.group?'group:'+entry.id:entry.member?.id||entry.id;
+}
+// Precompute the spellings of the small, fixed route vocabulary. Keep
+// "海子" as a category when another route is supplied in the same search.
+const exploreRoutes=[...regionalTrails,...travelTrails].flatMap(trail=>{
+  const parts=new Map();
+  for(const {caption} of trail.stops.values()){
+    if(caption)for(const text of atlasSpellings(atlasSearchText(caption)))parts.set(text,caption);
+  }
+  const names=trail.terms||[trail.title];
+  const parent=regionalTrails.find(region=>region.routes.includes(trail.title));
+  const titles=parent?[...names,parent.title+trail.title,trail.title+parent.title]:names;
+  return titles.flatMap(name=>atlasSpellings(name).map(text=>({text,trail,parts,alias:name!==trail.title})));
+}).sort((a,b)=>Number(exploreFilters.has(a.text))-Number(exploreFilters.has(b.text))||
+  b.text.length-a.text.length||Number(a.alias)-Number(b.alias));
+
+function routeTerms(parts,left,right){
+  // Recognize the complete spellings on either side of the route, including
+  // spaced syllables and headings containing road numbers.
+  const rest=left+right;
+  if(!rest)return [];
+  if(parts.has(rest))return [{section:parts.get(rest)}];
+  if(exploreFilters.has(rest))return [{kind:exploreFilters.get(rest)}];
+  for(const [word,kind] of exploreFilters){
+    const part=rest.startsWith(word)?rest.slice(word.length):rest.endsWith(word)?rest.slice(0,-word.length):'';
+    if(part&&parts.has(part)&&(!left||!right||word===left||word===right))return [{section:parts.get(part)},{kind}];
+  }
+  return null;
+}
+function exploreSearch(value){
+  const query=atlasSearchText(value);
+  const whole=findTrail(query);
+  if(whole||!query)return {query,trail:whole,tests:[],filtered:false};
+  const named=exploreNames.has(query);
+  const words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
+  let fallback;
+  for(const {text,trail,parts} of exploreRoutes){
+    const i=query.indexOf(text);
+    if(i<0)continue;
+    const left=query.slice(0,i),right=query.slice(i+text.length);
+    const tests=routeTerms(parts,left,right);
+    if(tests&&(!named||tests.some(test=>test.kind==='cluster')))return {query,trail,tests,filtered:true};
+    if(named||fallback||left&&right)continue;
+    // Unrecognized fragments require a real word boundary. A partial
+    // pinyin match inside a longer place name must never activate a route.
+    let n=0;
+    const offset=left?left.length:text.length;
+    for(let k=0;k<words.length-1;k++){
+      n+=words[k].length;
+      if(n===offset)fallback={trail,words:left?words.slice(0,k+1):words.slice(k+1)};
+    }
+  }
+  if(named)return {query,tests:[],filtered:false};
+  const terms=fallback?.words||(exploreFilters.has(query)?[query]:words);
+  const tests=terms.map(word=>{
+    const short=!fallback&&terms.length===1&&/^[a-z]{1,3}$/.test(word);
+    return {word,kind:short?null:exploreFilters.get(word)};
+  });
+  return {query,trail:fallback?.trail,tests,filtered:tests.some(test=>test.kind)};
+}
+
+function matchesExploreTerm(entry,stop,{word,kind,section}){
+  if(section)return stop.caption===section;
+  if(kind==='village'){
+    if(!entry.kinds.includes('town'))return false;
+    const names=[entry.name,...(entry.member?.aliases||catalogAdditions[entry.id]?.aliases||[])];
+    return names.some(name=>/[村寨](?:$|）| · )/.test(name))&&!/[乡镇]$/.test(entry.name);
+  }
+  if(kind)return entry.kinds.includes(kind);
+  return Number.isFinite(atlasSearchRank(entry.name,entry.terms,word))||
+    Boolean(stop?.caption&&Number.isFinite(atlasTermRank(atlasSearchText(stop.caption),word)));
+}
+function exploreMatches({query,trail,tests,filtered},kind='all'){
+  const hits=[];
+  let otherHits=0;
+  for(const entry of exploreEntries){
+    const stop=trail?.stops.get(exploreStopId(entry));
+    if(trail&&!stop)continue;
+    let rank;
+    if(trail||filtered){
+      if(!tests.every(test=>matchesExploreTerm(entry,stop,test)))continue;
+      rank=stop?.index??0;
+    }else{
+      rank=atlasSearchRank(entry.name,entry.terms,query);
+      if(entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
+      if(!Number.isFinite(rank)&&tests.length>1&&tests.every(test=>matchesExploreTerm(entry,null,test)))rank=6;
+      if(!Number.isFinite(rank))continue;
+    }
+    if(kind!=='all'&&!entry.kinds.includes(kind)){otherHits++;continue;}
+    hits.push({entry,rank,stop});
+  }
+  if(query)hits.sort((a,b)=>a.rank-b.rank);
+  return {hits,otherHits};
+}
+
+// Links carry only known route keys, category names and section headings.
+// Free-form input and the map behind the dialog stay in this tab's history.
+function exploreRoute(){
+  if(!exploreDialog.open)return null;
+  const {trail,tests}=exploreSearch(exploreInput.value);
+  if(!trail)return null;
+  const route=new URLSearchParams({trail:trail.key});
+  for(const {kind,section} of tests){
+    if(kind&&!route.has('filter'))route.set('filter',kind);
+    else if(section&&!route.has('part'))route.set('part',section);
+    else return null;
+  }
+  if(exploreKind!=='all')route.set('category',exploreKind);
+  return '#'+route;
+}
+function sharedExplore(route){
+  if(!route.has('trail')||['topic','place','group','preview','view','range','river','story'].some(key=>route.has(key)))return null;
+  const trail=[...travelTrails,...regionalTrails].find(item=>item.key===route.get('trail'));
+  if(!trail)return null;
+  const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
+  const terms=[trail.title];
+  if(part&&Array.from(trail.stops.values()).some(s=>s.caption===part))terms.push(part);
+  if(Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
+  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',browse:true,scroll:0};
+}
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
   return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,browse:exploreBrowse,scroll:exploreScroll.scrollTop};
@@ -144,7 +283,7 @@ function visitExplore(entry){
   });
 }
 function renderExplore(){
-  const query=atlasSearchText(exploreInput.value);
+  const search=exploreSearch(exploreInput.value),{query}=search;
   const browsing=exploreBrowse||Boolean(query);
   exploreClear.hidden=!exploreInput.value;
   exploreDialog.classList.toggle('explore-browsing',browsing);
@@ -159,28 +298,7 @@ function renderExplore(){
     status.textContent='';
     return;
   }
-  // Prefer contiguous spellings (including spaced pinyin). Otherwise allow
-  // separate location and feature terms, such as “九寨沟 湖泊”.
-  const words=exploreInput.value.trim().split(/\s+/).map(atlasSearchText).filter(Boolean);
-  const trail=findTrail(query);
-  const hits=[];
-  let otherHits=0;
-  for(const entry of exploreEntries){
-    // Some peaks and their groups have the same ID. Only an explicit
-    // group stop should open the shared valley instead of a single pin.
-    const stop=trail?.stops.get(entry.group?'group:'+entry.id:entry.member?.id||entry.id);
-    if(trail&&!stop) continue;
-    let rank=stop?stop.index:query?atlasSearchRank(entry.name,entry.terms,query):0;
-    if(entry.id==='seda-town'&&atlasTermRank('色达',query)===0) rank=0;
-    if(!Number.isFinite(rank)&&words.length>1){
-      const terms=[...entry.terms,...entry.kinds.map(kind=>exploreLabels[kind])];
-      if(words.every(word=>Number.isFinite(atlasSearchRank(entry.name,terms,word))))rank=6;
-    }
-    if(!Number.isFinite(rank))continue;
-    if(exploreKind!=='all'&&!entry.kinds.includes(exploreKind)){otherHits++;continue;}
-    hits.push({entry,rank,stop});
-  }
-  if(query) hits.sort((a,b)=>a.rank-b.rank);
+  const {hits,otherHits}=exploreMatches(search,exploreKind);
   status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
   if(!hits.length){
     if(query&&otherHits){
@@ -276,7 +394,15 @@ function openExplore(fresh=false){
   saveNavigationSnapshot();
   restoreExplore(!fresh&&lastExplore?lastExplore:{fresh,query:'',kind:'all',browse:false,scroll:0});
   navigationDepth++;
-  history.pushState({atlas:navigationSnapshot()},'',atlasRoute());
+  const snapshot=navigationSnapshot();
+  history.pushState({atlas:snapshot},'',snapshot.route);
+}
+function dismissExplore(){
+  if(navigationDepth)return history.back();
+  // A shared trail opened in a new tab has no preceding atlas entry.
+  restoreExplore(null);
+  saveNavigationSnapshot();
+  labelReturnButtons();
 }
 exploreTrigger.addEventListener('click',event=>{
   event.stopImmediatePropagation();
@@ -323,11 +449,11 @@ exploreDialog.querySelector('form').addEventListener('submit',event=>{
 exploreScroll.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
 exploreDialog.addEventListener('cancel',event=>{
   event.preventDefault();
-  history.back();
+  dismissExplore();
 });
-exploreDialog.querySelector('[data-dismiss]').addEventListener('click',()=>history.back());
+exploreDialog.querySelector('[data-dismiss]').addEventListener('click',dismissExplore);
 exploreDialog.addEventListener('click',event=>{
   if(event.target!==exploreDialog) return;
   const rect=exploreDialog.getBoundingClientRect();
-  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) history.back();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom) dismissExplore();
 });

@@ -188,6 +188,17 @@
   #hengduan-atlas.folio .scene .camera-actions .map-fullscreen-status{right:-44px}
   #hengduan-atlas.folio .scene:has(> .camera-actions) .map-brand:has(#ha-layer-load:not([hidden])){top:60px}
   #hengduan-atlas.folio[data-sheet=half]:not([data-journal]) .scene > .camera-actions{display:none}
+  /* The compass returns beside a split article. Leave room for three
+     44px controls while keeping the acquisition date and scale legible. */
+  #hengduan-atlas.folio[data-journal][data-sheet=half] .scene:has(> .camera-actions) .map-brand:has(#ha-image-scale:not(:empty)){
+    max-width:calc(100% - 154px - max(10px,env(safe-area-inset-right)));
+    flex-wrap:wrap;
+  }
+  @container place-map (width < 425px){
+    #hengduan-atlas.folio[data-journal][data-sheet=half] .scene #ha-image-scale:not(:empty){
+      border:0;padding:0 7px 5px;
+    }
+  }
 }
 @media(pointer:coarse) and (orientation:landscape) and (max-height:530px){
   /* Keep the map tall when the dock and reading switch sit side by side. */

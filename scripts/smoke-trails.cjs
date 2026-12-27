@@ -16,6 +16,8 @@ async function check(browser,width){
     const input=dialog.locator('input');
     const rows=dialog.locator('[data-destination]');
     const row=id=>dialog.locator('[data-destination="'+id+'"]');
+    const order=()=>rows.evaluateAll(nodes=>nodes.map(node=>node.dataset.destination));
+    const press=locator=>mobile?locator.tap():locator.click();
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
     for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',24,'qisehai'],
       ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',28,'genie-eye']]){
@@ -34,6 +36,37 @@ async function check(browser,width){
     await row('lugu').waitFor();
     await input.fill('雪山');
     await row('yulong').filter({hasText:'扇子陡'}).waitFor();
+    const villages=['sinanda','zhuangfang','xianghua','daba'];
+    for(const q of ['理小路 村庄','lǐ xiǎo lù cūn zhuāng','lxl cz','g662村子']){
+      await input.fill(q);
+      assert.deepEqual(await order(),villages,q);
+    }
+    await input.fill('理小路 小金段');
+    assert.deepEqual(await order(),['daerpu','xianghua','jiesi','daba','chenmazi']);
+    await input.fill('理小路 聚落');
+    assert.deepEqual(await order(),['sinanda','zhuangfang','xianghua','jiesi','daba','siguniang-town']);
+    await press(dialog.locator('[data-kind=lake]'));
+    assert.deepEqual(await order(),[]);
+    await press(dialog.getByRole('button',{name:/在全部分类中搜索.*6 条/}));
+    assert.equal(await rows.count(),6);
+    await input.fill('滇西北 群景');
+    assert.equal(await rows.count(),10);
+    assert.match(await row('bing-villages').innerText(),/怒江峡谷/);
+    await input.fill('理小路 村庄');
+    await press(row('zhuangfang'));
+    await page.waitForSelector('#ha-scene>canvas[data-core=core-bipeng-gate]');
+    const back=page.locator('[data-primary-back]:visible');
+    assert.equal(await back.getAttribute('aria-label'),'回搜索结果');
+    await press(back);
+    await dialog.locator('[data-destination=zhuangfang][aria-current=true]').waitFor();
+    assert.equal(await input.inputValue(),'理小路 村庄');
+    assert.deepEqual(await order(),villages);
+    await press(dialog.locator('[data-clear]'));
+    assert.equal(await input.inputValue(),'');
+    await press(dialog.locator('[data-kind=town]'));
+    await input.fill('青藏高原东缘');
+    assert.equal(await rows.count(),21);
+    await press(dialog.locator('[data-reset]'));
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
     assert.equal(await rows.count(),28);
