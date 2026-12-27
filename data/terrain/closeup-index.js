@@ -314,5 +314,14 @@ const closeupForPlace={
   "zhubalong-west":"close-zhubalong",
   "jiasuding":"close-zongla",
   "zongla-pass":"close-zongla",
-  "engansiluo":"close-shuangkuidi"
+  "engansiluo":"close-shuangkuidi",
+  "jiasangka":"close-jiaduo",
+  "jiduo":"close-jiaduo",
+  "riwoche":"close-riwoche",
+  "chajema":"close-riwoche",
+  "daritong":"close-riwoche",
+  "sangduo":"close-riwoche",
+  "zhaxigong":"close-riwoche",
+  "jialin":"close-eluozhen",
+  "eluozhen":"close-eluozhen"
 };

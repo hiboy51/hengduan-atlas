@@ -77,6 +77,9 @@ for(const [query,target] of [
   ['xiaoluoshuicun','xiaoluoshui'],['小落水村','xiaoluoshui'],['luyuanya','luyuan'],['dazucun','dazu'],
   ['luguhuzhen','lugu-town'],['wuzhiluocun','wuzhiluo'],['luowabeicun','luowa'],['langfangcun','langfang'],
   ['luguhunananguanjingdian','lugu-south-view'],['shekuacun','shekua'],['puluocun','puluo'],['miwacun','miwa'],['nvshenwan','lugu-goddess-bay'],
+  ['jiasangkaxiang','jiasangka'],['jiduoxiang','jiduo'],['leiwuqizhen','riwoche'],['chajiemadadian','chajema'],
+  ['zhajiemadadian','chajema'],['zjmdd','chajema'],['daritongcun','daritong'],['leiwuqixiancheng','sangduo'],
+  ['sangduozhen','sangduo'],['zhaxigongcun','zhaxigong'],['jialincun','jialin'],['eluozhen','eluozhen'],
   ['engansiluoshequ','engansiluo'],['egslsq','engansiluo'],['chengganxiangqunjing','chenggan'],['chengganxiangshuangkuidicun','shuangkuidi'],
   ['weizhouzhen','weizhou'],['taopingqiangzhai','taoping'],['xuechengzhen','xuecheng'],['gbzz','ganbao'],
   ['zagunaozhen','lixian'],['yezhitusiyashu','yezhi'],['tonglelaozhai','tongle'],['tllz','tongle'],
@@ -115,7 +118,7 @@ const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entr
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
 const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(e=>'group:'+e.id)]);
 const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
-  '理小路':'lixiao-route','巴塘至芒康':'batang-mangkang','茨中至康普':'yezhi-road','汶川至理县':'zagunaoriver','泸沽湖环湖':'lugu-ring','丹巴至小金':'danba-road','松潘至若尔盖':'songzoige','香达至尕尔寺':'baizha','江达至德格':'gangtuo','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
+  '理小路':'lixiao-route','囊谦至昌都':'nangqen-qamdo','巴塘至芒康':'batang-mangkang','茨中至康普':'yezhi-road','汶川至理县':'zagunaoriver','泸沽湖环湖':'lugu-ring','丹巴至小金':'danba-road','松潘至若尔盖':'songzoige','香达至尕尔寺':'baizha','江达至德格':'gangtuo','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
 assert.equal(new Set(travelTrails.map(t=>t.key)).size,travelTrails.length,'Repeated trail key');
 assert.equal(new Set(travelTrails.map(t=>t.title)).size,travelTrails.length,'Repeated trail name');
@@ -128,7 +131,7 @@ for(const id of ['zhubalong-east','zhubalong-west']){
 assert.equal(findTrail(''),undefined,'Clearing a search must leave the route filter inactive');
 for(const [key,parts] of [
   ['川西',['large','small','lixiao-route','north','litang-west','litang-south','songzoige','danba-road','zagunaoriver']],
-  ['青藏高原东缘',['yushu','changdu','headwaters','palung','gangtuo','baizha','batang-mangkang']],['滇西北',['diqing','nujiang','shaxi','xizhou','heqing','dulong','lugu-ring','yezhi-road']]
+  ['青藏高原东缘',['yushu','changdu','headwaters','palung','gangtuo','baizha','batang-mangkang','nangqen-qamdo']],['滇西北',['diqing','nujiang','shaxi','xizhou','heqing','dulong','lugu-ring','yezhi-road']]
 ]){
   // The two ring-road audits group origins by evidence, not by stop order.
   const order=[...new Set(parts.flatMap(code=>['large','small'].includes(code)?
@@ -204,6 +207,8 @@ assert.deepEqual(results('巴塘至芒康 并排看江上两桥'),['zhubalong-br
 assert.deepEqual(results('巴塘至芒康 聚落'),['batang','zhubalong-east','zhubalong-west','jiasuding','mangkang']);
 assert.deepEqual(results('怒江峡谷 六库往北'),['liuku','group:chenggan','engansiluo','shuangkuidi','pihe']);
 assert.deepEqual(results('怒江峡谷 六库往北 聚落'),['liuku','engansiluo','shuangkuidi','pihe']);
+assert.deepEqual(results('囊谦至昌都 越过吉拉山'),['group:riwoche-town','riwoche','chajema']);
+assert.deepEqual(results('香达至昌都 经达日通到县城'),['group:sangduo-valley','daritong','sangduo','zhaxigong']);
 const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);
