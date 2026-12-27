@@ -1,0 +1,561 @@
+{
+  "reviewed": "2026-12-27",
+  "method": "从理小路、丹巴小金、大理河谷、帕隆藏布和藏东沿线等前次留缺开始，先查许可图，再核署名的原帖具体图号。地点、观察方向和专题分节各自认图。未见转载许可，只链原页。",
+  "items": [
+    {
+      "scope": "external/sinanda/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / site:flickr.com \"四川\" \"丹巴\" \"甲居一村\" OR \"理小路\" OR \"凉台沟\" OR \"庄房村\" OR \"四南达\" OR \"半扇门\" 2025 Creative Commons / \"四南达\" 理县 朴头 河边 毕棚沟 住宿 照片 沿路 农家酒店 开车 路上 site:2bulu.com OR site:gs.ctrip.com OR site:8264.com / \"四南大村\" OR \"四南达村\" 村庄 民宿 2025年 2026年 记者 朴头镇 摄 乡村 酒店 线路",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.3992096%7C103.0604528&gsradius=1900&gslimit=100",
+        "https://gs.ctrip.com/html5/you/travels/1445566/4098280.html",
+        "https://www.meipian.cn/5e8cw1xm"
+      ],
+      "selected": [],
+      "note": "Commons 邻域没有检到文件。携程樱桃采摘帖将朴头村和四南达村并列，照片是樱桃近照，无法认出村落或确定拍摄日。理小路游记从公路起点拍起，未见可定位的四南达村街景。"
+    },
+    {
+      "scope": "external/zhuangfang/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / site:flickr.com \"四川\" \"丹巴\" \"甲居一村\" OR \"理小路\" OR \"凉台沟\" OR \"庄房村\" OR \"四南达\" OR \"半扇门\" 2025 Creative Commons / \"庄房村\" \"毕棚沟\" 2024 OR 2025 OR 2026 住宿 附近 山沟 民宿 游记 一晚 住在 site:2bulu.com OR site:gs.ctrip.com OR site:8264.com OR site:you.ctrip.com / \"庄房村\" \"毕棚沟\" 藏寨 酒店 村落 夜景 记者 摄 拍摄于 民宿 朴头镇 2025年 2026年 / \"庄房\" \"朴头\" 理县 住宿 晚上 酒店 游记 毕棚沟 走进村庄 餐厅 景区外 2022 2023 2024 site:meipian.cn OR site:2bulu.com OR site:gs.ctrip.com OR site:club.autohome.com.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.414817%7C102.977854&gsradius=1900&gslimit=100",
+        "https://www.abadaily.com/abrbs/abrb/202512/24/c221640.html",
+        "https://gs.ctrip.com/html5/you/foods/fooddetail/143878/24382085.html",
+        "https://www.meipian.cn/5e8cw1xm"
+      ],
+      "selected": [],
+      "note": "Commons 邻域仅一张 Panoramio 毕棚沟售票处旧照。阿坝日报采访提到庄房村，携程餐馆介绍可查店名，均未核到署名、拍摄日和庄房村机位齐全的原照。"
+    },
+    {
+      "scope": "external/liangtaigou/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / site:flickr.com \"四川\" \"丹巴\" \"甲居一村\" OR \"理小路\" OR \"凉台沟\" OR \"庄房村\" OR \"四南达\" OR \"半扇门\" 2025 Creative Commons / \"理小路\" \"情人谷\" 2024 2025 2026 site:2bulu.com OR site:8264.com OR site:mafengwo.cn / \"理小路\" \"情人谷\" \"月\" 摄影 拍摄 2025 2026 自驾 游记 阳光情人谷 桥 进沟 / \"理小路\" \"阳光情人谷\" 2024 OR 2025 OR 2026 到达 拍摄 组图 照片 摄影 游记 站点 site:meipian.cn OR site:gs.ctrip.com OR site:mafengwo.cn OR site:you.ctrip.com / \"情人谷\" \"理小路\" 2024 OR 2025 OR 2026 \"摄\" 摄影 记者 拍摄 理县 官方 四川日报 公路 site:abazhou.gov.cn OR site:scphoto.com OR site:scdaily.cn OR site:scol.com.cn OR site:news.cn OR site:scjjrb.cn / \"云听风水\" \"川青甘自驾游\" \"出发\" 2025年 6月 第一站",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.3880081%7C102.8756933&gsradius=1900&gslimit=100",
+        "https://www.meipian.cn/5e8cw1xm",
+        "https://www.8264.com/youji/5738567.html",
+        "https://cbgc.scol.com.cn/news/7767749",
+        "https://www.8264.com/youji/5738257.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未检到文件。美篇自驾帖的小桥和咖啡摊未核到拍摄日及沟口弯道。8264 秋色行记的合照、林间和水边照片无法定位到公路转向南的石滩，另一篇红石照在上游。川观新闻管制通报可核地名，没核到可用地面实图。"
+    },
+    {
+      "scope": "external/lixiao-west/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / \"理小路\" \"隧道\" 大二普 site:2bulu.com OR site:8264.com 骑行 2025 2026 / \"理小隧道\" \"出口\" 2025 2026 小金段 结斯沟 理小路 隧道口 拍摄 从小金县出发 / \"理小路\" \"隧道\" \"大二普\" 理小隧道口 2025 2026 一路风歌 上 反穿 site:club.autohome.com.cn OR site:meipian.cn OR site:2bulu.com / \"理小路\" \"隧道口\" \"小金\" 2024 2025 2026 骑行 路书 小金端 海拔 自驾 穿出隧道 site:8264.com OR site:2bulu.com OR site:mafengwo.cn OR site:gs.ctrip.com / \"理小路\" \"通车\" 全线 2024 试通车 隧道 交通管制 首次 6月 2023 2024 官方 site:abazhou.gov.cn OR site:scol.com.cn OR site:sichuan.gov.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.3214268%7C102.7106016&gsradius=1900&gslimit=100",
+        "https://www.8264.com/youji/5738257.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=76086880",
+        "https://www.8264.com/youji/5735517.html",
+        "https://news.ifeng.com/c/8xNCYDVOERn",
+        "https://club.autohome.com.cn/bbs/threadowner/8064cda38cb67509/116310286-1.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未检到文件。8264《一路阳光一路雨川西理小路》过隧道后拍的是大二普海子沟木门。另查尽头峰行记和广告牌报道，所见为山路、理县方向或引自网络的图片。汽车之家顺时针路线帖未核到可实看的小金端洞门。"
+    },
+    {
+      "scope": "external/xianghua/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / \"向花村\" OR \"别斯满\" 理小路 结斯沟 2024 OR 2025 OR 2026 site:2bulu.com OR site:8264.com OR site:gs.ctrip.com OR site:mafengwo.cn / \"小金县\" \"向花村\" 村民 记者 摄 乡村振兴 2024年 2025年 2026年 别斯满 藏寨 舞蹈 / \"小金\" \"向花村\" \"泽郎旺敦\" 6月 日 记者 采访 摄 中国网 文化走廊 藏式民宿 2024 图文",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.1965985%7C102.5681902&gsradius=1900&gslimit=100",
+        "https://sj.scpo.cn/detail/11094",
+        "https://sc.cri.cn/2024-06-12/5d2a768a-49d9-b972-ffb5-d33ff64388d9.html",
+        "https://xiaojin.gov.cn/xjxrmzf/c100133/202406/472a2bdfe1a440c7ae1fb54a9458fd61.shtml",
+        "https://cbgc.scol.com.cn/news/5574473"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未检到文件。轩视界 11094 和国际在线组图可辨向花村，第 2 图可见「幸福向花」，但未查到该图的拍摄日。两张样本均未读到 EXIF 拍摄日期。川观新闻 10 月 24 日的行文无法为其他报道的配图定年。"
+    },
+    {
+      "scope": "external/daba/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Lixiao\" Xiaojin Wenchuan Bipenggou tunnel 庄房村 理小路 结斯沟 别斯满 凉台沟 / \"结斯乡\" \"大坝村\" 小金 2024年 OR 2025年 OR 2026年 农田 村里 记者摄 理小路 照片 现场",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.0869154%7C102.5400298&gsradius=1900&gslimit=100",
+        "https://www.rmzxw.com.cn/c/2026-09-11/3973574.shtml",
+        "https://www.abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml",
+        "https://www.8264.com/youji/5738257.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未检到文件。人民政协网和阿坝州文旅报道写到结斯乡，未核到乡驻地下游大坝村屋群和坡地的署名原照。行记中的大二普草地位于上游。"
+    },
+    {
+      "scope": "external/danba-mouth/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Danba\" \"Dadu\" confluence village Jiaju Suopo Danba tower 2024 2025 2026 莫洛村 半扇门 / \"小金川\" \"大金川\" \"汇\" 丹巴 交汇处 桥上 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn OR site:you.ctrip.com / \"大金川\" \"小金川\" \"交汇\" 丹巴 2024 2025 丹巴大桥 汇流 交汇点 摄于 彩虹桥 画面 交汇处 / \"Danba\" \"confluence\" \"Dajin\" \"Xiaojin\" river photo town 2024 OR 2025 OR 2026 Sichuan Ganzi River bridge river meeting photograph blog street",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.8775585%7C101.904077&gsradius=1900&gslimit=100",
+        "https://www.8264.com/youji/5767603.html",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "selected": [],
+      "note": "Commons 邻域两张均为 Panoramio 旧图。8264 环线骑行帖丹巴桥上两幅只见县城、一段河道或旅店。美篇自驾帖亦未辨出两股水合流处。"
+    },
+    {
+      "scope": "external/jiaju-one/place",
+      "query": "Commons 图钉邻域 1850 米 / site:commons.wikimedia.org \"Danba\" \"Dadu\" confluence village Jiaju Suopo Danba tower 2024 2025 2026 莫洛村 半扇门 / site:flickr.com \"四川\" \"丹巴\" \"甲居一村\" OR \"理小路\" OR \"凉台沟\" OR \"庄房村\" OR \"四南达\" OR \"半扇门\" 2025 Creative Commons / \"甲居一村\" 丹巴 一村 住宿 2022 OR 2023 OR 2024 OR 2025 OR 2026 site:2bulu.com OR site:gs.ctrip.com OR site:8264.com OR site:you.ctrip.com / \"甲居一村\" 丹巴县 拍摄 田野 胜利 民宿 乡村 \"摄\" 2025年 2026年 春耕 住进 村民",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.9220244%7C101.8666398&gsradius=1850&gslimit=100",
+        "https://gs.ctrip.com/html5/you/travels/704/4074609.html",
+        "https://you.ctrip.com/travels/744/4074609.html",
+        "https://gs.ctrip.com/html5/you/travels/104/4119947.html"
+      ],
+      "selected": [
+        "https://gs.ctrip.com/html5/you/travels/704/4074609.html"
+      ],
+      "note": "Commons 邻域 22 张均为 Panoramio 旧图。am0722 携程第四节从沿途照片起数第 13 图，挂红旗的楼下有「甲居一村村委会」图注。无登录实看两版，照片未检到 EXIF 拍摄日期，按行程当天登记。只标村景，未把山坡拍摄处认作某一号观景台。",
+      "takenOn": "2022-08-04"
+    },
+    {
+      "scope": "external/moluo/place",
+      "query": "Commons 图钉邻域 1900 米 / site:commons.wikimedia.org \"Danba\" \"Dadu\" confluence village Jiaju Suopo Danba tower 2024 2025 2026 莫洛村 半扇门 / \"莫洛\" \"梭坡\" 丹巴 碉楼 2023 OR 2024 OR 2025 OR 2026 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn OR site:you.ctrip.com / \"梭坡\" \"莫洛村\" 2024年 OR 2025年 OR 2026年 进村 旅游 碉楼 村民 记者 摄 房子 碉楼 / \"Moluo\" \"Suopo\" towers Danba Tibet \"village\" Sichuan 2025 OR 2024 OR 2023 December hike blog photos / \"莫洛村\" OR \"莫洛寨\" \"梭坡\" 碉楼 丹巴 走进 岷山 过桥 高碉 坡下 旅行 site:sohu.com OR site:meipian.cn OR site:trip.com OR site:weibo.com OR site:sina.cn / \"Río Wang\" site:riowang.com \"Creative Commons\" photographer \"copyright\" Studiolum license photos images / \"riowang\" \"Creative Commons\" Studiolum photographs copyright weblog Hungary Tamás Wang",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.8487193%7C101.9333947&gsradius=1900&gslimit=100",
+        "https://www.riowang.com/2024/09/the-towers-of-the-himalayas-danba-suopo-traveling-in-kham.html",
+        "https://riowang.blogspot.com/2024/09/the-towers-of-the-himalayas-danba-suopo-traveling-in-kham.html",
+        "https://menghangwu.wordpress.com/2025/09/01/field-notes-from-suopo-moluo-the-jiarong-tibetans-peacock-guozhuang-gorshey-in-ganzi-prefecture/",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "selected": [
+        "https://www.riowang.com/2024/09/the-towers-of-the-himalayas-danba-suopo-traveling-in-kham.html"
+      ],
+      "note": "Commons 邻域 9 张均为 Panoramio 旧图。Studiolum 新旧博客均无登录实看，写到 Moluo 后第一张照片可见村道、房屋和两座石碉。两处同图 EXIF 拍摄日一致，2024 年 9 月为编辑和刊登时间。仅作村内地面实拍，另岸的梭坡古碉群观景台不共用。",
+      "takenOn": "2023-08-22"
+    },
+    {
+      "scope": "external/banshanmen/place",
+      "query": "Commons 图钉邻域 1800 米 / site:commons.wikimedia.org \"Danba\" \"Dadu\" confluence village Jiaju Suopo Danba tower 2024 2025 2026 莫洛村 半扇门 / site:flickr.com \"四川\" \"丹巴\" \"甲居一村\" OR \"理小路\" OR \"凉台沟\" OR \"庄房村\" OR \"四南达\" OR \"半扇门\" 2025 Creative Commons / \"半扇门\" 丹巴 骑行 车上 住宿 饭店 半扇门乡 site:2bulu.com OR site:gs.ctrip.com OR site:you.ctrip.com OR site:club.autohome.com.cn / \"半扇门镇\" 丹巴 赶集 街上 场镇 广场 宣传 活动 2026 OR 2025 OR 2024 公安 丹巴 / \"半扇门镇\" \"场镇\" 丹巴 街道 镇政府 \"摄\" 丹巴村 小金川 news 甘孜 甘孜日报 2025年2026年",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=30.997001%7C102.052277&gsradius=1800&gslimit=100",
+        "https://www.danba.gov.cn/xzdt/article/571669",
+        "https://www.ganzitv.com/cms/a/140609141/content",
+        "https://www.8264.com/youji/5767603.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域接口多次返回搜索繁忙，站内关键词未找到可用图。县政府民俗报道在大邑村，甘孜报道为阿娘沟一村。骑行帖过镇后才拍到的山坡屋群，无法确认是镇驻地。"
+    },
+    {
+      "scope": "external/menggu-mouth/place",
+      "query": "Commons 图钉邻域 1850 米 / site:commons.wikimedia.org \"Huangshengguan\" OR \"Mengu\" Songpan Xiaojin 黄胜关 猛固桥 / \"沃日河\" \"抚边河\" 汇合 猛固 交汇 过桥 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn OR site:you.ctrip.com / \"猛固\" \"两河口\" 桥 \"小金县\" 汇合 2025年 OR 2026年 OR 2024年 马鞍桥 红军 风景 三岔河 摄影 / \"Xiaojin\" Sichuan \"Menggu Bridge\" confluence river Wori Fubian photograph 2023 2024 2025",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=31.0180643%7C102.4057044&gsradius=1850&gslimit=100",
+        "https://www.8264.com/youji/5767603.html",
+        "https://www.scpo.cn/StoryManage/Detail/bad54d53-8242-449a-8cd8-1b2ad03af711",
+        "https://www.meipian.cn/5px4tyhf"
+      ],
+      "selected": [],
+      "note": "Commons 邻域 4 张均为 Panoramio 旧图。骑行帖沿路拍到铁桥、纪念碑和路口，四川图片库介绍猛固桥，美篇行记也有沿途纪念设施。均未辨出抚边河和沃日河的汇口全貌。"
+    },
+    {
+      "scope": "external/huangshengguan/place",
+      "query": "Commons 图钉邻域 1850 米 / site:commons.wikimedia.org \"Huangshengguan\" OR \"Mengu\" Songpan Xiaojin 黄胜关 猛固桥 / \"黄胜关村\" 松潘 川主寺 路边 骑行 黄胜关村口 住宿 2025 2024 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn OR site:you.ctrip.com / \"黄胜关村\" 川主寺镇 乡村振兴 2025 OR 2026 OR 2024 记者 摄 通讯员 老人 村口 游客 民宿 影像 -车站 / \"黄胜关村\" \"松潘县\" -铁路 -车站 村口 小学 走访 记者 通讯员 图文 驿站 2025 OR 2024 OR 2026 站点 甘松",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=32.857638%7C103.5583931&gsradius=1850&gslimit=100",
+        "https://abazhou.gov.cn/abazhou/c101955/202606/85c6118cf7374d0ea28f357b00480e2b.shtml",
+        "https://sc.people.com.cn/n2/2024/0906/c345458-40968029.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未检到文件。阿坝州高速征地报道未核到村口署名图。人民网链接在无登录浏览器有证书错误。同名车站在两河口村，站房照不取。"
+    },
+    {
+      "scope": "external/zhoucheng/place",
+      "query": "Commons 图钉邻域 1600 米 / site:commons.wikimedia.org \"周城\" \"大理\" 古戏台 灵泉寺 周城村 周城白族 / 周城村 大理 走街串巷 摄于 街巷 2024年 2025年 2026年 site:meipian.cn / 周城古村 周城村 大理 村口 拍摄于 扎染 大青树 拍摄时间 2024 2025 大理游记 / site:meipian.cn \"周城村\" \"2025年\" 大理 扎染 / \"周城村\" \"大理\" site:gs.ctrip.com/html5/you/travels/ 2024 OR 2025 OR 2026 / \"周城村\" 大理 \"古戏台\" 2023 OR 2024 OR 2025 游记 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn / site:2bulu.com \"周城\" 大理 喜洲 扎染 古镇 苍山",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=25.8988198%7C100.1047611&gsradius=1600&gslimit=100",
+        "https://k.sina.cn/article_3307478560_c5241e200010109b1.html",
+        "https://gs.ctrip.com/html5/you/travels/1445616/4156295.html",
+        "https://gs.ctrip.com/html5/you/travels/31/4157995.html",
+        "https://www.8264.com/youji/5717454.html",
+        "https://commons.wikimedia.org/wiki/File%3ASHIBORI_%E9%9B%B2%E5%8D%97%E7%9C%81%E3%83%9A%E3%83%BC%E6%97%8F%E7%B5%9E%E3%82%8A%E6%9F%93%E3%82%81%E5%B7%A5%E5%A0%B4.jpg",
+        "https://commons.wikimedia.org/wiki/File%3ADali_2007_183.jpg"
+      ],
+      "selected": [
+        "https://k.sina.cn/article_3307478560_c5241e200010109b1.html"
+      ],
+      "note": "Commons 周城染坊片为 1998 年，邻域八项含蝴蝶泉、崇圣寺、洱海和太空影像。Jeffrey 2025 年春节行程有日期，周城段未显示可辨村貌的实图。天蓝年代只标出发月份。唐清元走访原帖正文第 1 图可读周城村名，实见门楼及摊位。按署名走访当日登记，图片本身没有 EXIF 日期。 再次匿名实开原文，关闭推荐弹层后实见石碑、门楼及摊位。",
+      "takenOn": "2022-10-11"
+    },
+    {
+      "scope": "external/heqing-xinhua/place",
+      "query": "Commons 图钉邻域 1700 米 / 鹤庆 新华村 银都水乡 拍摄于 2025年 2024年 村子 游记 旅游 site:meipian.cn / 鹤庆 新华村 银器小镇 摄于 2024年 2025年 银都水乡 村巷 旅游 日记 / site:meipian.cn \"鹤庆\" \"新华村\" 银都 2024年 OR 2025年 / \"新华村\" \"鹤庆\" site:gs.ctrip.com/html5/you/travels/ 2024 OR 2025 OR 2026 / \"鹤庆\" \"新华村\" 银器 乡村 游记 日期 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn / \"新华村\" 鹤庆 \"2024年\" 摄于 摄影 \"云南\" 村寨 site:you.ctrip.com OR site:gs.ctrip.com / site:2bulu.com \"银都水乡\" OR \"新华村\" 鹤庆 云南 大理",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.618961%7C100.1777676&gsradius=1700&gslimit=100",
+        "https://club.autohome.com.cn/bbs/threadowner/772c3b05d5306ffa/109523087-1.html",
+        "https://www.8264.com/youji/5732531.html",
+        "https://gs.ctrip.com/html5/you/travels/2180/4092060.html",
+        "https://gs.ctrip.com/html5/you/travels/105/4132766.html",
+        "https://www.dalidaily.com/xs/hqx/2025/1225/63452.html"
+      ],
+      "selected": [],
+      "note": "Commons 定位图只有旧 Panoramio。wxfocus 2024 年 6 月 28 日到银都水乡，13:30 一段三张图都显示加载失败，移动页要求验证。云南骑乐无穷发帖虽在 2024 年，行程实为 2010 年。携程《你不知道的大理》可见银器小镇夜景，原帖只写 3 月，图像未留拍摄时间。田麦中线路第 4 天未给年份。今日大理村中街巷报道未核实拍摄日期。"
+    },
+    {
+      "scope": "external/heqing-dongcaohai/place",
+      "query": "Commons 图钉邻域 1700 米 / \"东草海\" \"鹤庆\" \"2025年\" 或 2024年 2026年 拍摄 游记 site:meipian.cn / \"东草海\" 鹤庆 鸟类 2025年 2024年 拍摄于 摄于 组图 湿地 栈道 旅游 / site:meipian.cn \"东草海\" 鹤庆 / \"东草海\" \"鹤庆\" 游记 摄影 2026 site:gs.ctrip.com OR site:8264.com OR site:club.autohome.com.cn OR site:mafengwo.cn / \"东草海\" 鹤庆 拍摄 \"日，\" 记者 摄 site:news.cn OR site:xinhuanet.com OR site:people.com.cn OR site:chinanews.com.cn OR site:cicphoto.com / \"东草海\" 摄影 鹤庆 \"2024年\" OR \"2025年\" OR \"2026年\" 公园 图片 旅行 湿地 site:weibo.com OR site:500px.com.cn OR site:sohu.com OR site:lofter.com OR site:photofans.cn OR site:zol.com.cn / site:2bulu.com \"东草海\" 云南 鹤庆 湿地",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.60578098%7C100.20476247&gsradius=1700&gslimit=100",
+        "https://gs.ctrip.com/html5/you/travels/2180/4092060.html",
+        "https://lcj.yn.gov.cn/special/2025/0819/6985.html",
+        "https://yn.people.com.cn/n2/2024/0514/c372456-40843518.html",
+        "https://yn.people.com.cn/n2/2026/1125/c372456-41760593.html"
+      ],
+      "selected": [],
+      "note": "此点为湖泊。Commons 邻域未返回照片。携程《你不知道的大理》正文第 5 图明标鹤庆东草海湿地，能看见船、芦苇和岸边树木。仅有 3 月出行和 2023 年发帖日，未见 EXIF 日期。省林草局检索摘要兼及东西草海，实开返回 405。人民网两页均有 HTTPS 证书错误。"
+    },
+    {
+      "scope": "external/beilong/place",
+      "query": "Commons 图钉邻域 1700 米 / 沙溪 北龙村 先锋书局 村巷 游记 摄于 2025 年 2024 年 2026 site:meipian.cn / 沙溪 北龙村 拍摄于 北龙村 村口 先锋书局 田野 2025年 游记 2024 / site:meipian.cn \"北龙村\" \"沙溪\" 先锋 2024年 OR 2025年 / \"北龙村\" 沙溪 site:gs.ctrip.com/html5/you/travels/ 2024 OR 2025 OR 2026 / \"沙溪\" \"北龙村\" \"书局\" 游记 2025 2024 村子 田野 site:you.ctrip.com OR site:gs.ctrip.com / \"北龙村\" 剑川 大理 沙溪 先锋书局 村 田野 \"年\" site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn / \"沙溪\" \"先锋书局\" 村子 拍摄日 2025 2024 site:you.ctrip.com/travels/ OR site:gs.ctrip.com/html5/you/travels/ \"月\" after:2024-01-01 / site:2bulu.com \"沙溪\" \"书局\" 沙溪 先锋 书店 村子 古镇",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.3261873%7C99.8623016&gsradius=1700&gslimit=100",
+        "https://m.yunnan.cn/system/2023/08/13/032712019.shtml",
+        "https://you.ctrip.com/travels/DaliPrefecture31/4080844.html",
+        "https://gs.ctrip.com/html5/you/travels/31/4080770.html",
+        "https://you.ctrip.com/travels/31/4081096.html",
+        "https://club.autohome.com.cn/bbs/threadowner/14ea87ef5ebeddcb/115535926-1.html",
+        "https://paper.people.com.cn/rmrb/pad/content/202608/19/content_30175806.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未见照片。2023 年书局周年活动有时间，未核到署名村巷实拍。三篇携程游记只标月份，书局段有室内书架、木梁图，未核到有日期的村内街景。汽车之家攻略只给了发帖时间。《古镇飘书香》仅写暑期，画面为书局内。"
+    },
+    {
+      "scope": "external/mingyong-village/place",
+      "query": "Commons 图钉邻域 1700 米 / site:meipian.cn \"明永村\" 德钦 村子 2023年 OR 2024年 OR 2025年 / \"Mingyong village\" Yunnan tibet villages \"2025\" \"2024\" hiking sleeping 澜沧江 梅里徒步 2026 hotel blog / \"明永村\" \"澜沧江\" \"房屋\" 梅里雪山 德钦 2024 2025 \"冰川\" site:you.ctrip.com OR site:gs.ctrip.com OR site:2bulu.com OR site:8264.com / \"明永村\" \"下来\" \"村里\" \"冰川\" 2026 OR 2025 徒步 村落 村民 住宿 海拔 进村 拍照 site:8264.com OR site:2bulu.com / \"雾浓顶\" \"村里\" 徒步 房子 散步 2024 2025 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=28.47163%7C98.788&gsradius=1700&gslimit=100",
+        "https://2bulu.com/community/gotohuatinfo.htm?id=75926228&type=2",
+        "https://www.8264.com/youji/5765006.html",
+        "https://www.8264.com/youji/5696090.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=Pqh8iEIl85IQJWYiZf5%2Fgw%3D%3D",
+        "https://www.8264.com/youji/5774122.html",
+        "https://www.sweettraveltales.com/post/explore-meili-snow-mountains-and-the-3-parallel-rivers-gorge"
+      ],
+      "selected": [
+        "https://2bulu.com/community/gotohuatinfo.htm?id=75926228&type=2"
+      ],
+      "note": "Commons 邻域未见照片。白苹香《2024梅里东坡》10 月 29 日第 1 图，图前明示早晨七点的明永村。街旁屋舍、路灯可辨，EXIF DateTimeOriginal 2024-10-29 06:54:38。第 2 图为雪山，未用。昨夜有东风 2026 年第 5 节可见一处院门，未同样清楚交代街道及原片时刻。此处补村内街景，旧用途从对岸俯看深沟、田地与村舍仍缺。",
+      "takenOn": "2024-10-29"
+    },
+    {
+      "scope": "external/lashizhen/place",
+      "query": "Commons 图钉邻域 1700 米 / \"拉市镇\" \"赶集\" 赶街 丽江 拉市集市 2026 2025 2024 玉龙县 拍摄 记者 / 玉龙县 拉市镇 镇政府 驻地 村 南尧 海东 村委会 街 集镇 政府地址 / \"海东村\" \"拉市镇\" \"安下\" 记者 摄 政府 海东街 丽江 集镇 site:lijiang.cn OR site:yulong.gov.cn 2025 2026 / site:2bulu.com \"拉市镇\" 丽江 海东村 集镇 乡政府 徒步 路口",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.8517809%7C100.1468733&gsradius=1700&gslimit=100",
+        "https://www.lijiang.cn/article/176368.html",
+        "https://www.lijiang.cn/article/171764.html"
+      ],
+      "selected": [],
+      "note": "Commons 三项均为树鼩。丽江网 2026 年 7 月 8 日南尧集市与地图上镇驻地无法确认为同一处，现场图也未正常显示。拉市党群服务中心报道可见室内办事窗口，不能指认镇街。"
+    },
+    {
+      "scope": "external/hetaoyuan/place",
+      "query": "Commons 图钉邻域 1700 米 / site:meipian.cn \"核桃园村\" 虎跳峡 2023年 OR 2024年 OR 2025年 / \"Walnut Garden\" \"village\" \"2025\" hiking blog Walnut Grove Guesthouse photos China Yunnan Tiger Leaping Gorge 2024 / \"核桃园\" \"山白脸\" OR \"山泉\" OR \"山白臉\" 虎跳峡 徒步 2024年 OR 2025年 OR 2026年 核桃园村 茶马 核桃园客栈 游记 / \"山白脸\" \"核桃园\" 客栈 中虎跳 迪庆 香格里拉 永胜村 核桃园 地址 虎跳峡 / site:2bulu.com \"核桃园\" 虎跳峡 客栈 村内 虎跳峡 住宿 照片",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.2695992%7C100.1668987&gsradius=1700&gslimit=100",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75595763",
+        "https://gs.ctrip.com/html5/you/travels/100007/4159703.html",
+        "https://you.ctrip.com/travels/yunnan100007/4159703.html",
+        "https://gs.ctrip.com/html5/you/travels/106/4074135.html",
+        "https://www.gokunming.com/cn/listings/item/34123/chateau-de-woody-guesthouse"
+      ],
+      "selected": [
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75595763"
+      ],
+      "note": "Commons 邻域 44 项中 39 项为 Panoramio，余为哈巴、蝴蝶和桥梁。尘粒Player 在「核桃园」山白脸旅馆段第 1 图从公路拍到木楼、屋檐与背后山壁，EXIF DateTimeOriginal 2023-01-16 13:42:07。携程不易乐乎100 第八天第 2 图从侧面拍到同一楼及店名，明确公路边和进村方向。该行程年份须由星期与道路改造时间反推，取原片有日期且正面更完整者。只标村中一座旅馆。",
+      "takenOn": "2023-01-16"
+    },
+    {
+      "scope": "external/baidi/place",
+      "query": "Commons 图钉邻域 1700 米 / site:meipian.cn \"白地村\" 白水台 村子 2023年 OR 2024年 OR 2025年 / \"白地村\" \"白水台\" 巴哈乡 集市 村子 2025年 摄影 2024 2026 游记 村貌 村庄 三坝 赶街 / \"白地村\" \"俯瞰\" \"白水台\" 山脚下 房子 村寨 2025 2024 游记 site:gs.ctrip.com OR site:you.ctrip.com OR site:mafengwo.cn OR site:meipian.cn / \"白地村\" \"三坝\" \"白水台\" \"俯瞰\" 近处 山脚下 村庄 自然村 恩水湾 恩土湾 景区 村委会 / site:2bulu.com 白水台 \"白地\" 住宿 \"村\" 云南 迪庆 徒步 香格里拉",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.4936744%7C100.0569301&gsradius=1700&gslimit=100",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=76060669",
+        "https://you.ctrip.com/travels/yunnan100007/4114709.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未见照片。两步路 2026 年 7 月 28 日白水台组图主要是游客中心、停车场及钙华池。重查冯赣勇 2023 年 9 月 25 日白水台段第 6 图，池后可见谷中屋群，作者只标白水台山景，不能区分景区附近建筑和地图上靠东的白地村聚落。"
+    },
+    {
+      "scope": "external/longpan/place",
+      "query": "Commons 图钉邻域 1700 米 / \"龙蟠乡\" \"集镇\" 赶集 龙蟠村 2026年 2025年 路口 摄影 丽江 龙蟠市场 乡政府 / 云南 玉龙县 龙蟠乡 乡政府 地址 驻地 街道 集镇 丽江网 政府 驻地 龙蟠村 / \"龙蟠村\" \"龙华\" 龙蟠乡 玉龙 记者 摄 2025 2026 乡街 乡政府 丽江 / site:2bulu.com \"龙蟠乡\" 丽江 龙蟠村 街道 骑行 乡政府",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.0956418%7C100.0698291&gsradius=1700&gslimit=100",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+        "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202501/t20250122_24104760.htm",
+        "https://yn.bidcenter.com.cn/diqucontent-438024837-1.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域未见照片。两步路行记只提到龙蟠车站拼车，后续图在丽江和金沙江过桥路段。乡址规划与龙华村烟站出租仅得文字检索摘要，实开分别返回 403 和人机验证，未证实有日期和拍摄位置的乡驻地街景。"
+    },
+    {
+      "scope": "external/nixi/place",
+      "query": "Commons 图钉邻域 1600 米 / \"尼西乡\" \"集镇\" 2026年 香格里拉 乡集镇 赶集 街道 乡政府 集市 尼西完小 市场 尼西乡政府 / \"崩书塘\" \"尼西乡\" 香格里拉村庄 现场 2025 OR 2026 OR 2024 尼西 集镇 周边 / \"尼西乡\" \"新阳村\" \"崩书塘\" 记者 摄 乡政府 街道 香格里拉 尼西乡完小 图片 新闻 2024 OR 2025 OR 2026 / site:2bulu.com \"尼西乡\" 骑行 214 集镇 政府 香格里拉",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=28.0495526%7C99.5056912&gsradius=1600&gslimit=100",
+        "https://www.xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/xzzfxxgk/zfztxx/202507/20250715_230192.html",
+        "https://xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/xzzfxxgk/zfztxx/202507/20250701_229256.html"
+      ],
+      "selected": [],
+      "note": "Commons 重试后无邻域照片。执法主体信息检索摘要有新阳村崩书塘，按地名交叉查到采购资料。两处政府原文实开均返回 404，未核到署名且注明拍摄时间的乡驻地照片。汤堆的黑陶和沿线服务区不取。"
+    },
+    {
+      "scope": "external/wunongding-village/place",
+      "query": "Commons 图钉邻域 1600 米 / site:meipian.cn \"雾浓顶村\" 德钦 2023年 OR 2024年 OR 2025年 / \"雾浓顶村\" \"村子\" 2025年 2026 德钦 民宿 村庄 入住 site:gs.ctrip.com/html5/you/travels/ OR site:8264.com OR site:mafengwo.cn / \"雾浓顶村\" 2025年 OR 2026年 村里 徒步 \"既下山\" 游记 走进 村子 第一天 自驾 / \"雾浓顶\" \"村里\" 徒步 房子 散步 2024 2025 site:2bulu.com OR site:8264.com OR site:club.autohome.com.cn / \"雾浓顶村\" 雪山 村里 散步 旅行 村落 游记 德钦 房子 \"月\" site:you.ctrip.com OR site:gs.ctrip.com after:2023-01-01 / site:2bulu.com 雾浓顶 \"村里\" 住宿 既下山 民宿 梅里",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=28.4457511%7C98.916976&gsradius=1600&gslimit=100",
+        "https://gs.ctrip.com/html5/you/travels/1143/4046986.html",
+        "https://gs.ctrip.com/html5/you/travels/106/4118375.html",
+        "https://travel.ifeng.com/c/8fb0ER4UyC5",
+        "https://www.8264.com/youji/5765006.html",
+        "https://www.8264.com/youji/5696090.html"
+      ],
+      "selected": [],
+      "note": "Commons 仅卡瓦格博峰。麦田笔记麦麦有村中徒步一段，但 2022 年 1 月 5 日发帖不能证明照片在 2021 年 12 月 27 日以后拍摄。其余酒店介绍、白塔、日照金山的机位未能同时确定村内房屋及拍摄日。"
+    },
+    {
+      "scope": "external/ranwu/place",
+      "query": "site:commons.wikimedia.org Tibet Ranwu town Rawu outlet Laigu Village Tibet 2024 2025 然乌镇 来古村 / site:meipian.cn 2025 \"然乌镇\" 街道 到达 小镇 骑行 / \"然乌镇\" 小镇 镇区 2024年 摄 然乌镇 街景 拍摄 / site:news.cn \"然乌镇\" 旅游小镇 环境整治 实效 拍摄 12月6日 / site:8264.com \"然乌镇\" 街道 商店 2025 2024年 318 骑行 然乌 波密 住宿 日记",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.5055749%7C96.7509168&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3ARawu",
+        "https://www.meipian.cn/4c24rspj",
+        "https://www.meipian.cn/5272mgqm",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202401/t20240105_396786.html",
+        "https://www.8264.com/youji/5739360.html",
+        "https://www.8264.com/youji/5739736.html",
+        "https://bbs.8264.com/errortips.htm?returnurl=%2Fthread-5719970-1-1.html"
+      ],
+      "selected": [
+        "https://www.meipian.cn/4c24rspj"
+      ],
+      "note": "Commons 周边 11 张均早于时限。2024 年游记《走马观花闯西藏》写吃过早饭到房车营地。2023 年《左贡～然乌湖》写入住蓝湖禅意酒店，地点线索未强过署名街景。取云游记 2022 年 7 月正文第 22 图，图中餐馆招牌沿街相连，图下作者注明在然乌镇国道旁吃饭。仅限镇街实景，不定位门牌，也不充作然乌湖景。2025 年 7 月是帖文更新。"
+    },
+    {
+      "scope": "external/rawok-outlet/place",
+      "query": "site:commons.wikimedia.org Tibet Ranwu town Rawu outlet Laigu Village Tibet 2024 2025 然乌镇 来古村 / site:meipian.cn \"然乌湖的出水口\" 然乌湖 \"2025\" 大桥 / \"然乌湖出水口\" 然乌镇 波密 \"骑行\" 然乌湖尾 2024 2025 / \"然乌湖\" \"出水口\" 2025年 2024年 \"帕隆藏布\" 下湖 骑行 湖尾 然乌湖 尽头 西端 照片 318 / \"然乌湖尽头\" 骑行 2023年 2024年 2025年 然乌湖尾 帕隆藏布 然乌湖尽头 摄影 / \"在然乌\" \"出水口\" \"蓝的湖水\"  \"银河\" 隐匿于西藏江南秘境的林芝桃源 2019 / \"川滇臧行\" \"桃花\"  2023年 出发 \"左贡县\" 13816970118 天数 林芝 / \"川滇臧行\" \"2023\" 13816970118 \"3月\" 桃花 出发 西藏 318",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.48145752%7C96.64563594&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3ARawu",
+        "https://you.ctrip.com/travels/changdu559/4062528.html",
+        "https://www.8264.com/youji/5713393.html",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101234/202203/1ad709201ada440e8737056c737aa833.shtml"
+      ],
+      "selected": [],
+      "note": "下湖西端狭口。昌都旅发局明确拍摄位置，只有发稿日。携程作者写 2021 年 12 月底，不能排除 12 月 27 日以前。8264《川滇臧行之藏东》D13 段第 1 至 3 图即正文静图 43 至 45，作者写明机位在出水口，见雪山倒影与乱石急流。D12 只说 3 月底，未交代年份。浏览器渲染的 3 张图均无原片 EXIF，不能拿 2023 年发帖日定年。"
+    },
+    {
+      "scope": "external/laigu/place",
+      "query": "site:commons.wikimedia.org Tibet Ranwu town Rawu outlet Laigu Village Tibet 2024 2025 然乌镇 来古村 / site:meipian.cn 2025 \"来古村\" 村子 住在 来古村 走进 / \"来古村\" \"拍摄\" 村庄 2025 2024 摄 来古村 新华社 藏民 村落 房屋 / \"来古村\" \"摄于\" 西藏 2024年 2025年 2026年 民居 来古村村民 八宿 / \"来古村\" \"村子\" 照片 2025年 然乌 进入 来古村 site:8264.com OR site:blog.sina.com.cn OR site:gs.ctrip.com OR site:you.ctrip.com / \"来古村\" 2024年 2025年 来古村 全景 屋顶 来古村民宿 拍摄 西藏 冰川村落 / \"Laigu village\" photos Tibet 2024 2025 photo photographed village Tibet site:english.news.cn OR site:flickr.com OR site:chinadaily.com.cn / \"来古村\" 摄影师 2025 八宿 6月 来古村 \"探访茶马古道\" 2025年 座落 传统村落 记者 摄 / \"图为来古村建筑\" site:tibet.cn 周晶 中国西藏网 科考 传统村落 2025年6月8日 / \"来古村\" 科考 八宿 古建筑 研学 2025年6月8日 \"中国民族建筑研究会\" 现场调研 图片",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.2865924%7C96.8511377&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3ARawu",
+        "https://www.meipian.cn/51rsw15j",
+        "https://you.ctrip.com/sight/basu120403/1837466.html",
+        "https://gs.ctrip.com/html5/you/travels/2093325/4062609.html",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202506/t20250612_483807.html",
+        "https://finance.sina.com.cn/jjxw/2025-07-15/doc-inffqazq2005946.shtml",
+        "https://www.xzxw.com/xw/xzyw/2025-12/02/content_6734668.html",
+        "https://www.xzdw.gov.cn/xwzx/qnyw/202411/t20241102_522474.html",
+        "https://www.tibet.cn/cn/news/yc/202506/t20250612_7808750.html",
+        "https://www.flickr.com/photos/jeffdai/24778020652/"
+      ],
+      "selected": [],
+      "note": "在来古村拍冰川未必拍到房屋。2025 年科考稿原站证书不匹配，未绕过。仅核自治区文旅厅转载，周晶为记者，图片由主办方提供。图 1 原始 EXIF 为 2025-06-06 15:03:14，机位在村点东南约 1.4 公里，图注明记航拍。图 2 为科考队合影。图 3 来古村建筑只有 PNG 修改时间，不能借同组航拍日期，且航拍早于文中 6 月 8 日活动。王淑的旅游民宿图未注拍摄日。"
+    },
+    {
+      "scope": "external/midui-gate/place",
+      "query": "site:commons.wikimedia.org 米堆冰川 光谢错 Midui Glacier village 2025 西藏 玉普 / site:meipian.cn \"米堆冰川\" 冰湖 2025年 \"米堆村\" 徒步 照片 / \"米堆冰川\" 318 国道 \"大门\" 游客中心  检票口 木牌坊 门口 游记 / site:meipian.cn \"米堆冰川\" 2024年 \"观光车\" 村庄 徒步 米堆冰川 / \"米堆冰川\" \"冰湖\" 2025 2026 摄 冰舌 游记 摄影 site:8264.com OR site:news.cn OR site:cicphoto.com / \"米堆冰川\" 游记 西藏 site:meipian.cn 2025年 4月 冰湖 到达 徒步 / \"然乌湖\" \"出水口\" 2025年 2024年 \"帕隆藏布\" 下湖 骑行 湖尾 然乌湖 尽头 西端 照片 318",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.5381724%7C96.5015155&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AMidui_Glacier",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.meipian.cn/5go2vv7g",
+        "https://www.8264.com/youji/5713393.html",
+        "https://www.8264.com/youji/5739360.html"
+      ],
+      "selected": [],
+      "note": "G318 与米堆河谷进沟路的岔口。小桥流水人家 2025-07-27 正文第 1 图为门楼与人像，没有国道分岔或汇口。小绵羊 2025 年 9 月第 153 图为冰川标牌，所处路段未标。8264 出水口之后写 318 旁的游客中心，未核到年份和岔路同框。"
+    },
+    {
+      "scope": "external/midui-houses/place",
+      "query": "site:commons.wikimedia.org 米堆冰川 光谢错 Midui Glacier village 2025 西藏 玉普 / site:meipian.cn \"米堆冰川\" 冰湖 2025年 \"米堆村\" 徒步 照片 / \"米堆冰川\" \"拍摄\" 2025 2024 2026 湖面 冰川湖 米堆村 新华社 / site:meipian.cn \"米堆冰川\" 2024年 \"观光车\" 村庄 徒步 米堆冰川 / \"米堆冰川\" \"冰湖\" 2025 2026 摄 冰舌 游记 摄影 site:8264.com OR site:news.cn OR site:cicphoto.com / \"米堆冰川\" 游记 西藏 site:meipian.cn 2025年 4月 冰湖 到达 徒步 / site:8264.com \"然乌镇\" 街道 商店 2025 2024年 318 骑行 然乌 波密 住宿 日记",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.4822705%7C96.4933017&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AMidui_Glacier",
+        "https://www.meipian.cn/5go2vv7g",
+        "https://www.meipian.cn/5e7rijqp",
+        "https://bomi.gov.cn/bmx/zjbm/202105/01f2f7e1f33d4c2496f17a158bce0be4.shtml",
+        "https://www.8264.com/youji/5739360.html"
+      ],
+      "selected": [],
+      "note": "只找贴近林缘的南点。小绵羊 2025 年 9 月第 155 至 159 图中，第 155 图有红屋顶，第 156 图见院里草垛与冰川，第 158 图见草地两侧民居。组图写米堆冰川，未指明房屋在游览车终点哪边，渲染资源无定位，不能排除北面约 1.8 公里另一片。此前 8264 标果拉村的路牌与停车场同样不能证明南点。"
+    },
+    {
+      "scope": "external/midui-lake/place",
+      "query": "site:commons.wikimedia.org 米堆冰川 光谢错 Midui Glacier village 2025 西藏 玉普 / site:meipian.cn \"米堆冰川\" 冰湖 2025年 \"米堆村\" 徒步 照片 / \"米堆冰川\" \"拍摄\" 2025 2024 2026 湖面 冰川湖 米堆村 新华社 / site:news.cn \"米堆冰川与冰湖\" 守住 冰川美 新华社 摄 2023 / site:meipian.cn \"米堆冰川\" 2024年 \"观光车\" 村庄 徒步 米堆冰川 / \"西藏波密：守住\" \"冰川美\" site:xinhuanet.com / \"初春三月的米堆冰川\" 西藏 波密 site:news.cn OR site:xinhuanet.com OR site:news.cn/xz / \"米堆冰川\" \"冰湖\" 2025 2026 摄 冰舌 游记 摄影 site:8264.com OR site:news.cn OR site:cicphoto.com / \"米堆冰川\" 游记 西藏 site:meipian.cn 2025年 4月 冰湖 到达 徒步 / \"光谢错\" 2025年 米堆冰川 摄 2024年 图 摄影",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.462%7C96.503&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AMidui_Glacier",
+        "https://www.meipian.cn/5go2vv7g",
+        "https://www.meipian.cn/5e7rijqp",
+        "https://toutiao.xzdw.gov.cn/ly/202303/t20230330_335251.html",
+        "https://itpcas.cas.cn/new_kxcb/new_kpwz/202012/t20201211_5814763.html",
+        "https://wlt.xizang.gov.cn/xccx/lytg/202407/t20240704_424314.html"
+      ],
+      "selected": [
+        "https://www.meipian.cn/5go2vv7g"
+      ],
+      "note": "取小绵羊正文 154，米堆冰川段标牌后第 1 幅横片，浅褐色宽阔湖面、冰舌和红褐色右岸同框，和光谢错的冰前湖位置相合。仅作地物照片，机位在湖畔视角，未定到具体平台。2025 年 5 月茉莉合影的林边小水面位置难核。2023 年达次图有冰湖，现核转载且只注 3 月 25 日。"
+    },
+    {
+      "scope": "external/yupu/place",
+      "query": "site:commons.wikimedia.org 米堆冰川 光谢错 Midui Glacier village 2025 西藏 玉普 / \"玉普乡\" 318 骑行 玉普乡政府 骑行 2024 2025 波密 到达 / site:meipian.cn \"玉普乡\" 然乌 骑行 波密 / 波密 \"玉普乡政府\" 驻地 村 \"318\" 玉普乡 村驻地 / \"阿西村\" \"玉普乡\" 波密 摄 2026 2025 \"图为\" 村庄 国道 318 / \"阿西村\" 林芝 波密 骑行 318 2024年 2025年 玉普乡 自驾 游记 打卡",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.6335255%7C96.2478476&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AMidui_Glacier",
+        "https://wlt.xizang.gov.cn/xwzx_69/xydt/202510/t20251021_505144.html",
+        "https://bomi.gov.cn/bmx/zjbm/202105/01f2f7e1f33d4c2496f17a158bce0be4.shtml",
+        "https://www.meipian.cn/9vioupq",
+        "https://www.8264.com/youji/5714365.html",
+        "https://www.qiantuhuwai.com/%E9%AA%91%E8%A1%8C318%E5%B7%9D%E8%97%8F%E7%BA%BF%E7%84%B6%E4%B9%8C%E5%88%B0%E6%B3%A2%E5%AF%86/",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/201906/t20190627_121095.html"
+      ],
+      "selected": [],
+      "note": "用驻地阿西村、玉普一级公安检查站补查。2025 年 10 月活动稿提阿西村演出，无法证明活动地点或画面是驻地街区。骑行日志的然乌至波密段未能单独定位乡政府附近。米堆村马队及景区在辖区内，不能代替玉普乡驻地。千途户外原帖载入超时，未核实图片。"
+    },
+    {
+      "scope": "external/tiantuo/place",
+      "query": "site:commons.wikimedia.org Rumei Tibet 如美 田妥 Quzika town Zogang Gangtuo Tibet 2024 芒康 曲孜卡 / \"田妥镇\" \"骑行\" 左贡 2025 田妥镇 住宿 记录 / site:meipian.cn \"田妥\" 左贡 骑行 田妥镇 / \"田妥镇\" \"亚中村\" 左贡 镇区 左贡寺 照片 摄 2025 / \"田妥镇\" \"左贡\" 骑行 住宿 进藏 site:8264.com OR site:blog.sina.com.cn OR site:you.ctrip.com OR site:xcar.com.cn / \"亚中村\" \"田妥镇\" \"分红\" 现场 拍摄 摄 2024 2025 昌都 图片",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.8978732%7C97.6308092&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.meipian.cn/5e8nkvtl",
+        "https://you.ctrip.com/travels/Tibet100003/4046470.html",
+        "https://www.8264.com/youji/5714365.html",
+        "https://www.8264.com/youji/5682439.html",
+        "https://www.chinanews.com/gn/2025/02-26/10374779.shtml"
+      ],
+      "selected": [],
+      "note": "田妥镇驻地在亚中村。饼游天下 2023-06-28 的 Day13 把田妥镇和午餐的田妥村分别列出，没有可确认镇街的单图说明。携程 2022 年发文实际为田妥寺旁田妥村航拍，拍摄年未明。刘晓江 2025 年中新网稿，普布朗杰第 1 图是亚中村农牧民分红，前景人物，未给街区、具体机位及分红日。"
+    },
+    {
+      "scope": "external/zhuka-village/place",
+      "query": "site:commons.wikimedia.org Rumei Tibet 如美 田妥 Quzika town Zogang Gangtuo Tibet 2024 芒康 曲孜卡 / site:commons.wikimedia.org \"澜沧江边的如美镇\" \"如美镇的早晨\" Date / \"如美镇\" \"骑行\" 2025 到达 竹卡 住宿 原创 照片 / site:meipian.cn \"如美镇\" 2025年 澜沧江 竹卡 / site:meipian.cn 竹卡村 2026年 如美镇 澜沧江 入藏 / \"如美镇\" \"澜沧江\" 竹卡村 2025年 摄 2024年 摄影 西藏 村 拍摄",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.6183018%7C98.3511903&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.6183018%7C98.3511903&gsradius=1400&gslimit=240",
+        "https://commons.wikimedia.org/wiki/Category%3ARongme_Township",
+        "https://commons.wikimedia.org/wiki/File:%E5%A6%82%E7%BE%8E%E9%95%87%E7%9A%84%E6%97%A9%E6%99%A8.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%BE%B9%E7%9A%84%E5%A6%82%E7%BE%8E%E9%95%87.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E5%A4%A7%E6%A1%A5.jpg",
+        "https://www.meipian.cn/5715wjta",
+        "https://www.meipian.cn/4spzqlse",
+        "https://www.meipian.cn/5fz4kpcq",
+        "https://www.meipian.cn/5e7rijqp",
+        "https://www.meipian.cn/5oefwfbl",
+        "https://www.meipian.cn/57u6tkwi",
+        "https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html",
+        "https://www.cthks.com/20261213/161584",
+        "https://gs.ctrip.com/html5/you/travels/100003/4114456.html"
+      ],
+      "selected": [
+        "https://gs.ctrip.com/html5/you/travels/100003/4114456.html"
+      ],
+      "note": "Commons 首轮报忙，缩小到 1.4 公里复查。「澜沧江边的如美镇」和「如美镇的早晨」为 2012 年，2024 年才补传。近年竹卡村报道多为人物或未标拍摄日。冯赣勇 2023 年携程本人原帖第 11 图明确所拍为如美镇街景，限镇街，不给单栋楼认村籍。第 13 图见拱桥和桥头房屋，未能认现行公路桥，作次选。避开 2026 年转载。"
+    },
+    {
+      "scope": "external/quzika/place",
+      "query": "site:commons.wikimedia.org Rumei Tibet 如美 田妥 Quzika town Zogang Gangtuo Tibet 2024 芒康 曲孜卡 / \"曲孜卡乡\" 2024 2025 骑行 住宿 曲孜卡 乡政府 街上 / site:meipian.cn \"曲孜卡\" 盐井 温泉 小镇 2025 / 拉贡寺 位置 芒康 曲孜卡 乡政府 村 拉贡寺 盐井 海拔 / \"曲孜卡乡\" \"摄\" 江边 温泉 澜沧江 村 2024年 2025年 2026年 / \"曲孜卡\" 温泉 \"拍摄\" Site:8264.com OR site:gs.ctrip.com OR site:you.ctrip.com 2023 2024年 2025年 盐井 西藏 / \"曲孜卡\" \"澜沧江\" \"摄\" 2026年 漂流 乡 2025年 西藏 site:news.cn OR site:chinanews.com.cn OR site:xzxw.com OR site:cicphoto.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=29.0951362%7C98.6079658&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.meipian.cn/56ijf31q",
+        "https://movement.gzstv.com/news/detail/AoqL3/",
+        "https://www.xzxw.com/xw/xzyw/2025-05/07/content_6532269.html",
+        "https://simiao.org.cn/xizang/changdu/mangkang.htm"
+      ],
+      "selected": [],
+      "note": "樱子 2024 年 8 月徒步原帖第 8 至 9 图是拉贡寺，图 9 正面照有寺名。另有寺址指向纳西乡的线索，未证建筑在曲孜卡驻地。2025 年漂流照在约 6 公里航程内，图注无驻地位置。2020 年温泉小镇稿已超时限。"
+    },
+    {
+      "scope": "external/gangtuo/place",
+      "query": "site:commons.wikimedia.org Rumei Tibet 如美 田妥 Quzika town Zogang Gangtuo Tibet 2024 芒康 曲孜卡 / \"岗托镇\" 镇区 317 骑行 2025 年 到达 岗托镇 住宿 / site:meipian.cn \"岗托镇\" 317 江达 住宿 2024 / \"岗托镇\" \"红旗广场\" 位置 十八军军营 旧址 镇政府 岗托镇 2025 2026 / \"探察川藏北线G317之旅\" 上篇 一叶知秋 2025年5月 / \"岗托镇红旗广场\" 2025年5月 一叶知秋 岗托镇 十八军 拍摄 游记 新华社 / \"岗托镇\" \"广场\" \"2025年\" \"西藏\" 新华 摄 site:xzxw.com OR site:news.cn OR site:chinanews.com.cn OR site:8264.com",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.5642784%7C98.5543554&ggsradius=2150&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://www.meipian.cn/5ijl6aks",
+        "https://jiangda.changdu.gov.cn/jdx/c105702/202608/40eb4df78ccd494ab74f67a6a36befaa.shtml"
+      ],
+      "selected": [],
+      "note": "一叶知秋《探察川藏北线G317之旅（中）》正文第 40 图为红旗广场上下拼图，雕塑后有楼房，第 41 图转到军营旧址。沿线写到 5 月 11 日，未明示摄影年份。纪念叙事的 75 年和 2025 年 12 月编辑日期都不能定拍摄时间。图片不能独立证广场相对于镇点的位置。另查西藏江达文旅报道，红旗广场图未注明拍摄日。金沙江边岗托村仍单列。"
+    }
+  ],
+  "earlierViews": [
+    {
+      "scope": "external/meilong-mouth/place",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html#:~:text=小金川河丹巴半扇门处",
+      "query": "site:commons.wikimedia.org/wiki/File: 唐克镇 Tangke town 若尔盖 Sichuan / site:commons.wikimedia.org/wiki/File: Nangqen Zadoi Zaduo 杂多县 萨呼腾 / site:commons.wikimedia.org/wiki/File: Qumarlê Qumalai 通天河大桥 曲麻莱 Tongtian River / site:commons.wikimedia.org/wiki/File: 半扇门 梅龙沟口 Banshanmen Danba Xiaojinchuan / site:commons.wikimedia.org \"Tangke\" Ruoergai 唐克 / site:commons.wikimedia.org \"Zadoi\" town Tibetan Zaduo 县城 / site:commons.wikimedia.org \"Banshanmen\" Danba 小金川上即将消失的瀑布 / \"Tangke\" \"town\" Sichuan street bicycle 2023 2024 ride Tibetan plateau cycling Tangke site:flickr.com OR site:cycleblaze.com OR site:crazyguyonabike.com OR site:blogspot.com / \"Zadoi\" town \"Qinghai\" OR \"Zaduo\" 2024 cycling China photos ride trip town site:flickr.com OR site:cycleblaze.com / 丹巴梅龙沟 \"半扇门\" 小金川 river cycling Danba Banshanmen 2023 site:flickr.com / \"Qumalai\" Tongtian river 2024 bridge bike site:flickr.com OR site:cycleblaze.com / \"2022青海三江源和川西自驾游\" 曲麻莱 \"通天河\" -site:autohome.com.cn / \"2024年8月一车三人重走甘南\" \"唐克\" 牛群 -site:autohome.com.cn / \"一家单车西藏行\" \"杂多\" 金戈铁马9900 -site:autohome.com.cn / \"小金川河丹巴半扇门处\" 羊马 2026年5月23日 -site:autohome.com.cn / \"梅龙沟\" \"丹巴\" 自驾 2025年 半扇门 路过 游记 -site:autohome.com.cn -site:douyin.com / \"梅龙沟\" 2024 \"丹巴\" 泥石流 G350 site:meipian.cn OR site:8264.com OR site:ctrip.com / \"半扇门\" \"梅龙沟\" 2022年 2023年 2024年 旅游 公路 小金川 亲历 -site:autohome.com.cn -site:douyin.com / \"丹巴\" \"阿娘寨\" \"半扇门\" 小金泥石流遗址 游记 2025 年 -site:autohome.com.cn -site:douyin.com / \"丹巴\" \"梅龙沟\" 路过 2023年 公路 小金 -灾害 -研究 -site:autohome.com.cn -site:douyin.com / \"小金川\" \"阿娘寨\" 2025年 泥石流 遗迹 经过 骑行 川西 游记 -site:autohome.com.cn -site:douyin.com / \"梅龙沟\" \"半扇门\" \"2025年\" \"丹巴\" 小金川 修复 实地调查 沟口 图片 -site:autohome.com.cn -site:douyin.com / \"阿娘寨\" \"梅龙沟\" 调查 \"2024年\" 丹巴 沟口 摄 实地踏勘 泥石流 -site:autohome.com.cn / \"梅龙沟\" \"阿娘寨\" 现场考察 丹巴 2022年 2023年 2024年 2025年 地质灾害 现场 -site:autohome.com.cn -site:douyin.com",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html#:~:text=小金川河丹巴半扇门处",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&list=geosearch&gscoord=30.9827505%7C102.0234117&gsradius=2100&gslimit=60&gsnamespace=6",
+        "https://commons.wikimedia.org/?curid=54142521",
+        "https://www.danba.gov.cn/danba/c102329/202006/381a2d8d5e5f408e9dfdfc17db77c2a7.shtml",
+        "https://www.zgdzzhyfzxb.com/cn/article/doi/10.16031/j.cnki.issn.1003-8035.2022.03-03",
+        "https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620"
+      ],
+      "selected": [],
+      "note": "半径 2100 米只命中 402 米外 Panoramio 瀑布，缺原机位和五年内拍摄日证据。检索阿娘寨、G350、半扇门、梅龙沟及泥石流现场，只见旧灾情、调查论文、通行信息。学术原页本次未能在 web 工具打开，未证有合格实拍。 无可举证同用途新图，保留上次实见的限制。该原照同时关联山洪专题。 原图于 12 月 23 日匿名实看，本轮按留存图证复核，不计入 27 日重新实见。页面仍在，未证该图失效，保留待查。",
+      "priorScreenshotSHA256": [
+        "1c9eff258a55bb0ab73de25da3279a74fb790ead77e8a26add2894c2220f6646"
+      ]
+    },
+    {
+      "scope": "external/tangke/place",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/4b2949ae9db237fd/109186371-1.html#:~:text=再游唐克",
+      "query": "site:commons.wikimedia.org/wiki/File: 唐克镇 Tangke town 若尔盖 Sichuan / site:commons.wikimedia.org/wiki/File: Nangqen Zadoi Zaduo 杂多县 萨呼腾 / site:commons.wikimedia.org/wiki/File: Qumarlê Qumalai 通天河大桥 曲麻莱 Tongtian River / site:commons.wikimedia.org/wiki/File: 半扇门 梅龙沟口 Banshanmen Danba Xiaojinchuan / site:commons.wikimedia.org \"Tangke\" Ruoergai 唐克 / site:commons.wikimedia.org \"Zadoi\" town Tibetan Zaduo 县城 / site:commons.wikimedia.org \"Banshanmen\" Danba 小金川上即将消失的瀑布 / \"Tangke\" \"town\" Sichuan street bicycle 2023 2024 ride Tibetan plateau cycling Tangke site:flickr.com OR site:cycleblaze.com OR site:crazyguyonabike.com OR site:blogspot.com / \"Zadoi\" town \"Qinghai\" OR \"Zaduo\" 2024 cycling China photos ride trip town site:flickr.com OR site:cycleblaze.com / 丹巴梅龙沟 \"半扇门\" 小金川 river cycling Danba Banshanmen 2023 site:flickr.com / \"Qumalai\" Tongtian river 2024 bridge bike site:flickr.com OR site:cycleblaze.com / \"2022青海三江源和川西自驾游\" 曲麻莱 \"通天河\" -site:autohome.com.cn / \"2024年8月一车三人重走甘南\" \"唐克\" 牛群 -site:autohome.com.cn / \"一家单车西藏行\" \"杂多\" 金戈铁马9900 -site:autohome.com.cn / \"小金川河丹巴半扇门处\" 羊马 2026年5月23日 -site:autohome.com.cn / \"唐克镇\" \"街道\" 镇上 唐克镇上 2023年 2024年 唐克住宿 site:meipian.cn OR site:you.ctrip.com OR site:8264.com -site:autohome.com.cn / \"唐克镇\" \"街上\" 若尔盖 住宿 2025年 2026年 游记 -site:autohome.com.cn -site:douyin.com / \"唐克镇\" \"小镇\" 街景 \"日\" 2024 2025 site:travel.qunar.com OR site:meipian.cn -site:autohome.com.cn / \"唐克镇\" \"街道\" 旅游 2024年 site:meipian.cn / \"唐克镇上\" \"镇上\" 甘南 \"行程\" 2024年 唐克 住宿 site:you.ctrip.com OR site:gs.ctrip.com OR site:8264.com / \"唐克镇\" \"镇子\" \"街\" 2023 游记 甘南 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com -site:booking.com -site:trip.com -酒店预订 -民宿 / \"唐克街\" 唐克镇 旅行 2024 2025 游记 黄河镇 摄 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"唐克镇\" \"大街\" 2025年 住宿 旅途 2024年 黄河 -site:hotels.ctrip.com -site:douyin.com -site:autohome.com.cn -site:trip.com -酒店 -民宿 / \"唐克镇的街道\" 2022 2023 2024 若尔盖 -site:autohome.com.cn -site:douyin.com / \"唐克镇\" \"街景\" 川西 甘南 日 骑行 游记 照片 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"唐克镇\" \"镇上\" 入住 住宿 夜景 成都 若尔盖 2023年 2024年 site:travel.qunar.com / \"唐克镇\" \"镇上\" 入住 晚餐 街道 2025年 2026年 site:8264.com OR site:meipian.cn / \"唐克镇\" 骑行 \"晚餐\" 2024年 2025年 甘南之旅 游记 site:you.ctrip.com OR site:2bulu.com OR site:xcar.com.cn / \"若尔盖县唐克镇\" \"街道\" \"摄\" 唐克镇街道 草原 商户 居民 2025年 2026年 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"唐克镇\" \"街头\" 记者 摄 2024 若尔盖镇 街道 沿街 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"唐克镇\" \"街道\" 摄影 site:scph.cn OR site:news.cn OR site:chinanews.com.cn OR site:abazhou.gov.cn / \"唐克镇\" \"晚餐\" \"镇里\" 游记 若尔盖 川西 甘南 2023 2024 2025 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com -site:trip.com / \"唐克\" \"镇上\" \"镇子\" 2025 甘南 住宿 site:mafengwo.cn OR site:travel.qunar.com OR site:you.ctrip.com OR site:8264.com / \"唐克镇\" \"街边\" 2024年 甘南 游记 若尔盖 红原 骑行 酒店 街景 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com -site:trip.com",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/4b2949ae9db237fd/109186371-1.html#:~:text=再游唐克",
+        "https://commons.wikimedia.org/wiki/File:Tangke,_Sichuan.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3AZoig%C3%AA_County",
+        "https://you.ctrip.com/travels/chengdu104/4071104.html",
+        "https://you.ctrip.com/travels/diebu1446184/4151789.html",
+        "https://you.ctrip.com/travels/china110000/4116334.html",
+        "https://you.ctrip.com/travels/2149872/4149483.html"
+      ],
+      "selected": [],
+      "note": "原 Commons 2012 年图已超期，河湾、寺、镇外草地、镇内仅见门脸均不能补镇街。 无可核同景街道替代。 原图于 12 月 23 日匿名实看，本轮按留存图证复核，不计入 27 日重新实见。页面仍在，未证该图失效，保留待查。",
+      "priorScreenshotSHA256": [
+        "42edcae4e1866223c2dec9f59d1321c03be7635409785b230c312cd90346e7c1"
+      ]
+    },
+    {
+      "scope": "external/sanjiang-zaduo/place",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/2b48b80415cf9160/112163986-1.html#:~:text=达到玉树自治州杂多县时",
+      "query": "site:commons.wikimedia.org/wiki/File: 唐克镇 Tangke town 若尔盖 Sichuan / site:commons.wikimedia.org/wiki/File: Nangqen Zadoi Zaduo 杂多县 萨呼腾 / site:commons.wikimedia.org/wiki/File: Qumarlê Qumalai 通天河大桥 曲麻莱 Tongtian River / site:commons.wikimedia.org/wiki/File: 半扇门 梅龙沟口 Banshanmen Danba Xiaojinchuan / site:commons.wikimedia.org \"Tangke\" Ruoergai 唐克 / site:commons.wikimedia.org \"Zadoi\" town Tibetan Zaduo 县城 / site:commons.wikimedia.org \"Banshanmen\" Danba 小金川上即将消失的瀑布 / \"Tangke\" \"town\" Sichuan street bicycle 2023 2024 ride Tibetan plateau cycling Tangke site:flickr.com OR site:cycleblaze.com OR site:crazyguyonabike.com OR site:blogspot.com / \"Zadoi\" town \"Qinghai\" OR \"Zaduo\" 2024 cycling China photos ride trip town site:flickr.com OR site:cycleblaze.com / 丹巴梅龙沟 \"半扇门\" 小金川 river cycling Danba Banshanmen 2023 site:flickr.com / \"Qumalai\" Tongtian river 2024 bridge bike site:flickr.com OR site:cycleblaze.com / \"2022青海三江源和川西自驾游\" 曲麻莱 \"通天河\" -site:autohome.com.cn / \"2024年8月一车三人重走甘南\" \"唐克\" 牛群 -site:autohome.com.cn / \"一家单车西藏行\" \"杂多\" 金戈铁马9900 -site:autohome.com.cn / \"小金川河丹巴半扇门处\" 羊马 2026年5月23日 -site:autohome.com.cn / \"杂多县城\" \"街道\" 自驾 骑行 2024 杂多 游记 -site:autohome.com.cn -site:douyin.com -视频 / \"杂多县城\" \"杂多县\" 萨呼腾 游记 2025年 site:meipian.cn OR site:8264.com OR site:ctrip.com / \"杂多县城\" \"街\" 2023 青藏中线 自驾 住宿 杂多县 街景 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"高原小城绽新颜\" 杂多 9月13日 摄 青海 杂多县城 / \"杂多县城\" \"街景\" 澜沧江 摄影 小城 自驾 \"2024\" -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"杂多县\" \"街头\" 2025年 杂多县城 记者摄 萨呼腾 \"拍摄\" -site:autohome.com.cn -site:douyin.com / \"在杂多\" \"县城\" 旅途 自驾 游记 治多 杂多 2024 2025 site:8264.com OR site:ctrip.com OR site:travel.qunar.com / \"杂多县城\" 街上 住宿 结古 澜沧江源 旅行 摄影 2024年 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com / \"杂多县\" 繁华 集市 街景 玉树 2025 \"摄\" 杂多县城 -site:autohome.com.cn -site:douyin.com / \"杂多县城\" \"旅行\" 2025 自驾 2023年 site:8264.com / \"杂多县城\" 行程 第1天 堵车 县城内 2022 自驾 2024 site:you.ctrip.com OR site:gs.ctrip.com OR site:smzdm.com / \"杂多\" \"三江源\" 滇藏 青藏中线 \"杂多县城\" 旅拍 杂多县街道 -site:autohome.com.cn -site:douyin.com -site:hotels.ctrip.com -site:trip.com / \"2023秋冬青藏疆深度自驾游记\" \"大兵绿草\" 10月 2023 治多 杂多 日期 摄影 / \"2023秋冬青藏疆深度自驾游记（9）\" 杂多 澜沧江源 / \"中国澜沧江源第一县\" \"杂多\" 人行天桥 杂多县城 2023年 街头  -site:autohome.com.cn -site:douyin.com",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/2b48b80415cf9160/112163986-1.html#:~:text=达到玉树自治州杂多县时",
+        "https://commons.wikimedia.org/wiki/File%3ALocation_of_Zadoi_within_Qinghai_%28China%29.png",
+        "https://gs.ctrip.com/html5/you/travels/110000/4141358.html"
+      ],
+      "selected": [
+        "https://gs.ctrip.com/html5/you/travels/110000/4141358.html"
+      ],
+      "note": "Commons 命中定位示意图。网上“高原小城绽新颜”仅见文摘，原图及日期未证。 同为杂多县城街边地面机位。两图分别对天桥、街边楼房，未证同一街段、同一站位或方向。 增列为另一角度。 原图于 12 月 23 日匿名实看，本轮按留存图证复核，不计入 27 日重新实见。页面仍在，未证该图失效，保留待查。",
+      "priorScreenshotSHA256": [
+        "8fb39bf4288006eed856d2af65784f2833718bedf0feff153ff5045c49c038ee"
+      ]
+    },
+    {
+      "scope": "external/tongtian-bridge/place",
+      "old": "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥",
+      "query": "site:commons.wikimedia.org/wiki/File: 唐克镇 Tangke town 若尔盖 Sichuan / site:commons.wikimedia.org/wiki/File: Nangqen Zadoi Zaduo 杂多县 萨呼腾 / site:commons.wikimedia.org/wiki/File: Qumarlê Qumalai 通天河大桥 曲麻莱 Tongtian River / site:commons.wikimedia.org/wiki/File: 半扇门 梅龙沟口 Banshanmen Danba Xiaojinchuan / site:commons.wikimedia.org \"Tangke\" Ruoergai 唐克 / site:commons.wikimedia.org \"Zadoi\" town Tibetan Zaduo 县城 / site:commons.wikimedia.org \"Banshanmen\" Danba 小金川上即将消失的瀑布 / \"Tangke\" \"town\" Sichuan street bicycle 2023 2024 ride Tibetan plateau cycling Tangke site:flickr.com OR site:cycleblaze.com OR site:crazyguyonabike.com OR site:blogspot.com / \"Zadoi\" town \"Qinghai\" OR \"Zaduo\" 2024 cycling China photos ride trip town site:flickr.com OR site:cycleblaze.com / 丹巴梅龙沟 \"半扇门\" 小金川 river cycling Danba Banshanmen 2023 site:flickr.com / \"Qumalai\" Tongtian river 2024 bridge bike site:flickr.com OR site:cycleblaze.com / \"2022青海三江源和川西自驾游\" 曲麻莱 \"通天河\" -site:autohome.com.cn / \"2024年8月一车三人重走甘南\" \"唐克\" 牛群 -site:autohome.com.cn / \"一家单车西藏行\" \"杂多\" 金戈铁马9900 -site:autohome.com.cn / \"小金川河丹巴半扇门处\" 羊马 2026年5月23日 -site:autohome.com.cn / \"曲麻莱\" \"通天河大桥\" 游记 约改 治多 site:ctrip.com OR site:meipian.cn OR site:8264.com OR site:2bulu.com / \"曲麻莱通天河大桥\" 自驾 2025年 2024年 -site:autohome.com.cn -site:douyin.com -site:jtyst.qinghai.gov.cn / \"曲麻莱\" \"通天河特大桥\" 治多 旅拍 摄影 -site:autohome.com.cn -site:douyin.com / \"通天河特大桥\" \"治多\" \"曲麻莱\" 过桥 自驾 2024年 2025年 旅途 -site:autohome.com.cn -site:douyin.com -site:jtyst.qinghai.gov.cn / \"曲麻莱\" \"通天河大桥\" 治多 骑行 游记 约改镇 2023年 青海 -site:autohome.com.cn -site:douyin.com -site:jtyst.qinghai.gov.cn / \"曲麻莱\" \"通天河大桥\" \"治多\" 游记 2023年 site:you.ctrip.com OR site:gs.ctrip.com OR site:meipian.cn",
+      "checked": [
+        "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥",
+        "https://commons.wikimedia.org/wiki/Category%3AQumalai_County",
+        "https://commons.wikimedia.org/wiki/Category%3ATongtian_River_Bridge_%28Qinghai-Tibet_Railway%29",
+        "https://www.china-qiao.com/ql23/ysql/ysql010.htm",
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "note": "楚玛尔河铁路桥、青藏铁路通天河桥、玉树市同名桥均排除。老百晓集桥检索命中，未核到原摄影者与拍摄日期。 沿桥面纵向拍，原图从河侧看到跨滩桥墩。不能据第 3 图推称看到桥墩。 增列为另一角度。 原图于 12 月 23 日匿名实看，本轮按留存图证复核，不计入 27 日重新实见。页面仍在，未证该图失效，保留待查。",
+      "priorScreenshotSHA256": [
+        "fdba75872369214f4ed8dea129765d88b9039a004d9f8119283f6e533d114d07"
+      ]
+    }
+  ]
+}

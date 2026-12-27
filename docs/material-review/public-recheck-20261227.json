@@ -1,0 +1,1686 @@
+{
+  "reviewed": "2026-12-27",
+  "stage": "换源前现场。剔除网址片段后清点 645 个来源页，含此前已核入口和增量。匿名回读正文和原图分别记录，不用 HTTP 200 代替实见。",
+  "related": [
+    "link-changes-20261227.json",
+    "photo-revisit-20261227.json",
+    "commons-20261227.json"
+  ],
+  "restrictedTexts": [
+    {
+      "source": "https://www.nature.com/articles/s41598-022-17874-w",
+      "published": "2022-08-10",
+      "state": "open-repository",
+      "checked": "Crossref 与原 DOI 一致，2022-08-10。Nature 本机 503，公开检索有原文和 PMC 第 2 页。Europe PMC 同 DOI 全文 XML 200，正文明确湖面为 2690.8 m。可作技术备用，原刊未证实迁址。",
+      "reviewedAlternative": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9365778/fullTextXML",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.mdpi.com/2072-4292/15/7/1755",
+      "published": "2023-03-24",
+      "state": "journal",
+      "checked": "Crossref 2023-03-24 指回原址，公开原刊打开，图 2 有达古冰川非织造布覆盖示意和现场。",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.neac.gov.cn/seac/c103391/202305/1163399.shtml",
+      "published": "2023-04-29",
+      "state": "mirror",
+      "checked": "国家民委原文检索抓取含日期 2023-04-29、来源道中华、打箭炉与雅拉河折多河交汇。当前本机静态空壳或 403。中国藏学网同题域名证书异常。凯风网 2023-05-05 同文可读，转自中国新闻网，题名及两河与贸易信息一致。只作阅读备用，非原发布方迁址。",
+      "reviewedAlternative": "https://www.kaiwind.com/n428/c857870/content.html",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66462",
+      "published": "2023-10-31",
+      "state": "indexed",
+      "checked": "《冰川冻土》中文题页同 DOI、45 卷 5 期及 1667–1676 页可检索，摘要约 3 600 km²、冰川湖与冰碛垄。原页握手失败，新式 DOI 路径和期目录本机 403。Crossref 该 DOI 元数据 404 不说明期刊条目失效。保留 2023-10-31，不采用参考网 11 月上线或会议摘要。",
+      "reviewedAlternative": "https://www.geores.com.cn/bcdt/CN/10.7522/j.issn.1000-0240.2023.0127",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://jyzx.yiyang.gov.cn/TPFrame/AttachStorage2/202403/J1081/53d9c360-ac4a-4d45-bb0c-9857c535194f/f98c760c-786b-4ba0-bdb7-36e18f8d9067.pdf",
+      "fragment": "page=153",
+      "published": "2024-01",
+      "state": "indexed",
+      "checked": "同一文件检索定位 PDF 第 153 页，对应正文第 146 页，有横断面图、垂线平均流速换算及部分流量积分，文件日期 2024-01。原站本机证书问题。项目拨款通知不载算法。保留 #page=153，不跳过证书错误或引异地流量数值。",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://doi.org/10.1360/SSTe-2023-0110",
+      "published": "2024-01-30",
+      "state": "indexed",
+      "checked": "Crossref 2024-01-30 指向 engine.scichina.com。SciEngine 官方 PDF 检索第一页网络版日期吻合，另见第 10 页。原 DOI 跳转后受限，官方 PDF 本机 TLS EOF，未查到更稳入口。",
+      "reviewedAlternative": "https://dds.sciengine.com/cfs/files/pdfs/1674-7240/8F7B10DA6B37489DBAFE09AC2BA73B22-mark.pdf",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.mdpi.com/2072-4292/16/3/571",
+      "published": "2024-02-02",
+      "state": "journal",
+      "checked": "Crossref 2024-02-02 指回原刊，公开原文可读。海螺沟消融区上部小于 0.01 m、近末端超过 1 m，不采旧峰高。",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://doi.org/10.6084/m9.figshare.25249030.v2",
+      "published": "2024-02-27",
+      "state": "publisher-api",
+      "checked": "Figshare DOI 对应 v2，网页在本机仅 202。官方版本接口 200，published_date 为 2024-02-27T05:07:11Z，文件名 Dataset_Xu_et_al_2024_ver2.xlsx。DataCite 亦返回同一 v2 页面。本轮未取 xlsx，Figshare 接口许可栏空，不据此增补或变更授权。",
+      "reviewedAlternative": "https://api.figshare.com/v2/articles/25249030/versions/2",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029%2F2023GL107434",
+      "published": "2024-03-07",
+      "state": "indexed",
+      "checked": "Wiley 原版全文索引有 D165 根样与放射性碳检验。Crossref 在线 2024-03-07，出版方规范路径和原全文链接均 403，不因斜杠编码修改。",
+      "reviewedAlternative": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023GL107434",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JG007774",
+      "published": "2024-04-16",
+      "state": "journal",
+      "checked": "Wiley 原刊在公开浏览工具可读，能查到 Ranwu Lake 与湖口水样。Crossref 2024-04-16，规范路径本机仍 403，保留原址。",
+      "reviewedAlternative": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2023JG007774",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://sg.trip.com/moments/detail/danba-704-131295313/",
+      "published": "2025-04-18",
+      "state": "indexed",
+      "checked": "Trip.com 国际站同号文章 131295313 可检索 LizzyonTrip、Apr 18, 2025、Platform 2 及白塔观景点。新加坡与国际站均本机 432，未证实迁址，不能假定国际站更稳。",
+      "reviewedAlternative": "https://www.trip.com/moments/detail/danba-704-131295313/",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://nsojournals.onlinelibrary.wiley.com/doi/full/10.1002/ecog.07956",
+      "published": "2025-07-18",
+      "state": "journal",
+      "checked": "Wiley 原刊公开工具可读，玉龙雪山 2016–2019 年 7–9 月，三处湿草甸。Crossref 2025-07-18，规范路径本机仍 403。",
+      "reviewedAlternative": "https://nsojournals.onlinelibrary.wiley.com/doi/10.1002/ecog.07956",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.mdpi.com/2076-2615/15/19/2826",
+      "published": "2025-09-28",
+      "state": "journal",
+      "checked": "Crossref 2025-09-28 回指原刊，公开原文分列念湖、草海和纳帕海三个地点，原图表可检索。",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.mdpi.com/2072-4292/18/15/2596",
+      "published": "2026-08-05",
+      "state": "journal",
+      "checked": "Crossref 2026-08-05 指回原址，公开原刊五花海光学分区、光谱与水体描述可读。保留湖泊区分。",
+      "action": "保留原始来源和日期"
+    },
+    {
+      "source": "https://www.sciencedirect.com/science/article/pii/S2214581826010025",
+      "published": "2026-10",
+      "state": "journal",
+      "checked": "相同 PII 与 DOI 的 ScienceDirect 公开原页可读。Crossref 卷期 2026-12；OpenAlex 正式版记录 2026-10-20。沿用 2026-10，未把卷期或授权生效日当首次发表日。",
+      "reviewedAlternative": "https://api.openalex.org/works/https://doi.org/10.1016/j.ejrh.2026.104104",
+      "action": "保留原始来源和日期"
+    }
+  ],
+  "photoScope": "补查上轮未齐的 146 处，141 处本日可见。sha256 为匿名看图截图摘要，未转载原图。另 5 处中 4 处见 photo-revisit 的 earlierViews，石鼓见 link-changes。猫鼻梁石碑、亚丁广场、邦达镇岔口另行处理。",
+  "photoChecks": [
+    {
+      "url": "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为八郎生都观景平台全景",
+      "date": "2024-10-28",
+      "figure": "八郎生都观景平台全景（航拍，第 4 图）",
+      "role": "place",
+      "observed": "第4张航拍八郎生都平台。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "50c39ce49d42b98a525bb152bdcecafda8bf1c0232a23e115c77ec1a0ca5a8e2"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山",
+      "date": "2024-10-28",
+      "figure": "从八郎生都观景平台望雅拉雪山（第 2 图）",
+      "role": "observation",
+      "observed": "第2张雅拉雪山在4288米的框内。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "19823c4db1fadd8f1a2325903c96d2a3345c08dc2631f2bee4bb27707f0f9c46"
+      ]
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75970782#:~:text=旧冷古寺（航拍）",
+      "date": "2025-08",
+      "figure": "老冷古寺的白墙与身后的山谷（“旧冷古寺（航拍）”下第 1 图）",
+      "role": "place",
+      "observed": "旧寺白墙与谷地，保留航拍。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "85b1eb47d01bbfda5f96f47173a975c52654fd568149f4a5ae515664d9ac26b1"
+      ]
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75970782#:~:text=新冷古寺，金碧辉煌",
+      "date": "2025-08",
+      "figure": "新冷古寺，广场边的金顶与经幡（“新冷古寺，金碧辉煌”下第 1 图）",
+      "role": "place",
+      "observed": "新寺广场、金顶和经幡。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "baf92a2f67c27cf6b2b5c1010458d07f9b6bf3a65b967262b7f278ff696617c7"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/2185306/4161536.html",
+      "date": "2025-03-24",
+      "figure": "丙中洛商业街两旁的楼房（第 11 天「丙中洛镇」第 4 图）",
+      "role": "place",
+      "observed": "丙中洛镇的商业街、塔与两侧房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "31be7501cd647fcd79b916ea77b640007d0eea1978dbc8fb63481e520f615c42"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/2185306/4161536.html",
+      "date": "2025-03-25",
+      "figure": "秋那桶的石板坡路与木屋（第 12 天「秋那桶村」第 8 图）",
+      "role": "place",
+      "observed": "秋那桶石板路、木屋及雪山。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "7afb8c0b1a4f7bcd69ea908c0da23cd66da30dd28b673f803dbe8c0a0007c62d"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/2185306/4161536.html",
+      "date": "2025-03-25",
+      "figure": "隔着江滩看雾里的村屋和田地（第 12 天「深入探访雾里村」第 9 图）",
+      "role": "place",
+      "observed": "江滩对岸坡脚下的村屋田块。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "41db9bfd5de996e223366aebf51eb4a40f347a8732c6335af40b8d1a811a2f59"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/100032/4140873.html",
+      "date": "2024-06-27",
+      "figure": "山坡下仰看结古寺，红墙前有一排白塔（正文第 21 图）",
+      "role": "place",
+      "observed": "结古寺红墙前一排白塔。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "380efbabc644c5431b403e62939c172d2824f7eeb8abcc4a7004d8c60a860b01"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/100032/4140873.html",
+      "date": "2024-06-27",
+      "figure": "文成公主庙门前，金顶上方是陡峭的崖壁（正文第 11 图）",
+      "role": "place",
+      "observed": "文成公主庙金顶与陡崖。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9c852eec5d8de523db0dfca152b115582524211bbcc2c96b14f4db6138cab413"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/4c24rspj",
+      "date": "2022-08-05",
+      "figure": "牦牛从芒康县城的街口穿过（正文第 75 图，不含视频）",
+      "role": "place",
+      "observed": "第75幅静图中牦牛穿过街口。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "bf90ed16f495c7175544dae7966792be4e797e07dac9fca1beb637405f435092"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/4c24rspj",
+      "date": "2022-07-04/2022-08-01",
+      "figure": "夏天的然乌湖，草岸和小岛之间是灰褐色的水（正文第 23 图，含路线图）",
+      "role": "place",
+      "observed": "第23幅静图有草岸和灰色湖水，含前方路线图计数。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "64c26748a8593d78c2ab87a6737df7ac37f61be2240db7d0abb9408fa8ade327"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/51rsw15j",
+      "date": "2024-03-14/2024-03-15",
+      "figure": "八宿县城，街道尽头露出山坡（正文第 44 图，不含视频）",
+      "role": "place",
+      "observed": "第44幅县城街和山坡。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "b39f4e826a496591b4c3ae9e885705d3e83b6186e95375bbd00bfa03b7e4d587"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/51rsw15j",
+      "date": "2024-03-15",
+      "figure": "然乌湖，近岸的冰已经化开，水面泛着青绿色（正文第 46 图，不含视频）",
+      "role": "place",
+      "observed": "第46幅冰面和近岸蓝绿湖水。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "49004f7c8fcd57e6d1f82db2eb4cd62be22fc0d2fa84a7d40651bf07054d01bf"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/54meqshn",
+      "date": "2024-06-18",
+      "figure": "毕棚沟景区入口（「进入理小路」一段第 2 图，含路线图）",
+      "role": "place",
+      "observed": "路线图后的景区入口和红字。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "47fc89f7ac2573f63ff039f9a17c3e5761b1cc8d6ca544f320e23a6b6fa3598b"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/54meqshn",
+      "date": "2024-06-18",
+      "figure": "几头牛在洞门旁的路边，一辆白车驶进隧道（「大梁弯棚子」一段第 2 图）",
+      "role": "place",
+      "observed": "大梁弯棚子段第2图，牛群和驶入隧道的白色车辆。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "cc8f1dc7fe44ee8ed5a7710c1b6d42b4811fff16762e73289aac2560fb07c0be"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/54meqshn",
+      "date": "2024-06-18",
+      "figure": "理小路尽头的丁字路口（「这里就是陈麻子桥」后第 1 图）",
+      "role": "place",
+      "observed": "这里就是陈麻子桥段后第1图为丁字路口。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "21b4592cec266ad7ac8125e4243bb059bcb04ee34a0e5467a762c5f269eb653f"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/54meqshn",
+      "date": "2024-06-18",
+      "figure": "结斯乡客运招呼站和沿街的房屋（「继续下山，车行结斯沟」一段第 11、12 图）",
+      "role": "place",
+      "observed": "以继续下山段为界，旧会话outline第82、83图是该段第11、12图，候车站后接街道和房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d36a3ef9437440c8e630834ee6f5802e54c65b92e7ab82c35a959a108371338e",
+        "604341044f7c153003cd912f33ce9a6deb597a36213f7d574f127f59f038b436"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/56hp0iee",
+      "date": "2024-06-12",
+      "figure": "村里的台阶和远处的江水（“巴坡村”文字后第 4 图，正文第 34 图）",
+      "role": "place",
+      "observed": "从高处看台阶与屋后江水。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f12df6178751ba0a6e801334e59c2a5b9385d435f474a098a304a6877a32e1ac"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/56hp0iee",
+      "date": "2024-06-12",
+      "figure": "村牌之后的木屋（“迪正当村”段第 2 图，正文第 47 图）",
+      "role": "place",
+      "observed": "迪政当村牌后接木屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d11103db5af10cf360fd7886f63d7fe8171d1352452b9a97575d8ac11d199903",
+        "287fcd6d59334f7b0b5db0b913a4ee419e8626da065d6864a94cb9cec5d54ed8"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5ndabnbc",
+      "date": "2026-06-07",
+      "figure": "台面、红栏杆和大湾标志（金沙江大湾段第 4 图，正文第 95 图）",
+      "role": "place",
+      "observed": "观景台立标、台面、红栏杆。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "95a77f160c2d7ba3be1606113c90936214a24ceeb424b156e35b0e7bf8f877e5"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5ndabnbc",
+      "date": "2026-06-07",
+      "figure": "从栏杆旁看江水绕山折返（金沙江大湾段第 2 图，正文第 93 图）",
+      "role": "observation",
+      "observed": "江水从山脚折返，具体站位由同组照片与游记段落支持，单图中未见栏杆。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "4e9d2a153513f2ac094e88716a48bc5d5fe4feb6630babf16687d86708262743"
+      ]
+    },
+    {
+      "url": "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "date": "2026-02-08",
+      "figure": "俯看弯道旁的红屋顶和江边的巨石（末幅，署名照片第 6 图）",
+      "role": "place",
+      "observed": "末幅江边巨石、红屋顶与公路。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d287392cdfdabdc9fdad8c4ede2856c6f449051bfe145c8d165e1196727b40f6"
+      ]
+    },
+    {
+      "url": "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "date": "2026-02-08",
+      "figure": "俯看新桥、上游的老桥和岗托村（署名照片第 4 图）",
+      "role": "place",
+      "observed": "第4幅前方车行桥、上游浅色桥和村屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "7758b279bdb1b4cbcd8cd1c477599f3328dd69a5bd4a78866f1a2d3dd9e55f73"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5px4tyhf",
+      "date": "2026-08-28",
+      "figure": "刻着「梭坡古碉群」的立石与石栏（正文第 3 张静图）",
+      "role": "place",
+      "observed": "立石刻梭坡古碉群。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e6a0fd12c2b6eeac3ceeb240bf43766824c0a861fe488570d25b23a534673968"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5px4tyhf",
+      "date": "2026-08-28",
+      "figure": "隔河看坡上的村屋和石碉（正文第 5 张静图上幅）",
+      "role": "observation",
+      "observed": "拼图上部隔河看村屋与碉楼。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e7b46780e4c0cace8bc8d3a510d939da1f78d84e632ffb38c48784c00bbacf82"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5o5sydin",
+      "date": "2026-06-26",
+      "figure": "从官寨附近看沃日河两岸的护坡和房子（正文第 36 张静图）",
+      "role": "place",
+      "observed": "沿两岸护坡和后方的房子。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "65b897a7b0697c27ed57392be6df5805d7e59eb5eaa2963aa1ab62f121338e96"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5o5sydin",
+      "date": "2026-06-26",
+      "figure": "左边是经楼，右边是石碉（第二站第 2 图，正文第 32 张静图）",
+      "role": "place",
+      "observed": "保护碑照片之后，左经楼和右石碉同框。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "63bf32c1f2d71bbbc426c1d04178e9c3c9a31eb2513c15f676a8a6cafb489ce4",
+        "fba21cd86efa95aec19d0e0d6c8fa38885908ddee8aa16fe157c1909ee3a072b"
+      ]
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309780285458525.html",
+      "date": "2026-06-14",
+      "figure": "从泽桑拉看贡嘎群峰，林坡上露出雪山（第 5 图）",
+      "role": "observation",
+      "observed": "横排中林坡上方露出雪脊，前景有树。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8c7de93757a8ee8d3130d5a928ee79512abb0ca966794018254398a0a5617709"
+      ]
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+      "date": "2025-05",
+      "figure": "达古 17 号冰川，保护膜铺在冰面上（“今年5月，盖好‘被子’后的冰川”图）",
+      "role": "place",
+      "observed": "今年5月图注上方可见冰面保护膜。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "cfce0db161c2233f081bef7448b64952082ef60af5b204db54509dd6ba2105d9"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3538861",
+      "date": "2025-05-18",
+      "figure": "从居里寺垭口看贡嘎群峰，云下露出一排雪峰",
+      "role": "observation",
+      "observed": "居里寺垭口，云下的贡嘎群峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "284a3ac73f3a9c2d8460cffd8dbbbbf780cccae8056755f3ded424c6ff0756b2"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3673856",
+      "date": "2026-02-17",
+      "figure": "从居里寺垭口看雅拉雪山，峰顶露在云层下",
+      "role": "observation",
+      "observed": "薄云下露出雅拉，单图说明明确居里垭口与雅拉雪山，组图题名为贡嘎。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f91c2b873b34de292c466783e7f443423ee556ef26ff769410391bfbb65214fb"
+      ]
+    },
+    {
+      "url": "https://bjwb-app.bjd.com.cn/content/s68f5d201e4b0221b9bee6fdc.html#:~:text=近日，记录队员在与探险家金敦",
+      "date": "2025-10",
+      "figure": "斯农冰川，冰面沿着岩壁往谷底延伸（第 3 图）",
+      "role": "place",
+      "observed": "蓝白冰面沿山坡向下。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d5f8d40d38757c77034ea9742570d6f7a5a51fbfd38df931efc2cba14ba72d1e"
+      ]
+    },
+    {
+      "url": "https://www.kunming.cn/news/c/2026-10-17/14080501.shtml",
+      "date": "2026-10-14",
+      "figure": "丙中洛，游客在观景台的栏杆边拍摄怒江第一湾（第 1 图）",
+      "role": "both",
+      "observed": "观景台人物与江湾同框，可见两种用途。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "72c4f504e8e34aa96557d4db1a95fbe10910bf97054e763b8e2fbe906af87a60"
+      ]
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/800ce563a30b9f17/107019638-1.html#:~:text=已经是旅游的淡季",
+      "date": "2023-10-23",
+      "figure": "雾浓顶，村落后面是连成一排的梅里雪峰（雾浓顶第 2 图）",
+      "role": "observation",
+      "observed": "雾浓顶塔群图之后，山村上方有连排雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "a9353ffeee0ccde692b9b40728e6896d1c394f096e0734788da24120f7669e79",
+        "ac373a8cabcd2c2a807f453b6fa1ccac433321e773316f100085d86113c8f304"
+      ]
+    },
+    {
+      "url": "https://bbs.xiaopeng.com/article/2721785",
+      "date": "2024-06",
+      "figure": "丹巴县城，河水沿着陡崖拐弯，对岸楼房紧挨着河堤（正文第 6 图）",
+      "role": "place",
+      "observed": "崖下河流转弯，对岸楼房沿河。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9a1354fecdd7eae0a7d4af7564d017c36d9885a121c339ceeba0b674b4b3ee69"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/China110000/4097121.html",
+      "date": "2022-11",
+      "figure": "从白日山下望道孚县城，楼房从两坡之间一直排到谷地（正文第 31 图）",
+      "role": "place",
+      "observed": "两侧山坡间的县城。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e5d945ad5be193d7204c1a8c5b97b98ef171cf53bf23ef2511ad4338d0f2bb85"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/754/4152087.html",
+      "date": "2024-10",
+      "figure": "色达喇荣沟，台阶沿山坡穿过成排的红房子（正文倒数第 2 图）",
+      "role": "place",
+      "observed": "倒数第2图红房之间的台阶。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "58e094685b8fbd4c86e4d6900db6bd2f31cc318e3d70daf6dda6cefeb437e728"
+      ]
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/e962f85716f2aba4/105648127-1.html",
+      "date": "2023-06",
+      "figure": "巴朗山垭口，小金县界牌立在碎石坡下，坡上还有积雪（正文第 34 图）",
+      "role": "place",
+      "observed": "碎石坡、小金县界牌和积雪。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "c857745cc2e7c16906b4bc0e4ab5e006eb4d118db6a69254a833a04ed6672c69"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml",
+      "date": "2025-04-12",
+      "figure": "新寨石经城，一层层红白石板上刻着经文（组图第 8 图）",
+      "role": "place",
+      "observed": "图组页码8，石板墙顶可见红白石板。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "22f90c095e65ec275cb289caabb9fc91fd79d5d33017a2023475c34d666f2063"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3576880",
+      "date": "2025-07-27",
+      "figure": "从猫鼻梁看四姑娘山，幺妹峰在群峰左侧",
+      "role": "observation",
+      "observed": "猫鼻梁群峰，幺妹峰在左。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "066d7ecec23076f2356227927c6129ddce52f820beb735dd443f05980e3e775f"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3576879",
+      "date": "2025-07-27",
+      "figure": "从猫鼻梁看幺妹峰，晨光照亮峰顶（特写）",
+      "role": "observation",
+      "observed": "幺妹峰特写。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "b30dedcc829b632370ed4240e14a3c4d077077bdb13d013ff5ac4ecca264a60b"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3414227",
+      "date": "2023-10-31",
+      "figure": "格底拉姆远望，雅拉和雅姆雪山之间是起伏的山脊",
+      "role": "observation",
+      "observed": "两山之间的山脊。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8aeeac7b02f1a830ac0a30399db8f1822827761fec0a8fa979726b9fbd535f9a"
+      ]
+    },
+    {
+      "url": "https://touch.travel.qunar.com/youji/7895261#:~:text=直接去诺日朗瀑布",
+      "date": "2025-07-12",
+      "figure": "从观景台望诺日朗瀑布，瀑顶上方的草滩间露出几片碧水（“珍珠滩”下点“加载更多”后第 4 图）",
+      "role": "observation",
+      "observed": "展开图组后可见瀑布和瀑顶草滩。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9dcc69c7c1c6af67a1ac364c78699d73cf4fc633fba6ad1f6fd5ad14a5d33052"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=13104",
+      "date": "2025-03-25",
+      "figure": "从雅哈垭口望贡嘎群峰，月亮刚升过山脊（多张拼接）",
+      "role": "observation",
+      "observed": "月亮和山脊，保留多张拼接。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "701c26f19658c2484b5118f079e1bc53dc15c6c6a5a9d5b450768b4c06dd1b5c"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3423561",
+      "date": "2024-11-09",
+      "figure": "从折多山观景台望出去，公路在山谷里一再转弯",
+      "role": "observation",
+      "observed": "折多山观景台下方多次转弯的公路。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "87ed12bd280d543c9f6eb27e1cc4a373b82ba18f7be89e5ed846f25eeb6f23e3"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ruoergai3165/4109937.html#:~:text=此刻，你站在观景台上再看九曲黄河",
+      "date": "2023-07-20",
+      "figure": "从法螺塔观景台望去，黄河在草地上绕出一道大弯（法螺观景台第 3 图）",
+      "role": "observation",
+      "observed": "草地中的河湾。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "20ae112ad028ce0f9550b9ec33c3fc86d8116af8326898beda8e415fe7b92df0"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/20250622/7356a30ae8c642969f5031e8efda059e/c.html?page=9",
+      "date": "2025-06-21",
+      "figure": "雀儿山主峰与国道，主峰在画面左侧（第 9 图）",
+      "role": "place",
+      "observed": "国道及左侧的雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "0cddb45cac91fac8bb494fcfe88b1af770d93ad063001cfbfcbcc574acebb30e"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-09/11/c_1129856815.htm",
+      "date": "2023-08-24",
+      "figure": "从空中看低云下的黄河九曲第一湾（第 1 图）",
+      "role": "place",
+      "observed": "低云下的大湾。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9b80e83ea78c23d7be65bc8dc48f3430f43711a4f9d29e5c464a62cc475ed7ea"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/20260311/14391a5cb9a54423863453fac441a192/c.html",
+      "date": "2026-03-10",
+      "figure": "扎陵湖的弧形岸线和湖冰上的裂纹（第 1 图）",
+      "role": "place",
+      "observed": "弧形湖岸与冰裂。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "7807945336a217cbd785a9737ef2e2a70ca09c2cb52028e714bf08ff57d9a2b4"
+      ]
+    },
+    {
+      "url": "https://aerial.scol.com.cn/xy/202509/83114512.html",
+      "date": "2025-09-04",
+      "figure": "俯看毛垭大草原的河滩与水道（视频下方第 1 图）",
+      "role": "place",
+      "observed": "草甸间的水道。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "c3dddbd60b1bad778aca42ccaecbf86b3cec747bc04b33c888f32db8fb05cb17"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+      "date": "2026-09-08",
+      "figure": "从空中看孔当，房屋顺着河湾排开（第 1 图）",
+      "role": "place",
+      "observed": "孔当河湾及沿河建筑，航拍。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f0b7b681dd7dfd3029d99df389835c5294331fac6762782a6197f1dfe4edc909"
+      ]
+    },
+    {
+      "url": "https://qxcm.tsjc.tsinghua.edu.cn/pc/gjxw/2024-10-11/caKgQbbXWlxvelW1.html",
+      "date": "2024-08-24",
+      "figure": "达扎寺内，达扎书院的匾额和屋檐（第 1 图）",
+      "role": "place",
+      "observed": "正文首图，屋檐前达扎书院匾额。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d08d118609719c56524136b2dfcd6ef8d793131893cd82a43acb1f320ea2d645"
+      ]
+    },
+    {
+      "url": "https://news.ifeng.com/c/8utDXWE3l0z#:~:text=这是7月12日在青海省果洛藏族自治州玛多县境内拍摄的鄂陵湖一角",
+      "date": "2026-07-12",
+      "figure": "从空中看伸入鄂陵湖的几处岬角（第 5 图）",
+      "role": "place",
+      "observed": "若干伸入湖中的岬角。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "37e2a6e83e94181b71fe50df61c6ecfe6f75dafca699ff7434f158545f681613"
+      ]
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20240720/2eae836ee8b3461dbb2db7dd1c4852d4/c.html",
+      "date": "2024-07-20",
+      "figure": "通天河直门达河段，公路越过河湾，两岸山坡陡峭（第 1 图）",
+      "role": "place",
+      "observed": "直门达通天河，公路越过河湾。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "af2dc43a6e40873ead057c45fe0e5cb5faee45fc8e1322faf7cbc48d65898364"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com/m/tp/hd/2025/0815/175301.shtml",
+      "date": "2025-08-14",
+      "figure": "昂赛大峡谷，河水绕过红色岩壁（第 1 图）",
+      "role": "place",
+      "observed": "昂赛峡谷首图红色岩壁下的河湾。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "008b2ee85d7c4a85e37affbddde532708dd9c511ce8ad5bdd4f35773eef86d73"
+      ]
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309468019785945.html",
+      "date": "2026-06-13",
+      "figure": "新都桥木雅白塔，塔身四周垂着彩带（第 1 图）",
+      "role": "place",
+      "observed": "左一白塔与垂下的彩带。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9ba620717cc04286cfe19f9c3d0a083ed3091ad5a60a1595c29be481a2df7485"
+      ]
+    },
+    {
+      "url": "https://www1.xinhuanet.com/photo/20250715/7e365e553148484e8d1025a88b72477e/c.html",
+      "date": "2025-06-21",
+      "figure": "昌都城下，扎曲与昂曲在桥边汇合（第 1 图）",
+      "role": "place",
+      "observed": "航拍两河在桥旁汇流。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "a7792c265610508b85094e133c7bb808e819d4087dddbb39bb9e609015e78d7c"
+      ]
+    },
+    {
+      "url": "https://news.66wz.com/system/2024/06/28/105641970.shtml",
+      "date": "2024-06-27",
+      "figure": "从空中看措普湖，湖岸两侧是密林（第 1 图）",
+      "role": "place",
+      "observed": "第1图密林夹湖。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f8222d259590551ad90dc0f9b1c16eba5b579c09b64e8902e9d80a6195a11404"
+      ]
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5293886269561084.html",
+      "date": "2026-03-17",
+      "figure": "七色海，青绿色的湖水映着对岸的树林（第 7 图）",
+      "role": "place",
+      "observed": "9张横向图组移到最右，第7张在右侧，可辨绿色湖水和树影。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "925f82a5897efe70aaeeb5e3ad85ffff4e534c4b572838ded1ced88ad3564913"
+      ]
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5313071343994950.html",
+      "date": "2026-06-23",
+      "figure": "炉霍县城，街道尽头的房屋一直排到山坡上（第 1 图）",
+      "role": "place",
+      "observed": "左一街尽头坡上有房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "6bed3eb23361f340e44d1f7e16dffdffb1878a0230f448409e9ac6ff8887ade0"
+      ]
+    },
+    {
+      "url": "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+      "date": "2025-07-26",
+      "figure": "雨崩神瀑，白色的水柱从雾里垂下（第 1 图）",
+      "role": "place",
+      "observed": "雾中两道细瀑。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "281fdda91db119242be4f0d794e8b184acf2ab7edb8fdcadb7ce0a9b201bf23a"
+      ]
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/068645976646e6ac/106657079-3.html#:~:text=D34，2023.09.22",
+      "date": "2023-09-22",
+      "figure": "马尼干戈镇午后的街道，尽头是低缓的山坡（129 楼第 2 图）",
+      "role": "place",
+      "observed": "D34小节第2图，街道尽头山坡，水印2023-09-22 13:15。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "3c63626ef15ff6e5d6cfab50fd7d3c329dfcf76c97fb3fa8cc9244131258c17a"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/politics/20240115/df6a3a673f994425b13e362ff3f8a7b9/c.html#:~:text=玉龙雪山站科研人员携带设备行走在白水河1号冰川上",
+      "date": "2023-06-16",
+      "figure": "白水一号冰川，科研人员沿着冰裂隙行走（玉龙雪山第 3 图）",
+      "role": "place",
+      "observed": "白水河1号冰川题注上方，科研人员及裂隙。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "0b0d51d2dcc624aa7605ddcd49a84494f830981287e39dcbe8e49bab60771155"
+      ]
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14427933",
+      "date": "2026-02-06",
+      "figure": "白水台的钙华池，池沿一道道横过坡面（第 1 图）",
+      "role": "place",
+      "observed": "多道钙华池沿。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "b3a06bda91755c61267a3e90e0467faaee9eab682425f495d77f5600d019cb26"
+      ]
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14410219",
+      "date": "2025-08-03",
+      "figure": "俯看怒江七十二拐，公路沿山坡一层层折回（第 1 图）",
+      "role": "place",
+      "observed": "沿坡面连续折返的公路。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d875ad62e65a55835e630568967d48921cf54a28f9da0bb6fcd54b7b42955aba"
+      ]
+    },
+    {
+      "url": "https://www.yndaily.com/html/2026/yunxinwen_0827/144784.html",
+      "date": "2026-08-22",
+      "figure": "碧塔海，草甸尽头的湖面伸进两山之间（第 1 图）",
+      "role": "place",
+      "observed": "草地后方湖面伸进两山间。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f67e29ca6dcadf23bdfc1d58bafca4e8215d8850b281b5281e7f12e417eff717"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2026/12-18/10751050.shtml",
+      "date": "2026-12-18",
+      "figure": "拉市海的浅水滩，树影下散着一群越冬候鸟（第 1 图）",
+      "role": "place",
+      "observed": "滩涂和候鸟。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9f0a600bd89bca124aa2049994ca9c8d70838a57fb1b62e198590efb25d2f095"
+      ]
+    },
+    {
+      "url": "https://www.kunming.cn/news/c/2025-02-28/13919370.shtml",
+      "date": "2025-02-23",
+      "figure": "属都湖，长满树的山坡伸入湖中（第 1 图）",
+      "role": "place",
+      "observed": "林坡伸入湖水。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9a458d30d33d8fb030814ababa620532c7f7b0e4779461d55ae80101b6c93fb2"
+      ]
+    },
+    {
+      "url": "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_0102/1544.html",
+      "date": "2024-01-01",
+      "figure": "哈巴雪山，晨光照亮左侧的山壁和峰顶（第 1 图）",
+      "role": "place",
+      "observed": "左侧山壁有晨光。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "50cc73659ca591d2c7581c8fdf0325b962e1d60c1a01a985fc41211d5ed33c30"
+      ]
+    },
+    {
+      "url": "https://blog.ye11ow.me/posts/siguniangshan_second_peak/",
+      "date": "2026-04-23",
+      "figure": "四姑娘山二峰，登山队沿雪脊走向露出岩石的峰顶（正文第 9 图）",
+      "role": "place",
+      "observed": "雪脊和登山者。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "984d21653d13757aec8a8a5afa01c62252afced173d6b329fb65d5641b8bb5ed"
+      ]
+    },
+    {
+      "url": "https://hiking.biji.co/index.php?act=info&q=review&review_id=29358",
+      "date": "2023-08-14",
+      "figure": "从二峰一侧航拍三峰，岩脊一折一折伸向峰顶（“空拍機看三峰”上方，正文第 60 图）",
+      "role": "place",
+      "observed": "三峰峭壁与岩脊，保留航拍。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "930228c00844ff6b1c492893b6ae39040f2d23970e972560853e4efd181a94d8"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ganzi754/4079965.html#:~:text=【折多山观雪台】4298m",
+      "date": "2022-10-01",
+      "figure": "折多山白塔旁，石阶顺着山脊通往观雪台（“折多山观雪台”下第 1 图）",
+      "role": "place",
+      "observed": "折多山观雪台题下注首图有白塔和沿山脊的石阶。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "c9710539df7727b1b7c1d6bca35eb3d29984ac7d21c6ea147d68b26cfb6c8b17"
+      ]
+    },
+    {
+      "url": "https://app.xinhuanet.com/news/article.html?articleId=a1680518fe507b1de9879c8e6b84f140",
+      "date": "2025-10-30",
+      "figure": "俯看亚丁村，房屋聚在雪山下的山坡上（第 22 图）",
+      "role": "place",
+      "observed": "0起算第21项，雪山和山坡下角的屋群；对应第22图。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "024fa2791de51b99f5d8cb49ac12fb157305272414849e74b9801b843f573573"
+      ]
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/8010775",
+      "date": "2026-09-27",
+      "figure": "从雅哈垭口看贡嘎主峰，粉色的雪壁间露出深色岩脊（视频下方第 1 图）",
+      "role": "place",
+      "observed": "视频下方的粉色雪壁。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8aeaa78a45de9383f54b1dae8c09adc2b83579fdcf91b7c76dc1ace8c6c220db"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/qinghai100032/4142022.html",
+      "date": "2024-06-28",
+      "figure": "玛多县城，一座小桥横跨水道，桥后是蓝顶房屋（第 1 图）",
+      "role": "place",
+      "observed": "小桥和蓝顶房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "745f444060c9040b2f1737c0d632b1212fb93de86d0197a2b943f54ce7db9c0b"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/daocheng342/4075100.html#:~:text=七、稻城县城初体验",
+      "date": "2022-08-06",
+      "figure": "稻城县城雪山广场，红色路灯沿街口排开（“稻城县城初体验”第 6 图）",
+      "role": "place",
+      "observed": "稻城县城初体验段第6图街口红色路灯。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "6482c6006c90c13b8d979146b62c3103d0850b9e8bd2f88b5171010a6eeae25f"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/4spzqlse",
+      "date": "2023-06-17",
+      "figure": "左贡县城的街道，两排楼房之间能看见山坡（正文第 17 图，不含视频）",
+      "role": "place",
+      "observed": "第17幅街尽头山坡。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "34a4e10b1b9383ef6774b3979b9087f8a42289d52b0e0edda2c598bac7ecef85"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5272mgqm",
+      "date": "2023-09-15",
+      "figure": "怒江大桥的拱下，旧桥墩立在江边（正文第 16 图，不含视频）",
+      "role": "place",
+      "observed": "第16幅桥拱下旧桥墩。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "ba567c3ee1c4f2a0838ecab72fc9189878360198c9863719298eb74f6fa0ea2b"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/sh/2023/02-15/9954088.shtml",
+      "date": "2023-02-13",
+      "figure": "上盐井村，钟楼和教堂背后是陡峭的山坡（正文第 3 图）",
+      "role": "place",
+      "observed": "第3幅钟楼、教堂与背后山坡。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "67ebd2921e29f7f7a2832dfb1fec46e75c1772c936112090df85171d4cfd3458"
+      ]
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/8255481",
+      "date": "2026-12-21",
+      "figure": "大二普，雪地小路两旁的木屋与落叶林（正文第 8 图）",
+      "role": "place",
+      "observed": "第8幅雪地小路和木屋，题注大二普。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "26ee1b8f15a9f408e37d7b1c3a8219af691a71ec53f591d1f2e0bc0fe20d482d"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml",
+      "date": "2024-12-02",
+      "figure": "林边的弯道上，浅色的冰伸到水里（第 6 图）",
+      "role": "place",
+      "observed": "第6幅林边弯道的冰面和河水。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "5c4fedc0a8743f5b1fe5151a8cf9847aeedcb1207cdc0680d64868c1af942b5d"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/5ggndxvd",
+      "date": "2025-09-15",
+      "figure": "水流贴着楼脚拐弯，两岸是密排的房子（第 5 天德格县介绍后第 5 图）",
+      "role": "place",
+      "observed": "德格水流从紧贴两岸的楼房间穿过。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "93199adcd768ddcdadd3486078d1ff6d025a42f58998cde76cb346a19974e6f1"
+      ]
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=4",
+      "date": "2026-07-04",
+      "figure": "从空中看剑湖和湖边的田地（第 4 图）",
+      "role": "place",
+      "observed": "剑湖水面和湖边田地，航拍。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "d62527b7fb403d28b633be2e4f28c00cf6240cbcc0318040fc7444ca65ff695f"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12",
+      "date": "2025-04-21",
+      "figure": "四方街，古戏台前的大树给广场投下树荫（第 12 图）",
+      "role": "place",
+      "observed": "戏台和树荫。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "50d1bf3dd8f68a682ce937c8e9dfc0446982a7fefa09e4c8ff36716bb27aeabf"
+      ]
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=2",
+      "date": "2026-07-01",
+      "figure": "7 月的金沙江从两面环住山脚（第 2 页，第 2 图）",
+      "role": "place",
+      "observed": "第二页河水大弯和中间的山脚。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9654894afe5b7a8edc66de106f9dc49bd1ed05b3e970a5ffda4521c2b147e8a9"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+      "date": "2024-12-14",
+      "figure": "日落时，县城岸边的楼房和远处的雪峰（组图第 2 图）",
+      "role": "place",
+      "observed": "第2图岸边建筑与雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "0f98039c70c0a8190dbc1dcce7129b0bad825b107d6b8a0422dec28ba1f348a9"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/4uv8ep52",
+      "date": "2023-07-10",
+      "figure": "穿过“中国江达”牌楼进城（19 时 22 分抵达段第 1 图，正文第 88 图）",
+      "role": "place",
+      "observed": "19时22分段后的江达牌楼。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "a8a0e5ef5c3d9fffe654b0a4bc85a59aeccd8608e0eab4c53a345801ad2c9e2e"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/51kf49uw",
+      "date": "2023-09-26",
+      "figure": "从车行桥望向上游的两道桥拱（9 月 26 日过江段，正文静图第 61 图）",
+      "role": "place",
+      "observed": "可见近处桥栏及上游两孔拱桥。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "faab1ccdc36710cf880cf0293075dbe2d24cda9eb51ac77d2d9f648061605014"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/Qinghai100032/4140881.html",
+      "date": "2024-06-28",
+      "figure": "从栈道一侧望去，国道桥在中间（“通天河大桥”，正文第 29 图）",
+      "role": "place",
+      "observed": "从栈道一侧看中间的桥。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9f19a928f971b4863e6b4f9e086ddb0bebcc566ca6a850a18b1453df72c291f1"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2023/08-04/10055775.shtml",
+      "date": "2023-08-04",
+      "figure": "2023 年馆内，参观者在展墙前听讲解（第 1 图）",
+      "role": "place",
+      "observed": "馆内展墙前有人讲解。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "0105f28f8e2c320f220048323d044f593edef8d0a0ef459643d334154b3d2f08"
+      ]
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+      "date": "2025-08-22",
+      "figure": "俯看白扎村，公路从房屋和盐田之间穿过（第 1 图）",
+      "role": "place",
+      "observed": "第1幅住房和盐田之间的道路。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9e5ca6cd3a1ccc6b4b4e45f4beec05d745076fc7d11128250a171ff2f81458d3"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/photo/20260825/72236cb88d514e19b63061ecb1f9664b/c.html?page=8",
+      "date": "2026-08-24",
+      "figure": "元宝山的主碑从林梢间露出来（第 8 图）",
+      "role": "place",
+      "observed": "第8页为林梢上方的主碑。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "58365ee33dbf3a23e37b4b07774a6208bd7baf0158f1088569cba941ff1311f6"
+      ]
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ruoergai3165/4107258.html",
+      "date": "2023-07-19",
+      "figure": "花湖入口的台阶和廊道（牦牛视频后，正文第 27 张静图）",
+      "role": "place",
+      "observed": "视频后的入口台阶及廊道。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "adafb93ecbb4607a3d31e500bc8197499917e0307e001e60bcd3276496e69310"
+      ]
+    },
+    {
+      "url": "https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html",
+      "date": "2026-09-03",
+      "figure": "班佑村的骑车人，右边是一座红顶建筑（第 1 张署名照片）",
+      "role": "place",
+      "observed": "骑车人右侧是红色建筑。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "39183d538577fb5c834c4524a35b6490b2213b01250835d49543421addaec49e"
+      ]
+    },
+    {
+      "url": "https://www.meipian.cn/54chseye",
+      "date": "2024-04-14",
+      "figure": "暮色中的小金县城，楼房挤在两侧山坡之间（正文第 42 张静图）",
+      "role": "place",
+      "observed": "暮色里的小金县城位于两坡之间。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "96c67481d789a18bca16a2c429f421df9cb226457eb153dea8074940a244ba15"
+      ]
+    },
+    {
+      "url": "https://www.flickr.com/photos/152918949@N03/54346058800/",
+      "date": "2024-10-28",
+      "figure": "黑石城山脊上层层垒起的石堆",
+      "role": "place",
+      "observed": "黑石城山脊石堆，提示登录不遮挡实图。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9f0a638450995a31ce638a6a904999f5ce5a62bfb7a7bc6d692b2514d75f2e7e"
+      ]
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+      "date": "2026-02-21",
+      "figure": "玉龙雪山主峰扇子陡与山前的林坡",
+      "role": "place",
+      "observed": "林坡上方的背光雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "37c2ac8ca363f40a70eebb2baebaa451ed5fa9a1974b7c749c4039f7dbc4c233"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3635307",
+      "date": "2025-11-29",
+      "figure": "从燕子沟看爱德嘉峰，阳光勾出陡峭的岩脊",
+      "role": "place",
+      "observed": "金色陡脊。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "ec06f22b7c195ebc74ac381411a94ee923a18946232ecf880e051d1c26ad4f0c"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+      "date": "2023-06-20",
+      "figure": "格底拉姆草地上的灯塔与帐篷",
+      "role": "place",
+      "observed": "草地上的灯塔和帐篷。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "14782afbcb9c6a2022bbb6e215662bbb29b9073642041ba090b9a3c35737354e"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3778732",
+      "date": "2026-08-20",
+      "figure": "党岭村，房屋沿着两道林坡之间的谷底排开",
+      "role": "place",
+      "observed": "党岭村房屋在两坡之间。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "c157c5e591e532dae675d5b2328576de21986b6f12a9d9a37cbf89b8c0998a66"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3422725",
+      "date": "2024-11-09",
+      "figure": "甲根坝的秋天，房屋掩在金黄的树丛间",
+      "role": "place",
+      "observed": "金黄秋林间的房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "0b17aefe45ab55555fd2bcd2284453feb1fa52e88dda799ed18a5490c5977662"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3544427",
+      "date": "2025-05-25",
+      "figure": "志玛拥措，近岸的石块在浅水下清晰可见",
+      "role": "place",
+      "observed": "岸边浅水可见石块。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "6f0705bd47044a308185a250fb1fc92f3a1e1b3ebc7ced4cfe05b9b7f6e7c3e5"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3423945",
+      "date": "2024-11-17",
+      "figure": "红海子岸边的小路，湖对面是云雾和雪山",
+      "role": "place",
+      "observed": "湖岸前景有细路和车辆，湖对面雪山下有云。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f6b2b64f37a463e2cf8eaaf80afef4a1308b0447a60b2ad848888393633e6b61"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3760092",
+      "date": "2026-07-15",
+      "figure": "章德草原上开满黄花，远处山坳里还有积雪",
+      "role": "place",
+      "observed": "草甸黄花和远处积雪。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "11d0aab9f9ee5d9f307e923c268ae6fa6fda0136576c8e7dbf39722996753752"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+      "date": "2022-12-14",
+      "figure": "兴伊措岸边的石块与流星（多次曝光拼接）",
+      "role": "place",
+      "observed": "岩石与星空，保留多次曝光拼接。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "7564b1252fdbde943b0c499d9eea0138af2aeec17f0723323d881209f893fd1d"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3635231",
+      "date": "2025-11-30",
+      "figure": "磨西镇的屋顶上方，中山峰的雪壁从云里露出来",
+      "role": "place",
+      "observed": "屋顶和远山。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "dd8d21f06268c4542e131c8db4381763938f9d14261a1e229d8e7c95f2dfcb7d"
+      ]
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/3165/4107258.html#:~:text=若尔盖县城一瞥",
+      "date": "2023-07-18",
+      "figure": "若尔盖县城，路旁低矮的房屋上方铺着一层晚云（图注“若尔盖县城一瞥”）",
+      "role": "place",
+      "observed": "晚云下的房屋。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8cafdb7b592126e23f47cba7bf31877e19c58fa911057046922cc433de147fc6"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3439666",
+      "date": "2023-10-29",
+      "figure": "党岭葫芦海，岸边的落叶松和远处的雪峰映在湖里",
+      "role": "place",
+      "observed": "黄林和雪峰的倒影。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "1ebaf3c37356610fc940356c1936a441250d231f688fc82fdb6f28069fbdf0da"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3553330",
+      "date": "2025-06-07",
+      "figure": "巴塘夏邛镇，县城边的麦田沿河铺开",
+      "role": "place",
+      "observed": "麦田和河弯。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9780ae5bdaa36ae3cc04e18ebd1b05fba709e0c2dab8e297c76ff1a6d946799c"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3631365",
+      "date": "2025-11-10",
+      "figure": "冲古草甸，溪水绕过草地，远处是夏诺多吉",
+      "role": "place",
+      "observed": "河流、草地和牛群。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "996f696c7bcbf514827e79135aeae6cffda9f533b738a1e5babbb6a65cfc7d24"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3601089",
+      "date": "2022-07-26",
+      "figure": "冲古寺的金顶露出树林，背后是仙乃日的雪壁",
+      "role": "place",
+      "observed": "金顶后有雪山。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "86f4226e8ff9961a848d73c6c3bf94e6301c1fe6489054eb6ea1449a2294f9cd"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3697733",
+      "date": "2025-11-19",
+      "figure": "德格印经院，两排回廊夹着狭长的院子",
+      "role": "place",
+      "observed": "两边回廊和中间的院子。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "572174841bb7d4ba5da3958d2e1c6ce2dd3ad2237d2331f2b639e51a2fbee44e"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3866197",
+      "date": "2026-09-23",
+      "figure": "从孔玛寺观景台俯看甘孜县城，街区沿河延伸",
+      "role": "place",
+      "observed": "县城及前景金草，机位取孔玛寺观景台总注，图中河流不突出。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "b88bb4883c8223373897e146496297026df88c350c2920be1dc71c244b084040"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3769844",
+      "date": "2025-07-29",
+      "figure": "清晨的格聂主峰，阳光先照亮峰顶和雪壁",
+      "role": "place",
+      "observed": "晨光照亮雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "de4848dce0cb70d68f2c94dd00e7204445acd6a8a1d9849eee5ddf154db75d78"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3880096",
+      "date": "2026-10-07",
+      "figure": "俯看雪后的夹金山垭口，公路从山脊两侧盘上来",
+      "role": "place",
+      "observed": "雪地中的公路分布在山脊两侧。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "5412b366edfdec23a1a31eb9ed7384bcf8ec4a747c7233d1c05a86cad9e7409f"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3887878",
+      "date": "2026-10-29",
+      "figure": "丹巴甲居藏寨，白墙和红色屋檐散布在秋林间",
+      "role": "place",
+      "observed": "秋林和藏房。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "2a0f297946104a924931177d214294dbef5700dbbb746ef048d82f1e4b90cbf6"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3733680",
+      "date": "2026-05-24",
+      "figure": "俯看康定城，街道和楼房沿着狭长的河谷展开",
+      "role": "place",
+      "observed": "河谷狭长，沿线有建筑。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "bb770e4c96dec3c771c055f2779c26d0afb6bf77d1660480ceeec5ddaa75d46b"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3446858",
+      "date": "2024-12-03",
+      "figure": "毕棚沟龙王海，岸边的树林倒映在绿水里",
+      "role": "place",
+      "observed": "林木倒影。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "9aad22da68d6cdc16581a5aaf9807c642f12ad6df3d40a045469e4b8af15eeb5"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3886645",
+      "date": "2025-11-04",
+      "figure": "双桥沟隆珠措，雪山的倒影一直伸到岸边的石滩",
+      "role": "place",
+      "observed": "石滩旁雪山的倒影。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "5fd97cbad3c3acff5e4ed119988e505adf682970f71978b1b33b4a7f47c1106a"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3759267",
+      "date": "2026-07-10",
+      "figure": "洛绒牛场，木栈道沿着草地伸向山谷深处",
+      "role": "place",
+      "observed": "绿色草地和木栈道。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "74d6bb6ba73a0b1d387e63f4f11742e3b8350fb48c1f3e7e6e4003d22e9fd407"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3777539",
+      "date": "2025-08-02",
+      "figure": "天刚亮的磨西古镇，两排木楼夹着石板路",
+      "role": "place",
+      "observed": "清晨石板路。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8aa7cfb5a1522ea65b0e30b65520ef7fb88c4dff59d3f52d016751a32410bc2f"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3366608",
+      "date": "2023-10-28",
+      "figure": "毕棚沟磐羊湖，雪后湖水在两侧山坡间露出一线蓝绿",
+      "role": "place",
+      "observed": "雪间蓝绿色湖水。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f979680ef6a0d3b4a6816c0810698e7b8510c88229c7920e5e2156738e1e9336"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3631371",
+      "date": "2025-11-09",
+      "figure": "仙乃日山脚的珍珠海，岸边的落叶松已经转黄",
+      "role": "place",
+      "observed": "湖边落叶松。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "6e38e90a4485f2e0eb7d682e0e1b4bffb30cfa1ec5c6505526badb72bbbe7826"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3421977",
+      "date": "2024-11-01",
+      "figure": "桑堆红草地，成片的红色水蓼之间露出水面",
+      "role": "place",
+      "observed": "湖边红草。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "7007afcfe9c641919557d699807091727e1ef77c984f9059eb7cef73dad230aa"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3623710",
+      "date": "2025-11-09",
+      "figure": "幺妹峰的峰顶和雪壁已经照到阳光，山脚还在阴影里",
+      "role": "place",
+      "observed": "左侧雪壁大面积明亮，阴影在山脚及近景。初稿左侧山壁限定有疑，已核对为峰顶雪壁亮、山脚在阴影里。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e4783f17e84cdcdf038a6bda53d19928374e4565786da1131255a0e9c293e3fb",
+        "4fc9b5d2d17bb797bf88ccba50e002dd04f509b1e24e0ffc90ea232e60e86a63"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3617025",
+      "date": "2025-10-30",
+      "figure": "俯看四姑娘山镇，街区在两条山谷的交会处展开",
+      "role": "place",
+      "observed": "两条沟谷交会处。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "cc5778c6e6084bc59923db8357059db828faf2bc34d848b2a36d9b17c513b68b"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3423765",
+      "date": "2024-11-10",
+      "figure": "塔公草原，浅水中映出人影和远山",
+      "role": "place",
+      "observed": "远山和浅水中的人影。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e7091e9f72a070ff0410767cc06e8c13cc9fe1e33dd4ede0bcce9d2b36b43c0e"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3732244",
+      "date": "2026-04-27",
+      "figure": "俯看映秀镇，街区在河道和山脚之间铺开",
+      "role": "place",
+      "observed": "山脚和河岸之间的镇子。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "901f12a0481a820af5711360db655d9622163c54f695635fecbc85c3611ad512"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3884348",
+      "date": "2026-10-15",
+      "figure": "树梢上方露出的仙乃日雪壁",
+      "role": "place",
+      "observed": "林木上方的雪壁。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "e8d9e03e77375cfcdad4ddfca72f97404969b2d5e0cbcfb166b67e83b1b86a92"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3351235",
+      "date": "2024-05-31",
+      "figure": "夏诺多吉，金色的山脊从峰顶向两边落下",
+      "role": "place",
+      "observed": "金色山脊，山名取原图题名，不推断时段。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "8b154c55c33a5eaaed8489b1284a74add6fa6aa8ef97fbf32f1ed29adaa2265f"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3631373",
+      "date": "2025-11-10",
+      "figure": "雪后的五色海，湖岸凹进去的地方积着一圈白雪",
+      "role": "place",
+      "observed": "湖边积雪。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "486a9bd054e206f27c9ccc4c2b17003190603d81986c69d2f67df55e6dde626f"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3390616",
+      "date": "2024-08-24",
+      "figure": "俯看雅江县城，雅砻江在楼房之间转弯",
+      "role": "place",
+      "observed": "县城中的大弯。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "03a8ce1b50e26b5234faf8e45a47e5e6a2c0ce994b07f80efadf52d9b9b61a4d"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3563071",
+      "date": "2025-06-29",
+      "figure": "从雅拉友措上空看湖岸和背后的雅拉雪山",
+      "role": "place",
+      "observed": "山下碧湖。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "f250735e0cd8b9cd2f0ad0052d518a9d5745bff4ac8b69cc19f768b235edcfb0"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3351310",
+      "date": "2023-10-23",
+      "figure": "央迈勇，尖顶下的雪壁被前方两道山脊夹在中间",
+      "role": "place",
+      "observed": "两道山脊间的雪峰。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "724ec14c6d8a0a3c3284eca4e59087e79d6a3919146574d3d9c084be2f46b650"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3741741",
+      "date": "2026-06-10",
+      "figure": "雀儿山东麓的新路海，浅色沙滩沿湖岸伸向林边",
+      "role": "place",
+      "observed": "浅色沙滩伸到林边。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "fd97fd5bbd9807c44e5dab4bcc28a89d525804b83ea8ebbfb9e129a238d926cb"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3389602",
+      "date": "2024-08-21",
+      "figure": "折多山垭口，公路和停车场沿山坡排开",
+      "role": "place",
+      "observed": "公路转弯与车辆，停车场取自说明，缩图上较难分辨停车区边界。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "487857308df7f8c5a4a56cebf1e1c15c94ff0b4c2ec68c504df3e3e1af7f36c4"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3426342",
+      "date": "2024-05-23",
+      "figure": "木格措，岸边的石头后面是开阔的湖面，远处还留着积雪",
+      "role": "place",
+      "observed": "近岸有大石。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "acd29fa60a08ea5a349b37942fa316bb3a4fe94619e4b989e0e0abeca13bd2e0"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3772067",
+      "date": "2026-08-09",
+      "figure": "马尔康主城区，半程马拉松的跑者经过街边的壁画",
+      "role": "place",
+      "observed": "壁画和跑者。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "703714d2d3eaa234283dc4524609d9b14457c051d5c1fe8cbd9911eaa83d8d1a"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3222216",
+      "date": "2023-07-17",
+      "figure": "俯看新都桥镇，山坡上的光斑落在镇子两侧",
+      "role": "place",
+      "observed": "斑驳山坡和镇子。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "c9d693c60466ddb6f3a6585e23e6f70e091fb89e638c82163aeb7116afc3b9b2"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3842000",
+      "date": "2026-09-05",
+      "figure": "雅家埂红石滩，红色石块间夹着几块灰白的石头",
+      "role": "place",
+      "observed": "红石和浅灰色石块。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "967145ce24beae5c61332f4be62d601c6b6c276ee36b53c799e5d1288441b246"
+      ]
+    },
+    {
+      "url": "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml",
+      "date": "2026-10-22",
+      "figure": "从郭吾村口的石碑旁仰看坡上的石屋和古堡（正文唯一一图）",
+      "role": "place",
+      "observed": "村口石碑和坡上建筑。",
+      "proofDate": "2026-12-27",
+      "sha256": [
+        "a46106b9ec6d9299df750a15ff2bb6be2f561d1ef76b5f75c57b9a1605ba9375"
+      ]
+    }
+  ]
+}

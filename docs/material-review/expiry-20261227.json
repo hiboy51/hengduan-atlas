@@ -1,0 +1,228 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "method": "按首次失效日分段。selected 仅列整项可换的来源。其余保留原日期，未用新发报道给原图或论文续期。",
+  "items": [
+    {
+      "scope": "landmark/shuangqiao",
+      "old": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+      "query": "\"雙橋溝\" \"四姑娘山\" 2月 冬天 February 2023 OR 2024 OR 2025 OR 2026 site:flickr.com OR site:commons.wikimedia.org / \"Shuangqiaogou\" \"February\" Siguniang Sichuan river winter site:flickr.com OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com / \"双桥沟\" \"四姑娘山\" 大渡河 人参果坪 隆珠措 冰雪 site:commons.wikimedia.org OR site:flickr.com OR site:openverse.org 2025 OR 2026 / \"หุบเขาซวงเฉียวโกว\" \"กุมภาพันธ์\" 2024 2025 2026 site:flickr.com OR site:commons.wikimedia.org / \"四姑娘山\" 双橋溝 February 雪 2025 OR 2026 site:unsplash.com OR site:pexels.com OR site:pixabay.com OR site:commons.wikimedia.org / site:2bulu.com \"双桥沟\" \"2月\" 2026 双桥沟 徒步 四姑娘山 双桥沟 2026-02 人参果坪 雪 / site:meipian.cn \"双桥沟\" \"人参果坪\" \"2月\" 2026 春节 云杉 双桥沟 岸边 河水 雪 / site:8264.com OR site:2bulu.com \"双桥沟\" \"2月\" 2025 冬季 2025-02 双桥沟 红杉林 小溪 旅行 / site:meipian.cn \"双桥沟\" \"2025年2月\" 四姑娘山 大雪 溪水 雪地 步道 / \"双桥沟\" \"2026年2月\" 四姑娘山 栈道 旅游日记 雪景 照片 自驾 徒步 after:2026-01-31 / site:qunar.com OR site:you.ctrip.com OR site:youxiake.com \"双桥沟\" \"人参果坪\" \"2月\" 2025 2024 大雪 四姑娘山 游记 具体行程 after:2024-02-01 / \"四姑娘山\" \"双桥沟\" 雪 after:2026-02-01 before:2026-03-15 site:meipian.cn OR site:you.ctrip.com OR site:2bulu.com / \"双桥沟\" \"春节\" 四姑娘山 2025 site:meipian.cn OR site:you.ctrip.com OR site:2bulu.com after:2025-02-01 before:2025-03-01 / \"四姑娘山\" \"双桥沟\" 新年 春节 2024年2月 after:2024-02-09 before:2024-03-31 site:meipian.cn OR site:you.ctrip.com OR site:2bulu.com / \"2024年2月\" \"双桥沟\" 旅行日记 四姑娘山 冬日 人参果坪 自驾 川西 春节 游记 冰雪 / \"2025年2月\" \"双桥沟\" 雪地 溪流 人参果坪 四姑娘山 游记 春节 自驾 日记 / \"双桥沟\" \"2月\" 溪流 四姑娘山 林间 \"摄\" 2025 2024 2026 site:scph.cn OR site:skphoto.cn OR site:people.com.cn OR site:scol.com.cn / \"双桥沟\"  \"2月\" 四姑娘山 春节 现场 \"摄\" 风光 2026年2月 游人 照片 after:2026-02-01 before:2026-03-01 / \"Shuangqiao\" \"February\" snowy stream \"Siguniang\" 2025 2026 photos visited in February blog hiking ice snow Siguniang valley / \"Shuangqiaogou\" \"February\" 2026 2025 river snow landscape China photo blog trip report February hiking ice Sichuan / \"雙橋溝\" \"2月\" \"人參果坪\" 四姑娘山 2024 2025 春節 大雪 遊記 site:pixnet.net OR site:blog.udn.com OR site:hiking.biji.co OR site:blogspot.com / \"ซวงเฉียวโกว\" \"กุมภาพันธ์\" สี่ดรุณี ก.พ. 2568 หิมะ รีวิว กุมภาพันธ์ แม่น้ำ ภาพ site:pantip.com OR site:readme.me OR site:blogspot.com / \"สี่ดรุณี\" \"ก.พ.\" ซวงเฉียวโกว กุมภา 2025 2026 ลำธาร หิมะ ทริป รีวิว รูปภาพ site:pantip.com OR site:readme.me / \"四姑娘山\" \"双橋溝\" \"2月\" 2025 2026 冬 観光記 雪 旅行記 川 渓谷 site:note.com OR site:4travel.jp OR site:ameblo.jp / \"双桥沟\" \"2026-02\" 记录 徒步 四川省 小金县 轨迹 site:2bulu.com OR site:foooooot.com OR site:liangbulu.com / \"双桥沟\" \"2025-02\" 徒步 轨迹 四姑娘山 site:2bulu.com OR site:foooooot.com OR site:8264.com OR site:hiking.biji.co / site:sgns.cn  \"双桥沟\" \"2月\" 2026年 春节 雪 游客 实拍 素裹 雪后 双桥沟 人参果坪 / \"双桥沟\" \"2026年2月\" 双桥沟 冰雪 摄于 拍摄于 影像 摄影师 原创 日期 川西风光 摄影作品 双桥沟 / \"双桥沟\" \"2月\" 摄于 春节 雪 四姑娘山 site:500px.com.cn OR site:zol.com.cn OR site:fengniao.com OR site:itphotograph.com OR site:photo.poco.cn OR site:xitek.com / \"双桥沟\" \"2月\" \"四姑娘山\" 自驾 冬季 春节 川西 2025 2026 2024 site:club.autohome.com.cn OR site:xcar.com.cn OR site:bbs.xiaopeng.com OR site:bbs.8264.com OR site:post.smzdm.com / \"双桥沟\" 河谷 溪流 春节 2月 四姑娘山 雪后 栈道 2026 2025 / \"撵鱼坝\" \"2月\" 四姑娘山 二月 大雪 旅行 摄于 雪后 双桥沟春节 2026年 2025年 -攻略 -携程 -门票 / \"双桥沟\" \"2月\" \"春节\" 人参果坪 四姑娘山 初五 照片 2024年 川西 -攻略 -团 -门票 site:meipian.cn OR site:mafengwo.cn OR site:youxiake.com / \"二月的四姑娘山\" \"双桥沟\" 雪 川西 2024 2025 2026 摄影 旅拍 现场 / \"二月的双桥沟\" OR \"2月的双桥沟\" 四姑娘山 雪 厚厚 一片 记录 川西 2023 2024 2025 2026 / \"双桥沟\" \"大年初\" \"四姑娘山\" 春节 2024年2月 或 2026年2月 自驾 记录 雪 site:mafengwo.cn OR site:you.ctrip.com OR site:meipian.cn OR site:blog.sina.com.cn OR site:qunar.com / \"双桥沟\" \"2月\" \"四姑娘山\"  赏雪 成都 冬季 摄影师 春节 2026 2025 2024 雪山 漂流 site:news.cn OR site:chinanews.com.cn OR site:people.com.cn OR site:photo.cctv.com OR site:scphoto.cn / site:vcg.com \"四姑娘山双桥沟\"  \"雪\" “游客” 红衣 雪地 河流 摄于 2025年2月 OR 2026年2月 OR 2024年2月 / \"四姑娘山双桥沟\" \"视觉中国\" 雪地 林间 2026年2月 雪山 双桥沟 旅客 摄影 组图 拍摄 / \"2023 12/23-24 四姑山双桥沟和长坪沟两日游\" 携程 游记 人参果坪 作者 斯古拉措 / \"双桥沟\" \"人参果坪\" \"2月\" 蒙雪 \"白塔\" 摄影 摄于  旅行 雪 景色 冬季 红杉林 2025 2026 site:vcg.com OR site:500px.com.cn OR site:699pic.com OR site:huaban.com",
+      "checked": [
+        "https://www.flickr.com/photos/bychu/54157074342",
+        "https://unsplash.com/photos/a-white-stupa-sits-on-a-snowy-hillside-with-trees-UgOvkmSj8Ps",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=N5ejgrLB03o5uN19o8rzWA%3D%3D&type=1",
+        "https://www.sgns.cn/info/news/6213-2025-02-04-02-11-17",
+        "https://note.com/aobadai_mfg/n/n52cf7e14e042",
+        "https://www.sgns.cn/info/news/6448-2026-02-19-05-48-56",
+        "https://www.littlenomadid.com/haizi-shuangqiao-valley-siguniangshan/",
+        "https://www.sichuantravelguide.com/siguniangshan-travel-guide/weather-season/winter.html",
+        "https://my.trip.com/moments/detail/xiaojin-3110-128022708?locale=en-MY",
+        "https://you.ctrip.com/travels/siguniangshan143878/4122453.html",
+        "https://you.ctrip.com/travels/siguniangshan143878/t2-c4-g3",
+        "https://gs.ctrip.com/html5/you/travels/143878/4122453.html",
+        "https://www.xkb.com.cn/articleDetail/545410"
+      ],
+      "selected": [],
+      "note": "二月地面溪道、覆雪石滩和两岸林带仍缺比旧片更新的同用途实拍。景区 2025 年春节组图未核单图拍摄日，2026 年二月现场图见草地与水沟，无积雪。《新快报》组图尚未定位到 VCG 原片。携程 4122453 第一日人参果坪段有溪流和两侧坡面，摄于十二月且岸边未覆雪。保留原片至 2027-02-04，原有十二月外链单独保留，不计作二月替代。",
+      "date": "2022-02-04",
+      "subject": "双桥沟二月积雪与溪流",
+      "firstExpired": "2027-02-05"
+    },
+    {
+      "scope": "text",
+      "subject": "泸沽湖四川岸与北岸崖边",
+      "old": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+      "date": "2022-03",
+      "firstExpired": "2027-03-02",
+      "query": "\"洛洼（北）\" \"五支洛\" 保护规划 2024 2025 凉山 盐源 / \"密洼村\" \"舍垮村\" 四川 泸沽湖 环评 2025 2024 / 盐源县泸沽湖镇 国土空间规划 2025 \"洛洼\" 后龙山 北村 / \"洛洼北村\" \"洛洼南村\" 草海 2024年 2025 2026 -site:sc.gov.cn / \"后龙山\" \"洛洼北\" \"五支洛\" 2025 盐源县 环湖路 2026 -site:sc.gov.cn / \"泸源崖\" \"达祖\" site:gov.cn -site:sc.gov.cn 盐源 2025 / 泸沽湖 四川省泸沽湖旅游景区保护条例 泸沽湖镇 村庄规划 环境影响报告书 2024 2025 2026 filetype:pdf -site:sc.gov.cn / \"泸沽湖\" \"五支洛\" \"密洼\" -site:sc.gov.cn 雨污 管网 治理 片区 / \"泸沽湖\" \"洛洼北\" \"后龙\" -site:sc.gov.cn 官方 船码头 2026 / \"洛洼北\" \"洛洼南\" 泸沽湖 后龙山 环湖 徒步 after:2023-01-01 site:2bulu.com OR site:meipian.cn OR site:you.ctrip.com OR site:scol.com.cn / \"洛洼北\" \"五支洛\" \"女神湾\" after:2023-01-01 走婚桥 草海 北岸 徒步 / 泸沽湖 \"泸源崖\" \"小落水\" \"达祖\" after:2023-01-01 川滇 环湖 2026 2025 2024 徒步 / site:liangshan.gov.cn OR site:yanyuan.gov.cn OR site:lsz.gov.cn 泸沽湖 风景区 \"五支洛\" \"洛洼\" \"密洼\" 2024 2025 规划 / \"舍垮\" \"密洼\" 走婚桥 \"五支洛\" 2024 2025 泸沽湖 保护 治理 生态修复 招投标 施工 四川省 -site:sc.gov.cn / \"洛洼北\" \"洛洼南\" 大草海 四川 泸沽湖 两岸 万亩 湿地 环湖 2025 2024 2026 / \"泸沽湖\" \"洛洼北村\" 草海 五支洛 旅游 雅安 西昌 环湖 游记 藏区 -site:sc.gov.cn / \"泸源崖\" \"达祖村\" 2025年 2026年 小落水 骑行 骑记 site:2bulu.com OR site:thepaper.cn OR site:gov.cn / \"泸沽湖\" \"舍垮\" \"密洼\" \"走婚桥\" 2024年 2025年 骑行 环湖 按日期 旅行日志 实录 省界 泸源崖 2bulu",
+      "checked": [
+        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+        "https://sichuan.scol.com.cn/ggxw/202602/83204555.html",
+        "https://cbgc.scol.com.cn/news/6740614",
+        "https://touch.travel.qunar.com/youji/7845746",
+        "https://www.sohu.com/a/590202857_121119239",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
+      ],
+      "selected": [],
+      "note": "保留。核原规划第 12 页景区（1）（3）（4）及第 27 页附表。2025 转山节分列洛洼南北码头，2026 开工地点仅洛洼北码头，均不足以区分两处村点。2024 游记记泸源崖向东至达祖，未核小洛水一侧道路与崖顶节点。两步路可补舍垮、密洼段，不能代五支洛、后龙山两侧和洛洼南北村。云南规划不补四川村名。未用转载的同一规划、图片和项目新闻刷新日期。",
+      "affected": 15
+    },
+    {
+      "scope": "text",
+      "subject": "梅龙沟口与专题第 1 节",
+      "old": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+      "date": "2022-03-28",
+      "firstExpired": "2027-03-29",
+      "query": "\"阿娘寨\" \"20 m\" 梅龙沟 滑坡 堰塞坝 2024年 2025 2026 左岸 / \"Aniangzhai\" \"20 m\" river shift \"Meilong\" 2024 2025 2026 flood dam left bank 2h / \"梅龙沟\" \"20m\" 阿娘寨 坡脚 \"溃决\" 2020 after:2022-10-01 泥石流 洪水 改道 河道 冲刷 / \"Aniangzhai\" \"river channel\" \"20 m\" Danba 2 hours \"Meilong\" after:2023-01-01 -site:frontiersin.org -site:researchgate.net / \"Aniangzhai\" reactivation \"2020\" debris flow scouring Xiaojinchuan river after:2024-02-01",
+      "checked": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+        "https://www.sciencedirect.com/science/article/abs/pii/S001379522100291X",
+        "https://www.researchgate.net/publication/355123495_A_monitoring_method_integrating_terrestrial_laser_scanning_TLS_and_unmanned_aerial_vehicles_UAVs_for_different_landslide_deformation_patterns ; rewritten summary of https://www.researchgate.net/publication/355123495_A_Monitoring_Method_Integrating_Terrestrial_Laser_Scanning_and_Unmanned_Aerial_Vehicles_for_Different_Landslide_Deformation_Patterns",
+        "https://research.uni-hannover.de/en/publications/the-june-2020-aniangzhai-landslide-in-sichuan-province-southwest-/",
+        "https://www.mdpi.com/2072-4292/15/2/369"
+      ],
+      "selected": [],
+      "note": "保留。Ning 等图 2F/G 附近、溃坝洪水段核溃决约两小时及向左约 20 米。新遥感调查仅支持河岸和坡脚过程，不能以滑坡位移或单月位移替代横移。旧湖年代另查谢佐彬等。",
+      "affected": 3
+    },
+    {
+      "scope": "text",
+      "subject": "木格措主入流与出口",
+      "old": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.859471/full",
+      "date": "2022-04-13",
+      "firstExpired": "2027-04-14",
+      "query": "\"Muge Co\" \"Yala\" outlet lake inflow northwestern 2023 2024 2025 \"Mugecuo\" site:sciencedirect.com OR site:mdpi.com OR site:frontiersin.org / 木格措 \"西北\" \"东北\" 雅拉河 湖水 补给 康定 2024年 2025年 湖泊 沉积物 / \"Lake Mugeco\" \"northeast\" outlet northwestern inflow 2024 2025 2026 lake Muge Co lake Yala / \"Mugeco\" \"Yala River\" since 2023 after:2022-09-01 lake \"northwest\" Sichuan fault earthquake Lake Sediments / \"Mugeco Lake\" inflow outflow streams 2025 Kangding alpine \"Mugeco\" 2024 \"Mugecuo\" lake stream site:sciencedirect.com OR site:mdpi.com OR site:springer.com / 木格措 野人海 出水口 雅拉河 西北 入湖口 康定 after:2022-12-01 四川 东北 / \"Mugeco\" Xianshuihe Fault lacustrine surface runoff inlet lake earthquake \"river\" sediments after:2023-01-01 -site:frontiersin.org -site:researchgate.net / \"Muge Co\" alpine lake Yala east Tibetan Plateau outlet surface water earthquake 2024 2025 2026 Muge Lake after:2022-09-01",
+      "checked": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.859471/full",
+        "https://www.researchgate.net/publication/286636928_Climate_and_tectonic_effects_on_Holocene_development_of_an_alpine_lake_Muge_Co_SE_margin_of_Tibet",
+        "https://www.sciencedirect.com/science/article/pii/S0031018224004139",
+        "https://www.kangding.gov.cn/gsgg/article/106302"
+      ],
+      "selected": [],
+      "note": "保留。现用文献 Study Area 及图 1C 同时核实西北侧主补给、东北单出口及雅拉河。较新 Muge Co 古震沉积研究检索摘要未见三者齐备，原刊正文未能打开。原文所据早期湖泊研究超期。水利局划界公示不据题名推断湖泊主入流。",
+      "affected": 1
+    },
+    {
+      "scope": "text",
+      "subject": "虎跳峡高路三处地名和沿线次序",
+      "old": "https://www.thepaper.cn/newsDetail_forward_17632239",
+      "date": "2022-04-15",
+      "firstExpired": "2027-04-16",
+      "query": "\"本地湾\" \"核桃园\" \"桥头\" 徒步 虎跳峡 中途客栈 2025 2026 site:gov.cn OR site:yunnan.cn OR site:news.cn OR site:people.com.cn / \"本地湾\" \"核桃园\" \"桥头\" 虎跳峡 高路 徒步 玉龙雪山 岩壁 2025 2026 迪庆州 记者 / \"虎跳峡\" \"本地湾\" \"核桃园\" 高路 村 2025 2026 after:2024-01-01 site:shangri-la.cn OR site:yn.cn OR site:gov.cn OR site:news.cn OR site:paper.cn OR site:thepaper.cn / \"Tiger Leaping Gorge\" \"Bendiwan\" \"Walnut Garden\" Qiaotou 2025 2026 high trail after:2024-01-01 / \"虎跳峡镇桥头\" \"本地湾\" \"核桃园\" \"中峡江边\" before:2022-04-14 / \"虎跳峡镇桥头\" \"本地湾\" \"核桃园\" \"中峡江边\" 2025 2026 徒步 after:2022-10-01 / \"本地湾\" \"核桃园\" \"中虎跳\" \"桥头\" 徒步 高路 2026 2025 after:2024-06-01 site:2bulu.com OR site:you.ctrip.com OR site:meipian.cn / \"桥头\" \"本地湾\" \"核桃园\" \"中虎跳\" 2024年 2025年 2026年 高路 徒步 旅行日记 现场 记录 site:meipian.cn OR site:2bulu.com / \"半途\" \"核桃园\" \"Halfway\" 中虎跳 本地湾徒步 桥头 纳西雅阁 大具 2025 高路 漫记 游记 2026 site:you.ctrip.com OR site:2bulu.com / 虎跳峡 \"本地湾\" \"虎跳峡镇\" 高路 after:2024-01-01 site:cn 迪庆州 徒步 记者",
+      "checked": [
+        "https://www.thepaper.cn/newsDetail_forward_17632239",
+        "https://society.yunnan.cn/system/2024/07/17/033147190.shtml",
+        "https://caa1993.org.cn/content/67/1043.shtml",
+        "https://www.youxiake.com/gonglue/view?id=3307",
+        "https://www.asia-hikes.com/yunnan-china-tiger-leaping-gorge/",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+        "https://www.xgll.com.cn/cityMini/site/content/1305420250723175543.html"
+      ],
+      "selected": [],
+      "note": "保留。2024 云南网推荐线路与 2022 李思达原稿逐字同序，更早中国探险协会有相近两日安排，不据后刊日期给同一路单续期。2025 香格里拉网独立采访可补本地湾，2023 原帖可补桥头入口。未核实同一次实走本地湾经中峡江边至核桃园，沿途树园不能视为村点。",
+      "affected": 8
+    },
+    {
+      "scope": "text",
+      "subject": "雪宝顶与黄龙沟、两河分水地带",
+      "old": "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml",
+      "date": "2022-04-18",
+      "firstExpired": "2027-04-19",
+      "query": "site:gov.cn \"雪宝顶\" \"5588\" \"涪江\" \"岷江\" 岷山主峰 分水岭 2025 2026 / site:abazhou.gov.cn \"雪宝顶\" \"5588\" 岷山主峰 海拔 2024年 2026年 2025年 / \"岷山主峰\" \"雪宝顶\" \"5588\" 黄龙 site:gov.cn OR site:news.cn OR site:sc.gov.cn after:2023-01-01 / \"雪宝顶\" \"岷江\" \"分水岭\" \"涪江\" 黄龙沟 after:2023-01-01 / \"雪宝顶\" \"5588\" 2026 主峰 黄龙沟 景区 site:people.com.cn OR site:scol.com.cn OR site:gov.cn / \"雪宝顶\" \"分水岭\" \"岷江\" \"涪江\" site:gov.cn -site:abazhou.gov.cn after:2022-08-01 四川 黄龙 / \"雪宝顶\" \"分水岭\" \"涪江\" \"岷江\" \"松潘\" 黄龙 2024 2025 2026 川观 新闻 中国国家地理 site:cn -site:abazhou.gov.cn / \"冬日雪宝顶\" 张成亮 5588 松潘 \"群峰拥圣山\"",
+      "checked": [
+        "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104052/202204/63c1d56f8ec94cf38a232712cee551b9.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202409/82600855.html",
+        "https://www.hc.gov.cn/zjhc/yxhc/gwyqdhc/202504/t20250430_14576487.html",
+        "https://zhongguodiqing.cn/msms/ms/201812/t20181205_4788782.shtml",
+        "https://www.songpan.gov.cn/spxrmzf/c100050/202611/1dc63eccbb014b1ab6dda9207ef713ea.shtml",
+        "https://ent.scol.com.cn/ty/202606/83276315.html"
+      ],
+      "selected": [],
+      "note": "保留原文对雪宝顶一带岷江与涪江分水地带、黄龙沟方位的明确说明。可单换峰高出处。合川介绍的是岷山为长江黄河分水岭，不能抵此处具体两支流的分水位置。",
+      "affected": 4
+    },
+    {
+      "scope": "text",
+      "subject": "玉龙群景的蓝月谷与白水河",
+      "old": "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html",
+      "date": "2022-04-27",
+      "firstExpired": "2027-04-28",
+      "query": "\"蓝月谷\" \"玉龙雪山\" 2025 2026 冰川公园 索道 site:lijiang.gov.cn OR site:gov.cn 玉龙县 丽江 景区 游览 / site:mct.gov.cn \"蓝月谷\" \"玉龙雪山\" 丽江 2024 2025 2026 纳西 / \"蓝月谷\" \"白水河\" \"听涛\" 玉龙 东麓 湖泊 2026 2025 2024 site:gov.cn OR site:yunnan.cn OR site:lijiang.cn OR site:ynxc.gov.cn OR site:news.cn / 白水河 四个湖泊 蓝月谷 玉龙雪山 东麓 2025 2026 云南 记者 丽江 雪山管理局  after:2023-01-01 / \"云南丽江蓝月谷\" \"虎遵会\" \"多个大小不一\" site:m.people.cn OR site:people.com.cn OR site:peopleapp.com / \"很美很惊艳\" \"梦幻蓝月谷\" \"赵庆祖\" 丽江融媒 7月17日 7月16日 / \"玉液湖\" \"蓝月谷\" \"白水河\" 东麓 2025年 2026年 听涛 生态修复 项目 研究 蓝月谷 白水河 级联 玉龙雪山 -site:people.com.cn",
+      "checked": [
+        "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html",
+        "https://yn.people.com.cn/n2/2026/1008/c372453-41716279.html",
+        "https://www.lijiang.cn/article/109868.html",
+        "https://www.ynxc.gov.cn/html/2025/dongtailunbo_0804/3028683.html",
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+        "https://www.lijiang.cn/article/154860.html",
+        "https://www.lijiang.cn/article/129554.html"
+      ],
+      "selected": [
+        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+        "https://www.lijiang.cn/article/154860.html",
+        "https://www.lijiang.cn/article/129554.html"
+      ],
+      "note": "可替换。云南规划文本第 12、25 页把玉龙雪山景区蓝月谷与白水河对应，丽江融媒 2025 原稿列同谷四湖，2024 丽江广播节目明确玉龙雪山东麓。结合图中既有水面核地形，不依枚举顺序说明上下游。2026-10-08 人民网虎遵会稿检索页有湖泊串联描述，原站 HTTPS 证书域名不符，不采用转载页。未取照片或湖面高程。",
+      "affected": 1
+    },
+    {
+      "scope": "text",
+      "subject": "色曲河口在金沙江左岸",
+      "old": "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+      "date": "2022-05",
+      "firstExpired": "2027-05-02",
+      "query": "\"色曲\" \"岗托\" \"金沙江\" 入汇 德格 环评 金沙江上游 2024 2025 2026 filetype:pdf / \"色曲\" \"岗托\" 汇入金沙江 德格县 2025年 2026年 色曲河 site:gov.cn / \"色曲\" \"左岸\" \"金沙江\" 德格 支流 after:2022-07-01 环境影响报告书 岗托 上游 金沙江 四川 / 金沙江岗托水电站 坝址 \"色曲\" 左岸 水文 site:chd.com.cn OR site:powerchina.cn OR site:gov.cn after:2022-08-01 / \"德格色曲\" 支流 左岸 水电站 研究 \"岗托\" 2026 2025 电建 项目 2024 / 金沙江 \"色曲\" \"左岸支流\" 德格 \"岗托\" 2024 filetype:pdf -site:files.gzz.gov.cn / \"色曲\" \"左岸\" \"德格\" \"金沙江\" 环评 \"昌波\" 2024 2025 site:mee.gov.cn OR site:sc.gov.cn OR site:xizang.gov.cn / \"金沙江上游昌波水电站\" \"环境影响报告书\" 2023 2024 附件 全本 报批稿 色曲 site:mee.gov.cn OR site:gov.cn -site:files.gzz.gov.cn / \"昌波水电站环境影响报告书\" 2023 2024 \"报批\" 德格 白玉县 公示 2022年10月 site:gov.cn / \"岗托\" 金沙江上游 色曲 汇入 \"左\" \"右\" 河口 2024 项目 2025 德格县 报告 水利 规划 filetype:pdf -site:files.gzz.gov.cn",
+      "checked": [
+        "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+        "https://www.gdshe.org/article/28668.html",
+        "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk11/202209/t20220909_993605.html",
+        "https://www.dege.gov.cn/kjgh/article/605737",
+        "https://ee.xizang.gov.cn/xwzx/gsgg/202303/P020230309408116288599.pdf#page=144"
+      ],
+      "selected": [],
+      "note": "保留昌波环评征求意见稿 PDF 第 38 页支流表第 1 行。生态环境部 2022 年 9 月正式批复未重列色曲支流岸别。德格国土规划可核县城河谷。2026 岗托招标摘要只有坝址在德格色曲河汇口上游约 8.4 公里，未记左右岸且为转发。西藏工程报告涉及丁青县同名河。",
+      "affected": 3
+    },
+    {
+      "scope": "text",
+      "subject": "海螺沟 2008 年单站季风前后夜间融冰",
+      "old": "https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html",
+      "date": "2022-05-05",
+      "firstExpired": "2027-05-06",
+      "query": "\"Hailuogou\" \"Fugger\" 2008 monsoon nighttime melt latent heat \"1 cm\" 2023 2024 2025 debris covered glacier / 海螺沟冰川 2008 季风 夜间 感热 潜热 1 cm 融化 Fugger 2024 2025 2026 / Hailuogou surface energy balance nocturnal melt site:tc.copernicus.org OR site:sciencedirect.com OR site:cambridge.org after:2022-10-01 2008 thin debris Fugger sensible latent heat / \"Hailuogou\" Fugger glacier hotspots melt debris monsoon 2024 2025 2026 China energy after:2022-12-01 / \"Hailuogou\" \"2008\" \"thin debris\" site:mdpi.com after:2023-01-01 energy heat Hailuogou glacier 3550 / \"Hailuogou\" \"monsoon\" 2008 \"Fugger\" 3550 melt energy nocturnal glaciers Himalaya debris-covered after:2023-01-01 -site:tc.copernicus.org -site:researchgate.net",
+      "checked": [
+        "https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html",
+        "https://www.mdpi.com/2072-4292/16/3/571",
+        "https://www.mdpi.com/2071-1050/16/16/7118",
+        "https://www.mdpi.com/2073-4441/10/8/1050",
+        "https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.pdf"
+      ],
+      "selected": [],
+      "note": "保留。Fugger 等表 1 海螺沟单站 3550 米、表碛 1 厘米。§4.4.3、§5.3.3、图 7f、表 S3 分季风前和季风期，模拟融冰能通量 M 从 −158.1 到 −186.8 W/m²，增量主要在夜间，感热和潜热贡献增加。原均值差未作误差。新研究为多年流速、物质平衡或冰下排水，时段、样本空间和变量均不同。未用全冰川平均替代单站，也未恢复此前冰缘裸地数字。",
+      "affected": 1
+    },
+    {
+      "scope": "text",
+      "subject": "德钦至飞来寺、明永与雨崩进出",
+      "old": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml",
+      "date": "2022-05-23",
+      "firstExpired": "2027-05-24",
+      "query": "site:gov.cn \"飞来寺\" \"明永\" \"雨崩\" \"尼农\" 徒步 西当 2025年 2026年 迪庆 教体局 / site:yunnan.cn \"明永\" \"雨崩\" \"飞来寺\" 西当 尼农 2024 2025 2026 梅里雪山 徒步线路 / \"明永村\" \"飞来寺\" \"西当\" \"尼农\" 德钦 跨澜沧江 徒步 after:2023-01-01 site:2bulu.com OR site:thepaper.cn OR site:meipian.cn OR site:gov.cn / \"明永村\" \"澜沧江\" \"冰川\" \"飞来寺\" 迪庆 德钦 2025 2026 after:2023-01-01 site:news.cn OR site:cn OR site:people.com.cn / \"明永村\" \"飞来寺\" \"澜沧江\" 明永冰川 公路 德钦 西当 after:2023-01-01 云南日报 2025 2026 记者 site:cn / \"明永村\" \"飞来寺\" \"澜沧江\" 公路 大桥 自驾 实走 2025年 2026年 日记 旅行 2025年梅里雪山 site:you.ctrip.com OR site:2bulu.com OR site:travel.qunar.com",
+      "checked": [
+        "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml",
+        "https://yn.yunnan.cn/system/2024/12/09/033329390.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_25644633",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=73798184",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24759",
+        "https://www.thepaper.cn/newsDetail_forward_34124897",
+        "https://pjhubs.com/2026/11/10/travel52/"
+      ],
+      "selected": [],
+      "note": "保留教体局两条行程。阿原写从明永村上山和经太子庙下山到飞来寺，郭净讲座分列明永、西当、雨崩的田野地点。2026 两项仅补雨崩两侧线路。新资料尚未一起核全老县城至飞来寺、过江及西当与明永分岔。",
+      "affected": 5
+    },
+    {
+      "scope": "text",
+      "subject": "雀儿山主峰及大雪山、沙鲁里山分水岭",
+      "old": "https://files.gzz.gov.cn/upload/file/zhengwen/f97d93545fb34a3bb6138fa6901b7116.pdf#page=8",
+      "date": "2022-06",
+      "firstExpired": "2027-06-02",
+      "query": "site:files.gzz.gov.cn \"6168\" \"雀儿山\" \"沙鲁里山\" 生态环境质量报告书 甘孜州 2024年 2025 2026年 2023年 / site:gzz.gov.cn \"雀儿山\" 海拔 6168 \"大雪山\" \"沙鲁里山\" 甘孜 2025年 2026年 地形地貌 / \"雀儿山\" \"6168\" \"沙鲁里山\" 2024 2025 2026 site:gov.cn OR site:news.cn / 甘孜州 \"生态环境质量报告书\" 2023年度 甘孜藏族自治州 生态环境局 site:gzz.gov.cn 2024年度 2025年度 / \"沙鲁里山\" \"大雪山\" 雅砻江 大渡河 \"分水岭\" 2025 2026 site:gov.cn 四川 金沙江 / \"沙鲁里山\" 大雪山 分水岭 \"雅砻江\" 2024 2025 2026 中国地理 地理学报 甘孜州 自然资源 / \"绒麦峨扎\" \"雀儿山\" \"6168\" 山峰 德格 主峰 2025 2026 after:2022-07-01 / \"雀儿山主峰\" \"6168\" 甘孜 after:2022-07-01 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:cn / \"甘孜州\" \"雅砻江与大渡河\" 分水岭 \"金沙江\" \"大雪山\" 沙鲁里山 2025 四川 自然地理 地形 2024 2026 after:2022-07-01 / \"沙鲁里山\" \"大雪山\" \"分水岭\" \"雅砻江\" \"金沙江\" 大渡河 \"2025\" 横断山脉 地理 site:dili360.com OR site:cn 四川 分水岭 山系 after:2023-06-01 / \"大雪山\" \"大渡河\" \"雅砻江\" \"分水岭\" \"贡嘎山\" 2024 2025 2026 site:gov.cn OR site:scol.com.cn 川西 地理 after:2023-01-01",
+      "checked": [
+        "https://files.gzz.gov.cn/upload/file/zhengwen/f97d93545fb34a3bb6138fa6901b7116.pdf#page=8",
+        "https://www.dege.gov.cn/dggk/article/157330",
+        "https://sc.news.cn/20240725/1c834d94e9d643df82f9bacfcfe7f5bc/c.html",
+        "https://ee.xizang.gov.cn/xwzx/gsgg/202303/P020230309408116288599.pdf#page=144",
+        "https://sthjt.sc.gov.cn/sthjt/c103939/2025/2/13/8b2e7b18fa8144728772e8bb4a6b0d62/files/%E7%8E%AF%E5%A2%83%E5%BD%B1%E5%93%8D%E6%8A%A5%E5%91%8A%E4%B9%A6%EF%BC%88%E5%85%AC%E7%A4%BA%E6%9C%AC%EF%BC%89.pdf#page=110",
+        "https://sichuan.scol.com.cn/ggxw/202407/82574367.html"
+      ],
+      "selected": [],
+      "note": "可单换 6168 米的峰高。四川在线与景区同日稿分别核主峰和湖，未将绒麦峨扎、绒麦昂扎不同译名强认。西藏环评第 144 页仅述大雪山两侧，且沿用贡嘎旧高。叶巴滩送出工程环评第 110 页是植被小区，未完整覆盖整个沙鲁里山。未见可同时替代两山系、两章分水岭用途的新版州报告，保留 2021 年度报告第 8 页。",
+      "affected": 5
+    }
+  ]
+}

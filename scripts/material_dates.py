@@ -15,6 +15,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGERY = ROOT / "data/imagery"
+WINDOWS = (45, 90, 180)
 
 
 def today_in_china():
@@ -172,7 +173,7 @@ def column_articles():
         yield from topic["articles"]
 
 
-def media_uses(photos, tiles):
+def media_uses(photos, tiles, *, include_explore=False):
     """Yield each display position and the photo or satellite record it uses."""
     external = defaultdict(list)
     galleries = defaultdict(set)
@@ -260,6 +261,16 @@ def media_uses(photos, tiles):
         key = article.get("image")
         if chapter != "overview" and key and key != covers.get(chapter):
             yield picture(f"chapter/{chapter}/{article['imageAfter'] + 1}", key)
+    if include_explore:
+        # The category thumbnails reuse existing records without their own
+        # entries in the replacement register.
+        explore = (ROOT / "src/explore.js").read_text(encoding="utf-8")
+        covers = re.search(r"\bconst\s+exploreCovers\s*=\s*(\{[^{}]*\})", explore)
+        if not covers:
+            raise ValueError("Missing explore covers")
+        for category, key in static_object(covers[1]).items():
+            if key:
+                yield picture(f"explore/{category}/cover", key, ("landmark", "satellite"))
 
 
 # These are links to geometry and attribution, never editorial sources.
@@ -276,7 +287,7 @@ def nested_urls(data, key=""):
         yield data, key.lstrip("/")
 
 
-def citation_locations():
+def citation_locations(*, detailed=False):
     # The trail labels appear in the atlas. Their selection evidence stays in the audit.
     for name in ("routes", "seasons", "snow"):
         path = ROOT / f"docs/audit-west/{name}.json"
@@ -307,6 +318,8 @@ def citation_locations():
             for article in column_articles():
                 for key in article.get("sources", []):
                     aliases[key].append("article/" + article["id"])
+                if detailed and (chart := article.get("fieldChart")):
+                    aliases[chart["source"]].append(f"article/{article['id']}/{chart['section']}/chart")
         elif path.name == "sources.js":
             for chapter, article in chapter_articles().items():
                 for key in article.get("references", []):
@@ -362,16 +375,19 @@ PHOTO_FILES = {
 }
 
 
-def expiring_materials(today, days, sources, photos, scenes, citations):
+def expiring_materials(today, days, sources, photos, scenes, citations, *, detailed=False):
     """Report one deadline per publication, original photo or satellite product."""
     locations = defaultdict(list)
     for url, use in citations:
         locations[url].append(use)
     tiles = {key.split("/")[1]: key for key in scenes if not key.startswith("rim/")}
     uses = defaultdict(list)
-    for scope, label in media_uses(photos, tiles):
+    for scope, label in media_uses(photos, tiles, include_explore=detailed):
         if scope.startswith(("external/", "illustration/")):
             continue  # Recorded with the photo's own file and locator below.
+        if scope.startswith("explore/"):
+            uses[label].append(dict(file="src/explore.js", scope=scope))
+            continue
         path = "content/column-library.js"
         if scope.startswith("chapter/"):
             path = "content/articles.js" if scope.split("/")[2].isdigit() else "src/atlas.js"
@@ -394,6 +410,8 @@ def expiring_materials(today, days, sources, photos, scenes, citations):
             scope = "use/" + scope + photo_locator(photo)
         position = dict(file=PHOTO_FILES[label.split("/")[0]], key=label, scope=scope)
         positions = [position] + uses[label]
+        if detailed and label.startswith("landmark/") and photo.get("alsoObservation"):
+            positions.append(dict(file=position["file"], key=label, scope=label + "-view"))
         positions.extend(use for use in locations[photo["url"]] if use["file"] == "content/viewpoint-relations.js")
         add("photo", photo["url"], photo["takenOn"], positions, label=label, title=photo.get("title", ""))
     # An adjacent input may never be the first product on any tile.
@@ -410,8 +428,44 @@ def expiring_materials(today, days, sources, photos, scenes, citations):
     return sorted(deadlines, key=lambda item: (item["firstExpired"], item.get("label", item["url"])))
 
 
-def check_materials(today=None, report=False, days=30, as_json=False):
+def expiry_windows(today, deadlines):
+    """Partition by first unusable day. The date on record may be imprecise."""
+    windows = []
+    start = 1
+    for end in WINDOWS:
+        rows = []
+        for item in deadlines:
+            expired = date.fromisoformat(item["firstExpired"])
+            remaining = (expired - today).days
+            if start <= remaining <= end:
+                parts = item["date"].split("/")
+                field = {"text": "published", "photo": "takenOn", "satellite": "acquired"}[item["kind"]]
+                rows.append(dict(item, dateField=field, dateFrom=period(parts[0])[0].isoformat(),
+                                 dateTo=period(parts[-1])[1].isoformat(), daysUntilExpiry=remaining,
+                                 lastUsable=(expired - timedelta(days=1)).isoformat()))
+        windows.append(dict(fromDays=start, toDays=end, deadlines=rows))
+        start = end + 1
+    return windows
+
+
+def print_windows(windows):
+    for window in windows:
+        print(f"{window['fromDays']}–{window['toDays']} days until expiry ({len(window['deadlines'])})")
+        for row in window["deadlines"]:
+            print(f"  Last usable {row['lastUsable']} · expired from {row['firstExpired']} · "
+                  f"{row['dateField']} {row['date']} · {row['url']}")
+            for use in row["uses"]:
+                location = use["file"] + (f":{use['line']}" if "line" in use else "")
+                targets = [use.get("scope") or use.get("key") or use.get("id")]
+                targets.extend(use.get("categories", []))
+                targets.extend(use.get("references", []))
+                print("    " + " · ".join(filter(None, [location] + targets)))
+
+
+def check_materials(today=None, report=False, days=30, as_json=False, *, windows=False):
     today = today or today_in_china()
+    if windows:
+        days = WINDOWS[-1]
     issues = []
 
     def verify(fn, *args):
@@ -434,7 +488,7 @@ def check_materials(today=None, report=False, days=30, as_json=False):
             issues.append(f"{label}: missing source URL")
         else:
             photo_urls.add(photo["url"])
-    locations = list(citation_locations())
+    locations = list(citation_locations(detailed=windows))
     citations = {(url, use["file"]) for url, use in locations}
     sources = json.loads((ROOT / "data/text-sources.json").read_text())
     referenced = {url for url, _ in citations}
@@ -451,14 +505,21 @@ def check_materials(today=None, report=False, days=30, as_json=False):
             issues.append(f"{path}: missing source record for {url}")
     if issues:
         raise ValueError("Material review failed:\n" + "\n".join(issues))
-    deadlines = expiring_materials(today, days, sources, photos, scenes, locations) if report or as_json else []
+    deadlines = []
+    if report or as_json or windows:
+        deadlines = expiring_materials(today, days, sources, photos, scenes, locations, detailed=windows)
+    groups = expiry_windows(today, deadlines) if windows else []
     if as_json:
         counts = dict(text=len(sources), photo=len(photos), satellite=len(imagery))
+        details = dict(windows=groups) if windows else dict(deadlines=deadlines)
         print(json.dumps(dict(today=today.isoformat(), cutoff=cutoff(today).isoformat(), days=days,
-                              counts=counts, deadlines=deadlines), ensure_ascii=False, indent=2))
+                              counts=counts, **details), ensure_ascii=False, indent=2))
         return
     print(f"Verified {cutoff(today)} … {today}: {len(sources)} dated references, "
           f"{len(photos)} photo entries and {len(imagery)} satellite product URLs.")
+    if windows:
+        print_windows(groups)
+        return
     for item in deadlines:
         label = item.get("label", item["url"])
         if item["kind"] == "satellite":
@@ -468,9 +529,11 @@ def check_materials(today=None, report=False, days=30, as_json=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--days", type=int, default=30, help="days of advance warning (default: 30)")
+    horizon = parser.add_mutually_exclusive_group()
+    horizon.add_argument("--days", type=int, default=30, help="days of advance warning (default: 30)")
+    horizon.add_argument("--windows", action="store_true", help="group by first expired day: 1–45, 46–90, 91–180")
     parser.add_argument("--json", action="store_true", help="list dates and affected records in JSON")
     args = parser.parse_args()
     if args.days < 0:
         parser.error("--days must be non-negative")
-    check_materials(report=True, days=args.days, as_json=args.json)
+    check_materials(report=True, days=args.days, as_json=args.json, windows=args.windows)

@@ -5,7 +5,7 @@ const peakElevations={
   "yang":["6033.0","自然资源部、国家林草局公告（2023）","https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml",true],
   "xian":["5998.5","自然资源部、国家林草局公告（2023）","https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml",true],
   "xianuo":["5951.3","自然资源部、国家林草局公告（2023）","https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml",true],
-  "yulong":["5590.2","云南省自然资源厅转述两部门公告（2025）","https://dnr.yn.gov.cn/html/2025/shengtingdongtai_0623/4049856.html",true],
+  "yulong":["5590.2","云南省自然资源厅转述两部门公告（2025）","https://dnr.yn.gov.cn/xwdt/stdt/202506/t20250623_3673403.html",true],
   "kawagebo":["6740","新华网 · 德钦县县长访谈","https://www.news.cn/shshpd/20260720/15016c09eb78465d9b34895d47fc0ee1/c.html",false],
   "yala":["5820","四川在线 · 雅拉雪山","https://sichuan.scol.com.cn/ggxw/202507/83086779.html",false],
   "chola":["6168","甘孜州生态环境质量报告书（2022 年编写）","https://files.gzz.gov.cn/upload/file/zhengwen/f97d93545fb34a3bb6138fa6901b7116.pdf#page=8",false],

@@ -1,0 +1,1092 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "scope": "内嵌实拍现用登记复查。上轮留缺按 material-review/README.md，先对双桥沟和既有地点、观景缺项。无撤换。",
+  "summary": {
+    "landmarkKeys": 78,
+    "storyKeys": 3,
+    "files": 79,
+    "withExif": 75,
+    "authorDateOnly": 4,
+    "localViews": 23,
+    "registeredUses": 28,
+    "licenses": {
+      "CC BY-SA 4.0": 57,
+      "CC0 1.0": 15,
+      "CC BY 4.0": 7
+    }
+  },
+  "method": [
+    "按 landmark-photos.json 与 photographs.js 中的文件页网址去重。检索词为 URL 解码后的 File 全名。匿名 Commons API 取 revisions 和 imageinfo，核文件说明、作者、Date、许可模板及链接与 DateTimeOriginal。revision 为文件说明页版本。许可链接见 licenses。",
+    "takenOn 同时对应登记与文件页作品日。exif 为原片元数据拍摄日，空值仅由作者自摄作品日期支持。特例保留时分秒。未校准相机钟和时区，不按上传、复查或数字化更新时效。Flickr 四图另取原帖 Taken on、作者和许可，对照 Commons FlickreviewR。",
+    "keys 为登记键。uses 为 current.json 逐项用途，另列 explore.js 分类图与 map/chapter.js 澜沧江动态插图。地标文件表也收专题专用图，键数不等于地点数。未在生成页逐入口复测。",
+    "localView 仅在本轮实看本地 WebP 的文件上登记。其他文件只核来源字段与题意。未逐张重取原片或独立测绘。distanceToPinM 按 Commons 公开机位与 extra-landmarks.js 图钉计算，球半径 6371000 米，取整。距离不能单独证明取景方向。"
+  ],
+  "licenses": {
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+    "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "items": [
+    {
+      "keys": [
+        "landmark/arrow-bamboo"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%AE%AD%E7%AB%B9%E6%B5%B7.jpg",
+      "revision": 1140408020,
+      "author": "EditQ",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-09-12",
+      "exif": "2023-09-12"
+    },
+    {
+      "keys": [
+        "landmark/baisha-town"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20240503_Baisha.jpg",
+      "revision": 1306118895,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-05-03",
+      "exif": "2024-05-03"
+    },
+    {
+      "keys": [
+        "landmark/benzilan"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+      "revision": 1258535174,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-09",
+      "exif": "2025-05-09",
+      "uses": [
+        "chapter/overview/reach/sequ-mouth/landmark/benzilan",
+        "cover/benzilan-flood-silt/landmark/benzilan"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/blue-moon-valley"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1%E8%93%9D%E6%9C%88%E8%B0%B7_20260221-5.jpg",
+      "revision": 1242893091,
+      "author": "ShuQizhe",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-21",
+      "exif": "2026-02-21"
+    },
+    {
+      "keys": [
+        "landmark/chuanzhusi"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%B7%9D%E4%B8%BB%E5%AF%BA%E9%95%87%E9%87%91%E6%98%9F%E8%B7%AF_1.jpg",
+      "revision": 1072205637,
+      "author": "EditQ",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-09-13",
+      "exif": "2023-09-13"
+    },
+    {
+      "keys": [
+        "landmark/cizhong"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_%E4%BE%A7%E8%A7%86_-_%E4%B8%9C%E5%8C%97%E4%BE%A7_-_2025-05-11.jpg",
+      "revision": 1228514297,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-11",
+      "exif": "2025-05-11",
+      "uses": [
+        "cover/cizhong-wine-labels/landmark/cizhong"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/cizhong-bridge"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E6%A1%A5_-_2025-05-11.jpg",
+      "revision": 1228461859,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-11",
+      "exif": "2025-05-11"
+    },
+    {
+      "keys": [
+        "landmark/cizhong-church"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_01.jpg",
+      "revision": 1146737536,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-11",
+      "exif": "2025-05-11"
+    },
+    {
+      "keys": [
+        "landmark/deqin"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%BE%B7%E9%92%A6%E5%8E%BF%E5%8D%97%E5%9D%AA%E8%A1%97_-_2025-05-10_03.jpg",
+      "revision": 1228389556,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10"
+    },
+    {
+      "keys": [
+        "landmark/diexi"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+      "revision": 1205429930,
+      "author": "EditQ",
+      "license": "CC0 1.0",
+      "takenOn": "2023-09-11",
+      "exif": "2023-09-11"
+    },
+    {
+      "keys": [
+        "landmark/dongzhulin"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_2025-05-09_17.jpg",
+      "revision": 1228320612,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-09",
+      "exif": "2025-05-09"
+    },
+    {
+      "keys": [
+        "landmark/dukzong"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%8B%AC%E5%85%8B%E5%AE%97%E5%8F%A4%E5%9F%8E%E5%A4%A9%E9%99%85%E7%BA%BF_-_2025-05-08_02.jpg",
+      "revision": 1228465505,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-08",
+      "exif": "2025-05-08"
+    },
+    {
+      "keys": [
+        "landmark/feilai"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
+      "revision": 1306186206,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10 08:13:04",
+      "uses": [
+        "article/feilai-morning/3/landmark/feilai"
+      ],
+      "distanceToPinM": {
+        "feilai": 70
+      },
+      "localView": "观景台木板、圆顶及栏杆清楚，与观景方向全景分别使用。"
+    },
+    {
+      "keys": [
+        "landmark/feilai-morning"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_05.jpg",
+      "revision": 1306185998,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10 06:51:25",
+      "uses": [
+        "article/feilai-morning/1/landmark/feilai-morning"
+      ],
+      "localView": "白塔组 05，白塔和前山在阴影里，雪脊已亮。以原题核站位，未见独立定位。"
+    },
+    {
+      "keys": [
+        "landmark/feilai-morning-cover"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_01.jpg",
+      "revision": 1306185840,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10 06:32:56",
+      "uses": [
+        "cover/feilai-morning/landmark/feilai-morning-cover"
+      ],
+      "distanceToPinM": {
+        "feilai": 39
+      },
+      "localView": "白塔组 01，塔列与远峰呈冷色。与 05 同日同一作者，不推断精确同一脚架或首次亮起时刻。"
+    },
+    {
+      "keys": [
+        "landmark/feilai-view"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg",
+      "revision": 1138483803,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10 07:00:34",
+      "uses": [
+        "article/feilai-morning/1/landmark/feilai-view"
+      ],
+      "otherReferences": [
+        "explore/viewpoint"
+      ],
+      "localView": "原作者中英文说明点名飞来寺观景台。全景可见金色山脊和前方阴影，未见相机定位。"
+    },
+    {
+      "keys": [
+        "landmark/five-flower-lake"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-2.jpg",
+      "revision": 1253840803,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11",
+      "uses": [
+        "cover/five-flower-water/landmark/five-flower-lake"
+      ],
+      "otherReferences": [
+        "explore/lake"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/fugong"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%A6%8F%E8%B4%A1%E5%8E%BF%E5%9F%8E%E6%80%92%E6%B1%9F%E8%A5%BF%E5%B2%B8_-_2024-06-01_01.jpg",
+      "revision": 1125240383,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-06-01",
+      "exif": "2024-06-01"
+    },
+    {
+      "keys": [
+        "landmark/gaer-temple"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Gar_Monastery.jpg",
+      "revision": 1267303553,
+      "author": "Wikiwakhan",
+      "license": "CC0 1.0",
+      "takenOn": "2026-07-28",
+      "exif": "2026-07-28"
+    },
+    {
+      "keys": [
+        "landmark/gemu-peak",
+        "landmark/luyuan-view"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
+      "revision": 1249643665,
+      "author": "Ngguls",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26",
+      "distanceToPinM": {
+        "luyuan": 16
+      },
+      "localView": "灰白岩壁、林坡和近处山嘴可辨。与泸源崖观景键同一份 WebP，位置用于核站位，不能指作峰顶坐标。原页署名按 Ngguls 显示。"
+    },
+    {
+      "keys": [
+        "landmark/hailuo"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
+      "revision": 1252435216,
+      "author": "Chatsven",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-01-19",
+      "exif": null,
+      "uses": [
+        "article/hailuogou-monitoring/1/landmark/hailuo"
+      ],
+      "otherReferences": [
+        "explore/ice"
+      ],
+      "localView": "可见覆雪谷地与右侧林带下的陡坡。地标、分类与专题插图均不指认拍摄日冰舌末端。"
+    },
+    {
+      "keys": [
+        "landmark/helong-bridge"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E9%BE%99%E6%A1%A5_-_2025-05-09_01.jpg",
+      "revision": 1228533006,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-09",
+      "exif": "2025-05-09"
+    },
+    {
+      "keys": [
+        "landmark/huanglong"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_seen_from_Wanglongping.jpg",
+      "revision": 1190765060,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-12",
+      "exif": "2025-05-12"
+    },
+    {
+      "keys": [
+        "landmark/huanglong-five-color"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20250512_Wucai_Chi.jpg",
+      "revision": 1190765056,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-12",
+      "exif": "2025-05-12",
+      "uses": [
+        "article/lakes-and-pools/1/landmark/huanglong-five-color"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/huanglong-jiuzhai-station"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20250513_Huanglongjiuzhai_Zhan.jpg",
+      "revision": 1269236566,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-13",
+      "exif": "2025-05-13"
+    },
+    {
+      "keys": [
+        "landmark/huanglong-temple"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_Si.jpg",
+      "revision": 1324890342,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-12",
+      "exif": "2025-05-12"
+    },
+    {
+      "keys": [
+        "landmark/jianchuan-old-town"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E4%BD%95%E6%A1%82%E6%9E%9D%E5%AE%85%E9%99%A2_2024-08-07_01.jpg",
+      "revision": 1317548061,
+      "author": "Kcx36",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-08-07",
+      "exif": "2024-08-07"
+    },
+    {
+      "keys": [
+        "landmark/jiegu-valleys"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Yushu_City.jpg",
+      "revision": 1300588113,
+      "author": "Wikiwakhan",
+      "license": "CC0 1.0",
+      "takenOn": "2026-07-23",
+      "exif": "2026-07-23",
+      "uses": [
+        "article/jiegu-valleys/1/landmark/jiegu-valleys"
+      ],
+      "localView": "原页只指结古城区，无相机定位。沿街楼房、坡上红墙可辨。settlement-sources.json 依画面推断桥边，现用缩图难独立确认站位及白塔，不据此指认特定桥或街。"
+    },
+    {
+      "keys": [
+        "landmark/jikayi"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Jikayi,_Zhonglu,_Danba_county.jpg",
+      "revision": 1212733337,
+      "author": "Marym1718",
+      "license": "CC BY 4.0",
+      "takenOn": "2025-10-19",
+      "exif": "2025-10-19"
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Jiuzhaigou_Valley_Entrance_3.jpg",
+      "revision": 1319306419,
+      "author": "EditQ",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-09-12",
+      "exif": "2023-09-12"
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-five-color"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Colorful_Pond_20260511-1.jpg",
+      "revision": 1297798641,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11",
+      "uses": [
+        "article/lakes-and-pools/2/landmark/jiuzhai-five-color"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-mirror"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20250513_Jing_Hai.jpg",
+      "revision": 1190765065,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-13",
+      "exif": "2025-05-13"
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-panda"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Panda_Lake_(Jiuzhaigou).jpg",
+      "revision": 1299592316,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11",
+      "uses": [
+        "article/five-flower-water/1/landmark/jiuzhai-panda"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-pearl-shoal"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Pearl_Shoals_Waterfall_20260511-5.jpg",
+      "revision": 1299634586,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11"
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-rhinoceros"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Rhino_Lake_20260511-1.jpg",
+      "revision": 1291642023,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11"
+    },
+    {
+      "keys": [
+        "landmark/jiuzhai-shuzheng"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Shuzheng_Lakes_20260511-1.jpg",
+      "revision": 1300110708,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11",
+      "otherReferences": [
+        "explore/cluster"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/kawagebo"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg",
+      "revision": 1296550016,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10 07:47:01",
+      "uses": [
+        "article/feilai-morning/2/landmark/kawagebo"
+      ],
+      "otherReferences": [
+        "explore/peak"
+      ],
+      "localView": "原作者说明点名飞来寺观景台和卡瓦格博东面。可辨峰顶、雪壁和右下冰流，未见相机定位。"
+    },
+    {
+      "keys": [
+        "landmark/laomudeng"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%A7%86%E7%99%BB_-_2024-06-01.jpg",
+      "revision": 1304334995,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-06-01",
+      "exif": "2024-06-01",
+      "uses": [
+        "cover/laomudeng-names/landmark/laomudeng"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/lige-lookout-view"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg",
+      "revision": 1154931197,
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-09-30",
+      "exif": "2023-09-30",
+      "uses": [
+        "article/lugu-shores/1/landmark/lige-lookout-view"
+      ],
+      "distanceToPinM": {
+        "lige-lookout": 7
+      },
+      "localView": "文件名明示里格观景台。半岛、狭颈和两边湖湾可辨。观景照及插图均不补平台本身。"
+    },
+    {
+      "keys": [
+        "landmark/lige-peninsula"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_Lige_Peninsula_06.jpg",
+      "revision": 1213630084,
+      "author": "Ngguls",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26"
+    },
+    {
+      "keys": [
+        "landmark/lijiang-black-dragon"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E9%BB%91%E9%BE%99%E6%BD%AD_%E5%BE%97%E6%9C%88%E6%A5%BC_2026-04-01_04.jpg",
+      "revision": 1321399694,
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 4.0",
+      "takenOn": "2026-04-01",
+      "exif": "2026-04-01 11:04:00",
+      "distanceToPinM": {
+        "lijiang-black-dragon": 144
+      },
+      "flickr": {
+        "url": "https://www.flickr.com/photos/32916425@N04/55213503839/",
+        "takenOn": "2026-04-01",
+        "license": "CC BY 4.0",
+        "review": "passed"
+      },
+      "fileTime": "2026-04-01 09:54:04",
+      "localView": "04 近景可辨得月楼三重屋檐。文件页和 EXIF 日同、钟点异，仅据日。两图同一登记位置，不据此认定脚架相同。"
+    },
+    {
+      "keys": [
+        "landmark/lijiang-black-dragon-view"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E9%BB%91%E9%BE%99%E6%BD%AD_%E5%BE%97%E6%9C%88%E6%A5%BC_2026-04-01_06.jpg",
+      "revision": 1321399687,
+      "author": "Roller Coaster Philosophy",
+      "license": "CC BY 4.0",
+      "takenOn": "2026-04-01",
+      "exif": "2026-04-01 11:10:33",
+      "distanceToPinM": {
+        "lijiang-black-dragon": 144
+      },
+      "flickr": {
+        "url": "https://www.flickr.com/photos/32916425@N04/55213410953/",
+        "takenOn": "2026-04-01",
+        "license": "CC BY 4.0",
+        "review": "passed"
+      },
+      "fileTime": "2026-04-01 09:54:04",
+      "localView": "06 可辨楼、五孔桥、水面和远处雪山。文件页和 EXIF 日同、钟点异，仅据日。原帖账号与水车相同，按各自文件页署名。"
+    },
+    {
+      "keys": [
+        "landmark/lijiang-water"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%BD%E6%B1%9F%E5%8F%A4%E5%9F%8E%E5%A4%A7%E6%B0%B4%E8%BD%A6_2026-04-01_03.jpg",
+      "revision": 1321399645,
+      "author": "Jeremy Thompson",
+      "license": "CC BY 4.0",
+      "takenOn": "2026-04-01",
+      "exif": "2026-04-01",
+      "uses": [
+        "article/lijiang-water/2/landmark/lijiang-water"
+      ],
+      "flickr": {
+        "url": "https://www.flickr.com/photos/rollercoasterphilosophy/55213257021/",
+        "takenOn": "2026-04-01",
+        "license": "CC BY 4.0",
+        "review": "passed"
+      },
+      "localView": "两架水车一大一小。文件页署名 Jeremy Thompson，原帖账号亦显示 Roller Coaster Philosophy。只核大水车环境。"
+    },
+    {
+      "keys": [
+        "landmark/litang-monastery"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Litang_Monastry_09-2025.jpg",
+      "revision": 1226146181,
+      "author": "Izeberg007",
+      "license": "CC0 1.0",
+      "takenOn": "2025-09-19",
+      "exif": null,
+      "localView": "寺院金顶及背后草坡可辨。作者自摄 Date 早于上传。"
+    },
+    {
+      "keys": [
+        "landmark/liuku"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E6%B3%B8%E6%B0%B4%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-05-31_04.jpg",
+      "revision": 1281504415,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-05-31",
+      "exif": "2024-05-31",
+      "otherReferences": [
+        "explore/town"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/long-lake"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Long_Lake_(Jiuzhaigou)_20260511-1.jpg",
+      "revision": 1298815535,
+      "author": "Suicasmo",
+      "license": "CC0 1.0",
+      "takenOn": "2026-05-11",
+      "exif": "2026-05-11",
+      "uses": [
+        "article/lakes-and-pools/3/landmark/long-lake"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/luding-bridge"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Luding_Bridge_from_the_west_(20260205115349).jpg",
+      "revision": 1238982450,
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-05",
+      "exif": "2026-02-05",
+      "uses": [
+        "chapter/overview/reach/danba-mouth/landmark/luding-bridge"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/lugu"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_Lige_Peninsula_02.jpg",
+      "revision": 1213630038,
+      "author": "Ngguls",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26"
+    },
+    {
+      "keys": [
+        "landmark/lugu-dacaohai"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Caohai,_Lugu_Lake_03.jpg",
+      "revision": 1247765438,
+      "author": "祝鱼贵",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26"
+    },
+    {
+      "keys": [
+        "landmark/lugu-south-view-view"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_and_Liwubi_Island.jpg",
+      "revision": 1249644729,
+      "author": "祝鱼贵",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26",
+      "distanceToPinM": {
+        "lugu-south-view": 12
+      },
+      "localView": "远山、湖中小岛及右侧山嘴可辨。里务比岛依文件名，机位核南岸。"
+    },
+    {
+      "keys": [
+        "landmark/lugu-walking-bridge"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Walking_Marriage_Bridge,_Lugu_Lake_04.jpg",
+      "revision": 1249644848,
+      "author": "祝鱼贵",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26",
+      "uses": [
+        "article/lugu-shores/2/landmark/lugu-walking-bridge"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/luyuan"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B8%E6%B2%BD%E6%B9%96%E6%B3%B8%E6%BA%90%E6%B6%AF_02.jpg",
+      "revision": 1004230347,
+      "author": "Liuxingy",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-07-28",
+      "exif": "2023-07-28"
+    },
+    {
+      "keys": [
+        "landmark/mianzimu"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Mianzimu.jpg",
+      "revision": 1131088716,
+      "author": "Reowa seigi",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2022-10-11",
+      "exif": null,
+      "localView": "云间可见尖顶和陡壁。作者自摄 Date 与上传同日，单独核过作品字段，缺相机日期佐证。"
+    },
+    {
+      "keys": [
+        "landmark/milk"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Yading_National_Park_Milk_Lake.jpg",
+      "revision": 1230488198,
+      "author": "Izeberg007",
+      "license": "CC0 1.0",
+      "takenOn": "2025-09-18",
+      "exif": "2025-09-18 20:07:48",
+      "localView": "可见湖面与两侧碎石坡。DateTimeDigitized 次日 03:07:48，未核时区。按作者 Date 与 EXIF DateTimeOriginal 共同所记的 9 月 18 日，不取数字化日。"
+    },
+    {
+      "keys": [
+        "landmark/muya-stupa"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Muya_Golden_Pagoda,_front_view,_Tagong.jpg",
+      "revision": 1324332824,
+      "author": "Marym1718",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-10-17",
+      "exif": "2025-10-17"
+    },
+    {
+      "keys": [
+        "landmark/naba"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E6%99%AE%E6%8B%89%E5%BA%95%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
+      "revision": 1125240262,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-06-01",
+      "exif": "2024-06-01"
+    },
+    {
+      "keys": [
+        "landmark/nangqen"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Sharnda_street.jpg",
+      "revision": 1300103721,
+      "author": "Wikiwakhan",
+      "license": "CC0 1.0",
+      "takenOn": "2026-07-26",
+      "exif": "2026-07-26"
+    },
+    {
+      "keys": [
+        "landmark/napa"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%BA%B3%E5%B8%95%E6%B5%B7_-_2025-05-07_02.jpg",
+      "revision": 1316450598,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-07",
+      "exif": "2025-05-07",
+      "uses": [
+        "article/seasonal-wetlands/2/landmark/napa"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/nu-shimen"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E7%9F%B3%E9%97%A8%E5%85%B3_2026-02-27.jpg",
+      "revision": 1228532785,
+      "author": "Kcx36",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-27",
+      "exif": "2026-02-27",
+      "uses": [
+        "cover/nujiang-villages/landmark/nu-shimen"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/nuorilang"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:1_nuorilang_jiuzhaigou_2023.jpg",
+      "revision": 1130442708,
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-08-24",
+      "exif": "2023-08-24 00:06:23",
+      "distanceToPinM": {
+        "nuorilang": 119
+      },
+      "localView": "可辨瀑顶水面和一排细瀑。钟点与日光不符，未校准时区。此图不补诺日朗观景台地点照。"
+    },
+    {
+      "keys": [
+        "landmark/old-lijiang"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20260226_Old_Town_of_Lijiang_10.jpg",
+      "revision": 1247645294,
+      "author": "祝鱼贵",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2026-02-26",
+      "exif": "2026-02-26"
+    },
+    {
+      "keys": [
+        "landmark/shuangqiao"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+      "revision": 826398792,
+      "author": "Polyphys",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2022-02-04",
+      "exif": "2022-02-04",
+      "localView": "溪水在积雪石滩间转弯，两侧山坡有林。原页自摄日期与 EXIF 一致。2027-02-05 首次超期。十二月原帖另见 valley-photos-20261227.json。"
+    },
+    {
+      "keys": [
+        "landmark/shuhe"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20240503_Shuhe.jpg",
+      "revision": 1231383932,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-05-03",
+      "exif": "2024-05-03"
+    },
+    {
+      "keys": [
+        "landmark/songpan"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_the_Songpan_Ancient_City_walls_and_fort._October_2023.jpg",
+      "revision": 1034628985,
+      "author": "Bob Tan",
+      "license": "CC BY 4.0",
+      "takenOn": "2023-10-17",
+      "exif": "2023-10-17"
+    },
+    {
+      "keys": [
+        "landmark/songzanlin"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E8%B5%9E%E6%9E%97%E5%AF%BA_-_%E5%85%A8%E6%99%AF_-_2025-05-07_09_(cropped).jpg",
+      "revision": 1305036914,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-07",
+      "exif": "2025-05-07",
+      "distanceToPinM": {
+        "songzanlin": 672
+      },
+      "original": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%BE%E8%B5%9E%E6%9E%97%E5%AF%BA_-_%E5%85%A8%E6%99%AF_-_2025-05-07_09.jpg",
+        "revision": 1316441062
+      },
+      "localView": "可辨水面、白墙和金顶。原站已裁。Extracted from 指向 09 未裁原图，原页与裁图同作者、同日同时、同许可。"
+    },
+    {
+      "keys": [
+        "landmark/tagong-monastery"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Tagong_monastery.jpg",
+      "revision": 823419654,
+      "author": "Oded Gilad",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2022-08-25",
+      "exif": "2022-08-25"
+    },
+    {
+      "keys": [
+        "landmark/tiger",
+        "story/river"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%B7%A8%E6%B1%9F%E5%A4%A7%E6%A9%8B%E4%B8%8B%E7%9A%84%E8%99%8E%E8%B7%B3%E5%B3%BD.jpg",
+      "revision": 1203794636,
+      "author": "Jtgor",
+      "license": "CC BY 4.0",
+      "takenOn": "2024-12-24",
+      "exif": "2024-12-24",
+      "uses": [
+        "chapter/relief/3/story/river",
+        "cover/tiger-leaping-gorge/landmark/tiger"
+      ],
+      "otherReferences": [
+        "explore/site"
+      ],
+      "localView": "桥、右岸公路和谷底江水可辨。地标和地形章节本地 WebP 逐字节相同，分开保留各用途。"
+    },
+    {
+      "keys": [
+        "landmark/ugong"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E5%9F%8E%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_%E5%85%A8%E6%99%AF_-_2024-06-02.jpg",
+      "revision": 1293887532,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-06-02",
+      "exif": null,
+      "localView": "横幅可见县城与江谷，按航拍使用。作者自摄 Date 早于上传。"
+    },
+    {
+      "keys": [
+        "landmark/xiaoluoshui"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%9C%A8%E6%B3%B8%E6%B2%BD%E6%B9%96%E6%B3%B8%E6%BA%90%E6%B6%AF%E7%9C%8B%E8%BF%9C%E5%A4%84%E7%9A%84%E5%B0%8F%E6%B4%9B%E6%B0%B4%E6%9D%91%E5%92%8C%E6%A0%BC%E5%A7%86%E5%A5%B3%E7%A5%9E%E5%B1%B1.jpg",
+      "revision": 1177457075,
+      "author": "Liuxingy",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-07-28",
+      "exif": "2023-07-28"
+    },
+    {
+      "keys": [
+        "landmark/xiaozhongdian"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E4%B8%AD%E7%94%B8%E9%95%87_-_%E9%98%B3%E5%A1%98%E8%B7%AF_-_2025-05-08.jpg",
+      "revision": 1206908122,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-08",
+      "exif": "2025-05-08"
+    },
+    {
+      "keys": [
+        "landmark/xizhou"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E5%AE%9D%E6%88%90%E5%BA%9C_2025-02-10_01.jpg",
+      "revision": 1270854194,
+      "author": "Kcx36",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-02-10",
+      "exif": "2025-02-10"
+    },
+    {
+      "keys": [
+        "landmark/yujin-bridge"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
+      "revision": 1322414829,
+      "author": "Allen Warren",
+      "license": "CC0 1.0",
+      "takenOn": "2025-09-27",
+      "exif": "2025-09-27",
+      "uses": [
+        "cover/shaxi-paving/landmark/yujin-bridge"
+      ],
+      "flickr": {
+        "url": "https://www.flickr.com/photos/j316/54846750076/",
+        "takenOn": "2025-09-27",
+        "license": "CC0 1.0",
+        "review": "passed"
+      },
+      "localView": "石拱、桥下水面及岸树可辨。原帖账号 J316，署名依文件页。"
+    },
+    {
+      "keys": [
+        "landmark/yushu"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Yushu_city,_Qinghai_province,_China.jpg",
+      "revision": 1300588096,
+      "author": "Wikiwakhan",
+      "license": "CC0 1.0",
+      "takenOn": "2026-07-25",
+      "exif": "2026-07-25",
+      "uses": [
+        "article/yushu-otters/1/landmark/yushu",
+        "cover/jiegu-valleys/landmark/yushu"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/zhengyan-pools"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:1_huanglong_aerial_pano_2023.jpg",
+      "revision": 1021707900,
+      "author": "Chensiyuan",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-08-21",
+      "exif": "2023-08-21 03:50:09",
+      "distanceToPinM": {
+        "zhengyan-pools": 14
+      },
+      "localView": "说明仅有 default，文件名标黄龙航拍，公开机位近争艳池，池埂与中间栈道可辨。仅按俯看使用。钟点与日光不符，未校准时区。"
+    },
+    {
+      "keys": [
+        "landmark/zhiziluo"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E7%9F%A5%E5%AD%90%E7%BD%97_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_03.jpg",
+      "revision": 1125694618,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2024-06-01",
+      "exif": "2024-06-01",
+      "uses": [
+        "article/laomudeng-names/3/landmark/zhiziluo"
+      ]
+    },
+    {
+      "keys": [
+        "landmark/zhonglu"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Zhonglu_Tibetan_Village.jpg",
+      "revision": 1212074219,
+      "author": "Marym1718",
+      "license": "CC BY 4.0",
+      "takenOn": "2025-10-19",
+      "exif": "2025-10-19"
+    },
+    {
+      "keys": [
+        "landmark/zoige-flower-lake"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:20230430_Hua_Hu,_Zoig%C3%AA.jpg",
+      "revision": 1231377721,
+      "author": "Yumeto",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2023-04-30",
+      "exif": "2023-04-30"
+    },
+    {
+      "keys": [
+        "story/meili"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E6%A0%B8%E5%BF%83%E5%B1%B1%E5%B3%B0%E5%85%A8%E6%99%AF_-_2025-05-10_IMG_3508.jpg",
+      "revision": 1306184758,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-10",
+      "exif": "2025-05-10",
+      "limit": "章节资源已登记。总览单独渲染并提前返回，未按可见章节插图计。"
+    },
+    {
+      "keys": [
+        "story/lancang"
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E5%BE%B7%E9%92%A6%E5%8E%BF%E4%BA%91%E5%B2%AD%E4%B9%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2025-05-11_01.jpg",
+      "revision": 1228461488,
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "takenOn": "2025-05-11",
+      "exif": "2025-05-11",
+      "otherReferences": [
+        "chapter/rivers/lancang"
+      ]
+    }
+  ]
+}
