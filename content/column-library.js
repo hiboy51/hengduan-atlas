@@ -1,4 +1,7 @@
 const columnSources = {
+  gangtuoBank: ["四川在线吴聃、何海洋 · 从德格隔江看岗托村的红屋顶","https://sichuan.scol.com.cn/spsc/202409/82601150.html"],
+  gangtuoSpans: ["中新网任思雨 · 岗托的吊桥和两座公路桥","https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"],
+  gangtuoShop: ["新华社边巴次仁、党黎、格桑朗杰 · 纪念馆里的牛皮筏木架，魏泽潘店里的编织袋","https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"],
   miduiJourney: ["计毅彪 · 第三次到米堆，过村子看见冰川前的湖","https://www.yangmei.tv/wenlv/2026/03/14/35539/"],
   miduiName: ["西藏自治区科技厅 · 米堆冰川与光谢错冰湖的名称","https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html"],
   miduiSounding: ["Yanjun Che 等 · 米堆冰川退缩，光谢错两次测深与蓄水量估算","https://www.sciencedirect.com/science/article/pii/S2214581826010025"],
@@ -305,6 +308,31 @@ const columnLibrary = {
     },
     sources: [columnSources.duRoad, columnSources.duValley, columnSources.duPost, columnSources.duPackages, columnSources.duPortrait],
     related: ["laomudeng-names"]
+  }, {
+    id: "gangtuo-bags",
+    title: "岗托村，两座桥和摩托车上的黄袋子",
+    summary: "从德格一侧看金沙江，对岸是沿着河弯排开的红屋顶。以前，船夫用牛皮筏把货送过江。现在，岗托村外有两座公路桥。到了村里，超市老板还得替骑摩托车的顾客想想，怎么把一车东西运回家。",
+    place: "gangtuo-village",
+    entry: ["gangtuo-village","gangtuo-old-bridge","gangtuo-bridge"],
+    sections: [
+      ["两座桥，三次架桥", [
+        "金沙江绕过岗托村，拐向东南。顺着村边的红屋顶往下游看，两座桥一前一后跨过江面。打开两座桥同框的航拍照。上游那座有两道桥拱，下游那座，江心的桥墩托着平直的桥面。",
+        "靠村子近的老桥在 1974 年通车，下游的新桥在 2008 年通车。再往前数，1956 年，岗托的江面上还架过一座吊桥。",
+        "架桥以前，货物怎么过江？村里的十八军渡江战役纪念馆留着一副牛皮筏的木架。当地船夫曾经用这样的筏子帮十八军把物资运过金沙江。"
+      ]],
+      ["村里超市常备的袋子", [
+        "把目光转到村里一家超市门口。2026 年 2 月 8 日，新华社记者党黎拍下一辆装货的摩托车。尾灯两旁各挂着一个黄袋子，上面还横着一大包。车子左右各站了一个人，正俯身帮着把货捆牢。",
+        "左边是店主魏泽潘。他从河南来，记者采访时，已经在岗托村住了七年。店里有草莓、蛋糕、面包。看他往编织袋里装东西，记者问，怎么不用塑料袋？",
+        "魏泽潘说，村里人常骑摩托车来买东西。塑料袋不好拿，路上又容易破。他索性备下编织袋，免费给顾客用。"
+      ]]
+    ],
+    fieldPhotos: {
+      1: {satellite:"gangtuo-village"}
+    },
+    fieldReferences: {
+      1: ["gangtuo-bridge","place"]
+    },
+    sources: [columnSources.gangtuoBank, columnSources.gangtuoSpans, columnSources.gangtuoShop]
   }]},
   ranges: {title: "看山与看天", articles: [{
     id: "siguniang-ridge",
@@ -794,7 +822,7 @@ const columnLibrary = {
   }, {
     id: "midui-depths",
     title: "米堆冰川前的湖，哪一头更深？",
-    summary: "从米堆村穿过树林，翻上碎石垄，湖水才露出来。湖的哪一头更深？两次测量，隔了十一年，答案从北边换到了南边。",
+    summary: "米堆冰川前，光谢错的湖底有两个深窝。十一年间，湖面扩大到原来的两倍多，水量却有了原来的四倍多。",
     place: "midui-lake",
     entry: ["midui-gate","midui-houses","midui-lake"],
     sections: [
@@ -807,7 +835,7 @@ const columnLibrary = {
         "2010 年 7 月，研究人员朝湖底发出声波，记下听到回声要等多久。用声波在水里的速度乘上这段时间，就得到声波走过的路程。它跑了一个来回，所以要再除以二，才是水深。那次量了 110 个点，最深的一处在北边，深 14.1 米。",
         "2021 年 7 月，一艘无人船带着测深仪在湖上跑了两条航线，记下四万八千多个水深读数。这一回，测得最深的地方在南边，靠近当时的冰舌，深 34.78 米。",
         "把两张湖底地形图并排看。从西北往东南，湖底都是先凹下去，再抬起来，接着又凹下去。原先北边的窝深。随着冰舌后退，湖水往南伸，南边的深窝也显了出来。",
-        "只看岸线，光谢错的水面扩大到原来的两倍多。把水深也算进去，研究人员估算，湖里蓄的水已经有原来的四倍多。"
+        "这十一年间，光谢错的水面从 0.22 平方公里扩大到 0.48 平方公里。保持原先的平均水深，水量也只会增加到原来的两倍多。按两次测得的湖底地形来算，研究人员估出的水量却有了原来的四倍多。"
       ]]
     ],
     fieldPhotos: {

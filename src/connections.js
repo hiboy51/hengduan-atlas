@@ -1,4 +1,11 @@
 const placeConnections = {
+  "jiangda":[["gangtuo","向东穿过矮拉山隧道，找几条山谷交会处的岗托镇"]],
+  "gangtuo":[["gangtuo-village","从镇子往东北，找江边的岗托村"],["gangtuo-bridge","沿国道到江边，看公路从哪一座桥过江"]],
+  "gangtuo-village":[["sequ-mouth","看村子对岸的色曲从哪条山谷来"],["gangtuo-old-bridge","往下游找第一座桥，看照片里的双拱"]],
+  "sequ-mouth":[["gangtuo-old-bridge","顺流向东南，找村旁的老桥"],["gongya-town","沿色曲往上游，找两河之间的龚垭镇"]],
+  "gangtuo-old-bridge":[["gangtuo-bridge","沿江再往东南，看新桥怎样接上两岸的公路"]],
+  "gangtuo-bridge":[["gongya-town","过江往北，在龚垭看色曲和金沙江之间的山脊"],["gangtuo-village","回望上游，看老桥以外的红屋顶"]],
+  "gongya-town":[["dege-town","沿色曲往上游，看更庆镇的两条河谷"],["sequ-mouth","顺水往南，看看色曲汇进金沙江的地方"]],
   "rawok-outlet":[["midui-gate","顺帕隆藏布往下游，找米堆河汇进来的谷口"]],
   "midui-gate":[["midui-houses","沿米堆河向南，找林子旁的屋顶"],["yupu","沿大河继续向西，到玉普乡看河拐弯"]],
   "midui-houses":[["midui-lake","往上游越过林带，看米堆冰川前的湖"]],
@@ -31,7 +38,7 @@ const placeConnections = {
   "wenchuan":[["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"]],
   "batang":[["mangkang","沿国道 318 向西，跨过金沙江到芒康县城"]],
   "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
-  "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"]],
+  "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"],["gongya-town","顺色曲到龚垭，隔着山脊找金沙江"]],
   "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
   "gengqing-temple":[["dege-town","到色曲河边，比较东西两岸的街区有多宽"]],
   "erdaoqiao":[["sinanda","沿西南侧的支谷，看四南达村怎样顺溪排开"]],
@@ -470,9 +477,13 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "gangtuo-bags":{
+    1:["gangtuo-bridge","在新桥上游找老桥","沿江往西北看，第二道横跨江面的细线是老桥。再往上游找，岸边就是岗托村的红屋顶。"],
+    2:["gangtuo-village","从岗托村找对岸的河口","隔着江面，东北方向有一道狭窄的支谷。色曲从那里流出来，河口正对着村边的房子。"]
+  },
   "midui-depths":{
-    1:["midui-gate","在国道边找米堆沟口","沿帕隆藏布找一道从南面来的支谷。国道顺着大河转弯，进山的路在这里分开。"],
-    2:["midui-lake","回到光谢错，比较南北两头","北头的湖岸越收越窄。沿着褐色的水面往南找，右边还有几小片蓝绿色的水。"]
+    1:["midui-gate","在国道边找米堆沟口","沿着帕隆藏布浅色的河道找转弯处。米堆沟从南面伸到这里，谷底比两侧的山坡平缓。"],
+    2:["midui-lake","回到光谢错，比较南北两头","北头的湖岸越收越窄。沿着褐色的水面往南找，东南侧还有几小片蓝绿色的水。"]
   },
   "benzilan-flood-silt":{
     1:["benzilan","在奔子栏找跨江的桥","桥北，房屋密集在西岸。桥南，东岸的房屋顺着河弯铺开。"],

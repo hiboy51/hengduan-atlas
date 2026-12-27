@@ -244,5 +244,12 @@ const closeupForPlace={
   "midui-lake":"close-midui",
   "yupu":"close-palung",
   "songzong":"close-palung",
-  "bomi":"close-bomi"
+  "bomi":"close-bomi",
+  "jiangda":"close-jiangda",
+  "gangtuo":"close-gangtuo",
+  "gangtuo-village":"close-gangtuo",
+  "gangtuo-old-bridge":"close-gangtuo",
+  "gangtuo-bridge":"close-gangtuo",
+  "sequ-mouth":"close-gangtuo",
+  "gongya-town":"close-gangtuo"
 };

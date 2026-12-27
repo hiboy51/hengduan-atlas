@@ -1,0 +1,94 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "gangtuo-bags",
+      "topic": "翻山进村",
+      "title": "岗托村，两座桥和摩托车上的黄袋子",
+      "selected": [
+        "gangtuoBank",
+        "gangtuoSpans",
+        "gangtuoShop"
+      ],
+      "question": "为什么这个江边村庄有三次架桥的记录，眼前却只有两座桥？骑摩托车来买东西，还得用什么装？",
+      "query": [
+        "岗托村 吊桥 1956 1974 2008 2026 牛皮筏 记者",
+        "site:chinanews.com.cn 1956年 岗托大桥 2026 9月15日",
+        "岗托村 十八军 金沙江 木架 运输物资 超市 编织袋 魏泽潘",
+        "site:commons.wikimedia.org Gangtuo village bridge Jomda 岗托 江达",
+        "岗托村 老船夫 物资 牛皮筏 2026 2025"
+      ],
+      "checkedAlso": [
+        "https://www.jwview.com.cn/txy/2026/09-15/10696649.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_4613952",
+        "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Gangtuo%20Jomda",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202411/9b0e45d5801e495bb315957c3e37c367.shtml"
+      ],
+      "result": "先看两桥和山脚的村落，纪念馆里的木架说明货物曾怎样过江。进村把注意力移到车尾，读编织袋的用途。",
+      "decision": "两处纪念馆不合并，1956 年吊桥不等于 1974 年旧桥。只取四川在线隔江望村的实见，桥梁用更新的中新网任思雨原稿逐座分辨。老桥与新桥同框在一节，不重复回图。省去无实物关系的邻村及远处江达镇。",
+      "limits": "不推断顾客来自对岸、买的正是草莓或需要过桥，不推断铺面坐标、渡口旧址、吊桥所在位置或旧桥通行状况。地图只指村庄与两座现存桥中点。 昌都旧路游记提 1954 年，与对吊桥的记述对象未必相同。只交代 1956 年架过吊桥，不断定此前无桥。",
+      "paragraphEvidence": [
+        [
+          "gangtuoBank “9月1日”段，东边德格隔江看红顶。2026-10-26 卫星图与两座桥几何，详 mapEvidence。",
+          "gangtuoSpans “1956年”段，1974−1956＝18 年，2008 年另为新桥。",
+          "gangtuoShop “走进岗托村十八军渡江战役纪念馆”段和布珠口述后船夫记录，gangtuoSpans 旧渡和 1956 年段。"
+        ],
+        [
+          "gangtuoShop 第一小节第 2 图（党黎 2026-02-08），按照片观察车尾、装载和两人手势。",
+          "gangtuoShop “来自河南的超市老板魏泽潘”、单图题注及后两段，不推断袋内商品。",
+          "gangtuoShop 记者问“为何不用塑料袋”一段，动机和免费提供据当事人陈述。"
+        ]
+      ],
+      "mapEvidence": "core-gangtuo-village，2026-10-26，S2C_47SMR_20261026_0_L2A。红屋顶、东北支谷与两桥。桥面中心以 OSM 旧桥 27179122 和新桥 435252639 定位。桥墩与桥拱只依党黎 2 月 8 日航拍及一颗树的桥面照片。",
+      "photoEvidence": "分别查村庄、桥位、店外装货、封面。Commons 未核可用实拍。新华社网页匿名实看第 2 节所引党黎照片，可见摩托车、黄袋和绿带。只登记原文文字链接。另两张无人机照片按不同图号分别用于村、桥。 第一节实拍复用岗托新桥的第 4 张署名航拍，桥墩和拱形据此辨认。",
+      "backToMap": {
+        "1": "gangtuo-bridge",
+        "2": "gangtuo-village"
+      }
+    }
+  ],
+  "sources": {
+    "gangtuoBank": [
+      "四川在线吴聃、何海洋 · 从德格隔江看岗托村的红屋顶",
+      "https://sichuan.scol.com.cn/spsc/202409/82601150.html"
+    ],
+    "gangtuoSpans": [
+      "中新网任思雨 · 岗托的吊桥和两座公路桥",
+      "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"
+    ],
+    "gangtuoShop": [
+      "新华社边巴次仁、党黎、格桑朗杰 · 纪念馆里的牛皮筏木架，魏泽潘店里的编织袋",
+      "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"
+    ]
+  },
+  "textDates": {
+    "https://sichuan.scol.com.cn/spsc/202409/82601150.html": {
+      "published": "2024-09-04",
+      "evidence": "四川在线《C视频｜国道317线在这里进入西藏 金沙江畔的岗托村》，题下 14:45:15，9月1日德格县隔江眺望段及旧渡与新桥段。"
+    },
+    "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml": {
+      "published": "2026-09-15",
+      "evidence": "中国新闻网任思雨《探访“西藏解放第一村”：红色传承中，见证藏乡七十余载幸福变迁》，题下 11:03:49，首段、“在岗托村的1950粮仓纪念馆”及“1956年”段。"
+    },
+    "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html": {
+      "published": "2026-03-29",
+      "evidence": "新华社《那抹红，印在大地上刻在人心里——探访西藏升起第一面五星红旗的岗托村》题下 22:56:58，首段、1950年10月及“走进岗托村十八军渡江战役纪念馆”段。"
+    }
+  },
+  "illustrations": {
+    "gangtuo-bags": {
+      "2": {
+        "role": "illustration",
+        "title": "一条绿带子从黄袋子旁垂到车架边（「从“佳话”到“家常”」第 2 图）",
+        "source": "党黎 · 新华社",
+        "url": "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+        "takenOn": "2026-02-08",
+        "dateEvidence": "新华社 2026-03-29 岗托村原稿「从“佳话”到“家常”」一节的第 2 幅现场照片，第 1 幅为红色主题雕塑。单图图注给出 2026 年 2 月 8 日、魏泽潘在左侧帮顾客固定所购商品及记者党黎署名，已无登录实看。"
+      }
+    }
+  }
+}

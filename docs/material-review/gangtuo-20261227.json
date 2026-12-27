@@ -1,0 +1,1722 @@
+{
+  "reviewed": "2026-12-27",
+  "sources": {
+    "eastbound": {
+      "url": "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html",
+      "published": "2024-01-15",
+      "evidence": "汽车之家途达论坛《2023“银途”55天环川藏南北线完成夙愿之旅三317、黄龙、九寨沟》，原帖内 tdate 为 2024-01-15 21:44:50，末编 01-21。day36（4月10日）及“继续前行”前后图注。",
+      "query": "\"岗托\" \"矮拉山隧道\" \"江达\" 国道317 自驾 2026 2025 2024 西行 德格县 驶过",
+      "claim": "作者沿 G317 东行过江达县城、矮拉山隧道、岗托镇、岗托村，跨金沙江到德格县参观印经院。",
+      "limits": "只作实走顺序。岗托镇之后再到村，不采工程、海拔数字以及桥通行现况。",
+      "registered": false
+    },
+    "jiangda": {
+      "url": "https://www.ccdi.gov.cn/toutiaon/202609/t20260911_511758.html",
+      "published": "2026-09-11",
+      "evidence": "中央纪委国家监委网站周振华《正风反腐在身边·记者百县行丨格桑花开 清风拂面》，题下 06:30，“河谷之中”首段。原站 web 索引与同日转载文字核对，直开重定向。",
+      "query": "\"江达\" \"字曲\" 江达县城 西藏 江达镇 2025 2026 原图 记者",
+      "claim": "江达县政府所在地江达镇，城区沿字曲河谷狭长展开。",
+      "limits": "3500多米为镇平均值。直开不稳定，另见 jiangdaValley。",
+      "registered": false
+    },
+    "jiangdaValley": {
+      "url": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/07cf1d7393dd400f9150fe7802323b5b.shtml",
+      "published": "2024-09-23",
+      "evidence": "昌都市政府《西藏行 | 藏东门户江达，红色革命胜地，西藏第一面五星红旗升起的地方》，题下日期，江达县城“沿字曲而建”段。",
+      "query": "\"江达\" \"字曲\" 江达县城 西藏 江达镇 2025 2026 原图 记者",
+      "claim": "县城沿字曲河谷，狭长。",
+      "limits": "沿江达县城段称字曲，不外推水系别名到全河。",
+      "registered": false
+    },
+    "bridges": {
+      "url": "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+      "published": "2026-09-15",
+      "evidence": "中国新闻网任思雨《探访“西藏解放第一村”：红色传承中，见证藏乡七十余载幸福变迁》，题下 11:03:49，首段、“在岗托村的1950粮仓纪念馆”及“1956年”段。",
+      "query": "site:chinanews.com.cn \"探访\" \"西藏解放第一村\" \"1974\" \"岗托\" 2026 9月15日",
+      "claim": "G317 经江达县岗托镇岗托村。1950年十八军牛皮筏渡江，1956年吊桥，1974年岗托大桥旧桥、2008年岗托金沙江大桥新桥。新旧两桥共存。",
+      "limits": "1956 年吊桥不套旧桥坐标。1950 粮仓纪念馆与十八军渡江战役纪念馆分开。",
+      "registered": false
+    },
+    "museum": {
+      "url": "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "published": "2026-03-29",
+      "evidence": "新华社《那抹红，印在大地上刻在人心里——探访西藏升起第一面五星红旗的岗托村》题下 22:56:58，首段、1950年10月及“走进岗托村十八军渡江战役纪念馆”段。",
+      "query": "\"江达县\" 岗托 十八军渡江战役纪念馆 渡口 2025 2026 新华社 旧址 site:gov.cn OR site:news.cn OR site:people.com.cn",
+      "claim": "村在金沙江畔，十八军渡江战役纪念馆陈列牛皮筏木架等。",
+      "limits": "核准军名、馆名和所属村，不以纪念馆点表示渡江落点。",
+      "registered": false
+    },
+    "bank": {
+      "url": "https://sichuan.scol.com.cn/spsc/202409/82601150.html",
+      "published": "2024-09-04",
+      "evidence": "四川在线《C视频｜国道317线在这里进入西藏 金沙江畔的岗托村》，题下 14:45:15，9月1日德格县隔江眺望段及旧渡与新桥段。",
+      "query": "\"岗托\" \"江达县\" 新旧 金沙江大桥 德格 317 岗托村 矮拉山 2025 2026 驱车",
+      "claim": "四川德格一侧隔江可望见岗托村，国道在此过金沙江。",
+      "limits": "无精确拍摄位置，不能代入某观景台。1950年代建桥的概述不对应现存旧桥。",
+      "registered": false
+    },
+    "gongya": {
+      "url": "https://www.dege.gov.cn/xzqh/article/156411",
+      "published": "2023-11-29",
+      "evidence": "德格县政府《德格县县域内片区划分初选方案》，题下 08:42:45，更庆镇、龚垭镇及柯洛洞乡片区划分理由。",
+      "query": "\"龚垭镇\" \"岗托\" 德格县 从县城 317 色曲 2025 2026 金沙江大桥",
+      "claim": "更庆镇和龚垭镇都有国道317和色曲河贯穿。",
+      "limits": "片区划分是初选方案。只取河流、道路与镇的关系，不推断行政变化。",
+      "registered": true
+    },
+    "dege": {
+      "url": "https://www.dege.gov.cn/dgmj/article/157456",
+      "evidence": "德格县政府《最美县城——德格县城》题下 07:25:47，首段列雀儿山以西、金沙江支流色曲河下游峡谷，县城南北狭长。3240 米是县城概述值，经纬度只到整分，不作具体建筑或镇区图钉精确值。",
+      "published": "2025-10-09",
+      "query": "data/text-sources.json URL contains 157456",
+      "claim": "德格县城色曲河谷。",
+      "limits": "县城与单体建筑高度区分。",
+      "registered": true
+    },
+    "oldTown": {
+      "url": "https://www.dege.gov.cn/jczwgkzcwj/article/323800",
+      "evidence": "德格县人民政府办公室德府办发〔2022〕71号，页头发布 09-06 17:09，签署 09-07，按较早日。区划编号 2-17 在印经寺片区并列印经寺、更庆寺、游客中心，2-16 和广场表另称印经院广场。只核片区和分立，精确建筑用地图轮廓。",
+      "published": "2022-09-06",
+      "query": "data/text-sources.json URL contains 323800",
+      "claim": "印经院与更庆寺分别为两个点。",
+      "limits": "不合并建筑。",
+      "registered": true
+    },
+    "valley": {
+      "url": "https://www.dege.gov.cn/kjgh/article/605737",
+      "evidence": "德格县自然资源和规划局公布《德格县国土空间总体规划（2021—2035 年）》文本，封面 2024 年 6 月 14 日与题下发布时间 16:09:15 相合。第一章第二节第 6、7 条记色曲河流向、欧曲河两岸民居和县城向西岸的扩展。",
+      "published": "2024-06-14",
+      "query": "data/text-sources.json URL contains 605737",
+      "claim": "县城沿色曲分布，欧曲河谷有另一片民居。",
+      "limits": "勿把欧曲整段写成色曲。",
+      "registered": true
+    },
+    "sequ": {
+      "url": "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+      "published": "2022-05",
+      "evidence": "中国电建集团贵阳勘测设计研究院有限公司《金沙江上游昌波水电站环境影响报告书（征求意见稿）》封面二〇二二年五月，PDF 第38页，正文第26页支流表第1行。",
+      "query": "\"色曲\" \"岗托\" 河口 德格 交汇 金沙江 四川省 2025 2026",
+      "claim": "色曲为金沙江左岸支流，在岗托坝址下游汇入。",
+      "limits": "按原稿年月，非网页更新时间。仅核支流、岸别，不采用工程进度。",
+      "registered": false
+    }
+  },
+  "locations": {
+    "jiangda": {
+      "key": "jiangda",
+      "title": "江达镇",
+      "point": [
+        98.2102096,
+        31.496357
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/768249824",
+      "version": 15,
+      "edited": "2025-07-20T06:38:05Z",
+      "tags": {
+        "alt_name": "江达县;江达;Jomda;Chiang-ta-tsung;Chiang-ta;Jiangda;新村社区;Xincun;新林;Xinlin",
+        "capital": "8",
+        "name": "江达镇",
+        "name:bo": "འཇོ་མདའ",
+        "name:en": "Jomda",
+        "name:ru": "Джомда",
+        "name:vi": "Giang Đạt",
+        "name:zh": "江达镇",
+        "name:zh-Latn-pinyin": "jiāngdá zhèn",
+        "official_name": "江达镇",
+        "place": "town",
+        "place:CN": "town",
+        "wikidata": "Q11135477",
+        "wikipedia": "zh:江达镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.13,31.395,98.36,31.61",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        52,
+        1411905934,
+        "字曲"
+      ],
+      "river": [
+        52,
+        1411905934,
+        "字曲"
+      ],
+      "highway": [
+        36,
+        407530550,
+        null
+      ],
+      "road": [
+        24,
+        407530498,
+        null
+      ],
+      "housing": [
+        33,
+        407530563,
+        null
+      ],
+      "withinHousing": true
+    },
+    "gangtuo-town": {
+      "key": "gangtuo-town",
+      "title": "岗托镇",
+      "point": [
+        98.5543554,
+        31.5642784
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/3171585548",
+      "version": 9,
+      "edited": "2025-07-11T12:52:37Z",
+      "tags": {
+        "alt_name": "岗托;岗拖;Gangto Druka;Gangto;Kang-t'o;Gangtuo;Kamtok;Kamthok",
+        "capital": "8",
+        "name": "岗托镇",
+        "name:bo": "སྐམ་ཐོག",
+        "name:en": "Gamtog",
+        "name:ru": "Гамтог",
+        "name:uk": "Ґамтоґ",
+        "name:zh": "岗托镇",
+        "name:zh-Latn-pinyin": "gǎngtuō zhèn",
+        "official_name": "岗托镇",
+        "place": "town",
+        "place:CN": "town",
+        "source:name": "GNS",
+        "wikidata": "Q14288972",
+        "wikipedia": "zh:岗托镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        166,
+        407530615,
+        null
+      ],
+      "river": [
+        6887,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        61,
+        27179044,
+        null
+      ],
+      "road": [
+        32,
+        1414074890,
+        null
+      ],
+      "housing": [
+        67,
+        1508744847,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gangtuo": {
+      "key": "gangtuo",
+      "title": "岗托村",
+      "point": [
+        98.5853807,
+        31.631453
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/4331917618",
+      "version": 8,
+      "edited": "2026-05-03T16:26:55Z",
+      "tags": {
+        "alt_name": "Gangtuo",
+        "name": "岗托村",
+        "name:bo": "སྒམ་ཐོག་",
+        "name:en": "Gamtog",
+        "name:zh": "岗托村",
+        "place": "village",
+        "place:CN": "village",
+        "short_name": "岗托",
+        "source:name": "GNS",
+        "wikidata": "Q5520411"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        182,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        182,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        354,
+        625980617,
+        "岗托隧道"
+      ],
+      "road": [
+        40,
+        435252645,
+        null
+      ],
+      "housing": [
+        87,
+        227684840,
+        null
+      ],
+      "withinHousing": true
+    },
+    "gangtuo-old-bridge": {
+      "key": "gangtuo-old-bridge",
+      "title": "岗托大桥（旧桥）",
+      "point": [
+        98.59070355,
+        31.62572835
+      ],
+      "method": "midpoint",
+      "source": "https://www.openstreetmap.org/way/27179122",
+      "version": 9,
+      "edited": "2022-10-02T13:29:23Z",
+      "tags": {
+        "bridge": "yes",
+        "highway": "service",
+        "layer": "1",
+        "name": "岗托大桥",
+        "name:en": "Old Gangtuo Bridge",
+        "name:zh": "岗托大桥",
+        "ref": "G317",
+        "source": "bing"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        11,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        11,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        0,
+        27179122,
+        "岗托大桥"
+      ],
+      "road": [
+        0,
+        27179122,
+        "岗托大桥"
+      ],
+      "housing": [
+        487,
+        227684840,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gangtuo-bridge": {
+      "key": "gangtuo-bridge",
+      "title": "岗托金沙江大桥（新桥）",
+      "point": [
+        98.5930421,
+        31.62402445
+      ],
+      "method": "midpoint",
+      "source": "https://www.openstreetmap.org/way/435252639",
+      "version": 2,
+      "edited": "2018-09-16T15:11:46Z",
+      "tags": {
+        "bridge": "yes",
+        "highway": "trunk",
+        "layer": "1",
+        "name": "新岗托大桥",
+        "name:en": "New Gangtuo Bridge",
+        "name:zh": "新岗托大桥",
+        "ref": "G317",
+        "source": "bing"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        15,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        15,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        0,
+        435252639,
+        "新岗托大桥"
+      ],
+      "road": [
+        0,
+        435252639,
+        "新岗托大桥"
+      ],
+      "housing": [
+        777,
+        227684840,
+        null
+      ],
+      "withinHousing": false
+    },
+    "sequ-mouth": {
+      "key": "sequ-mouth",
+      "title": "色曲河口",
+      "point": [
+        98.587762,
+        31.6338084
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/761404829",
+      "version": 6,
+      "edited": "2025-07-11T12:52:38Z",
+      "tags": {
+        "alt_name": "夕河",
+        "alt_name:en": "Xihe River;Xi River",
+        "alt_name:zh-Latn-pinyin": "xī hé",
+        "boat": "no",
+        "code": "AFA24006",
+        "fixme": "retrace",
+        "name": "色曲",
+        "name:en": "Sequ River",
+        "name:zh": "色曲",
+        "name:zh-Latn-pinyin": "sè qǔ",
+        "nsdi_code": "FA2505",
+        "source": "bing",
+        "waterway": "river",
+        "wikidata": "Q15928322",
+        "zhb_code": "11FB050000"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "node": 7113799258,
+      "nodeEdited": "2025-07-11T12:52:38Z",
+      "water": [
+        0,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        0,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        162,
+        625980617,
+        "岗托隧道"
+      ],
+      "road": [
+        81,
+        1099848120,
+        null
+      ],
+      "housing": [
+        140,
+        227684840,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gongya": {
+      "key": "gongya",
+      "title": "龚垭镇",
+      "point": [
+        98.5675604,
+        31.7198536
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/4131044536",
+      "version": 8,
+      "edited": "2025-04-05T14:34:07Z",
+      "tags": {
+        "alt_name": "龚垭;Gongya",
+        "alt_name:bo": "ལྕགས་ར་གྲོང་རྡལ།",
+        "capital": "8",
+        "name": "龚垭镇",
+        "name:bo": "ལྕང་ར།",
+        "name:en": "Jagra",
+        "name:zh": "龚垭镇",
+        "name:zh-Hans": "龚垭镇",
+        "name:zh-Hant": "龔埡鎮",
+        "official_name": "龚垭镇",
+        "old_name": "龚垭乡",
+        "place": "town",
+        "place:CN": "town",
+        "source:name": "GNS",
+        "wikidata": "Q11181933",
+        "wikipedia": "zh:龚垭镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        110,
+        326390607,
+        "色曲"
+      ],
+      "river": [
+        110,
+        326390607,
+        "色曲"
+      ],
+      "highway": [
+        51,
+        27179047,
+        null
+      ],
+      "road": [
+        51,
+        27179047,
+        null
+      ],
+      "housing": [
+        60,
+        411434220,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gangtuo-museum": {
+      "key": "gangtuo-museum",
+      "title": "十八军渡江战役纪念馆",
+      "point": [
+        98.5888336,
+        31.6258109
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/13790654156",
+      "version": 1,
+      "edited": "2026-05-03T16:29:03Z",
+      "tags": {
+        "name": "岗托十八路军渡江纪念馆",
+        "tourism": "museum"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        80,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        80,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        147,
+        27179122,
+        "岗托大桥"
+      ],
+      "road": [
+        13,
+        1099848116,
+        null
+      ],
+      "housing": [
+        341,
+        227684840,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gangtuo-view": {
+      "key": "gangtuo-view",
+      "title": "十八军进藏渡口观景台",
+      "point": [
+        98.5945817,
+        31.6241533
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/13790654157",
+      "version": 1,
+      "edited": "2026-05-03T16:29:03Z",
+      "tags": {
+        "name": "十八军进藏渡口观景台",
+        "tourism": "viewpoint"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        137,
+        43049964,
+        "金沙江"
+      ],
+      "river": [
+        137,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        97,
+        435252637,
+        null
+      ],
+      "road": [
+        17,
+        227684819,
+        "马鬃山－宁洱"
+      ],
+      "housing": [
+        894,
+        227684840,
+        null
+      ],
+      "withinHousing": false
+    },
+    "gangtuo-camp": {
+      "key": "gangtuo-camp",
+      "title": "十八军军营遗址",
+      "point": [
+        98.5561938,
+        31.5633005
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/13793119030",
+      "version": 1,
+      "edited": "2026-05-04T04:55:21Z",
+      "tags": {
+        "name": "十八军军营遗址",
+        "tourism": "museum"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74",
+      "grids": [
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        94,
+        1414074896,
+        null
+      ],
+      "river": [
+        6798,
+        43049964,
+        "金沙江"
+      ],
+      "highway": [
+        152,
+        27179044,
+        null
+      ],
+      "road": [
+        27,
+        1414074909,
+        null
+      ],
+      "housing": [
+        160,
+        1508744847,
+        null
+      ],
+      "withinHousing": false
+    },
+    "dege-town": {
+      "key": "dege-town",
+      "title": "德格县城",
+      "point": [
+        98.5810914,
+        31.8175808
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/298229720",
+      "version": 14,
+      "edited": "2023-12-13T08:25:26Z",
+      "tags": {
+        "alt_name": "Geiqê;Gengqing;德格县;更庆镇;Derge;Dege",
+        "capital": "8",
+        "int_name": "Dêgê Gönchen",
+        "name": "更庆镇",
+        "name:bo": "དགོན་ཆེན་ཀྲེན།",
+        "name:en": "Goinqên",
+        "name:fr": "Dergué",
+        "name:ru": "Гэнцин",
+        "name:vi": "Đức Cách",
+        "name:zh": "更庆镇",
+        "place": "town",
+        "place:CN": "town",
+        "wikidata": "Q1641960",
+        "wikipedia": "zh:更庆镇"
+      },
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.50,31.73,98.64,31.871",
+      "grids": [
+        [
+          30,
+          "core-dege-press"
+        ],
+        [
+          48,
+          "close-dege"
+        ],
+        [
+          2200,
+          "regional"
+        ]
+      ],
+      "water": [
+        75,
+        326390609,
+        "色曲"
+      ],
+      "river": [
+        75,
+        326390609,
+        "色曲"
+      ],
+      "highway": [
+        221,
+        625975602,
+        "德格隧道"
+      ],
+      "road": [
+        25,
+        27179028,
+        null
+      ],
+      "housing": [
+        55,
+        326390630,
+        null
+      ],
+      "withinHousing": true
+    }
+  },
+  "credit": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+  "selection": [
+    {
+      "id": "jiangda",
+      "title": "江达镇",
+      "point": [
+        98.2102096,
+        31.496357
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "江达县城",
+        "江达镇"
+      ],
+      "sources": [
+        "eastbound",
+        "jiangda",
+        "jiangdaValley"
+      ],
+      "observation": "县城江达镇在字曲谷底。点在 407530563 居住区内。",
+      "limit": "河线有 fixme=retrace，勿量岸距。字曲和德格的色曲分别核。",
+      "geometry": "https://www.openstreetmap.org/node/768249824",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-town",
+      "title": "岗托镇",
+      "point": [
+        98.5543554,
+        31.5642784
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "岗托镇驻地"
+      ],
+      "sources": [
+        "eastbound",
+        "bridges"
+      ],
+      "observation": "距镇政府约 190 米，另有镇小学。岗托村在此点东北约 8 公里。",
+      "limit": "镇驻地不等于岗托村和渡江地点。",
+      "geometry": "https://www.openstreetmap.org/node/3171585548",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo",
+      "title": "岗托村",
+      "point": [
+        98.5853807,
+        31.631453
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "岗托村"
+      ],
+      "sources": [
+        "eastbound",
+        "bridges",
+        "museum",
+        "bank"
+      ],
+      "observation": "村点落在 227684840 居住区内，江畔，与四川德格隔江。",
+      "limit": "到村另有支线。最近的国道线在另一侧，不以直线距离接隧道。",
+      "geometry": "https://www.openstreetmap.org/node/4331917618",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-museum",
+      "title": "十八军渡江战役纪念馆",
+      "point": [
+        98.5888336,
+        31.6258109
+      ],
+      "group": "0.47",
+      "status": "conditional",
+      "aliases": [
+        "岗托村十八军渡江战役纪念馆"
+      ],
+      "sources": [
+        "museum",
+        "bridges"
+      ],
+      "observation": "纪念馆节点位于村点东南、旧桥西侧。",
+      "limit": "OSM 名写十八路军，按新华社改十八军。馆舍点需影像核实，勿与粮仓纪念馆、渡口等同。",
+      "geometry": "https://www.openstreetmap.org/node/13790654156",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-view",
+      "title": "十八军进藏渡口观景台",
+      "point": [
+        98.5945817,
+        31.6241533
+      ],
+      "group": "0.47",
+      "status": "hold",
+      "aliases": [],
+      "sources": [
+        "bank",
+        "museum"
+      ],
+      "observation": "底图单一节点为观景台，在新桥川侧。",
+      "limit": "无准确原帖核实机位或渡口旧址。",
+      "geometry": "https://www.openstreetmap.org/node/13790654157",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-old-bridge",
+      "title": "岗托大桥（旧桥）",
+      "point": [
+        98.59070355,
+        31.62572835
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "岗托大桥",
+        "金沙江大桥旧桥"
+      ],
+      "sources": [
+        "bridges",
+        "bank"
+      ],
+      "observation": "1974 年旧桥，桥线 27179122 中点，西北一座。",
+      "limit": "不是 1956 吊桥。旧桥保留 ref=G317，等级 service，625980616 是引道。",
+      "geometry": "https://www.openstreetmap.org/way/27179122",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-bridge",
+      "title": "岗托金沙江大桥（新桥）",
+      "point": [
+        98.5930421,
+        31.62402445
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "新岗托大桥",
+        "岗托金沙江大桥"
+      ],
+      "sources": [
+        "bridges",
+        "bank",
+        "eastbound"
+      ],
+      "observation": "2008 年新桥，435252639 桥线中点，为 G317 主线。",
+      "limit": "两桥中心约差 292 米。渡江史实单列，不把吊桥、渡口定位在新桥。",
+      "geometry": "https://www.openstreetmap.org/way/435252639",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gongya",
+      "title": "龚垭镇",
+      "point": [
+        98.5675604,
+        31.7198536
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "龚垭"
+      ],
+      "sources": [
+        "gongya",
+        "valley"
+      ],
+      "observation": "从金沙江转入色曲后到龚垭，更庆镇在上游。",
+      "limit": "另有龚垭村 11387104457，龚垭乡为旧名。现有 close-dege 南缘尚差约 1.1 公里。",
+      "geometry": "https://www.openstreetmap.org/node/4131044536",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "dege-town",
+      "title": "德格县城",
+      "point": [
+        98.5810914,
+        31.8175808
+      ],
+      "group": "0.47",
+      "status": "existing",
+      "aliases": [
+        "更庆镇",
+        "德格"
+      ],
+      "sources": [
+        "gongya",
+        "valley",
+        "dege"
+      ],
+      "observation": "色曲河谷县城，和印经院在不同位置。",
+      "limit": "德格隧道不能当作县城街道。",
+      "geometry": "https://www.openstreetmap.org/node/298229720",
+      "grids": [
+        "core-dege-press",
+        "close-dege",
+        "regional"
+      ]
+    },
+    {
+      "id": "dege-press",
+      "title": "德格印经院",
+      "point": [
+        98.58049432,
+        31.80657
+      ],
+      "group": "0.47",
+      "status": "existing",
+      "aliases": [
+        "德格印经院"
+      ],
+      "sources": [
+        "eastbound",
+        "oldTown",
+        "valley"
+      ],
+      "observation": "县城南段欧曲河谷，旧有建筑入口。",
+      "limit": "不与更庆寺合并。",
+      "geometry": "w512410353",
+      "grids": [
+        "regional",
+        "close-dege",
+        "core-dege-press"
+      ]
+    },
+    {
+      "id": "gengqing-temple",
+      "title": "更庆寺",
+      "point": [
+        98.58308155,
+        31.80572353
+      ],
+      "group": "0.47",
+      "status": "existing",
+      "aliases": [
+        "更庆寺"
+      ],
+      "sources": [
+        "oldTown",
+        "valley"
+      ],
+      "observation": "印经院东侧的另一建筑，两个既有点相距约 260 米。",
+      "limit": "不额外添加同义标记。",
+      "geometry": "w326390600",
+      "grids": [
+        "regional",
+        "close-dege",
+        "core-dege-press"
+      ]
+    },
+    {
+      "id": "sequ-mouth",
+      "title": "色曲河口",
+      "point": [
+        98.587762,
+        31.6338084
+      ],
+      "group": "0.47",
+      "status": "priority",
+      "aliases": [
+        "色曲入金沙江口"
+      ],
+      "sources": [
+        "gongya",
+        "dege",
+        "valley",
+        "sequ"
+      ],
+      "observation": "由更庆镇经龚垭镇向下，色曲末端与金沙江 43049964 共节点 7113799258，距岗托村点东北约 346 米。",
+      "limit": "河道为概化线，近景核对入汇宽河段。不能替代渡口旧址。",
+      "geometry": "https://www.openstreetmap.org/way/761404829",
+      "grids": [
+        "regional"
+      ]
+    },
+    {
+      "id": "gangtuo-camp",
+      "title": "十八军军营遗址",
+      "point": [
+        98.5561938,
+        31.5633005
+      ],
+      "group": "0.47",
+      "status": "conditional",
+      "aliases": [],
+      "sources": [
+        "eastbound"
+      ],
+      "observation": "原帖到达岗托镇照片说明提军营旧址，OSM 点距镇点东南约 206 米。",
+      "limit": "仅辅助定位镇，待牌匾实拍与具体建筑核验。与江边纪念馆不同。",
+      "geometry": "https://www.openstreetmap.org/node/13793119030",
+      "grids": [
+        "regional"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "type": "G317",
+      "ids": [
+        "jiangda",
+        "gangtuo-town",
+        "gangtuo-bridge",
+        "gongya",
+        "dege-town"
+      ],
+      "sources": [
+        "eastbound",
+        "bridges",
+        "gongya",
+        "valley"
+      ],
+      "scope": "东行。江达镇与岗托镇之间为矮拉山隧道，岗托镇之后为新桥。过桥后才是川侧的岗托隧道，循色曲到龚垭和更庆。geometry.roads.317 按节点核主线，不替代进城和进村观察支路。"
+    },
+    {
+      "type": "village",
+      "ids": [
+        "gangtuo-town",
+        "gangtuo",
+        "gangtuo-museum",
+        "gangtuo-old-bridge"
+      ],
+      "sources": [
+        "eastbound",
+        "museum",
+        "bridges"
+      ],
+      "scope": "实走村在镇之后。藏侧干线 227684889 的支线 766602072、1099848116、850242375 到村，纪念馆与旧桥是村点东南辨位参照。未核馆址时跳过馆。"
+    },
+    {
+      "type": "crossing",
+      "ids": [
+        "gangtuo-old-bridge",
+        "gangtuo-bridge"
+      ],
+      "sources": [
+        "bridges",
+        "bank"
+      ],
+      "scope": "同一江段比较西北的 1974 年旧桥与东南的 2008 年新桥。禁止串成连续过两桥。"
+    },
+    {
+      "type": "water",
+      "ids": [
+        "gangtuo",
+        "sequ-mouth",
+        "gongya",
+        "dege-town"
+      ],
+      "sources": [
+        "gongya",
+        "dege",
+        "valley",
+        "sequ"
+      ],
+      "scope": "从岗托村隔江观察支流入汇，再沿色曲溯流向北读龚垭与更庆。无步行或渡江通道推断。"
+    },
+    {
+      "type": "town",
+      "ids": [
+        "dege-town",
+        "dege-press",
+        "gengqing-temple"
+      ],
+      "sources": [
+        "valley",
+        "oldTown",
+        "eastbound"
+      ],
+      "scope": "由色曲河谷转看欧曲沿岸建筑，两处建筑各自保留既有入口。"
+    }
+  ],
+  "use": [
+    "镇村两点间约 8030 米，岗托镇与岗托村分列。两个岸边桥面中心相距约 292 米，旧桥上游、新桥下游，各以桥线中点作标记。两座桥只比较，不连成两次过江。岸侧牛皮筏木架按新华社的十八军渡江战役纪念馆，未用另一处 1950 粮仓纪念馆替代；码头、纪念馆和观景台未取得独立可靠坐标，均不立点。岗托镇的旧址照片不作镇区全貌。",
+    "江达较新报道本次直接回读出现 HTTP 420，采用可实读且同样交代字曲的 2024 年昌都市政府文章。藏侧进村为支路，过新桥再穿四川一侧的岗托隧道，不把矮拉山和过江后的隧道混淆。色曲汇口按 OSM 共同节点和水面实景核对，河流关系另有原环评及县政府材料。",
+    "德格县城既有实拍保留。江达只取入口牌楼。老桥双拱实拍取一颗树原文正文静图，桥史采用 2026 年中新网原稿。岗托村和岗托新桥分别对应新华社第 6、第 4 幅署名照片，拍摄于 2026-02-08。"
+  ],
+  "technical": {
+    "sequ": {
+      "ways": [
+        326390609,
+        326390607,
+        761404829,
+        43049964
+      ],
+      "joints": [
+        [
+          1755862056
+        ],
+        [
+          7113817741
+        ],
+        [
+          7113799258
+        ]
+      ]
+    },
+    "village": {
+      "ways": [
+        227684889,
+        766602072,
+        1099848116,
+        850242375
+      ],
+      "joints": [
+        [
+          2363296345
+        ],
+        [
+          298211842
+        ],
+        [
+          5909944895
+        ]
+      ]
+    },
+    "oldBridge": {
+      "ways": [
+        766602072,
+        625980614,
+        27179122,
+        625980616,
+        435252637
+      ],
+      "joints": [
+        [
+          298211842
+        ],
+        [
+          298220680
+        ],
+        [
+          298211845
+        ],
+        [
+          5909944917
+        ]
+      ]
+    },
+    "bridges": [
+      {
+        "way": 27179122,
+        "nodes": [
+          298220680,
+          298211845
+        ],
+        "tags": {
+          "bridge": "yes",
+          "highway": "service",
+          "layer": "1",
+          "name": "岗托大桥",
+          "name:en": "Old Gangtuo Bridge",
+          "name:zh": "岗托大桥",
+          "ref": "G317",
+          "source": "bing"
+        },
+        "river": 43049964,
+        "intersection": [
+          [
+            98.59063392,
+            31.62565438
+          ]
+        ]
+      },
+      {
+        "way": 435252639,
+        "nodes": [
+          2363296346,
+          4331918031
+        ],
+        "tags": {
+          "bridge": "yes",
+          "highway": "trunk",
+          "layer": "1",
+          "name": "新岗托大桥",
+          "name:en": "New Gangtuo Bridge",
+          "name:zh": "新岗托大桥",
+          "ref": "G317",
+          "source": "bing"
+        },
+        "river": 43049964,
+        "intersection": [
+          [
+            98.59292678,
+            31.62393578
+          ]
+        ]
+      }
+    ]
+  },
+  "photoCriteria": "Commons 先查地名、地理坐标匹配与原图日期许可。按点查 Wikimedia Commons API generator=geosearch namespace=6 及文件名，不把空间站或卫星图作实拍。可用者复核文件页；余项查原帖、新闻及纸媒，原帖均以无登录浏览器实看。无明确授权按原文文字外链，禁止热链、封面、拷贝。",
+  "photos": {
+    "jiangda": {
+      "point": [
+        98.2102096,
+        31.496357
+      ],
+      "title": "江达镇",
+      "search": "江达县城 江达镇 317 自驾 进藏20线 19时22分 昌都；Jomda town",
+      "checked": [
+        "https://www.meipian.cn/4uv8ep52",
+        "https://www.meipian.cn/5ggndxvd",
+        "https://www.meipian.cn/5bkfjteq"
+      ],
+      "place": "Commons仅旧国际空间站照片。西北尕老汉当天拍的县城牌楼可辨。豆豆同日吃午饭段并无明确城区照片；另篇去的是工布江达。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 1
+    },
+    "gangtuo-town": {
+      "point": [
+        98.5543554,
+        31.5642784
+      ],
+      "title": "岗托镇",
+      "search": "岗托镇 镇政府 十八军军营遗址 岗托镇上 图片；Gamtog Gangto",
+      "checked": [
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202410/6d0ab39762c348f691984f3c8949874b.shtml",
+        "https://www.meipian.cn/5ggndxvd",
+        "https://www.meipian.cn/55i1y1rs",
+        "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202509/t20250910_499450.html"
+      ],
+      "place": "未获驻地全貌或街区实拍。第93张军营遗址碑可单独指向镇边地物。其余大量标题为岗托镇的素材拍江边村，不能补。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "gangtuo": {
+      "point": [
+        98.5853807,
+        31.631453
+      ],
+      "title": "岗托村",
+      "search": "西藏 岗托村 摄 航拍 金沙江 2026 党黎 2025 新华社",
+      "checked": [
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+        "https://www.news.cn/local/2022-10/05/c_1129051748.htm",
+        "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202509/t20250910_499450.html",
+        "https://sichuan.scol.com.cn/spsc/202409/82601150.html"
+      ],
+      "place": "未获可嵌图。2026年2月8日末幅图注明确，岗托村巨石和屋顶可辨。旧新华社原稿内有2021及2020年的图，均已过期。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 1
+    },
+    "gangtuo-old-bridge": {
+      "point": [
+        98.59070355,
+        31.62572835
+      ],
+      "title": "岗托大桥（旧桥）",
+      "search": "新岗托大桥 岗托金沙江大桥 双拱 老桥 G317 进藏 江达 2023 2026",
+      "checked": [
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+        "https://www.meipian.cn/51kf49uw",
+        "https://sichuan.scol.com.cn/spsc/202409/82601150.html"
+      ],
+      "place": "Commons 仅国际空间站旧片。2023年9月26日一颗树过江前后照片，按桥面视角、护栏与双拱外形定位。作者把新旧桥混称，不沿用其年代和尺寸。",
+      "observation": "一颗树照片按地点外链，不指定相机位于某座观景台。",
+      "candidateCount": 1
+    },
+    "gangtuo-bridge": {
+      "point": [
+        98.5930421,
+        31.62402445
+      ],
+      "title": "岗托金沙江大桥（新桥）",
+      "search": "新岗托大桥 岗托金沙江大桥 双拱 老桥 G317 进藏 江达 2023 2026",
+      "checked": [
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+        "https://www.meipian.cn/51kf49uw",
+        "https://sichuan.scol.com.cn/spsc/202409/82601150.html"
+      ],
+      "place": "Commons 仅国际空间站旧片。2026年2月8日党黎前后两桥同框，前方为通车的平直桥面。只给两桥关系，未用航拍替代桥上观景。",
+      "observation": "一颗树照片按地点外链，不指定相机位于某座观景台。",
+      "candidateCount": 1
+    },
+    "sequ-mouth": {
+      "point": [
+        98.587762,
+        31.6338084
+      ],
+      "title": "色曲河口",
+      "search": "色曲河 夕河 金沙江 汇流 岗托 摄 渡口 江达 2025 2026",
+      "checked": [
+        "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202609/t20260921_559993.html",
+        "https://www.sohu.com/a/679288239_121687423",
+        "https://www.xzxw.com/lyrw/2015-03/21/content_1286505.html",
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"
+      ],
+      "place": "落在岗托村 Commons 检索范围，未获近年机位实拍。中新网任思雨稿写到汇流，正文第2图是巨石前的雕塑，照片仅注村名与拍摄者，未标拍摄年月。新华社第6张在江边刻字石旁可见弯道，不能凭该图确定支流入江处。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "gongya": {
+      "point": [
+        98.5675604,
+        31.7198536
+      ],
+      "title": "龚垭镇",
+      "search": "德格县 龚垭镇 镇政府 龚垭村 317 金沙江 镇区 2024 2025；Gongya Dege",
+      "checked": [
+        "https://crt.com.cn/news2007/News/jryw/2024/7/2473016152167FIGI1A3D7EA2JCF7JF.html",
+        "https://sichuan.scol.com.cn/ggxw/202011/57963016.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20240919/1018474.html",
+        "https://www.dege.gov.cn/xzqh/article/156411"
+      ],
+      "place": "无匹配的近年开放实拍。康公村渡口、雨托村与镇驻地分开。四川日报2024年9月19日相关图为雀儿山隧道与麦宿小镇，排除。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0,
+      "paperCheck": "四川日报2024-09-19第07版，何海洋摄，图注地点不符。"
+    },
+    "gangtuo-museum": {
+      "point": [
+        98.5888336,
+        31.6258109
+      ],
+      "title": "十八军渡江战役纪念馆",
+      "search": "岗托 十八军渡江战役纪念馆 拍摄 时间 2025 2024 昌都",
+      "checked": [
+        "https://www.meipian.cn/5ggndxvd",
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+        "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202509/t20250910_499450.html",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202410/6d0ab39762c348f691984f3c8949874b.shtml"
+      ],
+      "place": "未见明确拍摄到渡江战役纪念馆的合期照片。豆豆第91张拍碉堡，第93张以后的馆藏属另一处军营遗址，分开。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 0
+    },
+    "gangtuo-view": {
+      "point": [
+        98.5945817,
+        31.6241533
+      ],
+      "title": "十八军进藏渡口观景台",
+      "search": "十八军进藏渡口 观景台 岗托大桥 德格 康公村 桥头 拍摄 2025",
+      "checked": [
+        "https://crt.com.cn/news2007/News/jryw/2024/7/2473016152167FIGI1A3D7EA2JCF7JF.html",
+        "https://www.meipian.cn/51kf49uw",
+        "https://www.meipian.cn/5ggndxvd",
+        "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"
+      ],
+      "place": "未见观景台本体可署名可定时的照片。中红网2024年7月19日行程涉及两岸群雕，无对应组图。",
+      "observation": "旧桥照片前景为车行桥护栏，不能核为此观景台。新华社无人机照片另算两桥地点照，不能作站台视角。",
+      "candidateCount": 0
+    },
+    "gangtuo-camp": {
+      "point": [
+        98.5561938,
+        31.5633005
+      ],
+      "title": "十八军军营遗址",
+      "search": "岗托镇 十八军军营遗址 旧址 碑照",
+      "checked": [
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202410/6d0ab39762c348f691984f3c8949874b.shtml",
+        "https://www.meipian.cn/5ggndxvd"
+      ],
+      "place": "第93图有全称、日期，位置同镇上遗址资料对应。与江边渡口分开。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 1,
+      "osm": "https://www.openstreetmap.org/node/13793119030"
+    },
+    "dege-town": {
+      "point": [
+        98.5810914,
+        31.8175808
+      ],
+      "title": "德格县城",
+      "search": "德格县城 更庆镇 317 雀儿山宾馆 河道 2025 自驾；Dêgê town",
+      "checked": [
+        "https://www.meipian.cn/5ggndxvd",
+        "https://epaper.scdaily.cn/shtml/scrb/20240919/1018474.html"
+      ],
+      "place": "复核前批县城河道照片，延用原署名日期与具体图序。",
+      "observation": "不另设固定机位候选。",
+      "candidateCount": 1
+    }
+  },
+  "search": {
+    "eastbound": "\"岗托\" \"矮拉山隧道\" \"江达\" 国道317 自驾 2026 2025 2024 西行 德格县 驶过",
+    "jiangda": "\"江达\" \"字曲\" 江达县城 西藏 江达镇 2025 2026 原图 记者",
+    "jiangdaValley": "\"江达\" \"字曲\" 江达县城 西藏 江达镇 2025 2026 原图 记者",
+    "bridges": "site:chinanews.com.cn \"探访\" \"西藏解放第一村\" \"1974\" \"岗托\" 2026 9月15日",
+    "museum": "\"江达县\" 岗托 十八军渡江战役纪念馆 渡口 2025 2026 新华社 旧址 site:gov.cn OR site:news.cn OR site:people.com.cn",
+    "bank": "\"岗托\" \"江达县\" 新旧 金沙江大桥 德格 317 岗托村 矮拉山 2025 2026 驱车",
+    "gongya": "\"龚垭镇\" \"岗托\" 德格县 从县城 317 色曲 2025 2026 金沙江大桥",
+    "dege": "data/text-sources.json URL contains 157456",
+    "oldTown": "data/text-sources.json URL contains 323800",
+    "valley": "data/text-sources.json URL contains 605737",
+    "sequ": "\"色曲\" \"岗托\" 河口 德格 交汇 金沙江 四川省 2025 2026"
+  },
+  "corridorGeometry": [
+    {
+      "ways": [
+        407530550,
+        311528622,
+        407530514,
+        27177813,
+        985391363,
+        985391362,
+        985391367,
+        985391366,
+        27177832,
+        27177836,
+        407530485,
+        1109613589,
+        407530478,
+        985394174,
+        985394173,
+        985394183,
+        985394182,
+        985394185,
+        985394184,
+        27187302,
+        529629368
+      ],
+      "joints": [
+        [
+          3172019751
+        ],
+        [
+          4095840643
+        ],
+        [
+          298200205
+        ],
+        [
+          298200444
+        ],
+        [
+          298200592
+        ],
+        [
+          3407207222
+        ],
+        [
+          9109662716
+        ],
+        [
+          9109711717
+        ],
+        [
+          298200891
+        ],
+        [
+          298200968
+        ],
+        [
+          4095840990
+        ],
+        [
+          3175944583
+        ],
+        [
+          298201392
+        ],
+        [
+          298201408
+        ],
+        [
+          298214611
+        ],
+        [
+          3681023977
+        ],
+        [
+          3681023982
+        ],
+        [
+          3681024344
+        ],
+        [
+          3681024333
+        ],
+        [
+          5144615989
+        ]
+      ]
+    },
+    {
+      "ways": [
+        529629368,
+        529627529,
+        27179043,
+        407530487,
+        407530480,
+        407530482,
+        27179044
+      ],
+      "joints": [
+        [
+          5144600897
+        ],
+        [
+          298217459
+        ],
+        [
+          3680542767
+        ],
+        [
+          3680542765
+        ],
+        [
+          4095840880
+        ],
+        [
+          298217707
+        ]
+      ]
+    },
+    {
+      "ways": [
+        27179044,
+        407530481,
+        227684889,
+        435252639
+      ],
+      "joints": [
+        [
+          4095840670
+        ],
+        [
+          298217808
+        ],
+        [
+          2363296346
+        ]
+      ]
+    },
+    {
+      "ways": [
+        435252639,
+        435252637,
+        1099848121,
+        625980617
+      ],
+      "joints": [
+        [
+          4331918031
+        ],
+        [
+          5909944941
+        ],
+        [
+          5909944943
+        ]
+      ]
+    },
+    {
+      "ways": [
+        625980617,
+        1099848115,
+        625980619,
+        761404826,
+        761404827,
+        761404825,
+        27179047
+      ],
+      "joints": [
+        [
+          5909948032
+        ],
+        [
+          5909948030
+        ],
+        [
+          7113817703
+        ],
+        [
+          298212043
+        ],
+        [
+          7113817737
+        ],
+        [
+          7113817740
+        ]
+      ]
+    },
+    {
+      "ways": [
+        27179047,
+        1099848069,
+        27179048,
+        625975602
+      ],
+      "joints": [
+        [
+          10068664809
+        ],
+        [
+          10068664808
+        ],
+        [
+          5909913616
+        ]
+      ]
+    }
+  ],
+  "distances": {
+    "gangtuo / sequ-mouth": 346,
+    "gangtuo-town / gangtuo-camp": 206,
+    "gangtuo / gangtuo-town": 8030,
+    "gangtuo-town / townhall": 190,
+    "gangtuo / gangtuo-museum": 708,
+    "gangtuo / gangtuo-bridge": 1101,
+    "gangtuo-bridge / gangtuo-old-bridge": 292
+  },
+  "identifiers": {
+    "gangtuo": "gangtuo-town",
+    "gangtuo-village": "gangtuo",
+    "gongya-town": "gongya"
+  },
+  "tunnel": {
+    "reference": "https://www.openstreetmap.org/way/625980617",
+    "role": "四川侧岗托隧道，非精测地下线形"
+  },
+  "pictures": {
+    "jiangda": {
+      "type": "external",
+      "role": "place",
+      "source": "进藏20线——青海玉树巴塘乡、小苏莽乡至西藏生达乡、江达县",
+      "url": "https://www.meipian.cn/4uv8ep52",
+      "figure": "正文第88张，下午7点22分抵达江达一段下方第1图，轨迹图之前",
+      "takenOn": "2023-07-10",
+      "dateEvidence": "作者从2023年7月10日玉树启程顺时记至19:22抵达江达。紧接的轨迹截图同日，画面署名与作者一致。",
+      "author": "西北尕老汉",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "道路正面红色柱子横架“中国江达”牌楼，远处巷道、楼房。限县城入口，不能当县城全貌。"
+    },
+    "gangtuo": {
+      "type": "external",
+      "role": "place",
+      "source": "探访西藏升起第一面五星红旗的岗托村-新华网",
+      "url": "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "figure": "正文第6张署名照片，末幅无人机岗托村",
+      "takenOn": "2026-02-08",
+      "dateEvidence": "图注含2026年2月8日、岗托村、署名及无人机。",
+      "author": "新华社记者 党黎",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "江边红屋顶村落、弯道、刻字巨石，限村落全貌。不能代岗托镇驻地。"
+    },
+    "gangtuo-old-bridge": {
+      "type": "external",
+      "role": "place",
+      "source": "2023年9月22～10月11日西藏山南线、国道216自驾游。（上）",
+      "url": "https://www.meipian.cn/51kf49uw",
+      "figure": "正文静图第61张，9点多抵达岗托大桥段后、“行驶在金沙江大桥上”前的双拱桥照片",
+      "takenOn": "2023-09-26",
+      "dateEvidence": "标题2023年9月22日至10月11日，9月26日从白玉往丁青，上午9点多过桥段。",
+      "author": "一颗树",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "前景车行桥护栏，对岸有树林和房屋，远处可见浅色双拱桥。作者把通行桥和旧桥沿革混叙，只据照片辨旧桥；下一图有岗托村、江达县分向路牌。与新华社新旧桥同框照片互证。限旧桥地点照，不能归为渡口观景台视角。"
+    },
+    "gangtuo-bridge": {
+      "type": "external",
+      "role": "place",
+      "source": "探访西藏升起第一面五星红旗的岗托村-新华网",
+      "url": "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "figure": "正文第4张署名照片，图注为岗托村周边风光",
+      "takenOn": "2026-02-08",
+      "dateEvidence": "该图图注明记2026年2月8日拍摄，列摄影者及无人机。",
+      "author": "新华社记者 党黎",
+      "license": "未见可分发授权，仅新标签页文字外链至原文并标明图号，不可嵌入、热链、作封面或复制。",
+      "reason": "沿江俯瞰，同框近处车行梁桥、上游双拱旧桥，旧桥后方是红屋顶村落。合并两桥时可选。限地点关系，不能当观景台视角。"
+    }
+  }
+}

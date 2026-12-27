@@ -1777,5 +1777,109 @@
     ],
     "source": "https://www.bomi.gov.cn/bmx/newxz/201901/f647965081aa4805b19c211c61b02612.shtml",
     "basis": "县城位于波密县的扎木镇。"
+  },
+  {
+    "id": "jiangda",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202409/07cf1d7393dd400f9150fe7802323b5b.shtml",
+    "basis": "从沿字曲河谷的江达县城出发。"
+  },
+  {
+    "id": "group:gangtuo-valley",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html",
+    "basis": "江达、矮拉山隧道、岗托镇、岗托村、过江去德格。"
+  },
+  {
+    "id": "gangtuo",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html",
+    "basis": "从江达往东，先经岗托镇。"
+  },
+  {
+    "id": "gangtuo-village",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://sichuan.scol.com.cn/spsc/202409/82601150.html",
+    "basis": "隔金沙江与四川德格相望。往村子走的是藏侧一条支路。"
+  },
+  {
+    "id": "group:gangtuo-crossing",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+    "basis": "从村子往下游看两座不同年代的公路桥，只在新桥过一次江。"
+  },
+  {
+    "id": "sequ-mouth",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+    "basis": "从村外看色曲汇进金沙江左岸。选支流末端与干流相接的河段。"
+  },
+  {
+    "id": "gangtuo-old-bridge",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+    "basis": "1974 年建成通车的公路桥，按原报道、桥线和实拍区分吊桥、新桥。"
+  },
+  {
+    "id": "gangtuo-bridge",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+    "basis": "新桥是两座中下游的一座，国道从新桥过江。"
+  },
+  {
+    "id": "gongya-town",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.dege.gov.cn/xzqh/article/156411",
+    "basis": "国道 317 和色曲河贯穿龚垭与更庆，沿支流上行。"
+  },
+  {
+    "id": "group:dege-valley",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.dege.gov.cn/kjgh/article/605737",
+    "basis": "更庆镇沿色曲河谷和欧曲河谷展开，沿用县城与支谷中的印经院、寺院。"
+  },
+  {
+    "id": "dege-town",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.dege.gov.cn/dgmj/article/157456",
+    "basis": "县城位于金沙江支流色曲河谷。"
+  },
+  {
+    "id": "dege-press",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html",
+    "basis": "从岗托村过江去德格县城的印经院。"
+  },
+  {
+    "id": "gengqing-temple",
+    "categories": [
+      "gangtuo"
+    ],
+    "source": "https://www.dege.gov.cn/jczwgkzcwj/article/323800",
+    "basis": "印经院和更庆寺分列。"
   }
 ]

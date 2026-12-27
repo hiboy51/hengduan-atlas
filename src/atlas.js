@@ -208,7 +208,7 @@ const sceneForPlace={
 };
 // Keep the approaches to small structures and the valley upstream of waterfalls in frame.
 // A shallow tilt hides the Lixiao valley floor behind the near ridge on a turn.
-const placeViewingAngles={'lixiao-east':62,'lixiao-west':62};
+const placeViewingAngles={'gangtuo-bridge':64,'gangtuo-old-bridge':64,'sequ-mouth':61,'lixiao-east':62,'lixiao-west':62};
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
@@ -236,7 +236,7 @@ const localFraming={
   'nu-shimen':300,wuli:294,qiunatong:265,
   'yanyuan-basin':167,'meilong-mouth':292,'chola-old-pass':255,manigango:242,
   'bapo':305,'dizhengdang':297,'jianchuan-old-town':251,'sideng-square':335,'yujin-bridge':335,'beilong':284,'jianhu':162,'xizhou':234,'zhoucheng':218,'heqing-xinhua':220,'heqing-dongcaohai':203,
-  'helong-bridge':338,'jinsha-bend':237,'jinsha-bend-view':303,'dongzhulin':335,'cizhong-bridge':340,'cizhong-church':335,'rawok-outlet':230,'midui-gate':257,'midui-houses':299,'midui-lake':238,'yupu':281,'songzong':240,'bomi':194,'sangdui-town':234,'zhangde-grassland':216,'maoya-grassland':176,
+  'helong-bridge':338,'jinsha-bend':237,'jinsha-bend-view':303,'dongzhulin':335,'cizhong-bridge':340,'cizhong-church':335,'rawok-outlet':230,'midui-gate':257,'midui-houses':299,'midui-lake':238,'yupu':281,'songzong':240,'bomi':194,'jiangda':218,'gangtuo':263,'gangtuo-village':317,'gangtuo-old-bridge':333,'gangtuo-bridge':333,'sequ-mouth':314,'gongya-town':203,'sangdui-town':234,'zhangde-grassland':216,'maoya-grassland':176,
   'mingyong-village':280,'sinong-glacier':192,'yubeng-waterfall':280,
   'gemu-peak':202,'lige-lookout':300,'jianziwan-bends-view':305,
   'lugu-dacaohai':230,

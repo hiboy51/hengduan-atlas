@@ -49,7 +49,8 @@ for(const [query,target] of [
   ['金沙江大湾观景台','jinsha-bend-view'],['dongzhulinsi','dongzhulin'],['jianchuangucheng','jianchuan-old-town'],['shaxisifangjie','sideng-square'],['heihuijiang','yujin-bridge'],
   ['beilongcun','beilong'],['heqingxinhuacun','heqing-xinhua'],['xizhouguzhen','xizhou'],['zhouchengcun','zhoucheng'],
   ['ranwuhuchushuikou','rawok-outlet'],['miduigoukou','midui-gate'],['miduigouminju','midui-houses'],['guangxiecuo','midui-lake'],
-  ['yupuxiang','yupu'],['songzongzhen','songzong'],['bomixiancheng','bomi'],['zhamuzhen','bomi'],['sangduizhen','sangdui-town'],['sangduihongcaodi','sangdui-wetland'],
+  ['yupuxiang','yupu'],['songzongzhen','songzong'],['bomixiancheng','bomi'],['zhamuzhen','bomi'],['jiangdaxiancheng','jiangda'],['gangtuozhen','gangtuo'],['gangtuocun','gangtuo-village'],['gangtuolaoqiao','gangtuo-old-bridge'],
+  ['gangtuoxinqiao','gangtuo-bridge'],['sequhekou','sequ-mouth'],['gongyazhen','gongya-town'],['sangduizhen','sangdui-town'],['sangduihongcaodi','sangdui-wetland'],
   ['gengqingzhen','dege-town'],['gengqingsi','gengqing-temple'],['degequnjing','dege-valley'],
   ['sinanda','sinanda'],['chenmaziqiao','chenmazi'],['zhimendacun','zhimenda-village'],
   ['changduqunjing','karuo-valley'],['chenduoxiancheng','chenduo'],['basu','basu'],
@@ -82,12 +83,12 @@ const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entr
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
 const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(e=>'group:'+e.id)]);
 const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
-  '理小路':'lixiao-route','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
+  '理小路':'lixiao-route','江达至德格':'gangtuo','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
 assert.equal(findTrail(''),undefined,'Clearing a search must leave the route filter inactive');
 for(const [key,parts] of [
   ['川西',['large','small','lixiao-route','north','litang-west','litang-south']],
-  ['青藏高原东缘',['yushu','changdu','headwaters','palung']],['滇西北',['diqing','nujiang','shaxi','xizhou','heqing','dulong']]
+  ['青藏高原东缘',['yushu','changdu','headwaters','palung','gangtuo']],['滇西北',['diqing','nujiang','shaxi','xizhou','heqing','dulong']]
 ]){
   // The two ring-road audits group origins by evidence, not by stop order.
   const order=[...new Set(parts.flatMap(code=>['large','small'].includes(code)?
@@ -138,6 +139,8 @@ assert.deepEqual(results('贡山到独龙江 聚落'),['ugong','dugong','dizheng
 assert.deepEqual(results('独龙江支线 村庄'),['dizhengdang','bapo']);
 assert.deepEqual(results('滇西北 贡山至独龙江 从孔当向南'),['bapo']);
 assert.deepEqual(results('然乌至波密 聚落'),['ranwu','midui-houses','yupu','songzong','bomi']);
+assert.deepEqual(results('江达至德格 聚落'),['jiangda','gangtuo','gangtuo-village','gongya-town','dege-town']);
+assert.deepEqual(results('江达到德格 群景'),['group:gangtuo-valley','group:gangtuo-crossing','group:dege-valley']);
 const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);
