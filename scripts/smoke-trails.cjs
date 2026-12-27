@@ -1,6 +1,50 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+const {resolve}=require('node:path');
+const {runInNewContext}=require('node:vm');
 const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve('dist/index.html')).href;
+const read=file=>readFileSync(resolve(__dirname,'..',file),'utf8');
+const {travelTrails,regionalTrails,places,catalogAdditions,landmarkExtraCategories,travelGroups}=runInNewContext([
+  ...['exploration-trails','catalog','extra-landmarks','landmark-categories','travel-groups'].map(name=>read('content/'+name+'.js')),
+  '({travelTrails,regionalTrails,places,catalogAdditions,landmarkExtraCategories,travelGroups})'
+].join('\n'));
+const evidence=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
+function reviewed(title){
+  const trail=travelTrails.find(t=>t.title===title);
+  const key=trail.key==='lixiao'?'lixiao-route':trail.key;
+  const ids=evidence.filter(row=>row.categories.includes(key)).map(row=>row.id);
+  assert.ok(ids.length,'Missing route evidence for '+title);
+  const stops=[...trail.stops.keys()];
+  // The ring roads and themes group evidence by source. Other routes record travel order.
+  if(ids.some(id=>id.startsWith('group:')))assert.deepEqual(stops,ids,title);
+  else assert.deepEqual([...stops].sort(),ids.sort(),title);
+  return stops;
+}
+function regionalStops(key){
+  const region=regionalTrails.find(r=>r.key===key);
+  return [...new Set(region.routes.flatMap(reviewed))];
+}
+// Keep the original stops in order even if both the audit and the catalogue change.
+function required(ids,baseline){
+  const original=baseline.split(' ');
+  assert.deepEqual(ids.filter(id=>original.includes(id)),original);
+  return ids;
+}
+const small=required(reviewed('川西小环线'),
+  'wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass zheduotang kangding moxi hailuo '+
+  'moshi xinduqiao muge luding-bridge siguniang-town yala balang-pass yajiageng');
+const groups=required(regionalStops('dianxibei').filter(id=>id.startsWith('group:')).map(id=>id.slice(6)),
+  'lijiang-basin jiantang nixi-valley benzilan-valley baima-roads deqin-valley cizhong-valley hutiao-villages sanba '+
+  'pihe-valley fugong-valley shiyueliang-valley bing-villages jianchuan shaxi xizhou-shore heqing-basin dulong-tunnel '+
+  'dulong-valley lugu-south lugu-grass lugu-houlong lugu-north lige-bay');
+const memberTowns=new Set(Object.values(travelGroups).flatMap(group=>group.members
+  .filter(m=>!m.place&&(m.kind==='town'||m.categories?.includes('town'))).map(m=>m.id)));
+const towns=required(regionalStops('plateau').filter(id=>memberTowns.has(id)||landmarkExtraCategories[id]?.includes('town')||
+  (catalogAdditions[id]?.type??places[id]?.[1])==='town'),
+  'xiewu zhimenda-village yushu batang-qinghai nangqen chenduo guowu labu mangkang zhuka-village zuogong tiantuo '+
+  'banda-town basu ranwu laigu quzika upper-yanjing qamdo-town karuo jitang sanjiang-maduo sanjiang-zaduo midui-houses '+
+  'yupu songzong bomi jiangda gangtuo gangtuo-village gongya-town dege-town baizha-village bamai');
 async function check(browser,width){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?820:870},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -13,16 +57,17 @@ async function check(browser,width){
     const open=()=>page.locator('.head [data-mode=places]').click();
     await open();
     const dialog=page.locator('#atlas-explore');
-    const input=dialog.locator('input');
+    const input=dialog.locator('input[type=search]');
     const rows=dialog.locator('[data-destination]');
     const row=id=>dialog.locator('[data-destination="'+id+'"]');
     const order=()=>rows.evaluateAll(nodes=>nodes.map(node=>node.dataset.destination));
     const press=locator=>mobile?locator.tap():locator.click();
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
-    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',21,'balang-pass'],['赏秋',24,'qisehai'],
+    for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',small.length,'balang-pass'],['赏秋',24,'qisehai'],
       ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',28,'genie-eye']]){
       await dialog.locator('[data-trail="'+name+'"]').click();
       assert.equal(await rows.count(),count,name);
+      assert.deepEqual(await order(),reviewed(name),name);
       assert.equal(await row(id).count(),1,id);
       assert.ok(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+1));
       await dialog.locator('[data-reset]').click();
@@ -50,7 +95,7 @@ async function check(browser,width){
     await press(dialog.getByRole('button',{name:/在全部分类中搜索.*6 条/}));
     assert.equal(await rows.count(),6);
     await input.fill('滇西北 群景');
-    assert.equal(await rows.count(),10);
+    assert.deepEqual(await order(),groups,'滇西北 群景');
     assert.match(await row('bing-villages').innerText(),/怒江峡谷/);
     await input.fill('理小路 村庄');
     await press(row('zhuangfang'));
@@ -65,11 +110,12 @@ async function check(browser,width){
     assert.equal(await input.inputValue(),'');
     await press(dialog.locator('[data-kind=town]'));
     await input.fill('青藏高原东缘');
-    assert.equal(await rows.count(),21);
+    assert.deepEqual(await order(),towns,'青藏高原东缘 聚落');
     await press(dialog.locator('[data-reset]'));
     await input.fill('海子');
     await dialog.locator('[data-kind=site]').click();
     assert.equal(await rows.count(),28);
+    assert.deepEqual(await order(),reviewed('海子'),'海子 · 景点');
     await row('cuopu-sisters').waitFor();
     await row('genie-eye').click();
     await page.waitForSelector('#ha-scene>canvas[data-core=core-genie-eye]');
@@ -79,7 +125,8 @@ async function check(browser,width){
     await dialog.locator('[data-dismiss]').click();
     assert.ok(await canvas.evaluate(c=>c===document.querySelector('#ha-scene>canvas')));
     assert.deepEqual(errors,[]);
-    console.log(width+'px: routes, themes, aliases, group core and filter recovery passed');
+    console.log(width+'px: routes, themes, aliases, group core and filter recovery passed',
+      {small:small.length,groups:groups.length,towns:towns.length});
   }finally{await page.close()}
 }
 (async()=>{

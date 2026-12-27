@@ -257,6 +257,16 @@ def media_uses(photos, tiles, *, include_explore=False):
     yield picture("chapter/overview/plate", overview[1], ("landmark", "satellite"))
     for reach in read_literal(ROOT / "content/river-reaches.js"):
         yield picture(f"chapter/overview/reach/{reach['from']}", reach['to'], ("landmark", "satellite"))
+    # Match updateRiverReading: the destination may use a different river photo.
+    chapter_js = (ROOT / "src/map/chapter.js").read_text()
+    visits = re.search(r"\bconst\s+riverVisits\s*=\s*(\[.*?\])\s*;", chapter_js, re.S)
+    if not visits:
+        raise ValueError("Missing river chapter visits")
+    for visit in static_object(visits[1]):
+        if len(visit) not in (4, 5):
+            raise ValueError(f"Unexpected river chapter visit: {visit}")
+        destination = visit[0]
+        yield picture(f"chapter/rivers/visit/{destination}", visit[4] if len(visit) == 5 else destination)
     for chapter, article in chapter_articles().items():
         key = article.get("image")
         if chapter != "overview" and key and key != covers.get(chapter):
@@ -389,7 +399,9 @@ def expiring_materials(today, days, sources, photos, scenes, citations, *, detai
             uses[label].append(dict(file="src/explore.js", scope=scope))
             continue
         path = "content/column-library.js"
-        if scope.startswith("chapter/"):
+        if scope.startswith("chapter/rivers/visit/"):
+            path = "src/map/chapter.js"
+        elif scope.startswith("chapter/"):
             path = "content/articles.js" if scope.split("/")[2].isdigit() else "src/atlas.js"
         uses[label].append(dict(file=path, scope="use/" + scope))
 
