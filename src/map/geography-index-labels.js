@@ -1,6 +1,14 @@
 /* @include content/geography-index-labels.js */
+/* @include content/river-reaches.js */
+// Only use an explicitly reviewed pair, never the nearest river.
+function riverReachFor(from,river=null){
+  return riverReaches.find(item=>item.from===from&&(!river||river===item.river)&&
+    Object.hasOwn(places,item.from)&&Object.hasOwn(places,item.to));
+}
 function currentGeographyLabels(ridge=state.ridge,river=state.indexRiver){
   if(state.mode!=='story'||state.story!=='overview'||state.extent) return [];
+  const reach=river&&!ridge&&riverReachFor(state.reach,river);
+  if(reach)return [reach.from,reach.to].map((place,i)=>({place,label:reach.labels[i]}));
   const candidates=ridge?geographyIndexLabels.ranges[ridge]:geographyIndexLabels.rivers[river];
   return (candidates||[]).filter(({group,anchor,place})=>
     group?Object.hasOwn(landmarkGroups,group)&&geographicPlaces[anchor]:geographicPlaces[place]);
@@ -25,7 +33,34 @@ function appendGeographyIndexLabels(){
   }
   return entries;
 }
+function riverReachPoints(reach){
+  // The anchors are real places. The intervening vertices frame the mapped
+  // bends, without drawing a straight route between the two endpoints.
+  const ends=[reach.from,reach.to].map(place=>geographicPlaces[place]);
+  const line=principalRiverPaths[reach.river][0];
+  const [start,end]=ends.map(([lon,lat])=>{
+    const d=([x,y])=>((x-lon)*longitudeScale)**2+((y-lat)*latitudeScale)**2;
+    return line.reduce((best,p,i)=>d(p)<d(line[best])?i:best,0);
+  });
+  const points=[...ends,...line.slice(start,end+1)];
+  const center=[0,1].map(i=>{
+    const values=points.map(p=>p[i]);
+    return (Math.min(...values)+Math.max(...values))/2;
+  });
+  return {ends,points,center};
+}
+function riverReachPose(reach){
+  const {ends,points,center}=riverReachPoints(reach);
+  // In a short landscape view the chapter title and the two endpoint
+  // labels occupy a sizeable fraction of the height. Allow for both.
+  const short=compactSection.matches&&canvas.clientHeight<320;
+  const zoom=fitMapPoints(points,center,0,72,5.6,{model:true,vertical:overviewVertical,padX:84,padY:108});
+  if(short) center[1]+=(ends[0][1]-ends[1][1])*.18;
+  return [...uv(...center),zoom,0];
+}
 function indexRiverPose(id,point){
+  const reach=riverReachFor(state.reach,id);
+  if(reach)return riverReachPose(reach);
   const locations=currentGeographyLabels(null,id);
   const primary=locations[0];
   if(!primary) return [...uv(...point),2.31,0];

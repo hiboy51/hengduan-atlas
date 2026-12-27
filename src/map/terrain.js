@@ -258,9 +258,26 @@ function mapFallback(canvas,area,model,range,bottomInset){
   }
   const height=canvas.height*Math.max(1,canvas.clientHeight-bottomInset)/canvas.clientHeight;
   const focus=range&&rangeSegment();
-  const scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
+  const reach=model&&overviewScene()&&!state.extent&&state.indexRiver&&riverReachFor(state.reach,state.indexRiver);
+  let scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
+  let cx=.5,cy=.5,targetY=height/2;
+  if(reach){
+    // Fit the same river bends and anchors as in the perspective view.
+    const {points,center}=riverReachPoints(reach);
+    const [gx,gz]=world(...center);
+    const px=image.width/(area.x1-area.x0),py=image.height/(area.z1-area.z0);
+    const dx=2*Math.max(...points.map(p=>Math.abs(world(...p)[0]-gx)))*px;
+    const dy=2*Math.max(...points.map(p=>Math.abs(world(...p)[1]-gz)))*py;
+    const ratio=canvas.height/canvas.clientHeight;
+    const top=(compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
+    const bottom=(compactSection.matches?32:102)*ratio;
+    scale=Math.min(Math.max(1,canvas.width-144*ratio)/dx,Math.max(1,height-top-bottom)/dy);
+    cx=(gx-area.x0)/(area.x1-area.x0);
+    cy=(gz-area.z0)/(area.z1-area.z0);
+    targetY=(top+height-bottom)/2;
+  }
   const w=image.width*scale,h=image.height*scale;
-  let x=(canvas.width-w)/2,y=(height-h)/2;
+  let x=canvas.width/2-w*cx,y=targetY-h*cy;
   if(focus){
     // Crop the relief, rivers and labels in the same geographic frame.
     const [,lon,lat]=range.anchors.find(([name])=>name===focus.anchor);

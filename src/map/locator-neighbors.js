@@ -6,7 +6,7 @@ function locatorImagery({id,entry,point:[lon,lat]}){
   // The link promises the satellite close-up, not a sightline or a pass profile.
   if(entry.member?.target||viewpointRelations[id]||passSaddles[id]) return null;
   const area=entry.member
-    ?entry.member.area||landmarkGroups[entry.id].area
+    ?groupDetailArea(entry.member,landmarkGroups[entry.id])
     :closeupForPlace[id]||areaForPlace[id];
   const context=area?.startsWith('close-')&&satelliteData[area];
   return [context,satelliteData[placeCoreKey(id)]].find(image=>{

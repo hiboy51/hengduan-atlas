@@ -238,12 +238,21 @@ def streaming_page(destination):
     targets = {place: locations[tile] for place, tile in place_index.items()}
     observations = json.loads((PROJECT / "content/viewpoint-relations.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
     targets.update({place: locations[view["area"]] for place, view in observations.items()})
-    group_areas = {"yala": "close-yala", "gongga": "close-gongga-group",
-                  "siguniang": "close-siguniang", "yading": "close-yading"}
-    travel_groups = json.loads((PROJECT / "content/travel-groups.js").read_text().split("=", 1)[1].strip().removesuffix(";"))
-    group_areas.update({key: group["area"] for key, group in travel_groups.items()})
-    group_areas.update({key + "/" + member["id"]: member["area"]
-                        for key, group in travel_groups.items() for member in group["members"] if member.get("area")})
+    def groups_file(name):
+        source = (PROJECT / "content" / name).read_text()
+        return json.loads(source.split("=", 1)[1].strip().removesuffix(";"))
+
+    groups = {**groups_file("travel-groups.js"), **groups_file("other-peak-groups.js"),
+              "gongga": groups_file("gongga-group.js")}
+    group_areas = {"yala": "close-yala", **{key: group["area"] for key, group in groups.items()}}
+    # Match groupDetailArea on direct #group=…&member=…&detail=1 loads.
+    for key, group in groups.items():
+        for member in group["members"]:
+            area = member.get("area")
+            if not area and not member.get("target"):
+                area = place_index.get(member.get("place"))
+            if area and area != group["area"]:
+                group_areas[key + "/" + member["id"]] = area
     group_tiles = {key: locations[area] for key, area in group_areas.items()}
     # Share long hashed URLs across places and groups in the same valley.
     urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))

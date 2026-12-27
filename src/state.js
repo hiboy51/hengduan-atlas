@@ -99,13 +99,16 @@ function atlasRoute(){
     route.set('story',state.story);
     if(state.ridge) route.set('range',state.ridge);
     if(rangeSegment()) route.set('segment',state.rangeSegment);
-    if(state.indexRiver) route.set('river',state.indexRiver);
+    if(state.indexRiver){
+      route.set('river',state.indexRiver);
+      if(state.reach) route.set('reach',state.reach);
+    }
   }
   return '#'+route.toString();
 }
 
 function mapSceneKey(map){
-  if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.ridge&&map.rangeSegment,map.indexRiver,Boolean(map.extent)]);
+  if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.ridge&&map.rangeSegment,map.indexRiver,map.reach,Boolean(map.extent)]);
   if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),currentPlaceScale(map)]);
   if(map.place) return JSON.stringify(['place',map.place,currentPlaceScale(map),Boolean(map.placeRelation),map.passView]);
   if(map.preview) return JSON.stringify(['preview',map.preview.id]);
@@ -257,6 +260,12 @@ function restoreAtlasLocation(snapshot,initial=false){
       ...snapshot,map:{...map,localPose,locatorLayout:null},...(placeNearby?localPose:{})
     };
   }
+  if(snapshot?.map?.groupDetail){
+    const map=snapshot.map,group=landmarkGroups[map.group];
+    const member=group?.members.find(item=>item.id===map.groupMember);
+    // Reframe an old detail link saved on the group's wider sheet.
+    if(!member||map.area!==groupDetailArea(member,group))snapshot=null;
+  }
   const validSnapshot=route===requested&&snapshot?.route===location.hash;
   const shared=validSnapshot?null:sharedExplore(route);
   if(validSnapshot&&snapshot.background&&snapshot.explore)route=new URLSearchParams(snapshot.background.slice(1));
@@ -312,7 +321,7 @@ function restoreAtlasLocation(snapshot,initial=false){
     }else if(river&&principalRivers.some(item=>item[0]===river)){
       // River focus reuses the overview. A fresh shared link has no rendered overview yet.
       if(initial&&!validSnapshot) renderDetails();
-      highlightNamedRiver(river,principalRivers.find(item=>item[0]===river)[3]);
+      highlightNamedRiver(river,principalRivers.find(item=>item[0]===river)[3],route.get('reach'));
     }else{
       const story=route.get('story');
       showStory(['overview','relief','rivers'].includes(story)?story:'overview');
