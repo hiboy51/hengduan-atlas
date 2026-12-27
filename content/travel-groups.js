@@ -2681,5 +2681,114 @@ const travelGroups ={
         "https://society.yunnan.cn/system/2026/07/05/034068609.shtml"
       ]
     ]
+  },
+  "benzilan-valley": {
+    "title": "奔子栏、金沙江大湾和东竹林寺",
+    "area": "close-benzilan",
+    "lead": "从镇子沿金沙江往上游看，江水绕着山脚转了个马蹄形的大弯。观景台在河弯西南侧。接着往西，公路离开江边，沿山坡通往东竹林寺。",
+    "aliases": [
+      "金沙江大湾",
+      "奔子栏镇",
+      "东竹林寺",
+      "白马雪山东坡"
+    ],
+    "members": [
+      {
+        "id": "benzilan",
+        "place": "benzilan",
+        "label": "奔子栏",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "jinsha-bend-view",
+        "place": "jinsha-bend-view",
+        "label": "大湾观景台",
+        "kind": "viewpoint",
+        "overviewPriority": true,
+        "target": "jinsha-bend"
+      },
+      {
+        "id": "jinsha-bend",
+        "place": "jinsha-bend",
+        "label": "金沙江大湾",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "dongzhulin",
+        "place": "dongzhulin",
+        "label": "东竹林寺",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "新华网 · 金沙江大湾及观景台",
+        "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"
+      ],
+      [
+        "汽车之家游记 · 奔子栏经大湾到东竹林寺",
+        "https://club.m.autohome.com.cn/bbs/thread/27691bfadf78d4de/115783962-1.html"
+      ],
+      [
+        "德钦县政府 · 奔子栏往白马雪山",
+        "https://deqin.gov.cn/lyzj.html"
+      ],
+      [
+        "新华网 · 翻山旧路和隧道",
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11"
+      ]
+    ]
+  },
+  "cizhong-valley": {
+    "title": "从澜沧江上的桥到茨中教堂",
+    "area": "close-cizhong",
+    "lead": "先在江面找桥。过桥往西，江边留出一片平缓的台地。从桥头顺着江岸往北看，教堂就在村子北边。",
+    "aliases": [
+      "茨中村",
+      "茨中大桥",
+      "茨中教堂",
+      "澜沧江西岸"
+    ],
+    "members": [
+      {
+        "id": "cizhong-bridge",
+        "place": "cizhong-bridge",
+        "label": "茨中大桥",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "cizhong",
+        "place": "cizhong",
+        "label": "茨中村",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "cizhong-church",
+        "place": "cizhong-church",
+        "label": "茨中教堂",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "北京大学 · 茨中村的台地和引水渠",
+        "https://rbhrc.pku.edu.cn/info/1218/2912.htm"
+      ],
+      [
+        "云南网 · 澜沧江沿岸的葡萄园",
+        "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml"
+      ],
+      [
+        "民夫子 · 茨中教堂与葡萄架",
+        "https://blog.sina.com.cn/s/blog_4cbd72290102z7px.html"
+      ]
+    ],
+    "overviewCore": "core-cizhong"
   }
 };

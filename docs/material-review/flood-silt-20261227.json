@@ -1,0 +1,111 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "benzilan-flood-silt",
+      "title": "奔子栏，高出江面 13 米的地方，哪来近一米厚的泥沙？",
+      "topic": "江河去向",
+      "selected": [
+        "jinshaBay",
+        "baigeMud",
+        "shiguPlace"
+      ],
+      "question": "离正常水面 13 米，为什么有近一米泥沙？同场洪水沿江的颗粒是否逐站变细？",
+      "query": [
+        "奔子栏 古堰塞湖 阶地 金沙江大湾 2025 2026 奔子栏水文站 泥沙 洪水",
+        "11·03 金沙江 白格 溃决洪水 粒度 中值粒径 赵磊 网络出版日期",
+        "site:commons.wikimedia.org 金沙江大湾 奔子栏 水文站 2025 2026 滇藏公路",
+        "奔子栏水文站 观测楼 白格 泥沙 清理 2018 2025 2026"
+      ],
+      "checkedAlso": [
+        "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145",
+        "https://rkyfz.pku.edu.cn/article/info?aid=260712348",
+        "https://www.chinawater.com.cn/newscenter/ly/cj/201811/t20181127_725528.html",
+        "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=2"
+      ],
+      "result": "白格再次滑坡发生于 2018-11-03，决口和洪水到站另列。楼址高出正常水位 13 米，洪水水位累计涨幅超过 20 米，楼旁实测沉积厚度近一米。2019 年初全河段 148 份样品。",
+      "decision": "用原刊表 2 的沿程 Md 比较，保留夺通村到江东村这一段回升。对照组为采样点，不能说是五座水文站。不同深度的剖面另列于表 3，不把表 2 “奔子栏”径值安到楼旁某一层。未用石鼓旧文再讲河流改道，保留该文作深读。",
+      "limits": "文中称中值粒径最高点为茂顶村，原表 2 列茂顶村 53.91、奔子栏 54.21，故不称最大值。表 2 砂粒分界有排印疑点，只取独立的 Md 列。未对任何单站起伏下成因结论，不把厚度当洪水涨幅或当下河滩，不将 148 当站数。无本站逐样误差，图无误差棒。未定位观测楼和采样点，不主张可从卫星图看见洪水泥沙。",
+      "paragraphEvidence": [
+        [
+          "jinshaBay 首段，valley-sides 位置，core-benzilan 镇西侧山沟和绿带。",
+          "baigeMud 第 1 节逐日过程和图 2。只用 11 月 3 日、12 日、14 日及总站涨幅。",
+          "baigeMud 第 1 节末及 2.1 节，塔城上游峡谷多数沉积物厚度、水文站观测楼旁实测剖面及高出正常水位 13.0 米。"
+        ],
+        [
+          "baigeMud 第 1 节末、2.1 节，低阶地与峡谷分布，148 份含剖面采样，全文调查范围。shiguPlace 石鼓转弯位置。",
+          "baigeMud 第 2 节激光仪，第 3 节中值定义与表 2，原刊出版历程 2022-11-23 网络出版。27.05/54.21 约 49.90%。",
+          "baigeMud 讨论末段与结论，选择性沉积为作者对全段的解释。",
+          "baigeMud 表 2 第 4 至 6 个采样点 Md 依次 54.21、41.00、52.47，说明整体趋势不等于逐站同向。"
+        ]
+      ],
+      "mapEvidence": "实看 core-benzilan 2026-05-26，西岸镇区和深绿沟口，北部大湾不宜要求整弯入画。实看 close-shigu 2026-10-18，河湾转折和东北方向沙洲。大湾在朝西北方向，地物与观景台分开，入口只选大湾与镇区，不挤占石鼓旧专栏。",
+      "photoEvidence": "封面优先现有 data/imagery/landmark-photos/benzilan.webp，瑞丽江的河水摄，2025-05-09 航拍，CC BY-SA 4.0，实看见镇区坡脚和江面。verify/bend-13.jpg 实看新华社江文耀 2026-07-01 地点照第 2 图，不充观景台或 2018 洪水。2018 现场照超期，未见合时的原沉积剖面实拍。",
+      "backToMap": {
+        "1": "benzilan",
+        "2": "yangtze-first-bend"
+      },
+      "dataReuse": {
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "evidence": "原文 HTML head 的 dc.rights 许可，改用同一许可的 HTTPS 链接。",
+        "source": "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML",
+        "column": "表 2，Md/μm",
+        "selected": [
+          [
+            "奔子栏",
+            54.21
+          ],
+          [
+            "夺通村",
+            41.0
+          ],
+          [
+            "江东村",
+            52.47
+          ],
+          [
+            "塔城",
+            35.51
+          ],
+          [
+            "石鼓镇",
+            27.05
+          ]
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "jinshaBay": [
+      "新华网 · 得荣与德钦交界的金沙江大湾",
+      "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"
+    ],
+    "baigeMud": [
+      "赵磊、史正涛、叶蕾、喜文飞、苏怀 · 白格洪水过后，奔子栏水文站剖面和沿江采样表",
+      "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML"
+    ],
+    "shiguPlace": [
+      "周津 · 石鼓湾与金沙江的走向",
+      "https://www.lijiang.cn/news/depth/article/154628.html"
+    ]
+  },
+  "textDates": {
+    "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html": {
+      "published": "2024-05-29",
+      "evidence": "新华网《飞阅中国丨俯瞰金沙江大湾》10:29:41，第一、第二图说明。"
+    },
+    "https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML": {
+      "published": "2022-11-23",
+      "evidence": "《沉积学报》赵磊等《“11·03”金沙江白格堰塞湖溃决洪水沉积物粒度特征》原刊“出版历程”及英文 Available Online，2022-11-23 网络出版。2024-10-10 印本第 42 卷第 5 期 1530—1540 页不续期。第 1 节含溃决经过、奔子栏洪水和河谷宽窄，第 2 节为采样、仪器，第 3 节表 2 为各处 Md，中值粒径单位微米，表 3 为观测楼旁剖面，讨论末段解释选择性沉积。"
+    },
+    "https://www.lijiang.cn/news/depth/article/154628.html": {
+      "published": "2025-07-13",
+      "evidence": "丽江融媒文化周刊，原文题下发布时间 17:00:05。只取石鼓段江水由南行转东北的地理位置，不用传说替代成因。"
+    }
+  },
+  "illustrations": {}
+}

@@ -42,9 +42,10 @@ OVERVIEWS = {
     "close-shiyueliang": ("石月亮乡", [98.886, 27.24], (13, 16), 20, 2),
     "close-nu-villages": ("丙中洛至秋那桶", [98.602, 28.05], (17, 22), 20, 2),
 }
-TOWNS = ("basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
+TOWNS = ("helong-bridge", "basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
 # Reuse the existing valley extents, but take the new point's own crop.
 IN_EXISTING = {
+    "close-benzilan": ("jinsha-bend", "dongzhulin"),
     "close-salt": ("quzika", "upper-yanjing"),
     "close-lijiang": ("baisha-town", "lashizhen"),
     "close-yulong-group": ("longpan",),

@@ -77,6 +77,32 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_%E4%BE%A7%E8%A7%86_-_%E4%B8%9C%E5%8C%97%E4%BE%A7_-_2025-05-11.jpg",
     "width": 900
   },
+  "cizhong-bridge": {
+    "alt": "两排路灯间的茨中大桥，远处是房屋和山坡",
+    "author": "瑞丽江的河水",
+    "caption": "从桥上看茨中村，两排路灯一直排到对岸",
+    "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:11:43",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-11",
+    "title": "澜沧江茨中桥 - 2025-05-11.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%BE%9C%E6%B2%A7%E6%B1%9F%E8%8C%A8%E4%B8%AD%E6%A1%A5_-_2025-05-11.jpg",
+    "width": 900
+  },
+  "cizhong-church": {
+    "alt": "茨中教堂拱门上方的方形钟楼",
+    "author": "瑞丽江的河水",
+    "caption": "茨中教堂的正门两边各有一扇窄窗",
+    "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-11 10:30:29",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-11",
+    "title": "茨中教堂 - 2025-05-11 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_01.jpg",
+    "width": 900
+  },
   "deqin": {
     "alt": "升平镇南坪街沿街的台阶与店面",
     "author": "瑞丽江的河水",
@@ -101,6 +127,19 @@
     "takenOn": "2023-09-11",
     "title": "Diexi Lake 1.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Diexi_Lake_1.jpg",
+    "width": 900
+  },
+  "dongzhulin": {
+    "alt": "山坡上高低错落的白墙、红墙和金顶",
+    "author": "瑞丽江的河水",
+    "caption": "东竹林寺，金顶下的红墙在白墙上方围成一圈",
+    "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal 2025-05-09 18:19:21",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-09",
+    "title": "东竹林寺 - 2025-05-09 17.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E7%AB%B9%E6%9E%97%E5%AF%BA_-_2025-05-09_17.jpg",
     "width": 900
   },
   "dukzong": {
@@ -192,6 +231,19 @@
     "takenOn": "2025-01-19",
     "title": "Hailuogou Glacier Forest Park, Ganzi Tibetan Autonomous Prefecture, Sichuan, China.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Hailuogou_Glacier_Forest_Park,_Ganzi_Tibetan_Autonomous_Prefecture,_Sichuan,_China.jpg",
+    "width": 900
+  },
+  "helong-bridge": {
+    "alt": "近处的石砌桥塔和跨越金沙江的钢索",
+    "author": "瑞丽江的河水",
+    "caption": "老桥的两座桥塔之间，钢索向江面垂下去",
+    "dateEvidence": "Commons 作者原图 Date 及 DateTimeOriginal Taken on 9 May 2025, 13:08:02",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-09",
+    "title": "贺龙桥 - 2025-05-09 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E9%BE%99%E6%A1%A5_-_2025-05-09_01.jpg",
     "width": 900
   },
   "huanglong": {

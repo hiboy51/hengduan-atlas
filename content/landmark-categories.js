@@ -55,6 +55,7 @@ const landmarkExtraCategories={
   "mingyong-village":["site"],
   "xingyicuo":["site"],
   "jianziwan-bends-view":["site"],
+  "jinsha-bend-view":["site"],
   "lige-lookout":["site"],
   "gemu-peak":["site"]
 };

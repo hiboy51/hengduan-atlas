@@ -814,6 +814,27 @@
       "sha256": "38e9331bd90dfe4c7cc67a4535759e4579e78f7ef4391084d784a5c173d4531b",
       "cloudAndShadowPct": 0.0
     },
+    "close-helong-bridge": {
+      "bounds": [
+        99.20493914390718,
+        28.00970265900108,
+        99.57172752275947,
+        28.333075118776698
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNM_20261025_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RNM_20261025_0_L2A"
+      ],
+      "acquired": "2026-10-25",
+      "datatake": "GS2A_20261025T040201_059232_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "76a10bd2d2911340fca6e1249d1216ec291d2eacbee7af62543b3ad704e9aea2",
+      "cloudAndShadowPct": 0.0
+    },
     "close-heqing": {
       "bounds": [
         99.99915145787709,
