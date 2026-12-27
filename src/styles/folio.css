@@ -390,13 +390,17 @@
   background:var(--ground);--error-line:#ffbeb6;--error-shadow:var(--night)
 }
 #hengduan-atlas.folio .field-track:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--estimate);background:#357c74}
-#hengduan-atlas.folio .field-track:after{
+#hengduan-atlas.folio .field-track.with-spread:after{
   content:"";position:absolute;left:calc(var(--estimate) - var(--error));width:calc(2 * var(--error));
   box-sizing:border-box;top:1px;height:14px;border-inline:2px solid var(--error-line);
   background:linear-gradient(var(--error-line),var(--error-line)) center/100% 2px no-repeat;
   filter:drop-shadow(0 1px 0 var(--error-shadow))
 }
-#hengduan-atlas.folio .field-chart .field-scale{margin:5px 0 14px;color:var(--muted);font-size:.75rem}
+#hengduan-atlas.folio .field-track>i{position:absolute;inset-block:-2px;width:2px;transform:translateX(-50%);background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+#hengduan-atlas.folio .field-chart .field-scale{position:relative;display:block;margin:5px 0 14px;height:1.5em;color:var(--muted);font-size:.75rem}
+#hengduan-atlas.folio .field-scale>span{position:absolute;transform:translateX(-50%)}
+#hengduan-atlas.folio .field-scale>span:first-child{transform:none}
+#hengduan-atlas.folio .field-scale>span:last-child{transform:translateX(-100%)}
 #hengduan-atlas.folio .field-chart :is(small,a){display:block;font:400 .79rem/1.65 system-ui}
 
 /* One photographic index for the view and its station. */

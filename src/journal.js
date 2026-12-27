@@ -86,32 +86,43 @@ function addConnections(id){
   placeFacts.append(next);
 }
 
-// Horizontal bars share a zero baseline. Each line spans the stated spread around its mean.
-function fieldChartFigure({observations,source,caption,limit,step,decimals,note,sourceLabel}){
+// Only studies that report a spread for each sample get an error bar.
+function fieldChartFigure({observations,source,caption,limit,step,decimals,note,sourceLabel,referenceValue,licenseUrl}){
   const figure=document.createElement('figure');
   figure.className='field-chart';
   const title=document.createElement('figcaption');
   title.textContent=caption;
   figure.append(title);
-  for(const [year,value,error] of observations){
+  for(const [label,value,error] of observations){
     const row=document.createElement('div');
     const date=document.createElement('strong');
-    date.textContent=year+' 年';
+    date.textContent=typeof label==='number'?label+' 年':label;
     const number=document.createElement('span');
-    number.textContent=value.toFixed(decimals)+' ± '+error.toFixed(decimals);
+    number.textContent=value.toFixed(decimals);
     const track=document.createElement('div');
     track.className='field-track';
     track.setAttribute('aria-hidden','true');
     track.style.setProperty('--estimate',100*value/limit+'%');
-    track.style.setProperty('--error',100*error/limit+'%');
+    if(error!==undefined){
+      number.append(' ± '+error.toFixed(decimals));
+      track.classList.add('with-spread');
+      track.style.setProperty('--error',100*error/limit+'%');
+    }
+    if(referenceValue!==undefined){
+      const marker=document.createElement('i');
+      marker.style.left=100*referenceValue/limit+'%';
+      track.append(marker);
+    }
     row.append(date,number,track);
     figure.append(row);
   }
   const axis=document.createElement('div');
   axis.className='field-scale';
-  for(let tick=0;tick<=limit;tick+=step){
+  const ticks=Math.round(limit/step);
+  for(let i=0;i<=ticks;i++){
     const label=document.createElement('span');
-    label.textContent=String(tick);
+    label.textContent=String(Number((i*step).toPrecision(10)));
+    label.style.left=(100*i/ticks)+'%';
     axis.append(label);
   }
   const explanation=document.createElement('small');
@@ -122,5 +133,11 @@ function fieldChartFigure({observations,source,caption,limit,step,decimals,note,
   link.target='_blank';
   link.rel='noopener noreferrer';
   figure.append(axis,explanation,link);
+  if(licenseUrl){
+    const license=link.cloneNode(false);
+    license.href=licenseUrl;
+    license.textContent='CC BY 4.0';
+    figure.append(license);
+  }
   return figure;
 }

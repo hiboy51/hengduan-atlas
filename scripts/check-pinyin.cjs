@@ -180,6 +180,25 @@ for(const [origin,links] of Object.entries(placeConnections)){
 const articles=Object.values(columnLibrary).flatMap(topic=>topic.articles);
 const ids=new Set(articles.map(article=>article.id)),entrances=new Map();
 assert.equal(articles.length,ids.size,'Duplicate article');
+function checkFieldChart({section,source,caption,sourceLabel,limit,step,decimals,note,observations,referenceValue,licenseUrl},article){
+  const id=article.id;
+  assert.ok(Number.isInteger(section)&&article.sections[section-1]&&article.sources.includes(source),'Unreferenced chart '+id);
+  assert.ok(caption.trim()&&note.trim()&&sourceLabel.trim()&&observations.length,'Incomplete chart '+id);
+  const ticks=limit/step;
+  assert.ok(Number.isFinite(limit)&&limit>0&&ticks>=1&&ticks<=10&&Math.abs(ticks-Math.round(ticks))<1e-9,'Invalid scale '+id);
+  assert.ok(Number.isInteger(decimals)&&decimals>=0&&decimals<=4,'Invalid precision '+id);
+  if(licenseUrl!==undefined)assert.equal(licenseUrl,'https://creativecommons.org/licenses/by/4.0/',id);
+  if(referenceValue!==undefined)assert.ok(Number.isFinite(referenceValue)&&referenceValue>0&&referenceValue<limit,'Invalid comparison '+id);
+  const labels=new Set();
+  for(const row of observations){
+    const [label,value,spread]=row;
+    assert.ok((Number.isInteger(label)||typeof label==='string'&&label.trim())&&!labels.has(label),'Invalid label '+id);
+    labels.add(label);
+    assert.ok(row.length===2||row.length===3,'Unexpected observation '+id);
+    assert.ok(Number.isFinite(value)&&value>=0&&value<=limit,'Off-scale observation '+id);
+    if(row.length===3)assert.ok(Number.isFinite(spread)&&spread>=0&&value-spread>=0&&value+spread<=limit,'Invalid spread '+id);
+  }
+}
 for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,sources} of articles){
   assert.ok(targets.has(place)&&sections.length&&sources.length,'Incomplete article '+id);
   assert.ok(entry.length||articles.some(a=>a.entry.length&&a.related?.includes(id)),'No path from the map to '+id);
@@ -196,7 +215,7 @@ for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldC
   for(const fields of [fieldPhotos,fieldReferences,columnPhotoLinks[id]]){
     for(const n of Object.keys(fields||{}))assert.ok(sections[n-1],'Unknown image section '+id+' '+n);
   }
-  if(fieldChart)assert.ok(sections[fieldChart.section-1]&&sources.includes(fieldChart.source),'Unreferenced chart '+id);
+  if(fieldChart)checkFieldChart(fieldChart,{id,sections,sources});
 }
 for(const id of Object.keys(columnPhotoLinks))assert.ok(ids.has(id),'Unknown illustration article '+id);
 for(const [id,observations] of Object.entries(articleObservations)){
