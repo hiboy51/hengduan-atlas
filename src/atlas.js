@@ -499,7 +499,7 @@ function satellitePlate(id){
   if(!plate) return null;
   const scene=satelliteData[plate.tile];
   return {
-    satellite:true,src:plate.src||scene.image,width:scene.w,height:scene.h,caption:plate.caption,
+    satellite:true,expandTop:plate.expandTop,src:plate.src||scene.image,width:scene.w,height:scene.h,caption:plate.caption,
     alt:plate.caption+'（卫星图）',url:scene.source,author:'Sentinel-2 · '+scene.acquired,
     license:'Copernicus',licenseUrl:'https://dataspace.copernicus.eu/terms-and-conditions',
     takenOn:scene.acquired
@@ -507,7 +507,7 @@ function satellitePlate(id){
 }
 /* @include-line data/imagery/landmark-photo-runtime.js */
 /* @include-line content/external-landmark-photos.js */
-/* @include content/exhibits.js */const placePhoto={tiger:'river',gongga:'gongga',kawagebo:'meili'};
+/* @include content/exhibits.js */
 const mediaDialog=root.querySelector('#ha-media');
 const diagramParts={
   life:{
@@ -624,13 +624,15 @@ function externalPhotoReferences(references,headingTag='h2'){
   section.className='external-photo-references';
   const paired=references.some(item=>item.role==='both')||new Set(references.map(item=>item.role)).size>1;
   section.classList.toggle('paired-photos',paired);
-  heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':'外部实拍';
+  heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':
+    references[0].role==='illustration'?'看原图':'外部实拍';
   list.className='external-photo-list';
   for(const {role,title,source,url,takenOn} of references){
     const item=document.createElement('li'),link=document.createElement('a');
     const text=document.createElement('span'),meta=document.createElement('small'),arrow=document.createElement('span');
     text.textContent=title;
-    meta.textContent=(role==='both'?'地点与观景照':role==='observation'?'观景照':'地点照')+' · '+source+' · '+takenOn.replace('/',' 至 ');
+    const kind=role==='both'?'地点与观景照':role==='observation'?'观景照':role==='illustration'?'':'地点照';
+    meta.textContent=(kind?kind+' · ':'')+source+' · '+takenOn.replace('/',' 至 ');
     arrow.textContent='↗';
     arrow.className='external-photo-arrow';
     arrow.setAttribute('aria-hidden','true');
@@ -653,6 +655,7 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   action.type='button';
   action.setAttribute('aria-label',(data.satellite?'查看卫星图：':'查看实拍：')+data.caption);
   if(data.satellite) figure.classList.add('satellite-plate');
+  if(data.expandTop) figure.classList.add('expand-top');
   const img=document.createElement('img');
   img.alt=data.alt;
   img.loading=loading;
@@ -661,6 +664,9 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   if(data.width&&data.height){
     img.width=data.width;
     img.height=data.height;
+    // The folio's "aspect-ratio: auto" overrides the HTML size hint. Keep
+    // the original slot while decoding, including on a history traversal.
+    img.style.aspectRatio='auto '+data.width+' / '+data.height;
   }
   action.append(img);
   action.addEventListener('click',()=>{
@@ -1311,7 +1317,7 @@ function renderAtlasArticle(story,place){
       host.append(references);
     }else{
       const image=satelliteData['core-'+place];
-      const keys={gongga:['officialPeak','climate'],tiger:['tiger'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
+      const keys={gongga:['officialPeak','climate'],tiger:['tiger','dryValley'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
       const references=referenceList(keys[place]||[]);
       const link=document.createElement('a');
       link.href=image.source;
@@ -1368,7 +1374,8 @@ function renderAtlasArticle(story,place){
 const mapView=root.querySelector('#ha-map-view');
 const columnView=root.querySelector('#ha-column-view');
 /* @include content/column-library.js */
-const legacyTopics=['climate','life','people','ice'];
+/* @include content/column-photo-links.js */
+const legacyTopics={climate:'ranges',conservation:'rivers'};
 const columnTopics=Object.keys(columnLibrary);
 const columnHeading=root.querySelector('#ha-column-title');
 const columnNav=columnView.querySelector('.column-library-topics');
@@ -1382,7 +1389,13 @@ const columnRelatedList=root.querySelector('#ha-column-related-articles');
 const columnDirectoryLink=root.querySelector('#ha-column-directory-link');
 const columnExample=root.querySelector('#ha-column-map-example');
 const columnOutline=root.querySelector('#ha-column-outline');
-const columnSequence=columnTopics.flatMap(topic=>columnLibrary[topic].articles.map(article=>[topic,article.id]));
+const articlesById=new Map(),articlesByPlace=new Map();
+for(const topic of columnTopics){
+  for(const article of columnLibrary[topic].articles){
+    articlesById.set(article.id,{topic,article});
+    for(const place of article.entry) articlesByPlace.set(place,[topic,article.id]);
+  }
+}
 let columnTopic=columnTopics[0];
 let columnArticle=null;
 let columnSection=null;
@@ -1421,8 +1434,7 @@ function columnEntry(topic,article){
 
 function compatibleTopic(key){
   if(Object.hasOwn(columnLibrary,key)) return key;
-  if(!legacyTopics.includes(key)) return null;
-  return columnTopics.find(topic=>columnLibrary[topic].articles.some(article=>places[article.place]?.[5]===key))||columnTopics[0];
+  return Object.hasOwn(legacyTopics,key)?legacyTopics[key]:null;
 }
 
 for(const key of columnTopics){
@@ -1474,8 +1486,7 @@ function openColumn(key,articleId,sectionId){
   const article=topic.articles.find(item=>item.id===articleId);
   columnTopic=topicKey;
   columnArticle=article?.id||null;
-  // Older links to a removed closing section still land at the end of the article.
-  if(article && String(sectionId)==='3' && article.sections.length===2 && article.id!=='five-flower-water') sectionId='2';
+  if(article && String(sectionId)==='3' && article.sections.length===2) sectionId='2';
   columnSection=article&&/^[1-9]\d*$/.test(sectionId)&&Number(sectionId)<=article.sections.length?String(sectionId):null;
   if(flight){finishFlight();queueRender()}
   displayJournal();
@@ -1507,8 +1518,7 @@ function openColumn(key,articleId,sectionId){
   setArticleHeading(columnHeading,article.title);
   root.querySelector('#ha-column-deck').textContent=article.summary;
   const cover=root.querySelector('#ha-column-cover');
-  const image=article.image?imageFigure(article.image):
-    landmarkPhotographs[article.place]?photoFigure(landmarkPhotographs[article.place]):imageFigure(placePhoto[article.place]);
+  const image=article.image?imageFigure(article.image):null;
   cover.replaceChildren(...(image?[image]:[]));
   cover.hidden=!image;
 
@@ -1534,8 +1544,6 @@ function openColumn(key,articleId,sectionId){
       const data=plate.satellite?satellitePlate(plate.satellite):{...landmarkPhotographs[plate.key],caption:plate.caption};
       const photo=photoFigure(data,null,null,'lazy');
       photo.classList.add('field-photo');
-      // Keep the map link in place while a lazy photo or satellite plate decodes.
-      photo.querySelector('img').style.aspectRatio='auto '+data.width+' / '+data.height;
       section.append(photo);
     }
     const reference=article.fieldReferences?.[id];
@@ -1544,7 +1552,9 @@ function openColumn(key,articleId,sectionId){
       const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
       if(links?.length)section.append(externalPhotoReferences(links,'h3'));
     }
-    if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
+    const illustration=columnPhotoLinks[article.id]?.[id];
+    if(illustration) section.append(externalPhotoReferences([illustration],'h3'));
+    if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
     const observation=articleObservations[article.id]?.[id];
     if(observation){
       const inset=document.createElement('div');
@@ -1573,6 +1583,8 @@ function openColumn(key,articleId,sectionId){
   for(const [label,url] of article.sources){
     const link=document.createElement('a');
     link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
     link.textContent=label;
     sourceList.append(link);
   }
@@ -1584,9 +1596,9 @@ function openColumn(key,articleId,sectionId){
     columnExample.dataset.place=place;
     columnExample.textContent='在地图上看'+places[place][0];
   }
-  const related=topic.articles.filter(item=>item.id!==article.id);
+  const related=(article.related||[]).map(id=>articlesById.get(id));
   columnRelated.hidden=!related.length;
-  columnRelatedList.replaceChildren(...related.map(item=>columnEntry(topicKey,item)));
+  columnRelatedList.replaceChildren(...related.map(item=>columnEntry(item.topic,item.article)));
 
   if(columnSection) focusColumnSection(columnSection,false);
   else {

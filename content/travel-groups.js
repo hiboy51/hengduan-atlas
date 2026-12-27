@@ -713,7 +713,7 @@ const travelGroups ={
       ],
       [
         "新华社 · 金沙江与两岸雪山",
-        "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_1029/3016522.html"
+        "https://www.news.cn/20241028/c8c9f6ff3a144b7b9eec14af32b9531e/c.html"
       ]
     ]
   },
@@ -1540,6 +1540,14 @@ const travelGroups ={
       }
     ],
     "sources": [
+      [
+        "《西藏日报》· 如美镇竹卡村",
+        "https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html"
+      ],
+      [
+        "《西藏日报》· 从澜沧江边翻向左贡的公路",
+        "https://e.xzxw.com/xzrb/202603/22/a6de03bd-0905-4a5c-bcaa-43bf87917aee.pdf#page=1"
+      ],
       [
         "芒康县政府 · 国道交会处",
         "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml"

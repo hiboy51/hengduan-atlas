@@ -56,4 +56,42 @@ async function checkImageDecode(image,timeout){
     finally{clearTimeout(timer);}
   },timeout,{timeout});
 }
-module.exports={checkMapClick,checkReadingClick,checkImageDecode};
+// A tap may scroll before dispatch. Capture the exact departure instead of
+// comparing a restored panel with a position from before Playwright's input.
+async function pressFrom(button,mobile,selector){
+  const capture=await button.evaluateHandle((node,selector)=>{
+    const result={downs:0,clicks:0},controller=new AbortController();
+    const options={capture:true,signal:controller.signal};
+    node.addEventListener('pointerdown',event=>{if(event.isTrusted)result.downs++},options);
+    node.addEventListener('click',event=>{
+      if(!event.isTrusted)return;
+      result.clicks++;
+      result.scroll=document.querySelector(selector).scrollTop;
+      result.depth=history.state.atlas.depth;
+    },options);
+    return {controller,result};
+  },selector,{timeout:20000});
+  try{
+    if(mobile)await button.tap();
+    else await button.click();
+    const result=await capture.evaluate(({result})=>result);
+    assert.equal(result.downs,1,selector+' pointerdown');
+    assert.equal(result.clicks,1,selector+' click');
+    assert.ok(Number.isFinite(result.scroll)&&Number.isInteger(result.depth),selector);
+    return result;
+  }finally{
+    await capture.evaluate(({controller})=>controller.abort());
+    await capture.dispose();
+  }
+}
+// Browser-side JavaScript can stall even when a page has a default timeout.
+// Bound the whole viewport on the Node side. Callers close Chromium in finally.
+async function checkViewport(browser,width,run,limit=240000){
+  let timer;
+  const deadline=new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(Error(width+'px: browser check exceeded '+limit+' ms')),limit);
+  });
+  try{await Promise.race([run(browser,width),deadline])}
+  finally{clearTimeout(timer)}
+}
+module.exports={checkMapClick,checkReadingClick,checkImageDecode,pressFrom,checkViewport};

@@ -1,6 +1,7 @@
 // Compare a legacy group focus, actual close-ups and article returns on the same map.
 const assert=require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {pressFrom,checkViewport}=require('./check-interaction.cjs');
 const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
 const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
@@ -88,14 +89,35 @@ async function check(browser,width){
     const article=page.locator('#ha-column-view');
     await article.waitFor();
     if(mobile&&!await page.locator('[data-long-read]').count())await click('.journal-tools button:last-child');
-    const returnLink=article.locator('#ha-column-body [data-trip-target=jiuzhai-shuzheng]');
-    await returnLink.scrollIntoViewIfNeeded();
-    const scroll=await article.evaluate(e=>e.scrollTop);
-    await activate(returnLink);
+    const fromArticle=async link=>{
+      await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      const {scroll,depth}=await pressFrom(link,mobile,'#ha-column-view');
+      assert.ok(scroll>0,'Need a scrolled article for the return test');
+      await page.waitForFunction(depth=>history.state.atlas.depth===depth+1,depth);
+      return scroll;
+    };
+    const restored=async(id,y)=>page.waitForFunction(({id,y,mobile})=>history.state.atlas.article===id&&
+      location.hash==='#topic=wetlands&article='+id&&!document.querySelector('#ha-column-view').hidden&&
+      document.querySelector('#hengduan-atlas').hasAttribute('data-long-read')===mobile&&
+      Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,{id,y,mobile});
+    assert.equal(new URL(page.url()).hash,'#topic=wetlands&article=lakes-and-pools');
+    const lakeY=await fromArticle(article.locator('#ha-column-section-3 [data-trip-target=long-lake]'));
+    await checkView('long-lake',165,49);
+    assert.equal(new URL(page.url()).hash,'#place=long-lake');
+    assert.equal(await page.evaluate(()=>history.state.atlas.map.place),'long-lake');
+    await click('[data-primary-back]:visible');
+    await restored('lakes-and-pools',lakeY);
+    // The three-lake colour survey now lives in the related Five Flower Lake article.
+    const relatedY=await fromArticle(article.locator('#ha-column-related-articles a[href$="article=five-flower-water"]'));
+    await restored('five-flower-water',0);
+    const scroll=await fromArticle(article.locator('#ha-column-section-3 [data-trip-target=jiuzhai-shuzheng]'));
     await checkView('jiuzhai-shuzheng',420,54);
+    assert.equal(new URL(page.url()).hash,'#group=jiuzhai&member=jiuzhai-shuzheng&detail=1');
+    assert.equal(await page.evaluate(()=>history.state.atlas.map.groupMember),'jiuzhai-shuzheng');
     await click(mobile?'.mobile-place-rail [data-place-directory]':'[data-place-return]');
-    await article.waitFor();
-    await page.waitForFunction(y=>Math.abs(document.querySelector('#ha-column-view').scrollTop-y)<2,scroll);
+    await restored('five-flower-water',scroll);
+    await click('.journal-tools [data-primary-back]');
+    await restored('lakes-and-pools',relatedY);
     await click('.head [data-mode=places]');
     assert.equal(await input.inputValue(),'长海');
     assert.equal(await page.locator('#atlas-explore [data-kind=lake]').getAttribute('aria-pressed'),'true');
@@ -147,11 +169,8 @@ async function check(browser,width){
       await article.waitFor();
       const panned=await pose();
       if(mobile)await click('.journal-tools button:last-child');
-      const link=article.locator('#ha-column-section-2 [data-trip-target=cuopu-sisters]');
-      await link.scrollIntoViewIfNeeded();
-      const savedScroll=await article.evaluate(node=>node.scrollTop);
-      assert.ok(savedScroll>0,'Need a scrolled article for the return test');
-      await activate(link);
+      const link=article.locator('#ha-column-section-1 [data-trip-target=cuopu-sisters]');
+      const savedScroll=await fromArticle(link);
       await page.waitForFunction(()=>location.hash==='#place=cuopu-sisters');
       const returned=await pose();
       if(offscreen){
@@ -182,6 +201,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [360,1378])await check(browser,width)}
+  try{for(const width of [360,1378])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

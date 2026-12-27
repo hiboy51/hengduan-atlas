@@ -188,6 +188,9 @@ html:has(#hengduan-atlas[data-theme=light]),body:has(#hengduan-atlas[data-theme=
 #hengduan-atlas dialog img{display:block;width:100%;max-height:70svh;object-fit:contain;background:#0a1723}
 #hengduan-atlas dialog p{padding:8px 3px 0;color:#c7dcde}
 @media(max-width:760px){
+  /* The photograph should gain space when opened, even on a 320 px screen. */
+  #hengduan-atlas #ha-media{width:calc(100vw - 8px);max-width:none;padding-inline:0}
+  #hengduan-atlas #ha-media :is(.dialog-head,p){padding-inline:12px}
   #hengduan-atlas .head{min-height:56px}
   #hengduan-atlas .rail{gap:17px;padding-inline:13px}
   #hengduan-atlas .rail button{min-height:42px}

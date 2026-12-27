@@ -74,14 +74,22 @@ class ReplacementTests(unittest.TestCase):
             (root / 'data').mkdir()
             (root / 'data/text-sources.json').write_text('{}')
             (root / 'content/column-library.js').write_text(
-                "const x = [{id:'ice',fieldPhotos:{2:{key:'peak-view',caption:'雪线'}},"
+                "const x = [{id:'ice',image:'peak-view',fieldPhotos:{2:{key:'peak-view',caption:'雪线'}},"
                 "fieldReferences:{1:['peak','observation']}}]")
             (root / 'content/external-landmark-photos.js').write_text(
                 'const refs = '+json.dumps(dict(peak=[dict(role='observation', url=self.old[1])])))
             photos = [(self.new[0], dict(url=self.new[1])),
-                      ('external/peak/1', dict(url=self.old[1], role='observation'))]
+                      ('external/peak/1', dict(url=self.old[1], role='observation')),
+                      ('illustration/ice/3', dict(url=self.old[1], role='illustration'))]
             with patch.object(review.dates, 'ROOT', root), \
                     patch.object(review.dates, 'photo_records', return_value=photos), \
                     patch.object(review.dates, 'satellite_records', return_value=[]):
                 self.assertEqual(review.inventory(), {self.old, self.new, ('article/ice', self.old[1]),
-                                                      ('article/ice', self.new[1])})
+                                                      ('article/ice', self.new[1]), ('cover/ice', self.new[1]),
+                                                      ('illustration/ice/3', self.old[1])})
+
+    def test_cover_and_plate_do_not_replace_each_other(self):
+        cover = ('cover/ice', self.old[1])
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            review.reviewed_changes({cover}, {('article/ice', self.new[1])},
+                                    [self.item | dict(scope=cover[0])])

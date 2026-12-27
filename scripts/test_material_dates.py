@@ -50,6 +50,24 @@ class DateRules(unittest.TestCase):
         with self.assertRaises(ValueError):
             check("2024-09-12/2024-10-01", "landmark/town")
 
+    def test_numbered_illustrations_keep_their_own_capture_dates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'content').mkdir()
+            (root / 'landmark-photos.json').write_text('{}')
+            (root / 'photographs.js').write_text('const photos={};')
+            (root / 'content/external-landmark-photos.js').write_text('const refs={};')
+            current = dict(url='https://example.org/report', takenOn='2025-09-01', dateEvidence='图 2 图注')
+            old = current | dict(takenOn='2021-12-22', dateEvidence='图 11 图注')
+            (root / 'content/column-photo-links.js').write_text(
+                'const illustrations=' + json.dumps({'clay': {'1': current, '2': old}}) + ';')
+            with patch.object(dates, 'ROOT', root), patch.object(dates, 'IMAGERY', root):
+                photos = dict(dates.photo_records())
+                self.assertEqual(photos, {'illustration/clay/1': current, 'illustration/clay/2': old})
+                dates.photo_date(photos['illustration/clay/1'], 'illustration/clay/1', TODAY)
+                with self.assertRaisesRegex(ValueError, 'outside'):
+                    dates.photo_date(photos['illustration/clay/2'], 'illustration/clay/2', TODAY)
+
     def test_every_satellite_source_must_agree(self):
         s2 = dict(acquired='2026-10-25', source=S2)
         modis = dict(acquired='2025-11-01/2025-11-30', mosaic='modis-terra-truecolor',

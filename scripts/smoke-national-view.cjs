@@ -199,13 +199,13 @@ async function check(browser,touch,reduce){
   }finally{await context.close()}
 }
 
-async function deepLink(browser,hash,selector){
+async function deepLink(browser,hash,selector,expected=hash){
   const {context,errors}=await session(browser);
   try{
     const page=await context.newPage();
     await page.goto(new URL(hash,base).href,{waitUntil:'domcontentloaded'});
     await page.waitForSelector(ready+' '+selector);
-    assert.equal(new URL(page.url()).hash,hash);
+    assert.equal(new URL(page.url()).hash,expected);
     assert.ok(!(await log(page)).includes('intro'),'intro on deep link '+hash);
     assert.deepEqual(errors,[]);
   }finally{await context.close()}
@@ -352,7 +352,9 @@ async function lateShade(browser){
       await lateShade(browser);
     }
     await deepLink(browser,home+'&range=shaluli',scene+'[data-range=shaluli] [data-geography-label]');
-    await deepLink(browser,'#topic=ranges&article=what-is-hengduan','#ha-column-body');
+    await deepLink(browser,'#topic=ranges&article=feilai-morning','#ha-column-body');
+    await deepLink(browser,'#topic=ranges&article=what-is-hengduan','#ha-column-section-3',
+      '#topic=wetlands&article=lakes-and-pools&section=3');
     console.log('Fresh range and article links bypassed the national intro.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

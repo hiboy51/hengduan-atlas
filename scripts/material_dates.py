@@ -94,6 +94,11 @@ def photo_records():
     for key, photos in read_literal(ROOT / "content/external-landmark-photos.js").items():
         for index, photo in enumerate(photos, 1):
             yield f"external/{key}/{index}", photo
+    # An illustration may point to one numbered picture in a larger report.
+    # The report's publication date cannot stand in for the photographer's date.
+    for article, sections in read_literal(ROOT / "content/column-photo-links.js").items():
+        for section, photo in sections.items():
+            yield f"illustration/{article}/{section}", photo
 
 
 def satellite_records():
@@ -125,7 +130,7 @@ def cited_urls():
     files = [p for directory in ("content", "src", "design/v012")
              for p in (ROOT / directory).rglob("*") if p.suffix in {".js", ".html", ".css"}]
     for path in files:
-        if path.name == "external-landmark-photos.js":
+        if path.name in {"external-landmark-photos.js", "column-photo-links.js"}:
             continue  # Checked individually, including role-specific references.
         body = path.read_text(encoding="utf-8")
         if path == ROOT / "src/index.html":

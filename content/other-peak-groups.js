@@ -13,7 +13,7 @@ const otherPeakGroups ={
           31.05576
         ],
         "kind": "peak",
-        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
         "note": "大峰在四峰最南端。向北，山脊先降到鞍部，再升到二峰。",
         "elevation": 5025,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
@@ -28,7 +28,7 @@ const otherPeakGroups ={
           31.06889
         ],
         "kind": "peak",
-        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
         "note": "二峰的山体主要由石英岩和石英砂岩组成，与北邻三峰的花岗岩不同。",
         "elevation": 5276,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
@@ -43,7 +43,7 @@ const otherPeakGroups ={
           31.08091
         ],
         "kind": "peak",
-        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
+        "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
         "note": "三峰是幺妹峰南面最近的一座。两峰之间的山脊上有一道鞍部，峰顶相距约 2.9 公里。",
         "elevation": 5355,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
@@ -58,8 +58,8 @@ const otherPeakGroups ={
         ],
         "kind": "peak",
         "place": "siguniang",
-        "source": "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2",
-        "note": "幺妹峰是四姑娘山的主峰，也是邛崃山脉最高峰。西侧陡坡上悬着几片小冰川。",
+        "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
+        "note": "幺妹峰是邛崃山脉最高峰。西壁朝着长坪沟，沟底的木骡子草甸就在山脚下。",
         "elevation": 6247.8,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
         "section": "四座山峰"
@@ -71,7 +71,7 @@ const otherPeakGroups ={
         "place": "shuangqiao",
         "section": "三条沟谷",
         "overviewPriority": true,
-        "note": "双桥沟在三条沟的最西边。冰川把山谷刻成了 U 形，谷底宽平，两壁陡峭。几条小沟从两侧高处汇入。"
+        "note": "双桥沟在三条沟的最西边。往上游看，冰川侵蚀过的谷段底部宽平，两壁陡峭，横断面呈 U 形。"
       },
       {
         "id": "siguniang-changping",
@@ -111,21 +111,21 @@ const otherPeakGroups ={
           "花海子湿地"
         ],
         "positionLabel": "花海子湿地",
-        "note": "海子沟是四峰东南侧一条曲折的槽谷。从图钉所在的花海子湿地往高处看，山谷分出支沟，两侧留有冰川刻出的湖盆。"
+        "note": "海子沟在四峰东南侧。花海子湿地占了谷底一片平地，沟里还有大海子、双海子等高山湖泊。"
       }
     ],
     "sources": [
       [
-        "四姑娘山地质公园 · 四座毗连的雪峰",
-        "https://www.sgnsgeopark.cn/conservation/databases/526-2022-01-01-12-00-2"
+        "李忠东、李馨宇 · 四峰的岩石与冰蚀谷",
+        "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml"
       ],
       [
         "四川在线 · 猫鼻梁观景台",
         "https://sichuan.scol.com.cn/ggxw/202411/82849439.html"
       ],
       [
-        "四姑娘山地质公园：幺妹峰西坡悬冰川",
-        "https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511"
+        "四川在线 · 木骡子草甸与幺妹峰西坡",
+        "https://sichuan.scol.com.cn/ggxw/202509/83126402.html"
       ],
       [
         "自然资源部、国家林草局：2023 年山峰高程公告",
@@ -136,12 +136,12 @@ const otherPeakGroups ={
         "https://www.xiaojin.gov.cn/xjxrmzf/c100130/202603/aaced635704040e2a7ce4441db78acee.shtml"
       ],
       [
-        "四姑娘山地质公园：双桥沟槽谷",
-        "https://www.sgnsgeopark.cn/conservation/databases/533-2022-01-01-12-00-9"
+        "四姑娘山景区 · 双桥沟沿途的湖泊和草甸",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34"
       ],
       [
-        "四姑娘山地质公园：海子沟槽谷",
-        "https://www.sgnsgeopark.cn/conservation/databases/532-2022-01-01-12-00-8"
+        "四姑娘山景区 · 海子沟的花海子与大海子",
+        "https://www.sgns.cn/info/news/6524-2026-05-21-02-18-21"
       ]
     ]
   },
@@ -207,7 +207,7 @@ const otherPeakGroups ={
           "Luorong Pasture"
         ],
         "source": "https://www.openstreetmap.org/way/533086209",
-        "note": "三神山之间，溪流穿过谷底的高山草甸。站在草甸上，西南是央迈勇，东偏南是夏诺多吉。"
+        "note": "洛绒牛场的草地一直铺到两侧山脚，溪水只占谷底窄窄的一线。从草甸往西南看是央迈勇，东偏南是夏诺多吉。"
       },
       {
         "id": "milk",

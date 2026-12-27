@@ -36,14 +36,16 @@ def expand(path, stack=(), overrides=None):
         credits = {key: {k: item[k] for k in ("source", "sources", "step", "acquired") if k in item}
                    for key, item in review.items()}
         return "const rimCredits=" + json.dumps(credits, separators=(",", ":")) + ";"
-    if path == PROJECT / "content/external-landmark-photos.js":
+    if path in (PROJECT / "content/external-landmark-photos.js", PROJECT / "content/column-photo-links.js"):
         # Keep the original audit evidence in the checked source file. Readers
         # need the caption, author, capture date, role and direct link.
         links = read_literal(path)
+        illustrations = path.name == "column-photo-links.js"
         for entries in links.values():
-            for entry in entries:
+            for entry in (entries.values() if illustrations else entries):
                 del entry["dateEvidence"]
-        return "const landmarkExternalPhotos=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
+        name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
+        return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
     if path == PHOTO_SCRIPT:
         return landmark_photo_runtime()
     text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
@@ -199,7 +201,7 @@ def streaming_page(destination):
     css, after = css.split("</style>", 1)
     page = before + '<style id="ha-atlas-style"></style>' + after
     # Use the same reader-facing credits as in the offline page.
-    for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js"):
+    for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js", "content/column-photo-links.js"):
         overrides[PROJECT / source] = expand(PROJECT / source)
     pack = overview_pack(destination, overrides, css, [PROJECT / "data/imagery" / file for file in DETAIL_IMAGERY])
     overrides[PROJECT / "data/imagery/photographs.js"] = story_photographs(destination)

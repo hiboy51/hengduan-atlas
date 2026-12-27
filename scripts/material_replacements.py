@@ -34,6 +34,8 @@ def inventory():
     references = dates.read_literal(dates.ROOT / 'content/external-landmark-photos.js')
     for article in re.split(r"\bid\s*:\s*", library)[1:]:
         slug = re.match(r"""['"]([a-z0-9-]+)['"]""", article)[1]
+        for key in re.findall(r"""\bimage\s*:\s*['"]([a-z0-9-]+)['"]""", article):
+            entries.add(('cover/' + slug, embedded[key]))
         for fields in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
             for key in re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", fields):
                 if key not in embedded:
