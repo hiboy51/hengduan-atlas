@@ -52,8 +52,10 @@ def pack_lines(records, pixels):
         if all([x / scale, y / scale] == p for (x, y), p in zip(points, records)):
             break
     else:
-        raise ValueError("Cannot pack a path without changing coordinates")
+        return records  # Leave unusually precise paths as unmodified JSON.
     steps = [n - p for here, prev in zip(points[1:], points) for n, p in zip(here, prev)]
+    if any(d < -(2**31) or d >= 2**31 for d in steps):
+        return records
     width = 2 if all(-32768 <= d < 32768 for d in steps) else 4
     start = len(pixels)
     pixels.extend(struct.pack(f"<{len(steps)}{'h' if width == 2 else 'i'}", *steps))

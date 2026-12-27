@@ -26,9 +26,13 @@ class VectorPackTest(unittest.TestCase):
         self.assertEqual(result['10'][2]['$path'][:3], [0, 8, 4])
         self.assertEqual(struct.unpack('<ii', data), (32768, 0))
 
-    def test_never_round_a_more_precise_path(self):
-        with self.assertRaises(ValueError):
-            pack_lines([[99, 30], [99.0000000001, 29.12345]], bytearray())
+    def test_unrepresentable_lines_remain_json(self):
+        precise = [[99, 30], [99.0000000001, 29.12345]]
+        wide = [[99, 30], [103.000000001, 29.12345]]
+        data = bytearray()
+        result = pack_lines([precise, wide, [[103, 30], [103.1, 30]]], data)
+        self.assertEqual(result[:2], [precise, wide])
+        self.assertEqual(result[2]['$path'][:2], [0, 4])
 
 
 if __name__ == '__main__':

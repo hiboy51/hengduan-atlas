@@ -44,14 +44,17 @@
     if(bytes.byteLength!==pack.raw[1]) throw new Error('Incomplete overview');
     const size=new DataView(bytes).getUint32(0,true);
     const payload=new DataView(bytes,4+size);
-    let pathBytes=0;
+    const paths=[];
     const data=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,size)),(_,value)=>{
-      if(!value?.$path) return value;
+      if(value?.$path===undefined) return value;
+      if(!Array.isArray(value.$path)||value.$path.length!==6||!value.$path.every(Number.isSafeInteger)){
+        throw new Error('Invalid map path header');
+      }
       let [pos,end,width,scale,x,y]=value.$path;
-      if((width!==2&&width!==4)||end<pos||end>payload.byteLength||(end-pos)%(2*width)){
+      if((width!==2&&width!==4)||scale<=0||pos<0||end<pos||end>payload.byteLength||(end-pos)%(2*width)){
         throw new Error('Invalid map path');
       }
-      pathBytes+=end-pos;
+      paths.push([pos,end]);
       const line=[[x/scale,y/scale]];
       const delta=i=>width===2?payload.getInt16(i,true):payload.getInt32(i,true);
       for(;pos<end;pos+=2*width){
@@ -78,7 +81,14 @@
       data[key]=result;
       offset+=length;
     }
-    if(offset-4-size!==data.pathStart||offset+pathBytes!==bytes.byteLength) throw new Error('Invalid overview');
+    // Numeric object keys may be visited in a different order than on disk.
+    let expected=data.pathStart;
+    if(expected!==offset-4-size) throw new Error('Invalid overview');
+    for(const [start,end] of paths.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){
+      if(start!==expected) throw new Error('Invalid path range');
+      expected=end;
+    }
+    if(expected!==payload.byteLength) throw new Error('Invalid overview');
     if(data.crop){
       const [start,stride,width,rows]=data.crop;
       data.region=new Uint8Array(width*rows);
