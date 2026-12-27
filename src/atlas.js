@@ -504,10 +504,10 @@ function terrainSourceText(area,real=false){
 function satellitePlate(id){
   const plate=satellitePlates[id];
   if(!plate) return null;
-  const scene=satelliteData[plate.tile];
+  const scene=plate.scene||satelliteData[plate.tile];
   return {
     satellite:true,expandTop:plate.expandTop,src:plate.src||scene.image,width:scene.w,height:scene.h,caption:plate.caption,
-    alt:plate.caption+'（卫星图）',url:scene.source,author:'Sentinel-2 · '+scene.acquired,
+    alt:plate.caption+'（卫星图）',url:scene.source,author:'Sentinel-2 · '+scene.acquired+(plate.scene?' · '+scene.step+' 米':''),
     license:'Copernicus',licenseUrl:'https://dataspace.copernicus.eu/terms-and-conditions',
     takenOn:scene.acquired
   };
@@ -1550,10 +1550,14 @@ function openColumn(key,articleId,sectionId){
     }
     const plate=article.fieldPhotos?.[id];
     if(plate){
-      const data=plate.satellite?satellitePlate(plate.satellite):{...landmarkPhotographs[plate.key],caption:plate.caption};
-      const photo=photoFigure(data,null,null,'lazy');
-      photo.classList.add('field-photo');
-      section.append(photo);
+      const frames=plate.satellite?[satellitePlate(plate.satellite)]:
+        [{...landmarkPhotographs[plate.key],caption:plate.caption}];
+      if(plate.compare) frames.push(satellitePlate(plate.compare));
+      for(const data of frames){
+        const photo=photoFigure(data,null,null,'lazy');
+        photo.classList.add('field-photo');
+        section.append(photo);
+      }
     }
     const reference=article.fieldReferences?.[id];
     if(reference){

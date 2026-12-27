@@ -21,6 +21,7 @@ from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
 from build_lixiao_road import check_route
 from build_pass_roads import check_pass_roads
+from seasonal import crop_bytes
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -324,11 +325,21 @@ def check_data():
     columns = (PROJECT / "content/column-library.js").read_text(encoding="utf-8")
     article_photos = set()
     plates_index = read_literal("content/satellite-plates.js")
+    crops = {}
     for name, plate in plates_index.items():
+        if "file" in plate:
+            assert plate["caption"] and "src" not in plate and name not in imagery, name
+            assert plate["file"] not in crops.values(), name
+            crop_bytes(PROJECT / "data/imagery", plate)
+            crops[name] = plate["file"]
+            continue
         tile = plate["tile"]
         assert plate["caption"] and ((tile == "core-" + name and tile in core_imagery)
                                      or (tile == "close-" + name and tile == index.get(name) and tile in imagery)), name
         assert "src" not in plate, "Satellite plates must use the original atlas tile"
+    seasonal = PROJECT / "data/imagery/seasonal"
+    assert set(crops.values()) == {file.name for file in seasonal.glob("*.webp")}
+    used_crops = set()
     illustrations = read_literal("content/column-photo-links.js")
     article_ids = set()
     for article in re.split(r"\bid\s*:\s*", columns)[1:]:
@@ -341,11 +352,13 @@ def check_data():
             assert reference["dateEvidence"] and reference["takenOn"], article_id
         for plates in re.findall(r"\bfieldPhotos\s*:\s*\{((?:[^{}]|\{[^{}]*\})*)\}", article):
             keys = set(re.findall(r"""\bkey\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
-            satellite_keys = set(re.findall(r"""\bsatellite\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            satellite_keys = set(re.findall(r"""\b(?:satellite|compare)\s*:\s*['"]([a-z0-9-]+)['"]""", plates))
+            used_crops.update(satellite_keys & crops.keys())
             assert satellite_keys <= plates_index.keys(), f"Missing satellite plate in {article_id}"
             assert keys <= photos.keys(), f"Missing field photograph in {article_id}: {keys - photos.keys()}"
             if article_id in keys:
                 article_photos.add(article_id)
+    assert used_crops == crops.keys(), f"Unused seasonal plate: {crops.keys() - used_crops}"
     assert illustrations.keys() <= article_ids, "Illustrations without an article"
     unknown = {key.removesuffix("-view") for key in photos.keys() - article_photos} - places - group_points.keys()
     assert not unknown, f"Unknown photograph IDs: {unknown}"
@@ -568,9 +581,14 @@ def check_streaming_build(index):
     rims = read_literal("data/terrain/satellite-rims.js")
     outer_images = read_literal("data/imagery/satellite-rims.js")
     plate_specs = read_literal("content/satellite-plates.js")
-    previews = {item["tile"]: key for key, item in plate_specs.items()}
+    previews = {item["tile"]: key for key, item in plate_specs.items() if "tile" in item}
     scenes = set(re.findall(r'"src":"(tiles/scene-[a-z0-9-]+-[0-9a-f]{12}\.webp)"', page))
-    assert len(scenes) == len(previews) == len(plate_specs)
+    crops = {key: item for key, item in plate_specs.items() if "file" in item}
+    assert len(scenes) == len(previews) + len(crops) == len(plate_specs)
+    for key, plate in crops.items():
+        image = crop_bytes(PROJECT / "data/imagery", plate)
+        path = f"tiles/scene-{key}-{hashlib.sha256(image).hexdigest()[:12]}.webp"
+        assert path in scenes and (index.parent / path).read_bytes() == image, key
     for bundle in sorted(bundles):
         name = re.fullmatch(r"tiles/([a-z0-9-]+)-([0-9a-f]{12})\.json", bundle)
         assert name, f"Invalid or non-relative tile path: {bundle}"

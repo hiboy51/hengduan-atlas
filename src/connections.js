@@ -528,6 +528,10 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "wetland-seasons":{
+    1:["napa","在纳帕海东岸找路弯","把湖面移到左边，放大东岸的田块。地图拍摄于另一天，先认村屋，再往南找靠水的路弯。"],
+    2:["lugu-walking-bridge","从走婚桥看水面在哪里收窄","图钉在走婚桥一带。沿南岸的路往东看，隔着窄口，水面又往两边展开。"]
+  },
   "chola-roadmen":{
     1:["chola-east","到雀儿山东端找两条路","图钉东边的路通向新路海，北边山坡上有几道折返。打开雀儿山公路群景，顺白线找旧垭口。"],
     2:["chola-old-pass","看旧路翻过哪道山脊","沿绿色实线看两边的山肩。换到仅看卫星，找旧公路贴着坡面拐弯的地方。"],
