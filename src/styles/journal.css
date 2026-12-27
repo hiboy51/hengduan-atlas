@@ -17,7 +17,7 @@
 #hengduan-atlas .journal-tools button:first-child{margin-right:auto}
 #hengduan-atlas .journal-tools button:last-child{display:none}
 #hengduan-atlas .continue-trip{display:grid;margin:12px 0;border-top:1px solid #aeb9aa}
-#hengduan-atlas .continue-trip button{font-size:1rem;line-height:1.5;color:#24493b;text-align:left;background:none;border:0;border-bottom:1px solid #bcc6b8;border-radius:0;padding:11px 2px;min-height:45px}
+#hengduan-atlas .continue-trip button{text-wrap:balance;font-size:1rem;line-height:1.5;color:#24493b;text-align:left;background:none;border:0;border-bottom:1px solid #bcc6b8;border-radius:0;padding:11px 2px;min-height:45px}
 #hengduan-atlas .continue-trip .trip-article{color:#943f2a}
 #hengduan-atlas .continue-trip button:hover{background:#e7ecde}
 @media(max-width:760px),(pointer:coarse) and (max-height:530px){

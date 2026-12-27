@@ -15,7 +15,7 @@ exploreDialog.innerHTML=`
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
-    <nav class="explore-trails" aria-label="川西主题"></nav>
+    <nav class="explore-trails" aria-label="路线与主题"></nav>
     <div class="explore-types" aria-label="地标分类" role="group"></div>
     <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
     <div class="explore-results"></div>
@@ -166,8 +166,10 @@ function renderExplore(){
   const hits=[];
   let otherHits=0;
   for(const entry of exploreEntries){
-    const stop=trail?.stops?.get(entry.member?.id||entry.id);
-    if(trail&&(entry.group||!stop)) continue;
+    // Some peaks and their groups have the same ID. Only an explicit
+    // group stop should open the shared valley instead of a single pin.
+    const stop=trail?.stops.get(entry.group?'group:'+entry.id:entry.member?.id||entry.id);
+    if(trail&&!stop) continue;
     let rank=stop?stop.index:query?atlasSearchRank(entry.name,entry.terms,query):0;
     if(entry.id==='seda-town'&&atlasTermRank('色达',query)===0) rank=0;
     if(!Number.isFinite(rank)&&words.length>1){
@@ -204,7 +206,8 @@ function renderExplore(){
       name.append(region,entry.name.slice(split+3));
     }else name.textContent=entry.name;
     const kind=exploreKind==='all'?entry.kinds[0]:exploreKind;
-    caption.textContent=kind==='cluster'?entry.group.members.length+' 处地标':[stop?.caption||exploreLabels[kind],stop?.caption?.startsWith('望')?exploreLabels[kind]:entry.note].filter(Boolean).join(' · ');
+    caption.textContent=entry.group&&stop?[stop.caption,groupKindLabel,entry.group.members.length+' 处'].filter(Boolean).join(' · '):
+      kind==='cluster'?entry.group.members.length+' 处地标':[stop?.caption||exploreLabels[kind],stop?.caption?.startsWith('望')?exploreLabels[kind]:entry.note].filter(Boolean).join(' · ');
     row.append(name,caption);
     row.addEventListener('click',()=>visitExplore(entry));
     exploreList.append(row);

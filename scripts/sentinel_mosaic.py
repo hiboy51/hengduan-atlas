@@ -15,13 +15,13 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 from build_landmark_elevations import literal, waypoint_positions
 from sentinel_scene import CACHE, COLORS, SENTINEL_ITEMS, _save, _window, meta
 
 
-def assemble(bounds, point, step, scenes, *, cache=CACHE):
+def assemble(bounds, point, step, scenes, *, cache=CACHE, interior=False):
     """Return a photo, scene review and target point. Keep the original degree bounds."""
     if not 1 <= len(scenes) <= 256 or len(set(scenes)) != len(scenes) or step < 20:
         raise ValueError("Expected at least one scene and no duplicates and grid spacing >= 20 m")
@@ -38,12 +38,26 @@ def assemble(bounds, point, step, scenes, *, cache=CACHE):
         raise ValueError("Target outside the mosaic")
     # Use the first valid classification on the exact same WGS84 grid.
     owner = None
+    if interior:
+        # At a granule edge a valid nearest-neighbour SCL sample can lie
+        # just outside the bilinear RGB footprint. In the overlap prefer
+        # an interior sample of the same pass, for SCL and all bands alike.
+        # Use coverage only. Cloud and shadow classes have no effect here.
+        if len(scenes) != 2:
+            raise ValueError("Interior seam selection needs a pair of granules")
+        masks = []
+        for scene in scenes:
+            valid = _window(scene, bounds, "scl", 20, None, cache) > 1
+            masks.append(np.asarray(Image.fromarray(valid.astype("uint8")).filter(ImageFilter.MinFilter(9))))
+        prefer_second = (masks[0] == 0) & (masks[1] != 0)
     for i, scene in enumerate(scenes):
         layer = _window(scene, bounds, "scl", 20, None, cache)
         if owner is None:
             owner = np.zeros(layer.shape, dtype="uint8")
             scl = np.zeros_like(layer)
         use = (layer > 1) & (scl == 0)
+        if interior and i == 0:
+            use &= ~prefer_second
         if not use.any():
             raise ValueError(f"Unnecessary scene {scene}")
         owner[use] = i
@@ -67,6 +81,8 @@ def assemble(bounds, point, step, scenes, *, cache=CACHE):
                  unclassified=pct(scl, 7), center_clouds=pct(site, 3, 8, 9, 10),
                  center_shadow=pct(site, 2), center_snow=pct(site, 11),
                  boa_offset_applied=props[0]["earthsearch:boa_offset_applied"])
+    if interior:
+        stats["interiorSeam"] = True
     if (stats["center_clouds"] or pct(center(w//2, h//2), 3, 8, 9, 10) or
             stats["clouds"] + stats["cloud_shadow"] > .4):
         raise ValueError(f"Cloud or cloud shadow over target or too much in crop: {stats}")

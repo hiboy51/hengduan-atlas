@@ -193,7 +193,7 @@
 }
 #hengduan-atlas.folio #ha-column-view .column-section{counter-increment:passage}
 #hengduan-atlas.folio #ha-column-body{counter-reset:passage}
-#hengduan-atlas.folio #ha-column-view .column-section h2:before{content:counter(passage,decimal-leading-zero) "　";font:italic 18px Georgia;color:var(--rust)}
+#hengduan-atlas.folio #ha-column-view .column-section > h2:before{content:counter(passage,decimal-leading-zero) "　";font:italic 18px Georgia;color:var(--rust)}
 #hengduan-atlas.folio #atlas-explore{
  border-top:1px solid var(--rule);box-shadow:0 10px 32px #112f2933;
  background:linear-gradient(135deg,var(--surface),transparent 40%),var(--paper)

@@ -12,7 +12,7 @@ function section(file,from,to){
 }
 
 // Evaluate the same static indexes used by both directories without a browser or network.
-const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,findTrail}=runInNewContext([
+const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail}=runInNewContext([
   section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
   read('content/landmark-geography.js'),
   read('content/viewpoint-relations.js'),
@@ -20,10 +20,10 @@ const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,f
   section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
   section('src/map/directory.js','const extraAliases','function groupDirectoryLink'),
   section('src/explore.js','const exploreEntries','function exploreSnapshot'),
-  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,findTrail})'
+  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail})'
 ].join('\n'),{category:{add(){}},Option:class{}});
 
-const characters=new Set(exploreEntries.flatMap(({name,terms})=>[name,...terms]).concat(travelTrails.flatMap(t=>t.terms)).join('').match(/\p{Script=Han}/gu));
+const characters=new Set(exploreEntries.flatMap(({name,terms})=>[name,...terms]).concat(travelTrails.flatMap(t=>t.terms),regionalTrails.map(t=>t.title)).join('').match(/\p{Script=Han}/gu));
 const missing=[...characters].filter(char=>!Object.hasOwn(atlasPinyin,char)||!/^[a-z]+$/.test(atlasPinyin[char]));
 assert.equal(missing.length,0,'Missing or invalid readings in content/pinyin.js: '+missing.sort().join(' '));
 
@@ -37,6 +37,11 @@ for(const {name,terms} of exploreEntries){
 }
 
 for(const [query,target] of [
+  ['理小路','lixiao'],['lixiaolu','lixiao'],['lxl','lixiao'],['lixiaoluqunjing','lixiao'],
+  ['sinanda','sinanda'],['chenmaziqiao','chenmazi'],['zhimendacun','zhimenda-village'],
+  ['changduqunjing','karuo-valley'],['chenduoxiancheng','chenduo'],['basu','basu'],
+  ['baishaguzhen','baisha-town'],['wunongdingcun','wunongding-village'],['habacun','haba-village'],
+  ['ben di wan','bendiwan'],['bingzhongluozhen','bing-town'],['qiunatong','qiunatong'],
   ['zhimayongcuo','cuopu-sisters'],['康珠拉错','cuopu-sisters'],['zhukacun','zhuka-village'],['changdu','qamdo-town'],
   ['九寨沟群景','jiuzhai'],['jiuzhaigouqunjing','jiuzhai'],['jzgqj','jiuzhai'],
   ['五花海','five-flower-lake'],['Wǔ Huā Hǎi','five-flower-lake'],['WHH','five-flower-lake'],
@@ -62,15 +67,27 @@ const {placeConnections,articleObservations,columnLibrary}=runInNewContext([
 ].join('\n'));
 const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
-const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake'};
+const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(e=>'group:'+e.id)]);
+const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
+  '理小路':'lixiao-route','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
+assert.equal(findTrail(''),undefined,'Clearing a search must leave the route filter inactive');
+for(const [key,parts] of [['青藏高原东缘',['yushu','changdu']],['滇西北',['diqing','nujiang']]]){
+  const order=parts.flatMap(code=>memberships.filter(row=>row.categories.includes(code)).map(row=>row.id));
+  const words=Array.from(key,char=>atlasPinyin[char]);
+  for(const term of [key,words.join(''),words.map(s=>s[0]).join('')]){
+    assert.deepEqual([...findTrail(term).stops.keys()],order,term);
+  }
+}
 for(const trail of travelTrails){
   const reviewed=memberships.filter(row=>row.categories.includes(codes[trail.title])).map(row=>row.id);
-  assert.deepEqual(reviewed.sort(),[...trail.stops.keys()].sort(),'Check selection sources for '+trail.title);
-  for(const id of trail.stops.keys())assert.ok(targets.has(id),'Unknown '+trail.title+' destination '+id);
+  const order=[...trail.stops.keys()];
+  if(order.some(id=>id.startsWith('group:')))assert.deepEqual(reviewed,order,'Check route order for '+trail.title);
+  else assert.deepEqual(reviewed.sort(),order.sort(),'Check selection sources for '+trail.title);
+  for(const id of trail.stops.keys())assert.ok(destinations.has(id),'Unknown '+trail.title+' destination '+id);
   for(const term of trail.terms){
     assert.equal(findTrail(term),trail,term);
-    assert.equal(findTrail(Array.from(term,char=>atlasPinyin[char]).join('')),trail,term);
+    assert.equal(findTrail(Array.from(term,char=>atlasPinyin[char]||char).join('')),trail,term);
   }
 }
 for(const [origin,links] of Object.entries(placeConnections)){

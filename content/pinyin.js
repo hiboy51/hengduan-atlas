@@ -1,6 +1,7 @@
 // Offline search readings for the atlas vocabulary. Keep names, group labels and aliases covered.
 // Use extraAliases for alternate place-name readings. These values do not change displayed names.
 const atlasPinyin={
+  巨:'ju',组:'zu',
   姊:'zi',志:'zhi',拥:'yong',昌:'chang',关:'guan',
   茂:'mao',处:'chu',座:'zuo',条:'tiao',汇:'hui',点:'dian',的:'de',落:'luo',
   一:'yi',丁:'ding',三:'san',上:'shang',下:'xia',不:'bu',与:'yu',且:'qie',丙:'bing',
@@ -53,4 +54,15 @@ const atlasPinyin={
   业:'ye',乙:'yi',六:'liu',兴:'xing',农:'nong',十:'shi',半:'ban',堆:'dui',女:'nv',婚:'hun',
   宁:'ning',岛:'dao',帮:'bang',库:'ku',恰:'qia',戈:'ge',拐:'guai',斯:'si',旁:'pang',无:'wu',
   毛:'mao',沿:'yan',狮:'shi',禾:'he',蒗:'lang',走:'zou',邦:'bang',量:'liang',
+  久:'jiu',亮:'liang',从:'cong',仓:'cang',光:'guang',凉:'liang',出:'chu',别:'bie',到:'dao',
+  化:'hua',匹:'pi',升:'sheng',吾:'wu',呐:'na',呢:'ni',嘛:'ma',囊:'nang',土:'tu',
+  堂:'tang',堡:'bao',墩:'dun',壁:'bi',头:'tou',奎:'kui',妥:'tuo',客:'ke',察:'cha',
+  对:'dui',峭:'qiao',崖:'ya',左:'zuo',庄:'zhuang',庆:'qing',庙:'miao',廊:'lang',建:'jian',
+  当:'dang',往:'wang',徒:'tu',心:'xin',恩:'en',情:'qing',成:'cheng',房:'fang',托:'tuo',
+  教:'jiao',文:'wen',旅:'lv',族:'zu',旺:'wang',本:'ben',朴:'pu',杆:'gan',栈:'zhan',
+  核:'he',桃:'tao',桶:'tong',歇:'xie',步:'bu',武:'wu',民:'min',汤:'tang',洞:'dong',
+  满:'man',田:'tian',畔:'pan',称:'chen',穿:'chuan',端:'duan',米:'mi',终:'zhong',结:'jie',
+  缘:'yuan',脊:'ji',脑:'nao',脚:'jiao',腊:'la',腰:'yao',自:'zi',茶:'cha',蕃:'bo',
+  蟠:'pan',行:'xing',谦:'qian',贝:'bei',起:'qi',转:'zhuan',过:'guo',迪:'di',途:'tu',
+  那:'na',郭:'guo',阳:'yang',陈:'chen',陶:'tao',雷:'lei',顺:'shun',驻:'zhu',麓:'lu',
 };

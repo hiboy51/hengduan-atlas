@@ -1,7 +1,27 @@
 {
+  "https://abazhou.gov.cn/abazhou/c101960/202408/3eff170d7eaa405c93e349da2aad8bd7.shtml": {
+    "evidence": "阿坝州人民政府《小金县四姑娘山镇：一座高原小镇的“新”与“变”》文首发布时间。记者在国道 350 线四姑娘山镇实访，文中列理小路与国道 350 线。",
+    "published": "2024-08-29"
+  },
+  "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml": {
+    "evidence": "阿坝州政府《路畅歌扬别斯满 文旅融合兴结斯》题下 15时52分，记录向花村藏寨、大坝村及结斯乡沿线，营地和村址另作区分。",
+    "published": "2026-01-30"
+  },
+  "https://abazhou.gov.cn/abazhou/c109623/202601/7fabc33d696749009750cc02275bf393.shtml": {
+    "evidence": "阿坝州水务局《阿坝州总河长办公室关于州总河长和州级河湖长名单的公告》文首时间，五、十一分别列杂谷脑河属岷江流域，小金川河属大渡河流域。",
+    "published": "2026-01-29"
+  },
+  "https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml": {
+    "evidence": "州公路局《2022年度部门决算》正文公开时间和页头均为2023-09-25。查项目绩效中省道450线理县至小金段。",
+    "published": "2023-09-25"
+  },
   "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JF007347": {
     "evidence": "期刊页标注 First published: 02 February 2024。正文讨论剑川盆地样品的多种来源。",
     "published": "2024-02-02"
+  },
+  "https://basu.changdu.gov.cn/bsxrmzf/c105852/202511/60cc9a77fc614a4db6bd917c627c236c.shtml": {
+    "evidence": "八宿县政府《八宿概况》标题下标2026年10月11日。县城所在地白玛镇海拔3260米，区别县域均值4700米。另有2024-07-23昌都市政府原稿同口径。",
+    "published": "2026-10-11"
   },
   "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.70509": {
     "evidence": "期刊标注 First published 27 November 2026。研究区部分根据年轮和铯-137 定年划分六期样地，比较约 130 年的植被与土壤变化。",
@@ -63,6 +83,10 @@
     "evidence": "川观新闻当日盐源水稻收获报道，写明盐源盆地缓坡田地；图钉与河弯依地图。",
     "published": "2026-10-22"
   },
+  "https://cbgc.scol.com.cn/news/8080079": {
+    "evidence": "川观新闻原创《雪山入画 彩林成路》题下2026-10-23 10:15，理小路段。",
+    "published": "2026-10-23"
+  },
   "https://cbgc.scol.com.cn/news/8105323": {
     "evidence": "川观新闻所载封面新闻原创报道标注 11 月 1 日，载明勒多曼因峰海拔 6112 米。",
     "published": "2026-11-01"
@@ -71,9 +95,29 @@
     "evidence": "《地学前缘》2025 年第 32 卷第 5 期第 493 至 510 页，卷期目录标注刊出日期 2025-09-25。摘要注明补给支流与排泄口采样，未采用平台 10 月的上线日期。",
     "published": "2025-09-25"
   },
+  "https://club.m.autohome.com.cn/bbs/thread/45c43ad88c465ed4/107858380-1.html": {
+    "evidence": "汽车之家《2023年云南滇西北环线自驾游记》，手机原帖 mainTopic.tdate、t_lasteditdate 同为2024-03-24 19:28:58，正文为2023年6月行程。",
+    "published": "2024-03-24"
+  },
+  "https://club.m.autohome.com.cn/bbs/threadowner/214b6644c5351688/107228459-1.html": {
+    "evidence": "汽车之家原帖《【了不起的2023】人生第三十年顺利完成环游中国的梦想（一）》云南段。手机原帖 mainTopic.tdate、t_lasteditdate 同为 2023-12-23 18:59:30。",
+    "published": "2023-12-23"
+  },
   "https://commons.wikimedia.org/wiki/File:Lugu_Lake_from_Lige_Observation_Deck_(20230930180236).jpg": {
     "evidence": "Commons 作者记录的拍摄时间，里格观景台",
     "published": "2023-09-30"
+  },
+  "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml": {
+    "evidence": "迪庆州教育体育局供稿《不容错过的两条梅里雪山徒步线路推荐》，云南网题下发布时间 2022-05-23 18:18:29。",
+    "published": "2022-05-23"
+  },
+  "https://deqin.gov.cn/artview/528/27953.html": {
+    "evidence": "德钦县人民政府《德钦县城避险搬迁首批安置群众喜领新房钥匙》题下发布时间 2026-05-15 09:46。",
+    "published": "2026-05-15"
+  },
+  "https://deqin.gov.cn/artview/528/28029.html": {
+    "evidence": "德钦县人民政府国庆假期实地督导记录，原文日期 2026-10-10 11:20。",
+    "published": "2026-10-10"
   },
   "https://deqin.gov.cn/lyzj.html": {
     "evidence": "原文发布日期 · 德钦县旅游资源",
@@ -183,6 +227,30 @@
     "evidence": "原文发布日期 · 新华社 · 丹巴秋景",
     "published": "2023-10-31"
   },
+  "https://jtj.changdu.gov.cn/cdsjtysj/c102827/202506/77aef0442df34d80a6851085602bc81a.shtml": {
+    "evidence": "昌都市交通运输局《G214线加卡至邦达机场段公路新改建工程环境影响评价第一次公示》正文日期。拟建路线先沿澜沧江，后经色曲至吉塘，再到邦达草原。只核地理顺序，工程新路及隧道不作为现状。",
+    "published": "2025-06-20"
+  },
+  "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/zbgg/202311/t20231106_384358.html": {
+    "evidence": "西藏自治区交通运输厅 G318 左贡过境段施工监理招标公告，标题下标明日期与来源，左贡过境段叙玉曲河南岸与县城主城区。只取河名等地理关系。",
+    "published": "2023-11-06"
+  },
+  "https://jtt.xizang.gov.cn/xxgk/fdzdgknr/zbgg/202412/t20241231_455029.html": {
+    "evidence": "西藏自治区交通运输厅 G318 然乌段房建工程施工招标公告标题下日期，第2.2节确认安久拉山、然乌镇、国道559线。G559向南离开G318，OSM 折线显示进来古村另需离开G559。",
+    "published": "2024-12-31"
+  },
+  "https://jtyst.qinghai.gov.cn/jtyst/2026-09/11/article_2026091110422366749.html": {
+    "evidence": "青海省交通运输厅玉树公路总段，9月5日G214西澜线歇武镇附近巡查。",
+    "published": "2026-09-11"
+  },
+  "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html": {
+    "evidence": "云南省交通运输厅，怒江公路局报道正文日期。G219 泸水至丙中洛一段沿怒江，文中提到泸水、福贡、贡山三地。",
+    "published": "2026-01-05"
+  },
+  "https://karuo.changdu.gov.cn/krqrmzf/c105702/202411/f1fd5f1791a54e828b80220db4ff0cca.shtml": {
+    "evidence": "卡若区政府汛期现场检查报道题下和首段均为 2024年7月28日，沿澜沧江看卡若段 G214。用于核对河谷与国道，非路况。",
+    "published": "2024-07-28"
+  },
   "https://kib.cas.cn/xwzx/kyjz/202411/t20241119_7442500.html": {
     "evidence": "中科院昆明植物所标注发布时间 2024-11-19，图 4 和正文讨论马先蒿属一个分支的祖先分布与近缘种隔离。",
     "published": "2024-11-19"
@@ -190,6 +258,14 @@
   "https://link.springer.com/article/10.1007/s11104-024-07128-1": {
     "evidence": "期刊页面标注 Published: 09 January 2025。研究区介绍与表 1 记录冰退后植被演替。",
     "published": "2025-01-09"
+  },
+  "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml": {
+    "evidence": "昌都市文旅局《漫步芒康：赏盐田、泡温泉，享受惬意假日》标题下标昌都文旅及发布时间。沿214国道从芒康县城至盐井地区，曲孜卡乡谷底澜沧江，次日循村路去纳西民族乡加达村看两岸盐田。勿引用其“盐田东部”作严格方位。",
+    "published": "2025-05-05"
+  },
+  "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/cb858d989e1543c9aaf130fd223ce5b0.shtml": {
+    "evidence": "昌都市文旅局《左贡秘境，东坝“有约”》题下标昌都发布及发布时间，原文沿国道318从左贡至邦达，经过田妥镇田妥村后分岔去东坝。注意镇驻地与同名村有别。",
+    "published": "2025-05-14"
   },
   "https://lyzz.visitbeijing.com.cn/news/detail?id=24699": {
     "evidence": "《旅游》马恒健《在塔公与雅拉雪山零距离》原稿标注发布日期，分列塔公镇街上的塔公寺与草原上的木雅金塔。",
@@ -211,9 +287,25 @@
     "evidence": "新京报刊载《中国自驾地理》文章，标注 2024-10-08。正文分别列出海子山与措普湖北面的湖泊。",
     "published": "2024-10-08"
   },
+  "https://m.bjnews.com.cn/detail/173804798619479.html": {
+    "evidence": "石景山区融媒体中心记者穆青、刘宇、仲然、乔焱、张林，北京石景山账号署名发布。02拉布乡段，郭吾村石砌建筑与拉司通村分述，组图第二幅标郭吾古堡。仅村名及石砌建筑，不据此定堡址。",
+    "published": "2025-01-28"
+  },
+  "https://m.thepaper.cn/baijiahao_25559487": {
+    "evidence": "香格里拉发布政务号《【玩在迪庆】丽香铁路沿线景点——小中甸》题下 2023-12-06 17:36。",
+    "published": "2023-12-06"
+  },
+  "https://m.thepaper.cn/baijiahao_31492426": {
+    "evidence": "丽江古城保护管理局澎湃政务号《白沙古镇：护建筑之魂 传纳西文脉》题下署名及日期 2025-08-27 18:27。",
+    "published": "2025-08-27"
+  },
   "https://m.yunnan.cn/system/2023/12/27/032888810.shtml": {
     "evidence": "云南网刊载迪庆日报传媒当日丽香铁路沿线稿件，介绍松赞林寺、拉姆央措湖与寺院倒影。",
     "published": "2023-12-27"
+  },
+  "https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml": {
+    "evidence": "芒康县政府《行政区划》标题下标注 2026年03月09日。正文称县城海拔3870米，G318与G214交汇，东与巴塘隔江相望。只引县城值，县域平均4300米不用。",
+    "published": "2026-03-09"
   },
   "https://maoxian.gov.cn/mxrmzf/c100053/202401/9046b52871fc4a989c0592033a379590.shtml": {
     "evidence": "原文发布日期 · 岷江叠溪镇段、叠溪海子湖长、松坪沟、大桦木沟基本情况",
@@ -227,6 +319,10 @@
     "evidence": "《中国新闻周刊》官网原稿日期。文中分别列达多曼因 6380 米与勒多曼因主峰 6112 米。",
     "published": "2026-09-17"
   },
+  "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml": {
+    "evidence": "云南网怒江频道正文标 15:49:54，首段写福贡县上帕镇腊竹底村临江面山，村道串联院落及墙绘。",
+    "published": "2025-11-26"
+  },
   "https://sc.cri.cn/n/20261030/f1c6f997-7502-4bfd-983b-fffb15cdd9fa.html": {
     "evidence": "国际在线四川《四川五大区域55处彩林等你打卡》标注 2026-10-30，甘孜段点名丹巴县党岭葫芦海。",
     "published": "2026-10-30"
@@ -238,6 +334,10 @@
   "https://sc.news.cn/20261116/7fef479bed874ce1b0c6b0f579cdbfff/c.html": {
     "evidence": "原文发布日期 · 冬日黄龙",
     "published": "2026-11-16"
+  },
+  "https://sdkf.powerchina.cn/col4335/art/2023/art_4335_1780593.html": {
+    "evidence": "中电建水电开发集团《四川小金川水电开发有限公司》正文日期，二、2 春堂坝水电站列沃日河为小金川左岸支流。",
+    "published": "2023-09-08"
   },
   "https://sichuan.scol.com.cn/ggxw/202210/58741530.html": {
     "evidence": "四川在线当日《秋色渐起，川西高原上新秋天的色彩》明确 10 月 7 日桑堆红草地的水蓼与岸边杨树颜色。",
@@ -287,6 +387,10 @@
     "evidence": "原文发布日期 · C视觉C位追山⑧丨在多个观山秘境 定格千面雅拉雪山",
     "published": "2025-07-21"
   },
+  "https://sichuan.scol.com.cn/ggxw/202509/83118184.html": {
+    "evidence": "四川在线省情研究所《山河志》理小路实走稿，题下 08:27:14。现场穿越邛崃山，文中有大二普溪流、草甸和向花村。",
+    "published": "2025-09-12"
+  },
   "https://sichuan.scol.com.cn/ggxw/202511/83162124.html": {
     "evidence": "四川在线 C 视觉《C位追山》亚丁篇标注 2025-11-26，图注写明仙乃日山下的珍珠海与彩林，正文介绍雪山倒影。",
     "published": "2025-11-26"
@@ -315,6 +419,10 @@
     "evidence": "四川观察 6 月 17、18 日现场采访，四川在线当日刊发，写明泸定磨西古镇与海螺沟。",
     "published": "2025-06-18"
   },
+  "https://slt.xizang.gov.cn/zwgk/zbxx/202506/t20250613_484078.html": {
+    "evidence": "西藏自治区水利厅《冷曲河八宿县城段生态综合治理工程勘察设计招标公告》标题下注明发布时间和来源，题名及河势控制段核冷曲河县城段。",
+    "published": "2025-06-13"
+  },
   "https://society.yunnan.cn/system/2024/07/17/033147190.shtml": {
     "evidence": "云南网《到云南来一场徒步游，走进“天然氧吧”》正文发布日期，线路分别列出上雨崩至冰湖和下雨崩至神瀑。",
     "published": "2024-07-20"
@@ -334,6 +442,10 @@
   "https://static.cdsb.com/micropub/Articles/202304/e764b5dd15bf447426c56f95345cc40b.html": {
     "evidence": "红星新闻记者王明平当日采访，景区工作人员说明长海经地下补给五彩池和枯水期的水位变化。",
     "published": "2023-04-12"
+  },
+  "https://static.cninfo.com.cn/finalpage/2026-08-29/1225533257.PDF#page=20": {
+    "evidence": "中联评报字〔2026〕第2850号评估报告，封面与PDF第53页评估报告日均为2026-07-28，并非公告上传日。PDF第20页列不动产位置。",
+    "published": "2026-07-28"
   },
   "https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml": {
     "evidence": "原文发布日期 · 芒康县如美镇竹卡村",
@@ -355,6 +467,10 @@
     "evidence": "西藏自治区文化和旅游厅页面标注 2025-09-16，正文说明扎曲与昂曲汇合后始称澜沧江。",
     "published": "2025-09-16"
   },
+  "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html": {
+    "evidence": "西藏自治区文旅厅《国庆自驾游西藏｜奔赴G318！这份自驾攻略，请查收》，标题下署文化西藏及发布时间。第一至三站分别列芒康—盐井、芒康—左贡—邦达—八宿和八宿—然乌湖—波密。盐井另走 G214，留出支路。",
+    "published": "2026-09-15"
+  },
   "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202612/t20261216_573633.html": {
     "evidence": "西藏自治区文旅厅刊载《澜沧江畔的两种盐色》，标注 2026-12-16。现场描述柏木支架、铺土台面、卤池浓缩和结晶。",
     "published": "2026-12-16"
@@ -362,6 +478,10 @@
   "https://www.513337.com/story/folk-culture/25437.html": {
     "evidence": "稻城亚丁微生活整理及发布《稻城故事集》香格里拉镇篇，首段交代原日瓦乡，页末刊出整理和发表日期。",
     "published": "2025-05-17"
+  },
+  "https://www.93sc.gov.cn/view/49279.html": {
+    "evidence": "九三学社四川省委员会刊乐山市委会调研三江岸线的现场记录，署名上日期，第二段列出岷江、大渡河、青衣江在乐山交汇。",
+    "published": "2026-12-11"
   },
   "https://www.abazhou.gov.cn/abazhou/c101955/202401/8cd34c086e874a019a74b67c4064ad53.shtml": {
     "evidence": "原文发布日期 · 阿坝州：高原冷冰雪拉动文旅热经济",
@@ -387,6 +507,26 @@
     "evidence": "原文发布日期 · 小金县四姑娘山景区支付服务全面升级",
     "published": "2025-10-31"
   },
+  "https://www.abazhou.gov.cn/abazhou/c101960/202610/347495d319294ffda567207d1067d878.shtml": {
+    "evidence": "阿坝州政府《理小路火了》文首发布时间 09时43分，结斯乡沿线走访。",
+    "published": "2026-10-03"
+  },
+  "https://www.abazhou.gov.cn/abazhou/c109622/202304/433d812bb14549eeace10315c8382a84.shtml": {
+    "evidence": "州水务局《州水务局调研水电移民后期扶持规划及水网规划》题下2023-04-23，4月17日至20日实地调研。",
+    "published": "2023-04-23"
+  },
+  "https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml": {
+    "evidence": "理县政府《抢进度保质量 “理小路”建设刷新进展》题下发布时间。末段给出二道桥与陈麻子桥两端、项目全长 94.874 公里、邛崃山隧道全长 7.03 公里。",
+    "published": "2023-10-07"
+  },
+  "https://www.ablixian.gov.cn/lxrmzf/c100051/202607/2142cd6105aa4700afbb7b40c6203cd9.shtml": {
+    "evidence": "理县政府山洪处置报道，题下发布时间，首段确认国道 662 线理小路理县段、朴头镇梭罗沟村情人谷路段。",
+    "published": "2026-07-21"
+  },
+  "https://www.ablixian.gov.cn/lxrmzf/c100053/202605/8f899957fb66485ea1893afe306afe27.shtml": {
+    "evidence": "理县林草局米亚罗自然保护区活动管理公告，发布时间与文末落款同为2026-05-09，见范围表。",
+    "published": "2026-05-09"
+  },
   "https://www.batang.gov.cn/btjj1/article/650176": {
     "evidence": "巴塘县政府《巴塘简介》标注当日发布日期，正文列出县城所在地夏邛镇，镇区海拔不代作具体图钉海拔。",
     "published": "2025-05-27"
@@ -411,9 +551,33 @@
     "evidence": "中国地质调查局科普正文标注日期，贡嘎山东坡红石表面橘色藻鉴定。只引用表面颜色，不把邻近地点照片当作雅家埂实拍。",
     "published": "2025-10-30"
   },
+  "https://www.changdu.gov.cn/cdrmzf/c100359/202312/f0d60e1d81664887833510fb79fc032e.shtml": {
+    "evidence": "昌都市政府发布的来古村原文，标题下标2023-12-22。首段八宿县然乌镇来古村及冰川、雪山与湖泊，后文三条观光马队分别通向邻近景点。只作地理依据，不引用临时运营或收入。",
+    "published": "2023-12-22"
+  },
   "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml": {
     "evidence": "昌都市政府所载八宿县线路正文标注日期。顺序为邦达镇、业拉山垭口、怒江七十二拐。",
     "published": "2024-09-04"
+  },
+  "https://www.changdu.gov.cn/cdrmzf/c101579/202603/215a1fd5b96040d48435921a374c5419.shtml": {
+    "evidence": "昌都市政府《七十二拐将从“险途”变“坦途”》题下标昌都发布及发布时间。业拉山口下行至怒江，田妥村到根要村在建，不能据地图当作已通车。",
+    "published": "2026-03-09"
+  },
+  "https://www.chinanews.com.cn/gn/2022/08-04/9820035.shtml": {
+    "evidence": "中新社《驻藏武警某部：守护怒江天堑上的“两桥一墩”》题下日期及拉萨8月4日电，明确八宿境内有新老两座怒江大桥。文内照片为资料图，不能作新摄。",
+    "published": "2022-08-04"
+  },
+  "https://www.chinanews.com.cn/gn/2025/11-19/10518449.shtml": {
+    "evidence": "中新社玉树电，结古寺依山而建，在玉树市北侧，结古为古道商贸重地。山名称日吾切山，与中国西藏网报道有异。",
+    "published": "2025-11-19"
+  },
+  "https://www.chinanews.com.cn/sh/2024/02-20/10166671.shtml": {
+    "evidence": "中国新闻网《特写：西藏昌都澜沧江畔天主教堂的祷告》题下2024年02月20日及昌都2月20日电，首段后明确国道214线穿过纳西民族乡上盐井村，村里有盐井天主教堂。修建年份与县志口径有异，不采。",
+    "published": "2024-02-20"
+  },
+  "https://www.chinanews.com.cn/tp/hd2011/2025/08-20/1162148.shtml": {
+    "evidence": "中新社毛建军，正文明确新寨村、新寨嘉那嘛呢石经城，海拔3600多米，石刻嘛呢，结古寺第一世嘉那活佛创建。标题作嘉呐。",
+    "published": "2025-08-20"
   },
   "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml": {
     "evidence": "中国新闻网怒江 10 月 14 日电，记者陆希成、刘冉阳记录从贡山县城向西翻越高黎贡山进入独龙江峡谷。",
@@ -463,6 +627,10 @@
     "evidence": "原文发布日期 · 德格县县域内片区划分初选方案",
     "published": "2023-11-29"
   },
+  "https://www.deqin.gov.cn/zfxxgk_deqin_jytyj/artview/15/65222.html": {
+    "evidence": "德钦县教育体育局《关于进一步规范幼儿园划片招生工作的通知》公开日期与发布时间 2026-06-08 10:43。",
+    "published": "2026-06-08"
+  },
   "https://www.dili360.com/article/p6423f0fdacc2d91.htm": {
     "evidence": "《中国国家地理》增刊《沙鲁里 大横断的秘境》页面标注发布时间 2023-03-29，列举川西四列山脉。",
     "published": "2023-03-29"
@@ -470,6 +638,18 @@
   "https://www.dili360.com/cng/article/p6642cbe6a0be419.htm": {
     "evidence": "《中国国家地理》2024 年第 5 期，李嵘记述 2021 至 2023 年的考察，确认嘎娃嘎普为高黎贡山北段主峰。",
     "published": "2024-05"
+  },
+  "https://www.diqing.gov.cn/artview/309/17127.html": {
+    "evidence": "迪庆州政府《从长征渡口到“铁公机”立体交通网络——迪庆高原铺就幸福路》题下2026-10-12 17:04。",
+    "published": "2026-10-12"
+  },
+  "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/155/107012.html": {
+    "evidence": "迪庆州政府办公室《迪庆州乡村“农文旅”融合发展典型案例汇编》通知落款 2024 年 7 月 31 日，网页日期 2024-08-02。",
+    "published": "2024-08-02"
+  },
+  "https://www.diqing.gov.cn/zfxxgk_dqzzf/artview/73/37764.html": {
+    "evidence": "迪庆州交通运输局对州人大 JY340014050043 号建议的答复，文末 2025 年 6 月 10 日，州政府标公开日期 2025-08-28。",
+    "published": "2025-08-28"
   },
   "https://www.forestry.gov.cn/c/www/dfdt/694158.jhtml": {
     "evidence": "国家林草局刊载《中国绿色时报》当日若尔盖报道，花湖治理一段列出水面和周围沼泽湿地。",
@@ -623,9 +803,17 @@
     "evidence": "原文发布日期 · 康定市甲根坝镇“四个一”奏响乡村振兴奋进曲",
     "published": "2025-05-12"
   },
+  "https://www.lijiang.cn/article/131428.html": {
+    "evidence": "丽江网《美泉村被评为全国乡村旅游重点村的背后……》题下 2024-06-12 11:40:06，正文为记者采访。",
+    "published": "2024-06-12"
+  },
   "https://www.lijiang.cn/article/144804.html": {
     "evidence": "丽江融媒记者在 2025 年 1 月 22 日推介会后发布的原文，虎跳峡上段丽江景区江面 1769 米。只取江面值，不用文中玉龙雪山旧峰高。",
     "published": "2025-01-23"
+  },
+  "https://www.lijiang.cn/article/181895.html": {
+    "evidence": "丽江网《丽江虎跳峡景区：“焕新”迎客来》题下 2026-10-04 14:08:47，丽江融媒实访。",
+    "published": "2026-10-04"
   },
   "https://www.lijiang.cn/news/wenhua/article/124755.html": {
     "evidence": "原文发布日期 · 探秘10万只候鸟乐园拉市海——候鸟眷恋的家园",
@@ -671,6 +859,10 @@
     "evidence": "新华社稿件标注 2025-03-20，图文分别标出长江第一湾和里格半岛。",
     "published": "2025-03-20"
   },
+  "https://www.news.cn/local/2023-07/27/c_1129769968.htm": {
+    "evidence": "新华社，玉树市区巴塘河、扎曲河穿城，归长江上游通天河水系。原文中个别旧图不作实拍依据。",
+    "published": "2023-07-27"
+  },
   "https://www.news.cn/local/20241027/c5a6402fde5947188363f4c552e44d76/c.html": {
     "evidence": "新华社九寨沟金秋现场报道标注 2024-10-27，在峡谷湖泊中点名熊猫海，并说明当时尚未到彩林盛期。",
     "published": "2024-10-27"
@@ -678,6 +870,10 @@
   "https://www.news.cn/photo/20250622/7356a30ae8c642969f5031e8efda059e/c.html?page=9": {
     "evidence": "新华社组图《玉龙拉措：川藏公路上的秘境》发布时间为 2025-06-22，第 9 图标明雀儿山主峰与国道，照片摄于 6 月 21 日。",
     "published": "2025-06-22"
+  },
+  "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html": {
+    "evidence": "新华每日电讯黄豁、王浡、周盛盛，古道商贸地结古，玉树市巴塘乡文成公主庙依崖而建，G214青藏南线玉树、囊谦、类乌齐、昌都方向，囊谦扎曲属澜沧江。",
+    "published": "2024-07-19"
   },
   "https://www.news.cn/politics/20241118/71025bc37dde4fa68487aa5169ab67df/c.html": {
     "evidence": "新华社稻城亚丁现场报道标注 2024-11-18，记录洛绒牛场草原上的溪流。",
@@ -691,9 +887,37 @@
     "evidence": "新华社 2025-07-25 昌都采访首段及姜帆的鸟瞰图，汇流处以东为扎曲河、以西为昂曲河。",
     "published": "2025-07-25"
   },
+  "https://www.news.cn/tech/20260810/76b1bf7fdc5c46d6b155a19b6a9170e6/c.html": {
+    "evidence": "新华网，8月2日行程先在通天河畔三江源纪念碑，再访嘉那玛尼石堆、结古寺。",
+    "published": "2026-08-10"
+  },
   "https://www.peopo.org/news/834267": {
     "evidence": "PeoPo 公民新闻《四川丹巴縣 大小金川匯流》原帖正文时间，现场记录大小金川汇成大渡河。",
     "published": "2026-02-23"
+  },
+  "https://www.qhnews.com/newscenter/system/2024/01/31/030157855.shtml": {
+    "evidence": "青海日报《玉树篇》，文成公主庙在玉树市以南的贝纳沟，海拔3700多米。",
+    "published": "2024-01-31"
+  },
+  "https://www.qhnews.com/newscenter/system/2024/12/02/030312919.shtml": {
+    "evidence": "西海都市报徐变银，达玉公路改建工程顺序为相古村、查乌扣垭口、巴塘乡、巴塘岔口接G214、结古街道。工程路线，不作现状通行保证。",
+    "published": "2024-12-02"
+  },
+  "https://www.qhnews.com/newscenter/system/2025/12/28/030496142.shtml": {
+    "evidence": "青海日报程宦宁走访称多县城，称文镇查拉西路、行政路可与县城道路对读。",
+    "published": "2025-12-28"
+  },
+  "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml": {
+    "evidence": "青海日报乔欣，抵达囊谦香达镇，澜沧江网状水系、扎曲多汊河道。",
+    "published": "2026-08-10"
+  },
+  "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml": {
+    "evidence": "青海日报咸文静、祁晓芳实访。郭吾古堡在拉布乡山间高台，离堡后到通天河畔拉布司通村。图注、访谈有关年代口径不同，不采年代。",
+    "published": "2026-10-26"
+  },
+  "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml": {
+    "evidence": "青海日报咸文静、祁晓芳。称多县歇武镇直门达村，通天河畔直本仓船王老宅、渡口、大桥。页面发布时间10月29日10:31:32，网址所含10月28日非正文所署日期。",
+    "published": "2026-10-29"
   },
   "https://www.rmfzw.org.cn/article/0/189244": {
     "evidence": "普拉底边境派出所 10 月 23 日走访当地河谷，人民法治网正文发布时间。只用于乡域与峡谷关系。",
@@ -775,6 +999,10 @@
     "evidence": "新浪正文时间 · 黑石城观景平台",
     "published": "2025-07-28"
   },
+  "https://www.sohu.com/a/664954010_121637297": {
+    "evidence": "清风好月花影《2023怒江行之四》署名下时间 20:47，记录 3 月 15 日从北向南回程经秋那桶、雾里、石门关。只采沿线次序、支路和村庄位置。",
+    "published": "2023-04-09"
+  },
   "https://www.songpan.gov.cn/spxrmzf/c100050/202607/a3d24135b3f54055ad72b2ba01505d77.shtml": {
     "evidence": "原文发布日期 · 松潘古城以古韵清风解锁沉浸式避暑新体验",
     "published": "2026-07-14"
@@ -782,6 +1010,10 @@
   "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml": {
     "evidence": "原文发布日期 · 川青铁路黄龙九寨站，改造升级了！",
     "published": "2026-08-26"
+  },
+  "https://www.thepaper.cn/newsDetail_forward_17632239": {
+    "evidence": "文旅头条融媒体记者李思达署名《从峡谷到雪山，一步换一景，云南经典徒步路线不容错过！》，澎湃媒体号原文题下 2022-04-15 17:24。",
+    "published": "2022-04-15"
   },
   "https://www.thepaper.cn/newsDetail_forward_23538605": {
     "evidence": "袁征《圣洁色达》政务号正文发布时间，文内记载当年 4 月观测及色曲河边湿地与县城关系。",
@@ -798,6 +1030,10 @@
   "https://www.xcx.gov.cn/xcxrmzf_xz_xcxzdxrmzf_zxgh/article/561407": {
     "evidence": "乡城县人民政府标注 2023-12-25，规划基础资料的古冰川遗迹部分列出冰蚀地貌与冰碛地貌。",
     "published": "2023-12-25"
+  },
+  "https://www.xianggelila.gov.cn/artview/457/19261.html": {
+    "evidence": "香格里拉融媒体《【乡土文化能人】和桂全：让东巴文化“活起来”》香格里拉市政府原文标日期 2025-07-24 09:18。",
+    "published": "2025-07-24"
   },
   "https://www.xianggelila.gov.cn/zfxxgk_xglls/fdzdgknr/jytabljggk/zxtabljggk/202406/20240620_211861.html": {
     "evidence": "市政府答复标注发布时间 2024-06-20。2018 为水患发生年，2019 年起开展清淤。",
@@ -831,6 +1067,10 @@
     "evidence": "云南日报野外调查报道标注 2024-08-07，介绍怒江云南段与出境后的流向。",
     "published": "2024-08-07"
   },
+  "https://www.yndaily.com/html/2026/yunxinwen_0513/142377.html": {
+    "evidence": "云南日报《穿云破雾农品出山》题下时间 10:11:11，采访福贡县石月亮乡米俄洛村草果种植户，记沿江干路、山间种植地与下山运输。",
+    "published": "2026-05-13"
+  },
   "https://www.yndaily.com/html/2026/yunxinwen_0827/144787.html": {
     "evidence": "云南日报记者 2026-08-23 走访曲宗贡，2026-08-27 刊发。文中明确扎拉雀尼的融水汇入珠巴洛河，再入金沙江。",
     "published": "2026-08-27"
@@ -842,6 +1082,10 @@
   "https://www.ynxc.gov.cn/html/2024/focus_0118/2116.html": {
     "evidence": "云报客户端报道标注 2024-01-18，文中明确长江第一湾所在地与金沙江河道。",
     "published": "2024-01-18"
+  },
+  "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html": {
+    "evidence": "怒江州融媒体中心《探访雾里茶马古道，感受马蹄踏出的辉煌》标题下标明来源及 14:16:48。首段记丙中洛北上、过桥和沿崖的古道。",
+    "published": "2025-01-03"
   },
   "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html": {
     "evidence": "原文发布日期 · 迪庆发布 · 飞来寺观景台",
@@ -887,6 +1131,10 @@
     "evidence": "版纳植物园生物地理组页面标注发布时间 2024-09-23，记述 2024 年 8 月沿金沙江采集植物所见。",
     "published": "2024-09-23"
   },
+  "https://yn.spb.gov.cn/ynsyzglj/c104971/c104977/202510/eb6b8a89cb504a02ba70722f4197553f.shtml": {
+    "evidence": "怒江州邮政管理局公示，标题下日期，数据截至 10 月 9 日。泸水市称杆乡一栏列双奎地村。位置和两岸房屋另据地图与卫星影像。",
+    "published": "2025-10-10"
+  },
   "https://yn.yunnan.cn/system/2022/02/06/031907032.shtml": {
     "evidence": "云南网 · 正文发布时间 · 白马雪山垭口",
     "published": "2022-02-06"
@@ -894,6 +1142,10 @@
   "https://yn.yunnan.cn/system/2023/07/02/032652200.shtml": {
     "evidence": "云南网标注发布时间 2023-07-02，三江并流申遗二十周年报道逐一列出八个片区。",
     "published": "2023-07-02"
+  },
+  "https://yn.yunnan.cn/system/2026/12/14/034219644.shtml": {
+    "evidence": "云南网记者牟燕红等《云南德钦：酒香漫库区 产业绘就乡村振兴新图景》题下发布时间 2026-12-14 20:04:28。",
+    "published": "2026-12-14"
   },
   "https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail/1589.html": {
     "evidence": "原文发布日期 · 文旅部 · 丽江市纳西文化之旅",
@@ -914,6 +1166,18 @@
   "https://zixun.kunming.cn/c/9251919.shtml?areaId=2738": {
     "evidence": "昆明市博物馆李忠翔雪山画展的当日展讯，缅茨姆峰写生一段列海拔 6054 米。另核《旅游》2022 年 1 月 12 日梅里雪山记录同值。",
     "published": "2025-03-12"
+  },
+  "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml": {
+    "evidence": "李忠东、李馨宇，《自然资源科普与文化》2026 年第 2 期第 32–41 页。期刊原始出版日期见 https://zrzykpywh.magtechjournal.com/CN/Y2026/V0/I2/32 ，不取上网日期。沃日河及其北侧支沟，结合地形与沟口位置辨向。",
+    "published": "2026-04-20"
+  },
+  "https://zuogong.changdu.gov.cn/zgx/c105852/202101/ccedef6c929847d8876df48e888fad72.shtml": {
+    "evidence": "左贡县政府《左贡县基本情况》题下日期 2024年09月25日，正文按 2024年9月更新行政区划、人口及电站，首段明确县城所在地旺达镇海拔3806米。文中经纬度角分不合规，定位另用 OSM。",
+    "published": "2024-09-25"
+  },
+  "https://zuogong.changdu.gov.cn/zgx/c105860/202412/912d39e4c2fd4d14a9dae131642da0ab.shtml": {
+    "evidence": "左贡县政府《左贡三大寺》正文标题下日期，首段指明田妥镇所在地亚中村的左贡寺在山上，次段另记田妥村两侧的田妥寺和土卡寺。",
+    "published": "2024-06-18"
   },
   "https://zuogong.changdu.gov.cn/zgx/c105860/202412/cc427b36cd6642e8acd9343974118de7.shtml": {
     "evidence": "左贡县人民政府《梅里雪山北坡》正文日期",

@@ -14,8 +14,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, expand
+from build import include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS, DETAIL_IMAGERY, expand
+from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
+from build_lixiao_road import check_route
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
 
@@ -299,6 +301,7 @@ def check_data():
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))
+    check_route(read_literal("data/vectors/lixiao.js"), coordinates)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"
     # A plate specific to an article must carry that article's ID and be used in its fieldPhotos.
@@ -475,11 +478,16 @@ def check_overview(index, page):
         for name in route:
             value = value[name]
         assert layers[key] == b64decode(value), f'Changed {key} pixels'
-    for key, source in [('principalRiverPaths', 'principal-rivers'), ('waterSource', 'three-rivers'),
-                        ('localWater', 'local-water'), ('rangeWater', 'range-water')]:
-        assert info[key] == read_literal(f'data/vectors/{source}.js'), f'Changed {key}'
-    for key, source in [('catalogAdditions', 'extra-landmarks'), ('landmarkGeography', 'landmark-geography')]:
-        assert info[key] == read_literal(f'content/{source}.js'), f'Changed {key}'
+    sources = [PROJECT / (name + '.js') for name in PACKED_SOURCES]
+    sources.append(PROJECT / 'data/imagery/satellite-rims.json')
+    for path in sources + [PROJECT / 'data/imagery' / name for name in DETAIL_IMAGERY]:
+        declaration, body = expand(path).split('=', 1)
+        key = declaration.split()[-1]
+        expected = json.loads(body.strip().removesuffix(';'))
+        if path not in sources:
+            for layer in expected.values():
+                del layer['image']
+        assert info[key] == expected, f'Changed {key}'
     return len(packed), len(raw)
 
 
@@ -517,8 +525,9 @@ def check_streaming_build(index):
         layers = json.loads(payload)
         if name[1] in previews:
             key = previews.pop(name[1])
-            path, = [p for p in scenes if p.startswith(f"tiles/scene-{key}-")]
-            assert (index.parent / path).read_bytes() == b64decode(layers["image"].split(",")[1])
+            image = b64decode(layers["image"].split(",")[1])
+            path = f"tiles/scene-{key}-{hashlib.sha256(image).hexdigest()[:12]}.webp"
+            assert path in scenes and (index.parent / path).read_bytes() == image, key
         if name[1] in rims:
             assert layers.pop("rim") == rims.pop(name[1]), f"Wrong intermediate DEM: {bundle}"
         if name[1] in outer_images:
@@ -542,8 +551,9 @@ def check_streaming_build(index):
     originals = read_literal("data/imagery/photographs.js")
     assert len(plates) == len(originals)
     for key, original in originals.items():
-        plate, = [path for path in plates if path.startswith(f"tiles/plate-{key}-")]
-        assert (index.parent / plate).read_bytes() == b64decode(original["src"].split(",")[1])
+        image = b64decode(original["src"].split(",")[1])
+        plate = f"tiles/plate-{key}-{hashlib.sha256(image).hexdigest()[:12]}.webp"
+        assert plate in plates and (index.parent / plate).read_bytes() == image, key
     national, = re.findall(r'data-national="(tiles/national-view-[0-9a-f]{12}\.bin)"', page)
     assert (index.parent / national).read_bytes() == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
     shade, = re.findall(r'data-shade="(tiles/atlas-shade-[0-9a-f]{12}\.webp)"', page)

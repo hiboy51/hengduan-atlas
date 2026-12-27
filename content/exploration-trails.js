@@ -6,6 +6,49 @@ const travelTrails=[
   ['川西小环线','小环线',[
     ['沿线','wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass kangding moxi hailuo'],
     ['其他走法','moshi xinduqiao muge luding-bridge'],['沿线延伸','siguniang-town yala balang-pass yajiageng']]],
+  ['理小路','理县到小金 理县至小金 理小公路 国道662 g662',[
+    ['全线','group:lixiao'],
+    ['理县段','erdaoqiao sinanda bipeng-gate'],
+    ['从沟口另进毕棚沟','longwang-hai panyang-lake'],
+    ['回主路往凉台沟','zhuangfang liangtaigou leishenwang'],
+    ['穿过邛崃山','lixiao-east lixiao-west'],
+    ['小金段','daerpu xianghua jiesi daba chenmazi'],
+    ['接国道 350 向东','shuangqiao siguniang-town']]],
+  ['玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
+    ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
+    ['结古以南的支路','wencheng batang-qinghai'],
+    ['回国道往昌都','nangqen'],
+    ['北段另游称多','group:chenduo-valley chenduo guowu labu']]],
+  ['藏东','川藏南线 藏东南线 昌都沿线 芒康到然乌 川藏线藏东段 g318',[
+    ['从芒康向西','group:mangkang-valley mangkang zhuka-village'],
+    ['沿玉曲河上行','group:yuqu zuogong tiantuo'],
+    ['翻业拉山旧路','group:banda-valley banda-town yela-pass nujiang-bends nujiang-bridge'],
+    ['经八宿到然乌','basu group:rawok ranwu ranwu-lake'],
+    ['离开干线进村','laigu'],
+    ['芒康向南的支线','group:yanjing quzika upper-yanjing salt'],
+    ['昌都南下接邦达','group:karuo-valley qamdo-town karuo jitang']]],
+  ['丽江至德钦','丽江到德钦 丽江至梅里 丽江到香格里拉 滇藏线 迪庆沿线',[
+    ['丽江坝向北','group:lijiang-basin old-lijiang lijiang-black-dragon shuhe baisha-town'],
+    ['坝西另看拉市海','lashizhen lashihai'],
+    ['沿金沙江到桥头','longpan qiaotou'],
+    ['经小中甸到建塘','group:jiantang xiaozhongdian dukzong songzanlin napa'],
+    ['向北去奔子栏','group:nixi-valley tangdui nixi benzilan'],
+    ['翻岭旧路','baima-pass'],
+    ['雾浓顶到飞来寺','group:deqin-valley wunongding-village deqin feilai'],
+    ['过江去明永','mingyong-village mingyong'],
+    ['另看西当与尼农两条山路','xidang yubeng ninong'],
+    ['澜沧江下游支线','cizhong'],
+    ['桥头另走东环线','group:hutiao-villages tiger'],
+    ['虎跳峡高路','bendiwan hetaoyuan'],
+    ['回公路往白地','haba-village group:sanba baidi baishuitai']]],
+  ['怒江峡谷','怒江大峡谷 怒江美丽公路 六库至丙中洛 六库到丙中洛 怒江沿线 g219',[
+    ['六库往北','liuku shuangkuidi pihe'],
+    ['从匹河上山','group:pihe-valley laomudeng zhiziluo'],
+    ['回到江边往福贡','group:fugong-valley fugong lazhudi'],
+    ['沿江去贡山','group:shiyueliang-valley mieluo shiyueliang naba ugong'],
+    ['丙中洛沿线','group:bing-villages bing bing-town nu-shimen'],
+    ['过桥进村','wuli'],
+    ['回公路再上山','qiunatong']]],
   ['赏秋','赏秋名胜 秋景 彩林 红叶',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color zoige-flower-lake longwang-hai panyang-lake qisehai muge hulu-hai pearl luorong shuangqiao huanglong-five-color jiaju zhonglu xinduqiao jiagenba hailuo sangdui-wetland']]],
   ['雪山名胜','川西雪山',[
@@ -23,6 +66,23 @@ const travelTrails=[
   for(const [caption,ids] of parts) for(const id of ids.split(' ')) stops.set(id,{caption,index:stops.size});
   return {title,terms:[title,...aliases.split(' ')],stops};
 });
+// A region collects distinct approaches. Preserve stops on the side roads
+// and label them with their own route rather than suggesting a through road.
+const regionalTrails=[
+  ['青藏高原东缘',['玉树河谷','藏东']],
+  ['滇西北',['丽江至德钦','怒江峡谷']]
+].map(([title,routes])=>{
+  const stops=new Map();
+  for(const name of routes){
+    const route=travelTrails.find(trail=>trail.title===name);
+    for(const [id,stop] of route.stops){
+      if(!stops.has(id))stops.set(id,{caption:name+' · '+stop.caption,index:stops.size});
+    }
+  }
+  return {title,stops};
+});
 function findTrail(query){
-  return query&&travelTrails.find(trail=>trail.terms.some(term=>atlasTermRank(term,query)===0));
+  if(!query)return undefined;
+  return regionalTrails.find(region=>atlasTermRank(region.title,query)===0)||
+    travelTrails.find(trail=>trail.terms.some(term=>atlasTermRank(term,query)===0));
 }

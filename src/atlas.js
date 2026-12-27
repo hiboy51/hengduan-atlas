@@ -154,12 +154,14 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/banda.js */
 /* @include-line data/terrain/valleys.js */
 /* @include-line data/imagery/valleys.js */
+/* @include-line data/terrain/settlements.js */
+/* @include-line data/imagery/settlements.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
 /* @include-line data/imagery/travel-group-satellite.js */
 for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite],[lancangRcElevation,lancangRcSatellite],
-  [bandaElevation,bandaSatellite],[valleysElevation,valleysSatellite]]){
+  [bandaElevation,bandaSatellite],[valleysElevation,valleysSatellite],[settlementElevation,settlementSatellite]]){
   for(const id of Object.keys(elevation)){
     if(id.startsWith('core-')){
       detailElevation[id]=elevation[id];
@@ -170,8 +172,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
@@ -205,6 +207,8 @@ const sceneForPlace={
   milk:[30,.45],yulong:[26,.83],baishui:[32,.84],salt:[6,.23],shudu:[6,.39],yulongcuo:[6,.14]
 };
 // Keep the approaches to small structures and the valley upstream of waterfalls in frame.
+// A shallow tilt hides the Lixiao valley floor behind the near ridge on a turn.
+const placeViewingAngles={'lixiao-east':62,'lixiao-west':62};
 const localFraming={
   // Show the flanking ridges at the widest scale with the full summit texture.
   gongga:144,
@@ -219,6 +223,17 @@ const localFraming={
   // Keep the near river bend in frame, or the settlement and both valley walls.
   tiger:225,shuangqiao:216,balagezong:257,salt:255,
   'banda-town':260,'yela-pass':232,'nujiang-bends':238,liuku:255,
+  erdaoqiao:278,sinanda:280,'bipeng-gate':286,zhuangfang:278,liangtaigou:252,leishenwang:314,
+  'lixiao-east':303,'lixiao-west':290,daerpu:235,xianghua:278,jiesi:260,daba:275,chenmazi:284,
+  chenduo:219,guowu:300,labu:262,xiewu:238,'zhimenda-village':236,giana:295,
+  'jiegu-temple':281,yushu:190,wencheng:313,'batang-qinghai':230,nangqen:142,
+  mangkang:216,quzika:261,'upper-yanjing':280,zuogong:234,tiantuo:242,basu:225,
+  'nujiang-bridge':308,ranwu:227,laigu:243,karuo:257,jitang:224,
+  'baisha-town':237,lashizhen:230,longpan:227,qiaotou:235,bendiwan:266,hetaoyuan:249,
+  'haba-village':224,baidi:243,xiaozhongdian:215,tangdui:284,nixi:245,
+  'wunongding-village':264,deqin:219,xidang:260,ninong:254,cizhong:246,
+  shuangkuidi:263,pihe:258,lazhudi:273,mieluo:277,shiyueliang:269,'bing-town':225,
+  'nu-shimen':300,wuli:294,qiunatong:265,
   'yanyuan-basin':167,'meilong-mouth':292,'chola-old-pass':255,manigango:242,
   'zhangde-grassland':216,'maoya-grassland':176,
   'mingyong-village':280,'sinong-glacier':192,'yubeng-waterfall':280,
@@ -604,8 +619,8 @@ function landmarkPhotos(id,member=null){
   }
   return photos;
 }
-function externalPhotoReferences(references){
-  const section=document.createElement('aside'),heading=document.createElement('h2'),list=document.createElement('ul');
+function externalPhotoReferences(references,headingTag='h2'){
+  const section=document.createElement('aside'),heading=document.createElement(headingTag),list=document.createElement('ul');
   section.className='external-photo-references';
   const paired=references.some(item=>item.role==='both')||new Set(references.map(item=>item.role)).size>1;
   section.classList.toggle('paired-photos',paired);
@@ -1198,9 +1213,13 @@ function renderPlaceFacts(place){
   if(elevation) placeFacts.append(elevationFigure(elevation));
   const identity=document.createElement('div');
   identity.className='place-geography';
-  const label=range?makeRangeButton(range,'inline'):document.createElement('strong');
-  label.textContent=name;
-  if(range||name!==places[place][0]) identity.append(label);
+  // Plain geographic names are already in the eyebrow. Keep interactive
+  // range names here, beside the location they describe.
+  if(range){
+    const label=makeRangeButton(range,'inline');
+    label.textContent=name;
+    identity.append(label);
+  }
   for(const line of [basin,peakElevations[place]?'':note].filter(Boolean)){
     const paragraph=document.createElement('p');
     paragraph.textContent=line;
@@ -1523,7 +1542,7 @@ function openColumn(key,articleId,sectionId){
     if(reference){
       const [place,role]=reference;
       const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
-      if(links?.length)section.append(externalPhotoReferences(links));
+      if(links?.length)section.append(externalPhotoReferences(links,'h3'));
     }
     if(article.areaChart?.section===index+1)section.append(glacierAreaFigure(article.areaChart));
     const observation=articleObservations[article.id]?.[id];
@@ -1757,7 +1776,8 @@ function renderReferencePreview(){
       return;
     }
     const [name,,,,body,related]=places[state.place];
-    setPlaceEyebrow(tag,landmarkCategoryText(state.place),name,landmarkGeography[state.place]?.[0]);
+    const [area,,,range]=landmarkGeography[state.place]||[];
+    setPlaceEyebrow(tag,landmarkCategoryText(state.place),name,range?null:area);
     setGeographicText(title,name);
     description.textContent=geoPlaceNarrative[state.place]||body;
     renderAtlasArticle(related,state.place);
@@ -1885,7 +1905,7 @@ function renderReferencePreview(){
     const carry=continuation&&!view;
     if(carry) values[3]=continuation.yaw;
     // Keep the incoming bearing. A lower pitch separates the summit from its back slope.
-    const angle=view?.angle??(id==='gongga'?31:carry?clamp(continuation.angle,35,50):defaultViewingAngle());
+    const angle=view?.angle??placeViewingAngles[id]??(id==='gongga'?31:carry?clamp(continuation.angle,35,50):defaultViewingAngle());
     // Begin fetching the chosen area before zoom crosses the detail threshold.
     // A direct overview/search entry has no previous landmark.
     if(state.area.startsWith('close-')) terrainLayerReady(state.area);

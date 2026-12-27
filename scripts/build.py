@@ -29,6 +29,8 @@ def expand(path, stack=(), overrides=None):
         result = expand(included, (*stack, path), overrides)
         return result.removesuffix("\n") if match[1] else result
 
+    if overrides and path in overrides:
+        return overrides[path]
     if path == PROJECT / "data/imagery/satellite-rims.json":
         review = json.loads(path.read_text())["tiles"]
         credits = {key: {k: item[k] for k in ("source", "sources", "step", "acquired") if k in item}
@@ -42,10 +44,8 @@ def expand(path, stack=(), overrides=None):
             for entry in entries:
                 del entry["dateEvidence"]
         return "const landmarkExternalPhotos=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
-    if path == PHOTO_SCRIPT and not (overrides and path in overrides):
+    if path == PHOTO_SCRIPT:
         return landmark_photo_runtime()
-    if overrides and path in overrides:
-        return overrides[path]
     text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
     if path.suffix == ".css":
         # Keep the web shell small without an extra stylesheet request. Remove
@@ -77,14 +77,18 @@ def landmark_photo_runtime(destination=None):
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
-EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js")
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js", "settlements.js")
+
+
+DETAIL_IMAGERY = ("expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js",
+                  "travel-group-satellite.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS
 
 
 def streaming_assets(destination):
     """Separate the regional overview from layers needed only after navigation."""
     specifications = (
         ("data/terrain", ("elevation.js", "expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js", "travel-group-elevation.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "height"),
-        ("data/imagery", ("satellite.js", "expanded-satellite.js", "detail-satellite.js", "gongga-group-satellite.js", "travel-group-satellite.js", "jiuzhai-detail.js", "genie-south.js") + EXTRA_SPATIAL_LAYERS, "image"),
+        ("data/imagery", ("satellite.js",) + DETAIL_IMAGERY, "image"),
     )
     files, bundles = {}, {}
     light_file = PROJECT / "data/terrain/relief-light.js"
@@ -194,7 +198,10 @@ def streaming_page(destination):
     before, css = page.split("<style>", 1)
     css, after = css.split("</style>", 1)
     page = before + '<style id="ha-atlas-style"></style>' + after
-    pack = overview_pack(destination, overrides, css)
+    # Use the same reader-facing credits as in the offline page.
+    for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js"):
+        overrides[PROJECT / source] = expand(PROJECT / source)
+    pack = overview_pack(destination, overrides, css, [PROJECT / "data/imagery" / file for file in DETAIL_IMAGERY])
     overrides[PROJECT / "data/imagery/photographs.js"] = story_photographs(destination)
     executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
     digest = hashlib.sha256(executable).hexdigest()[:12]

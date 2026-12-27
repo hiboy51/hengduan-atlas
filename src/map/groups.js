@@ -19,9 +19,11 @@ const landmarkGroups={
   ...travelGroups
 };
 function groupMemberPoint(member){return geographicPlaces[member.place]||member.point;}
+/* @include-line data/vectors/lixiao.js */
+const roadSegments=lixiaoRoad.map(line=>line.map(point=>uv(...point)));
 function groupDetailCore(member){
   if(!member) return null;
-  const id='core-'+(member.place||member.id);
+  const id=member.place?placeCoreKey(member.place):'core-'+member.id;
   return demSource[id]?.parent===(member.area||selectedGroup()?.area)?id:null;
 }
 // A point in a local group uses the landmark viewer even without a finer DEM.
@@ -73,11 +75,16 @@ groupOverlay.setAttribute('aria-label','群景地标');
 const groupSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');
 groupSVG.setAttribute('aria-hidden','true');
 const groupLine=document.createElementNS('http://www.w3.org/2000/svg','line');
+const roadPaths=['group-road','group-road','group-tunnel'].map(name=>{
+  const path=document.createElementNS(groupSVG.namespaceURI,'path');
+  path.classList.add(name);
+  return path;
+});
 const markerLeaders=document.createElementNS(groupSVG.namespaceURI,'path');
 const markerDots=document.createElementNS(groupSVG.namespaceURI,'path');
 markerDots.setAttribute('stroke-linecap','round');
 markerDots.setAttribute('stroke-width','4');
-groupSVG.append(groupLine,markerLeaders,markerDots);
+groupSVG.append(...roadPaths,groupLine,markerLeaders,markerDots);
 groupOverlay.append(groupSVG);
 const groupSightDistance=sightDistanceBadge(groupOverlay);
 scene.append(groupOverlay);
@@ -168,6 +175,25 @@ function geographyOfGroup(group){
 }
 // Eye side (degrees clockwise from north) and down-angle of each establishing shot.
 const groupComposition={
+  lixiao:{side:180,angle:63,desktopZoom:1.18,mobileZoom:1.08},
+  'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
+  'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
+  'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},
+  'mangkang-valley':{side:180,angle:54,desktopZoom:1.23},
+  yuqu:{side:180,angle:56,desktopZoom:1.22,mobileZoom:1.28},
+  'banda-valley':{side:180,angle:57,desktopZoom:1.26,mobileZoom:1.12},
+  rawok:{side:188,angle:59,desktopZoom:1.2,mobileZoom:1.3},
+  yanjing:{side:185,angle:55,maxZoom:102,mobileZoom:1.3},
+  'lijiang-basin':{side:180,angle:58,desktopZoom:1.3,mobileZoom:1.24},
+  'hutiao-villages':{side:180,angle:57,desktopZoom:1.16,mobileZoom:1.22},
+  sanba:{side:180,angle:50,maxZoom:110,desktopZoom:1.3,mobileZoom:1.4},
+  jiantang:{side:180,angle:60,desktopZoom:1.18,mobileZoom:1.34},
+  'nixi-valley':{side:180,angle:52,maxZoom:102,desktopZoom:1.25,mobileZoom:1.35},
+  'deqin-valley':{side:180,angle:60,desktopZoom:1.34,mobileZoom:1.26},
+  'pihe-valley':{side:180,angle:52,maxZoom:108,desktopZoom:1.35,mobileZoom:1.45},
+  'fugong-valley':{side:180,angle:54,maxZoom:110,mobileZoom:1.35},
+  'shiyueliang-valley':{side:180,angle:54,maxZoom:110,mobileZoom:1.35},
+  'bing-villages':{side:180,angle:58,desktopZoom:1.19,mobileZoom:1.28},
   'danba-valley':{side:174,angle:52},
   'tagong-basin':{side:180,angle:51,maxZoom:106,mobileZoom:1.4,desktopZoom:1.15},
   'muge-lakes':{side:151,angle:52,mobileZoom:1.5,desktopZoom:1.45},
@@ -201,7 +227,7 @@ function groupPose(id,member,detail,direction,from=null){
     if(groupCloseup()?.kind==='lake') return lakePose(member.place||member.id,point,member.detailZoom??242,from);
     const hasCore=Boolean(groupDetailCore(member));
     const detailZoom=hasCore?member.detailZoom??localFraming[member.place||member.id]??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
-    return {values:[...uv(...point),detailZoom,yaw],angle:member.detailAngle??(from?clamp(from.angle,35,50):Math.min(angle,42))};
+    return {values:[...uv(...point),detailZoom,yaw],angle:member.detailAngle??placeViewingAngles[member.place]??(from?clamp(from.angle,35,50):Math.min(angle,42))};
   }
   if(member.kind==='viewpoint'&&member.target){
     const target=group.members.find(item=>item.id===member.target);
@@ -440,10 +466,35 @@ function groupMarkerSlots(x,y,w,h,spread){
     [x-w/2,y-2*h-12],[x-w/2,y+h+12]
   ];
 }
+// Drape the two surface sections on the same height field as the pins.
+// A tunnel only has two visible endpoints. Sampling the ridge in between
+// would draw a fictitious mountain pass when the camera tilts.
+function drawGroupRoad(projected){
+  if(state.group!=='lixiao'){
+    for(const path of roadPaths) if(path.hasAttribute('d')) path.removeAttribute('d');
+    return;
+  }
+  const xy=([x,y])=>x.toFixed(1)+' '+y.toFixed(1);
+  const ends=roadSegments.map((line,index)=>{
+    let d='',start=true,portal;
+    for(let i=0;i<line.length;i++){
+      const point=projected(...line[i]);
+      if(!point||point.clip){start=true;continue;}
+      const position=xy(point);
+      if(i===(index?0:line.length-1)) portal=position;
+      d+=(start?'M':'L')+position;
+      start=false;
+    }
+    roadPaths[index].setAttribute('d',d);
+    return portal;
+  });
+  roadPaths[2].setAttribute('d',ends.every(Boolean)?'M'+ends.join('L'):'');
+}
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
   groupOverlay.hidden=!group||!projected||state.placeContext||Boolean(groupCloseup());
   if(groupOverlay.hidden) return;
+  drawGroupRoad(projected);
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();
   const positions=new Map(group.members.map(item=>[item.id,projected(...uv(...groupMemberPoint(item)))]));
@@ -459,6 +510,7 @@ function drawGroupMarkers(projected){
       if(!visible(p)) continue;
       const [x,y]=p;
       occupied.push({left:x-4,right:x+4,top:y-4,bottom:y+4});
+      dots+='M'+x+' '+y+'h.01';
     }
   }
   const priority=item=>item.id===active?.id?3:item.id===active?.target?2:!active&&item.overviewPriority?1:0;
@@ -487,7 +539,6 @@ function drawGroupMarkers(projected){
       if(spread){
         const start='M'+x+' '+y;
         leaders+=start+'L'+clamp(x,box.left+3,box.right-3)+' '+clamp(y,box.top+3,box.bottom-3);
-        dots+=start+'h.01';
       }
     }
   }

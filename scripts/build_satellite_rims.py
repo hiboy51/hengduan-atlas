@@ -26,6 +26,9 @@ TERRAIN = PROJECT / "data/terrain"
 CACHE = PROJECT / "dist/relief-sources/cache" / str(Z)
 OUTPUT = TERRAIN / "satellite-rims.js"
 SPACING_KM = 0.31
+# Limit the 5 May cloud coverage and stay within the edge of
+# the 4 May swath at Yushu. The DEM and the optical rim use one extent.
+RIM_LIMIT_KM = {"close-lixiao": 25, "close-yushu-valley": 14}
 GLO_RIMS = {"close-context-eling", "close-context-zhaling", "close-context-sanjiang-maduo"}
 # GLO-90 GeoTIFFs originally retrieved by build_sanjiangyuan_context.py from
 # TILE90/<name>/<name>.tif. The six cached tiles completely cover these rims.
@@ -110,12 +113,12 @@ def source_bounds(mosaic, origin):
     return lon(x + 1), lat(y + h - 2), lon(x + w - 2), lat(y + 1)
 
 
-def rim_extent(bounds, coverage):
+def rim_extent(bounds, coverage, max_pad=28):
     west, south, east, north = bounds
     lat_km = 111.32
     lon_km = lat_km * math.cos(math.radians((south + north) / 2))
     short_side = min((east - west) * lon_km, (north - south) * lat_km)
-    pad = min(28, max(12, short_side * 0.7))
+    pad = min(max_pad, max(12, short_side * 0.7))
     left = max(west - pad / lon_km, coverage[0])
     bottom = max(south - pad / lat_km, coverage[1])
     right = min(east + pad / lon_km, coverage[2])
@@ -173,7 +176,7 @@ def main():
         if step >= 350:
             coarse.append(name)
             continue
-        extent = rim_extent(bounds, glo_coverage if name in GLO_RIMS else coverage)
+        extent = rim_extent(bounds, glo_coverage if name in GLO_RIMS else coverage, RIM_LIMIT_KM.get(name, 28))
         if extent is None:
             outside.append(name)
             continue

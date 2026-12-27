@@ -34,6 +34,9 @@ function displayJournal(){
   syncJournalSize();
 }
 function placeArticle(id){
+  if(['erdaoqiao','sinanda','bipeng-gate','zhuangfang','liangtaigou','leishenwang','lixiao-east','lixiao-west','daerpu','xianghua','jiesi','daba','chenmazi'].includes(id))return ['people','lixiao-road'];
+  if(['yushu','jiegu-temple','nangqen'].includes(id))return ['rivers','jiegu-valleys'];
+  if(['bing-town','nu-shimen','wuli','qiunatong'].includes(id))return ['people','nujiang-villages'];
   if(['lugu','lige-peninsula','lige-lookout','gemu-peak','lugu-dacaohai','lugu-walking-bridge'].includes(id))return ['wetlands','lugu-shores'];
   if(['banda-town','yela-pass','nujiang-bends'].includes(id))return ['people','banda-road'];
   if(id==='yanyuan-basin')return ['ranges','mountains-rise-rivers-cut'];
@@ -54,7 +57,7 @@ function placeArticle(id){
 function tripButton([target,label]){
   const button=document.createElement('button');
   button.type='button';
-  button.textContent=label+' →';
+  button.textContent=label+'\u00a0→';
   button.dataset.tripTarget=target;
   button.addEventListener('click',()=>{
     if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'){

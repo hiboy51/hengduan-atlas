@@ -56,7 +56,7 @@ async function check(browser,width){
       const back='button[data-primary-back]:visible';
       assert.equal(await page.locator(back).count(),1);
       assert.equal(await page.locator('[data-place-group]:visible').count(),0);
-      assert.equal(await page.locator(back).innerText(),'回'+name+'周边',group+' return label');
+      assert.equal(await page.locator(back).innerText(),'回'+name+'群景',group+' return label');
       await activate(back);
       await overview();
       const restored=await page.evaluate(()=>history.state.atlas);
