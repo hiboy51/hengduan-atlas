@@ -13,7 +13,13 @@ function content(name){
 }
 const referenceData=content('external-landmark-photos');
 const plates=content('satellite-plates');
-const groups={...content('travel-groups'),...content('other-peak-groups'),gongga:content('gongga-group')};
+// Include the inline groups as well as the three catalogues. Otherwise
+// standalone photos can mask missing checks for their group entrances.
+const groupParts=fs.readFileSync(path.join(__dirname,'../src/map/groups.js'),'utf8').split('function groupMemberPoint(');
+assert.equal(groupParts.length,2,'Cannot identify the landmark group catalogue');
+const groups=require('node:vm').runInNewContext(groupParts[0]+'\nlandmarkGroups',{
+  travelGroups:content('travel-groups'),otherPeakGroups:content('other-peak-groups'),GonggaGroup:content('gongga-group')
+});
 const timeout=25000;
 const facts='#ha-place-facts';
 const figures=facts+' .landmark-photo';
@@ -25,6 +31,7 @@ const places=['gongga','seda','pearl','lijiang-black-dragon','yunrao-yala','bala
   'juli-platform','bing','zheduo-lookout','zimei-pass','maobiliang','yuzixi','ge-di-la-mu','minor-rock',stone,'nuorilang-lookout'];
 const routes=new Map(places.map(id=>['#place='+id,id]));
 for(const [group,ids] of Object.entries({
+  yala:['yala','yunrao-yala','balang-shengdu'],
   gongga:['zhongshan','zesangla','lengga'],jiuzhai:['jiuzhai-pearl-shoal'],meili:['feilai'],
   'genie-south':['genie-eye','lenggu-new'],xindu:['waze','jiagenba','juli-platform'],
   zoige:['zoige-flower-lake','zoige-county','zoige-yellow-river-bend','zoige-observation','zoige-dazha-monastery'],
@@ -58,10 +65,13 @@ for(const [topic,{articles}] of Object.entries(library)){
 const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
 const groupOnly=new Set();
 for(const [group,{members}] of Object.entries(groups)){
+  assert.equal(new Set(members.map(member=>member.id)).size,members.length,'Duplicate group member: '+group);
   for(const member of members){
     const id=member.place||member.id;
     if(!member.place) groupOnly.add(id);
-    if(destinations.has(id)) routes.set('#group='+group+'&member='+member.id,id);
+    const route='#group='+group+'&member='+member.id;
+    if(routes.has(route)) assert.equal(routes.get(route),id,'Changed historical photo target '+route);
+    if(destinations.has(id)) routes.set(route,id);
   }
 }
 for(const id of destinations) if(!groupOnly.has(id)) routes.set('#place='+id,id);
@@ -230,11 +240,24 @@ async function checkExternalClick(page){
       const coverage={photos:new Set(),links:new Set()};
       await checkOverview(page,mobile);
       healthy('overview');
+      const visited=new Map();
       for(const [route,id] of routes){
         await page.goto(new URL(route,base).href,{waitUntil:'commit',timeout});
         await destination(page,route).catch(error=>{console.error('Failed to open',route,'at',page.url());throw error});
-        await checkCards(page,id,coverage);
+        await checkCards(page,id,coverage).catch(error=>{console.error('Photo check failed',width,route,id);throw error});
         healthy(route);
+        assert.ok(!visited.has(route),'Repeated photo entrance '+route);
+        visited.set(route,id);
+        if(visited.size%50===0) console.log(width,'photo entrances',visited.size,'of',routes.size,route);
+      }
+      // An image seen in the standalone card cannot stand in for a group visit.
+      for(const [group,{members}] of Object.entries(groups)){
+        for(const member of members){
+          const id=member.place||member.id;
+          if(!destinations.has(id)) continue;
+          const route='#group='+group+'&member='+member.id;
+          assert.equal(visited.get(route),id,'Missing group photo entrance '+route);
+        }
       }
       for(const id of articlePhotos.keys()){
         await checkArticlePhoto(page,id,base);

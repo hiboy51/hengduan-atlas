@@ -653,6 +653,16 @@ async function loadYahaSightline(page) {
 
 async function openYahaDetail(page, mobile) {
   const route = '#place=yaha-pass&view=photo';
+  // A frozen renderer may stop replying even to the failure snapshot.
+  // Keep these reads bounded on the Node side and preserve the initial error.
+  async function readTrace(read, limit = timeout) {
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(Error('Yaha trace timed out after '+limit+' ms')), limit);
+    });
+    try { return await Promise.race([page.evaluate(read), deadline]); }
+    finally { clearTimeout(timer); }
+  }
   const errors = [];
   const onError = error => errors.push(error.message);
   page.on('pageerror', onError);
@@ -663,26 +673,32 @@ async function openYahaDetail(page, mobile) {
     // Playwright may wait several cold frames for the button to settle before
     // dispatching input. Time the real pointer separately, including touch-up.
     await marker.evaluate(button => {
-      const input = window.yahaInput = {};
-      button.addEventListener('pointerdown', event => {
-        if (event.isTrusted) {
-          input.start = event.timeStamp;
-          input.down = performance.now();
-        }
-      }, {once: true});
-      button.addEventListener('pointerup', event => {
-        if (event.isTrusted) input.up = performance.now();
-      }, {once: true});
+      const input = window.yahaInput = {events: []};
+      const controller = new AbortController();
+      window.endYahaTrace = () => controller.abort();
+      // Count through the first HD frame. A second pointer can land on the
+      // map after the marker vanishes, so listen above the changing layers.
+      for (const type of ['pointerdown','pointerup','click']) {
+        document.addEventListener(type, event => {
+          if (!event.isTrusted && !button.contains(event.target)) return;
+          input.events.push(event.isTrusted ? event.type : 'synthetic '+event.type);
+          if (event.type === 'pointerdown') {
+            input.start ??= event.timeStamp;
+            input.down = performance.now();
+          }
+          if (event.type === 'pointerup') input.up = performance.now();
+        }, {capture: true, signal: controller.signal});
+      }
       button.addEventListener('click', event => {
         if (event.isTrusted) {
           input.route = location.hash;
           input.elapsed = performance.now() - input.start;
         }
-      }, {once: true});
+      }, {signal: controller.signal});
     });
     await marker[mobile ? 'tap' : 'click']({timeout: coldNavigationTimeout});
     phase = 'one-click navigation';
-    const input = await page.evaluate(() => window.yahaInput);
+    const input = await readTrace(() => window.yahaInput);
     assert.equal(input.route, route, 'One trusted click must open Yaha');
     assert.ok(input.elapsed >= 0 && input.elapsed <= timeout, 'Yaha input to route: '+input.elapsed+' ms');
     await page.waitForURL(url => url.hash === route, {timeout, waitUntil: 'commit'});
@@ -691,16 +707,19 @@ async function openYahaDetail(page, mobile) {
     await page.waitForFunction(hash => location.hash === hash &&
       document.querySelector('#ha-scene > canvas')?.dataset.core === 'core-yaha-pass',
       route, {polling: 120, timeout: coldNavigationTimeout});
+    assert.deepEqual(await readTrace(() => window.yahaInput.events),
+      ['pointerdown','pointerup','click'], 'Expected a single trusted Yaha interaction');
     assert.deepEqual(errors, [], 'Unexpected application errors entering Yaha');
     console.log('Yaha input to route', Math.round(input.elapsed), 'ms, action including preparation',
       navigated - start, 'ms, then HD', Date.now() - navigated, 'ms');
   } catch (error) {
-    const rendered = await page.evaluate(() => ({
+    const rendered = await readTrace(() => ({
       route: location.hash, input: window.yahaInput, canvas: {...document.querySelector('#ha-scene > canvas')?.dataset},
-    })).catch(() => null);
+    }), 2000).catch(() => null);
     console.error('Yaha detail failed at', phase, {rendered, errors});
     throw error;
   } finally {
+    await readTrace(() => window.endYahaTrace?.(), 2000).catch(() => {});
     page.off('pageerror', onError);
   }
 }

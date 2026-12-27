@@ -105,13 +105,14 @@ async function checkSourceLayers(page,width,id,hash,errors){
       await checkMapClick(station,'Juli station view',budget=>p.waitForFunction(area=>{
         const scene=document.querySelector('#ha-scene');
         const layer=scene.querySelector('canvas').dataset;
-        return location.hash==='#place=juli-platform'&&
+        return location.hash==='#place=juli-platform&view=photo'&&history.state?.atlas?.route===location.hash&&
           scene.querySelector('.viewpoint-controls button:last-child')?.getAttribute('aria-pressed')==='true'&&
           scene.querySelector('.viewpoint-graphic').hidden&&layer.terrain===area&&layer.imagery===area;
       },area,{timeout:budget,polling:100}),timeout);
       await p.waitForFunction(area=>{
         const layer=document.querySelector('#ha-scene > canvas').dataset;
-        return location.hash==='#place=juli-platform'&&layer.core==='core-juli-platform'&&
+        return location.hash==='#place=juli-platform&view=photo'&&history.state?.atlas?.route===location.hash&&
+          layer.core==='core-juli-platform'&&
           layer.terrain===area&&layer.imagery===area;
       },area,{timeout,polling:100});
       await p.goBack({waitUntil:'commit',timeout});
