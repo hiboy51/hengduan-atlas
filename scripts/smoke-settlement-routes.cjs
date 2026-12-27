@@ -117,6 +117,7 @@ async function check(browser,width,height){
     await press(row);
     const overview=()=>scene('#group='+id,group.area,'',2);
     const camera=await overview();
+    assert.ok(camera.zoom<=108,id+' starts beyond the renderer limit and cannot restore its initial zoom');
     await overlay.waitFor();
     const initial=await markers();
     assert.deepEqual(initial.map(m=>m.id),ids,id+' map markers');
