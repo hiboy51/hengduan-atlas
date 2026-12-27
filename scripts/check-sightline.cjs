@@ -35,6 +35,34 @@ function section(name,first,last){
   member.place='lookout';
   assert.equal(limit({...shared,scenic:true}),825);
 }
+// A column can point to a different subject at the very same coordinates.
+{
+  const state={},calls=[];
+  const button=runInNewContext([
+    section('map/saddle.js','function passViewFor','function setPassView'),
+    section('journal.js','function tripButton','function addConnections'),'tripButton'
+  ].join('\n'),{
+    state,columnView:{hidden:false},currentPlaceScale:()=>'local',
+    document:{createElement:()=>({dataset:{},addEventListener:(_,fn)=>fn()})},
+    passSaddles:{col:{},dual:{},unmapped:null},viewpointRelations:{dual:{},lookout:{}},
+    groupDirectoryMembers:[],lakeFraming:{},closeupAnchor:{hidden:false},
+    navigateAtlas:fn=>fn(),setMobileView:()=>{},openMap:()=>calls.push('keep'),
+    showPlace:(id,from,requested)=>calls.push(requested)
+  });
+  for(const [id,mode,requested,want] of [
+    ['dual','saddle',undefined,'viewpoint'],['dual','photo',undefined,'viewpoint'],
+    ['dual','viewpoint',undefined,'keep'],['dual','saddle','photo','photo'],
+    ['lookout','photo',undefined,'viewpoint'],['lookout','viewpoint','photo','photo'],
+    ['lookout','photo','photo','keep'],['lookout','viewpoint',undefined,'keep'],
+    ['col','photo',undefined,'saddle'],['col','saddle',undefined,'keep'],
+    ['unmapped','photo',undefined,'keep'],['village','photo',undefined,'keep']
+  ]){
+    Object.assign(state,{place:id,placeRelation:mode==='viewpoint',passView:['dual','col','unmapped'].includes(id)?mode:null});
+    calls.length=0;
+    button([id,'map',requested]);
+    assert.deepEqual(calls,[want],[id,mode,requested].join('/'));
+  }
+}
 // The same shore can be reached by an old group URL or as a standalone site.
 {
   const member={id:'stop',place:'peninsula',kind:'site'};

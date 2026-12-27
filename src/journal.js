@@ -43,10 +43,11 @@ function tripButton([target,label,view]){
   button.textContent=label+'\u00a0→';
   button.dataset.tripTarget=target;
   button.addEventListener('click',()=>{
-    // Some articles refer to the water or buildings at a viewing station.
-    // A shot of the distant peak cannot substitute for the site in that case.
-    const switchToSite=view==='photo'&&state.placeRelation;
-    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'&&!switchToSite){
+    // Reuse a reader's framing only if the paragraph points to the same view.
+    // At a pass the saddle, the site and the distant peak share a place ID.
+    const requested=passViewFor(target,view)??(Object.hasOwn(viewpointRelations,target)?view??'viewpoint':null);
+    const current=state.passView??(state.placeRelation?'viewpoint':'photo');
+    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'&&(!requested||requested===current)){
       navigateAtlas(()=>{
         openMap();
         setMobileView('map');
@@ -61,7 +62,7 @@ function tripButton([target,label,view]){
     const valley=lakeFraming[state.place||groupCloseup()?.id]?.valley;
     const from=currentPlaceScale()==='local'&&valley&&valley===lakeFraming[target]?.valley?camera:null;
     if(local) openLandmarkGroup(local.id,target,!local.member.target,null,from);
-    else showPlace(target,from,view??(viewpointRelations[target]?'viewpoint':null));
+    else showPlace(target,from,requested);
   });
   return button;
 }
