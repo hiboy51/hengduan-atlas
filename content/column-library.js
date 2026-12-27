@@ -1,4 +1,12 @@
 const columnSources = {
+  mieluoShade: ["《新华每日电讯》吉哲鹏、胡了然、易嘉欣 · 益马底河两侧的阴坡和余占忠运果的小车","https://www.news.cn/20251215/51537aa74ba44036bec42fbabcc771e9/c.html"],
+  mieluoHarvest: ["怒江大峡谷网武泽宇 · 米俄洛村的采摘比赛和临河木桥","https://www.nujiang.cn/2024/1112/173807.html"],
+  mieluoRoad: ["怒江大峡谷网鄢婕、杨健强、李子荣 · 十月普说骑摩托车上山要多久","https://www.nujiang.cn/2025/0811/186732.html"],
+  mieluoCable: ["《农民日报》第 4 版 · 米俄洛村的钢索，十月普说一袋草果怎么到公路边","https://szb.farmer.com.cn/2022/20221124/20221124_004/news-nmrb-12274-20221124-m-004-300.pdf"],
+  mieluoFlight: ["怒江大峡谷网程玉莲、和彩云、马双宝 · 迪四友和社员用无人机运草果","https://www.nujiang.cn/2025/1218/192031.html"],
+  mieluoLoads: ["《经济日报》管培利、曹松 · 迪四友比较人背和无人机吊运的用时","https://www.ce.cn/xwzx/gnsz/gdxw/202605/t20260513_2961407.shtml"],
+  engansiluoWorkshop: ["怒江大峡谷网蒋伯权、余波华 · 南花妞和褚四华在恩感思落社区缝棒球","https://www.nujiang.cn/2025/1126/191087.html"],
+  engansiluoHomes: ["怒江大峡谷网和雄勇、李娟、和建庭 · 恩感思落社区相邻的幼儿园和敬老院","https://www.nujiang.cn/2026/1212/210862.html"],
   taopingWell: ["中国网「记录中国」· 阿尔及利亚留学生 Bouchra 在桃坪羌寨的井口","http://jilu.china.com.cn/2026-08/26/content_43482183.htm"],
   taopingFlow: ["新华社王曦 · 讲解员王利说山泉的来处，出水处曾有五座磨坊","https://www.news.cn/20241125/b2b9b4ba9d2c4718bb519c194ee538d5/c.html"],
   taopingChannels: ["清华大学张夕 · 暗沟怎样分水，寨里人怎样取水","https://qxcm.tsjc.tsinghua.edu.cn/pc/gjxw/2024-10-11/3dasrh2zmAdcppjF.html"],
@@ -421,6 +429,33 @@ const columnLibrary = {
     related: ["gangtuo-bags"],
     fieldPhotos: {
       1: {satellite:"zhubalong-east"}
+    }
+  }, {
+    id: "mieluo-caoguo",
+    title: "米俄洛村，一袋草果怎么下山？",
+    summary: "在村里的采摘比赛上，十月普十分钟摘了 21 公斤草果。早些年，光是走上山去采果，就得花两三个小时。",
+    place: "mieluo",
+    entry: ["mieluo"],
+    sections: [
+      ["草果王比的是一串有多重", [
+        "从石月亮乡驻地沿怒江往南走，到了米俄洛村，抬头看西岸的坡。村里最大的草果种植区在益马底河一带。河两侧的阴坡上，红色的草果藏在一丛丛绿叶底下。",
+        "2024 年 10 月，米俄洛村办丰收节。余四林拿来的一串草果，净重 1.2 公斤，夺了「草果王」。另一场比赛比的是手快，十月普摘得最多。"
+      ]],
+      ["桥面还不到一米宽", [
+        "十月普说，过去靠两条腿上山，下山时果子多到背不动，还得花钱雇马帮。益马底河边有一段木桥，紧贴山壁，桥面还不到一米宽。",
+        "怎么把一袋袋草果运出来？村里人商量过铺管道、架滑索，甚至想到了小火车。最后选定沿河修路。丰收节那年，路通了。十月普指着路上驶过的摩托车告诉记者，骑车二三十分钟就能到地头。",
+        "村民余占忠以前背着草果下山，在泥路上摔过一跤。他告诉《新华每日电讯》的记者，路通了以后，收果时开着小车，一天能跑四五个来回。"
+      ]],
+      ["从过江的溜索想到运果", [
+        "怒江上早就有人靠一根溜索过江。农艺师杨毅从中想出了运草果的办法。把索的一头架在山林里，另一头牵到谷底，就能把果子往下送。",
+        "早在 2022 年，《农民日报》记者就在米俄洛村看见了运草果的钢索。十月普说，谁家要用都能用。一袋 100 公斤，最多五分钟就到了公路边。",
+        "2025 年收果时，同村的迪四友和合作社的乡亲们用上了无人机。迪四友跟运输公司算过另一笔账。一百多斤一袋，人背着下山要走两三个小时，吊在无人机底下飞，只用几分钟。"
+      ]]
+    ],
+    sources: [columnSources.mieluoShade, columnSources.mieluoHarvest, columnSources.mieluoRoad, columnSources.mieluoCable, columnSources.mieluoFlight, columnSources.mieluoLoads],
+    related: ["nujiang-villages"],
+    fieldPhotos: {
+      1: {satellite:"mieluo"}
     }
   }]},
   ranges: {title: "看山与看天", articles: [{
@@ -1431,5 +1466,26 @@ const columnLibrary = {
     fieldPhotos: {
       1: {key:"tongle", caption:"从沟对面望向同乐，前排屋脊几乎和后排墙脚齐平"}
     }
+  }, {
+    id: "engansiluo-baseballs",
+    title: "怒江边，跟着妻子学缝棒球",
+    summary: "南花妞刚学缝球时，丈夫还嫌她瞎折腾。后来，他每天早到车间一个钟头，练她教的针法。",
+    place: "engansiluo",
+    entry: ["engansiluo"],
+    image: "engansiluo",
+    sections: [
+      ["临街的阳台", [
+        "路口的芭蕉树上挂着一大串青果。顺着弯道看过去，一栋楼接着一栋，阳台朝着街。",
+        "这里是泸水市称杆乡的恩感思落社区。人们从山沟里搬到怒江边，敬老院和幼儿园成了邻居。2020 年，为了让不方便出远门的人也能在家门口干活，社区办起了缝棒球的车间。"
+      ]],
+      ["「南师傅」的徒弟", [
+        "南花妞是头一批学员。她记得，起初手上拿不准该使多大劲，手指很容易划伤。一天下来，缝出的球没几个合格。练了几个月，工友们开始叫她「南师傅」。",
+        "丈夫褚四华原先在外地干建筑。后来他做了手术，干不了工地上的重活。南花妞便手把手教他缝球。",
+        "褚四华记得，自己刚缝出来的线总是歪的。下了班，他还要拿个样品来，照着上面的线迹琢磨。",
+        "怒江大峡谷网 2025 年 11 月的一篇报道，写到这间六十多平方米的车间。两口子并肩坐在操作台前，各缝各的球。"
+      ]]
+    ],
+    sources: [columnSources.engansiluoWorkshop, columnSources.engansiluoHomes],
+    related: ["zhoucheng-knots"]
   }]}
 };

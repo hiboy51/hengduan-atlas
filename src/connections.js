@@ -543,6 +543,12 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "mieluo-caoguo":{
+    1:["mieluo","看米俄洛村的房屋沿江排到哪里","先在卫星图左下方找盘山路。回到近景，顺着西岸往北看，两片房屋之间，有一道山梁伸到水边。"]
+  },
+  "engansiluo-baseballs":{
+    1:["engansiluo","从街口看楼房离怒江有多近","往东，楼房外就是江水。沿江往南看，山脚向河边伸出来，房屋到这里就断了。"]
+  },
   "taoping-channels":{
     1:["taoping","在河弯里找桃坪羌寨","沿着屋前的杂谷脑河找河弯。北边的深沟一直伸到寨子背后。"]
   },
