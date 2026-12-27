@@ -1,0 +1,241 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "method": "新建无登录 Chromium 浏览器，按现有链接定位到原帖正文，检查目标图解码与截图。nopic.png 是页面加载失败提示。本轮没有单独向图片服务请求文件，不以 HTTP 响应推断照片可用。搜索见 search.json，screened 含检索摘要，非全部打开原文。",
+  "items": [
+    {
+      "slug": "tangke",
+      "url": "https://club.autohome.com.cn/bbs/threadowner/4b2949ae9db237fd/109186371-1.html#:~:text=再游唐克",
+      "authors": [
+        "行者老铁2015"
+      ],
+      "takenOn": "2024-08-17",
+      "seen": true,
+      "note": "“再游唐克”下第 1 图。第二张截图含作者、两侧店铺、牛群、右下角 2024/08/17 17:46 若尔盖县与图注。",
+      "archiveSHA256": "42edcae4e1866223c2dec9f59d1321c03be7635409785b230c312cd90346e7c1",
+      "checks": [
+        {
+          "at": "2026-12-27T11:19:04.647Z",
+          "screen": "tangke.jpg",
+          "sha256": "9a629d13ab13c693ba232ae1bb31d43a097740157e3334860c7fc6f227f6f77c",
+          "image": {
+            "n": 111,
+            "y": 551,
+            "w": 1240,
+            "h": 930,
+            "path": "6uAC5luAAZn1vMFM3o486.jpg"
+          },
+          "seen": true
+        },
+        {
+          "at": "2026-12-27T11:22:30.872Z",
+          "screen": "tangke-second.jpg",
+          "sha256": "f5521dafc5b6399adab1df48dba7fd6395246d2856e9f5b1fdc7d7faa3beee10",
+          "image": {
+            "n": 111,
+            "y": 771,
+            "w": 1240,
+            "h": 930,
+            "path": "6uAC5luAAZn1vMFM3o486.jpg"
+          },
+          "seen": true
+        }
+      ]
+    },
+    {
+      "slug": "tongtian-bridge",
+      "url": "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥",
+      "authors": [
+        "bh4rtp"
+      ],
+      "takenOn": "2022-08-01",
+      "seen": true,
+      "note": "楚玛尔大桥下方，曲麻莱的通天河大桥第 1 图可见桥墩、河滩与河道，图注区分玉树市同名桥。日期按 2022 年行程，另查原帖 8 月 1 日格尔木至玉树段，紧后即 8 月 2 日玉树至杂多。web 搜索工具直接查原帖返回不可访问，浏览器实见。",
+      "archiveSHA256": "fdba75872369214f4ed8dea129765d88b9039a004d9f8119283f6e533d114d07",
+      "checks": [
+        {
+          "at": "2026-12-27T11:19:35.998Z",
+          "screen": "tongtian-bridge.jpg",
+          "sha256": "c5c7d72fe2ee1be458e4eb45b47b0ade0f5490628c7cff725df955c1d7cfb044",
+          "image": {
+            "n": 65,
+            "y": 332,
+            "w": 700,
+            "h": 393,
+            "path": "cWACi37AGMC4RbWTXg630.jpg"
+          },
+          "seen": true
+        }
+      ]
+    },
+    {
+      "slug": "meilong-mouth",
+      "url": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html#:~:text=小金川河丹巴半扇门处",
+      "authors": [
+        "羊马"
+      ],
+      "takenOn": "2026-05-23",
+      "seen": false,
+      "note": "“小金川河丹巴半扇门处”后、引用材料前第 1 图连续两次失败。第二次核出发时间与 14:06 路书，不能确认引用材料中的蓝色水毁路段牌照片为作者当日所摄，故不替代。",
+      "archiveSHA256": "1c9eff258a55bb0ab73de25da3279a74fb790ead77e8a26add2894c2220f6646",
+      "checks": [
+        {
+          "at": "2026-12-27T11:18:31.030Z",
+          "screen": "meilong-mouth.jpg",
+          "sha256": "b4163c3c9694d2632e6eabc4469bbd2fb7be879b6da58e8184b2eadd49ce94e3",
+          "image": {
+            "n": 118,
+            "y": 538,
+            "w": 225,
+            "h": 26,
+            "path": "nopic.png"
+          },
+          "seen": false
+        },
+        {
+          "at": "2026-12-27T11:20:57.531Z",
+          "screen": "meilong-mouth-second.jpg",
+          "sha256": "ac55d3c94096e85155910138479e9d6f29f014e0cdf8ea1c1894840700a2fd57",
+          "image": {
+            "n": 118,
+            "y": 758,
+            "w": 225,
+            "h": 26,
+            "path": "nopic.png"
+          },
+          "seen": false
+        }
+      ]
+    },
+    {
+      "slug": "sanjiang-zaduo",
+      "url": "https://club.autohome.com.cn/bbs/threadowner/2b48b80415cf9160/112163986-1.html#:~:text=达到玉树自治州杂多县时",
+      "authors": [
+        "金戈铁马9900"
+      ],
+      "takenOn": "2024-08-08",
+      "seen": false,
+      "note": "正文末图连续两次失败，上一图是草原，不能代替县城。原文有 8 月 8 日和 2024 年 1 月通车，年份仍按系列行程推定，未复核第 3 篇。",
+      "archiveSHA256": "8fb39bf4288006eed856d2af65784f2833718bedf0feff153ff5045c49c038ee",
+      "checks": [
+        {
+          "at": "2026-12-27T11:20:01.347Z",
+          "screen": "sanjiang-zaduo.jpg",
+          "sha256": "96446b7c8572a78fd81338fe3ff995b615ee0a3d2382d8572462037a9700834d",
+          "image": {
+            "n": 128,
+            "y": 700,
+            "w": 225,
+            "h": 26,
+            "path": "nopic.png"
+          },
+          "seen": false
+        },
+        {
+          "at": "2026-12-27T11:22:01.179Z",
+          "screen": "sanjiang-zaduo-second.jpg",
+          "sha256": "2abef36b7b736524454e2878739c77e7aca02956ce3a3b5ab030260cc2ec9d5d",
+          "image": {
+            "n": 128,
+            "y": 700,
+            "w": 225,
+            "h": 26,
+            "path": "nopic.png"
+          },
+          "seen": false
+        }
+      ]
+    }
+  ],
+  "screening": [
+    {
+      "queries": [
+        "\"唐克镇\" 街景 创作共用 CC BY-SA \"若尔盖\" 唐克镇街 Wikimedia commons openverse mapillary streets",
+        "\"Tangke\" \"Ruoergai\" town road 2024 OR 2025 OR 2023 Creative Commons site:commons.wikimedia.org OR site:flickr.com OR site:mapillary.com",
+        "\"半扇门镇\" \"梅龙沟\" CC BY 实地 小金川河 近景 地质 图 2023 OR 2024 OR 2025",
+        "\"Banshanmen\" Danba Meilong Landslide deposit river view field photograph site:commons.wikimedia.org OR site:flickr.com OR site:mdpi.com"
+      ],
+      "screened": [
+        "https://www.yajiang.gov.cn/yjxrmzf_bm_yjxslj_ghjh/article/557867",
+        "https://m.pcauto.com.cn/bbs/topic-23691594.html",
+        "https://www.abatour.com/upfiles/2024-04-11/f5007cbf962248d5a4e956191e0c3c090.pdf#page=4",
+        "https://www.ruoergai.gov.cn/regxrmzf/c101368/202504/d2e079b087ba4ef8aff06c7fda2d0a1f.shtml"
+      ],
+      "note": "许可与同机位初筛。甘孜规划是工程资料，太平洋汽车 2021 青柑小环线行程超期。未找到五年内可嵌原片。"
+    },
+    {
+      "queries": [
+        "\"唐克镇\" \"白河街\" 街景 散步 街上 自驾 游记 2024 2025 -酒店 -预订 -宾馆 -招聘",
+        "\"唐克\" \"街上\" 牛群 白河街 九曲路 2023 2024 2025 走在唐克镇上 -site:autohome.com.cn",
+        "\"唐克镇\" \"街景\" 若尔盖 甘南 游记 2022 2023 2024 2025 唐克镇内 街道 照片 -site:autohome.com.cn"
+      ],
+      "screened": [
+        "https://www.ruoergai.gov.cn/regxrmzf/c101368/202510/83f4dc59056a440b98b0f4e1e8e5bfb4.shtml",
+        "https://gs.ctrip.com/html5/you/travels/3165/4032856.html",
+        "https://ca.trip.com/hotels/reergai-hotel-detail-122217008/tang-ke-jiu-qu-li-jing-jiu-dian/",
+        "https://www.chinawriter.com.cn/n1/2024/0407/c418992-40211016.html",
+        "https://www.ruoergai.gov.cn/regxrmzf/c100056/202602/e99bddd559714cf9a5430957016b28e5.shtml",
+        "https://m.antianbaoche.com/html5/hotel/hoteldetail/72183932.html"
+      ],
+      "note": "地面街景复核。《甘南行记》为河湾观景，不采。原图此次可见。"
+    },
+    {
+      "queries": [
+        "\"梅龙沟\" \"半扇门\" \"拍摄\" 丹巴 泥石流 遗址 2023 2024 2025 2026 -site:autohome.com.cn -site:douyin.com",
+        "\"梅龙沟\" \"小金川\" 丹巴 泥石流 2023 2024 2025 2026 现场 \"图\" 地质灾害 研究 实景 site:mdpi.com OR site:frontiersin.org OR site:geores.com.cn OR site:meipian.cn",
+        "\"Meilong\" \"Aniangzhai\" post-disaster 2023 field photo 2024 Danba debris flow post reconstruction \"gully\" xiaojinchuan"
+      ],
+      "screened": [
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1334074/full",
+        "https://www.researchgate.net/publication/378765717_Robust_Estimation_of_Landslide_Displacement_from_Multi-temporal_UAV_Photogrammetry-Derived_Point_Clouds",
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1334074/pdf#page=4",
+        "https://www.thecover.cn/news/4500587",
+        "https://www.researchgate.net/publication/364483742_Influences_of_a_debris_flow_disaster_chain_on_buildings_in_remote_rural_areas_Southwest_China",
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.827438/full",
+        "https://www.researchgate.net/publication/364187368_Insights_into_some_large-scale_landslides_in_southeastern_margin_of_Qinghai-Tibet_Plateau",
+        "https://www.researchgate.net/publication/364483742_Influences_of_a_debris_flow_disaster_chain_on_buildings_in_remote_rural_areas_Southwest_China?_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJzY2llbnRpZmljQ29udHJpYnV0aW9ucyIsInByZXZpb3VzUGFnZSI6bnVsbCwic3ViUGFnZSI6bnVsbH19",
+        "https://www.sciencedirect.com/science/article/abs/pii/S001379522100291X"
+      ],
+      "note": "Frontiers 两文已核正文相关段，调查和遥感可解释灾害过程，未核实 2021-12-27 起拍摄的同机位原片，2024 和 2022 论文刊年不能代替拍摄年。"
+    },
+    {
+      "queries": [
+        "\"阿娘寨\" \"小金川\" \"丹巴\" 2024 2025 2026 滑坡体 实地 旧址 公路 现场 震后 -site:autohome.com.cn -site:douyin.com -site:researchgate.net",
+        "\"半扇门\" \"泥石流\" 丹巴 \"小金\" G350 灾后重建 游记 2024年 2025年 2026年 -site:autohome.com.cn -site:douyin.com -site:researchgate.net",
+        "\"烂水湾\" 丹巴 滑坡 出行 小金 2023年 OR 2024年 OR 2025年 游记 穿越 半扇门 -site:douyin.com -site:autohome.com.cn"
+      ],
+      "screened": [
+        "https://zgdzdc.xml-journal.net/cn/article/pdf/preview/10.19388/j.zgdzdc.2020.05.13.pdf#page=5",
+        "https://sichuan.scol.com.cn/ggxw/202006/57839511.html",
+        "https://m.bjnews.com.cn/detail/159237885215924.html",
+        "https://www.zgdzzhyfzxb.com/cn/article/pdf/preview/10.16031/j.cnki.issn.1003-8035.202403048.pdf#page=3",
+        "https://www.zgdzzhyfzxb.com/article/doi/10.16031/j.cnki.issn.1003-8035.202403048?viewType=HTML",
+        "https://www.danba.gov.cn/fzgh/article/704627",
+        "https://zgcounty.com/wap/news/44687.html"
+      ],
+      "note": "2020 现场记录超期，模拟实验文搜索命中，打开原页失败，无法确认合格原片。"
+    },
+    {
+      "queries": [
+        "\"丹巴\" \"半扇门\" \"小金川河\" 途经 G350 2024年 OR 2025年 OR 2026年 site:meipian.cn OR site:you.ctrip.com OR site:8264.com OR site:travel.qunar.com",
+        "\"梅龙沟\" \"泥石流\" 丹巴 现场 经过 图片 2024年 OR 2025年 OR 2026年 site:meipian.cn OR site:you.ctrip.com OR site:8264.com OR site:travel.qunar.com",
+        "\"半扇门\" \"公路\" 水毁路段 阿娘寨 国道 2023 2024 2025 2026 -site:autohome.com.cn -site:douyin.com"
+      ],
+      "screened": [
+        "https://www.sohu.com/a/731523320_121502789",
+        "https://news.ifeng.com/c/8b8WSD143XT",
+        "https://news.sina.cn/gn/2020-06-17/detail-iircuyvi8916493.d.html",
+        "https://www.ganzitv.com/cms/a/171587092/content",
+        "https://sc.sina.cn/news/m/2024-07-12/detail-inccvtuf1081735.d.html",
+        "https://www.ganzitv.com/cms/a/181587280/content",
+        "https://m.xxcz.cn/chuanzang/raiders/show_25.html",
+        "https://sichuan.scol.com.cn/amsc/202006/57833202.html"
+      ],
+      "note": "G350 交通管制与险情报道未核实与原图同一沟口并有相应作者及拍摄日。"
+    }
+  ],
+  "use": "唐克和曲麻莱通天河大桥恢复实见。梅龙沟口、杂多县城原视角均撤。screened 仅为检索命中，打开和实见另按 note 和 checks 记录。"
+}

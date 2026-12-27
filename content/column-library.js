@@ -620,9 +620,6 @@ const columnLibrary = {
     fieldPhotos: {
       1: {satellite:"meilong-mouth"}
     },
-    fieldReferences: {
-      1: ["meilong-mouth","place"]
-    },
     sources: [columnSources.meilong, columnSources.meilongMechanism, columnSources.oldLake],
     related: ["cuopu-sisters","lixiao-road"]
   }, {

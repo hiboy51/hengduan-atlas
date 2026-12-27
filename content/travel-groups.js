@@ -4103,5 +4103,52 @@ const travelGroups ={
         "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html"
       ]
     ]
+  },
+  "chenggan": {
+    "title": "恩感思落与双奎地 · 怒江西岸",
+    "area": "close-shuangkuidi",
+    "lead": "在这段河谷找两片屋顶。南边的恩感思落，楼房沿江边的公路排开。往北到双奎地村，房屋散到西边的山坡上，屋后还有一层层田地。",
+    "aliases": [
+      "称杆乡",
+      "恩感思落与双奎地",
+      "双奎地与恩感思落",
+      "泸水称杆",
+      "chenggan",
+      "chengganxiang",
+      "称杆乡群景",
+      "chengganxiangqunjing",
+      "cgx"
+    ],
+    "members": [
+      {
+        "id": "engansiluo",
+        "place": "engansiluo",
+        "label": "恩感思落社区",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "恩感思落",
+        "overviewPriority": true
+      },
+      {
+        "id": "shuangkuidi",
+        "place": "shuangkuidi",
+        "label": "双奎地村",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "双奎地村",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "怒江州邮政管理局 · 称杆乡的社区和村庄",
+        "https://yn.spb.gov.cn/ynsyzglj/c104971/c104977/202510/eb6b8a89cb504a02ba70722f4197553f.shtml"
+      ],
+      [
+        "瑞丽江的河水 · 恩感思落街道与照片机位",
+        "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg"
+      ]
+    ],
+    "overviewCore": "core-shuangkuidi"
   }
 };

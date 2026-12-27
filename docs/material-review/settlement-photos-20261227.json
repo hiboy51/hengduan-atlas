@@ -1,0 +1,1349 @@
+{
+  "reviewed": "2026-12-27",
+  "nujiang": {
+    "checkedOn": "2026-12-27",
+    "range": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "firstGap": "docs/material-review/settlements.md 和 settlement-sources.json 原留缺，初始日期检查 499 条来源、325 个照片条目和 182 条卫星地址，未来 30 天无到期。",
+    "method": "先按 Commons 地名和地理坐标、分类查找可嵌地面图，再核实名署名和活动时段。繁忙返回分别记录，改半径再次查询。searchResults 是检索线索，checks 包括浏览器正常或受阻落地页，具体选图在无登录 Chromium 新会话实看，截图及 SHA-256 见 anonymous-index.json。仅原帖的照片不复制进图集。",
+    "scope": "5 处已有地标，2 处补入授权实拍、1 处补外链、2 处留缺。按照片机位另增恩感思落社区，和双奎地村共用核心图幅，分开标点。",
+    "locationAudit": {
+      "shuangkuidi": {
+        "name": "双奎地村",
+        "target": [
+          98.8680482,
+          26.2387866
+        ],
+        "map": "https://www.openstreetmap.org/node/5253614614",
+        "priorGap": "新华社李贺2025年1月12日双奎地村图1实看为院内两人打包近景，村貌不明。图4、图5为前进村、勒墨村。",
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"双奎地村\" \"摄\" 进村 怒江 泸水 寄递 快递 2025 2026 / \"双奎地\" 怒江 江边 村庄 泸水 站 摄于 / \"双奎地\" \"恩感思落\" 双奎地村 位置 组 安置点 2025 称杆 乡 泸水 / \"称杆乡\" \"双奎地村\" 恩感思落安置点 2024 2025 乡村 农业 朝向",
+        "checks": {
+          "sk1": "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg",
+          "sk0": "https://www.315ynxfw.com/xiangcunzhenxing/20221208/4214.html",
+          "sk2": "https://commons.wikimedia.org/wiki/File:%E4%BD%91%E9%9B%85%E6%96%B0%E6%9D%91_-_2024-06-01.jpg",
+          "sk3": "https://www.chacewang.com/newsdetail/news237430.html",
+          "sk4": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_05.jpg"
+        },
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AChenggan+Township&cmlimit=150",
+          "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg",
+          "https://www.315ynxfw.com/xiangcunzhenxing/20221208/4214.html",
+          "https://commons.wikimedia.org/wiki/File:%E4%BD%91%E9%9B%85%E6%96%B0%E6%9D%91_-_2024-06-01.jpg",
+          "https://www.chacewang.com/newsdetail/news237430.html",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_05.jpg",
+          "https://www.yn.xinhuanet.com/20260701/ee6ceecf759141738c5c51caa8878c2b/c.html"
+        ],
+        "searchResults": {
+          "cc": [
+            "https://commons.wikimedia.org/wiki/Category%3AMaji_Township%2C_Fugong",
+            "https://commons.wikimedia.org/wiki/Category%3APhotographs_by_%E7%91%9E%E4%B8%BD%E6%B1%9F%E7%9A%84%E6%B2%B3%E6%B0%B4/2024-06-01",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng",
+            "https://commons.wikimedia.org/wiki/Category%3ABiluo_Mountain",
+            "https://commons.wikimedia.org/wiki/File%3A%E6%80%92%E6%B1%9F%E7%A6%8F%E8%B4%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_05.jpg",
+            "https://commons.wikimedia.org/wiki/Category%3AVillages_in_Nujiang_Prefecture",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng_Church",
+            "https://commons.wikimedia.org/wiki/File%3A%E7%A6%8F%E8%B4%A1%E5%8E%BF%E4%BD%8D%E7%BD%AE%E5%9B%BE.svg"
+          ],
+          "shuang": [
+            "https://www.wenlvnews.com/p/741175.html",
+            "https://www.yn.xinhuanet.com/20260701/ee6ceecf759141738c5c51caa8878c2b/c.html",
+            "https://zh.wikipedia.org/wiki/%E7%A7%B0%E6%9D%86%E4%B9%A1",
+            "https://www.chacewang.com/newsdetail/news237430.html",
+            "https://bkso.baidu.com/item/%E6%B3%B8%E6%B0%B4%E5%B8%82/19768496?fromModule=lemma_inlink",
+            "https://imgs.xinhuanet.com/photo/20250120/676dfd507dd1473fbaf490ece72c2959/c.html"
+          ],
+          "sk": [
+            "https://www.315ynxfw.com/xiangcunzhenxing/20221208/4214.html",
+            "https://www.yn.xinhuanet.com/20260701/ee6ceecf759141738c5c51caa8878c2b/c.html",
+            "https://m.bjnews.com.cn/detail/161657846815214.html",
+            "https://www.chacewang.com/newsdetail/news237430.html",
+            "https://rercmudslide.kust.edu.cn/?list_10%2F81.html=",
+            "https://commons.wikimedia.org/wiki/Category%3APrecise_poverty_alleviation_in_Yunnan"
+          ]
+        },
+        "commons": {
+          "cc-shuangkuidi": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "fine-shuangkuidi": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "ok",
+            "count": 5,
+            "results": [
+              "File:称杆乡双奎地村恩感思落安置点 - 2024-06-01 02.jpg",
+              "File:称杆乡双奎地村恩感思落安置点 - 2024-06-01 01.jpg",
+              "File:佑雅新村 - 2024-06-01.jpg",
+              "File:佑雅桥 - 2024-06-01.jpg",
+              "File:怒江美丽公路 - 称杆乡境内路段 - 2024-06-01 05.jpg"
+            ]
+          },
+          "cat-Chenggan17": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AChenggan+Township&cmlimit=150",
+            "status": "ok",
+            "count": 6,
+            "results": [
+              "Category:Chenggan section of Nujiang Beautiful Road",
+              "File:怒江泸水段 - 称杆乡与古登乡地界 - 2024-06-01.jpg",
+              "File:怒江泸水段 - 称杆乡地界 - 2024-06-01.jpg",
+              "File:碧罗雪山称杆乡地界 - 2024-06-01.jpg",
+              "File:称杆乡双奎地村恩感思落安置点 - 2024-06-01 01.jpg",
+              "File:称杆乡双奎地村恩感思落安置点 - 2024-06-01 02.jpg"
+            ]
+          }
+        },
+        "use": {
+          "place": "留缺",
+          "observation": "无独立观景目标。"
+        },
+        "note": "原图名含双奎地村和恩感思落安置点。当地邮政管理局 2025 年公示分列两个地名，照片机位在双奎地村图钉以南约 1.34 公里，只配恩感思落社区。卫星图上两处居民点可分别指认。佑雅新村与佑雅桥另有地名，称杆乡岔路图未标双奎地。新华网示范园在本机浏览器证书不匹配，未采。",
+        "selected": []
+      },
+      "pihe": {
+        "name": "匹河怒族乡",
+        "target": [
+          98.8980399,
+          26.52716
+        ],
+        "map": "https://www.openstreetmap.org/node/764908833",
+        "priorGap": "游记内容主要为匹河乡下辖的老姆登村，未核到乡政府所在集镇街景。不可用景点替代。",
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"匹河乡\" 集市 街上 赶集 摄 怒江 \"匹河\" 游记 福贡 -老姆登 / \"匹河乡\" 乡政府 集镇 2025 \"怒江\" 摄 匹河街 赶集 2026 影像",
+        "checks": {
+          "pc1": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_01.jpg",
+          "pc2": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_02.jpg",
+          "pc3": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_03.jpg",
+          "pc4": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_04.jpg",
+          "pc5": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_05.jpg",
+          "pi2": "https://m.yunnan.cn/system/2026/03/13/033912932.shtml",
+          "pi5": "https://yunnanhub.com/notes/nujiang-friday-market-gongshan-pihe/"
+        },
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.52716%7C98.8980399&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.52716%7C98.8980399&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.52716%7C98.8980399&gsradius=4400&gslimit=100",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=152996836%7C152996834%7C152996835%7C152996837%7C152996839%7C152996840%7C152996843%7C152996844%7C152996845%7C152996850%7C152996856%7C152996854&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3APihe+Nu+Ethnic+Township&cmlimit=150",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_03.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_04.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_05.jpg",
+          "https://m.yunnan.cn/system/2026/03/13/033912932.shtml",
+          "https://yunnanhub.com/notes/nujiang-friday-market-gongshan-pihe/"
+        ],
+        "searchResults": {
+          "cc": [
+            "https://commons.wikimedia.org/wiki/Category%3AMaji_Township%2C_Fugong",
+            "https://commons.wikimedia.org/wiki/Category%3APhotographs_by_%E7%91%9E%E4%B8%BD%E6%B1%9F%E7%9A%84%E6%B2%B3%E6%B0%B4/2024-06-01",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng",
+            "https://commons.wikimedia.org/wiki/Category%3ABiluo_Mountain",
+            "https://commons.wikimedia.org/wiki/File%3A%E6%80%92%E6%B1%9F%E7%A6%8F%E8%B4%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_05.jpg",
+            "https://commons.wikimedia.org/wiki/Category%3AVillages_in_Nujiang_Prefecture",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng_Church",
+            "https://commons.wikimedia.org/wiki/File%3A%E7%A6%8F%E8%B4%A1%E5%8E%BF%E4%BD%8D%E7%BD%AE%E5%9B%BE.svg"
+          ],
+          "pi": [
+            "https://loca.fudan.edu.cn/Doc/W4NWYn.htm",
+            "https://www.yncaw.gov.cn/html/2025/yunnanshijian_1224/139848.html",
+            "https://m.yunnan.cn/system/2026/03/13/033912932.shtml",
+            "https://travel.ifeng.com/c/7sU7VE43ycq",
+            "https://nync.yn.gov.cn/html/2026/zhoushilianbo-new_0115/1423758.html",
+            "https://yunnanhub.com/notes/nujiang-friday-market-gongshan-pihe/",
+            "https://m.ochochicas.com/mzzj/html/2026/yaowendongtai_0127/4062477.html",
+            "https://yn.yunnan.cn/html/2018-02/17/content_5089720.htm",
+            "https://www.ctgpc.com.cn/jsglj/shzr5413/zrsj9676/2024082800281539811/2021073115183351120.pdf#page=43"
+          ]
+        },
+        "commons": {
+          "cc-pihe": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.52716%7C98.8980399&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "fine-pihe": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.52716%7C98.8980399&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "geo-pihe": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.52716%7C98.8980399&gsradius=4400&gslimit=100",
+            "status": "ok",
+            "count": 100,
+            "results": [
+              "File:匹河乡街道 - 2024-06-01 01.jpg",
+              "File:匹河乡电子商务物流服务站 - 2024-06-01.jpg",
+              "File:匹河乡街道 - 2024-06-01 02.jpg",
+              "File:匹河边境派出所 - 2024-06-01.jpg",
+              "File:匹河乡中心校 - 正门 - 2024-06-01.jpg",
+              "File:匹河乡中心校 - 2024-06-01.jpg",
+              "File:匹河乡街道 - 2024-06-01 03.jpg",
+              "File:匹河乡街道 - 2024-06-01 04.jpg",
+              "File:匹河乡街道 - 2024-06-01 05.jpg",
+              "File:匹河乡人民政府 - 正门 - 2024-06-01.jpg",
+              "File:匹河乡人民政府 - 大院 - 2024-06-01.jpg",
+              "File:匹河乡人民政府 - 牌匾 - 2024-06-01.jpg",
+              "File:知子罗 - 航拍 - 2024-06-01 03.jpg",
+              "File:知子罗老城区域导览图 - 2024-06-01.jpg",
+              "File:知子罗 - 县医院旧址 - 2024-06-01 01.jpg",
+              "File:知子罗 - 原县百货大楼 - 2024-06-01.jpg"
+            ]
+          },
+          "info-pihe": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=152996836%7C152996834%7C152996835%7C152996837%7C152996839%7C152996840%7C152996843%7C152996844%7C152996845%7C152996850%7C152996856%7C152996854&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "ok",
+            "count": 12,
+            "results": [
+              "File:匹河乡电子商务物流服务站 - 2024-06-01.jpg",
+              "File:匹河乡街道 - 2024-06-01 02.jpg",
+              "File:匹河乡街道 - 2024-06-01 01.jpg",
+              "File:匹河边境派出所 - 2024-06-01.jpg",
+              "File:匹河乡中心校 - 正门 - 2024-06-01.jpg",
+              "File:匹河乡中心校 - 2024-06-01.jpg",
+              "File:匹河乡街道 - 2024-06-01 03.jpg",
+              "File:匹河乡街道 - 2024-06-01 04.jpg",
+              "File:匹河乡街道 - 2024-06-01 05.jpg",
+              "File:匹河乡人民政府 - 正门 - 2024-06-01.jpg",
+              "File:匹河乡人民政府 - 牌匾 - 2024-06-01.jpg",
+              "File:匹河乡人民政府 - 大院 - 2024-06-01.jpg"
+            ]
+          },
+          "cat-Pihe23": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3APihe+Nu+Ethnic+Township&cmlimit=150",
+            "status": "ok",
+            "count": 4,
+            "results": [
+              "Category:Buildings in Pihe Township",
+              "Category:Geography of Pihe Township",
+              "Category:Roads in Pihe Township",
+              "Category:Villages in Pihe Township"
+            ]
+          },
+          "cat-Fugong13": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+            "status": "ok",
+            "count": 10,
+            "results": [
+              "Category:Towns and townships in Fugong",
+              "Category:Buildings in Fugong",
+              "Category:Culture of Fugong",
+              "Category:Economy of Fugong",
+              "Category:Geography of Fugong",
+              "Category:Maps of Fugong",
+              "Category:Nature of Fugong",
+              "Category:Transport in Fugong",
+              "Category:Views of Fugong",
+              "Category:Villages in Fugong"
+            ]
+          }
+        },
+        "use": {
+          "place": "Commons 可内嵌",
+          "observation": "无独立观景目标。"
+        },
+        "selected": [
+          "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_01.jpg"
+        ],
+        "note": "文件名和中文图注均明确是匹河乡街道，定位距乡驻地图钉约 118 米。选 01 可见街面、两边店铺和山坡，03、04 相对狭窄。未采用老姆登、知子罗或贡山县城图。2026 年普法图文只说近日。英文赶集介绍所配图文件标明贡山县城航拍。"
+      },
+      "lazhudi": {
+        "name": "腊竹底村",
+        "target": [
+          98.8631463,
+          26.9515843
+        ],
+        "map": "https://www.openstreetmap.org/node/1707175416",
+        "priorGap": "云南日报李寿华报道福贡县腊竹底村的千人手抓饭宴图，2026年2月10日是页面日期，报道未给出可核拍摄日。",
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"腊竹底村\" \"千人\" 摄 2026 福贡 当日 手抓饭宴 / \"腊竹底\" 福贡 2025 2024 村庄 集体 村貌 走访 摄影 记者 / \"腊竹底村\" \"马星星\" 长街宴 \"8月1日\" 2025 site:nujiang.cn OR site:yunnan.cn OR site:mp.weixin.qq.com OR site:yn.gov.cn / \"福贡县腊竹底村\" \"阔时咱伴\" 8月1日 site:nujiang.cn OR site:fg.yn.gov.cn OR site:news.cn OR site:ynet.com OR 2026 新闻 福贡县融媒体中心 / 2026 \"腊竹底村\" \"长街宴\" 福贡 1月 8月 2月 千人 手抓饭 刘 摄 福贡县融媒体 / \"腊竹底\" \"娃底\" 2026 2025 福贡 村道 墙绘 摄 旅游 福贡县 组图 / 2026年9月27日 怒江峡谷文化周 “腊竹底村” 长街宴 “131桌” 文化周 上帕镇 当天 / \"腊竹底村\" \"9月27日\" \"阔时咱伴\" 2026 长街宴 2026 年 怒江 文旅",
+        "checks": {
+          "la0": "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml",
+          "la3": "https://www.sohu.com/a/845342791_121123743",
+          "la4": "https://www.sohu.com/a/919989310_121123743",
+          "laa2": "https://nujiang.yunnan.cn/system/2026/10/30/034184981.shtml",
+          "laa5": "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+          "laa6": "https://www.sohu.com/a/1081512171_121123743",
+          "laD0": "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml"
+        },
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.9515843%7C98.8631463&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.9515843%7C98.8631463&gsradius=4400&gslimit=100",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANujiang+Beautiful+Road&cmlimit=150",
+          "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml",
+          "https://www.sohu.com/a/845342791_121123743",
+          "https://www.sohu.com/a/919989310_121123743",
+          "https://nujiang.yunnan.cn/system/2026/10/30/034184981.shtml",
+          "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+          "https://www.sohu.com/a/1081512171_121123743",
+          "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml",
+          "https://www.yn.xinhuanet.com/20260929/ba46ef5127a848d1b7f929de624764c6/c.html"
+        ],
+        "searchResults": {
+          "cc": [
+            "https://commons.wikimedia.org/wiki/Category%3AMaji_Township%2C_Fugong",
+            "https://commons.wikimedia.org/wiki/Category%3APhotographs_by_%E7%91%9E%E4%B8%BD%E6%B1%9F%E7%9A%84%E6%B2%B3%E6%B0%B4/2024-06-01",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng",
+            "https://commons.wikimedia.org/wiki/Category%3ABiluo_Mountain",
+            "https://commons.wikimedia.org/wiki/File%3A%E6%80%92%E6%B1%9F%E7%A6%8F%E8%B4%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_05.jpg",
+            "https://commons.wikimedia.org/wiki/Category%3AVillages_in_Nujiang_Prefecture",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng_Church",
+            "https://commons.wikimedia.org/wiki/File%3A%E7%A6%8F%E8%B4%A1%E5%8E%BF%E4%BD%8D%E7%BD%AE%E5%9B%BE.svg"
+          ],
+          "la": [
+            "https://nujiang.yunnan.cn/system/2025/11/26/033744315.shtml",
+            "https://www.cpra.org.cn/m/2025-04/15/content_43082921.html",
+            "https://nync.yn.gov.cn/html/2025/zhoushilianbo-new_0801/1420542.html",
+            "https://www.sohu.com/a/845342791_121123743",
+            "https://www.sohu.com/a/919989310_121123743",
+            "https://jdonline.com.hk/content_88572.html",
+            "https://m.yunnan.cn/system/2025/06/10/033508441.shtml",
+            "https://news.sina.com.cn/zx/gj/2026-06-09/doc-iniauzks3187661.shtml",
+            "https://www.yigecun.com/cityfild/showcun.aspx?id=B022B4C9A631FA19"
+          ],
+          "laa": [
+            "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml",
+            "https://www.edehong.com/xinwen/znlgc/2026/0930/269145.html",
+            "https://nujiang.yunnan.cn/system/2026/10/30/034184981.shtml",
+            "https://www.sohu.com/a/1076894707_121123743",
+            "https://www.sohu.com/a/1076977442_121123743",
+            "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+            "https://www.sohu.com/a/1081512171_121123743",
+            "https://www.sohu.com/a/1072227184_121123743"
+          ],
+          "lab": [
+            "https://m.kunming.cn/news/c/2026-02-10/14017630.shtml",
+            "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+            "https://www.sohu.com/a/845342791_121123743",
+            "https://www.sohu.com/a/919989310_121123743",
+            "https://www.edehong.com/xinwen/znlgc/2026/0930/269145.html",
+            "https://health.yunnan.cn/system/2026/10/10/034168166.shtml",
+            "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml",
+            "https://ynrb-wap.yndaily.com/news_details.html?eid=f5f73b0af5ced956",
+            "https://www.zhaobiaoxinxi.com.cn/zb/623/zbinfo_3110198.html",
+            "https://www.wenlvnews.com/p/743987.html"
+          ],
+          "laD": [
+            "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml",
+            "https://www.sohu.com/a/1076894707_121123743",
+            "https://www.sohu.com/a/1072227184_121123743",
+            "https://www.sohu.com/a/1076977442_121123743",
+            "https://www.edehong.com/xinwen/znlgc/2026/0930/269145.html",
+            "https://www.sohu.com/a/1081512171_121123743",
+            "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+            "https://www.yn.xinhuanet.com/20260915/1e7e123a38664345b5ef2c9f71f9544c/c.html",
+            "https://www.kunming.cn/news/c/2026-09-29/14076867.shtml",
+            "https://www.yn.xinhuanet.com/20260929/ba46ef5127a848d1b7f929de624764c6/c.html",
+            "https://www.yn.xinhuanet.com/20260928/82d585fd44da48e68515b72c5f45d817/c.html"
+          ]
+        },
+        "commons": {
+          "cc-lazhudi": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.9515843%7C98.8631463&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "ok",
+            "count": 0,
+            "results": []
+          },
+          "geo-lazhudi": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=26.9515843%7C98.8631463&gsradius=4400&gslimit=100",
+            "status": "ok",
+            "count": 0,
+            "results": []
+          },
+          "cat-Fugong13": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+            "status": "ok",
+            "count": 10,
+            "results": [
+              "Category:Towns and townships in Fugong",
+              "Category:Buildings in Fugong",
+              "Category:Culture of Fugong",
+              "Category:Economy of Fugong",
+              "Category:Geography of Fugong",
+              "Category:Maps of Fugong",
+              "Category:Nature of Fugong",
+              "Category:Transport in Fugong",
+              "Category:Views of Fugong",
+              "Category:Villages in Fugong"
+            ]
+          },
+          "cat-Nujiang22": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANujiang+Beautiful+Road&cmlimit=150",
+            "status": "ok",
+            "count": 10,
+            "results": [
+              "Category:Chenggan section of Nujiang Beautiful Road",
+              "Category:Daxingdi section of Nujiang Beautiful Road",
+              "Category:Gudeng section of Nujiang Beautiful Road",
+              "Category:Lumadeng section of Nujiang Beautiful Road",
+              "Category:Luzhang section of Nujiang Beautiful Road",
+              "Category:Maji section of Nujiang Beautiful Road",
+              "Category:Puladi section of Nujiang Beautiful Road",
+              "Category:Shangpa section of Nujiang Beautiful Road",
+              "Category:Shiyueliang section of Nujiang Beautiful Road",
+              "Category:Zilijia section of Nujiang Beautiful Road"
+            ]
+          }
+        },
+        "use": {
+          "place": "仅原帖文字外链",
+          "observation": "无独立观景目标。"
+        },
+        "selected": [
+          "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml"
+        ],
+        "note": "2026 年云南网首图见腊竹底村两列迎宾人群、绿拱门和白楼前的弯道。李萍、吴兰英同期报道首张实拍为同一弯道与拱门，两文均指 131 桌长街宴。同期报道点明 9 月 27 日，活动预告明确 2026 年日期与腊竹底村文旅示范点，未将 10 月 9 日云南网刊发日当作拍摄日。署名为报道联合署名，未细分摄影者，无公开再用许可。10 月 30 日报道只写金秋，2025 年 1 月和 8 月现场稿较早。2025 年村貌专稿组图未核到日期，新华网组图证书不匹配。"
+      },
+      "mieluo": {
+        "name": "米俄洛村",
+        "target": [
+          98.8894629,
+          27.2284025
+        ],
+        "map": "https://www.openstreetmap.org/node/13430434546",
+        "priorGap": "云南省农业农村厅文章涉及米俄洛村看春晚，未核到有确切原拍日期及村貌的照片。",
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"米俄洛\" 摄 福贡 乡村 2026年 图 公路 草果村 / \"米俄洛\" 福贡 怒江 进村 记者 调研 现场 活动 图片 / \"米俄洛村\" 活动 \"月\" 志愿者 米俄洛村广场 当天 走访 2025 2024 2026 村委会 / \"米俄洛村\" 结对帮扶 主题 实地调研 交通集团 云南 2025 2026 / \"米俄洛\" \"幼儿园\" 揭牌 开园 福贡县 中交集团 摄 福贡 村 活动 时间 / \"米俄洛\" \"村\" 走进福贡 村庄 村委会 照片 典礼 公路 -旅游局 -普法 site:sohu.com OR site:nujiang.cn OR site:cccc.com / \"米俄洛\" \"文化周\" 村广场 2026 怒江 活动 石月亮乡 歌舞 怒族 攀月 2025 / \"米俄洛\" \"月\" 社会实践 福贡 村委会 2025 2026 火把节 新春 村内 记者 合影 村民活动 / \"米俄洛村\" 2025年 2026年 产业 路 村委会 现场 摄于 \"村貌\" 福贡 图 进村 村景 / \"米俄洛村\" \"2024年\" \"摄\" 2025年 福贡县 驻村 俯瞰 \"村委会\" 石月亮乡 云南 中交集团 村口 / \"米俄洛\" \"福贡县\" \"乡村\" 图片 当日 福贡县 2025 2026 \"米俄洛村\" 外观 村庄 采风 / \"米俄洛村\" 通车 路 2025 2024 2026 现场 摄 益马底 记者 新华社 公路 / \"米俄洛村\" \"分红大会\" 村 民 2026年 2025年 福贡 图片 现场 球场 / \"米俄洛村\" \"分红\" 1月 2月 3月 石月亮 2026 年 摄影 现场 2025 文化活动 广场 / \"米俄洛村\" \"现场\" 2025 2026 中交 幼儿园 \"村委会\" 现场 联建 集团帮扶\",\"米俄洛\" 乡村 篮球赛 / \"米俄洛\" \"石月亮乡\" 村公路 图片 美篇 钓鱼 交通 2025 2026年 site:meipian.cn OR site:yn.gov.cn OR site:yn.yunnan.cn OR site:news.cn OR site:weibo.com / \"米俄洛村\" \"摄\" 福贡 进村 旅游实拍 怒江 合影 驻村 2023 2024 / \"米俄洛\" \"怒江\" 骑行 自驾 怒江大峡谷 米俄洛村 村边 石月亮 穿越 美篇 骑友 图 / \"米俄洛村\" 村委会 公开 图片 摄影 2026 \"驻村\" 中咨集团 摄影实拍",
+        "checks": {
+          "cc0": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_01.jpg",
+          "cc1": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
+          "cc2": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_03.jpg",
+          "cc3": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg",
+          "mi0": "https://www.sohu.com/a/1001930064_121123743",
+          "ml4": "https://m.sohu.com/a/875763630_121123743/",
+          "ml6": "https://yn.yunnan.cn/system/2022/09/21/032287877.shtml",
+          "ml7": "https://society.yunnan.cn/system/2026/10/22/034178977.shtml",
+          "mlb0": "https://www.sohu.com/a/580388966_121123872",
+          "mlb6": "https://www.sohu.com/a/707422502_121123743",
+          "mlb8": "https://dysj.youth.cn/ywlm/202610/t20261022_16927502.htm",
+          "miD0": "https://www.sohu.com/a/840980795_121123743",
+          "miD1": "https://m.yunnan.cn/system/2024/11/13/033299920.shtml",
+          "miD6": "https://www.sohu.com/a/986320244_121106902",
+          "miM1": "https://www.sohu.com/a/954437806_121123743",
+          "miM3": "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html"
+        },
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.2284025%7C98.8894629&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.2284025%7C98.8894629&gsradius=4400&gslimit=100",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AShiyueliang+Township&cmlimit=150",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_03.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg",
+          "https://www.sohu.com/a/1001930064_121123743",
+          "https://m.sohu.com/a/875763630_121123743/",
+          "https://yn.yunnan.cn/system/2022/09/21/032287877.shtml",
+          "https://society.yunnan.cn/system/2026/10/22/034178977.shtml",
+          "https://www.sohu.com/a/580388966_121123872",
+          "https://www.sohu.com/a/707422502_121123743",
+          "https://dysj.youth.cn/ywlm/202610/t20261022_16927502.htm",
+          "https://www.sohu.com/a/840980795_121123743",
+          "https://m.yunnan.cn/system/2024/11/13/033299920.shtml",
+          "https://www.sohu.com/a/986320244_121106902",
+          "https://www.sohu.com/a/954437806_121123743",
+          "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+          "https://yn.people.com.cn/n2/2024/1113/c372456-41040437.html"
+        ],
+        "searchResults": {
+          "cc": [
+            "https://commons.wikimedia.org/wiki/Category%3AMaji_Township%2C_Fugong",
+            "https://commons.wikimedia.org/wiki/Category%3APhotographs_by_%E7%91%9E%E4%B8%BD%E6%B1%9F%E7%9A%84%E6%B2%B3%E6%B0%B4/2024-06-01",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng",
+            "https://commons.wikimedia.org/wiki/Category%3ABiluo_Mountain",
+            "https://commons.wikimedia.org/wiki/File%3A%E6%80%92%E6%B1%9F%E7%A6%8F%E8%B4%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_05.jpg",
+            "https://commons.wikimedia.org/wiki/Category%3AVillages_in_Nujiang_Prefecture",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng_Church",
+            "https://commons.wikimedia.org/wiki/File%3A%E7%A6%8F%E8%B4%A1%E5%8E%BF%E4%BD%8D%E7%BD%AE%E5%9B%BE.svg"
+          ],
+          "mi": [
+            "https://www.sohu.com/a/1001930064_121123743",
+            "https://www.jnzx.gov.cn/folder325/folder326/2018-02-25/82985.html",
+            "https://m.kunming.cn/news/c/2025-11-19/13995960.shtml",
+            "https://nync.yn.gov.cn/html/2024/zhoushilianbo-new_0408/406303.html",
+            "https://f.china.com.cn/2022-12/22/content_85022197.htm",
+            "https://nujiang.yunnan.cn/system/2025/12/29/033805669.shtml",
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+            "https://nujiang.yunnan.cn/system/2026/09/07/034145671.shtml"
+          ],
+          "ml": [
+            "https://f.china.com.cn/2025-12/22/content_118239807.shtml",
+            "https://www.yn.xinhuanet.com/20250411/56162b3b71c64d27911a88dbd5a5f5d7/c.html",
+            "https://www.sohu.com/a/1001930064_121123743",
+            "https://yn.people.com.cn/n2/2024/1113/c372456-41040437.html",
+            "https://m.sohu.com/a/875763630_121123743/",
+            "https://bkso.baidu.com/item/%E7%B1%B3%E4%BF%84%E6%B4%9B%E6%9D%91/2044302?fromModule=lemma_inlink",
+            "https://yn.yunnan.cn/system/2022/09/21/032287877.shtml",
+            "https://society.yunnan.cn/system/2026/10/22/034178977.shtml"
+          ],
+          "mlb": [
+            "https://www.sohu.com/a/580388966_121123872",
+            "https://www.sohu.com/a/479042456_121123743",
+            "https://m.sohu.com/a/965377968_267106",
+            "https://bkso.baidu.com/item/%E7%B1%B3%E4%BF%84%E6%B4%9B%E6%9D%91/2044302?fromModule=lemma_inlink",
+            "https://www.ccccltd.cn/shzr/zrbg/202311/P020231122619351166471.pdf#page=6",
+            "https://mzzj.yn.gov.cn/html/2023/difangdongtai_0627/48794.html",
+            "https://www.sohu.com/a/707422502_121123743",
+            "https://m.bidcenter.com.cn/enterprise/yncgjsgcyxgs5291710/",
+            "https://dysj.youth.cn/ywlm/202610/t20261022_16927502.htm"
+          ],
+          "miD": [
+            "https://www.sohu.com/a/840980795_121123743",
+            "https://m.yunnan.cn/system/2024/11/13/033299920.shtml",
+            "https://yn.people.com.cn/n2/2024/1113/c372456-41040437.html",
+            "https://www.yn.xinhuanet.com/20250411/56162b3b71c64d27911a88dbd5a5f5d7/c.html",
+            "https://m.kunming.cn/news/c/2025-11-19/13995960.shtml",
+            "https://www.sohu.com/a/1079082449_121956422",
+            "https://www.sohu.com/a/986320244_121106902",
+            "https://nujiang.yunnan.cn/system/2025/12/29/033805669.shtml",
+            "https://bkso.baidu.com/item/%E7%B1%B3%E4%BF%84%E6%B4%9B%E6%9D%91/2044302?fromModule=lemma_inlink"
+          ],
+          "miN": [
+            "https://nujiang.yunnan.cn/system/2026/09/07/034145671.shtml",
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+            "https://szb.farmer.com.cn/2022/20221124/20221124_004/news-nmrb-12274-20221124-m-004-300.pdf#page=1"
+          ],
+          "miM": [
+            "https://www.sohu.com/a/1001930064_121123743",
+            "https://www.sohu.com/a/954437806_121123743",
+            "https://ynrb-wap.yndaily.com/news_details.html?eid=b268e4030e5e4863",
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+            "https://www.sohu.com/a/818154327_121123743",
+            "https://static.gongkaoleida.com/2023/attach/5029316/258a8196695ff14c8c25509fa48cd33425ee4c9a.pdf#page=12",
+            "https://sh.people.com.cn/n2/2024/0524/c134768-40855884.html",
+            "https://www.yn.xinhuanet.com/20250411/56162b3b71c64d27911a88dbd5a5f5d7/c.html"
+          ],
+          "miE": [
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+            "https://www.sohu.com/a/840980795_121123743",
+            "https://www.sohu.com/a/1001930064_121123743"
+          ],
+          "miF": [
+            "https://www.yn.news.cn/20241031/1efd0eefb7484958b5482580c9ebe09f/c.html",
+            "https://nync.yn.gov.cn/html/2025/zhoushilianbo-new_1119/1422776.html",
+            "https://www.news.cn/gongyi/20251215/153c04c3bab3498f84f74515be90eaa8/c.html",
+            "https://www.yn.news.cn/20260826/6932366a5d1a40f5bc11c10689893259/c.html",
+            "https://nync.yn.gov.cn/html/2024/zhoushilianbo-new_0408/406303.html",
+            "https://nync.yn.gov.cn/html/2023/yunnongkuanxun-new_0201/394506.html",
+            "https://www.sohu.com/a/580388966_121123872",
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0519/1414168.html",
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0404/1414154.html"
+          ],
+          "miG": [
+            "https://nync.yn.gov.cn/html/2023/qmzxddbf_0706/1414181.html",
+            "https://bj.sina.com.cn/art/20021220/30359.shtml",
+            "https://www.sohu.com/a/580388966_121123872",
+            "https://yndaily.yunnan.cn/attachment/202603/09/33163915-781a-4381-9f19-4746daa78de8.pdf#page=1",
+            "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042902619_c.pdf#page=70",
+            "https://www.sohu.com/a/941781536_121123743",
+            "https://dysj.youth.cn/ywlm/202610/t20261022_16927502.htm",
+            "https://mt.sohu.com/20160618/n455087123.shtml"
+          ]
+        },
+        "commons": {
+          "cc-mieluo": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.2284025%7C98.8894629&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "ok",
+            "count": 4,
+            "results": [
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 01.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 02.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 03.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 04.jpg"
+            ]
+          },
+          "geo-mieluo": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.2284025%7C98.8894629&gsradius=4400&gslimit=100",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "cat-Shiyueliang20": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AShiyueliang+Township&cmlimit=150",
+            "status": "ok",
+            "count": 2,
+            "results": [
+              "Category:Shiyueliang section of Nujiang Beautiful Road",
+              "File:福贡县石月亮 - 2024-06-01.jpg"
+            ]
+          },
+          "cat-Fugong13": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AFugong+County&cmlimit=150",
+            "status": "ok",
+            "count": 10,
+            "results": [
+              "Category:Towns and townships in Fugong",
+              "Category:Buildings in Fugong",
+              "Category:Culture of Fugong",
+              "Category:Economy of Fugong",
+              "Category:Geography of Fugong",
+              "Category:Maps of Fugong",
+              "Category:Nature of Fugong",
+              "Category:Transport in Fugong",
+              "Category:Views of Fugong",
+              "Category:Villages in Fugong"
+            ]
+          }
+        },
+        "use": {
+          "place": "留缺",
+          "observation": "无独立观景目标。"
+        },
+        "selected": [],
+        "note": "Commons 2.9 公里内 4 张公路图均在米俄洛以北、石月亮乡驻地旁。2024 年 12 月 22 日米俄洛分红大会首图为舞台和观众，后图是表演或人员，村落不清。2026 年 2 月 6–8 日艺术培训涉及米俄洛与拉马底两村，球场边可见楼房，未逐图标村。2022 年杨晓明报道首图为村卫生室工地，缺聚落全貌。益马底河草果地、运输起降点、石月亮穿洞或邻村不代替米俄洛村江边与坡上房屋。省农业农村厅分红稿匿名访问遇 NWAF 405，人民网报道证书不匹配，未绕过。"
+      },
+      "shiyueliang": {
+        "name": "石月亮乡",
+        "target": [
+          98.89144,
+          27.253
+        ],
+        "map": "https://www.openstreetmap.org/node/764908892",
+        "priorGap": "游记内容主要为石月亮观景台和山上的石洞，未核到乡政府所在集镇街景。不可用景点替代。",
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"石月亮乡\" 赶集 街道 赶街天 利沙底 乡政府 集市 摄 2025年 福贡 / \"石月亮乡\" 镇上 骑行 \"利沙底\" 石月亮街 美篇 游记 after:2022-01-01 / \"石月亮乡\" \"安置点\" \"利沙底\" 福贡 集镇 天桥 道路 乡政府 营盘 / \"石月亮乡\" 美丽公路 \"利沙底\" 居民 安置点 人行天桥 乡政府 集镇",
+        "checks": {
+          "cc0": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_01.jpg",
+          "cc1": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
+          "cc2": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_03.jpg",
+          "cc3": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg",
+          "shi4": "https://m.yunnan.cn/system/2023/11/24/032846909.shtml"
+        },
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.253%7C98.89144&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.253%7C98.89144&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.253%7C98.89144&gsradius=4400&gslimit=100",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=153140064%7C153140059%7C153140058%7C153140057%7C153140065&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AShiyueliang+Township&cmlimit=150",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANujiang+Beautiful+Road&cmlimit=150",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_03.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg",
+          "https://m.yunnan.cn/system/2023/11/24/032846909.shtml"
+        ],
+        "searchResults": {
+          "cc": [
+            "https://commons.wikimedia.org/wiki/Category%3AMaji_Township%2C_Fugong",
+            "https://commons.wikimedia.org/wiki/Category%3APhotographs_by_%E7%91%9E%E4%B8%BD%E6%B1%9F%E7%9A%84%E6%B2%B3%E6%B0%B4/2024-06-01",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng",
+            "https://commons.wikimedia.org/wiki/Category%3ABiluo_Mountain",
+            "https://commons.wikimedia.org/wiki/File%3A%E6%80%92%E6%B1%9F%E7%A6%8F%E8%B4%A1%E6%AE%B5_-_%E8%88%AA%E6%8B%8D_-_2024-06-01_05.jpg",
+            "https://commons.wikimedia.org/wiki/Category%3AVillages_in_Nujiang_Prefecture",
+            "https://commons.wikimedia.org/wiki/Category%3ALaomudeng_Church",
+            "https://commons.wikimedia.org/wiki/File%3A%E7%A6%8F%E8%B4%A1%E5%8E%BF%E4%BD%8D%E7%BD%AE%E5%9B%BE.svg"
+          ],
+          "shi": [
+            "https://lfzct.com/info/KJpHPKp8fBFCoE5JAAAA9TyHQ%3D%3D?city=%E4%BA%91%E5%8D%97%E7%9C%81",
+            "https://www.sohu.com/a/966388476_121123743",
+            "https://www.thepaper.cn/newsDetail_forward_15273818",
+            "https://www.yndaily.com/html/2025/zhoushi_1218/139779.html",
+            "https://m.yunnan.cn/system/2023/11/24/032846909.shtml",
+            "https://edu.sina.com.cn/l/2008-11-10/1118156272.shtml",
+            "https://www.zgjtb.com/zhitong/2024-10/14/content_435295.html",
+            "https://m.bendibao.com/show716020_6.html",
+            "https://news.sina.cn/sa/2004-12-18/detail-ikkntiam2051386.d.html?wm=3049_0015"
+          ],
+          "sl": [
+            "https://img9.qianzhan.com/policy/202307/18/20230718-d1c57bbcc687cbfd.pdf#page=6",
+            "https://www.fx361.com/page/2019/1211/6170584.shtml",
+            "https://www.sohu.com/a/251325725_99962743",
+            "https://xb.ynau.edu.cn/jwk_sk/cn/article/id/db00086c-91a6-48a9-8b3a-899986b96166",
+            "https://www.abeedata.com/home/article/detail/id/3950.html",
+            "https://www.zgjtb.com/zhitong/2024-10/14/content_435295.html",
+            "https://bkso.baidu.com/item/%E5%88%A9%E6%B2%99%E5%BA%95%E6%9D%91/2044227?fromModule=lemma_inlink",
+            "https://bkso.baidu.com/item/%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1/0?fromModule=lemma_inlink"
+          ]
+        },
+        "commons": {
+          "cc-shiyueliang": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.253%7C98.89144&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "fine-shiyueliang": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=27.253%7C98.89144&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "cirrussearch-too-busy-error",
+            "count": 0,
+            "results": []
+          },
+          "geo-shiyueliang": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.253%7C98.89144&gsradius=4400&gslimit=100",
+            "status": "ok",
+            "count": 5,
+            "results": [
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 04.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 03.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 02.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 01.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 05.jpg"
+            ]
+          },
+          "info-shiyueliang": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&pageids=153140064%7C153140059%7C153140058%7C153140057%7C153140065&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+            "status": "ok",
+            "count": 5,
+            "results": [
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 01.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 02.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 03.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 04.jpg",
+              "File:怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 05.jpg"
+            ]
+          },
+          "cat-Shiyueliang20": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AShiyueliang+Township&cmlimit=150",
+            "status": "ok",
+            "count": 2,
+            "results": [
+              "Category:Shiyueliang section of Nujiang Beautiful Road",
+              "File:福贡县石月亮 - 2024-06-01.jpg"
+            ]
+          },
+          "cat-Nujiang22": {
+            "search": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3ANujiang+Beautiful+Road&cmlimit=150",
+            "status": "ok",
+            "count": 10,
+            "results": [
+              "Category:Chenggan section of Nujiang Beautiful Road",
+              "Category:Daxingdi section of Nujiang Beautiful Road",
+              "Category:Gudeng section of Nujiang Beautiful Road",
+              "Category:Lumadeng section of Nujiang Beautiful Road",
+              "Category:Luzhang section of Nujiang Beautiful Road",
+              "Category:Maji section of Nujiang Beautiful Road",
+              "Category:Puladi section of Nujiang Beautiful Road",
+              "Category:Shangpa section of Nujiang Beautiful Road",
+              "Category:Shiyueliang section of Nujiang Beautiful Road",
+              "Category:Zilijia section of Nujiang Beautiful Road"
+            ]
+          }
+        },
+        "use": {
+          "place": "Commons 可内嵌",
+          "observation": "无独立观景目标。"
+        },
+        "selected": [
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg"
+        ],
+        "note": "地面拍摄，04 图位置在乡驻地图钉西侧约 233 米的沿江公路上，能见街道两侧房屋和公路，03 被天桥遮挡，01、02 村貌不清。图名只写石月亮乡境内路段，未指认乡政府或楼名。对照 2026-10-25 图集核心影像，公路机位和图钉均在同一河湾的建成区。学校报道标注的是校园航拍。未采用石月亮穿洞、塘上村或米俄洛村。"
+      },
+      "engansiluo": {
+        "name": "恩感思落社区",
+        "point": [
+          98.8686667,
+          26.2267139
+        ],
+        "query": "Commons 当前坐标及分类 / site:commons.wikimedia.org 怒江 \"双奎地\" OR \"腊竹底\" OR \"米俄洛\" OR \"石月亮乡\" OR \"匹河\" / site:commons.wikimedia.org \"Fugong\" Yunnan Pihe Nujiang 2025 town Shiyueliang / site:commons.wikimedia.org \"Chenggan\" OR \"Shuangkuidi\" Lushui Yunnan 2024 / \"双奎地村\" \"摄\" 进村 怒江 泸水 寄递 快递 2025 2026 / \"双奎地\" 怒江 江边 村庄 泸水 站 摄于 / \"双奎地\" \"恩感思落\" 双奎地村 位置 组 安置点 2025 称杆 乡 泸水 / \"称杆乡\" \"双奎地村\" 恩感思落安置点 2024 2025 乡村 农业 朝向 / 恩感思落 双奎地村 称杆乡 社区 泸水 邮政管理局",
+        "checked": [
+          "https://yn.spb.gov.cn/ynsyzglj/c104971/c104977/202510/eb6b8a89cb504a02ba70722f4197553f.shtml",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=2900&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.2387866%7C98.8680482&ggsradius=1800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=categorymembers&cmtitle=Category%3AChenggan+Township&cmlimit=150",
+          "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg",
+          "https://www.315ynxfw.com/xiangcunzhenxing/20221208/4214.html",
+          "https://commons.wikimedia.org/wiki/File:%E4%BD%91%E9%9B%85%E6%96%B0%E6%9D%91_-_2024-06-01.jpg",
+          "https://www.chacewang.com/newsdetail/news237430.html",
+          "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_05.jpg",
+          "https://www.yn.xinhuanet.com/20260701/ee6ceecf759141738c5c51caa8878c2b/c.html"
+        ],
+        "selected": [
+          "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg"
+        ],
+        "use": {
+          "place": "Commons 原图 01，CC BY-SA 4.0。02 只见单楼。",
+          "observation": "无独立观景目标。"
+        },
+        "note": "以原图坐标为街口机位，不推断楼栋用途。核行政区名、2026-10-25 卫星图和道路。距支路和主路约 5 和 9 米，怒江中心线约在东偏北 182 米。",
+        "mapCheck": {
+          "credit": "© OpenStreetMap contributors · ODbL",
+          "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.857,26.216,98.885,26.248",
+          "fields": [
+            "meters",
+            "east",
+            "north",
+            "way",
+            "name"
+          ],
+          "nearest": [
+            [
+              5.0,
+              0,
+              5,
+              1392262758,
+              ""
+            ],
+            [
+              8.8,
+              -9,
+              -2,
+              1392262750,
+              "喀东线"
+            ],
+            [
+              182.4,
+              166,
+              75,
+              24343999,
+              "怒江"
+            ]
+          ]
+        }
+      }
+    },
+    "unregisteredAccess": {
+      "pihe": {
+        "screenshot": "pc1-z68.jpg",
+        "evidence": "pc1.json",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_01.jpg",
+        "use": "Commons 可内嵌",
+        "figure": "匹河乡街道 - 2024-06-01 01.jpg",
+        "sha256": "d064c4b6e6ab7b548b517d00290f1f36d6ecd03153c97f4357168746eb3b7d11"
+      },
+      "lazhudi": {
+        "screenshot": "laa5-i8.jpg",
+        "evidence": "laa5.json",
+        "url": "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+        "use": "仅原帖文字外链",
+        "figure": "正文第 1 图",
+        "sha256": "018811d86fdec544c4b93e88b8bb59d566feb2a2655f021ffca9313e1114948f",
+        "dateEvidence": [
+          {
+            "screenshot": "laa6-i5.jpg",
+            "evidence": "laa6.json",
+            "url": "https://www.sohu.com/a/1081512171_121123743",
+            "sha256": "44d11fe2b6739be4cc17826abf9439cd8a256e66347aa83cb41c24ef35634acf"
+          },
+          {
+            "evidence": "laD0.json",
+            "url": "https://finance.sina.com.cn/wm/2026-09-16/doc-inirzmyx4766768.shtml",
+            "sha256": "2d0ba0e1289b6d8a764463b672240921f91d2f901cd5856b794c39b972c9f172"
+          }
+        ]
+      },
+      "shiyueliang": {
+        "screenshot": "cc3-z68.jpg",
+        "evidence": "cc3.json",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%80%92%E6%B1%9F%E7%BE%8E%E4%B8%BD%E5%85%AC%E8%B7%AF_-_%E7%9F%B3%E6%9C%88%E4%BA%AE%E4%B9%A1%E5%A2%83%E5%86%85%E8%B7%AF%E6%AE%B5_-_2024-06-01_04.jpg",
+        "use": "Commons 可内嵌",
+        "figure": "怒江美丽公路 - 石月亮乡境内路段 - 2024-06-01 04.jpg",
+        "sha256": "46754fc18a499f6d147a0e7ee26ed7c252618509a250d8718a8859e5b814053f"
+      },
+      "engansiluo": {
+        "screenshot": "sk1-z68.jpg",
+        "evidence": "sk1.json",
+        "url": "https://commons.wikimedia.org/wiki/File:%E7%A7%B0%E6%9D%86%E4%B9%A1%E5%8F%8C%E5%A5%8E%E5%9C%B0%E6%9D%91%E6%81%A9%E6%84%9F%E6%80%9D%E8%90%BD%E5%AE%89%E7%BD%AE%E7%82%B9_-_2024-06-01_01.jpg",
+        "use": "Commons 可内嵌",
+        "figure": "称杆乡双奎地村恩感思落安置点 - 2024-06-01 01.jpg",
+        "sha256": "e6601b0b3bca6f6775ed156c3f4d59b30b62d4b5b12e181a34d8f41e031cca44"
+      }
+    }
+  },
+  "plateau": {
+    "review": [
+      {
+        "id": "karuo",
+        "subject": "卡若镇",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 31.0680772|97.206692 4000 m",
+          "site:commons.wikimedia.org \"卡若镇\" OR \"吉塘镇\" 昌都",
+          "\"卡若镇政府\" \"卡若村\" 驻地 昌都 卡若镇 政府所在地 乡镇 214",
+          "\"卡若镇\" \"政府驻地\" 昌都 卡若镇政府 所在村 村 西藏",
+          "\"卡若镇\" \"政府所在地\"  西藏昌都 卡若镇 镇区 摄 2025年 2026年",
+          "\"卡若镇\" \"镇政府\" 加卡村 瓦约村 卡若村 昌都 现驻 住地",
+          "\"卡若镇\" \"驻\" 昌都 卡若村 政府 卡若遗址 西藏 卡若镇 下辖 镇政府 驻村",
+          "\"昌都市\" \"卡若镇人民政府\" 卡若镇政府 卡若村 地址 地点 西藏",
+          "\"卡若村\" \"镇政府所在地\" 昌都 卡若镇 政府驻地 214国道 澜沧江 卡若村",
+          "\"卡若村\" \"镇区\" \"卡若镇\" 昌都 北京新村 镇中心 政府驻地",
+          "\"卡若村\" \"卡若镇政府\" 西藏 卡若遗址 澜沧江 距离 昌都市  卡若镇政府驻地 村委会",
+          "\"540302102204\" \"121\" 卡若村 2023 西藏 昌都市 卡若镇 统计",
+          "\"卡若村\" \"121\" site:stats.gov.cn OR site:xzqh.org OR site:changdu.gov.cn 卡若镇",
+          "site:stats.gov.cn \"121\" \"镇中心区\" \"镇政府\" 城乡分类 2023 统计用区划代码 住地",
+          "site:gov.cn 2024 年 城乡划分 \"镇中心区\" \"121\" 乡中心区 镇政府驻地",
+          "\"卡若村三任村支书\" \"胡俊\" \"老牛\" site:china.com.cn 2026 昌都 7月8日 卡若村",
+          "\"村口的老牛正悠闲漫步\" \"卡若\" 胡俊 中国网 昌都 西藏 2026年",
+          "\"卡若·北京新村\" 昌都 \"7月8日\" 记者 拍摄 2026 藏东 记者摄 新华社",
+          "\"卡若村\" 昌都 7月8日 2026 照片 记者 摄 昌都 卡若村 村貌 \"卡若镇\" 西藏日报",
+          "\"三任支书的\" \"三次退让\" \"卡若村\" 7月8日 人民网 罗雨欣 非西藏网 -site:xz.people.com.cn",
+          "\"卡若村三任村支书\" \"让\" 镜观西藏 -site:zw.china.com.cn",
+          "\"卡若\" \"老牛正悠闲\" \"北京新村\" 胡俊 -site:zw.china.com.cn",
+          "\"卡若村\" \"7月8日\" 记者 摄 卡若村\"村道\" 昌都 -site:xz.people.com.cn -site:zw.china.com.cn",
+          "\"卡若·北京新村\" \"摄\" 西藏 2025年 记者 卡若村村口 村庄 2024年 昌都 2023年",
+          "\"卡若村\" \"记者\" \"摄\" 昌都 卡若镇 地图 村口 卡若镇 2026年 after:2022-01-01 -site:zw.china.com.cn -site:xz.people.com.cn"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.0680772%7C97.206692&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.xzqh.org/show/china/2023/54/540302.html",
+          "https://www.stats.gov.cn/hd/cjwtjd/202302/t20230207_1902279.html",
+          "http://zw.china.com.cn/2026-07/10/content_118592233.shtml",
+          "https://lyfz.changdu.gov.cn/cdslyj4/c101255/202503/44a3ea7be1144a989151d7f8927a0397.shtml",
+          "https://zw.china.com.cn/2026-07/10/content_118592233.shtml",
+          "https://guoqing.china.com.cn/2026-07/10/content_118621575.html",
+          "https://xz.people.com.cn/n2/2026/0711/c138901-41636121.html"
+        ],
+        "selected": [],
+        "usage": "留缺",
+        "note": "5 幅空间站对地摄影均早于时限。2023 年卡若镇唯一的 121 镇中心区为卡若村。中国网胡俊组图第 1 图，老牛走过卡若·北京新村村口，吻合文中 2026 年 7 月 8 日进村记录，HTTP 可实见。中国网政务与国情两页 HTTPS 均报证书名称不符，人民网同题采访也有证书错误。图集要求外链为 HTTPS，未收录。昌都文旅局稿第 3 图主要拍人，只写近日，未见 EXIF。",
+        "evidence": [
+          "kpr-z100.jpg",
+          "kfinal-i13.jpg",
+          "ktr-photo12.jpg"
+        ]
+      },
+      {
+        "id": "jitang",
+        "subject": "吉塘镇",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 30.7380544|97.3460193 4000 m",
+          "site:commons.wikimedia.org \"卡若镇\" OR \"吉塘镇\" 昌都",
+          "\"吉塘镇\" \"骑行\" 2024 OR 2025 OR 2026 昌都 邦达 吉塘镇 住宿 骑行 西藏 214",
+          "\"吉塘镇\" \"进藏\" 214 国道 住在 吉塘小镇 骑行 游记 2023年 2024年 site:meipian.cn OR site:8264.com OR site:2bulu.com OR site:you.ctrip.com",
+          "\"昌都\" \"卡若镇\" 骑行 \"吉塘\" 昌都 214 2024年 去邦达 过了",
+          "\"吉塘镇\" \"街道\" 2026 国道214 服务窗口 吉塘镇 城区 镇上 \"摄影\" 昌都 记者\",\"2025\"",
+          "\"察雅县吉塘镇\" \"小镇\" 摄 \"镇区\" \"摄\" 西藏 214 房屋 集镇 2026年 2025年",
+          "\"吉塘镇\" \"镇上\" 214 国道 抵达 游记 昌都 吉塘 2025 年 旅行 雪山 骑行",
+          "\"吉塘镇\" \"风情街\" 吉塘社区 摄 214 察雅镇 特色小镇 2026 2025 2024",
+          "\"吉塘镇\" \"风情\" \"摄\" 镇区 214 察雅县 风情小镇 吉塘镇 旅游 昌都 村 panorama 2024 2026",
+          "\"吉塘镇\" \"吉塘社区\" \"摄\" 2024年 2025年 2026年 旅游 青年 记者"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.7380544%7C97.3460193&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.meipian.cn/5ly6v3mo",
+          "https://www.8264.com/youji/5716885.html",
+          "https://bbs.8264.com/errortips.htm?returnurl=%2Fthread-5732283-1-1.html",
+          "https://www.xzxw.com/zhuanti/2026-09/22/content_6959112.html",
+          "https://www.thepaper.cn/newsDetail_forward_8754967"
+        ],
+        "selected": [],
+        "usage": "留缺",
+        "note": "未命中带坐标文件。扎西东周的行记只述昌都到邦达草原。richelsky 的 2023 骑行第 9 天末图只见洒咧营地介绍牌，前图为年拉山隧道路牌，第 10 天首图为路线图。另一篇《进藏记》论坛入口要求滑块验证，止于验证页，未据同题索引取图。吉塘社区服务站报道无实拍日，2020 年小镇稿越界。",
+        "evidence": [
+          "day9-i172.jpg",
+          "day9-i173.jpg",
+          "day9-i174.jpg",
+          "rider2-z62.jpg"
+        ]
+      },
+      {
+        "id": "chenduo",
+        "subject": "称多县城",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 33.3714794|97.1046143 4000 m",
+          "site:commons.wikimedia.org \"Yushu\" Qinghai \"Zhimenda\" \"Xiewu\" or \"Batang\" 2022 2023 2024 2025",
+          "site:commons.wikimedia.org \"称文\" OR \"直门达\" OR \"歇武\" OR \"巴塘乡\" OR \"拉布乡\" 玉树",
+          "\"称多县城\" \"拍摄\" 走进县城 街道 摄于 县城全景 2025 OR 2024 OR 2026青海",
+          "\"称多县城\" \"称文镇\" 旅行 2024年 2023年 游记 住宿 县城 街景 site:meipian.cn OR site:8264.com OR site:you.ctrip.com",
+          "\"称多县城\" 2024年 骑行 旅拍 西藏 自驾 实拍 称多县城全景 摄于 玉树 \"街道\" 与青海",
+          "\"称多县城\" \"记者\" \"摄\" 玉树 县城一角 县城街景 2025年 2026年 青海 after:2022-01-01",
+          "\"称多县县城\" 2025年 摄 玉树 高原 记者 县城远景 街道 after:2022-01-01",
+          "\"称多县城\" 称文镇中心 2024年 玉树 图片 步行街 图为 县城 街景 拍摄 城区 摄影 映像 青海省 2023年",
+          "\"称多县城\" \"广场\" 文艺演出 活动 2026 青海县城 记者 摄影 称多 中心广场 玉树",
+          "\"称多县\" \"广场\" 称文镇 2024年 2025年 摄 街 广场 宣传 日 记者 活动 县城",
+          "\"称多县\" \"县城\" 广场 春节 玉树藏族自治州 县城 影像 中央广场 游行 2024年 称多县城区"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.3714794%7C97.1046143&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.qhnews.com/newscenter/system/2025/12/28/030496142.shtml",
+          "https://www.qhnews.com/newscenter/system/2024/12/09/030316351.shtml",
+          "https://www.qhnews.com/newscenter/system/2025/08/14/030437678.shtml",
+          "https://club.autohome.com.cn/bbs/thread/6c66c5650be41726/57918292-2.html"
+        ],
+        "selected": [],
+        "usage": "留缺",
+        "note": "未命中带坐标文件。青海日报首图是盛夏航拍的绿地公园，冬日走访时间不能归给该图，未见 EXIF。《高原小城展新姿》及上庄、查拉沟湿地公园报道均无相应正文图。2016 年自驾记越界。",
+        "evidence": [
+          "cd-photo39.jpg",
+          "cd2-z64.jpg",
+          "cd3-z65.jpg"
+        ]
+      },
+      {
+        "id": "labu",
+        "subject": "拉布乡",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 33.2689816|97.1445457 4000 m",
+          "site:commons.wikimedia.org \"Yushu\" Qinghai \"Zhimenda\" \"Xiewu\" or \"Batang\" 2022 2023 2024 2025",
+          "site:commons.wikimedia.org \"称文\" OR \"直门达\" OR \"歇武\" OR \"巴塘乡\" OR \"拉布乡\" 玉树",
+          "\"称多县拉布乡\" \"程宦宁\" 9月 图为 探访青海 拉司通村 摄影 青海",
+          "\"拉布乡政府\" 拉司通 驻地 \"称多县\" 青海 古村 所在地 拉布河",
+          "\"拉司通村\" \"月\" 2025 2026 记者 \"摄\" 拉布乡 走访 青海新闻 图为 实拍",
+          "\"拉司通\" \"陆中秋\" 称多 2025年 摄影 2025年7月 玉树走访 site:chinadaily.com.cn",
+          "\"中国日报\" \"陆中秋\" 玉树 2025年7月 \"称多\" 采访 行 采风 2025年7月",
+          "\"拉司通村\" 2025年7月 \"直门达\" 记者 采访 采风 7月 玉树",
+          "\"拉司通村\" \"沿着长江看中国\" 记者 7月 摄 图为",
+          "\"拉司通村\" \"摄\" \"7月\" 青海 玉树 记者 摄影 青海日报 2026 \"月\" 传统村落",
+          "\"拉司通\" \"美丽中国行\" 玉树 2026 图为 探访三江源",
+          "site:qhnews.com \"古藏小镇文旅融合开\" \"程宦宁\" 2023年03月23日",
+          "site:qhnews.com \"拉司通村古色古香的街道\" 3月15日 2023年 记者",
+          "site:epaper.tibet3.com \"拉司通村古色古香的街道\" 2023年3月15日",
+          "\"卡若村\" \"卡若镇\" 城乡分类代码 主城区 121 2023 昌都 卡若镇 卡若村 122 卡若社区",
+          "\"拉司通村\" 称多县 拉布乡 乡政府 驻地 210 乡中心区 称多县 调研 2023 2024"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.2689816%7C97.1445457&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://cpc.people.com.cn/n1/2023/0323/c448645-32649737.html#:~:text=拉司通村古色古香的街道",
+          "https://cpc.people.com.cn/n1/2023/0323/c448645-32649737.html",
+          "https://www.qhnews.com/newscenter/system/2024/10/09/030285970.shtml",
+          "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml",
+          "https://www.sohu.com/a/919603771_121955537",
+          "https://epaper.cqrb.cn/cqrb/2023-09/07/006/cqrb20230907006.pdf#page=1",
+          "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml",
+          "https://www.xzqh.org/show/china/2023/63/632723.html"
+        ],
+        "selected": [
+          "https://cpc.people.com.cn/n1/2023/0323/c448645-32649737.html#:~:text=拉司通村古色古香的街道"
+        ],
+        "usage": "仅外链",
+        "note": "未命中带坐标文件。选程宦宁实访首图，同篇写明拉司通村位于乡政府所在地，3 月 15 日到村，作者与图署一致。另核重庆日报 2023 年 9 月 7 日第 6 版。该记者 2024 年 9 月底行记首图只写称多县拉布乡，主景是单栋街角石房，2023 年街景明确到村并可见整条街。2025 年中国日报图未见拍摄日，2026 年稿主图为郭吾村。",
+        "evidence": [
+          "lfinal-i7.jpg",
+          "labu-photo38.jpg"
+        ]
+      },
+      {
+        "id": "xiewu",
+        "subject": "歇武镇",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 33.1372376|97.3506617 4000 m",
+          "site:commons.wikimedia.org \"Yushu\" Qinghai \"Zhimenda\" \"Xiewu\" or \"Batang\" 2022 2023 2024 2025",
+          "site:commons.wikimedia.org \"称文\" OR \"直门达\" OR \"歇武\" OR \"巴塘乡\" OR \"拉布乡\" 玉树",
+          "\"歇武镇\" \"骑行\" 到达歇武镇 2023 OR 2024 OR 2025 site:meipian.cn OR site:8264.com",
+          "\"歇武镇\" \"歇武\" 骑行 住宿 进镇 到达 青海 玉树 隘口 after:2022-01-01",
+          "\"歇武镇\" \"街道\" 214 \"玉树\" 街景 抵达 晚上 2025 2024",
+          "\"歇武镇\" \"进镇\" 玉树 经过歇武镇 青海 行记 图文 2024 OR 2025 OR 2026 -百度",
+          "\"抵达歇武镇\" 玉树 骑行 青海歇武镇 行程 日记 after:2022-01-01",
+          "\"歇武镇\" \"午饭\" 2023 OR 2024 OR 2025 骑行 自驾 途中 西宁 214",
+          "\"歇武镇\" \"歇武村\" 图为 2025 称多县 记者 摄 拍摄 乡村新貌",
+          "\"歇武镇\" \"歇武社区\" 现场 图为 集镇 图片 青海玉树 2024年 2026年 2025年",
+          "\"歇武镇\" \"镇区\" 玉树 青海 歇武村 街道 2024年 2025年 记者 摄 \"歇武镇\""
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.1372376%7C97.3506617&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.qhnews.com/newscenter/system/2026/10/21/030623780.shtml",
+          "https://m.meet99.com/trips/view/78684.html"
+        ],
+        "selected": [],
+        "usage": "留缺",
+        "note": "未命中带坐标文件。青海日报 2026 年歇武检查站图的主体是执勤人员和货车，背景只有山坡，未见镇区。镇综治中心段无街景，NIT铁蛋的歇武镇行记在 2015 年。直门达村、大桥均另有图钉。",
+        "evidence": [
+          "xwphoto-i34.jpg"
+        ]
+      },
+      {
+        "id": "zhimenda-village",
+        "subject": "直门达村",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 33.0103782|97.2542336 4000 m",
+          "site:commons.wikimedia.org \"Yushu\" Qinghai \"Zhimenda\" \"Xiewu\" or \"Batang\" 2022 2023 2024 2025",
+          "site:commons.wikimedia.org \"称文\" OR \"直门达\" OR \"歇武\" OR \"巴塘乡\" OR \"拉布乡\" 玉树",
+          "\"直门达村\" \"直本仓\" \"摄\" 2026年 2025年 央广网 记者 摄于 拍摄 直门达古渡口",
+          "\"直门达村\" 直本仓 牛皮筏 村落 2024年 游记 site:meipian.cn OR site:you.ctrip.com OR site:sohu.com",
+          "\"直门达村\" 全景 当日 月 日 摄 记者 拍摄 玉树 2026 after:2022-01-01",
+          "\"直本仓\" \"7月9日\" \"摄\" 三江源 2026 直门达村",
+          "\"直本仓\" \"沿着长江看中国\" 摄 记者 图为 故居 2026 \"月\"",
+          "\"直本仓\" \"记者\" \"摄\" 2026 直门达村 \"图为\" 雅居 船王故居 直本一家",
+          "\"拉司通\" \"陆中秋\" 称多 2025年 摄影 2025年7月 玉树走访 site:chinadaily.com.cn",
+          "\"中国日报\" \"陆中秋\" 玉树 2025年7月 \"称多\" 采访 行 采风 2025年7月",
+          "\"拉司通村\" 2025年7月 \"直门达\" 记者 采访 采风 7月 玉树"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.0103782%7C97.2542336&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml#:~:text=直本仓故居。张多钧",
+          "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml",
+          "https://app.xinhuanet.com/news/article.html?articleId=90f958d5ea102e4960cc707e11c603cc",
+          "https://www.sohu.com/a/1049986456_429139",
+          "https://www.sohu.com/a/919603771_121955537",
+          "https://www.sohu.com/a/901960394_121106869"
+        ],
+        "selected": [
+          "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml#:~:text=直本仓故居。张多钧"
+        ],
+        "usage": "仅外链",
+        "note": "未命中带坐标文件。选青海日报两记者 2023 年 6 月 1 日实访的直本仓故居正面，图文同署，村址及与渡口的关系均在正文中明确。2025 年新华网客户端组图未见日期字段，另组图主要是牛皮筏与人物，2026 年工人日报采访图为老人近照。未用通天河桥代替。",
+        "evidence": [
+          "zfinal-i11.jpg",
+          "zdate-z100.jpg",
+          "zm-photo0.jpg",
+          "zmb-z70.jpg"
+        ]
+      },
+      {
+        "id": "batang-qinghai",
+        "subject": "玉树 · 巴塘乡",
+        "role": "地点",
+        "query": [
+          "Commons geosearch 32.8359329|97.1522615 4000 m",
+          "site:commons.wikimedia.org \"Yushu\" Qinghai \"Zhimenda\" \"Xiewu\" or \"Batang\" 2022 2023 2024 2025",
+          "site:commons.wikimedia.org \"称文\" OR \"直门达\" OR \"歇武\" OR \"巴塘乡\" OR \"拉布乡\" 玉树",
+          "\"巴塘乡\" 玉树 \"乡政府所在地\" 巴塘乡政府驻地 玉树村 乡政府",
+          "\"巴塘乡\" 玉树 \"集镇\"  巴塘乡街道 驻地 摄 当日 青海 玉树 通天河",
+          "\"巴塘乡\" \"巴塘乡政府\" 玉树 乡政府所在地 2026年 摄 2024年 2023年 2025年 记者",
+          "\"巴塘乡\" \"210\" 玉树 统计 城乡分类 驻地 青海",
+          "\"玉树市巴塘乡\" \"乡政府所在地\" 村 巴塘乡政府 驻地 村名 乡集镇 巴塘草原 村庄",
+          "\"铁力角村\" \"巴塘乡\" 玉树 2024年 2025年 2026年 摄 民居 牧区 新村",
+          "\"铁力角\" \"巴塘乡\" \"摄\" 玉树 牧民 牧委会 2025年 青海日报 图为",
+          "\"铁力角\" \"玉树\" 影像 拍摄 乡政府 驻地 site:qhnews.com OR site:yssnews.com OR site:chinanews.com.cn OR site:news.cn",
+          "site:stats.gov.cn \"121\" \"镇中心区\" \"镇政府\" 城乡分类 2023 统计用区划代码 住地",
+          "site:gov.cn 2024 年 城乡划分 \"镇中心区\" \"121\" 乡中心区 镇政府驻地"
+        ],
+        "checked": [
+          "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=32.8359329%7C97.1522615&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+          "https://www.sohu.com/a/700841755_121106869",
+          "https://www.xzqh.org/show/china/2023/63/632701.html",
+          "https://www.stats.gov.cn/hd/cjwtjd/202302/t20230207_1902279.html",
+          "https://www.sohu.com/a/733644072_121106869",
+          "https://www.qhrd.gov.cn/srdgzgw/shjswyh/jddc_1959/202609/t20260904_234857.html",
+          "https://www.yssnews.com/tiyu/14971.html",
+          "https://commons.wikimedia.org/wiki/File:Ochotona_erythrotis_-_Simon_Tonge_-_580271942.jpeg"
+        ],
+        "selected": [],
+        "usage": "留缺",
+        "note": "仅一幅 2025 年鼠兔，未呈现乡驻地。玉树市 2023 年巴塘乡唯一 210 乡中心区为铁力角村。核智慧玉树 7 月 16 日铁力角村当日活动首图，球场后方可见山脚房屋。原文机构署名，未标个人摄影者和相机坐标，限于活动所在村，不能指认为乡政府楼。2023 年 11 月走访图为室内，2026 年调研图无可辨识的乡驻地街景。 主体是球场活动，屋舍只占背景的一小部分。不能充作乡驻地的地点照。",
+        "evidence": [
+          "bpr-z100.jpg",
+          "bfinal-i3.jpg",
+          "batn-z60.jpg",
+          "bat-z70.jpg"
+        ]
+      }
+    ],
+    "commons": {
+      "karuo": {
+        "point": [
+          97.206692,
+          31.0680772
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=31.0680772%7C97.206692&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [
+          {
+            "file": "File:ISS030-E-113188 - View of Earth.jpg",
+            "takenOn": "2012-02-22 08:10:30"
+          },
+          {
+            "file": "File:ISS065-E-271298 - View of Earth.jpg",
+            "takenOn": "2021-08-16 08:58:09"
+          },
+          {
+            "file": "File:ISS065-E-271299 - View of Earth.jpg",
+            "takenOn": "2021-08-16 08:58:09"
+          },
+          {
+            "file": "File:ISS065-E-271300 - View of Earth.jpg",
+            "takenOn": "2021-08-16 08:58:10"
+          },
+          {
+            "file": "File:ISS065-E-271301 - View of Earth.jpg",
+            "takenOn": "2021-08-16 08:58:10"
+          }
+        ],
+        "selected": [],
+        "note": "5 幅空间站对地摄影均早于时限。"
+      },
+      "jitang": {
+        "point": [
+          97.3460193,
+          30.7380544
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=30.7380544%7C97.3460193&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [],
+        "selected": [],
+        "note": "未命中带坐标文件。"
+      },
+      "chenduo": {
+        "point": [
+          97.1046143,
+          33.3714794
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.3714794%7C97.1046143&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [],
+        "selected": [],
+        "note": "未命中带坐标文件。"
+      },
+      "labu": {
+        "point": [
+          97.1445457,
+          33.2689816
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.2689816%7C97.1445457&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [],
+        "selected": [],
+        "note": "未命中带坐标文件。"
+      },
+      "xiewu": {
+        "point": [
+          97.3506617,
+          33.1372376
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.1372376%7C97.3506617&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [],
+        "selected": [],
+        "note": "未命中带坐标文件。"
+      },
+      "zhimenda-village": {
+        "point": [
+          97.2542336,
+          33.0103782
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=33.0103782%7C97.2542336&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [],
+        "selected": [],
+        "note": "未命中带坐标文件。"
+      },
+      "batang-qinghai": {
+        "point": [
+          97.1522615,
+          32.8359329
+        ],
+        "radiusMeters": 4000,
+        "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=32.8359329%7C97.1522615&ggsradius=4000&ggslimit=100&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "hits": [
+          {
+            "file": "File:Ochotona erythrotis - Simon Tonge - 580271942.jpeg",
+            "takenOn": "2025-07-20"
+          }
+        ],
+        "selected": [],
+        "note": "仅一幅 2025 年鼠兔，未呈现乡驻地。"
+      }
+    },
+    "unregisteredAccess": {
+      "reviewed": "2026-12-27",
+      "window": [
+        "2021-12-27",
+        "2026-12-27"
+      ],
+      "method": "Chromium 新建匿名上下文，未登录，证书正常校验。组图按正文图片顺序编号，截图文件名 i 后数字为从零开始的页面 img 索引。",
+      "photos": [
+        {
+          "id": "labu",
+          "url": "https://cpc.people.com.cn/n1/2023/0323/c448645-32649737.html#:~:text=拉司通村古色古香的街道",
+          "screen": "lfinal-i7.jpg",
+          "sha256": "3375c753efd85973b56c7e9659bdc8a28014fba9f9a680f0e8f1e71580b77f11",
+          "photoNo": 1,
+          "meta": "lab2-meta",
+          "dimensions": [
+            550,
+            345
+          ]
+        },
+        {
+          "id": "zhimenda-village",
+          "url": "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml#:~:text=直本仓故居。张多钧",
+          "screen": "zfinal-i11.jpg",
+          "sha256": "c96818347ec374c66587fcad33a8b222932dd91a2dd99eaf5c4937552a06cc93",
+          "photoNo": 1,
+          "meta": "lab23-meta",
+          "dimensions": [
+            438,
+            293
+          ]
+        },
+        {
+          "id": "batang-qinghai",
+          "url": "https://www.sohu.com/a/700841755_121106869",
+          "screen": "bfinal-i3.jpg",
+          "sha256": "46523e6b6a2506e125b29178dc793f5c35d40df4cf6d6d24757a591a1bab8d77",
+          "photoNo": 1,
+          "meta": "bath-meta",
+          "dimensions": [
+            1080,
+            563
+          ]
+        }
+      ],
+      "screenshots": {
+        "bat-z70.jpg": "bfc0436842796dc2b43aed88805ef040f3035c410f88ce893c8639d44d1577f1",
+        "bath-photo3.jpg": "512c49f2b296f6d1b387d2e4e37394f3de562b78d7ea3734f2ba6e920d73de8e",
+        "bath-photo4.jpg": "0959f67558ea8f81f7ce22b5ffb077b81cb48182fbe87268b909074dd45ea516",
+        "bath-photo5.jpg": "0fb959e2f3a943d648f0687ecedd9b7e80522f4ef0261653038831b3f0191a65",
+        "bath-photo6.jpg": "912965a3da738619b3b8d698e6f1359a9b102296622be2b1c95d384996dd601f",
+        "bath-photo7.jpg": "912965a3da738619b3b8d698e6f1359a9b102296622be2b1c95d384996dd601f",
+        "bath-photo8.jpg": "912965a3da738619b3b8d698e6f1359a9b102296622be2b1c95d384996dd601f",
+        "bath-photo9.jpg": "e9496a8180fdc8e8f792cbed491d1beceae55fdf651d9ed6563237dc739903cd",
+        "bath-z60.jpg": "dd437ea4203bbfea8926fde76ca250d99c7773fa638ee7f3d6134383bd0888dc",
+        "batn-z60.jpg": "a950512548291852b3217008171902661fe69333dfe347402a3448caee89a2e0",
+        "batrd-photo0.jpg": "3f65e104620ce676d69c1518100465fd01ce004f0f80bdb1bc1666dc2fddebe4",
+        "batrd-photo1.jpg": "dc97f98e010c3abd7166a57da5cae8b0751cbb2ff550e29447320ad7b384a903",
+        "batrd-photo2.jpg": "a04e5ff5f982c33e1303d5cfb53a09060653d40540b97d8c825620028fbe0a5f",
+        "batrd-z67.jpg": "46190eaf69d1654b65d1cf7a4fe1ba82e0a9fed65e001759e2eb6292fa50ed99",
+        "bfinal-i3.jpg": "46523e6b6a2506e125b29178dc793f5c35d40df4cf6d6d24757a591a1bab8d77",
+        "bfinal-z82.jpg": "f42fdbee2aac8d8431084bf987931660ba52af3d24862c6482f67f1934d70e63",
+        "bpr-z100.jpg": "7d3685b9f15b2b23cdbaf835034d0295c6292506daf9aae8d374be9cf401d5bb",
+        "bproof-z87.jpg": "86c2e7053b1b8ceebaa4be17a7942b4093161f285009fdce0fff500e55325650",
+        "cd-300.jpg": "feb28752dadaf982c87c4b7f4a5086fd17cffe86f3af18273d2b0705a4fbf42d",
+        "cd-photo39.jpg": "265c110c5502d67e4fcde935531542a1c52c5984970f6d3971043c8d49058d68",
+        "cd-z72.jpg": "074b6592f39aa6d03a2693da7609f52e17b666fbc1f241fec4352a15497d3874",
+        "cd2-z64.jpg": "210666eb586b6632e6e9b8027b50e6968cfa7040c4dc3402d4b799f76b9bb592",
+        "cd3-z65.jpg": "4db97c3f421158c9eead0d34aede6936681a2788fba565416e86291718b11411",
+        "day9-i172.jpg": "fff17df88bb9a4194644f20c72236632cb41108dc72961149edb8a47475f0b1a",
+        "day9-i173.jpg": "56aa5f9ebe224392db7be0895985bc2bb5df581c3c4e0401f718eda6d45ff413",
+        "day9-i174.jpg": "394a9ea913ed1ee8c8a009ba0e258836290b69695bc2974aeba6376bae8b8c04",
+        "day9-z79.jpg": "67e68ce4c849867ca98356042ef314a2dcbf90eb2c19b4b7088d4b789d20a240",
+        "jt-z72.jpg": "9da925de815a2a0b0d3d456f41d7cd553030657140f2f1cd737df7aad41761a8",
+        "kar-photo13.jpg": "3d17df4c85341080833fa77e5c817ee6252b2e3180902514a9d800a0b73c43b6",
+        "kar-photo14.jpg": "dd0c8593cf45b456aa6320e3651c6461290d4e7a46e57c18574e3b436650de25",
+        "kar-photo15.jpg": "0e9b9b8b5684ea7acab2a934cdbce3b554c970f6d034460b890b6d5f25243955",
+        "kar-photo18.jpg": "91d9863b9a352f0075590409604ad3488ff8d91dd6039f9a59251265ac3a9d4a",
+        "kar-z70.jpg": "cf15e48631aa656d7549c0f9a5c9d11b02957b9d8c60a960aa8db01b0ead21cf",
+        "kfinal-i13.jpg": "2e22d978acee51755cd9cde4e355539784e579a7fc86615d311bb511942da083",
+        "kfinal-z68.jpg": "ce0e458471a620797619601ab36ef982795fd0a1957bbfc2a29f88781d8e48cf",
+        "kpr-z100.jpg": "d783dad2ccc08c57a9a697d2d30b34d970d6ba23f7642d0cb38e46fd58983204",
+        "kproof-z87.jpg": "2f3cf223cf71b0f7ad0d1ca66f609a8c71f5b71d43ed97296ae45588127c730d",
+        "ktr-photo12.jpg": "b95e48b79aa2da0dcaf41df20a7ef2ca9d978a73f33564e746f6d161b9cdbace",
+        "ktr-z66.jpg": "3f84c1363d88b4140ac874bc754b38bca1ec75eba528dbf69f3ae24c45373749",
+        "lab2-photo7.jpg": "e676cc97ca9a656825902cb94629a1d66d20eb4e49bf581ac5e729aa941fb178",
+        "lab2-z62.jpg": "c11a33f31e2056455924877436522f6b588e68ce540fc0fc0990b59090e248ec",
+        "lab23-photo11.jpg": "a08a47c51935bef13a34e11a80179631ac1373bcbcdaaf3d5088d9f760fb156f",
+        "lab23-photo12.jpg": "ac0011b9c190e09cafe0b83b30f45426ad7f981a24be5f1d28beb4d4e0b28475",
+        "lab23-photo13.jpg": "12be2c6bd6177f8dc84a9329b578d613363ee4363730289ea9afa7aacb7a8455",
+        "lab23-photo14.jpg": "f99b7d08c0f692eb5c711511d2706fac3900ad488ca958ad19d81c1ac1b51824",
+        "lab23-z60.jpg": "c0b7169e2dc73e3fbe4ba028b71cf8c0db1d1b8218609a2270719c347c75ed1a",
+        "labu-350.jpg": "b58f9b0366774044bf983bafb05a164cc41d236fc1bc6fa977798b1e00098361",
+        "labu-photo38.jpg": "63f19d35d42b0dd05869de21a3c1c64f45799775f759c0fec1fa3ccc7164f402",
+        "labu-photo39.jpg": "d68ad14aaab6956685b1d77b2abad5b7d2577a5403df1e46b5f32c24c67873ba",
+        "labu-z72.jpg": "1b1f9cf6c1d10a3f2609638d5492e4955736db57a768c9800e092ffede6cc37c",
+        "lfinal-i7.jpg": "3375c753efd85973b56c7e9659bdc8a28014fba9f9a680f0e8f1e71580b77f11",
+        "lfinal-z82.jpg": "4705fed6f375e4c1dcffe161afe6f81c5b8eebc869fbede79956fa57ea982ec9",
+        "rider-z62.jpg": "ec30b676e9be39fffdce4420d5275fcbd0e1c0c6197f3c6414c564215ee7bf2e",
+        "rider2-z62.jpg": "d7a94ee959c943b8e58274fea2645844d9b931ea727fef7a02c8d7604aa677da",
+        "stats-z70.jpg": "51b22ed82d16feaf7ac3b4b332dfe977863ceefda1995efc470d11c0e4bc341d",
+        "xc-z68.jpg": "feb6b2a107058289a6a061b44973a5d473c9d308eb753e08a4de8bda04da965a",
+        "xq-z68.jpg": "336860642e7c6b270fbb83a10db71c6b3932090ed606a24dbb4796dba10dafdc",
+        "xw-z70.jpg": "b9424f33bd559852033254cf3b961f059569f0d3c7eb087f75d8dbe2dd2b3557",
+        "xwphoto-i34.jpg": "08666b772f8a716df07085548d40094f560458484b6e29bf1d125eb6be9ebd38",
+        "xwphoto-z62.jpg": "95b271115baad99a7c041583b4f1580ddbddf44e55f067c36ea474a5898738f4",
+        "zdate-z100.jpg": "0656000284a793ed228c5323efab66186024bb67df9c754fcf1f6541f26a91fe",
+        "zfinal-i11.jpg": "c96818347ec374c66587fcad33a8b222932dd91a2dd99eaf5c4937552a06cc93",
+        "zfinal-z91.jpg": "0cec8cbab565ed2a97992e95271aff124bc677596672448922f0adbeaf27d21e",
+        "zm-200.jpg": "bc62b9f73a521e0d6ca014b09b8ac88c86ecbc4d22404f800e51d9db0756ef4a",
+        "zm-photo0.jpg": "9d9cd82f63dcda766269ec89c6ba7f5a1d04635566d1ec004accb1d78eb40ebf",
+        "zm-photo1.jpg": "f3b443c42296ce6f483e3b928b2b489738ac5cfbb359d92acf5f9bd949eb6cc7",
+        "zm-photo2.jpg": "c6b6f31ce74944327c2f393f02c7a9c6dcb3db66a9ddae70880dc284294ddb59",
+        "zm-photo3.jpg": "b80dc8d94478036f42acad211ccaeafb46d970741f30c8d158d3119c21b40310",
+        "zm-photo5.jpg": "dbcbda4cb8f0e6bc30f5b378da4a11d26eaaf75784405a6523f1ebf4f5aee6b7",
+        "zm-photo6.jpg": "45d5a1713d07526c0b8e9a06853f2ae7b76288cca9685850b61d1188cd848ddd",
+        "zm-z70.jpg": "bc62b9f73a521e0d6ca014b09b8ac88c86ecbc4d22404f800e51d9db0756ef4a",
+        "zmb-z70.jpg": "8b16976bbaca33a5e6ee7fcbb22a32b9604b04494da729dc980db3ee7119fa46",
+        "zmc-z70.jpg": "3ef271958ea9363e759054b4a1318a0bc05ecaf65414fef71d4664ceab22e7aa",
+        "zmd-z70.jpg": "c56dff4b3fd68e84a0aea63e5627d034be0b5a5913fb7954e6e27eceddcd2f28"
+      }
+    }
+  }
+}
