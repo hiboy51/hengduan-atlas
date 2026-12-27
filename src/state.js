@@ -88,6 +88,7 @@ function atlasRoute(){
     else if(state.place){
       route.set('place',state.place);
       if(state.passView&&state.passView!==passViewFor(state.place)) route.set('view',state.passView);
+      if(!state.passView&&!state.placeRelation&&Object.hasOwn(viewpointRelations,state.place)) route.set('view','photo');
     }
     else {
       route.set('view','places');

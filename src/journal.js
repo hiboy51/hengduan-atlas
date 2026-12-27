@@ -37,13 +37,16 @@ function displayJournal(){
 function placeArticle(id){
   return articlesByPlace.get(id);
 }
-function tripButton([target,label]){
+function tripButton([target,label,view]){
   const button=document.createElement('button');
   button.type='button';
   button.textContent=label+'\u00a0→';
   button.dataset.tripTarget=target;
   button.addEventListener('click',()=>{
-    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'){
+    // Some articles refer to the water or buildings at a viewing station.
+    // A shot of the distant peak cannot substitute for the site in that case.
+    const switchToSite=view==='photo'&&state.placeRelation;
+    if(!columnView.hidden&&state.place===target&&currentPlaceScale()==='local'&&!switchToSite){
       navigateAtlas(()=>{
         openMap();
         setMobileView('map');
@@ -58,7 +61,7 @@ function tripButton([target,label]){
     const valley=lakeFraming[state.place||groupCloseup()?.id]?.valley;
     const from=currentPlaceScale()==='local'&&valley&&valley===lakeFraming[target]?.valley?camera:null;
     if(local) openLandmarkGroup(local.id,target,!local.member.target,null,from);
-    else showPlace(target,from,viewpointRelations[target]?'viewpoint':null);
+    else showPlace(target,from,view??(viewpointRelations[target]?'viewpoint':null));
   });
   return button;
 }

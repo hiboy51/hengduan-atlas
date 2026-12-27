@@ -68,9 +68,9 @@ for(const [query,target] of [
 console.log('Verified '+characters.size+' atlas characters across '+exploreEntries.length+' search entries.');
 
 // Use the same resolved directory to catch broken editorial links before publishing.
-const {placeConnections,articleObservations,columnLibrary,columnPhotoLinks}=runInNewContext([
-  read('src/connections.js'),read('content/column-library.js'),read('content/column-photo-links.js'),
-  '({placeConnections,articleObservations,columnLibrary,columnPhotoLinks})'
+const {placeConnections,articleObservations,columnLibrary,columnPhotoLinks,viewpointRelations}=runInNewContext([
+  read('src/connections.js'),read('content/column-library.js'),read('content/column-photo-links.js'),read('content/viewpoint-relations.js'),
+  '({placeConnections,articleObservations,columnLibrary,columnPhotoLinks,viewpointRelations})'
 ].join('\n'));
 const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entry.member?.id||entry.id));
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
@@ -165,10 +165,14 @@ for(const t of [...travelTrails,...regionalTrails]){
   }
 }
 
+function checkSiteView(target,view){
+  if(view!==undefined)assert.ok(view==='photo'&&Object.hasOwn(viewpointRelations,target),'Invalid viewing station '+target);
+}
 for(const [origin,links] of Object.entries(placeConnections)){
   assert.ok(targets.has(origin),'Unknown connection origin '+origin);
   const seen=new Set([origin]);
-  for(const [target,label] of links){
+  for(const [target,label,view] of links){
+    checkSiteView(target,view);
     assert.ok(targets.has(target)&&!seen.has(target)&&label.trim(),'Invalid link '+origin+' → '+target);
     seen.add(target);
   }
@@ -198,7 +202,8 @@ for(const id of Object.keys(columnPhotoLinks))assert.ok(ids.has(id),'Unknown ill
 for(const [id,observations] of Object.entries(articleObservations)){
   const article=articles.find(entry=>entry.id===id);
   const seen=new Set();
-  for(const [number,[target,label,cue]] of Object.entries(observations)){
+  for(const [number,[target,label,cue,view]] of Object.entries(observations)){
+    checkSiteView(target,view);
     assert.ok(article?.sections[number-1]&&targets.has(target)&&!seen.has(target)&&label.trim()&&cue.trim(),'Invalid map link in '+id+' section '+number);
     seen.add(target);
   }

@@ -183,9 +183,21 @@ async function checkScenic(browser,viewport){
     await page.getByRole('button',{name:'查看观景点',exact:true}).click({timeout});
     await page.waitForFunction(()=>{
       const s=document.querySelector('#ha-scene');
-      return s.dataset.scenic==='false'&&s.querySelector('canvas').dataset.imagery==='close-lijiang'&&s.querySelector('.viewpoint-graphic').hidden;
+      return location.hash==='#place=lijiang-black-dragon&view=photo'&&s.dataset.scenic==='false'&&
+        s.querySelector('canvas').dataset.imagery==='close-lijiang'&&s.querySelector('.viewpoint-graphic').hidden;
     },null,{timeout});
+    // Open the link without the old tab's history. A fresh visitor needs the pool, too.
+    const site=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+    try{
+      await site.goto(page.url(),{waitUntil:'domcontentloaded',timeout});
+      await site.waitForFunction(()=>{
+        const s=document.querySelector('#ha-scene');
+        return history.state?.atlas?.route==='#place=lijiang-black-dragon&view=photo'&&s.dataset.scenic==='false'&&
+          s.querySelector('canvas').dataset.core==='core-lijiang-black-dragon'&&s.querySelector('.viewpoint-graphic').hidden;
+      },null,{timeout});
+    }finally{await site.close()}
     await page.getByRole('button',{name:'观景视角',exact:true}).click({timeout});
+    await page.waitForFunction(()=>location.hash==='#place=lijiang-black-dragon',null,{timeout});
     for(const [id,view] of Object.entries(observations)) await gotoScenic(page,'#place='+id,view);
     let memberViews=0;
     for(const [group,info] of Object.entries(groups)){
