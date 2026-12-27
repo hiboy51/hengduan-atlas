@@ -1,4 +1,12 @@
 const columnSources = {
+  ranwuField: ["罗伦、谢威等 · 然乌湖丰水期的盐度、岩屑和泥沙","https://zrzykpywh.magtechjournal.com/article/2025/2096-9791/2096-9791-44-3-42.shtml"],
+  ranwuWater: ["Meizhuang Zhu 等 · 来古冰前湖与然乌湖沿途取水、过滤","https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JG007774"],
+  baishuitaiLayers: ["徐洪阳等 · 白水台的明暗纹层、植物根和太阳活动","https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029%2F2023GL107434"],
+  baishuitaiSeries: ["徐洪阳等 · 白水台 192 个白层的厚度原表，第二版","https://doi.org/10.6084/m9.figshare.25249030.v2"],
+  bipengStudy: ["Jianfeng Hou 等 · 毕棚沟 15 条林溪的泥样和上、下段有机碳储量比","https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full"],
+  karuoWalk: ["《西藏商报》旦增玉珍 · 昌都市博物馆里的仿制品与卡若遗址的火塘","https://e.xzxw.com/xzsb/202504/14/content_303051.html"],
+  karuoPot: ["《光明日报》傅强、尕玛多吉 · 西藏博物馆藏双体罐上的刻纹、烟痕和修补印记","https://epaper.gmw.cn/gmrb/html/2025-12/21/nw.D110000gmrb_20251221_5-01.htm"],
+  baishuitaiTeam: ["华东师范大学地理科学学院 · 白水台钙华样品、铍十和太阳活动周期","https://geo.ecnu.edu.cn/f1/bd/c42636a782781/page.htm"],
   degeHands: ["《南方人物周刊》大食、孟依依 · 窗边的印工与楼下的洗版工","https://www.nfpeople.com/article/13125"],
   degeRepair: ["《四川日报》吴晓铃、宁蕖 · 旧版的养护与彭措泽仁修版","https://epaper.scdaily.cn/shtml/scrb/20240524/1013325.html"],
   degeValley: ["德格县政府 · 色曲河谷里的县城","https://www.dege.gov.cn/dgmj/article/157456"],
@@ -407,7 +415,7 @@ const columnLibrary = {
     entry: ["zhimenda-village","zhimenda"],
     sections: [
       ["铅鱼横着走，河水往下流", [
-        "直门达水文站有一条用来测流的「铅鱼」。新华社拍到过它下水工作。要算出通天河每秒流过多少水，只在岸边测一次流速，行吗？",
+        "直门达水文站用一条「铅鱼」测流。要算出通天河每秒流过多少水，只在岸边测一次流速，行吗？",
         "河心和岸边，水深和流速都可能不同。想象从一岸到另一岸，给河水切出一个横截面，再把它分成许多竖长条。每一条的面积乘上它的平均流速，就是这一小段每秒通过的水量。把各段的数加起来，才是整条河的流量。",
         "怎样换位置量流速？在都江堰灌区的柏条河，水文测验员熊伟给《人民日报海外版》记者看过一套装置。缆索横跨河面，铅鱼的尾部装着流速仪。操作员按下按钮，铅鱼降进水里，带着仪器从河的一边往另一边走。"
       ]],
@@ -430,7 +438,7 @@ const columnLibrary = {
     entry: ["old-lijiang","lijiang-black-dragon"],
     sections: [
       ["洗衣的人在下头", [
-        "2026 年 10 月 14 日，半月泉三眼井旁，几个人在井边干活，旁边还有人下棋。一些游客看了好一会儿才发觉，眼前是光义社区的居民和工作人员在演儿时的生活。",
+        "2026 年 10 月 14 日，半月泉三眼井旁，几个人在井边干活，旁边还有人下棋。有游客以为这就是井边的日常。其实，光义社区的居民和工作人员在演儿时的生活。",
         "泉水从高往低，依次流过三个池子。按老规矩，人们在泉眼跟前那池打水喝，往下挪一池洗菜，再往下才洗衣裳。"
       ]],
       ["过了玉龙桥，水分头走", [
@@ -554,6 +562,67 @@ const columnLibrary = {
     },
     sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant],
     related: ["seasonal-wetlands"]
+  }, {
+    id: "ranwu-silt",
+    title: "然乌湖，水浑的时候，盐度反倒低",
+    summary: "三月拍的湖岸还挂着冰，近岸的水已经泛青。另一张夏天的照片里，湖水却是灰褐色。要分清湖水的颜色和它的含盐量，可以先看一张滤膜。",
+    place: "ranwu-lake",
+    entry: ["ranwu","ranwu-lake","laigu"],
+    sections: [
+      ["从冰舌到湖岸", [
+        "从然乌湖沿曲尺河往上游找。到了来古村附近，在雅弄冰川的末端，还能看见一片湖。冰舌上盖着碎石，冰融化时，水裹着细碎的岩屑先流进这片冰前湖，再经曲尺河流向然乌湖。",
+        "夏天，河水还会把两岸的泥沙冲进湖里。罗伦、谢威等人记录的然乌湖，从 5 月到 10 月常常浑浊，到了 11 月才渐渐清起来。"
+      ]],
+      ["滤过的水留在瓶子里", [
+        "同一份调查还提到，然乌湖是淡水湖，湖水的盐度在丰水期降到一年中的最低值。",
+        "2018 年 11 月和 2020 年 8 月，另一支研究团队来然乌湖一带取水。他们把水慢慢推过孔径只有 0.45 微米的滤膜，将滤液装进小瓶，带回去分析里面的离子。",
+        "滤膜截住了细沙，溶解的盐却会跟着水进瓶子。夏天，河流把泥沙送进湖里，湖水变浑。大量冰川融水和雨水也汇进来，原先溶在湖里的盐就被稀释了。"
+      ]]
+    ],
+    fieldReferences: {
+      2: ["ranwu-lake","place"]
+    },
+    sources: [columnSources.ranwuField, columnSources.ranwuWater],
+    related: ["cuopu-sisters"]
+  }, {
+    id: "baishuitai-layers",
+    title: "白水台，第 165 道暗纹里的植物根",
+    summary: "站在白水台，能看见泉水一池一池漫下山坡。把这里一段约 2.5 米长的老钙华切开，里面竟留着 192 个雨季的痕迹。",
+    place: "baishuitai",
+    entry: ["baidi","baishuitai"],
+    sections: [
+      ["雨季留下一道褐色", [
+        "在香格里拉白地村附近，泉水流过白水台的池沿。水里溶着钙离子和碳酸氢根离子。泉水涌出地面，二氧化碳不断逸出，碳酸钙就沉积下来。",
+        "徐洪阳等人从这里的老钙华里取出一段样品。切面上的细纹成对出现，一道薄而暗，一道厚而白。",
+        "5 月到 10 月，雨水稀释了泉水，钙华长得慢，坡面上冲下的泥土又混了进来，留下薄薄一层深褐色。到了旱季，泥沙少了，钙华沉积得快，白的那一层长得更厚。"
+      ]],
+      ["给这些细纹定年代", [
+        "研究人员在这段钙华里数出了 192 对细纹。一白一暗，合起来是一年。数到这里，知道了这段钙华长了多久，还说不出是哪一年。",
+        "有一道暗纹，编号 D165，里面夹着植物根。研究人员判断，根是在那年雨季随坡面上的水冲进来的。测出根里还剩多少碳十四，就能估计这道暗纹的年代。",
+        "再把白层里测得的铍十记录和已有的碳十四生成速率曲线对照，研究团队把这 192 年排到了公元 1510 年至 1701 年。"
+      ]],
+      ["从白水台看到太阳", [
+        "同一块白层，除了量厚度，研究人员还测了里面铍十的含量。宇宙射线撞上大气中的原子核，能产生铍十。太阳的磁活动会改变到达地球的宇宙射线强度。铍十随降水落到地面，其中一部分又随泉水进了钙华。",
+        "大气里生成的铍十有多少能留在钙华里，和水里的铁有关。雨水冲过山坡，还会捎来土里的铍十。研究人员用白层里的铁校正前一种影响，用钾校正后一种。校正后的铍十记录里，出现了约 11.3 年一次的起伏，和太阳活动的周期相合。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["baishuitai","place"]
+    },
+    sources: [columnSources.baishuitaiLayers, columnSources.baishuitaiSeries, columnSources.baishuitaiTeam],
+    related: ["lakes-and-pools"],
+    fieldChart: {
+      section: 2,
+      source: columnSources.baishuitaiSeries,
+      caption: "白水台连续六个旱季的白层厚度 · 毫米",
+      decimals: 0,
+      limit: 15,
+      step: 3,
+      note: "每条只计一个旱季沉积的白层。年份按研究团队的测年结果排列。",
+      sourceLabel: "徐洪阳等 · Figshare 第 2 版，取原表前六个白层重绘",
+      observations: [[1510,14],[1511,12],[1512,5],[1513,15],[1514,10],[1515,15]],
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    }
   }]},
   ice: {title: "冰川脚下", articles: [{
     id: "hailuogou-monitoring",
@@ -688,6 +757,39 @@ const columnLibrary = {
     },
     sources: [columnSources.otterBox, columnSources.otterTalk, columnSources.otterSpring, columnSources.jieguRivers],
     related: ["jiegu-valleys"]
+  }, {
+    id: "bipeng-streams",
+    title: "毕棚沟，溪底的泥为什么要摊在白纸上？",
+    summary: "落进溪里的枝叶，有些顺水漂走，有些沉到水底。顺流往下，溪底每平方米存下来的有机碳会越积越多吗？",
+    place: "longwang-hai",
+    entry: ["longwang-hai","panyang-lake"],
+    sections: [
+      ["一平方米溪底", [
+        "从理小路转进毕棚沟，先到龙王海，再往上游去磐羊湖。沿途要是遇见林下的浅溪，可以往石缝里瞧瞧。落叶底下，有没有积着一小撮细泥？",
+        "2015 年 7 月到 2016 年 8 月，研究人员在毕棚沟海拔 3600 至 3700 米的林子里，选了 15 条常年有水的小溪。每条溪的上、中、下段各选一块一米见方的溪底。每个样点取三份混合样。每份都用表层 5 厘米以内的五份泥混合而成。",
+        "泥样在 65 ℃ 下烘到重量不再变化，接着摊在硬白纸板上。取样时混进来的砂砾也有重量，研究人员在白底上把不含有机碳的砂砾挑出去，再用玻璃棒压散泥块，过筛。"
+      ]],
+      ["上游和下游，各留住多少", [
+        "化验能知道一公斤泥里含多少有机碳。要算一平方米溪底存了多少，还得量出泥层的厚度，称一称一定体积的泥有多重。",
+        "对每条溪，研究人员都用上段每平方米的有机碳储量除以下段的储量。这样，每个时段有了 15 个比值，再取平均。",
+        "五个时段，平均数都大于 1。把 15 条溪拆开看，有些溪流却恰好相反，下段的泥里存下了更多的有机碳。"
+      ]]
+    ],
+    sources: [columnSources.bipengStudy],
+    related: ["lixiao-road"],
+    fieldChart: {
+      section: 2,
+      source: columnSources.bipengStudy,
+      caption: "15 条溪的有机碳储量比，逐溪用上段除以下段再取平均",
+      decimals: 2,
+      limit: 2,
+      step: 0.5,
+      referenceValue: 1,
+      note: "竖线标在 1，两段相等。调查从 2015 年 7 月到 2016 年 8 月，按原图的五个时段分组。",
+      sourceLabel: "Hou、Li、Wang、Li、Cao、Yang · 2023 年第 3.3 节与图 5，按均值重绘",
+      observations: [["9—10 月",1.79],["积雪期",1.37],["融雪期",1.22],["生长初期",1.32],["生长期",1.43]],
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
+    }
   }]},
   crafts: {title: "村里的手艺", articles: [{
     id: "nixi-black-pottery",
@@ -803,5 +905,24 @@ const columnLibrary = {
     },
     sources: [columnSources.nuNames, columnSources.nuMusic, columnSources.nuLibrary, columnSources.nuHills],
     related: ["nujiang-villages"]
+  }, {
+    id: "karuo-jar",
+    title: "卡若出土的陶罐，两个肚子各有一套花纹",
+    summary: "这只罐子上的黑色，有些是工匠沿着刻痕填进去的，有些是烟熏出来的。要找它出土的地方，得从昌都市区顺着澜沧江往南走。",
+    place: "karuo",
+    entry: ["karuo"],
+    sections: [
+      ["一边是折线，一边是菱形", [
+        "2025 年 3 月，《西藏商报》记者旦增玉珍从昌都的茶马广场往东走，到了昌都市博物馆。展厅里一只陶罐，口收得窄窄的，往下却鼓出两个相连的肚子。这是件仿制品。",
+        "原件藏在拉萨的西藏博物馆。把这只约 19 厘米高的罐子两边比一比，一边的折线接连折出三角形，另一边却是一串菱形。工匠先在陶胎上刻出细槽，再往槽里填朱红和黑色的矿物颜料。",
+        "罐身上还留有烟熏的痕迹，出土时就能看见修补过的印记。西藏博物馆的何晓东介绍，专家推测，人们可能在祭祀或宴饮时用过这只罐子。"
+      ]],
+      ["顺澜沧江去卡若", [
+        "看过仿制品的第二天下午，旦增玉珍一行沿国道 214 往卡若走。车窗外，楼房渐渐少了，出现了田地和裸露的红土坡。双体罐就出土在澜沧江边的卡若遗址。",
+        "从遗址里的木栈道往下看，记者还能认出半地穴式房屋的石墙和屋里的火塘。"
+      ]]
+    ],
+    sources: [columnSources.karuoWalk, columnSources.karuoPot],
+    related: ["jiegu-valleys"]
   }]}
 };

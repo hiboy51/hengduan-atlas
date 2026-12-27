@@ -72,5 +72,35 @@ const columnPhotoLinks={
       "role": "illustration",
       "title": "大水车旁，一名保洁员拿着长杆站在河里（第 1 图）"
     }
+  },
+  "karuo-jar": {
+    "1": {
+      "role": "illustration",
+      "title": "西藏博物馆藏的双体罐，左腹是折线，右腹是菱纹（第 11 图）",
+      "source": "晋美多吉 · 新华社",
+      "url": "https://www.news.cn/photo/2022-07/08/c_1128817061_11.htm",
+      "takenOn": "2022-06-29",
+      "dateEvidence": "2022 年 7 月 8 日《西藏博物馆新馆开馆》第 11 图。图注明示 6 月 29 日拍摄，西藏博物馆收藏，西藏昌都卡若遗址出土。可辨纹饰，不凭颜色判定烟炱。"
+    }
+  },
+  "bipeng-streams": {
+    "1": {
+      "role": "illustration",
+      "title": "毕棚沟，林边的溪水绕过浅色石滩（相册第 3 图）",
+      "source": "bohong796 · Flickr",
+      "url": "https://www.flickr.com/photos/bohong796/53294711017/",
+      "takenOn": "2023-10-18",
+      "dateEvidence": "作者相册 2023_10_18 Bipenggou NP 第 3 图，单图页 Taken on October 18, 2023 与标题 10-18-2023 11-02-43 AM 一致。溪段没有专名或采样点定位。"
+    }
+  },
+  "ranwu-silt": {
+    "1": {
+      "role": "illustration",
+      "title": "来古冰川，白色冰面上有两条弯曲的暗带（从首张署名照片起数，第 13 图）",
+      "source": "丁汀 · 新华社",
+      "url": "https://www.news.cn/politics/20241225/d930a0719f854fe990d5959bb68bf6aa/c.html",
+      "takenOn": "2024-12-18",
+      "dateEvidence": "2024 年 12 月 25 日《续写“天路”新传奇》来古冰川图注有摄影者与拍摄年月日。按署名照片计，跳过题头和分隔图。未细分冰舌，未拍到入湖水路。"
+    }
   }
 };

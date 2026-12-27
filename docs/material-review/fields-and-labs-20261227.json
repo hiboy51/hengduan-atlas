@@ -1,0 +1,773 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "ranwu-silt",
+      "topic": "湖边细看",
+      "title": "然乌湖，水浑的时候，盐度反倒低",
+      "selected": [
+        "ranwuField",
+        "ranwuWater"
+      ],
+      "question": "丰水期湖水为什么既浑浊又被稀释？",
+      "query": [
+        "然乌湖 盐度 清浊 丰水期 罗伦 岩屑",
+        "Ranwu Lake 2024 2025 2026 salinity TDS conductivity proglacial lake sampling Figshare"
+      ],
+      "checkedAlso": [
+        "https://www.cgs.gov.cn/tzgg/tzgg/202411/t20241119_805107.html",
+        "https://www.china-shj.org.cn/dqnh/2025/02/10/detail_2025021016915.html",
+        "https://kpwhbjb.cgl.org.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=762#page=4",
+        "https://doi.org/10.6084/m9.figshare.21376104.v1",
+        "https://www.mdpi.com/2073-4441/15/11/2119"
+      ],
+      "result": "罗伦等在季节性观察中区分了泥沙、岩屑与溶解的盐。另一论文明确怎么取得滤液。",
+      "decision": "针筒只是说明过滤，路线从冰舌接到下游；没有把两组调查并为同一份监测。来古村不充作冰前湖或样点。",
+      "limits": "季节性判断是调查者的文字概括，未见同期盐度与浊度序列、误差和逐日阈值。JGR 两次取样跨年，且盐度数值极低，单次差仅末位，未用其 PSU 画趋势。三月照片仅看湖岸，不作夏景。",
+      "paragraphEvidence": [
+        [
+          "ranwuField「然乌湖主要河流示意图」下第一段和「清浊交响」第二段，冰舌表碛、冰前湖、曲尺河。ranwuWater 2.1 及图 2a，雅弄冰川融水所成的来古冰前湖。",
+          "ranwuField 开头夏冬对照图下第二段，5—10 月透明度低，11 月清；「清浊交响」夏季冲刷岸边泥沙。"
+        ],
+        [
+          "ranwuField 第 45 页「清浊交响」首段，淡水、丰水期盐度最低。",
+          "ranwuWater 2.2 前两段，调查时段，0.45 μm 滤膜和无顶空的聚乙烯小瓶、离子分析。",
+          "ranwuWater 2.2 对滤液的离子分析，配合 ranwuField 第 45—46 页，分开说明泥沙与溶解物。"
+        ]
+      ],
+      "mapEvidence": "实看 close-rawok，2026-10-26，图面间距 30 米，来古村西北见冰舌条带及末端灰色湖面，长湖往东南有浅色滩地与窄水道。只用影像辨位，不能量水质。群组 rawok，从然乌镇经湖到来古村，村须转支路。",
+      "backToMap": {
+        "1": "laigu",
+        "2": "ranwu-lake"
+      }
+    },
+    {
+      "id": "baishuitai-layers",
+      "topic": "湖边细看",
+      "title": "白水台，第 165 道暗纹里的植物根",
+      "selected": [
+        "baishuitaiLayers",
+        "baishuitaiSeries",
+        "baishuitaiTeam"
+      ],
+      "question": "数出 192 个雨季和旱季之后，怎样给白水台的钙华排年份？",
+      "query": [
+        "白水台 年纹层 太阳活动 钙华 雨旱季 2024 2025 2026",
+        "Baishuitai white dark laminae 1510 1701 W192 D165 Figshare 10Be sample thickness"
+      ],
+      "checkedAlso": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S1367912025003359",
+        "https://api.crossref.org/works/10.1029/2023GL107434",
+        "https://api.figshare.com/v2/articles/25249030/versions/2",
+        "https://api.datacite.org/dois/10.6084/m9.figshare.25249030.v2"
+      ],
+      "result": "老钙华的明暗层对应旱季和雨季，暗层里的根帮助初定沉积年代，白层铍十记录另有约 11 年周期。",
+      "decision": "只比连续白层厚度，不把一整对深浅纹都算入。校正过的铍十浓度才对应太阳活动，厚度图不用于周期分析。",
+      "limits": "古钙华剖面的白层厚度和地图上活动水池的高度、池边数无关。测年需要根随坡面水同沉积这一解释。原论文直链部分时段限流，另可从作者团队链接及 Figshare 原始数据核查。",
+      "paragraphEvidence": [
+        [
+          "baishuitaiLayers 2.1，泉水钙离子、碳酸氢根和二氧化碳逸散。白地村与台地关系见现有 sanba。",
+          "baishuitaiLayers 2.2，fossil travertine、长约 250 厘米，白暗成对，2.1 解释纹层。",
+          "baishuitaiLayers 2.1—2.2，雨季 5—10 月、旱季 11 月至次年 4 月。"
+        ],
+        [
+          "baishuitaiLayers 2.2，192 对，W、D 各 192 块。2.4 取 D165 暗层。",
+          "baishuitaiLayers 2.4，根的沉积解释与碳十四约束。",
+          "baishuitaiLayers 2.4 及 3 节，铍十与碳十四生成速率比对。baishuitaiSeries 表 Sheet1 A7、B7、M7 与 A8、B8、M8，W190=5 毫米、W189=15 毫米。"
+        ],
+        [
+          "baishuitaiLayers 引言、2.1；baishuitaiTeam 图 2，宇宙射线、大气降水和泉水。",
+          "baishuitaiLayers 图 3 与 S10 相关讨论、结论；baishuitaiTeam 研究结果段，外源铍十、铁钾校正，约 11.3 年信号。"
+        ]
+      ],
+      "mapEvidence": "实看 close-baishuitai，2026-10-18，图面间距 20 米，白地村西北的林地有浅色坡地，东南为村和田。池唇以外链原帖为准，影像不能找古钙华取样面。",
+      "backToMap": {
+        "1": "baishuitai"
+      }
+    },
+    {
+      "id": "bipeng-streams",
+      "topic": "山野生灵",
+      "title": "毕棚沟，溪底的泥为什么要摊在白纸上？",
+      "selected": [
+        "bipengStudy"
+      ],
+      "question": "把溪底的泥样摊在白纸上，怎样比较上、下段每平方米留住多少有机碳？",
+      "query": [
+        "Bipenggou forest stream sediments hard white paper 15 2015 stock upstream downstream Fig 5",
+        "毕棚沟 林溪 沉积物 有机碳 四川 15 条 论文 2025 2026"
+      ],
+      "checkedAlso": [
+        "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/pdf#page=7"
+      ],
+      "result": "上、下段单位面积有机碳储量比先逐溪算，再平均，9—10 月平均比最大。",
+      "decision": "改取 3.3 节与图 5 一致的比值，不引摘要和 3.2 节互有分歧的绝对储量、平均量和最低期。没把所有溪流都说成上段更多。",
+      "limits": "原文 3.3 节说部分溪流小于 1，4.2 节讨论写 all above 1，依结果分清单溪与平均值。图 5 画了误差线，图注未定义误差类型，不从像素反推。15 条溪的水流和落叶输入无可分离的单一因果。",
+      "paragraphEvidence": [
+        [
+          "现有 bipeng 群组、lixiao 游线和图钉顺序，bipengStudy 2.1—2.2 研究对象为林溪。石缝作观察提示。",
+          "bipengStudy 图 5 图注给 2015-07-11 至 2016-08-02，2.2 给 3600—3700 米、常流 15 溪、每溪三段、一平方米、0—5 厘米五份混样，每处采三份样品。",
+          "bipengStudy 2.2，65 ℃ 烘至恒重、硬白纸板挑砾、玻璃棒与过筛。"
+        ],
+        [
+          "bipengStudy 2.3，单位质量浓度、厚度和容重换算单位面积储量。",
+          "bipengStudy 3.3 及图 5，先求同一溪流上段与下段之比，然后在 15 条溪间平均。",
+          "bipengStudy 3.3 与 PDF 第 7 页图 5 实看，9—10 月 1.79，融雪期 1.22，单溪有小于 1 的比值。"
+        ]
+      ],
+      "mapEvidence": "实看 close-bipeng，2026-05-05，图面间距 25 米。龙王海两侧为深色林地。已收两湖仅用于定位谷地；不在湖面画林溪采样点。沟口的入口保留给 lixiao-road，反向延伸到理小路。",
+      "backToMap": {
+        "1": "longwang-hai"
+      }
+    },
+    {
+      "id": "karuo-jar",
+      "topic": "村里的手艺",
+      "title": "卡若出土的陶罐，两个肚子各有一套花纹",
+      "selected": [
+        "karuoWalk",
+        "karuoPot"
+      ],
+      "question": "昌都展出的双体罐和卡若出土的原件各能看出什么？",
+      "query": [
+        "昌都 博物馆 双体陶罐 仿制品 记者 卡若 2025 2026",
+        "何晓东 双体陶罐 血脉相连的见证 光明日报 烟熏 修补"
+      ],
+      "checkedAlso": [
+        "https://e.xzxw.com/xzrb/202512/26/f83138f6-8d8a-49be-975e-3c04a80762c7.pdf#page=1",
+        "https://www.xizang.gov.cn/xwzx_406/bmkx/202512/t20251226_516121.html"
+      ],
+      "result": "以记者第一天在昌都看仿制品、次日去卡若遗址为线索，加入西藏博物馆原件的刻纹和使用痕迹。",
+      "decision": "器物用途保留专家推测；火塘和罐上的烟熏没有证据对应，不说正是这处火塘熏的。卡若镇只看河谷，不把镇、遗址或博物馆并成一点。",
+      "limits": "仅证 2025 年 3 月的现场和 12 月的馆方讲解。没有确认今天展品位置、开馆时段、公交、展厅动线，不建议把镇区照片当遗址或原件图。",
+      "paragraphEvidence": [
+        [
+          "karuoWalk 2025-03-28 上午旧城段，广场东行、市博展品形制、仿制品与原罐所在。",
+          "karuoPot 首二段，约 19 厘米、三角折线和菱形纹、先刻后填朱墨。",
+          "karuoPot 第 4 段，烟熏、出土时带修补痕、何晓东转述专家对祭祀或宴飨的推测。"
+        ],
+        [
+          "karuoWalk 第二天下午，从城区走国道 214，楼房到田地和红土坡；karuoPot 第 3 段，澜沧江畔出土。",
+          "karuoWalk 第二天下午第二段，木栈道、半地穴式房屋石墙、火塘。"
+        ]
+      ],
+      "mapEvidence": "实看 close-karuo，2026-10-26，图面间距 45 米，城区汇流后澜沧江向南到卡若，再转向东南。此前 qamdo-town 的入口属 jiegu-valleys，本文仅在卡若镇设入口。",
+      "backToMap": {
+        "1": "qamdo-town",
+        "2": "karuo"
+      }
+    }
+  ],
+  "text": {
+    "https://zrzykpywh.magtechjournal.com/article/2025/2096-9791/2096-9791-44-3-42.shtml": {
+      "published": "2025",
+      "evidence": "罗伦、谢威、曾颖、白攀、曾广川、李超《然乌湖的四季之歌：清与浊的交响》，《自然资源科普与文化》2025 年第 3 期，42—47 页，期刊网页题名、卷期和印本页脚。只知年和期，未从期号倒推月份。2024-11-15 中国地质调查局已公示同题作品，未载全文。中国地球科学科普网同题稿仅标 2025-02-10 上传，11 月同题稿不续期。季节与盐度只用调查者文字判断。"
+    },
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JG007774": {
+      "published": "2024-04-16",
+      "evidence": "Meizhuang Zhu 等《Glacier-Fed Lakes Are Significant Sinks of Carbon Dioxide in the Southeastern Tibetan Plateau》，JGR Biogeosciences，doi:10.1029/2023JG007774，原刊 First published。第 2.1 节及图 2a 核来古冰前湖和然乌湖，第 2.2 节核 2018 年 11 月、2020 年 8 月和 0.45 微米针筒滤膜。水样跨流域，全文总数不套用到然乌。"
+    },
+    "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029%2F2023GL107434": {
+      "published": "2024-03-07",
+      "evidence": "徐洪阳、Hiroko Miyahara 等，Geophysical Research Letters 51，e2023GL107434，Wiley 与 Crossref 的 published-online 2024-03-07，纸刊 03-16。第 2.1、2.2、2.4 节，图 1、图 3 及补图 S10 对应讨论，老钙华剖面、明暗年纹、暗层 D165 的根、铍十与太阳活动。"
+    },
+    "https://doi.org/10.6084/m9.figshare.25249030.v2": {
+      "published": "2024-02-27",
+      "evidence": "Hongyang Xu 等 10 人《Annual travertine 10Be data for 1510-1701 CE》，Figshare DOI 10.6084/m9.figshare.25249030.v2，作者公开数据的第二版，Figshare API published_date 为 2024-02-27T05:07:11Z。用的是本文所引原数据集的版本日期，工作簿中的 02-26 为表内最后更新。Sheet1 只取 A、B、M 列，按编号核白层样品厚度。DataCite 登记为 CC BY 4.0。"
+    },
+    "https://geo.ecnu.edu.cn/f1/bd/c42636a782781/page.htm": {
+      "published": "2024-03-13",
+      "evidence": "华东师范大学地理科学学院《华东师范大学地理科学学院周立旻教授团队在GRL发表最新成果》原页发布时间。研究者中文解读第 2—5 段及图 1 至 4 的文字说明，白水台钙华中的铍十、铁与钾校正和约 11.3 年周期。图片无拍摄日期，不作专题实拍。"
+    },
+    "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full": {
+      "published": "2023-06-06",
+      "evidence": "Jianfeng Hou、Fei Li、Zhihui Wang 等，Frontiers in Ecology and Evolution 11，1093448，期刊原页和 PDF 首页 PUBLISHED。2.1—2.3 节查毕棚沟取样与估算，3.3 节核上、下段储量比。图 5 在 PDF 第 7 页，注记 2015-07-11 至 2016-08-02，核过柱序与显著性字母。"
+    },
+    "https://e.xzxw.com/xzsb/202504/14/content_303051.html": {
+      "published": "2025-04-14",
+      "evidence": "《西藏商报》旦增玉珍《漫步藏东寻访昌都的历史与烟火》，数字报原版和正文，3 月 27 日晚抵昌都，第一天从茶马广场到昌都市博物馆见仿制品，第二天下午走国道 214 到遗址木栈道。未以此稿作今日开放或通行承诺。"
+    },
+    "https://epaper.gmw.cn/gmrb/html/2025-12/21/nw.D110000gmrb_20251221_5-01.htm": {
+      "published": "2025-12-21",
+      "evidence": "傅强、尕玛多吉《双体陶罐：血脉相连的见证》，《光明日报》2025 年 12 月 21 日第 01 版。西藏博物馆典藏研究部何晓东讲解原罐，器形、纹饰、烟熏和修补见正文第 1—4 段。12 月 26 日《西藏日报》第 02 版文末明注转载，不续期。"
+    }
+  },
+  "images": {
+    "sources": {
+      "cer": {
+        "url": "https://commons.wikimedia.org/wiki/Category:Ceramics_in_the_Tibet_Museum",
+        "title": "Category:Ceramics in the Tibet Museum - Wikimedia Commons",
+        "reason": "西藏博物馆陶瓷分类无匹配双体陶罐。"
+      },
+      "kmusc": {
+        "url": "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202504/67bd17eb08c84a3aa71f4151b9af740b.shtml",
+        "title": "这份二日游攻略，带你畅游昌都→_文旅新闻_昌都市文化和旅游局（市文物局）",
+        "reason": "昌都市文旅局 2025-04-03，文中 3 月 28 日到馆，图见 kmusc-i14.jpg，文中明确为仿制品。此页没有独立摄影署名。"
+      },
+      "kar": {
+        "url": "https://e.xzxw.com/xzsb/202504/14/content_303051.html",
+        "title": "漫步藏东寻访昌都的历史与烟火",
+        "reason": "西藏商报 2025-04-14 有图记者署名，网页版照片为广场，不能据此为另一个网页的仿制品配摄影者。"
+      },
+      "kar2": {
+        "url": "https://epaper.gmw.cn/gmrb/html/2025-12/21/nw.D110000gmrb_20251221_5-01.htm",
+        "title": "【晒晒咱的镇馆之宝36】双体陶罐：血脉相连的见证-光明日报-光明网",
+        "reason": "西藏博物馆供图，没有拍摄时间。"
+      },
+      "kchin": {
+        "url": "https://www.chinanews.com.cn/gn/2025/11-17/10517075.shtml",
+        "title": "东西问丨霍巍：中国西藏考古，如何从“追赶”到“引领”？-中新网",
+        "reason": "2025-07-15，张祥毅，画面为其他器物。"
+      },
+      "knew": {
+        "url": "https://cpc.people.com.cn/n1/2026/0914/c64387-40798592.html",
+        "title": "石榴花开 籽籽同心｜西藏昌都：卡若遗址见证各民族交往交流交融--新闻报道-中国共产党新闻网",
+        "reason": "未见可核拍摄日期的石墙、火塘指定机位。"
+      },
+      "ksp": {
+        "url": "https://www.chinanews.com.cn/txy/2026/09-14/10696221.shtml",
+        "title": "【石榴花开 籽籽同心】从卡若遗址看高原文明的交流与融合-中新网",
+        "reason": "卡若遗址报道，未建立栈道近看石墙和火塘的完整拍摄时间证据。"
+      },
+      "kvis": {
+        "url": "https://news.cjn.cn/bsy/wl_20088/202308/t4661999.htm",
+        "title": "403",
+        "reason": "无登录 403。"
+      },
+      "kw": {
+        "url": "https://news.cjn.cn/bsy/wl_20088/202308/t4644972.htm",
+        "title": "403",
+        "reason": "无登录 403。"
+      },
+      "kk0": {
+        "url": "https://www.meipian.cn/54b2nirc",
+        "title": "西藏博物馆",
+        "reason": "未核器物拍摄日。"
+      },
+      "kk1": {
+        "url": "https://www.meipian.cn/5et9ccdy",
+        "title": "去拉萨点了个卯",
+        "reason": "未核器物拍摄日。"
+      },
+      "bai": {
+        "url": "https://commons.wikimedia.org/wiki/Category:Baishuitai",
+        "title": "Category:Baishuitai - Wikimedia Commons",
+        "reason": "分类仅见 2018 全景和较旧照片。"
+      },
+      "baiCC": {
+        "url": "https://commons.wikimedia.org/wiki/File:Baishuitai,_Yunnan,_China.jpg",
+        "title": "File:Baishuitai, Yunnan, China.jpg - Wikimedia Commons",
+        "reason": "2005-07-01，超窗。"
+      },
+      "bai5": {
+        "url": "https://www.news.cn/photo/20250627/46beaa7509a84e0f8afe9683604e51cf/c.html",
+        "title": "云南香格里拉：白水台秀美如画-新华网",
+        "reason": "新华社浦超 2025-06-26 航拍，不能辨认年层或采样处。"
+      },
+      "bpC": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E7%95%A2%E6%A3%9A%E6%BA%9D_Bipenggou_Valley_1.jpg",
+        "title": "File:畢棚溝 Bipenggou Valley 1.jpg - Wikimedia Commons",
+        "reason": "2013-10-13，超窗。"
+      },
+      "bpC2": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%AF%95%E6%A3%9A%E6%B2%9F.jpg",
+        "title": "File:毕棚沟.jpg - Wikimedia Commons",
+        "reason": "2019-10-06，超窗。"
+      },
+      "bp": {
+        "url": "https://commons.wikimedia.org/wiki/Category:Bipeng_Valley",
+        "title": "Category:Bipeng Valley - Wikimedia Commons",
+        "reason": "毕棚沟分类未见近五年匹配照片。"
+      },
+      "raw": {
+        "url": "https://commons.wikimedia.org/wiki/Category:Rakwa_Tso",
+        "title": "Category:Rakwa Tso - Wikimedia Commons",
+        "reason": "然乌湖分类未见可核近期匹配机位。"
+      },
+      "rawC": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E7%84%B6%E4%B9%8C%E6%B9%962.jpg",
+        "title": "File:然乌湖2.jpg - Wikimedia Commons",
+        "reason": "2012-05-12，超窗。"
+      },
+      "rawC2": {
+        "url": "https://commons.wikimedia.org/wiki/File:Ranwu_lake.jpg",
+        "title": "File:Ranwu lake.jpg - Wikimedia Commons",
+        "reason": "2011-08-02，超窗。"
+      },
+      "lg": {
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%A5%E5%8F%A4%E5%86%B0%E5%B7%9D%E7%BE%A4.jpg",
+        "title": "File:来古冰川群.jpg - Wikimedia Commons",
+        "reason": "2012-03-15，超窗。"
+      },
+      "craw": {
+        "url": "https://you.ctrip.com/travels/yunnan100007/4148421.html",
+        "title": "庆祝退休-自驾219国道-风光无限两万里 - 云南游记攻略【携程攻略】",
+        "reason": "同文混用较早行程，未建立单图对应日期。"
+      },
+      "researchS": {
+        "url": "https://geo.ecnu.edu.cn/f1/bd/c42636a782781/page.htm",
+        "reason": "研究图件不能代替拍摄时间可核的野外取样、D165 根或实验过程。"
+      },
+      "researchB": {
+        "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full",
+        "reason": "调查为 2015—2016 年，原调查现场照超窗，文章日期不能为原片续期。"
+      }
+    },
+    "uses": [
+      {
+        "dest": "place/karuo-jar",
+        "subject": "昌都，一只陶罐，两个肚子",
+        "queries": [
+          "卡若遗址 栈道 半地穴 房屋 火塘 2025 2026",
+          "卡若遗址遗址博物馆 摄影"
+        ],
+        "checked": [
+          "knew",
+          "ksp",
+          "kw",
+          "kvis",
+          "kxin"
+        ],
+        "chosen": [],
+        "result": "卡若遗址现场留缺，馆藏器物另列。"
+      },
+      {
+        "dest": "cover/karuo-jar",
+        "subject": "昌都，一只陶罐，两个肚子",
+        "queries": [
+          "site:commons.wikimedia.org Karuo pottery Tibet Museum",
+          "Flickr Karub Karuo double pottery 2023 2024 2025 2026"
+        ],
+        "checked": [
+          "cer",
+          "kxin",
+          "kk0",
+          "kk1"
+        ],
+        "chosen": [],
+        "result": "没有已确认可嵌的双体陶罐或现场照。"
+      },
+      {
+        "dest": "illustration/karuo-jar/1",
+        "subject": "一边是折线，一边是菱形",
+        "queries": [
+          "卡若 双体陶罐 摄 西藏博物馆 新华社",
+          "昌都市博物馆 双体罐 仿制品 2025"
+        ],
+        "checked": [
+          "kxin",
+          "kmusc",
+          "kar",
+          "kar2",
+          "kchin",
+          "kk0",
+          "kk1"
+        ],
+        "chosen": [
+          "kxin"
+        ],
+        "result": "原件藏馆和出土地见原图说明。昌都市博物馆仿品缺单图摄影人，不作替换。"
+      },
+      {
+        "dest": "illustration/karuo-jar/2",
+        "subject": "顺澜沧江去卡若",
+        "queries": [
+          "卡若遗址 木栈道 石墙 火塘 2025 2026",
+          "昌都 214 卡若遗址 火塘 记者 摄"
+        ],
+        "checked": [
+          "knew",
+          "ksp",
+          "kar",
+          "kmusc",
+          "kvis",
+          "kw"
+        ],
+        "chosen": [],
+        "result": "留缺。未确认栈道上能辨石墙、火塘且有拍摄日期的实拍。"
+      },
+      {
+        "dest": "place/baishuitai-layers",
+        "subject": "白水台，第 165 道暗纹里的植物根",
+        "queries": [
+          "香格里拉 白水台 CICPHOTO 牟超 2026",
+          "白水台 2025 摄 浦超"
+        ],
+        "checked": [
+          "baiold2",
+          "bai5",
+          "baif2"
+        ],
+        "chosen": [
+          "baiold2"
+        ],
+        "result": "已有地点图可辨池沿。"
+      },
+      {
+        "dest": "cover/baishuitai-layers",
+        "subject": "白水台，第 165 道暗纹里的植物根",
+        "queries": [
+          "site:commons.wikimedia.org Baishuitai",
+          "site:flickr.com 白水台 Baishuitai 2025 Creative Commons"
+        ],
+        "checked": [
+          "bai",
+          "baiCC",
+          "baif2",
+          "baiold2"
+        ],
+        "chosen": [],
+        "result": "Commons 旧照超窗，Flickr 有非商业及相同方式共享条件，未确认可直接嵌。"
+      },
+      {
+        "dest": "illustration/baishuitai-layers/1",
+        "subject": "雨季留下一道褐色",
+        "queries": [
+          "白水台 钙华 阶坎 白地村 2025 2026",
+          "Baishuitai pools terraces 2025"
+        ],
+        "checked": [
+          "baiold2",
+          "baif2",
+          "bai5"
+        ],
+        "chosen": [
+          "baiold2"
+        ],
+        "result": "复用 fieldReferences 现有地标图，观察池沿。暗层与白层切面实拍留缺。"
+      },
+      {
+        "dest": "illustration/baishuitai-layers/2",
+        "subject": "给这些细纹定年代",
+        "queries": [
+          "白水台 纹层 钙华 样品 采样 取样 拍摄 徐洪阳 周立旻 2025 2024 科考 现场",
+          "白水台 D165 钙华 根"
+        ],
+        "checked": [
+          "researchS",
+          "baiold2"
+        ],
+        "chosen": [],
+        "result": "未见有拍摄日及署名的该样品切面、植物根或编号图。"
+      },
+      {
+        "dest": "illustration/baishuitai-layers/3",
+        "subject": "从白水台看到太阳",
+        "queries": [
+          "白水台 铍10 太阳活动 钙华 徐洪阳 周立旻 2024 2025"
+        ],
+        "checked": [
+          "researchS",
+          "bai5"
+        ],
+        "chosen": [],
+        "result": "未核到相应团队及日期的取样分析实拍。"
+      },
+      {
+        "dest": "place/bipeng-streams",
+        "subject": "毕棚沟，溪底的泥为什么要摊在白纸上？",
+        "queries": [
+          "龙王海 磐羊湖 C视觉 2024 2023"
+        ],
+        "checked": [
+          "bpa",
+          "bpb"
+        ],
+        "chosen": [
+          "bpa",
+          "bpb"
+        ],
+        "result": "两个独立地标各用原照。"
+      },
+      {
+        "dest": "cover/bipeng-streams",
+        "subject": "毕棚沟，溪底的泥为什么要摊在白纸上？",
+        "queries": [
+          "site:commons.wikimedia.org Bipeng Valley Bipenggou",
+          "site:flickr.com Bipenggou NP 2023"
+        ],
+        "checked": [
+          "bp",
+          "bpC",
+          "bpC2",
+          "bp3",
+          "bp6"
+        ],
+        "chosen": [],
+        "result": "旧照超窗，近照保留所有权利。"
+      },
+      {
+        "dest": "illustration/bipeng-streams/1",
+        "subject": "一平方米溪底",
+        "queries": [
+          "site:scph.cn 毕棚沟 溪流 小溪 2025 2024",
+          "site:meipian.cn 毕棚沟 小溪 2024 2025",
+          "Flickr Bipenggou NP 2023"
+        ],
+        "checked": [
+          "bp3",
+          "bp6",
+          "bpa",
+          "bpb",
+          "researchB"
+        ],
+        "chosen": [
+          "bp3"
+        ],
+        "result": "林下浅溪仅供看石滩，勿认作研究样地。建议撤下本节的龙王海湖面链接，独立地标仍保留。"
+      },
+      {
+        "dest": "illustration/bipeng-streams/2",
+        "subject": "上游和下游，各留住多少",
+        "queries": [
+          "毕棚沟 林溪 采样 样地 野外 毕棚沟森林生态站 四川农业大学 碳 2024 2023 2025"
+        ],
+        "checked": [
+          "bp3",
+          "bp6",
+          "researchB"
+        ],
+        "chosen": [],
+        "result": "无证据将两图判为同一林溪的上、下段，原采样期超窗。"
+      },
+      {
+        "dest": "place/ranwu-silt",
+        "subject": "然乌湖，水浑了，盐度却低了",
+        "queries": [
+          "然乌湖 2024 3月 八宿 游记 site:meipian.cn",
+          "然乌湖 浑浊 7月 8月 夏天 旅行"
+        ],
+        "checked": [
+          "ra7",
+          "ra6",
+          "craw"
+        ],
+        "chosen": [
+          "ra7",
+          "ra6"
+        ],
+        "result": "实际核对两处原帖。建议夏季照按有据行程区间追加为地标外链。"
+      },
+      {
+        "dest": "cover/ranwu-silt",
+        "subject": "然乌湖，水浑了，盐度却低了",
+        "queries": [
+          "site:commons.wikimedia.org Rakwa Tso Ranwu lake 来古冰川群",
+          "Ranwu Lake glacier Flickr"
+        ],
+        "checked": [
+          "raw",
+          "rawC",
+          "rawC2",
+          "lg",
+          "lx",
+          "ra6"
+        ],
+        "chosen": [],
+        "result": "两张湖照和一张冰川照超窗，近期原帖未获嵌入许可。"
+      },
+      {
+        "dest": "illustration/ranwu-silt/1",
+        "subject": "从冰舌到湖岸",
+        "queries": [
+          "来古冰川 雅隆 冰前湖 冰舌 新华社记者 摄 2024 2025 来古 雅弄",
+          "然乌湖 3月 冰 八宿"
+        ],
+        "checked": [
+          "lx",
+          "ra7",
+          "lg"
+        ],
+        "chosen": [
+          "lx",
+          "ra7"
+        ],
+        "result": "保留湖面，另用来古冰川照片看冰面暗带。雅弄冰舌至河口一线没有同框证据。"
+      },
+      {
+        "dest": "illustration/ranwu-silt/2",
+        "subject": "滤过的水留在瓶子里",
+        "queries": [
+          "然乌湖 鲁朗 浑浊 7月 8月 2024年 游记 摄 site:meipian.cn",
+          "然乌湖 水样 过滤 采样"
+        ],
+        "checked": [
+          "ra6",
+          "ra7",
+          "craw"
+        ],
+        "chosen": [
+          "ra6"
+        ],
+        "result": "仅水色，不能与早春图作定量对比。2018、2020 取样当时的照片超窗，滤膜工序留缺。可将本图移到第一节与早春照同列。"
+      }
+    ],
+    "selection": {
+      "karuo-jar": {
+        "1": {
+          "role": "illustration",
+          "title": "西藏博物馆藏的双体罐，左腹是折线，右腹是菱纹（第 11 图）",
+          "source": "晋美多吉 · 新华社",
+          "url": "https://www.news.cn/photo/2022-07/08/c_1128817061_11.htm",
+          "takenOn": "2022-06-29",
+          "dateEvidence": "2022 年 7 月 8 日《西藏博物馆新馆开馆》第 11 图。图注明示 6 月 29 日拍摄，西藏博物馆收藏，西藏昌都卡若遗址出土。可辨纹饰，不凭颜色判定烟炱。"
+        }
+      },
+      "bipeng-streams": {
+        "1": {
+          "role": "illustration",
+          "title": "毕棚沟，林边的溪水绕过浅色石滩（相册第 3 图）",
+          "source": "bohong796 · Flickr",
+          "url": "https://www.flickr.com/photos/bohong796/53294711017/",
+          "takenOn": "2023-10-18",
+          "dateEvidence": "作者相册 2023_10_18 Bipenggou NP 第 3 图，单图页 Taken on October 18, 2023 与标题 10-18-2023 11-02-43 AM 一致。溪段没有专名或采样点定位。"
+        }
+      },
+      "ranwu-silt": {
+        "1": {
+          "role": "illustration",
+          "title": "来古冰川，白色冰面上有两条弯曲的暗带（从首张署名照片起数，第 13 图）",
+          "source": "丁汀 · 新华社",
+          "url": "https://www.news.cn/politics/20241225/d930a0719f854fe990d5959bb68bf6aa/c.html",
+          "takenOn": "2024-12-18",
+          "dateEvidence": "2024 年 12 月 25 日《续写“天路”新传奇》来古冰川图注有摄影者与拍摄年月日。按署名照片计，跳过题头和分隔图。未细分冰舌，未拍到入湖水路。"
+        }
+      }
+    },
+    "extra": {
+      "ranwu-lake": [
+        {
+          "role": "place",
+          "title": "夏天的然乌湖，草岸和小岛之间是灰褐色的水（正文第 23 图，含路线图）",
+          "source": "云游记 · 美篇",
+          "url": "https://www.meipian.cn/4c24rspj",
+          "takenOn": "2022-07-04/2022-08-01",
+          "dateEvidence": "《云游记｜2022西藏自驾之旅》7 月出发，行程第 3 天过东达山时仍为 7 月，第 4 天到然乌，按最早 7 月 1 日出发和最晚 7 月 31 日过东达山取界，未见确切日。自线路图起数静图，八宿至然乌段吃完饭办入住一段上方，下一图为航拍。仅作水色观察。"
+        }
+      ]
+    },
+    "note": "来古冰面不替然乌湖；三月和夏季为不同年份和机位。白水台实拍不用于代表取样切面。毕棚沟只认沟中林溪和两湖所在山谷。陶器只看原件，卡若图钉落在镇区。"
+  },
+  "series": {
+    "baishuitai-layers": {
+      "section": 2,
+      "source": "baishuitaiSeries",
+      "caption": "白水台连续六个旱季的白层厚度 · 毫米",
+      "decimals": 0,
+      "limit": 15,
+      "step": 3,
+      "note": "年份按研究团队的测年结果标注。每根条只量一个旱季留下的白层。",
+      "sourceLabel": "徐洪阳等 · Figshare 原表，CC BY 4.0，摘取六行重绘",
+      "sourceUrl": "https://doi.org/10.6084/m9.figshare.25249030.v2",
+      "credit": "徐洪阳（Hongyang Xu）等 10 人，Annual travertine 10Be data for 1510-1701 CE，Figshare 第 2 版，2024-02-27，CC BY 4.0。选取年份、白层编号及厚度，另行绘图。",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "fields": [
+        "year CE",
+        "thickness mm"
+      ],
+      "observations": [
+        [
+          1510,
+          14
+        ],
+        [
+          1511,
+          12
+        ],
+        [
+          1512,
+          5
+        ],
+        [
+          1513,
+          15
+        ],
+        [
+          1514,
+          10
+        ],
+        [
+          1515,
+          15
+        ]
+      ],
+      "locator": "Sheet1 A5:A10, B5:B10, M5:M10。W192—W187。出处图 1g 仅供核对，数据取原表。",
+      "limits": "W 序列只对应白层，不累加成剖面总长或整年厚度。原表没有厚度误差栏。没有把其他字段误差放到这个图里。对比厚度不说明铍十浓度或太阳活动。"
+    },
+    "bipeng-streams": {
+      "section": 2,
+      "source": "bipengStudy",
+      "caption": "15 条溪的有机碳储量比，逐溪用上段除以下段再取平均",
+      "decimals": 2,
+      "limit": 2,
+      "step": 0.5,
+      "referenceValue": 1,
+      "note": "2015 年 7 月至 2016 年 8 月。每条溪用上段除以下段，取 15 条溪的平均值。1 表示两段相等。",
+      "sourceLabel": "Jianfeng Hou 等 · 2023 年，正文 3.3 节与图 5，按均值重绘",
+      "sourceUrl": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full",
+      "fields": [
+        "sampling period",
+        "mean upstream/downstream stock ratio, dimensionless"
+      ],
+      "observations": [
+        [
+          "9—10 月",
+          1.79
+        ],
+        [
+          "积雪期",
+          1.37
+        ],
+        [
+          "融雪期",
+          1.22
+        ],
+        [
+          "生长初期",
+          1.32
+        ],
+        [
+          "生长期",
+          1.43
+        ]
+      ],
+      "periods": [
+        [
+          "LGS",
+          "9—10 月"
+        ],
+        [
+          "SSC",
+          "11 月至次年 4 月"
+        ],
+        [
+          "SMS",
+          "4—5 月"
+        ],
+        [
+          "EGS",
+          "5—6 月"
+        ],
+        [
+          "GS",
+          "7—8 月"
+        ]
+      ],
+      "locator": "3.3 节逐个给数，PDF 第 7 页图 5 复核 LGS SSC SMS EGS GS 和分组 a b b b b，原调查 2015-07-11 至 2016-08-02。",
+      "limits": "图中误差线未注明误差类型，3.3 节未列其数值。仅重绘均值，不给 ±，不比较 b 组显著性。五期按原图次序排，月份有重叠，用分组图，不连成等距时间序列。",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "checks": [
+    "逐行从原始表复取 192 组年份、白层号与白层厚度。首六行厚度为 14、12、5、15、10、15 毫米。",
+    "Frontiers 原刊 PDF 第 7 页、正文第 3.3 节及署名许可，图中仅保留五个均值。",
+    "直门达第 3 幅原图署新华社发，只称刊发，不推断摄影者。"
+  ],
+  "excluded": {
+    "ranwu": "仅用于判断，不作图。两季不在同一年、非同定点，未见同步浊度。PSU 只差末位，未核到适用于如此低盐度的校正精度，电导率亦不能当作含盐量。不要把这份表的日期套在中国地质调查局的报告上。"
+  }
+}
