@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from overview_pack import asset, overview_pack, story_photographs
+from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
 ENTRY = PROJECT / "src/index.html"
@@ -46,6 +47,8 @@ def expand(path, stack=(), overrides=None):
                 del entry["dateEvidence"]
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
+    if path == SATELLITE_PLATES:
+        return satellite_plate_runtime()
     if path == PHOTO_SCRIPT:
         return landmark_photo_runtime()
     text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
@@ -57,6 +60,28 @@ def expand(path, stack=(), overrides=None):
             text = re.sub(r"^[ \t]*/\*(?![!])(?:(?!\*/).)*\*/[ \t]*$", "", text, flags=re.M | re.S)
             text = "\n".join(line.strip() for line in text.splitlines() if line.strip()) + "\n"
     return text
+
+
+SATELLITE_PLATES = PROJECT / "content/satellite-plates.js"
+
+
+def satellite_plate_runtime(destination=None, bundles=None):
+    entries = read_literal(SATELLITE_PLATES)
+    for key, plate in entries.items():
+        if "file" in plate:
+            payload = crop_bytes(PROJECT / "data/imagery", plate)
+            # Retain the footprint and checksums in the audit file. Only the
+            # dimensions and credit go into the client alongside the picture.
+            entries[key] = plate = dict(caption=plate["caption"], scene={
+                name: plate["scene"][name] for name in ("w", "h", "acquired", "source", "step")
+            })
+        elif destination:
+            payload = b64decode(bundles[plate["tile"]]["image"].split(",")[1])
+        else:
+            continue  # The offline map already holds this tile's full WebP.
+        plate["src"] = (asset(destination, "scene-" + key, "webp", payload) if destination else
+                        "data:image/webp;base64," + b64encode(payload).decode("ascii"))
+    return "const satellitePlates=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
 PHOTO_MANIFEST = PROJECT / "data/imagery/landmark-photos.json"
@@ -145,13 +170,7 @@ def streaming_assets(destination):
         light_file: light_declaration + "=" + json.dumps(light, separators=(",", ":")) + ";\n"
     }
     # Reuse the original WebP for the reading panel without fetching a terrain bundle.
-    plates = PROJECT / "content/satellite-plates.js"
-    declaration, entries = plates.read_text().split("=", 1)
-    entries = json.loads(entries.strip().removesuffix(";"))
-    for key, plate in entries.items():
-        image = bundles[plate["tile"]]["image"]
-        plate["src"] = asset(destination, "scene-" + key, "webp", b64decode(image.split(",")[1]))
-    overrides[plates] = declaration + "=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
+    overrides[SATELLITE_PLATES] = satellite_plate_runtime(destination, bundles)
     for path, (declaration, entries) in files.items():
         for name, entry in entries.items():
             photo_basemap = name in {"overview-context", "regional"}

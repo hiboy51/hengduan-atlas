@@ -8,6 +8,11 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from .seasonal import check_pair
+else:
+    from seasonal import check_pair
+
 ROOT = Path(__file__).resolve().parents[1]
 IMAGERY = ROOT / "data/imagery"
 
@@ -110,6 +115,9 @@ def satellite_records():
             continue
         for key, record in read_literal(path).items():
             yield path.name + "/" + key, record
+    for key, plate in read_literal(ROOT / "content/satellite-plates.js").items():
+        if "file" in plate:
+            yield "seasonal/" + key, plate["scene"]
     rims = json.loads((IMAGERY / "satellite-rims.json").read_text())["tiles"]
     if rims.keys() != read_literal(IMAGERY / "satellite-rims.js").keys():
         raise ValueError("Satellite surround image and provenance lists differ")
@@ -193,7 +201,7 @@ def media_uses(photos, tiles):
             if label in photos:
                 return f"{slot}/{label}", label
             if kind == "satellite" and key in plates:
-                tile = plates[key]["tile"]
+                tile = plates[key].get("tile", key)
                 if tile in tiles:
                     return f"{slot}/{label}/{tile}", tiles[tile]
         raise ValueError(f"Missing image for {slot}: {key}")
@@ -209,8 +217,12 @@ def media_uses(photos, tiles):
                 raise ValueError(f"Missing section for {name} in {slug}")
         for section, plate in article.get("fieldPhotos", {}).items():
             slot = f"article/{slug}/{section}"
+            if "compare" in plate:
+                check_pair(plates, plate.get("satellite"), plate["compare"])
             if "satellite" in plate:
                 yield picture(slot, plate["satellite"], ("satellite",))
+                if "compare" in plate:
+                    yield picture(slot, plate["compare"], ("satellite",))
             else:
                 yield picture(slot, plate.get("key"), ("landmark",))
         for section, (place, role) in article.get("fieldReferences", {}).items():
@@ -275,6 +287,8 @@ def citation_locations():
         if path == ROOT / "src/index.html":
             # The attribution dialog lists legal notices and map datasets.
             body = re.sub(r'<dialog [^>]*id="ha-attribution".*?</dialog>', "", body, flags=re.S)
+        captures = {entry["scene"]["source"] for entry in read_literal(path).values()
+                    if "file" in entry} if path.name == "satellite-plates.js" else set()
         paths = defaultdict(list)
         if path.name in {"extra-landmarks.js", "travel-groups.js", "gongga-group.js",
                          "other-peak-groups.js", "published-landmark-elevations.js",
@@ -292,7 +306,7 @@ def citation_locations():
                     aliases[key].append("chapter/" + chapter)
         for match in URL.finditer(body):
             url = match[0]
-            if url == "http://www.w3.org/2000/svg":
+            if url in captures or url == "http://www.w3.org/2000/svg":
                 continue
             if path.name in {"travel-groups.js", "extra-landmarks.js", "other-peak-groups.js",
                              "gongga-group.js"} and MAP_OBJECT.fullmatch(url):
@@ -379,7 +393,8 @@ def expiring_materials(today, days, sources, photos, scenes, citations):
     products = defaultdict(list)
     for label, (acquired, urls) in scenes.items():
         name, tile = label.split("/")
-        path = "data/imagery/" + ("satellite-rims.json" if name == "rim" else name)
+        path = ("content/satellite-plates.js" if name == "seasonal" else
+                "data/imagery/" + ("satellite-rims.json" if name == "rim" else name))
         for url in urls:
             products[(url, acquired)].append(dict(file=path, key=tile, scope="satellite/" + label))
             products[(url, acquired)].extend(uses[label])

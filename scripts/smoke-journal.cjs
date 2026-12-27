@@ -7,6 +7,7 @@ const data=(file,binding)=>vm.runInNewContext(fs.readFileSync('content/'+file+'.
 const library=data('column-library','columnLibrary');
 const references=data('external-landmark-photos','landmarkExternalPhotos');
 const illustrations=data('column-photo-links','columnPhotoLinks');
+const satellitePlates=data('satellite-plates','satellitePlates');
 const observations=vm.runInNewContext(fs.readFileSync('src/connections.js','utf8')+'\narticleObservations');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
@@ -140,7 +141,20 @@ async function check(browser,width){
       await checkImageDecode(img,18000);
     }
     assert.ok(await view.evaluate(el=>el.scrollWidth<=el.clientWidth+1),id);
-    assert.equal(await view.locator('.field-photo img').count(),Object.keys(fieldPhotos||{}).length,id);
+    assert.equal(await view.locator('.field-photo img').count(),
+      Object.values(fieldPhotos||{}).reduce((n,p)=>n+(p.compare?2:1),0),id);
+    for(const [number,plate] of Object.entries(fieldPhotos||{})){
+      if(!satellitePlates[plate.satellite]?.file)continue;
+      const shown=view.locator('#ha-column-section-'+number+' .field-photo');
+      for(const [index,name] of [plate.satellite,plate.compare].filter(Boolean).entries()){
+        const item=shown.nth(index),{caption,scene}=satellitePlates[name];
+        const shot=item.locator('img');
+        assert.deepEqual(await shot.evaluate(img=>[img.naturalWidth,img.naturalHeight]),[scene.w,scene.h],name);
+        assert.equal(await item.locator('.photo-credit a').first().getAttribute('href'),scene.source,name);
+        assert.ok((await item.textContent()).includes(caption)&&
+          (await item.textContent()).includes(scene.acquired+' · '+scene.step+' 米'),name);
+      }
+    }
     const listed=view.locator('#ha-column-source a');
     assert.deepEqual(await listed.evaluateAll(items=>items.map(a=>[a.textContent,a.getAttribute('href')])),
       Array.from(sources,pair=>[...pair]),id);

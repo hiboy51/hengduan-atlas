@@ -1,4 +1,4 @@
-// Display copies reuse the map product and its acquisition date in both builds.
+// Map plates reuse a tile. A seasonal crop has its own product, acquisition date and native grid.
 const satellitePlates={
   "yangtze-first-bend":{"tile":"core-yangtze-first-bend","caption":"石鼓，金沙江绕过岸边的田地，江心露出几条浅色沙洲"},
   "bing":{"tile":"core-bing","caption":"丙中洛，怒江沿山脚接连转弯"},
@@ -19,5 +19,10 @@ const satellitePlates={
   "cuopu-lake":{"tile":"core-cuopu-lake","caption":"措普湖，右上方山谷里有积雪，北岸的林带环抱着两片小水面"},
   "midui-lake":{"tile":"core-midui-lake","caption":"光谢错，米堆冰川从左下方绕过山脚，湖水从上方的缺口流走"},
   "gangtuo-village":{"tile":"core-gangtuo-village","caption":"岗托村，红屋顶在河弯西岸，两座桥在村子右下方"},
-  "banyou":{"tile":"core-banyou","caption":"班佑村，国道从屋顶右侧斜穿草地，左侧的河在村南接连转弯"}
+  "banyou":{"tile":"core-banyou","caption":"班佑村，国道从屋顶右侧斜穿草地，左侧的河在村南接连转弯"},
+  "napa-winter":{"file":"shore-2026-01-16.webp","caption":"纳帕海东岸，斜着穿村而过的是大路，靠水的小路在它下方","sha256":"a90d1456dd0cac7f65806f6ef6e7f48f2bb5fe2f04a6923f440336ab4f80205f","scene":{"source":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20260116_0_L2A","acquired":"2026-01-16","w":320,"h":240,"step":10,"crs":"EPSG:32647","extent":[562200,3083780,565400,3086180],"orbit":"R004"}},
+  "napa-spring":{"file":"shore-2026-04-06.webp","caption":"纳帕海，几道浅色细线穿过露出的滩地，伸到水边","sha256":"641e88ac1c6f6ac69ca48adcfc3fb9d0a562aa41f505bf2ac60e91cd33c96bf6","scene":{"source":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNL_20260406_0_L2A","acquired":"2026-04-06","w":320,"h":240,"step":10,"crs":"EPSG:32647","extent":[562200,3083780,565400,3086180],"orbit":"R004"}},
+  "caohai-may":{"file":"caohai-2026-05-13.webp","caption":"大草海，右上方的水面到了走婚桥附近，收成窄窄的一道口","sha256":"6b207defc745f44403f963e380d0c09ffac6a18e2c9c956c3ac7900b71b0f49a","scene":{"source":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20260513_0_L2A","acquired":"2026-05-13","w":400,"h":300,"step":10,"crs":"EPSG:32647","extent":[682500,3065400,686500,3068400],"orbit":"R104"}},
+  "caohai-august":{"file":"caohai-2026-08-11.webp","caption":"大草海，靠近南岸的地方还留着一道深色的水","sha256":"985970193c5e330f5f826c065d357214206d63ddaa00e36abb8f1b42fc72f1a5","scene":{"source":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPL_20260811_0_L2A","acquired":"2026-08-11","w":400,"h":300,"step":10,"crs":"EPSG:32647","extent":[682500,3065400,686500,3068400],"orbit":"R104"}},
+  "hailuo-riverbed":{"file":"hailuo-2024-08-01.webp","caption":"海螺沟谷底，灰白色的河滩从左下伸向右上，在两片树林之间收窄","sha256":"2763ed77e73c69c470bc927c707006a8e6e12fc858ccffa0ff3a540f7aac46a0","scene":{"source":"https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQN_20240801_0_L2A","acquired":"2024-08-01","w":240,"h":180,"step":10,"crs":"EPSG:32647","extent":[789000,3274340,791400,3276140],"orbit":"R104"}}
 };

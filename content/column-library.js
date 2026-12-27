@@ -803,7 +803,7 @@ const columnLibrary = {
       2: {key:"lugu-walking-bridge", caption:"二月的走婚桥，左边的水道转到枯草背后，桥面还在往前延伸"}
     },
     sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant, columnSources.luguDiver],
-    related: ["seasonal-wetlands"]
+    related: ["wetland-seasons","seasonal-wetlands"]
   }, {
     id: "ranwu-silt",
     title: "然乌湖，水浑的时候，盐度反倒低",
@@ -865,6 +865,29 @@ const columnLibrary = {
       observations: [[1510,14],[1511,12],[1512,5],[1513,15],[1514,10],[1515,15]],
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/"
     }
+  }, {
+    id: "wetland-seasons",
+    title: "水面小了，就一定是水退了吗？",
+    summary: "在纳帕海和泸沽湖，各挑一处路弯作记号。隔几个月再从天上看，原先有水的地方，一处露出了滩地，另一处多了几道绿。",
+    place: "lugu-walking-bridge",
+    entry: ["miwa"],
+    sections: [
+      ["在纳帕海，认准一个路弯", [
+        "先看香格里拉的纳帕海东岸。两张卫星图都是上北下南，一格像素占地十米见方。右上方那排亮白的屋顶旁，斜斜地排着几块田。沿着田边往南找，有条小路在水边拐了个弯。",
+        "一月，弯道外还有水。到四月初，水边已经退到了画面中央。再看左边，两次都有水的地方也变了颜色。卫星经过时，四月的太阳比一月高得多。只看水色，猜不出水深变了多少。"
+      ]],
+      ["在走婚桥边，找三角形的水面", [
+        "泸沽湖东边的大草海，南岸的公路从图下方斜着伸向右上方。到了走婚桥附近，公路朝东一拐，北边的水面也跟着转了个弯。",
+        "五月，北岸的房屋和南岸的公路之间夹着一片三角形的水面。八月，三角形里多了几道绿。假如沿着深色的水面描一条线，画出来的可能正是水草的边缘。草底下还有没有水，得走近了看。",
+        "在走婚桥上拍水草，不妨把对岸的一间房子也拍进去。换个季节回来，站在同一段栏杆旁，让那间房子在画面里占着同样大小、同样的位置，再按一次快门。"
+      ]]
+    ],
+    fieldPhotos: {
+      1: {satellite:"napa-winter", compare:"napa-spring"},
+      2: {satellite:"caohai-may", compare:"caohai-august"}
+    },
+    sources: [columnSources.gooseGrass, columnSources.caohai],
+    related: ["seasonal-wetlands"]
   }]},
   ice: {title: "冰川脚下", articles: [{
     id: "hailuogou-monitoring",
@@ -913,6 +936,9 @@ const columnLibrary = {
         "单量那层还能认得出草木碎片的有机质。在退冰约 125 年的样地，平均厚度已有 3.6 厘米。两处地表露出来的时间相差 110 年，脚下这一层相差不到三厘米。"
       ]]
     ],
+    fieldPhotos: {
+      2: {satellite:"hailuo-riverbed"}
+    },
     fieldChart: {
       section: 3,
       source: columnSources.iceSoil,
@@ -987,7 +1013,7 @@ const columnLibrary = {
       2: {key:"napa",caption:"2025 年 5 月的纳帕海。右边，公路贴着山脚走，左边的浅滩把湖水隔成几片"}
     },
     sources: [columnSources.gooseTracks, columnSources.gooseDay, columnSources.gooseHead, columnSources.gooseGrass],
-    related: ["lugu-shores"]
+    related: ["wetland-seasons","lugu-shores"]
   }, {
     id: "pedicularis-buzz",
     title: "熊蜂落稳了，怎么还在嗡嗡响",
