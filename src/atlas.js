@@ -277,7 +277,7 @@ function terrainSourceText(area,real=false){
     catalogAdditions[place]?.sharedCore&&area.id===placeCoreKey(place)?places[place][0]:area.label;
   return label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
-  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,rangeSegment:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,placeContext:false,localPose:null,locatorLayout:null,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
+  const state={mode:'story',story:'overview',place:null,preview:null,ridge:null,rangeSegment:null,amount:.5,river:'all',area:'regional',extent:false,indexRiver:null,reach:null,placeContext:false,localPose:null,locatorLayout:null,placeRelation:false,passView:null,group:null,groupMember:null,groupDetail:false,groupDirection:false,groupReturn:null};
   const [startU,startV,startZoom,startYaw]=chapters.overview[7];
   const overviewAngle=72;
   const camera={u:startU,v:startV,zoom:startZoom,yaw:startYaw,angle:overviewAngle,lift:0};
@@ -745,9 +745,9 @@ const rangeCaption=mapIntro.querySelector('.range-caption');
 /* @include src/map/geography-index-labels.js */
 const extentButton=root.querySelector('.extent-button');
 function toggleResearchExtent(){
-  if(!overviewScene()) showStory('overview');
+  if(!overviewScene()||state.reach) showStory('overview');
   state.extent=!state.extent;
-  state.indexRiver=null;
+  state.indexRiver=state.reach=null;
   extentButton.setAttribute('aria-pressed',String(state.extent));
   prepareRangeMarkers();
   if(state.extent){
@@ -760,16 +760,19 @@ function toggleResearchExtent(){
   }else frameMap(chapters.overview[7]);
 }
 extentButton.addEventListener('click',toggleResearchExtent);
-function highlightNamedRiver(id,point){
+function highlightNamedRiver(id,point,origin=null){
   if(!principalRivers.some(item=>item[0]===id)||!point) return;
-  if(!navigationInProgress) return navigateAtlas(()=>highlightNamedRiver(id,point));
+  if(!navigationInProgress) return navigateAtlas(()=>highlightNamedRiver(id,point,origin));
   if(!overviewScene()||mapView.hidden) showStory('overview');
   if(state.extent){
     state.extent=false;
     extentButton.setAttribute('aria-pressed','false');
   }
+  const previous=state.reach;
   state.indexRiver=id;
-  prepareRangeMarkers();
+  state.reach=riverReachFor(origin,id)?.from||null;
+  if(previous||state.reach) renderDetails();
+  else prepareRangeMarkers();
   for(const label of root.querySelectorAll('.range-river-toggle')){
     label.setAttribute('aria-pressed',String(label.dataset.river===id));
   }
@@ -915,11 +918,12 @@ function prepareRangeMarkers(){
       rangeLabels.append(label);
     }
   }else if(overviewScene()){
-    for(const id of rangeOrder){
+    if(!state.reach)for(const id of rangeOrder){
       rangeLabels.append(makeRangeButton(id,'map'));
     }
     for(const [name,lon,lat,widePoint] of overviewRiverLabels){
       const river=principalRivers.find(([,riverName])=>riverName===name);
+      if(state.reach&&compactSection.matches&&canvas.clientHeight<320&&river?.[0]!==state.indexRiver)continue;
       const label=document.createElement(river?'button':'span');
       label.className='range-context map-river overview-river';
       if(widePoint) wideRiverAnchors.set(label,uv(...widePoint));
@@ -1184,7 +1188,7 @@ function showMountainRange(id,segmentId=null){
   state.area=demSource['range-'+id]?'range-'+id:id==='qionglai'?'siguniang':'regional';
   if(state.area.startsWith('range-')) terrainLayerReady(state.area);
   state.extent=false;
-  state.indexRiver=null;
+  state.indexRiver=state.reach=null;
   state.place=null;
   state.river='all';
   renderDetails();
@@ -1257,21 +1261,26 @@ function updateOverviewPlate(){
     plate.replaceChildren();
     return;
   }
-  if(plate.childElementCount) return;
+  const reach=riverReachFor(state.reach,state.indexRiver);
+  const id='yangtze-first-bend';
+  const key=reach?.to||id;
+  if(plate.childElementCount&&plate.dataset.cover===key) return;
+  plate.replaceChildren();
+  plate.dataset.cover=key;
   // The question belongs with its heading, before the photograph and map action.
   plate.before(description);
-  const id='yangtze-first-bend';
-  const data=landmarkPhotographs[id]||satellitePlate(id);
+  const data=landmarkPhotographs[key]||satellitePlate(key);
   const figure=photoFigure(data,null,null,'lazy');
   const caption=figure.querySelector('figcaption');
   const observation=document.createElement('span');
   observation.textContent=data.caption+'。';
   const credit=caption.querySelector('a');
-  credit.textContent=(data.satellite?'卫星图 · ':'')+data.author;
+  const detail=!reach?'':data.satellite?' · '+satelliteData[satellitePlates[key].tile].step+' 米':' · '+data.takenOn;
+  credit.textContent=(data.satellite?'卫星图 · ':'')+data.author+detail;
   credit.setAttribute('aria-label','原图出处 · '+credit.textContent);
   caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
-  const visit=makeButton(id,'list');
-  visit.textContent='在地图上看石鼓 · 长江第一湾';
+  const visit=makeButton(key,'list');
+  visit.textContent='在地图上看'+(reach?.labels[1]||'石鼓 · 长江第一湾');
   plate.append(figure,visit);
 }
 
@@ -1341,6 +1350,25 @@ function renderAtlasArticle(story,place){
     guide.className='article-passage overview-guide';
     guide.innerHTML='<h2></h2><p></p>';
     appendGeographyGuide(guide);
+    const reach=riverReachFor(state.reach,state.indexRiver);
+    if(reach){
+      guide.querySelector('h2').textContent='七脉六江';
+      guide.querySelector('p').remove();
+      const references=document.createElement('footer');
+      references.className='article-references';
+      const heading=document.createElement('h2');
+      heading.textContent='资料来源';
+      references.append(heading);
+      for(const [i,key] of [reach.from,reach.to].entries()){
+        const place=catalogAdditions[key];
+        const link=document.createElement('a');
+        link.textContent=reach.labels[i]+' · 地理资料';
+        link.href=place.backgroundSource||place.source;
+        references.append(link);
+      }
+      host.append(guide,references);
+      return;
+    }
     const landmark=document.createElement('section');
     landmark.className='featured-landmark';
     landmark.innerHTML='<p class="tag">代表地标</p><h2>贡嘎山</h2><p>大雪山主峰 · 7508.9 米</p>';
@@ -1660,7 +1688,7 @@ function showReferencePreview(candidate){
   state.ridge=null;
   state.preview=candidate;
   state.extent=false;
-  state.indexRiver=null;
+  state.indexRiver=state.reach=null;
   state.area='regional';
   state.river='all';
   renderDetails();
@@ -1751,16 +1779,18 @@ function renderReferencePreview(){
     }
     if(state.mode==='story'){
       const [label,,,,cta]=chapters[state.story];
-      const article=atlasArticles[state.story];
-      tag.textContent=label;
+      const reach=state.indexRiver&&riverReachFor(state.reach,state.indexRiver);
+      const article=reach||atlasArticles[state.story];
+      tag.textContent=reach?riverNames[reach.river]:label;
       title.textContent=article.title;
       // Let the opening question start on its own line when both sentences fit.
       const pause=article.lead.indexOf('。')+1;
-      if(state.story==='overview'&&pause&&pause<article.lead.length){
+      if(!reach&&state.story==='overview'&&pause&&pause<article.lead.length){
         description.replaceChildren(article.lead.slice(0,pause),document.createElement('br'),article.lead.slice(pause));
       }else description.textContent=article.lead;
       renderAtlasArticle(state.story,null);
       action.textContent=state.story==='overview'?'继续阅读三江并流':cta;
+      if(reach)action.hidden=true;
       syncChapter();
       if(state.story==='rivers'){
         action.hidden=true;
@@ -1827,7 +1857,7 @@ function renderReferencePreview(){
     state.story=key;
     state.ridge=null;
     state.extent=false;
-    state.indexRiver=null;
+    state.indexRiver=state.reach=null;
     state.amount=key==='ice'?0:.5;
     state.river='all';
     state.place=null;
@@ -1971,7 +2001,7 @@ function renderReferencePreview(){
       requestedView!=='photo'&&!continuation&&Object.hasOwn(viewpointRelations,id);
     state.ridge=null;
     state.extent=false;
-    state.indexRiver=null;
+    state.indexRiver=state.reach=null;
     state.area=placeLocalArea(id,state.placeRelation?viewpointRelations[id]:null);
     state.amount=place?.[5]==='ice'?0:.5;
     state.river='all';

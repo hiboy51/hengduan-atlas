@@ -1,0 +1,3231 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "text",
+      "old": "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+      "query": "\"解码文化自信的城市样本\" \"昌都\" 2025 7月23日 7月22日 site:news.cn",
+      "checked": [
+        "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+        "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"
+      ],
+      "selected": [
+        "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"
+      ],
+      "note": "新华社同篇7月25日二次刊载，取7月23日。见 content/column-library.js qamdoBanks。"
+    },
+    {
+      "scope": "text",
+      "old": "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html",
+      "query": "site:chinanews.com.cn 贡确 \"昌都\" \"夜幕\" 2025年 9月14日 昌都市夜景",
+      "checked": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html",
+        "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml"
+      ],
+      "selected": [
+        "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml"
+      ],
+      "note": "题下来源中国新闻网，9月16日转载，取前一日中新网原文。content/column-library.js qamdo、content/extra-landmarks.js qamdo-town。"
+    }
+  ],
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "queries": {
+    "v0": "玉树市 结古 巴塘河 扎曲河 \"汇合\" \"通天河\" 汇入 长江 2025年 2026年  扎西科 方向 site:gov.cn OR site:news.cn OR site:qhnews.com",
+    "v1": "\"玉树\" \"巴塘河\" \"扎曲河\" \"汇入\" 干流 河口 城区 结古 成河 流向 after:2021-12-26",
+    "v2": "昌都 \"昂曲\" \"扎曲\" 澜沧江 东西 故事 三江 干流 同名 2026 2025年 汇合 市区 site:gov.cn OR site:news.cn",
+    "v3": "\"大金川\" \"小金川\" \"汇合\" \"大渡河\" 丹巴县 政府 章谷 更名 after:2021-12-26 site:gov.cn OR site:scol.com.cn OR site:news.cn",
+    "v4": "\"巴塘河\" \"通天河\" \"河口\" 玉树 扎曲 入江 青海省 结古 黑白 河流 干流 2026 2025 2024 site:gov.cn OR site:news.cn OR site:qinghai.gov.cn",
+    "v5": "\"玉树市\" \"扎曲河\" \"巴塘河\" 东南 西北 支流 扎曲河支流 结古 巴塘河 after:2021-12-26 site:gov.cn OR site:qhnews.com",
+    "w0": "\"巴塘河口\" \"通天河\" 金沙江 after:2022-01-01 site:gov.cn OR site:news.cn OR site:qhnews.com",
+    "w1": "\"玉树市\" \"扎曲河\" \"由西\" 巴塘河 河流 after:2022-01-01",
+    "w2": "\"扎曲河\" \"巴塘河\" 玉树 \"自西\" 结古 after:2022-01-01",
+    "w3": "\"通天河\" \"巴塘河\" 玉树 汇入 site:news.cn OR site:qhnews.com 青海 2025年 2026年",
+    "w4": "\"丹巴\" \"大金川\" \"小金川\" 汇合 site:danba.gov.cn after:2022-01-01",
+    "t0": "\"何以中国·当惊世界殊\" \"长江，有多少个名字\" 巴塘河 2026 央视 原创",
+    "t1": "\"玉树\" \"巴塘河口\" \"金沙江\" 新华社 2025 2026 重庆 长江源 干流 正源 新闻 青海",
+    "t2": "\"巴塘河\" \"甘达村\" \"扎曲河\" site:news.cn OR site:qhnews.com OR site:people.com.cn 2026 水源地",
+    "t3": "\"扎曲河\" \"巴塘河\" \"交汇处\"  玉树 长江 结古镇 site:gov.cn OR site:news.cn OR site:qhnews.com OR site:people.com.cn after:2022-01-01",
+    "t4": "\"小金川\" \"大金川\" \"始称\" site:gov.cn 大渡河 丹巴 2025 after:2022-01-01",
+    "t5": "\"金沙江\" \"色曲\" 左岸支流 德格 交汇 2025 2026 after:2022-01-01 site:gov.cn OR site:scol.com.cn",
+    "u0": "\"玉树\" \"巴塘河\" \"扎曲河\" 汇合 结古市区交汇 2026 2025 2024 \"汇合\" -百科 -baidu",
+    "u1": "\"扎曲河\" \"汇入巴塘河\" 玉树 结古 2022 2023 2024 2025 2026 -百度",
+    "u2": "\"扎曲河\" \"巴塘河\" \"从西\" 玉树市 汉字青海 河流 -baidu -百科",
+    "u3": "\"扎曲河\" \"自西向东\" 玉树 结古  巴塘河 \"自南\" -百度 -baidu -百科",
+    "u4": "\"色曲河\" \"汇入金沙江\" 四川 德格 岗托 after:2022-01-01",
+    "u5": "\"小金川\" \"始称大渡河\" 丹巴 2024 2025 2026 site:gov.cn OR site:news.cn OR site:scol.com.cn OR site:edu.cn",
+    "r0": "\"大渡河（乐山段）基本情况\" 乐山水务局 河湖信息 2024 2025 site:lssswj.leshan.gov.cn",
+    "r1": "\"大渡河（乐山段）\" \"2024\" 河湖信息 水务局 site:lssswj.leshan.gov.cn",
+    "r2": "\"巴塘河口\" 金沙江 通天河 2026 10月 \"长江，有多少个名字\" 光明日报 site:gmw.cn",
+    "r3": "\"色曲\" \"金沙江\" \"岗托\" 左岸 德格 昌波 site:gzz.gov.cn",
+    "r4": "\"甘达村\" \"扎曲河源头\" 报 2024 玉树 省 青海日报 甘达河 巴塘河",
+    "z0": "site:leshan.gov.cn \"大渡河（乐山段）基本情况\" \"信息\" 2024",
+    "z1": "site:lishui.gov.cn OR site:leshan.gov.cn \"河湖信息\" \"大渡河\" 2024 2025 简介 水务局 乐山段 情况",
+    "z2": "\"大金川\" \"丹巴\" 汇合 大渡河 小金川 2026 site:scol.com.cn OR site:news.cn OR site:people.com.cn OR site:thepaper.cn OR site:gov.cn",
+    "z3": "\"玉树市\" \"巴塘河\" \"扎曲河\" 扎西科 甘达村 巴塘乡 青海 两河 西面 南面 2025 玉树 结古寺 site:thepaper.cn OR site:qhnews.com OR site:news.cn OR site:gov.cn",
+    "z4": "\"直门达\" \"巴塘河\" 之间 \"通天河\" 玉树 东侧 2026 2025 site:gov.cn OR site:news.cn OR site:qhnews.com",
+    "d0": "\"西藏昌都夜幕下的江河城景\" 昌都 昂曲 扎曲 日期 2025年9月",
+    "d1": "\"铭刻永恒记忆\" \"铸就不屈玉树\" 青海新闻网 陈郁 2024年10月",
+    "d2": "\"解码文化自信的城市样本\" \"昌都\" 2025 7月23日 7月22日 site:news.cn",
+    "d3": "\"女神湾\" \"泸沽湖\" 日落 2024年 2025年 游记 时间 下车 日落 site:meipian.cn",
+    "d4": "\"泸沽湖\" \"女神湾\" \"摄\" 新华网 日落 摄影 2026 2025 2024 2023 四川盐源 site:news.cn OR site:scph.cn OR site:sc.gov.cn OR site:scol.com.cn",
+    "d5": "\"女神湾\" \"泸沽湖\" 摄影 夕阳 2025- 女神湾  摄 四川盐源 摄影论坛 2024 site:zol.com.cn OR site:500px.com.cn OR site:fengniao.com OR site:dp.pconline.com.cn",
+    "ganDate": "“江源玉树” “生绿” “生金” “程宦宁” 原文 青海日报 6月 甘达村。检得青海新闻网载《青海日报》原作者稿，当天 15:18:23。"
+  },
+  "recorded": {
+    "jiegu": {
+      "url": "https://www.news.cn/local/2023-07/27/c_1129769968.htm",
+      "published": "2023-07-27",
+      "evidence": "新华社《长江源生态向好 见证城区“人獭共生”》题下00:45:07，西宁7月26日电，正文第二段。",
+      "claim": "市区巴塘河和扎曲河穿城，最后入通天河。",
+      "limits": "无逐段方位。2021年12月17日旧图不采。",
+      "query": "\"通天河\" \"巴塘河\" 玉树 汇入 site:news.cn OR site:qhnews.com 青海 2025年 2026年"
+    },
+    "ding": {
+      "url": "https://www.qhnews.com/newscenter/system/2024/10/08/030285635.shtml",
+      "published": "2024-10-09",
+      "evidence": "青海新闻网原创，陈郁《铭刻永恒记忆 铸就不屈玉树》题下16:49:53，首段从当代山观景平台俯看城市。网址含10月8日，取页内日期。",
+      "claim": "巴塘河、扎曲河构成丁字形地形。",
+      "limits": "仅形态，不定上下游各河名。按 GB18030 回读。",
+      "query": "\"铭刻永恒记忆\" \"铸就不屈玉树\" 青海新闻网 陈郁 2024年10月"
+    },
+    "gan": {
+      "url": "https://www.qhnews.com/newscenter/system/2024/06/06/030220904.shtml",
+      "published": "2024-06-06",
+      "evidence": "青海日报程宦宁《江源玉树“生绿”又“生金”》题下15:18:23，“端上生态碗 吃上绿色饭”首段及湿地公园段。",
+      "claim": "甘达村属扎西科街道，位于扎曲河源头。湿地公园以巴塘河和扎曲河及其支流为线索。",
+      "limits": "仅支撑流域识别，街道代表点不能单独证明河名。按 GB18030 回读。",
+      "query": "\"甘达村\" \"扎曲河源头\" 报 2024 玉树 省 青海日报 甘达河 巴塘河"
+    },
+    "nangqen": {
+      "url": "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html",
+      "published": "2024-07-19",
+      "evidence": "新华每日电讯《唐蕃古道》特稿题下09:49:58，“地处澜沧江上游的玉树州囊谦县”一段。",
+      "claim": "囊谦扎曲为澜沧江上游。",
+      "limits": "对照结古，不能按同名接水系。",
+      "query": "国道 214 玉树 结古 囊谦 昌都 新华社"
+    },
+    "changdu": {
+      "url": "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html",
+      "published": "2025-07-23",
+      "evidence": "新华社《和合共生蕴华章——解码“藏东明珠”昌都的文化自信样本》时政频道19:21:20，首段及姜帆鸟瞰图说明。7月25日同题重刊。",
+      "claim": "扎曲河东，昂曲河西，在昌都合流为澜沧江。",
+      "limits": "东西相对城区，非两条河最终入汇的正方位。原图说明无拍摄日，不作原片。",
+      "query": "\"解码文化自信的城市样本\" \"昌都\" 2025 7月23日 7月22日 site:news.cn"
+    },
+    "cns": {
+      "url": "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml",
+      "published": "2025-09-15",
+      "evidence": "中国新闻网《西藏昌都夜幕下的江河城景》题下11:11:42，首图图说，贡确摄。9月15日滚动目录和 cns.html 交叉核实，西藏文旅厅次日转载。",
+      "claim": "昂曲、扎曲穿城，合流后始称澜沧江。",
+      "limits": "9月14日是现场日期。这里只采文字，不推荐图。",
+      "query": "site:chinanews.com.cn 贡确 \"昌都\" \"夜幕\" 2025年 9月14日 昌都市夜景"
+    },
+    "danba": {
+      "url": "https://www.peopo.org/news/834267",
+      "published": "2026-02-23",
+      "evidence": "PeoPo 公民新闻阿Ben《四川丹巴縣 大小金川匯流》题下07:00，正文末“高山峽谷地帶”下两行。",
+      "claim": "大小金川在丹巴合流，下接大渡河。",
+      "limits": "实访时间民国114年5月26日即2025-05-26，非发稿日。无须采用源头界线和约1800米。",
+      "query": "四川丹巴縣 大小金川匯流 PeoPo 阿Ben"
+    },
+    "dege": {
+      "url": "https://www.dege.gov.cn/kjgh/article/605737",
+      "published": "2024-06-14",
+      "evidence": "德格县人民政府《德格县国土空间总体规划（2021—2035年）》文本封面日期与题下16:09:15一致。第一章第二节第6条，见 dege.html。",
+      "claim": "色曲河为金沙江支流，自北向南穿过德格县城。",
+      "limits": "城区流向不可直接套河口入汇方向。",
+      "query": "\"金沙江\" \"色曲\" 左岸支流 德格 交汇 2025 2026 after:2022-01-01 site:gov.cn OR site:scol.com.cn"
+    },
+    "dege2": {
+      "url": "https://www.dege.gov.cn/dgmj/article/157456",
+      "published": "2025-10-09",
+      "evidence": "德格县人民政府《最美县城——德格县城》题下07:25:47，第一段。",
+      "claim": "德格县城在金沙江支流色曲河下游峡谷。",
+      "limits": "仅县城位置及河名，不采坐标。",
+      "query": "\"金沙江\" \"色曲\" 左岸支流 德格 交汇 2025 2026 after:2022-01-01 site:gov.cn OR site:scol.com.cn"
+    },
+    "sequ": {
+      "url": "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+      "published": "2022-05",
+      "evidence": "中国电建集团贵阳勘测设计研究院有限公司《金沙江上游昌波水电站环境影响报告书（征求意见稿）》封面二〇二二年五月。PDF第38页正文第26页支流表第1行，另查PDF第33页2.1.1。",
+      "claim": "色曲系金沙江左岸支流，岗托坝址下游。流域概况以直门达为金沙江上游起算处。",
+      "limits": "坝址非现状工程。仅到月份，临期从2027年5月开始即复查。取回 changbo.pdf。",
+      "query": "\"色曲\" \"金沙江\" \"岗托\" 左岸 德格 昌波 site:gzz.gov.cn"
+    },
+    "boundary": {
+      "url": "https://difang.gmw.cn/hb/2026-10/18/content_39052140.htm",
+      "published": "2026-10-18",
+      "evidence": "光明日报客户端《何以中国·当惊世界殊丨长江，有多少个名字？》光明网17:27:17，“源头通常认为是沱沱河”段，见 gmw.html 解压 gzip。",
+      "claim": "采用巴塘河口到宜宾为金沙江段的概述口径。",
+      "limits": "仅作概述，非现场精确更名点。10月20日网信办页为转载。",
+      "query": "\"巴塘河口\" 金沙江 通天河 2026 10月 \"长江，有多少个名字\" 光明日报 site:gmw.cn"
+    },
+    "boundaryConflict": {
+      "url": "https://epaper.cqcb.com/html/202601/28/content_515197.html",
+      "published": "2026-01-28",
+      "evidence": "《重庆晨报》010版陶灵《金沙江起始处》，第1节及第2节。",
+      "claim": "实访呈现河口、导航标注及青川交界多种起算方式。",
+      "limits": "只作不标精确分界的反证，不采沿岸口述或文中巴塘河又名扎曲的全段等同。",
+      "query": "\"玉树\" \"巴塘河口\" \"金沙江\" 新华社 2025 2026 重庆 长江源 干流 正源 新闻 青海"
+    }
+  },
+  "limits": [
+    [
+      "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+      "新华社同篇7月25日二次刊载，取7月23日。见 content/column-library.js qamdoBanks。"
+    ],
+    [
+      "https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html",
+      "题下来源中国新闻网，9月16日转载，取前一日中新网原文。content/column-library.js qamdo、content/extra-landmarks.js qamdo-town。"
+    ],
+    [
+      "https://www.chinanews.com.cn/scroll-news/2025/0915/news.shtml",
+      "中新网9月15日滚动新闻目录中同题入口，已打开原文查到11:11:42。"
+    ],
+    [
+      "https://www.danba.gov.cn/danba/c104634/202207/4c5ed0d50ff844169a288c9a7bf92ee8.shtml",
+      "丹巴水资源综合规划，网址虽含202207，页首与 meta PubDate 均2019-07-19 05:29:00。过期不用。"
+    ],
+    [
+      "https://lssswj.leshan.gov.cn/sswj/hhxx/202402/8f815ff1a34649e09be7c5b28ceb7720/files/73572affeb554f5f957df8a3ac0d4a92.pdf#page=1",
+      "乐山市水务局PDF第1页水文概述，原发日期无法从检索索引确认，不以链接年份计。"
+    ],
+    [
+      "https://www.eb.gov.cn/ebyzzzx/ebhjbh/202505/0fde919274bb4160b4a34db8b5d1627c/files/134eb07ca401492db433e731af4a1b32.pdf",
+      "网页索引第55页命中，HTTPS握手失败，未读封面与日期，不采。"
+    ],
+    [
+      "https://ssthjj.leshan.gov.cn/shbj/hpslgs/202509/bea6503d75cc4810b17e37e396341017/files/bc7f3eaafea44ddab8b33cd235f4d622.pdf",
+      "网页索引第150页命中，HTTPS握手失败，未读封面与日期，不采。"
+    ],
+    [
+      "https://www.cac.gov.cn/2026-10/20/c_1794251405875864.htm",
+      "网信办转载，不作首发。"
+    ],
+    [
+      "https://www.news.cn/local/20250417/d49a57ce8caf47c690630f846fb0c197/c.html",
+      "2025-04-17 新华网两河穿城，未分方向。优先使用明确去向和形状的来源。"
+    ],
+    [
+      "https://www.xinhuanet.com/20260417/3334fbcd4a194375b4eb3e01c00d1903/c.html",
+      "直门达水文站报道，仅河段，不作河口与更名依据。"
+    ],
+    [
+      "https://www.danba.gov.cn/yzdb/article/687362",
+      "节庆提到五条沟，不能支撑五水同点交会。"
+    ],
+    [
+      "https://dfzb.abazhou.gov.cn/abzdfsbgs/c104048/202305/6daf75178805403d9dc3a7ad09729a50.shtml",
+      "州情概述不独立支持汇口。"
+    ],
+    [
+      "https://www.qhnews.com/newscenter/system/2025/04/12/030379623.shtml",
+      "搜索结果及直接打开不补两支方位，未用。"
+    ]
+  ],
+  "checked": [
+    "https://www.news.cn/local/2023-07/27/c_1129769968.htm",
+    "https://www.qhnews.com/newscenter/system/2024/10/08/030285635.shtml",
+    "https://www.qhnews.com/newscenter/system/2024/06/06/030220904.shtml",
+    "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html",
+    "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html",
+    "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml",
+    "https://www.peopo.org/news/834267",
+    "https://www.dege.gov.cn/kjgh/article/605737",
+    "https://www.dege.gov.cn/dgmj/article/157456",
+    "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf",
+    "https://difang.gmw.cn/hb/2026-10/18/content_39052140.htm",
+    "https://epaper.cqcb.com/html/202601/28/content_515197.html"
+  ],
+  "technical": {
+    "osm": "© OpenStreetMap contributors，ODbL，https://www.openstreetmap.org/copyright 。技术几何按要素实际版本及时间留存。历史OSM数据不能替代五年内文字、影像或探索选点依据。WGS84 经度在先。",
+    "sentinel": "Sentinel-2 L2A，Contains modified Copernicus Sentinel data 2025 / 2026。图幅、卫星采集日、精度与产品网址见 data/imagery/ 下相同键名。只核图面，卫星图不作实拍。",
+    "atlas": "src/index.html Natural Earth 1:10m 河流和 OpenStreetMap，项目源文件取已概化几何，不推水边。",
+    "input": [
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.925,32.95,97.13,33.085",
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=97.185,32.932,97.287,33.045",
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=97.096,31.066,97.269,31.203",
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=101.765,30.793,101.997,30.999",
+      "https://api.openstreetmap.org/api/0.6/map.json?bbox=98.47,31.505,98.67,31.74"
+    ],
+    "method": "以汇口为局部投影原点，X 每度 111320×cosφ 米，Y 每度 111195 米。方位正北 0° 顺时针。marks 200/500/1000/1500/2500/4000 按水系折线从汇口向外量取，入流指向来处，出流指去向。opening 为近口头五个节点，均由汇口往外排序。技术约距取整到米仅供复核，跨百公里只看量级。edgeM 按西北东南顺序。图像左上角为原点，像素按 bounds 等经纬插值，非精测。",
+    "alignment": "主干最近距离按 data/vectors/principal-rivers.js 河道各段垂足及端点比较，选段使用下列两端点最近的折点，序号从 0 起。东西每度取 111.32 × cos(29.1°) 千米，南北每度 111.32 千米。区域取景用同线中间全部折点及两处图钉。位于同一水系不足以作为挂接依据。"
+  },
+  "points": {
+    "jiegu": {
+      "point": [
+        97.0134978,
+        33.0035248
+      ],
+      "node": 696390345,
+      "url": "https://www.openstreetmap.org/node/696390345",
+      "pins": {
+        "yushu": {
+          "point": [
+            97.0083245,
+            32.9951139
+          ],
+          "directM": 1053,
+          "bearing": 207.3
+        },
+        "jiegu-temple": {
+          "point": [
+            97.0174019,
+            33.0096514
+          ],
+          "directM": 773,
+          "bearing": 28.1
+        },
+        "giana": {
+          "point": [
+            97.0604565,
+            33.0200561
+          ],
+          "directM": 4754,
+          "bearing": 67.3
+        }
+      },
+      "images": {
+        "close-yushu-valley": {
+          "px": [
+            186.5,
+            539.3
+          ],
+          "edgeM": [
+            7458,
+            21538,
+            38598,
+            23434
+          ]
+        },
+        "core-jiegu-temple": {
+          "px": [
+            263.4,
+            369.0
+          ],
+          "edgeM": [
+            2635,
+            3685,
+            3356,
+            2307
+          ]
+        },
+        "core-yushu": {
+          "px": [
+            349.2,
+            205.1
+          ],
+          "edgeM": [
+            3490,
+            2048,
+            2526,
+            3944
+          ]
+        }
+      }
+    },
+    "batang": {
+      "point": [
+        97.2438827,
+        32.9774793
+      ],
+      "node": 471345414,
+      "url": "https://www.openstreetmap.org/node/471345414",
+      "pins": {
+        "yushu": {
+          "point": [
+            97.0083245,
+            32.9951139
+          ],
+          "directM": 22085,
+          "bearing": 275.1
+        },
+        "giana": {
+          "point": [
+            97.0604565,
+            33.0200561
+          ],
+          "directM": 17771,
+          "bearing": 285.5
+        }
+      },
+      "images": {
+        "close-context-zhimenda": {
+          "px": [
+            312.9,
+            488.4
+          ],
+          "edgeM": [
+            9390,
+            14643,
+            10143,
+            4816
+          ]
+        },
+        "close-yushu-valley": {
+          "px": [
+            724.5,
+            611.8
+          ],
+          "edgeM": [
+            28975,
+            24434,
+            17095,
+            20538
+          ]
+        }
+      }
+    },
+    "qamdo": {
+      "point": [
+        97.1776921,
+        31.1330508
+      ],
+      "node": 288154420,
+      "url": "https://www.openstreetmap.org/node/288154420",
+      "pins": {
+        "qamdo-town": {
+          "point": [
+            97.181,
+            31.1409
+          ],
+          "directM": 928,
+          "bearing": 19.9
+        }
+      },
+      "images": {
+        "close-karuo": {
+          "px": [
+            147.8,
+            145.7
+          ],
+          "edgeM": [
+            6635,
+            6549,
+            22374,
+            49419
+          ]
+        },
+        "close-qamdo-town": {
+          "px": [
+            284.2,
+            343.3
+          ],
+          "edgeM": [
+            5683,
+            6858,
+            6334,
+            5127
+          ]
+        },
+        "core-qamdo-town": {
+          "px": [
+            269.2,
+            386.7
+          ],
+          "edgeM": [
+            2692,
+            3861,
+            3317,
+            2131
+          ]
+        }
+      }
+    },
+    "danba": {
+      "point": [
+        101.904077,
+        30.8775585
+      ],
+      "node": 811125078,
+      "url": "https://www.openstreetmap.org/node/811125078",
+      "pins": {
+        "danba": {
+          "point": [
+            101.8832983,
+            30.879309
+          ],
+          "directM": 1995,
+          "bearing": 275.6
+        },
+        "meilong-mouth": {
+          "point": [
+            102.0234117,
+            30.9827505
+          ],
+          "directM": 16334,
+          "bearing": 44.3
+        },
+        "zhonglu": {
+          "point": [
+            101.940967,
+            30.894714
+          ],
+          "directM": 4008,
+          "bearing": 61.6
+        }
+      },
+      "images": {
+        "close-danba": {
+          "px": [
+            607.4,
+            770.6
+          ],
+          "edgeM": [
+            12145,
+            15401,
+            12028,
+            6583
+          ]
+        },
+        "core-danba": {
+          "px": [
+            498.3,
+            320.9
+          ],
+          "edgeM": [
+            4981,
+            3206,
+            1017,
+            2817
+          ]
+        },
+        "core-jikayi": {
+          "px": [
+            73.5,
+            438.5
+          ],
+          "edgeM": [
+            735,
+            4380,
+            5263,
+            1613
+          ]
+        }
+      }
+    },
+    "sequ": {
+      "point": [
+        98.587762,
+        31.6338084
+      ],
+      "node": 7113799258,
+      "url": "https://www.openstreetmap.org/node/7113799258",
+      "pins": {
+        "gangtuo-village": {
+          "point": [
+            98.5853807,
+            31.631453
+          ],
+          "directM": 346,
+          "bearing": 220.8
+        },
+        "gangtuo-old-bridge": {
+          "point": [
+            98.59070355,
+            31.62572835
+          ],
+          "directM": 941,
+          "bearing": 162.8
+        },
+        "gangtuo-bridge": {
+          "point": [
+            98.5930421,
+            31.62402445
+          ],
+          "directM": 1198,
+          "bearing": 155.3
+        },
+        "gangtuo": {
+          "point": [
+            98.5543554,
+            31.5642784
+          ],
+          "directM": 8355,
+          "bearing": 202.3
+        },
+        "sequ-mouth": {
+          "point": [
+            98.587762,
+            31.6338084
+          ],
+          "directM": 0,
+          "bearing": 0.0
+        }
+      },
+      "images": {
+        "close-gangtuo": {
+          "px": [
+            455.2,
+            684.0
+          ],
+          "edgeM": [
+            9108,
+            13661,
+            6899,
+            12284
+          ]
+        },
+        "core-gangtuo-village": {
+          "px": [
+            323.5,
+            273.1
+          ],
+          "edgeM": [
+            3237,
+            2727,
+            2766,
+            3265
+          ]
+        }
+      }
+    },
+    "geshizha": {
+      "point": [
+        101.8776974,
+        30.8952858
+      ],
+      "node": 811120866,
+      "url": "https://www.openstreetmap.org/node/811120866",
+      "pins": {
+        "danba": {
+          "point": [
+            101.8832983,
+            30.879309
+          ],
+          "directM": 1855,
+          "bearing": 163.2
+        }
+      },
+      "images": {
+        "close-danba": {
+          "px": [
+            481.4,
+            672.0
+          ],
+          "edgeM": [
+            9623,
+            13429,
+            14546,
+            8554
+          ]
+        },
+        "core-danba": {
+          "px": [
+            246.1,
+            123.6
+          ],
+          "edgeM": [
+            2460,
+            1235,
+            3537,
+            4788
+          ]
+        }
+      }
+    },
+    "donggu": {
+      "point": [
+        101.8807756,
+        30.8803579
+      ],
+      "node": 811125039,
+      "url": "https://www.openstreetmap.org/node/811125039",
+      "pins": {
+        "danba": {
+          "point": [
+            101.8832983,
+            30.879309
+          ],
+          "directM": 268,
+          "bearing": 115.8
+        }
+      },
+      "images": {
+        "close-danba": {
+          "px": [
+            496.1,
+            755.0
+          ],
+          "edgeM": [
+            9918,
+            15089,
+            14254,
+            6894
+          ]
+        },
+        "core-danba": {
+          "px": [
+            275.6,
+            289.8
+          ],
+          "edgeM": [
+            2755,
+            2895,
+            3243,
+            3129
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "jiegu": {
+      "ids": [
+        "yushu",
+        "jiegu-temple",
+        "giana"
+      ],
+      "sourceKeys": [
+        "jiegu",
+        "ding",
+        "gan",
+        "nangqen"
+      ],
+      "flow": [
+        [
+          "西来",
+          "扎曲河",
+          "两河名、丁字形、扎西科街道甘达源头与另一条实名南支合证。w323454041 仅 waterway=river，未获单篇原文同时明说两支来向，不以此线单独定名。"
+        ],
+        [
+          "南来",
+          "巴塘河",
+          "w324811414"
+        ],
+        [
+          "向东后转东北，穿行新寨附近，谷地再转东南",
+          "入通天河",
+          "w55417653 接 w55417655，均标巴塘河。未以近五年专文核实两河汇合后每段通用名，可只写出水去向。"
+        ]
+      ],
+      "scene": "core-yushu 10m 2026-05-04，城镇图钉东北直距约1.05km，深色水道在(349,205)形成横卧的丁字，南边街区顺窄谷延伸。core-jiegu-temple 同景(263,369)可比。close-yushu-valley 40m 可看两端间的谷地大势，窄水道断续。",
+      "overview": null,
+      "distinct": "同在青海玉树州，结古扎曲河入通天河，囊谦扎曲经昌都属澜沧江。直线最近的全局线是雅砻江540，错流域。",
+      "hops": [
+        "现有 jiegu-temple → yushu",
+        "yushu → nangqen 仅同名异水系比较",
+        "若追来水与下游，取本组新寨河谷和 zhimenda 所在的中幅分开看，别让嘉那石经城、直门达村或桥充当汇口。"
+      ]
+    },
+    "batang": {
+      "ids": [
+        "zhimenda",
+        "zhimenda-village",
+        "zhimenda-bridge"
+      ],
+      "sourceKeys": [
+        "jiegu",
+        "sequ",
+        "boundary",
+        "boundaryConflict"
+      ],
+      "flow": [
+        [
+          "近口自东北弯来",
+          "通天河",
+          "向上游4km回到北面河谷，距直门达大桥直线约3.35km。"
+        ],
+        [
+          "西北来",
+          "巴塘河",
+          "城区汇口至此直距约21.7km，沿OSM折线约25.9km，非行程。"
+        ],
+        [
+          "南偏东",
+          "长江上游干流",
+          "w447221839 名为金沙江，通用分段有采用此河口或直门达等口径，不标唯一更名点。"
+        ]
+      ],
+      "scene": "close-context-zhimenda 30m 2025-09-24，干流在桥下曲折向南，(313,488)西侧细谷接入。此处无10米核心，不能据图勾支流水边。close-yushu-valley 40m 同时含两处汇口，2026-05-04 东端水色与坡面反差小。",
+      "overview": null,
+      "distinct": "zhimenda 是群景河段，zhimenda-village 是村落，另有 zhimenda-bridge。三者距巴塘河口直距分别约3.85、3.78、3.35km。core-zhimenda-village 南边界约在巴塘河口以北650m，core-zhimenda 南边界约在其北2.84km，均不包含此汇口。曲麻莱 tongtian-bridge 在上游别处。四川巴塘县城与青海巴塘乡均不充河口。",
+      "hops": [
+        "在直门达河段中幅沿干流往南查巴塘河口，单独河段入口不代替汇口。"
+      ]
+    },
+    "qamdo": {
+      "ids": [
+        "qamdo-town",
+        "karuo",
+        "nangqen"
+      ],
+      "sourceKeys": [
+        "changdu",
+        "cns",
+        "nangqen"
+      ],
+      "flow": [
+        [
+          "西股近口西北偏北来，放大范围后见上游西折",
+          "昂曲（昂曲河）"
+        ],
+        [
+          "东股近口东北来，外段向北",
+          "扎曲（扎曲河）"
+        ],
+        [
+          "南流再转东南",
+          "澜沧江"
+        ]
+      ],
+      "scene": "core-qamdo-town 10m 2026-10-26，城市图钉西南约0.75km，夹在两水之间的街区在(262,363)收尖，水面内岸节点5137041048。OSM两条线共节点(269,387)在其南偏东约244m，不能当内岸顶点。close-qamdo-town 20m 可兼见西股转弯、北来河与下游弯道。close-karuo 45m 在图幅边部，细节不足。",
+      "overview": "40",
+      "distinct": "40线最近处仍偏东约1.37km。河名指干流水系，北延概化线不要注成城区北面的昂曲或强认当地澜沧江段。仅OSM出现的扎阿曲、昂曲拼写“jí qū”不采。",
+      "hops": [
+        "现有 nangqen → qamdo-town → karuo",
+        "overview 40 用澜沧江含义，避免用主河线替代两条支流，尤其不把结古扎曲河连到这里。"
+      ]
+    },
+    "danba": {
+      "ids": [
+        "danba",
+        "danba-mouth",
+        "jiaju",
+        "zhonglu",
+        "meilong-mouth"
+      ],
+      "sourceKeys": [
+        "danba"
+      ],
+      "flow": [
+        [
+          "近县城先从北来，再折向东，至汇口为西股",
+          "大金川"
+        ],
+        [
+          "东北支谷来，临河口有回弯",
+          "小金川（小金川河）"
+        ],
+        [
+          "东南继而偏南",
+          "大渡河"
+        ]
+      ],
+      "scene": "core-danba 10m 2026-08-13，县城图钉东偏南约2.0km，河弯前东侧支谷在(498,321)附近接入，东侧余量约1.02km。其西约280m黑横线是桥w155857588。close-danba 20m 可连看北来主谷和东北支谷，东北谷底灰浅，不能逐像素辨细水。另查 staged core-jikayi 2026-04-18 10m 的(74,439)，距西边界仅735m。",
+      "overview": "309",
+      "distinct": "309到汇口仍偏东北约0.78km，在小金川入汇前约1km一度相近，不得据此断言总览跟小金川。革什扎河、东谷河对应两处更早交会，各与主汇口直距约3.2与2.25km，不能叠为一点。只取大小金川合流后大渡河，省略精确源头、OSM 马柯河等。",
+      "hops": [
+        "danba-mouth 为前轮候选，非本次新增。既有 jiaju → danba 及 meilong-mouth → danba 可按各自前序区分来水。",
+        "overview 309 仅大渡河，对丹巴北面的沿程河名不要覆盖大金川。"
+      ]
+    },
+    "sequ": {
+      "ids": [
+        "sequ-mouth",
+        "gangtuo-village",
+        "gongya-town",
+        "gangtuo-old-bridge",
+        "gangtuo-bridge"
+      ],
+      "sourceKeys": [
+        "dege",
+        "dege2",
+        "sequ"
+      ],
+      "flow": [
+        [
+          "西北来",
+          "金沙江"
+        ],
+        [
+          "东北支谷来，金沙江左岸",
+          "色曲（色曲河）"
+        ],
+        [
+          "先向南绕村，再向东南，依次过旧、新桥",
+          "金沙江"
+        ]
+      ],
+      "scene": "core-gangtuo-village 10m、close-gangtuo 20m，均2026-10-26。红屋顶在弯道内侧，东北窄谷对着村庄。两水面共边中点约(329,260)，线网交点(324,273)在宽河中偏南约145m。两道桥线在下游，桥型另查实拍。",
+      "overview": "15",
+      "distinct": "15概化线偏西南约1.76km。w761404829 有 fixme=retrace，故以水面边、卫星和左岸支流表交叉，支谷只取方向。金沙江前后同名。避开昌都吉塘一带同名河、OSM异名夕河、岗托镇驻地、坝址与河口混淆。",
+      "hops": [
+        "既有 gangtuo-village → sequ-mouth → gangtuo-old-bridge 和 gongya-town → sequ-mouth",
+        "overview 15 只作金沙江干流。"
+      ]
+    }
+  },
+  "water": {
+    "jiegu": {
+      "toMainstem": {
+        "point": [
+          97.2438827,
+          32.9774793
+        ],
+        "directM": 21702,
+        "bearing": 97.7,
+        "ways": [
+          55417653,
+          55417655
+        ],
+        "continuityNode": 696405704,
+        "mappedWaterwayLengthM": 25920,
+        "nodes": 233,
+        "insetName": "close-yushu-valley",
+        "endpoints": [
+          [
+            186.55,
+            539.27
+          ],
+          [
+            724.53,
+            611.78
+          ]
+        ],
+        "gianaValley": {
+          "deltaM": 356,
+          "line": 0,
+          "segment": 42,
+          "snap": [
+            97.0578759,
+            33.017695
+          ],
+          "ends": [
+            [
+              97.0578634,
+              33.0177047
+            ],
+            [
+              97.0593697,
+              33.0165442
+            ]
+          ]
+        }
+      },
+      "nearOtherPrincipalRiversM": {
+        "367": 615257,
+        "309": 285366,
+        "540": 50319,
+        "15": 204180,
+        "40": 85823,
+        "146": 245195
+      },
+      "usableOverviewId": null
+    },
+    "batang": {
+      "fromMouth": {
+        "zhimenda": {
+          "point": [
+            97.2374,
+            33.0117
+          ],
+          "directM": 3853,
+          "bearing": 351.0
+        },
+        "zhimenda-village": {
+          "point": [
+            97.2542336,
+            33.0103782
+          ],
+          "directM": 3784,
+          "bearing": 14.8
+        },
+        "G214-W45873249": {
+          "point": [
+            97.24827323,
+            33.00733981
+          ],
+          "directM": 3346,
+          "bearing": 7.0
+        }
+      },
+      "nearOtherPrincipalRiversM": {
+        "367": 593778,
+        "309": 263954,
+        "540": 43420,
+        "15": 187581,
+        "40": 99356,
+        "146": 249565
+      },
+      "usableOverviewId": null
+    },
+    "qamdo": {
+      "cape": {
+        "point": [
+          97.1769572,
+          31.1351496
+        ],
+        "directM": 244,
+        "bearing": 343.3,
+        "id": 5137041048,
+        "polygon": 430286837,
+        "polygonIndex": 3,
+        "core": [
+          262.23,
+          363.28
+        ],
+        "middle": [
+          280.7,
+          331.64
+        ],
+        "fromQamdoPin": {
+          "point": [
+            97.1769572,
+            31.1351496
+          ],
+          "directM": 746,
+          "bearing": 211.1
+        }
+      },
+      "downstreamKaruo": {
+        "point": [
+          97.206692,
+          31.0680772
+        ],
+        "directM": 7735,
+        "bearing": 159.1
+      },
+      "nearOtherPrincipalRiversM": {
+        "367": 598913,
+        "309": 345433,
+        "540": 213184,
+        "15": 135923,
+        "40": 1371,
+        "146": 84835
+      },
+      "usableOverviewId": "40"
+    },
+    "sequ": {
+      "sharedBanks": {
+        "ways": [
+          1540918762,
+          1540918770
+        ],
+        "nodes": [
+          14028062995,
+          14028069245
+        ],
+        "limits": [
+          [
+            98.5877734,
+            31.6353652
+          ],
+          [
+            98.5889268,
+            31.6346619
+          ]
+        ],
+        "midpoint": {
+          "point": [
+            98.5883501,
+            31.63501355
+          ],
+          "directM": 145,
+          "bearing": 22.6
+        },
+        "core": [
+          329.11,
+          259.64
+        ]
+      },
+      "nearOtherPrincipalRiversM": {
+        "367": 463412,
+        "309": 204492,
+        "540": 81754,
+        "15": 1760,
+        "40": 131898,
+        "146": 213566
+      },
+      "usableOverviewId": "15"
+    },
+    "danba": {
+      "fromMouth": {
+        "geshizha": {
+          "point": [
+            101.8776974,
+            30.8952858
+          ],
+          "directM": 3200,
+          "bearing": 308.0
+        },
+        "donggu": {
+          "point": [
+            101.8807756,
+            30.8803579
+          ],
+          "directM": 2248,
+          "bearing": 278.0
+        }
+      },
+      "bridge": {
+        "way": 155857588,
+        "note": "图上黑色横线为桥，不据此移动河口。",
+        "endpoints": [
+          [
+            101.9014678,
+            30.878927
+          ],
+          [
+            101.9010806,
+            30.8774734
+          ]
+        ]
+      },
+      "nearOtherPrincipalRiversM": {
+        "367": 150373,
+        "309": 779,
+        "540": 114692,
+        "15": 281738,
+        "40": 366403,
+        "146": 416567
+      },
+      "usableOverviewId": "309"
+    }
+  },
+  "geometry": {
+    "jiegu": [
+      {
+        "way": 323454041,
+        "version": 9,
+        "modified": "2026-01-20T19:41:27Z",
+        "url": "https://www.openstreetmap.org/way/323454041",
+        "tags": {
+          "source": "landsat",
+          "waterway": "river"
+        },
+        "role": "upstream",
+        "atIndex": 284,
+        "wayNodes": 285,
+        "marks": {
+          "200": {
+            "point": [
+              97.0114605,
+              33.0040389
+            ],
+            "directM": 199,
+            "bearing": 286.7,
+            "principalDeltaM": 204354
+          },
+          "500": {
+            "point": [
+              97.008646,
+              33.0052392
+            ],
+            "directM": 491,
+            "bearing": 292.8,
+            "principalDeltaM": 204633
+          },
+          "1000": {
+            "point": [
+              97.003355,
+              33.0056257
+            ],
+            "directM": 975,
+            "bearing": 283.9,
+            "principalDeltaM": 205009
+          },
+          "1500": {
+            "point": [
+              96.9980868,
+              33.0054114
+            ],
+            "directM": 1454,
+            "bearing": 278.3,
+            "principalDeltaM": 205337
+          },
+          "2500": {
+            "point": [
+              96.9879375,
+              33.0051151
+            ],
+            "directM": 2393,
+            "bearing": 274.2,
+            "principalDeltaM": 205980
+          },
+          "4000": {
+            "point": [
+              96.973047,
+              33.0015538
+            ],
+            "directM": 3783,
+            "bearing": 266.7,
+            "principalDeltaM": 206681
+          }
+        },
+        "opening": [
+          [
+            97.0134978,
+            33.0035248
+          ],
+          [
+            97.0130444,
+            33.003551
+          ],
+          [
+            97.0122464,
+            33.0038192
+          ],
+          [
+            97.0107517,
+            33.004237
+          ],
+          [
+            97.0093452,
+            33.0046836
+          ]
+        ]
+      },
+      {
+        "way": 324811414,
+        "version": 5,
+        "modified": "2026-01-27T20:04:52Z",
+        "url": "https://www.openstreetmap.org/way/324811414",
+        "tags": {
+          "boat": "no",
+          "code": "AFA23006",
+          "name": "巴塘河",
+          "name:en": "Batang River",
+          "name:zh": "巴塘河",
+          "name:zh-Latn-pinyin": "bātáng hé",
+          "nsdi_code": "FA2405",
+          "source": "landsat",
+          "waterway": "river",
+          "zhb_code": "11FB010000"
+        },
+        "role": "upstream",
+        "atIndex": 107,
+        "wayNodes": 108,
+        "marks": {
+          "200": {
+            "point": [
+              97.0124699,
+              33.0019477
+            ],
+            "directM": 200,
+            "bearing": 208.7,
+            "principalDeltaM": 204122
+          },
+          "500": {
+            "point": [
+              97.0110838,
+              32.999536
+            ],
+            "directM": 498,
+            "bearing": 206.9,
+            "principalDeltaM": 204021
+          },
+          "1000": {
+            "point": [
+              97.0125825,
+              32.9952684
+            ],
+            "directM": 922,
+            "bearing": 185.3,
+            "principalDeltaM": 203584
+          },
+          "1500": {
+            "point": [
+              97.0122464,
+              32.9908443
+            ],
+            "directM": 1415,
+            "bearing": 184.7,
+            "principalDeltaM": 203256
+          },
+          "2500": {
+            "point": [
+              97.0105306,
+              32.9821327
+            ],
+            "directM": 2395,
+            "bearing": 186.6,
+            "principalDeltaM": 202680
+          },
+          "4000": {
+            "point": [
+              97.0200959,
+              32.9721791
+            ],
+            "directM": 3539,
+            "bearing": 170.0,
+            "principalDeltaM": 201266
+          }
+        },
+        "opening": [
+          [
+            97.0134978,
+            33.0035248
+          ],
+          [
+            97.0126815,
+            33.0022286
+          ],
+          [
+            97.0117967,
+            33.001054
+          ],
+          [
+            97.011188,
+            32.9999621
+          ],
+          [
+            97.0110182,
+            32.999268
+          ]
+        ]
+      },
+      {
+        "way": 55417653,
+        "version": 10,
+        "modified": "2023-11-12T13:51:52Z",
+        "url": "https://www.openstreetmap.org/way/55417653",
+        "tags": {
+          "boat": "no",
+          "code": "AFA23006",
+          "name": "巴塘河",
+          "name:en": "Batang River",
+          "name:zh": "巴塘河",
+          "name:zh-Latn-pinyin": "bātáng hé",
+          "nsdi_code": "FA2405",
+          "source": "landsat",
+          "waterway": "river",
+          "zhb_code": "11FB010000"
+        },
+        "role": "downstream",
+        "atIndex": 0,
+        "wayNodes": 80,
+        "marks": {
+          "200": {
+            "point": [
+              97.0152597,
+              33.0033729
+            ],
+            "directM": 165,
+            "bearing": 95.9,
+            "principalDeltaM": 204053
+          },
+          "500": {
+            "point": [
+              97.0179905,
+              33.0024162
+            ],
+            "directM": 437,
+            "bearing": 106.4,
+            "principalDeltaM": 203799
+          },
+          "1000": {
+            "point": [
+              97.020598,
+              33.0060857
+            ],
+            "directM": 721,
+            "bearing": 66.8,
+            "principalDeltaM": 203922
+          },
+          "1500": {
+            "point": [
+              97.0243745,
+              33.0092115
+            ],
+            "directM": 1196,
+            "bearing": 58.1,
+            "principalDeltaM": 203926
+          },
+          "2500": {
+            "point": [
+              97.0331549,
+              33.0126944
+            ],
+            "directM": 2099,
+            "bearing": 60.9,
+            "principalDeltaM": 203638
+          },
+          "4000": {
+            "point": [
+              97.0443913,
+              33.0188853
+            ],
+            "directM": 3352,
+            "bearing": 59.4,
+            "principalDeltaM": 203413
+          }
+        },
+        "opening": [
+          [
+            97.0134978,
+            33.0035248
+          ],
+          [
+            97.0142922,
+            33.0039126
+          ],
+          [
+            97.0147867,
+            33.003827
+          ],
+          [
+            97.0159933,
+            33.0026686
+          ],
+          [
+            97.0170469,
+            33.0022939
+          ]
+        ]
+      }
+    ],
+    "batang": [
+      {
+        "way": 323486415,
+        "version": 8,
+        "modified": "2023-11-12T13:58:27Z",
+        "url": "https://www.openstreetmap.org/way/323486415",
+        "tags": {
+          "boat": "no",
+          "int_name": "Tongtian",
+          "name": "通天河",
+          "name:bo": "Zhi Qu",
+          "name:en": "Tongtian River",
+          "name:zh": "通天河",
+          "name:zh-Latn-pinyin": "Tōngtiān Hé",
+          "waterway": "river"
+        },
+        "role": "upstream",
+        "atIndex": 496,
+        "wayNodes": 497,
+        "marks": {
+          "200": {
+            "point": [
+              97.2450025,
+              32.9788613
+            ],
+            "directM": 186,
+            "bearing": 34.2,
+            "principalDeltaM": 187631
+          },
+          "500": {
+            "point": [
+              97.2479314,
+              32.9799469
+            ],
+            "directM": 467,
+            "bearing": 54.0,
+            "principalDeltaM": 187547
+          },
+          "1000": {
+            "point": [
+              97.250236,
+              32.9834931
+            ],
+            "directM": 894,
+            "bearing": 41.6,
+            "principalDeltaM": 187711
+          },
+          "1500": {
+            "point": [
+              97.2519818,
+              32.9876128
+            ],
+            "directM": 1357,
+            "bearing": 33.9,
+            "principalDeltaM": 187957
+          },
+          "2500": {
+            "point": [
+              97.2560408,
+              32.9920602
+            ],
+            "directM": 1979,
+            "bearing": 35.0,
+            "principalDeltaM": 188095
+          },
+          "4000": {
+            "point": [
+              97.2476929,
+              33.0017117
+            ],
+            "directM": 2718,
+            "bearing": 7.5,
+            "principalDeltaM": 189419
+          }
+        },
+        "opening": [
+          [
+            97.2438827,
+            32.9774793
+          ],
+          [
+            97.244197,
+            32.9784522
+          ],
+          [
+            97.2458152,
+            32.979274
+          ],
+          [
+            97.2493711,
+            32.9804047
+          ],
+          [
+            97.2500427,
+            32.9818314
+          ]
+        ]
+      },
+      {
+        "way": 55417655,
+        "version": 7,
+        "modified": "2026-05-12T14:32:08Z",
+        "url": "https://www.openstreetmap.org/way/55417655",
+        "tags": {
+          "boat": "no",
+          "code": "AFA23006",
+          "name": "巴塘河",
+          "name:en": "Batang River",
+          "name:zh": "巴塘河",
+          "name:zh-Latn-pinyin": "bātáng hé",
+          "nsdi_code": "FA2405",
+          "source": "landsat",
+          "waterway": "river",
+          "zhb_code": "11FB010000"
+        },
+        "role": "upstream",
+        "atIndex": 153,
+        "wayNodes": 154,
+        "marks": {
+          "200": {
+            "point": [
+              97.2423273,
+              32.9787158
+            ],
+            "directM": 200,
+            "bearing": 313.4,
+            "principalDeltaM": 187780
+          },
+          "500": {
+            "point": [
+              97.2402698,
+              32.9807797
+            ],
+            "directM": 499,
+            "bearing": 317.4,
+            "principalDeltaM": 188079
+          },
+          "1000": {
+            "point": [
+              97.2356088,
+              32.9820458
+            ],
+            "directM": 925,
+            "bearing": 303.3,
+            "principalDeltaM": 188468
+          },
+          "1500": {
+            "point": [
+              97.230671,
+              32.9827622
+            ],
+            "directM": 1366,
+            "bearing": 295.5,
+            "principalDeltaM": 188828
+          },
+          "2500": {
+            "point": [
+              97.222014,
+              32.9864773
+            ],
+            "directM": 2274,
+            "bearing": 296.1,
+            "principalDeltaM": 189667
+          },
+          "4000": {
+            "point": [
+              97.2108187,
+              32.9927892
+            ],
+            "directM": 3526,
+            "bearing": 298.9,
+            "principalDeltaM": 190880
+          }
+        },
+        "opening": [
+          [
+            97.2438827,
+            32.9774793
+          ],
+          [
+            97.2419742,
+            32.9789965
+          ],
+          [
+            97.2404013,
+            32.9806869
+          ],
+          [
+            97.2395564,
+            32.9812834
+          ],
+          [
+            97.238926,
+            32.9813427
+          ]
+        ]
+      },
+      {
+        "way": 447221839,
+        "version": 3,
+        "modified": "2023-11-12T14:00:57Z",
+        "url": "https://www.openstreetmap.org/way/447221839",
+        "tags": {
+          "boat": "no",
+          "int_name": "Jinsha",
+          "name": "金沙江",
+          "name:en": "Jinsha River",
+          "name:vi": "Kim Sa",
+          "name:zh": "金沙江",
+          "name:zh-Latn-pinyin": "Jīnshā Jiāng",
+          "waterway": "river"
+        },
+        "role": "downstream",
+        "atIndex": 0,
+        "wayNodes": 101,
+        "marks": {
+          "200": {
+            "point": [
+              97.2444497,
+              32.9757448
+            ],
+            "directM": 200,
+            "bearing": 164.6,
+            "principalDeltaM": 187400
+          },
+          "500": {
+            "point": [
+              97.2456632,
+              32.9732551
+            ],
+            "directM": 498,
+            "bearing": 160.5,
+            "principalDeltaM": 187116
+          },
+          "1000": {
+            "point": [
+              97.2470937,
+              32.9689513
+            ],
+            "directM": 995,
+            "bearing": 162.5,
+            "principalDeltaM": 186664
+          },
+          "1500": {
+            "point": [
+              97.248816,
+              32.964802
+            ],
+            "directM": 1483,
+            "bearing": 161.9,
+            "principalDeltaM": 186209
+          },
+          "2500": {
+            "point": [
+              97.2490938,
+              32.9559255
+            ],
+            "directM": 2446,
+            "bearing": 168.5,
+            "principalDeltaM": 185441
+          },
+          "4000": {
+            "point": [
+              97.2532518,
+              32.9431823
+            ],
+            "directM": 3913,
+            "bearing": 167.1,
+            "principalDeltaM": 184114
+          }
+        },
+        "opening": [
+          [
+            97.2438827,
+            32.9774793
+          ],
+          [
+            97.2446899,
+            32.9750102
+          ],
+          [
+            97.2461048,
+            32.9724586
+          ],
+          [
+            97.2462736,
+            32.9712294
+          ],
+          [
+            97.2470808,
+            32.9689683
+          ]
+        ]
+      }
+    ],
+    "qamdo": [
+      {
+        "way": 26303813,
+        "version": 15,
+        "modified": "2026-05-04T08:48:15Z",
+        "url": "https://www.openstreetmap.org/way/26303813",
+        "tags": {
+          "boat": "no",
+          "int_name": "Ngom Qu",
+          "name": "昂曲",
+          "name:bo": "ངོམ་ཆུ",
+          "name:en": "Ji River",
+          "name:zh-Latn-pinyin": "jí qū",
+          "waterway": "river"
+        },
+        "role": "upstream",
+        "atIndex": 111,
+        "wayNodes": 112,
+        "marks": {
+          "200": {
+            "point": [
+              97.1769254,
+              31.1346996
+            ],
+            "directM": 197,
+            "bearing": 338.3,
+            "principalDeltaM": 1441
+          },
+          "500": {
+            "point": [
+              97.175685,
+              31.1371219
+            ],
+            "directM": 491,
+            "bearing": 337.1,
+            "principalDeltaM": 1555
+          },
+          "1000": {
+            "point": [
+              97.1748774,
+              31.1415321
+            ],
+            "directM": 980,
+            "bearing": 344.1,
+            "principalDeltaM": 1625
+          },
+          "1500": {
+            "point": [
+              97.1726633,
+              31.1455891
+            ],
+            "directM": 1474,
+            "bearing": 341.0,
+            "principalDeltaM": 1829
+          },
+          "2500": {
+            "point": [
+              97.1629998,
+              31.1484209
+            ],
+            "directM": 2209,
+            "bearing": 320.7,
+            "principalDeltaM": 2745
+          },
+          "4000": {
+            "point": [
+              97.1483256,
+              31.1493265
+            ],
+            "directM": 3332,
+            "bearing": 302.9,
+            "principalDeltaM": 4141
+          }
+        },
+        "opening": [
+          [
+            97.1776921,
+            31.1330508
+          ],
+          [
+            97.1774668,
+            31.1337216
+          ],
+          [
+            97.1773189,
+            31.1341966
+          ],
+          [
+            97.177104,
+            31.1345273
+          ],
+          [
+            97.1768134,
+            31.1348077
+          ]
+        ]
+      },
+      {
+        "way": 401337798,
+        "version": 7,
+        "modified": "2026-05-04T08:48:15Z",
+        "url": "https://www.openstreetmap.org/way/401337798",
+        "tags": {
+          "alt_name": "扎阿曲",
+          "alt_name:en": "Zha'a River",
+          "alt_name:zh-Latn-pinyin": "zhāā qū",
+          "boat": "no",
+          "int_name": "Za Qu",
+          "name": "扎曲",
+          "name:bo": "རྫ་ཆུ",
+          "name:cs": "Mekong",
+          "name:en": "Zha River",
+          "name:zh": "扎曲",
+          "name:zh-Latn-pinyin": "Zā Qū",
+          "nsdi_code": "JB0101",
+          "waterway": "river"
+        },
+        "role": "upstream",
+        "atIndex": 105,
+        "wayNodes": 106,
+        "marks": {
+          "200": {
+            "point": [
+              97.1782705,
+              31.1347763
+            ],
+            "directM": 200,
+            "bearing": 16.0,
+            "principalDeltaM": 1313
+          },
+          "500": {
+            "point": [
+              97.1802192,
+              31.1368817
+            ],
+            "directM": 489,
+            "bearing": 29.5,
+            "principalDeltaM": 1124
+          },
+          "1000": {
+            "point": [
+              97.1838082,
+              31.1401294
+            ],
+            "directM": 979,
+            "bearing": 36.5,
+            "principalDeltaM": 776
+          },
+          "1500": {
+            "point": [
+              97.1815488,
+              31.1439236
+            ],
+            "directM": 1264,
+            "bearing": 16.9,
+            "principalDeltaM": 985
+          },
+          "2500": {
+            "point": [
+              97.1779045,
+              31.1517554
+            ],
+            "directM": 2080,
+            "bearing": 0.6,
+            "principalDeltaM": 1319
+          },
+          "4000": {
+            "point": [
+              97.1796003,
+              31.1635891
+            ],
+            "directM": 3401,
+            "bearing": 3.1,
+            "principalDeltaM": 1138
+          }
+        },
+        "opening": [
+          [
+            97.1776921,
+            31.1330508
+          ],
+          [
+            97.178162,
+            31.1345818
+          ],
+          [
+            97.178386,
+            31.1349834
+          ],
+          [
+            97.179851,
+            31.1365881
+          ],
+          [
+            97.1825127,
+            31.1387108
+          ]
+        ]
+      },
+      {
+        "way": 26303815,
+        "version": 25,
+        "modified": "2025-12-06T07:16:41Z",
+        "url": "https://www.openstreetmap.org/way/26303815",
+        "tags": {
+          "boat": "no",
+          "name": "澜沧江",
+          "name:bo": "རྫ་ཆུ",
+          "name:cs": "Mekong",
+          "name:de": "Mekong",
+          "name:en": "Za Qu River",
+          "name:kn": "ಮೆಕಾಂಗ್",
+          "name:ru": "Дза-Чу",
+          "name:th": "แม่น้ำโขง",
+          "name:vi": "Sông Mê Kông",
+          "waterway": "river"
+        },
+        "role": "downstream",
+        "atIndex": 0,
+        "wayNodes": 308,
+        "marks": {
+          "200": {
+            "point": [
+              97.1782323,
+              31.1313137
+            ],
+            "directM": 200,
+            "bearing": 165.1,
+            "principalDeltaM": 1322
+          },
+          "500": {
+            "point": [
+              97.1792406,
+              31.128766
+            ],
+            "directM": 499,
+            "bearing": 162.8,
+            "principalDeltaM": 1233
+          },
+          "1000": {
+            "point": [
+              97.1799336,
+              31.1243605
+            ],
+            "directM": 990,
+            "bearing": 167.5,
+            "principalDeltaM": 1223
+          },
+          "1500": {
+            "point": [
+              97.1815574,
+              31.1204453
+            ],
+            "directM": 1449,
+            "bearing": 165.3,
+            "principalDeltaM": 1119
+          },
+          "2500": {
+            "point": [
+              97.1910235,
+              31.1170772
+            ],
+            "directM": 2184,
+            "bearing": 144.4,
+            "principalDeltaM": 266
+          },
+          "4000": {
+            "point": [
+              97.1958657,
+              31.1084184
+            ],
+            "directM": 3241,
+            "bearing": 147.7,
+            "principalDeltaM": 81
+          }
+        },
+        "opening": [
+          [
+            97.1776921,
+            31.1330508
+          ],
+          [
+            97.1781794,
+            31.1314273
+          ],
+          [
+            97.1790208,
+            31.1296188
+          ],
+          [
+            97.1797773,
+            31.126684
+          ],
+          [
+            97.1800643,
+            31.1253935
+          ]
+        ]
+      }
+    ],
+    "danba": [
+      {
+        "way": 67153138,
+        "version": 14,
+        "modified": "2024-03-25T18:24:16Z",
+        "url": "https://www.openstreetmap.org/way/67153138",
+        "tags": {
+          "alt_name": "马柯河",
+          "alt_name:en": "Make River",
+          "alt_name:zh-Latn-pinyin": "mǎkē hé",
+          "boat": "no",
+          "code": "AFC17006",
+          "name": "大金川",
+          "name:en": "Dajin River",
+          "name:zh": "大金川",
+          "name:zh-Latn-pinyin": "dàjīn chuān",
+          "nsdi_code": "FD0203",
+          "source": "landsat",
+          "waterway": "river",
+          "wikidata": "Q15950905",
+          "wikipedia": "zh:大金川",
+          "zhb_code": "11FE200000"
+        },
+        "role": "upstream",
+        "atIndex": 22,
+        "wayNodes": 23,
+        "marks": {
+          "200": {
+            "point": [
+              101.9020057,
+              30.8778184
+            ],
+            "directM": 200,
+            "bearing": 278.3,
+            "principalDeltaM": 937
+          },
+          "500": {
+            "point": [
+              101.8989684,
+              30.8784786
+            ],
+            "directM": 499,
+            "bearing": 281.8,
+            "principalDeltaM": 1154
+          },
+          "1000": {
+            "point": [
+              101.8941759,
+              30.8802484
+            ],
+            "directM": 992,
+            "bearing": 287.5,
+            "principalDeltaM": 1246
+          },
+          "1500": {
+            "point": [
+              101.8895605,
+              30.8823173
+            ],
+            "directM": 1484,
+            "bearing": 290.9,
+            "principalDeltaM": 1173
+          },
+          "2500": {
+            "point": [
+              101.879991,
+              30.8807977
+            ],
+            "directM": 2329,
+            "bearing": 278.9,
+            "principalDeltaM": 1633
+          },
+          "4000": {
+            "point": [
+              101.8778113,
+              30.8938435
+            ],
+            "directM": 3095,
+            "bearing": 305.8,
+            "principalDeltaM": 751
+          }
+        },
+        "opening": [
+          [
+            101.904077,
+            30.8775585
+          ],
+          [
+            101.9010789,
+            30.8779347
+          ],
+          [
+            101.8974169,
+            30.8788784
+          ],
+          [
+            101.8951079,
+            30.8798079
+          ],
+          [
+            101.8925486,
+            30.8810175
+          ]
+        ]
+      },
+      {
+        "way": 446803926,
+        "version": 9,
+        "modified": "2025-09-23T19:28:07Z",
+        "url": "https://www.openstreetmap.org/way/446803926",
+        "tags": {
+          "boat": "no",
+          "code": "AFC17806",
+          "name": "小金川",
+          "name:en": "Xiaojin River",
+          "name:zh-Latn-pinyin": "xiǎojīn chuān",
+          "nsdi_code": "FD2505",
+          "source": "landsat",
+          "waterway": "river",
+          "zhb_code": "11FE201100"
+        },
+        "role": "upstream",
+        "atIndex": 115,
+        "wayNodes": 116,
+        "marks": {
+          "200": {
+            "point": [
+              101.9028541,
+              30.8789249
+            ],
+            "directM": 192,
+            "bearing": 322.4,
+            "principalDeltaM": 806
+          },
+          "500": {
+            "point": [
+              101.9048776,
+              30.8809506
+            ],
+            "directM": 385,
+            "bearing": 11.5,
+            "principalDeltaM": 527
+          },
+          "1000": {
+            "point": [
+              101.9083974,
+              30.8841584
+            ],
+            "directM": 842,
+            "bearing": 29.4,
+            "principalDeltaM": 59
+          },
+          "1500": {
+            "point": [
+              101.9114435,
+              30.887707
+            ],
+            "directM": 1330,
+            "bearing": 32.0,
+            "principalDeltaM": 389
+          },
+          "2500": {
+            "point": [
+              101.918013,
+              30.8936337
+            ],
+            "directM": 2229,
+            "bearing": 36.7,
+            "principalDeltaM": 1259
+          },
+          "4000": {
+            "point": [
+              101.9280279,
+              30.9024617
+            ],
+            "directM": 3592,
+            "bearing": 39.6,
+            "principalDeltaM": 2596
+          }
+        },
+        "opening": [
+          [
+            101.904077,
+            30.8775585
+          ],
+          [
+            101.9035065,
+            30.8782122
+          ],
+          [
+            101.9029251,
+            30.8785532
+          ],
+          [
+            101.9028394,
+            30.8790016
+          ],
+          [
+            101.904801,
+            30.8808704
+          ]
+        ]
+      },
+      {
+        "way": 226870116,
+        "version": 9,
+        "modified": "2024-04-04T08:18:47Z",
+        "url": "https://www.openstreetmap.org/way/226870116",
+        "tags": {
+          "alt_name": "Daduhe",
+          "boat": "no",
+          "int_name": "Dadu He",
+          "name": "大渡河",
+          "name:bo": "རྒྱལ་མོ་རྔུལ་ཆུ་",
+          "name:en": "Dadu River",
+          "name:zh": "大渡河",
+          "source": "Yahoo",
+          "waterway": "river"
+        },
+        "role": "downstream",
+        "atIndex": 0,
+        "wayNodes": 109,
+        "marks": {
+          "200": {
+            "point": [
+              101.9056482,
+              30.8764212
+            ],
+            "directM": 196,
+            "bearing": 130.1,
+            "principalDeltaM": 710
+          },
+          "500": {
+            "point": [
+              101.9072238,
+              30.8740907
+            ],
+            "directM": 489,
+            "bearing": 142.1,
+            "principalDeltaM": 707
+          },
+          "1000": {
+            "point": [
+              101.908706,
+              30.869786
+            ],
+            "directM": 971,
+            "bearing": 152.9,
+            "principalDeltaM": 818
+          },
+          "1500": {
+            "point": [
+              101.9113222,
+              30.865919
+            ],
+            "directM": 1468,
+            "bearing": 151.9,
+            "principalDeltaM": 812
+          },
+          "2500": {
+            "point": [
+              101.918646,
+              30.8599936
+            ],
+            "directM": 2398,
+            "bearing": 144.5,
+            "principalDeltaM": 317
+          },
+          "4000": {
+            "point": [
+              101.929808,
+              30.8511097
+            ],
+            "directM": 3833,
+            "bearing": 140.1,
+            "principalDeltaM": 492
+          }
+        },
+        "opening": [
+          [
+            101.904077,
+            30.8775585
+          ],
+          [
+            101.9053823,
+            30.8768076
+          ],
+          [
+            101.9072016,
+            30.8741638
+          ],
+          [
+            101.9082316,
+            30.870775
+          ],
+          [
+            101.9094332,
+            30.8682701
+          ]
+        ]
+      }
+    ],
+    "sequ": [
+      {
+        "way": 43049964,
+        "version": 11,
+        "modified": "2025-07-11T12:52:38Z",
+        "url": "https://www.openstreetmap.org/way/43049964",
+        "tags": {
+          "boat": "no",
+          "int_name": "Jinsha",
+          "name": "金沙江",
+          "name:en": "Jinsha River",
+          "name:vi": "Kim Sa",
+          "name:zh": "金沙江",
+          "name:zh-Latn-pinyin": "Jīnshā Jiāng",
+          "waterway": "river"
+        },
+        "role": "upstream",
+        "atIndex": 14,
+        "wayNodes": 94,
+        "marks": {
+          "200": {
+            "point": [
+              98.586727,
+              31.635374
+            ],
+            "directM": 200,
+            "bearing": 330.6,
+            "principalDeltaM": 1724
+          },
+          "500": {
+            "point": [
+              98.5847535,
+              31.6374418
+            ],
+            "directM": 495,
+            "bearing": 324.8,
+            "principalDeltaM": 1560
+          },
+          "1000": {
+            "point": [
+              98.5799818,
+              31.6392858
+            ],
+            "directM": 956,
+            "bearing": 309.6,
+            "principalDeltaM": 1129
+          },
+          "1500": {
+            "point": [
+              98.5757167,
+              31.6418729
+            ],
+            "directM": 1452,
+            "bearing": 308.1,
+            "principalDeltaM": 753
+          },
+          "2500": {
+            "point": [
+              98.5672789,
+              31.6470604
+            ],
+            "directM": 2437,
+            "bearing": 307.2,
+            "principalDeltaM": 11
+          },
+          "4000": {
+            "point": [
+              98.5563038,
+              31.6565206
+            ],
+            "directM": 3907,
+            "bearing": 310.3,
+            "principalDeltaM": 926
+          }
+        },
+        "opening": [
+          [
+            98.587762,
+            31.6338084
+          ],
+          [
+            98.5872756,
+            31.6346207
+          ],
+          [
+            98.5857311,
+            31.6367413
+          ],
+          [
+            98.5841962,
+            31.6378411
+          ],
+          [
+            98.5811655,
+            31.6387925
+          ]
+        ]
+      },
+      {
+        "way": 761404829,
+        "version": 6,
+        "modified": "2025-07-11T12:52:38Z",
+        "url": "https://www.openstreetmap.org/way/761404829",
+        "tags": {
+          "alt_name": "夕河",
+          "alt_name:en": "Xihe River;Xi River",
+          "alt_name:zh-Latn-pinyin": "xī hé",
+          "boat": "no",
+          "code": "AFA24006",
+          "fixme": "retrace",
+          "name": "色曲",
+          "name:en": "Sequ River",
+          "name:zh": "色曲",
+          "name:zh-Latn-pinyin": "sè qǔ",
+          "nsdi_code": "FA2505",
+          "source": "bing",
+          "waterway": "river",
+          "wikidata": "Q15928322",
+          "zhb_code": "11FB050000"
+        },
+        "role": "upstream",
+        "atIndex": 64,
+        "wayNodes": 65,
+        "marks": {
+          "200": {
+            "point": [
+              98.5891981,
+              31.6351229
+            ],
+            "directM": 200,
+            "bearing": 43.0,
+            "principalDeltaM": 1939
+          },
+          "500": {
+            "point": [
+              98.5910249,
+              31.6372964
+            ],
+            "directM": 496,
+            "bearing": 38.6,
+            "principalDeltaM": 2150
+          },
+          "1000": {
+            "point": [
+              98.5954677,
+              31.6395159
+            ],
+            "directM": 968,
+            "bearing": 49.0,
+            "principalDeltaM": 2592
+          },
+          "1500": {
+            "point": [
+              98.5979634,
+              31.643056
+            ],
+            "directM": 1411,
+            "bearing": 43.2,
+            "principalDeltaM": 2865
+          },
+          "2500": {
+            "point": [
+              98.6042111,
+              31.6487316
+            ],
+            "directM": 2277,
+            "bearing": 43.2,
+            "principalDeltaM": 3513
+          },
+          "4000": {
+            "point": [
+              98.6061705,
+              31.6609478
+            ],
+            "directM": 3486,
+            "bearing": 30.0,
+            "principalDeltaM": 3825
+          }
+        },
+        "opening": [
+          [
+            98.587762,
+            31.6338084
+          ],
+          [
+            98.5887895,
+            31.634686
+          ],
+          [
+            98.5898032,
+            31.6357699
+          ],
+          [
+            98.590236,
+            31.6362651
+          ],
+          [
+            98.5907399,
+            31.6371067
+          ]
+        ]
+      },
+      {
+        "way": 43049964,
+        "version": 11,
+        "modified": "2025-07-11T12:52:38Z",
+        "url": "https://www.openstreetmap.org/way/43049964",
+        "tags": {
+          "boat": "no",
+          "int_name": "Jinsha",
+          "name": "金沙江",
+          "name:en": "Jinsha River",
+          "name:vi": "Kim Sa",
+          "name:zh": "金沙江",
+          "name:zh-Latn-pinyin": "Jīnshā Jiāng",
+          "waterway": "river"
+        },
+        "role": "downstream",
+        "atIndex": 14,
+        "wayNodes": 94,
+        "marks": {
+          "200": {
+            "point": [
+              98.5877965,
+              31.6321023
+            ],
+            "directM": 190,
+            "bearing": 179.0,
+            "principalDeltaM": 1698
+          },
+          "500": {
+            "point": [
+              98.5868957,
+              31.6295692
+            ],
+            "directM": 478,
+            "bearing": 189.9,
+            "principalDeltaM": 1521
+          },
+          "1000": {
+            "point": [
+              98.5897398,
+              31.6261576
+            ],
+            "directM": 871,
+            "bearing": 167.6,
+            "principalDeltaM": 1643
+          },
+          "1500": {
+            "point": [
+              98.5936198,
+              31.6231728
+            ],
+            "directM": 1306,
+            "bearing": 154.9,
+            "principalDeltaM": 1831
+          },
+          "2500": {
+            "point": [
+              98.5989017,
+              31.6154295
+            ],
+            "directM": 2300,
+            "bearing": 152.7,
+            "principalDeltaM": 1681
+          },
+          "4000": {
+            "point": [
+              98.6111889,
+              31.6076603
+            ],
+            "directM": 3658,
+            "bearing": 142.6,
+            "principalDeltaM": 1979
+          }
+        },
+        "opening": [
+          [
+            98.587762,
+            31.6338084
+          ],
+          [
+            98.5881122,
+            31.6328389
+          ],
+          [
+            98.5876962,
+            31.6318684
+          ],
+          [
+            98.586874,
+            31.6303007
+          ],
+          [
+            98.5869307,
+            31.628389
+          ]
+        ]
+      }
+    ],
+    "geshizha": [
+      {
+        "way": 67152197,
+        "version": 23,
+        "modified": "2026-04-30T17:52:29Z",
+        "url": "https://www.openstreetmap.org/way/67152197",
+        "tags": {
+          "alt_name": "马柯河;Dajin Chuan",
+          "alt_name:en": "Make River",
+          "alt_name:zh-Latn-pinyin": "mǎkē hé",
+          "boat": "no",
+          "code": "AFC17006",
+          "name": "大金川",
+          "name:en": "Greater Jinchuan",
+          "name:zh": "大金川",
+          "name:zh-Latn-pinyin": "dàjīn chuān",
+          "nsdi_code": "FD0203",
+          "source": "landsat",
+          "waterway": "river",
+          "zhb_code": "11FE200000"
+        },
+        "role": "upstream",
+        "atIndex": 152,
+        "wayNodes": 153,
+        "marks": {
+          "200": {
+            "point": [
+              101.877924,
+              30.8970739
+            ],
+            "directM": 200,
+            "bearing": 6.2,
+            "principalDeltaM": 620
+          },
+          "500": {
+            "point": [
+              101.878264,
+              30.899756
+            ],
+            "directM": 500,
+            "bearing": 6.2,
+            "principalDeltaM": 490
+          },
+          "1000": {
+            "point": [
+              101.8793102,
+              30.9041577
+            ],
+            "directM": 998,
+            "bearing": 8.9,
+            "principalDeltaM": 232
+          },
+          "1500": {
+            "point": [
+              101.8813279,
+              30.9082503
+            ],
+            "directM": 1483,
+            "bearing": 13.5,
+            "principalDeltaM": 85
+          },
+          "2500": {
+            "point": [
+              101.8809374,
+              30.9171793
+            ],
+            "directM": 2454,
+            "bearing": 7.2,
+            "principalDeltaM": 81
+          },
+          "4000": {
+            "point": [
+              101.8793888,
+              30.930412
+            ],
+            "directM": 3909,
+            "bearing": 2.4,
+            "principalDeltaM": 418
+          }
+        },
+        "opening": [
+          [
+            101.8776974,
+            30.8952858
+          ],
+          [
+            101.8779759,
+            30.8974832
+          ],
+          [
+            101.8783625,
+            30.9005333
+          ],
+          [
+            101.8793495,
+            30.9043078
+          ],
+          [
+            101.8799758,
+            30.9055572
+          ]
+        ]
+      },
+      {
+        "way": 80512837,
+        "version": 14,
+        "modified": "2025-11-19T16:54:01Z",
+        "url": "https://www.openstreetmap.org/way/80512837",
+        "tags": {
+          "alt_name": "革斯扎河",
+          "alt_name:zh-Latn-pinyin": "gésīzhā hé",
+          "boat": "no",
+          "code": "AFC17606",
+          "name": "革斯札河",
+          "name:en": "Gesizha River",
+          "name:zh": "革斯札河",
+          "name:zh-Latn-pinyin": "gésīzhá hé",
+          "nsdi_code": "FD2305",
+          "source": "Yahoo",
+          "waterway": "river",
+          "zhb_code": "11FE200900"
+        },
+        "role": "upstream",
+        "atIndex": 169,
+        "wayNodes": 170,
+        "marks": {
+          "200": {
+            "point": [
+              101.8756121,
+              30.8954465
+            ],
+            "directM": 200,
+            "bearing": 275.1,
+            "principalDeltaM": 889
+          },
+          "500": {
+            "point": [
+              101.8724912,
+              30.8956987
+            ],
+            "directM": 499,
+            "bearing": 275.3,
+            "principalDeltaM": 1161
+          },
+          "1000": {
+            "point": [
+              101.8675199,
+              30.8943135
+            ],
+            "directM": 978,
+            "bearing": 263.7,
+            "principalDeltaM": 1660
+          },
+          "1500": {
+            "point": [
+              101.8626842,
+              30.8928366
+            ],
+            "directM": 1460,
+            "bearing": 259.2,
+            "principalDeltaM": 2150
+          },
+          "2500": {
+            "point": [
+              101.8526826,
+              30.8937826
+            ],
+            "directM": 2395,
+            "bearing": 266.0,
+            "principalDeltaM": 3015
+          },
+          "4000": {
+            "point": [
+              101.8382481,
+              30.8967176
+            ],
+            "directM": 3772,
+            "bearing": 272.4,
+            "principalDeltaM": 4209
+          }
+        },
+        "opening": [
+          [
+            101.8776974,
+            30.8952858
+          ],
+          [
+            101.8742066,
+            30.8955548
+          ],
+          [
+            101.8731517,
+            30.8957029
+          ],
+          [
+            101.8724253,
+            30.8956983
+          ],
+          [
+            101.8715551,
+            30.8955298
+          ]
+        ]
+      },
+      {
+        "way": 67153138,
+        "version": 14,
+        "modified": "2024-03-25T18:24:16Z",
+        "url": "https://www.openstreetmap.org/way/67153138",
+        "tags": {
+          "alt_name": "马柯河",
+          "alt_name:en": "Make River",
+          "alt_name:zh-Latn-pinyin": "mǎkē hé",
+          "boat": "no",
+          "code": "AFC17006",
+          "name": "大金川",
+          "name:en": "Dajin River",
+          "name:zh": "大金川",
+          "name:zh-Latn-pinyin": "dàjīn chuān",
+          "nsdi_code": "FD0203",
+          "source": "landsat",
+          "waterway": "river",
+          "wikidata": "Q15950905",
+          "wikipedia": "zh:大金川",
+          "zhb_code": "11FE200000"
+        },
+        "role": "downstream",
+        "atIndex": 0,
+        "wayNodes": 23,
+        "marks": {
+          "200": {
+            "point": [
+              101.8779186,
+              30.8935114
+            ],
+            "directM": 198,
+            "bearing": 173.9,
+            "principalDeltaM": 754
+          },
+          "500": {
+            "point": [
+              101.8787983,
+              30.8909218
+            ],
+            "directM": 497,
+            "bearing": 167.8,
+            "principalDeltaM": 787
+          },
+          "1000": {
+            "point": [
+              101.8802053,
+              30.8865933
+            ],
+            "directM": 996,
+            "bearing": 166.1,
+            "principalDeltaM": 1040
+          },
+          "1500": {
+            "point": [
+              101.879818,
+              30.8821456
+            ],
+            "directM": 1475,
+            "bearing": 172.1,
+            "principalDeltaM": 1500
+          },
+          "2500": {
+            "point": [
+              101.8879495,
+              30.8821373
+            ],
+            "directM": 1760,
+            "bearing": 146.2,
+            "principalDeltaM": 1243
+          },
+          "4000": {
+            "point": [
+              101.9024065,
+              30.8777681
+            ],
+            "directM": 3060,
+            "bearing": 129.5,
+            "principalDeltaM": 906
+          }
+        },
+        "opening": [
+          [
+            101.8776974,
+            30.8952858
+          ],
+          [
+            101.877712,
+            30.8941509
+          ],
+          [
+            101.8784161,
+            30.8919714
+          ],
+          [
+            101.8795427,
+            30.8888779
+          ],
+          [
+            101.8801301,
+            30.8869296
+          ]
+        ]
+      }
+    ],
+    "donggu": [
+      {
+        "way": 67153138,
+        "version": 14,
+        "modified": "2024-03-25T18:24:16Z",
+        "url": "https://www.openstreetmap.org/way/67153138",
+        "tags": {
+          "alt_name": "马柯河",
+          "alt_name:en": "Make River",
+          "alt_name:zh-Latn-pinyin": "mǎkē hé",
+          "boat": "no",
+          "code": "AFC17006",
+          "name": "大金川",
+          "name:en": "Dajin River",
+          "name:zh": "大金川",
+          "name:zh-Latn-pinyin": "dàjīn chuān",
+          "nsdi_code": "FD0203",
+          "source": "landsat",
+          "waterway": "river",
+          "wikidata": "Q15950905",
+          "wikipedia": "zh:大金川",
+          "zhb_code": "11FE200000"
+        },
+        "role": "upstream",
+        "atIndex": 10,
+        "wayNodes": 23,
+        "marks": {
+          "200": {
+            "point": [
+              101.8797501,
+              30.8816892
+            ],
+            "directM": 178,
+            "bearing": 326.5,
+            "principalDeltaM": 1549
+          },
+          "500": {
+            "point": [
+              101.8801867,
+              30.8843609
+            ],
+            "directM": 449,
+            "bearing": 352.8,
+            "principalDeltaM": 1260
+          },
+          "1000": {
+            "point": [
+              101.8795769,
+              30.8887645
+            ],
+            "directM": 942,
+            "bearing": 353.0,
+            "principalDeltaM": 883
+          },
+          "1500": {
+            "point": [
+              101.8780618,
+              30.893068
+            ],
+            "directM": 1437,
+            "bearing": 349.6,
+            "principalDeltaM": 757
+          }
+        },
+        "opening": [
+          [
+            101.8807756,
+            30.8803579
+          ],
+          [
+            101.8798631,
+            30.8808694
+          ],
+          [
+            101.8796754,
+            30.8811871
+          ],
+          [
+            101.8798538,
+            30.8823866
+          ],
+          [
+            101.8803191,
+            30.8851464
+          ]
+        ]
+      },
+      {
+        "way": 375707284,
+        "version": 4,
+        "modified": "2024-11-23T19:48:11Z",
+        "url": "https://www.openstreetmap.org/way/375707284",
+        "tags": {
+          "boat": "no",
+          "code": "AFC17706",
+          "name": "东谷河",
+          "name:en": "Donggu River",
+          "name:zh": "东谷河",
+          "name:zh-Hant": "東谷河",
+          "name:zh-Latn-pinyin": "dōnggǔ hé",
+          "nsdi_code": "FD2405",
+          "source": "mapbox",
+          "waterway": "river",
+          "zhb_code": "11FE201000"
+        },
+        "role": "upstream",
+        "atIndex": 48,
+        "wayNodes": 49,
+        "marks": {
+          "200": {
+            "point": [
+              101.8787055,
+              30.8801529
+            ],
+            "directM": 199,
+            "bearing": 263.4,
+            "principalDeltaM": 1745
+          },
+          "500": {
+            "point": [
+              101.8758733,
+              30.8794787
+            ],
+            "directM": 478,
+            "bearing": 258.2,
+            "principalDeltaM": 1932
+          },
+          "1000": {
+            "point": [
+              101.8713399,
+              30.8776262
+            ],
+            "directM": 951,
+            "bearing": 251.4,
+            "principalDeltaM": 2341
+          },
+          "1500": {
+            "point": [
+              101.8684007,
+              30.8740937
+            ],
+            "directM": 1372,
+            "bearing": 239.5,
+            "principalDeltaM": 2824
+          },
+          "2500": {
+            "point": [
+              101.8640424,
+              30.8663154
+            ],
+            "directM": 2235,
+            "bearing": 225.7,
+            "principalDeltaM": 3772
+          },
+          "4000": {
+            "point": [
+              101.8512864,
+              30.8598467
+            ],
+            "directM": 3625,
+            "bearing": 231.0,
+            "principalDeltaM": 5082
+          }
+        },
+        "opening": [
+          [
+            101.8807756,
+            30.8803579
+          ],
+          [
+            101.8796128,
+            30.8803286
+          ],
+          [
+            101.8784781,
+            30.8801089
+          ],
+          [
+            101.8777686,
+            30.8794893
+          ],
+          [
+            101.8758736,
+            30.8794788
+          ]
+        ]
+      },
+      {
+        "way": 67153138,
+        "version": 14,
+        "modified": "2024-03-25T18:24:16Z",
+        "url": "https://www.openstreetmap.org/way/67153138",
+        "tags": {
+          "alt_name": "马柯河",
+          "alt_name:en": "Make River",
+          "alt_name:zh-Latn-pinyin": "mǎkē hé",
+          "boat": "no",
+          "code": "AFC17006",
+          "name": "大金川",
+          "name:en": "Dajin River",
+          "name:zh": "大金川",
+          "name:zh-Latn-pinyin": "dàjīn chuān",
+          "nsdi_code": "FD0203",
+          "source": "landsat",
+          "waterway": "river",
+          "wikidata": "Q15950905",
+          "wikipedia": "zh:大金川",
+          "zhb_code": "11FE200000"
+        },
+        "role": "downstream",
+        "atIndex": 10,
+        "wayNodes": 23,
+        "marks": {
+          "200": {
+            "point": [
+              101.8828553,
+              30.8803334
+            ],
+            "directM": 199,
+            "bearing": 90.8,
+            "principalDeltaM": 1592
+          },
+          "500": {
+            "point": [
+              101.8857774,
+              30.8809156
+            ],
+            "directM": 482,
+            "bearing": 82.6,
+            "principalDeltaM": 1439
+          },
+          "1000": {
+            "point": [
+              101.890457,
+              30.8820831
+            ],
+            "directM": 945,
+            "bearing": 78.3,
+            "principalDeltaM": 1170
+          },
+          "1500": {
+            "point": [
+              101.894997,
+              30.8798603
+            ],
+            "directM": 1360,
+            "bearing": 92.3,
+            "principalDeltaM": 1261
+          }
+        },
+        "opening": [
+          [
+            101.8807756,
+            30.8803579
+          ],
+          [
+            101.8823469,
+            30.8804274
+          ],
+          [
+            101.8833178,
+            30.8802479
+          ],
+          [
+            101.8852061,
+            30.8804873
+          ],
+          [
+            101.8863317,
+            30.881331
+          ]
+        ]
+      }
+    ]
+  },
+  "decision": "沿现有总览干流由昌都至竹卡、丹巴至泸定、色曲河口至奔子栏。端点按地标，区域河线按总览概化，不据此标支流或河道位置。玉树城区用丁字形河谷和新寨认方向。不设巴塘河口标点，不标通天河与金沙江起算分界。",
+  "downstream": [
+    {
+      "river": "309",
+      "anchors": [
+        {
+          "id": "danba-mouth",
+          "vertex": 158,
+          "km": 1.236
+        },
+        {
+          "id": "luding-bridge",
+          "vertex": 211,
+          "km": 1.125
+        }
+      ],
+      "placeSource": "https://epaper.neamco.com/gmrb/html/2024-08/09/nw.D110000gmrb_20240809_4-16.htm",
+      "published": "2024-08-09",
+      "cover": {
+        "type": "从桥西端看桥面和两岸。",
+        "author": "N509FZ",
+        "takenOn": "2026-02-05",
+        "url": "https://commons.wikimedia.org/wiki/File:Luding_Bridge_from_the_west_(20260205115349).jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "river": "40",
+      "anchors": [
+        {
+          "id": "qamdo-town",
+          "vertex": 55,
+          "km": 1.655
+        },
+        {
+          "id": "zhuka-village",
+          "vertex": 129,
+          "km": 0.636
+        }
+      ],
+      "placeSource": "https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html",
+      "published": "2023-08-16",
+      "cover": {
+        "type": "卫星图 · 河道在村东，向下转到画面左边。",
+        "step": 10,
+        "acquired": "2026-02-18",
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMN_20260218_0_L2A"
+      }
+    },
+    {
+      "river": "15",
+      "anchors": [
+        {
+          "id": "sequ-mouth",
+          "vertex": 6,
+          "km": 1.853
+        },
+        {
+          "id": "benzilan",
+          "vertex": 142,
+          "km": 0.85
+        }
+      ],
+      "placeSource": "https://society.yunnan.cn/system/2026/10/24/034180712.shtml",
+      "published": "2026-10-24",
+      "cover": {
+        "type": "镇区和河谷航拍，不代作西岸地面观景照。",
+        "author": "瑞丽江的河水",
+        "takenOn": "2025-05-09",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+        "license": "CC BY-SA 4.0"
+      }
+    }
+  ],
+  "newWallPhotoCheck": {
+    "url": "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml",
+    "query": "薛蒂 新寨 玉树 嘉那玛尼石经城 图集 2025年4月12日",
+    "result": "匿名打开第 8/9 图，原署名和拍摄日不变。画面里红白经石分层叠放，墙顶没有拍全，去掉墙顶排成一行的说法。"
+  }
+}

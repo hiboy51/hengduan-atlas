@@ -47,10 +47,15 @@ function roadSamples(group){
   projectedRoadSamples.set(group,samples);
   return samples;
 }
+// A shared group link can name a landmark whose full-resolution tile
+// belongs to another sheet. Keep sightlines on the group composition.
+function groupDetailArea(member,group=selectedGroup()){
+  return member?.area||(!member?.target&&member?.place&&closeupForPlace[member.place])||group?.area;
+}
 function groupDetailCore(member){
   if(!member) return null;
   const id=member.place?placeCoreKey(member.place):'core-'+member.id;
-  return demSource[id]?.parent===(member.area||selectedGroup()?.area)?id:null;
+  return demSource[id]&&demSource[id].parent===groupDetailArea(member)?id:null;
 }
 // A point in a local group uses the landmark viewer even without a finer DEM.
 // The scale of the parent group does not apply to its individual landmarks.
@@ -308,8 +313,8 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   // Leaving the explicit directional view restores the group's shared composition.
   const from=selectedGroup()===group&&(!state.groupDirection||detail)?camera:continuation;
   openMap();
-  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
-    placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:(detail&&member?.area)||group.area});
+  Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,reach:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
+    placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:detail?groupDetailArea(member,group):group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));

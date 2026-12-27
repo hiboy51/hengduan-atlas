@@ -249,6 +249,8 @@ def media_uses(photos, tiles):
     if not overview:
         raise ValueError("Missing overview plate")
     yield picture("chapter/overview/plate", overview[1], ("landmark", "satellite"))
+    for reach in read_literal(ROOT / "content/river-reaches.js"):
+        yield picture(f"chapter/overview/reach/{reach['from']}", reach['to'], ("landmark", "satellite"))
     for chapter, article in chapter_articles().items():
         key = article.get("image")
         if chapter != "overview" and key and key != covers.get(chapter):

@@ -94,12 +94,14 @@ const columnSources = {
   xinhuaStar: ["新华社 · 海子山和傍河边的两座观测设施","https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html"],
   starRing: ["中国科学院 · 圆环阵太阳射电成像望远镜","https://lssf.cas.cn/sszs/gykj/zwgc/sbzs/202504/t20250425_5066112.html"],
   ringCal: ["央视新闻 · 阎敬业讲定标塔为什么立在圆心","https://news.cctv.com/2023/05/02/ARTIFa3HazdePWE8bne0BaFn230502.shtml"],
+  jieguCity: ["青海新闻网陈郁 · 从当代山看结古的丁字形河谷","https://www.qhnews.com/newscenter/system/2024/10/08/030285635.shtml"],
+  jieguHead: ["《青海日报》程宦宁 · 扎曲河源头的甘达村","https://www.qhnews.com/newscenter/system/2024/06/06/030220904.shtml"],
   jieguRivers: ["新华社 · 巴塘河步道与穿过玉树的两条河","https://www.news.cn/local/2023-07/27/c_1129769968.htm"],
   yushuRoute: ["新华每日电讯 · 从结古到囊谦的国道 214","https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html"],
   nangqenBraids: ["青海日报 · 香达镇的扎曲河道","https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"],
   angPaper: ["《青海日报》祁国彪、石成砚 · 扎曲流过的昂赛峡谷","https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html"],
-  qamdoBanks: ["新华社 · 昌都两河汇流处的鸟瞰和方位","https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html"],
-  qamdo: ["西藏自治区文化和旅游厅 · 昌都两河汇流与江名","https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html"],
+  qamdoBanks: ["新华社 · 昌都两河汇流处的鸟瞰和方位","https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"],
+  qamdo: ["中国新闻网贡确 · 昌都两河汇流与江名","https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml"],
   zhuka: ["《西藏日报》· 澜沧江河谷里的竹卡村","https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html"],
   zhukaRoad: ["温凯、平措朗加 · 从江边的如美到觉巴山（第 1 版）","https://e.xzxw.com/xzrb/202603/22/a6de03bd-0905-4a5c-bcaa-43bf87917aee.pdf#page=1"],
   shiguPlace: ["周津 · 石鼓湾与金沙江的走向","https://www.lijiang.cn/news/depth/article/154628.html"],
@@ -500,7 +502,7 @@ const columnLibrary = {
     sections: [
       ["结古，跟着河岸走出城", [
         "结古寺的红墙下面，楼房顺着山坡一级级降到河边。顺着河道看，城里的街道也跟着拐了弯。换到上空，两道谷地展开了，一道东西向，一道从南边进城。",
-        "穿城的扎曲河与巴塘河在这里相会。顺着汇口往东，水流出城，奔向通天河。这一页日记的页眉可以写上「长江上游」。"
+        "巴塘河从南边来，扎曲河从西边来。两股水在城里合到一起，向东流过新寨一带，最后汇入通天河。这一页日记的页眉可以写上「长江上游」。"
       ]],
       ["香达，数数桥下有几道水", [
         "囊谦县城香达镇东边，河床宽得多。桥是一根笔直的线，水道却弯弯曲曲，分开，合拢，又分开。追着其中一股往下游走，常常沙洲一到头，就和另一股碰面了。",
@@ -518,7 +520,7 @@ const columnLibrary = {
     fieldReferences: {
       3: ["qamdo-town","place"]
     },
-    sources: [columnSources.jieguRivers, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.angPaper, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka, columnSources.zhukaRoad],
+    sources: [columnSources.jieguRivers, columnSources.jieguCity, columnSources.jieguHead, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.angPaper, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka, columnSources.zhukaRoad],
     related: ["yushu-otters","salt-and-caravan-valleys"]
   }, {
     id: "river-capture-evidence",

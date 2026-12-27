@@ -9,6 +9,7 @@ const satellitePlates={
   "liangtaigou":{"tile":"core-liangtaigou","caption":"凉台沟口，横贯画面的浅色石滩与一条从左下方伸来的山谷相接"},
   "daerpu":{"tile":"core-daerpu","caption":"大二普沟，狭长的谷底从右上向左下延伸，溪流在浅色石滩间分岔"},
   "chenmazi":{"tile":"core-chenmazi","caption":"陈麻子桥，结斯沟从画面上方汇入沃日河，两岸坡地上能看见层层田块"},
+  "zhuka-village":{"tile":"core-zhuka-village","caption":"竹卡村，山脚下的浅色街区贴着澜沧江，河道在图的下方转向左侧"},
   "nangqen":{"tile":"core-nangqen","caption":"香达镇，桥从左侧的街区横跨扎曲，江心有许多细长的浅滩"},
   "bing-town":{"tile":"core-bing-town","caption":"丙中洛坝，街区以东，怒江绕着伸进河谷的山脚接连转弯"},
   "wuli":{"tile":"core-wuli","caption":"雾里村，河弯内侧能看见一小片浅色的田地，外侧的山坡直抵水边"},

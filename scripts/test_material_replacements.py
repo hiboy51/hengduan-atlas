@@ -87,6 +87,7 @@ class ReplacementTests(unittest.TestCase):
             for folder in ('content', 'data', 'src'):
                 (root / folder).mkdir()
             (root / 'data/text-sources.json').write_text('{}')
+            (root / 'content/river-reaches.js').write_text('const riverReaches=[];')
             (root / 'content/satellite-plates.js').write_text(
                 'const plates={"peak":{"tile":"core-peak"}};')
             (root / 'src/atlas.js').write_text(
