@@ -29,6 +29,11 @@ const travelTrails=[
     ['经桑堆去稻城','sangdui-town sangdui-wetland daocheng'],
     ['从稻城到日瓦','shangrila-town'],
     ['从仁村进山','yading-village']]],
+  ['headwaters','三江源水系','三江源河流 三江源河谷 三江源看水',[
+    ['三条河的位置','group:sanjiangyuan'],
+    ['从玛多向西看两湖','sanjiang-maduo eling zhaling'],
+    ['沿通天河看下游','tongtian-bridge zhimenda zhimenda-village'],
+    ['沿扎曲看下游','sanjiang-zaduo sanjiang-angsai nangqen']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],
@@ -51,7 +56,8 @@ const travelTrails=[
     ['翻岭旧路','baima-pass'],
     ['雾浓顶到飞来寺','group:deqin-valley wunongding-village deqin feilai'],
     ['过江去明永','mingyong-village mingyong'],
-    ['另看西当与尼农两条山路','xidang yubeng ninong'],
+    ['从西当翻岭到雨崩','xidang yubeng'],
+    ['另从尼农沿峡谷进山','ninong'],
     ['澜沧江下游支线','cizhong'],
     ['桥头另走东环线','group:hutiao-villages tiger'],
     ['虎跳峡高路','bendiwan hetaoyuan'],
@@ -84,17 +90,22 @@ const travelTrails=[
 // A region collects distinct approaches. Preserve stops on the side roads
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
-  ['plateau','青藏高原东缘',['玉树河谷','藏东']],
+  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
+  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷']]
 ].map(([key,title,routes])=>{
-  const stops=new Map();
+  const stops=new Map(),sections=new Map();
   for(const name of routes){
     const route=travelTrails.find(trail=>trail.title===name);
     for(const [id,stop] of route.stops){
-      if(!stops.has(id))stops.set(id,{caption:name+' · '+stop.caption,index:stops.size});
+      const caption=name+' · '+stop.caption;
+      // A shared stop appears once in the regional list but remains part
+      // of every journey that passes through it.
+      if(!stops.has(id))stops.set(id,{caption,index:stops.size});
+      if(!sections.has(caption))sections.set(caption,{route,part:stop.caption});
     }
   }
-  return {key,title,routes,stops};
+  return {key,title,routes,stops,sections};
 });
 function findTrail(query){
   if(!query)return undefined;

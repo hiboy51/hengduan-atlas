@@ -16,7 +16,7 @@ const {travelTrails,travelGroups,catalogAdditions,closeupForPlace}=runInNewConte
   '({travelTrails,travelGroups,catalogAdditions,closeupForPlace})'
 ].join('\n'));
 const expected='lixiao dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley deqin-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
-const routes=['理小路','道孚至德格','理塘至巴塘','理塘至亚丁','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
+const routes=['理小路','道孚至德格','理塘至巴塘','理塘至亚丁','三江源水系','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
   const trail=travelTrails.find(t=>t.title===title);
   assert.ok(trail,'Missing trail '+title);
   const stops=[...trail.stops.keys()];
@@ -211,17 +211,24 @@ async function check(browser,width,height){
       assert.equal(await rows.first().locator('strong').textContent(),travelGroups.lixiao.title,term);
     }
     for(const [terms,parts] of [
-      [['青藏高原东缘','qingzanggaoyuandongyuan','qzgydy'],['玉树河谷','藏东']],
+      [['川西','chuanxi','cx'],['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
+      [['青藏高原东缘','qingzanggaoyuandongyuan','qzgydy'],['玉树河谷','藏东','三江源水系']],
       [['滇西北','dianxibei','dxb'],['丽江至德钦','怒江峡谷']]
     ]){
-      const order=parts.flatMap(name=>routes.find(r=>r.title===name).ids);
+      const ordered=new Map();
+      for(const name of parts)for(const key of travelTrails.find(t=>t.title===name).stops.keys()){
+        const id=key.replace(/^group:/,'');
+        if(!ordered.has(id))ordered.set(id,name);
+      }
+      const order=[...ordered.keys()];
       for(const term of terms){
         await input.fill(term);
         assert.deepEqual(await destinations(),order,term+' combined routes');
       }
       for(const name of parts){
-        const {ids}=routes.find(r=>r.title===name);
-        assert.ok((await rows.nth(order.indexOf(ids[0])).locator('small').textContent()).startsWith(name+' · '),name);
+        const index=order.findIndex(id=>ordered.get(id)===name);
+        assert.ok(index>=0,name+' needs a distinct regional stop');
+        assert.ok((await rows.nth(index).locator('small').textContent()).startsWith(name+' · '),name);
       }
     }
     for(const {title,ids,groups} of routes){

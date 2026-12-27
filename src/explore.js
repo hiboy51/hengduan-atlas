@@ -119,12 +119,13 @@ function exploreStopId(entry){
 // "海子" as a category when another route is supplied in the same search.
 const exploreRoutes=[...regionalTrails,...travelTrails].flatMap(trail=>{
   const parts=new Map();
-  for(const {caption} of trail.stops.values()){
+  const captions=trail.sections?.keys()||new Set(Array.from(trail.stops.values(),s=>s.caption));
+  for(const caption of captions){
     if(caption)for(const text of atlasSpellings(atlasSearchText(caption)))parts.set(text,caption);
   }
   const names=trail.terms||[trail.title];
   const parent=regionalTrails.find(region=>region.routes.includes(trail.title));
-  const titles=parent?[...names,parent.title+trail.title,trail.title+parent.title]:names;
+  const titles=parent&&!trail.title.startsWith(parent.title)?[...names,parent.title+trail.title,trail.title+parent.title]:names;
   return titles.flatMap(name=>atlasSpellings(name).map(text=>({text,trail,parts,alias:name!==trail.title})));
 }).sort((a,b)=>Number(exploreFilters.has(a.text))-Number(exploreFilters.has(b.text))||
   b.text.length-a.text.length||Number(a.alias)-Number(b.alias));
@@ -154,7 +155,12 @@ function exploreSearch(value){
     if(i<0)continue;
     const left=query.slice(0,i),right=query.slice(i+text.length);
     const tests=routeTerms(parts,left,right);
-    if(tests&&(!named||tests.some(test=>test.kind==='cluster')))return {query,trail,tests,filtered:true};
+    if(tests&&(!named||tests.some(test=>test.kind==='cluster'))){
+      const selected=tests.find(test=>test.section);
+      const section=trail.sections?.get(selected?.section);
+      if(section)selected.section=section.part;
+      return {query,trail:section?.route||trail,tests,filtered:true};
+    }
     if(named||fallback||left&&right)continue;
     // Unrecognized fragments require a real word boundary. A partial
     // pinyin match inside a longer place name must never activate a route.
@@ -229,7 +235,7 @@ function sharedExplore(route){
   if(!trail)return null;
   const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
   const terms=[trail.title];
-  if(part&&Array.from(trail.stops.values()).some(s=>s.caption===part))terms.push(part);
+  if(part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
   if(Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
   return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',browse:true,scroll:0};
 }

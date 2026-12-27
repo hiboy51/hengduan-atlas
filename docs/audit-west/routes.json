@@ -956,8 +956,8 @@
     "categories": [
       "diqing"
     ],
-    "basis": "地理顺序取自西当经垭口至雨崩、尼农峡谷出村的行程，未采用旧文的班次或通行信息。",
-    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+    "basis": "从西当温泉一侧翻岭进村，先到上雨崩。只取地理次序。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_34124897"
   },
   {
     "id": "yubeng",
@@ -972,8 +972,8 @@
     "categories": [
       "diqing"
     ],
-    "basis": "下行沿雨崩河和尼农峡谷出到尼农村。",
-    "source": "https://culture.yunnan.cn/system/2022/05/23/032098260.shtml"
+    "basis": "尼农是另一处入口。徒步者沿峡谷上行先到下雨崩，也有反向行程。",
+    "source": "https://pjhubs.com/2026/11/10/travel52/"
   },
   {
     "id": "cizhong",
@@ -1409,5 +1409,85 @@
     ],
     "basis": "调查记从香格里拉镇游客服务中心入山至亚丁村。终点扎灌崩与村庄图钉分开。",
     "source": "https://www.news.cn/politics/20260531/62239ec1161b469faaeac93fc4c61b65/c.html"
+  },
+  {
+    "id": "group:sanjiangyuan",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "在源区图上分开看黄河两湖、通天河与扎曲。三段各有独立的流向和出处。",
+    "source": "https://www.news.cn/20260412/b40d7606c27e4e3cafbc3ae3133eed52/c.html"
+  },
+  {
+    "id": "sanjiang-maduo",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "玛查理镇为出发参照，向西读图。两湖所在区域有保护管理要求。",
+    "source": "https://www.news.cn/20260412/b40d7606c27e4e3cafbc3ae3133eed52/c.html"
+  },
+  {
+    "id": "eling",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "从县城往西，先看下游的鄂陵湖。",
+    "source": "https://epaper.tibet3.com/qhrb/html/202511/24/content_249469.html"
+  },
+  {
+    "id": "zhaling",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "上游的扎陵湖在西。按水流方向，两湖次序正好反过来。",
+    "source": "https://www.geogsci.com/EN/abstract/article/1009-637X/81513"
+  },
+  {
+    "id": "tongtian-bridge",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "曲麻莱的通天河大桥为这一段起点。",
+    "source": "https://club.autohome.com.cn/bbs/thread/111a4333e217bd6b/103162326-1.html"
+  },
+  {
+    "id": "zhimenda",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "向东南到通天河下游的直门达河段。图钉落在河段，另有村、桥和水文站。",
+    "source": "https://www.news.cn/politics/20260417/6d0478ead5004baf8cf0ae11722162b2/c.html"
+  },
+  {
+    "id": "zhimenda-village",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "河湾东侧看歇武镇的直门达村，村址和河段另列。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml"
+  },
+  {
+    "id": "sanjiang-zaduo",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "杂多县城沿扎曲展开。",
+    "source": "https://www.ctdsb.net/c1716_202307/1818697.html"
+  },
+  {
+    "id": "sanjiang-angsai",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "从上游县城看向昂赛峡谷。乡域图钉只作地理参照。",
+    "source": "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html"
+  },
+  {
+    "id": "nangqen",
+    "categories": [
+      "headwaters"
+    ],
+    "basis": "沿扎曲往下游，比较囊谦香达镇河床的宽度和分汊。",
+    "source": "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"
   }
 ]

@@ -1304,8 +1304,8 @@ function renderAtlasArticle(story,place){
       if(addition.backgroundSource){
         const background=document.createElement('a');
         background.href=addition.backgroundSource;
-        background.textContent=addition.backgroundSource.includes('earth-search.aws.element84.com')?
-          'Sentinel-2 · 地标所在图幅':'地理资料';
+        background.textContent=addition.backgroundLabel||(addition.backgroundSource.includes('earth-search.aws.element84.com')?
+          'Sentinel-2 · 地标所在图幅':'地理资料');
         references.append(background);
       }
       if(addition.travelRole){
