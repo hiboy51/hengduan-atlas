@@ -34,5 +34,43 @@ const columnPhotoLinks={
       "takenOn": "2023-11-16",
       "dateEvidence": "原帖第 11 图，第一页正文明确 2023 年 11 月 16 日到汤满村汤堆片区，分图题注署名。单图注明确到尼西乡汤堆村和黑陶锅烹饪的尼西鸡，照片可见锅口、双耳和汤中食材。未发现合格熏烧现场。"
     }
+  },
+  "dege-printing-blocks": {
+    "1": {
+      "source": "沈伯韩 · 新华社",
+      "url": "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6",
+      "takenOn": "2024-11-02",
+      "dateEvidence": "2024 年 11 月 3 日组图第 6 页，图注直接给出 11 月 2 日、德格印经院、使用院藏印版印刷和拍摄人。",
+      "role": "illustration",
+      "title": "印版上方，工人正把纸揭起来（第 6 图）"
+    },
+    "2": {
+      "source": "Wangliren · 新浪",
+      "url": "https://www.sina.cn/news/detail/5346785352484784.html",
+      "takenOn": "2026-09-24",
+      "dateEvidence": "本人记录的当日上午行程明确列出德格印经院洗版。第 2 张可见戴着胶手套的工人在长槽边洗版，前后为进门和院内作业。署名取原帖账号，日期据行程，未见逐图时间戳。",
+      "role": "illustration",
+      "title": "戴胶手套的工人在长槽边洗版（第 18 天横向组图第 2 图）"
+    }
+  },
+  "zhimenda-fish": {
+    "2": {
+      "source": "邱婧熠 · 新华社",
+      "url": "https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html",
+      "takenOn": "2025-07-27",
+      "dateEvidence": "首段和次段明确本年 7 月 27 日下午通天河直门达河段开展采样，紧接当日观察，图注为刚孵化不久的高原特有鱼类。",
+      "role": "illustration",
+      "title": "手套指向白色网面上的小鱼（第 2 图）"
+    }
+  },
+  "lijiang-water": {
+    "3": {
+      "source": "皮秀清 · 丽江融媒，德宏网刊载",
+      "url": "https://www.edehong.com/xinwen/znlgc/2025/1027/233208.html",
+      "takenOn": "2025-10-25",
+      "dateEvidence": "图注点明小记者团在古城大水车旁观摩清理河道，紧接的活动说明明确 10 月 25 日清晨，2025 年 10 月 27 日刊载。",
+      "role": "illustration",
+      "title": "大水车旁，一名保洁员拿着长杆站在河里（第 1 图）"
+    }
   }
 };
