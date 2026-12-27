@@ -1,6 +1,8 @@
 // Offline search readings for the atlas vocabulary. Keep names, group labels and aliases covered.
 // Use extraAliases for alternate place-name readings. These values do not change displayed names.
 const atlasPinyin={
+  发:'fa',仁:'ren',
+  更:'geng',欧:'ou',了:'le',
   聚:'ju',其:'qi',伸:'shen',全:'quan',另:'ling',回:'hui',接:'jie',翻:'fan',离:'li',去:'qu',再:'zai',
   巨:'ju',组:'zu',
   姊:'zi',志:'zhi',拥:'yong',昌:'chang',关:'guan',

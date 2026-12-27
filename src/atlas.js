@@ -235,7 +235,7 @@ const localFraming={
   shuangkuidi:263,pihe:258,lazhudi:273,mieluo:277,shiyueliang:269,'bing-town':225,
   'nu-shimen':300,wuli:294,qiunatong:265,
   'yanyuan-basin':167,'meilong-mouth':292,'chola-old-pass':255,manigango:242,
-  'zhangde-grassland':216,'maoya-grassland':176,
+  'sangdui-town':234,'zhangde-grassland':216,'maoya-grassland':176,
   'mingyong-village':280,'sinong-glacier':192,'yubeng-waterfall':280,
   'gemu-peak':202,'lige-lookout':300,'jianziwan-bends-view':305,
   'lugu-dacaohai':230,

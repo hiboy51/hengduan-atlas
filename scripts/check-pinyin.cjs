@@ -43,6 +43,8 @@ for(const {name,terms} of exploreEntries){
 
 for(const [query,target] of [
   ['理小路','lixiao'],['lixiaolu','lixiao'],['lxl','lixiao'],['lixiaoluqunjing','lixiao'],
+  ['sangduizhen','sangdui-town'],['sangduihongcaodi','sangdui-wetland'],
+  ['gengqingzhen','dege-town'],['gengqingsi','gengqing-temple'],['degequnjing','dege-valley'],
   ['sinanda','sinanda'],['chenmaziqiao','chenmazi'],['zhimendacun','zhimenda-village'],
   ['changduqunjing','karuo-valley'],['chenduoxiancheng','chenduo'],['basu','basu'],
   ['baishaguzhen','baisha-town'],['wunongdingcun','wunongding-village'],['habacun','haba-village'],
@@ -74,7 +76,7 @@ const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entr
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
 const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(e=>'group:'+e.id)]);
 const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
-  '理小路':'lixiao-route','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
+  '理小路':'lixiao-route','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
 assert.equal(findTrail(''),undefined,'Clearing a search must leave the route filter inactive');
 for(const [key,parts] of [['青藏高原东缘',['yushu','changdu']],['滇西北',['diqing','nujiang']]]){
@@ -87,6 +89,7 @@ for(const [key,parts] of [['青藏高原东缘',['yushu','changdu']],['滇西北
 for(const trail of travelTrails){
   const reviewed=memberships.filter(row=>row.categories.includes(codes[trail.title])).map(row=>row.id);
   const order=[...trail.stops.keys()];
+  assert.equal(new Set(reviewed).size,reviewed.length,'Duplicate route evidence for '+trail.title);
   if(order.some(id=>id.startsWith('group:')))assert.deepEqual(reviewed,order,'Check route order for '+trail.title);
   else assert.deepEqual(reviewed.sort(),order.sort(),'Check selection sources for '+trail.title);
   for(const id of trail.stops.keys())assert.ok(destinations.has(id),'Unknown '+trail.title+' destination '+id);
@@ -98,6 +101,14 @@ for(const trail of travelTrails){
 function results(query,kind){
   return Array.from(exploreMatches(exploreSearch(query),kind).hits,hit=>exploreStopId(hit.entry));
 }
+assert.deepEqual(results('道孚至德格 聚落'),['daofu','luhuo','garze-town','manigango','dege-town']);
+assert.deepEqual(results('g317 另看旧垭口'),['chola-old-pass']);
+assert.deepEqual(results('川藏北线 群景'),['group:dege-valley']);
+assert.deepEqual(results('理塘至巴塘 聚落'),['letong','batang']);
+assert.deepEqual(results('理塘往西 群景'),['group:litang-basin','group:cuopu']);
+assert.deepEqual(results('转进措普沟 理塘至巴塘 湖泊'),['cuopu-lake','cuopu-sisters']);
+assert.deepEqual(results('理亚路 聚落'),['letong','sangdui-town','daocheng','shangrila-town','yading-village']);
+assert.deepEqual(results('g227 经桑堆去稻城'),['sangdui-town','sangdui-wetland','daocheng']);
 const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);

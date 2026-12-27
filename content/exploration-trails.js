@@ -14,6 +14,21 @@ const travelTrails=[
     ['穿过邛崃山','lixiao-east lixiao-west'],
     ['小金段','daerpu xianghua jiesi daba chenmazi'],
     ['接国道 350 向东','shuangqiao siguniang-town']]],
+  ['north','道孚至德格','道孚到德格 甘孜至德格 甘孜到德格 川西北线 川藏北线 川藏北线东段 g317',[
+    ['道孚经炉霍到甘孜','daofu luhuo garze-town'],
+    ['沿国道 317 向西','manigango yulongcuo'],
+    ['另看旧垭口','chola-old-pass'],
+    ['穿过雀儿山隧道','group:dege-valley dege-town dege-press gengqing-temple']]],
+  ['litang-west','理塘至巴塘','理塘到巴塘 理塘往西 理塘西线 理塘至措普沟',[
+    ['从理塘县城出发','group:litang-basin letong litang-monastery'],
+    ['沿国道 318 向西','maoya-grassland'],
+    ['转进措普沟','group:cuopu zhangde-grassland cuopu-lake cuopu-sisters cuopu-temple'],
+    ['出沟回国道 318','batang']]],
+  ['litang-south','理塘至亚丁','理塘到亚丁 理塘往南 理塘南线 理塘到稻城 理亚路 g227',[
+    ['从理塘县城出发','group:litang-basin letong litang-monastery'],
+    ['经桑堆去稻城','sangdui-town sangdui-wetland daocheng'],
+    ['从稻城到日瓦','shangrila-town'],
+    ['从仁村进山','yading-village']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],

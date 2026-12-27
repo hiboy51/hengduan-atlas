@@ -1,0 +1,174 @@
+{
+  "reviewed": "2026-12-27",
+  "query": [
+    "道孚 炉霍 甘孜 马尼干戈 317",
+    "新路海 雀儿山隧道 德格 旧垭口 2025 2026",
+    "德格县城 海拔 更庆镇 更庆寺 印经院 规划 欧曲河 色曲河"
+  ],
+  "sources": {
+    "https://www.luhuo.gov.cn/lylx/article/451133": {
+      "published": "2024-03-30",
+      "evidence": "炉霍县政府《炉霍县旅游线路》文首 01:56:36，第一节总线路 2 列道孚、炉霍、甘孜，3 反向。没有说三段都属 G317。"
+    },
+    "https://www.8264.com/youji/5730891.html": {
+      "published": "2024-06-26",
+      "evidence": "8264 川西烂眼儿《2024骑行G317全程攻略》标题下 09:20。D6 至 D8 从炉霍经甘孜、马尼干戈到玉龙拉错（新路海），经雀儿山隧道去德格。只用日程先后，排除隧道里程、海拔及 2016 年回忆。"
+    },
+    "https://www.bjnews.com.cn/detail/1761312888019541.html": {
+      "published": "2025-10-24",
+      "evidence": "《中国自驾地理》第316篇原创路书，作者署名下 21:38，第四站末和第五站德格。甘孜到德格走 G317，先见玉隆拉措再过雀儿山隧道。并列马尼干戈和德格印经院，交代更庆寺关系。"
+    },
+    "https://sichuan.scol.com.cn/ggxw/202409/82610524.html": {
+      "published": "2024-09-18",
+      "evidence": "四川在线高杲《老罗的雀儿山“不了情”》题下 20:57:41。开头老路被巨石拦住，养路工人解释隧道通车后的变化。中段明确 2017 年隧道通车，老垭口仅用于历史地形对照。"
+    },
+    "https://sichuan.scol.com.cn/ggxw/202409/82610529.html": {
+      "published": "2024-09-18",
+      "evidence": "四川在线《“文化德格”的流动盛宴》文首 21:09:09。首段列 G317 贯穿德格县城，8 月 25 日采访组穿雀儿山隧道沿 G317 向西入河谷小城。"
+    },
+    "https://www.dege.gov.cn/xzqh/article/156411": {
+      "published": "2023-11-29",
+      "evidence": "德格县政府《德格县县域内片区划分初选方案》题下 08:42:45，二（一）（二）分别说明更庆镇为县城驻地，国道 317 和色曲河贯穿这一带，马尼干戈与县城之间隔着雀儿山。"
+    },
+    "https://www.dege.gov.cn/dgmj/article/157456": {
+      "published": "2025-10-09",
+      "evidence": "德格县政府《最美县城——德格县城》题下 07:25:47，首段列雀儿山以西、金沙江支流色曲河下游峡谷，县城南北狭长。3240 米是县城概述值，经纬度只到整分，不作具体建筑或镇区图钉精确值。"
+    },
+    "https://www.dege.gov.cn/jczwgkzcwj/article/323800": {
+      "published": "2022-09-06",
+      "evidence": "德格县人民政府办公室德府办发〔2022〕71号，页头发布 09-06 17:09，签署 09-07，按较早日。区划编号 2-17 在印经寺片区并列印经寺、更庆寺、游客中心，2-16 和广场表另称印经院广场。只核片区和分立，精确建筑用地图轮廓。"
+    },
+    "https://www.dege.gov.cn/jqtj/article/555998": {
+      "published": "2025-10-01",
+      "evidence": "德格县政府刊玉龙拉措景区《玉龙拉措-新路海》题下 09:45:55，首两段说明湖名、G317 旁和冰蚀湖。保护区最低值不作湖面海拔。"
+    },
+    "https://www.dege.gov.cn/kjgh/article/605737": {
+      "published": "2024-06-14",
+      "evidence": "德格县自然资源和规划局公布《德格县国土空间总体规划（2021—2035 年）》文本，封面 2024 年 6 月 14 日与题下发布时间 16:09:15 相合。第一章第二节第 6、7 条记色曲河流向、欧曲河两岸民居和县城向西岸的扩展。"
+    }
+  },
+  "decisions": [
+    "道孚经炉霍到甘孜采用县政府总线路 2，仅从甘孜向西标国道 317。核川西烂眼儿骑行路书 D7、D8 及《中国自驾地理》第四、五站。老公路只作地形对照，原报道的 5050 米与图钉约 4890 米有差距，未作垭口公布值。",
+    "德格县城 3240 米据县政府 2025-10-09 概述，保留镇区图钉的独立网格取样，不给印经院或寺院套县城高度。镇、院、寺均在 close-dege 和 core-dege-press 之内，卫星图识别连片屋顶，建筑单体按 OSM 轮廓定位。",
+    "© OpenStreetMap contributors · ODbL。城镇节点 298229720 v14，2023-12-13。印经院 way 512410353 v6，2023-12-13；更庆寺 way 326390600 v5，2024-05-10。按各建筑轮廓计算面积加权质心。旧印经院点 [98.58098889, 31.80627778] 在轮廓东南侧之外，不能确定是大门，移至建筑质心，相距约 57 米。更庆寺在印经院以东偏南约 260 米。两点均不代表入口。"
+  ],
+  "features": {
+    "dege-town": [
+      "https://www.openstreetmap.org/node/298229720",
+      [
+        98.5810914,
+        31.8175808
+      ]
+    ],
+    "dege-press": [
+      "https://www.openstreetmap.org/way/512410353",
+      [
+        98.58049432,
+        31.80657
+      ]
+    ],
+    "gengqing-temple": [
+      "https://www.openstreetmap.org/way/326390600",
+      [
+        98.58308155,
+        31.80572353
+      ]
+    ]
+  },
+  "search": [
+    {
+      "subject": "共用许可排查",
+      "query": "site:commons.wikimedia.org Dêgê County / Derge Parkhang / 更庆镇 / 更庆寺 / Sangdui Town / 桑堆镇；site:flickr.com Gonchen monastery Dege / Sangdui town Creative Commons",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category:D%C3%AAg%C3%AA_County",
+        "https://commons.wikimedia.org/wiki/Category:Derge_Parkhang",
+        "https://commons.wikimedia.org/wiki/Category:Sangdui_Town",
+        "https://flickr.com/photos/reurinkjan/12606117494/"
+      ],
+      "note": "未找到日期、许可、目标三项均合格的可嵌入图。Commons 德格县目录含八邦等异地，印经院为旧照或同源裁图。桑堆镇乡驻地照片为 2012 年。Flickr 检到 2013 年僧人旧照。"
+    },
+    {
+      "subject": "更庆镇地点与观景",
+      "query": "德格县城 摄 2025 2026 县城全景；德格县城 site:meipian.cn 俯瞰 街头 县城 2025 2026 游记；更庆镇 俯瞰 远望 观景台",
+      "checked": [
+        "https://www.dege.gov.cn/tsdg/article/157333",
+        "https://www.meipian.cn/5ggndxvd",
+        "https://www.meipian.cn/5ijl6aks",
+        "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=2"
+      ],
+      "note": "政府全景仅有上网日期。新华社第 1、2 图为印经院航拍。地点采用候选表的地面原图。未核得指定观景机位与视线目标。"
+    },
+    {
+      "subject": "更庆寺地点与观景",
+      "query": "更庆寺 大殿 德格 游记 现场 2025 2026；从更庆寺 俯瞰 德格县城；印经院 屋顶 远眺 更庆寺；Derge Gonchen monastery；デルゲ 更慶寺 旅行記",
+      "checked": [
+        "https://sj.scpo.cn/detail/69141",
+        "https://www.qings.com/memory/onroad/409337/",
+        "https://fo.ifeng.com/c/8cCbHqE4SUI",
+        "https://www.sina.cn/news/detail/5346785352484784.html",
+        "https://gs.ctrip.com/html5/you/sight/dege3140/1418369.html",
+        "https://note.com/kihachi_antique/n/n4a32d84509b0?hl=en"
+      ],
+      "note": "地点和观景均留缺。轩视界 69141 为 RM，未标拍摄时间。青の日记主殿图已在 2021-10-24 发出。凤凰网 2024-08-20 首图题为更庆寺，前景与新华社印经院正门一致，未载拍摄时间。Wangliren 图 9 未指认主殿，不能据文章同时提到两地推断机位。携程混有印经院内容，喜八为多次探访回忆。"
+    },
+    {
+      "subject": "德格印经院两项工序",
+      "query": "德格印经院 印刷 2025 2026 摄；德格印经院 洗版 清洗 经版 摄 -沈伯韩；更庆寺 德格 洗版 组图 法会",
+      "checked": [
+        "https://www.scph.cn/media/3697733",
+        "https://www.xinhuanet.com/culture/20240510/b2fdafadc3424001b683b54eb9961911/c.html?page=6",
+        "https://ganzi.scol.com.cn/xsztc/202604/83243745.html",
+        "https://www.sina.cn/news/detail/5346785352484784.html",
+        "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6"
+      ],
+      "note": "新华社 2024 年 5 月发稿洗版图单图日期 2021-10-03，已过期。四川在线 2026 年复工报道为筹备场面，未明确单图拍摄日。C视觉回廊不替代工序。印刷首选新华社，洗版取自当日行程原帖，均不作县城照片。"
+    }
+  ],
+  "photos": [
+    {
+      "subject": "更庆镇（德格县城）",
+      "use": "地点首选",
+      "source": "豆豆 · 美篇",
+      "url": "https://www.meipian.cn/5ggndxvd",
+      "figure": "D5 天“德格县，隶属四川省甘孜藏族自治州”一段下第 5 图，紧跟雀儿山宾馆招牌图",
+      "takenOn": "2025-09-15",
+      "dateEvidence": "《自驾游G317（2025.9月11日~9月19日）》D5 当天傍晚抵达德格，县城组图中前一张有当日 18:45 水印。本图有作者水印，未标单张时刻。",
+      "note": "河道在两排楼房间转弯。未据此认定河名、方向、桥名或海拔。",
+      "permission": "未见开放转载授权。仅文字外链到原帖，禁止内嵌、热链及打包。"
+    },
+    {
+      "subject": "更庆镇（德格县城）",
+      "use": "地点备选",
+      "source": "豆豆 · 美篇",
+      "url": "https://www.meipian.cn/5ggndxvd",
+      "figure": "D6 天（9 月 16 日）第 1 图",
+      "takenOn": "2025-09-16",
+      "dateEvidence": "单图水印 2025.09.16 07:59、德格县人民政府、拍摄人豆豆，同节行程一致。",
+      "note": "街面视角，两侧楼房、弧形连廊和康巴文化中心广场刻字。手机定位字样不指认楼房用途，水印海拔不作县城公布值。",
+      "permission": "未见开放转载授权。仅文字外链到原帖，禁止内嵌、热链及打包。"
+    },
+    {
+      "subject": "德格印经院",
+      "use": "专题印刷",
+      "source": "沈伯韩 · 新华社",
+      "url": "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6",
+      "figure": "《新华全媒＋·川藏线日记丨雪山下的藏族文化宝库》第 6 图",
+      "takenOn": "2024-11-02",
+      "dateEvidence": "2024 年 11 月 3 日组图第 6 页，图注直接给出 11 月 2 日、德格印经院、使用院藏印版印刷和拍摄人。",
+      "note": "可见印版、工人的手与揭起的纸。第 5 图为备纸，第 7 图为制作印版。",
+      "permission": "未见开放转载授权。仅文字外链到原帖，禁止内嵌、热链及打包。"
+    },
+    {
+      "subject": "德格印经院",
+      "use": "专题洗版",
+      "source": "Wangliren · 新浪",
+      "url": "https://www.sina.cn/news/detail/5346785352484784.html",
+      "figure": "《西行记》Day 18 正文下方横向组图第 2 张",
+      "takenOn": "2026-09-24",
+      "dateEvidence": "本人记录的当日上午行程明确列出德格印经院洗版。第 2 张可见戴着胶手套的工人在长槽边洗版，前后为进门和院内作业。署名取原帖账号，日期据行程，未见逐图时间戳。",
+      "note": "仅作洗版工序原帖。桌面横排前 3 张可见，手机可横滑。第 9 图无法独立辨认更庆寺主殿。",
+      "permission": "未见开放转载授权。仅文字外链到原帖，禁止内嵌、热链及打包。"
+    }
+  ],
+  "selected": "县城用豆豆第 5 天德格县介绍后第 5 图，匿名浏览核到河道在楼脚下转弯。无许可只外链。更庆寺暂无可确认的同址原片。印经、洗版另列作专题候选。"
+}

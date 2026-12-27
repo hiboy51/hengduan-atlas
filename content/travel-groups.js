@@ -2282,5 +2282,153 @@ const travelGroups ={
         "https://www.sohu.com/a/664954010_121637297"
       ]
     ]
+  },
+  "dege-valley": {
+    "title": "德格县城与印经院",
+    "area": "close-dege",
+    "lead": "德格的街区像个倒向一边的「丁」字。长的一笔沿色曲河南北伸展。顺着欧曲河向东，短的一笔上先是印经院，再往里是更庆寺。",
+    "aliases": [
+      "德格",
+      "更庆镇",
+      "欧曲河",
+      "色曲河",
+      "德格印经院",
+      "更庆寺"
+    ],
+    "members": [
+      {
+        "id": "dege-town",
+        "place": "dege-town",
+        "label": "德格县城",
+        "kind": "town",
+        "mapLabel": "更庆镇",
+        "overviewPriority": true
+      },
+      {
+        "id": "dege-press",
+        "place": "dege-press",
+        "label": "德格印经院",
+        "kind": "site",
+        "mapLabel": "印经院",
+        "overviewPriority": true
+      },
+      {
+        "id": "gengqing-temple",
+        "place": "gengqing-temple",
+        "label": "更庆寺",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "德格县自然资源和规划局 · 县城沿两河扩展的过程",
+        "https://www.dege.gov.cn/kjgh/article/605737"
+      ],
+      [
+        "德格县政府 · 县城位置与海拔",
+        "https://www.dege.gov.cn/dgmj/article/157456"
+      ],
+      [
+        "德格县政府 · 城区分区表第 2-17 片区",
+        "https://www.dege.gov.cn/jczwgkzcwj/article/323800"
+      ]
+    ]
+  },
+  "litang-basin": {
+    "title": "理塘城北的寺与镇",
+    "area": "close-litang",
+    "lead": "长青春科尔寺在理塘城北的山坡上。从寺院往西南下到山脚，就是勒通古镇。从县城往西，国道 318 通往毛垭草原。往南去稻城，国道 227 在桑堆镇穿过一片宽谷。",
+    "aliases": [
+      "理塘",
+      "理塘县城",
+      "勒通古镇",
+      "高城镇",
+      "理塘寺"
+    ],
+    "members": [
+      {
+        "id": "letong",
+        "place": "letong",
+        "label": "勒通古镇",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "litang-monastery",
+        "place": "litang-monastery",
+        "label": "长青春科尔寺",
+        "kind": "site",
+        "mapLabel": "理塘寺",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "理塘县政府 · 山脚下的勒通古镇",
+        "https://www.gzlt.gov.cn/ltyw/article/592205"
+      ],
+      [
+        "中国自驾地理 · 理塘至稻城、理塘至巴塘两条走法",
+        "https://www.bjnews.com.cn/detail/169461212919935.html"
+      ],
+      [
+        "中国自驾地理 · 理塘县城及长青春科尔寺",
+        "https://m.bjnews.com.cn/detail/172831165219996.html"
+      ]
+    ]
+  },
+  "cuopu": {
+    "title": "措普沟的草原和湖",
+    "area": "close-cuopu",
+    "lead": "从国道 318 转进措普沟，沿章德草原北边的河弯往上游找，草地尽头是森林。再往西北，林间露出大片湖水。越过措普湖北岸的树林，山脚下就是措普寺。",
+    "aliases": [
+      "巴塘措普沟",
+      "章德草原",
+      "措普沟",
+      "措普沟姊妹湖",
+      "措普湖"
+    ],
+    "members": [
+      {
+        "id": "zhangde-grassland",
+        "place": "zhangde-grassland",
+        "label": "章德草原",
+        "kind": "site",
+        "overviewPriority": true
+      },
+      {
+        "id": "cuopu-lake",
+        "place": "cuopu-lake",
+        "label": "措普湖",
+        "kind": "lake",
+        "overviewPriority": true
+      },
+      {
+        "id": "cuopu-sisters",
+        "place": "cuopu-sisters",
+        "label": "措普沟姊妹湖",
+        "kind": "lake",
+        "mapLabel": "姊妹湖",
+        "overviewPriority": true
+      },
+      {
+        "id": "cuopu-temple",
+        "place": "cuopu-temple",
+        "label": "措普寺",
+        "kind": "site",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "Qu四川 · 进沟后沿途的草原和湖泊",
+        "https://www.thepaper.cn/newsDetail_forward_30758368"
+      ],
+      [
+        "中国自驾地理 · 措普寺和回到国道的走法",
+        "https://m.bjnews.com.cn/detail/172831165219996.html"
+      ]
+    ]
   }
 };

@@ -1,4 +1,8 @@
 const placeConnections = {
+  "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
+  "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"]],
+  "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
+  "gengqing-temple":[["dege-town","到色曲河边，比较东西两岸的街区有多宽"]],
   "erdaoqiao":[["sinanda","沿西南侧的支谷，看四南达村怎样顺溪排开"]],
   "sinanda":[["bipeng-gate","往西找毕棚沟口，看看两条沟在哪里相接"]],
   "bipeng-gate":[["zhuangfang","沿理小路向西，在溪边找庄房村"],["longwang-hai","转进南侧的毕棚沟，看林间的龙王海"]],
@@ -87,7 +91,7 @@ const placeConnections = {
   "mingyong-village":[["xidang","往东南到西当，看通往雨崩的山坡"],["mingyong","溯谷看明永冰川，找两侧林木夹住的冰舌"]],
   "sinong-glacier":[["mingyong","越过南侧山脊，看明永冰川怎样伸进林带"]],
   "zhangde-grassland":[["cuopu-lake","向西北看措普湖边的草坝和林带"]],
-  "maoya-grassland":[["letong","顺无量河看理塘城南的河滩，再往北找勒通古镇"]],
+  "maoya-grassland":[["zhangde-grassland","从国道转进措普沟，比较章德草原上的河弯"],["batang","沿国道向西到巴塘，找河边的田地和街区"]],
   "xingyicuo":[["sangdui-wetland","往南看桑堆红草地，比较湖边的石滩和河谷里的草滩"]],
   "sangdui-wetland":[["daocheng","沿河谷向东南看稻城县城，找街区铺开的平地"]],
   "jianziwan-bends-view":[["jianziwan-pass","往西北看旧路怎样翻过剪子弯山垭口"],["nujiang-bends","换到业拉山，找草坡上的怒江七十二拐"]],
@@ -263,7 +267,7 @@ const placeConnections = {
   'hulu-hai':[['dangling','顺谷向东北，看党岭村周围的山坡']],
   'garze-town':[
     ['garze-monastery','到城北山坡，看甘孜寺与河谷的高差'],
-    ['xinlong','顺雅砻江到新龙，看谷壁怎样逼近街区']
+    ['manigango','沿国道 317 往西北，找马尼干戈镇的岔路']
   ],
   'garze-monastery':[['garze-town','向南看甘孜县城和雅砻江边的滩地']],
   xinlong:[
@@ -279,7 +283,7 @@ const placeConnections = {
   'jianziwan-pass':[['yajiang','向东看雅江县城沿江的街道'],["jianziwan-bends-view","从东南侧的天路十八弯观景台俯看盘山路"]],
   'cuopu-temple':[
     ['cuopu-lake','向西南看措普湖与岸边树林的分界'],
-    ['cuopu-sisters','从措普寺往西南找树林里的姊妹湖']
+    ['batang','出沟回到国道 318，找巴塘县城沿河的街区']
   ],
   'cuopu-lake':[
     ['cuopu-sisters','移到北岸，找树林里的两片小湖'],
@@ -305,7 +309,7 @@ const placeConnections = {
   "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["naba","沿江向南到普拉底，看房屋聚在河谷的哪一侧"]],
   "naba":[["ugong","往上游看贡山县城，找两岸街区之间的桥"],["fugong","向下游看福贡县城，比较街区沿江延伸的长度"]],
   chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
-  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["manigango","沿国道 317 向东看马尼干戈镇，找几条公路的交会处"]],
+  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["dege-town","穿过雀儿山隧道，看看德格县城怎样顺着两条河铺开"]],
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
     ['lenggu','向东北找山谷里的老冷古寺'],
@@ -323,8 +327,8 @@ const placeConnections = {
   // Valley and slope relationships from content/other-peak-groups.js.
   'litang-monastery':[['letong','往西南看勒通古镇，找山脚下的密集街巷']],
   letong:[
-    ['litang-monastery','向东北看长青春科尔寺，找镇外山坡上的屋顶'],
-    ['daocheng','沿理亚路向南，看稻城县城所在的宽谷']
+    ['maoya-grassland','沿国道 318 往西，看无量河在毛垭草原上拐的弯'],
+    ['sangdui-town','沿国道 227 南下，到桑堆镇找山谷交会的平地']
   ],
   daocheng:[['shangrila-town','向南到香格里拉镇，比较两处谷底的宽窄'],["sangdui-wetland","向西北看桑堆红草地，找村边的浅水草滩"]],
   'shangrila-town':[['yading-village','再往南，到亚丁村看半山的田地和屋舍']],
