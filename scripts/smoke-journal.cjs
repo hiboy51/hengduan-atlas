@@ -142,8 +142,16 @@ async function check(browser,width){
     }
     assert.ok(await view.evaluate(el=>el.scrollWidth<=el.clientWidth+1),id);
     assert.equal(await view.locator('.field-photo img').count(),
-      Object.values(fieldPhotos||{}).reduce((n,p)=>n+(p.compare?2:1),0),id);
+      Object.values(fieldPhotos||{}).reduce((n,p)=>n+(p.compare||p.earlier?2:1),0),id);
     for(const [number,plate] of Object.entries(fieldPhotos||{})){
+      if(plate.earlier){
+        const manifest=JSON.parse(fs.readFileSync('data/imagery/landmark-photos.json','utf8'));
+        const photos=view.locator('#ha-column-section-'+number+' .field-photo');
+        assert.deepEqual(await photos.locator('.photo-credit a:first-child').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),
+          [manifest[plate.earlier].url,manifest[plate.key].url],id);
+        assert.equal(manifest[plate.earlier].takenOn,manifest[plate.key].takenOn,id);
+        assert.ok((await photos.last().textContent()).includes(plate.caption),id);
+      }
       if(!satellitePlates[plate.satellite]?.file)continue;
       const shown=view.locator('#ha-column-section-'+number+' .field-photo');
       for(const [index,name] of [plate.satellite,plate.compare].filter(Boolean).entries()){

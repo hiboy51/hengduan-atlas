@@ -38,15 +38,21 @@ routes.set('#group=gongga&member=yaha&view=photo','yaha-pass');
 
 // Only an asset name has a -view suffix. The landmark jianziwan-bends-view
 // is itself a destination with separate place and observation references.
-// As in check.py, an article's own plate has the article ID, not a place ID.
-// Exercise it in the actual article, including the full-size dialog.
+// Dedicated covers and field photos must open in the actual article.
 const library=require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname,'../content/column-library.js'),'utf8')+'\ncolumnLibrary');
 const articlePhotos=new Map();
 for(const [topic,{articles}] of Object.entries(library)){
-  for(const {id,fieldPhotos} of articles)for(const [section,photo] of Object.entries(fieldPhotos||{})){
-    if(photo.key!==id)continue;
-    assert.ok(!articlePhotos.has(id),'Unexpected duplicate dedicated photo '+id);
-    articlePhotos.set(id,{topic,section,caption:photo.caption});
+  for(const {id,fieldPhotos,image} of articles){
+    if(image===id+'-cover'){
+      articlePhotos.set(image,{topic,id,selector:'#ha-column-cover .photo',index:0,caption:photos[image].caption});
+    }
+    for(const [section,photo] of Object.entries(fieldPhotos||{})){
+      if(photo.key!==id&&photo.earlier!==id)continue;
+      assert.ok(!articlePhotos.has(id),'Unexpected duplicate dedicated photo '+id);
+      const index=photo.earlier&&photo.key===id?1:0;
+      const caption=photo.key===id?photo.caption:photos[id].caption;
+      articlePhotos.set(id,{topic,id,selector:'#ha-column-section-'+section+' .field-photo',index,caption});
+    }
   }
 }
 const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
@@ -97,7 +103,8 @@ async function destination(page,route){
 async function checkPhoto(page,key,kind,offline){
   const article=articlePhotos.get(key);
   const data=article?{...photos[key],caption:article.caption}:photos[key];
-  const figure=page.locator(article?'#ha-column-section-'+article.section+' .field-photo':figures+'[data-photo-kind="'+kind+'"]');
+  const figure=article?page.locator(article.selector).nth(article.index):
+    page.locator(figures+'[data-photo-kind="'+kind+'"]');
   const img=figure.locator('button img');
   await img.scrollIntoViewIfNeeded({timeout});
   await checkImageDecode(img,timeout);
@@ -131,8 +138,8 @@ async function checkPhoto(page,key,kind,offline){
   await dialog.waitFor({state:'detached',timeout});
   assert.equal(new URL(page.url()).hash,hash,'Closing a photograph must not move the map');
 }
-async function checkArticlePhoto(page,id,source,offline=false){
-  const {topic}=articlePhotos.get(id);
+async function checkArticlePhoto(page,key,source,offline=false){
+  const {topic,id}=articlePhotos.get(key);
   const route='#topic='+topic+'&article='+id;
   await page.goto(new URL(route,source).href,{waitUntil:'commit',timeout});
   await page.waitForFunction(({route,topic,id})=>{
@@ -140,7 +147,7 @@ async function checkArticlePhoto(page,id,source,offline=false){
     return location.hash===route&&state?.route===route&&state.topic===topic&&state.article===id&&
       document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-column-view:not([hidden])');
   },{route,topic,id},{timeout});
-  await checkPhoto(page,id,'article',offline);
+  await checkPhoto(page,key,'article',offline);
 }
 async function checkCards(page,id,coverage,offline=false){
   const place=photos[id],view=photos[id+'-view'];

@@ -1580,6 +1580,7 @@ function openColumn(key,articleId,sectionId){
     if(plate){
       const frames=plate.satellite?[satellitePlate(plate.satellite)]:
         [{...landmarkPhotographs[plate.key],caption:plate.caption}];
+      if(plate.earlier)frames.unshift(landmarkPhotographs[plate.earlier]);
       if(plate.compare) frames.push(satellitePlate(plate.compare));
       for(const data of frames){
         const photo=photoFigure(data,null,null,'lazy');

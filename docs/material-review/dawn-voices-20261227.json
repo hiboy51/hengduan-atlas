@@ -1,0 +1,608 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "zone": "Asia/Shanghai",
+  "previous": [
+    "docs/material-review/README.md",
+    "docs/material-review/travel-columns.md",
+    "docs/material-review/column-evidence.json · feilai-morning 与 five-flower-water",
+    "docs/material-review/field-stories-20261227.json · laomudeng-names",
+    "docs/material-review/photos.json",
+    "docs/music-review.md"
+  ],
+  "textSources": [
+    {
+      "key": "nuStage",
+      "label": "人民网刘怡、尹馨 · 老姆登传习馆二楼的火塘和口弦",
+      "url": "http://yn.people.com.cn/n2/2026/0220/c378439-41505713.html",
+      "published": "2026-02-20",
+      "evidence": "人民网云南频道刘怡、尹馨《新春走基层 | 星星撒路上 歌声出深山》原页题下 2026 年 2 月 20 日 08:37。开头两段记春节演出，第 1 图后张晓慧回忆改自家住房、二楼火塘和露天舞台。第 2 图题注刘怡摄，第 3 图题注为尹馨摄张晓慧吹口弦。拍摄日未核，只用署名文字转述。"
+    },
+    {
+      "key": "nuNames",
+      "label": "红星新闻胡伊文 · 江晓春回忆用国际音标读家谱",
+      "url": "https://static.cdsb.com/micropub/Articles/202503/fa5419000fb361e42b1d42d8d3b219d3.html",
+      "evidence": "红星新闻胡伊文《怒族音乐人恢复歌谣相传的“六十四代家谱”，把民族音乐唱到国家大剧院》原稿题下 12:40，页面 posttime 12:40:21。首段火塘、江晓春口述走访老人、昆明请教音标及教给学员。",
+      "published": "2025-03-28"
+    },
+    {
+      "key": "nuMusic",
+      "label": "《人民日报海外版》黄敬惟 · 江家小院里的父子联名",
+      "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202504/17/content_30068442.html",
+      "evidence": "《人民日报海外版》2025-04-17 第 11 版黄敬惟《歌声飞过高黎贡山》，“守正创新传文化”首段和“复原家谱”段，江晓春讲父子联名及走访。与红星新闻同一轮媒体采访，不作第二份谱系证据。",
+      "published": "2025-04-17"
+    },
+    {
+      "key": "nuLibrary",
+      "label": "云南网李旭瑛 · 知子罗八角楼的老照片与口弦",
+      "url": "https://m.yunnan.cn/system/2026/02/26/033890321.shtml",
+      "evidence": "云南网李旭瑛《从闲置图书馆到文化坐标 知子罗八角楼镌刻怒江变迁》题下 20:28:00，楼的青灰砖墙、铁旋梯、旧图书馆与陈列的傈僳族口弦。",
+      "published": "2026-02-26"
+    },
+    {
+      "key": "nuHills",
+      "label": "《中国交通报》熊晓伟等 · 从匹河上山到老姆登、知子罗",
+      "url": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html",
+      "evidence": "《中国交通报》署名报道当日发布，写明匹知公路沿线的老姆登和知子罗。",
+      "published": "2024-10-31"
+    },
+    {
+      "key": "mlPlatform",
+      "label": "迪庆发布 · 飞来寺观景台的清晨",
+      "url": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
+      "evidence": "原文发布日期 · 迪庆发布 · 飞来寺观景台",
+      "published": "2025-03-04"
+    },
+    {
+      "key": "mlDeqin",
+      "label": "德钦县 · 卡瓦格博与明永冰川",
+      "url": "https://deqin.gov.cn/lyzj.html",
+      "evidence": "原文发布日期 · 德钦县旅游资源",
+      "published": "2026-10-21"
+    },
+    {
+      "key": "mlWeatherAlt",
+      "label": "《云南日报》陈云芬等 · 从雾浓顶看晨光",
+      "url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0930/3037912.html",
+      "evidence": "原文发布日期 · 云南日报 · 朝霞晚霞观赏地图",
+      "published": "2026-09-30"
+    },
+    {
+      "key": "mlRay",
+      "label": "NASA · 日出时大气怎样散射阳光",
+      "url": "https://science.nasa.gov/solar-system/moon/what-you-need-to-know-about-the-march-2025-total-lunar-eclipse/",
+      "evidence": "NASA Science 原始 article:published_time 与题下注明 2025-02-06。取 Why does the Moon appear red 中单独讨论日出与日落时路径长度和蓝光散射的段落。",
+      "published": "2025-02-06"
+    }
+  ],
+  "stories": [
+    {
+      "id": "feilai-morning",
+      "title": "飞来寺，雪峰亮了，白塔还在阴影里",
+      "topic": "看山与看天",
+      "selected": [
+        "mlPlatform",
+        "mlDeqin",
+        "mlWeatherAlt",
+        "mlRay"
+      ],
+      "cover": "feilai-morning-cover",
+      "inText": {
+        "1": [
+          "feilai-morning",
+          "feilai-view"
+        ],
+        "2": "kawagebo",
+        "3": "feilai"
+      },
+      "backToMap": {
+        "1": "feilai",
+        "2": "mingyong"
+      },
+      "question": "雪峰变了颜色时，塔身是什么颜色？",
+      "query": [
+        "飞来寺 日出 2026 梅里雪山 Commons 时相 白塔",
+        "site:commons.wikimedia.org 卡瓦格博峰 2025-05-10 瑞丽江的河水 梅里雪山全景 飞来寺 日照金山",
+        "site:commons.wikimedia.org 梅里雪山 飞来寺 日出 2026 年 .webm sunrise panorama",
+        "迪庆 飞来寺 众摄影师 0.6秒 2025 迪庆发布",
+        "site:deqin.gov.cn/lyzj.html 明永冰川 卡瓦格博 2026",
+        "site:science.nasa.gov March 2025 Total Lunar Eclipse sunrise blue light Feb 6"
+      ],
+      "checkedAlso": [
+        "https://commons.wikimedia.org/wiki/Category:Photographs_by_瑞丽江的河水/2025-05-10",
+        "https://commons.wikimedia.org/wiki/Category:Feilai_Temple_Viewing_Platform",
+        "https://diqing.yunnan.cn/system/2025/03/26/033430355.shtml"
+      ],
+      "result": "瑞丽江的河水的 2025-05-10 白塔组 01 与 05 都标明飞来寺观景台。文件说明 Date 分别为 06:32:56 与 06:51:25，相差 1109 秒。两页 EXIF 生成时间吻合到分钟。无登录文件页 960 × 721 预览逐图可见，原图均为 5328 × 4000 横幅，授权 CC BY-SA 4.0。原链接、题名、署名、许可和日期见本条的 pair 和 data/imagery/landmark-photos.json。缩略时保留整幅，注明原署名、原页链接、缩图及许可。",
+      "decision": "同一作者同日。白塔组 01 作封面，05 作第 1 节第一张，保留 07:00:34 的全景作为下一张。29 毫米、f/4、1/60 秒相同，ISO 由 1600 调到 100，故仅比较画面同一时刻白塔、山脊和雪面哪里有阳光。不推持续时间。07:47 近景和 08:13 观景台仍在原节。",
+      "limits": "不测色温、光强、首次亮起时间或持续时间。不推断整组照片数量，不声称塔总共只有五座，不认定同一架相机脚架，不为木地板阴影指认来源。迪庆发布转载题下为 2025-03-04，未单独查实微信首发日，不采用其中的 0.6 秒。雾浓顶仅作另一机位的资料。按 Commons 作者题注到秒标记前两张，未独立校准相机钟。",
+      "paragraphEvidence": [
+        [
+          "01、05 的画面位置与光色，卡瓦格博峰 IMG 3511 的峰形和原注，mlDeqin 主峰。",
+          "mlPlatform 观景地与峰名，mlDeqin 江东岸与主峰，feilai、kawagebo 地图东西关系。晨光朝向由日出方位和西望视线对照。"
+        ],
+        [
+          "mlRay 只取日出、日落光程和短波散射的解释，不拿月食材料当本地色温观测。",
+          "IMG 3511 署明相机在德钦县飞来寺观景台，画面主峰右下冰流与弯折，明永冰川下游林带另看地图。"
+        ],
+        [
+          "飞来寺观景台 08:13:04 原片中圆顶高光、木板与右下角暗影。",
+          "01、05 的拍摄参数、相隔时长和可判断的限度。"
+        ]
+      ],
+      "mapEvidence": "原 feilai 点 [98.8813,28.4479] 为观景地。白塔 01 相机 [98.8762361,28.4415472]，04 另有几乎相同定位，05 无 GPS。08:13:04 相机 [98.8764639,28.4406139]。按半径 6371000 米球面，旧点距前后相机约 863、938 米。回图只认江谷两边山脊，另一处回明永冰川，不在卫星图找塔、影子或相机。 0.52 后的飞来寺图钉已据原片重核，为 [98.8761837, 28.4411978]，旧点距离不用于新版正文。 明永冰川回图默认 180 倍，末端出画。双端缩至约 121 或 130 倍，可见浅蓝轮廓闭合与灰色冰舌，图幅为 10 米卫星影像。去掉冰面一路收窄的说法。",
+      "otherPhotos": "白塔组 02、04、06、07 构图或焦距有变，03 页面预览未成功解码，均不用。全景 07 与 08 同为 24 毫米，镜头定位相差约 63 米，可见山谷晴阴和上方云量变化，缺同一塔身参照。仅作备查。",
+      "pair": [
+        {
+          "key": "feilai-morning-cover",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_01.jpg",
+          "takenOn": "2025-05-10",
+          "dateEvidence": "Commons 文件页 Date 为 10 May 2025, 06:32:56。同页 EXIF Date and time of data generation 核到当日 06:32，Canon EOS R8，29 毫米，1/60 秒，f/4，ISO 1600。",
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "key": "feilai-morning",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_05.jpg",
+          "takenOn": "2025-05-10",
+          "dateEvidence": "Commons 文件页 Date 为 10 May 2025, 06:51:25。同页 EXIF Date and time of data generation 核到当日 06:51，Canon EOS R8，29 毫米，1/60 秒，f/4，ISO 100。",
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "key": "feilai-view",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg",
+          "takenOn": "2025-05-10",
+          "dateEvidence": "Commons EXIF DateTimeOriginal",
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "key": "kawagebo",
+          "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg",
+          "takenOn": "2025-05-10",
+          "dateEvidence": "Commons EXIF DateTimeOriginal",
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "key": "feilai",
+          "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
+          "takenOn": "2025-05-10",
+          "dateEvidence": "Commons EXIF DateTimeOriginal",
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    {
+      "id": "laomudeng-names",
+      "title": "老姆登，唱家谱的人去昆明认音标",
+      "topic": "村里的手艺",
+      "selected": [
+        "nuNames",
+        "nuMusic",
+        "nuStage",
+        "nuLibrary",
+        "nuHills"
+      ],
+      "cover": "laomudeng",
+      "inText": {
+        "3": "zhiziluo"
+      },
+      "backToMap": {
+        "1": "laomudeng",
+        "3": "zhiziluo"
+      },
+      "question": "分清火塘边唱的作品和江晓春讲的家谱，再往南到知子罗找口弦。",
+      "query": [
+        "老姆登 江晓春 张晓慧 家谱 国际音标 采访 现场 2026 2025 记者 新华社 云南日报",
+        "老姆登村 张晓慧 口弦 竹片 口腔 吹 拉 傈僳族 记者 2025 2026",
+        "星星撒路上 歌声出深山 刘怡 尹馨 人民网 2026 传习馆",
+        "晓慧传习馆 口弦 火塘 署名 2026年11月",
+        "郁伍林 李玉花 老姆登 达比亚 2026",
+        "老姆登 江晓春 录音 老人 记者 家谱 口琴 2025 2026"
+      ],
+      "result": "首节首段补红星新闻和人民日报海外版均出现的「几味」。第三节加一段 2026 年春节传习馆现场，张晓慧说的是老屋改馆时的空间，记者记述二楼舞台。把知子罗旧图书馆的口弦接在她所吹的口弦之后。",
+      "decision": "转述有署名的采访，不摘歌词，不重现曲调，不代受访者说话。2025 年 3 月的火塘演唱是夫妻作品《老姆登之夜》，家谱来自讲述。2026 年春节的一场另记口弦。不说竹口琴、演奏的口弦和展品是同一件。云南网的原文没有玻璃柜，去掉了柜子。 署名、题下时间和演出与展品分开核对。保留原刊地址，不复制无确切拍摄日的演出照片。",
+      "limits": "不指定演出日、演出排期或今日可达。小慧、晓慧、传习所等异写不下结论，正文简称传习馆。未核到具体乐器形制与弹法，不拿布拖彝族口弦或其他地区资料来补。旧稿署名不混入别篇江小村等人名。原谱内容、谱系准确性未经独立核验。",
+      "paragraphEvidence": [
+        [
+          "nuNames 题下 2025-03-28 12:40，首段三月火塘、乐器称呼、曲名与作者。nuMusic「守正创新传文化」首段亦写几味，两稿同一轮采访。",
+          "nuMusic 江晓春所说的父子联名，nuNames 家谱段，不编谱中姓名。"
+        ],
+        [
+          "nuNames 恢复家谱段的书、走访与国际音标。",
+          "nuNames 昆明求教和母语对读，nuMusic 近两年与学员、学校。"
+        ],
+        [
+          "nuStage 2026-02-20 08:37，开头春节演出、第 1 图后张晓慧回忆自家住房、第 2 图前火塘及舞台、第 3 图题注为尹馨拍张晓慧吹口弦。只转述文中所记。",
+          "nuLibrary 2026-02-26 20:28 通讯员李旭瑛所写青灰砖墙、铁旋梯、旧图书馆、展品。nuHills 匹知公路和两村在山腰，南北另据图集点标。"
+        ]
+      ],
+      "mapEvidence": "老姆登 [98.91543,26.557335]、知子罗 [98.91472222,26.54222222]。前者在北，后者在南。只回到两村看聚落和怒江的相对位置，不为传习馆、八角楼或演出落点。图注只指航拍里能认的房屋街道。",
+      "access": "人民网云南频道原址 http://yn.people.com.cn/n2/2026/0220/c378439-41505713.html 无登录匿名页面 200，标题、刘怡和尹馨共同署名、日期和正文齐全。改用 HTTPS 在本地浏览器出现证书域名不匹配。昆明信息港 https://www.kunming.cn/news/c/2026-02-20/14019951.shtml 同日 16:50:52 转发，来源标人民网，题文同，可作 HTTPS 复核。原版为准。红星新闻以匿名手机页面核对题文署名。",
+      "checkedAlso": [
+        "https://commons.wikimedia.org/wiki/Category:Laomudeng",
+        "https://www.yn.xinhuanet.com/20260706/cce27b097f6a4242935ef9d39cfa92df/c.html",
+        "https://minzu.yunnan.cn/system/2026/10/09/034167336.shtml",
+        "https://www.sohu.com/a/551112026_121123743",
+        "https://www.ihchina.cn/Article/Index/detail?id=12740"
+      ],
+      "otherPhotos": "先查 Commons，老姆登仅查到已用的 2024-06-01 村景。人民网原文图 1 老姆登村、图 2 二楼露台、图 3 张晓慧吹口弦，图 1、3 尹馨摄，图 2 刘怡摄。无单图拍摄日与嵌入授权，保留图题作为文章证据，未取图、未为实拍外链实看原图。2026 年 7 月新华网图为资料图，10 月另一场在广场上、人物不同。"
+    }
+  ],
+  "photos": [
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_01.jpg",
+      "Date": "10 May 2025, 06:32:56",
+      "Camera model": "Canon EOS R8",
+      "Camera location": "28° 26′ 29.57″ N, 98° 52′ 34.45″ E",
+      "Lens focal length": "29 mm",
+      "ISO speed rating": "1,600",
+      "F-number": "f/4",
+      "Exposure time": "1/60 sec (0.016666666666667)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f179.jpg"
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_02.jpg",
+      "Date": "10 May 2025, 06:42:01",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "32 mm",
+      "ISO speed rating": "400",
+      "F-number": "f/4.5",
+      "Exposure time": "1/80 sec (0.0125)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f180.jpg"
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 03.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_03.jpg",
+      "Date": "10 May 2025, 06:44:51",
+      "Camera model": "Canon EOS R8",
+      "Camera location": "28° 26′ 29.64″ N, 98° 52′ 34.47″ E",
+      "Lens focal length": "28 mm",
+      "ISO speed rating": "200",
+      "F-number": "f/4",
+      "Exposure time": "1/60 sec (0.016666666666667)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 0,
+        "height": 0
+      },
+      "proof": null
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 04.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_04.jpg",
+      "Date": "10 May 2025, 06:47:57",
+      "Camera model": "Canon EOS R8",
+      "Camera location": "28° 26′ 29.63″ N, 98° 52′ 34.51″ E",
+      "Lens focal length": "24 mm",
+      "ISO speed rating": "125",
+      "F-number": "f/4",
+      "Exposure time": "1/60 sec (0.016666666666667)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f182.jpg"
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 05.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_05.jpg",
+      "Date": "10 May 2025, 06:51:25",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "29 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/4",
+      "Exposure time": "1/60 sec (0.016666666666667)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f183.jpg"
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 06.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_06.jpg",
+      "Date": "10 May 2025, 07:01:30",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "24 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/5",
+      "Exposure time": "1/100 sec (0.01)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f184.jpg"
+    },
+    {
+      "file": "梅里雪山 - 飞来寺观景台白塔 - 2025-05-10 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0%E7%99%BD%E5%A1%94_-_2025-05-10_07.jpg",
+      "Date": "10 May 2025, 07:04:54",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "24 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/5.6",
+      "Exposure time": "1/125 sec (0.008)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f185.jpg"
+    },
+    {
+      "file": "梅里雪山全景 - 2025-05-10 02.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg",
+      "Date": "10 May 2025, 07:00:34",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "50 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/5",
+      "Exposure time": "1/100 sec (0.01)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 224
+      },
+      "proof": "check/f189.jpg"
+    },
+    {
+      "file": "卡瓦格博峰 - 2025-05-10 IMG 3511.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg",
+      "Date": "10 May 2025, 07:47:01",
+      "Camera model": "Canon EOS R8",
+      "Lens focal length": "105 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/7.1",
+      "Exposure time": "1/400 sec (0.0025)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 615
+      },
+      "proof": "check/f17.jpg"
+    },
+    {
+      "file": "梅里雪山飞来寺观景台 - 2025-05-10.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E9%A3%9E%E6%9D%A5%E5%AF%BA%E8%A7%82%E6%99%AF%E5%8F%B0_-_2025-05-10.jpg",
+      "Date": "10 May 2025, 08:13:04",
+      "Camera model": "iPhone 16 Pro Max",
+      "Camera location": "28° 26′ 26.21″ N, 98° 52′ 35.27″ E",
+      "Lens focal length": "6.7649998656528 mm",
+      "ISO speed rating": "80",
+      "F-number": "f/1.7799999713881",
+      "Exposure time": "1/5,714 sec (0.00017500875043752)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 720
+      },
+      "proof": "check/f196.jpg"
+    },
+    {
+      "file": "梅里雪山全景 - 2025-05-10 07.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_07.jpg",
+      "Date": "10 May 2025, 07:19:42",
+      "Camera model": "Canon EOS R8",
+      "Camera location": "28° 26′ 28.01″ N, 98° 52′ 33.27″ E",
+      "Lens focal length": "24 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/6.3",
+      "Exposure time": "1/160 sec (0.00625)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f194.jpg"
+    },
+    {
+      "file": "梅里雪山全景 - 2025-05-10 08.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_08.jpg",
+      "Date": "10 May 2025, 08:47:33",
+      "Camera model": "Canon EOS R8",
+      "Camera location": "28° 26′ 30.01″ N, 98° 52′ 33.74″ E",
+      "Lens focal length": "24 mm",
+      "ISO speed rating": "100",
+      "F-number": "f/8",
+      "Exposure time": "1/200 sec (0.005)",
+      "author": "瑞丽江的河水",
+      "license": "CC BY-SA 4.0",
+      "anonymousPreview": {
+        "width": 960,
+        "height": 721
+      },
+      "proof": "check/f195.jpg"
+    }
+  ],
+  "fiveFlower": {
+    "id": "five-flower-water",
+    "photos": [
+      {
+        "file": "Five Flower Lake 20260511-1.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-1.jpg",
+        "Date": "11 May 2026, 10:31:00",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "24 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/8",
+        "Exposure time": "1/80 sec (0.0125)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w1.jpg"
+      },
+      {
+        "file": "Five Flower Lake 20260511-2.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-2.jpg",
+        "Date": "11 May 2026, 10:36:05",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "18 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/7.1",
+        "Exposure time": "1/60 sec (0.016666666666667)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w2.jpg"
+      },
+      {
+        "file": "Five Flower Lake 20260511-3.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-3.jpg",
+        "Date": "11 May 2026, 10:38:42",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "18 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/8",
+        "Exposure time": "1/80 sec (0.0125)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w3.jpg"
+      },
+      {
+        "file": "Five Flower Lake 20260511-4.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-4.jpg",
+        "Date": "11 May 2026, 10:40:07",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "18 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/9",
+        "Exposure time": "1/80 sec (0.0125)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w4.jpg"
+      },
+      {
+        "file": "Five Flower Lake 20260511-5.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-5.jpg",
+        "Date": "11 May 2026, 10:42:16",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "18 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/8",
+        "Exposure time": "1/60 sec (0.016666666666667)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w5.jpg"
+      },
+      {
+        "file": "Five Flower Lake 20260511-6.jpg",
+        "url": "https://commons.wikimedia.org/wiki/File:Five_Flower_Lake_20260511-6.jpg",
+        "Date": "11 May 2026, 10:43:56",
+        "Camera model": "Canon EOS M2",
+        "Lens focal length": "18 mm",
+        "ISO speed rating": "100",
+        "F-number": "f/8",
+        "Exposure time": "1/60 sec (0.016666666666667)",
+        "author": "Suicasmo",
+        "license": "CC0 1.0",
+        "anonymousPreview": {
+          "width": 960,
+          "height": 640
+        },
+        "proof": "check/w6.jpg"
+      }
+    ],
+    "query": [
+      "site:commons.wikimedia.org Five Flower Lake Jiuzhaigou 五花海 Suicasmo 2026-05-11",
+      "五花海 起风 倒影 风起 水面 风停 同一机位 2026 2025 九寨沟 官方 美篇 新华社",
+      "五花海 风停 倒影 水面 阵风 现场 相机 2025 2026 视频 五花海"
+    ],
+    "checkedAlso": [
+      "https://commons.wikimedia.org/wiki/Category:Five_Flower_Lake",
+      "https://www.jiuzhai.com/news/scenic-news/3245-2013-09-22-03-29-53",
+      "https://go-post.sspai.com/post/106439"
+    ],
+    "result": "Suicasmo 2026-05-11 六张 CC0 1.0，逐图匿名看 Commons 文件页。第 5、6 图拍于 10:42:16、10:43:56，间隔 100 秒。两幅使用 18 毫米焦距，1/60 秒、f/8、ISO 100，可对照右岸栈道、谷口白色岩壁、近处树桩和水上立枝。水面均有细纹，栈道边缘相对远山明显换位。没有同一机位连续风况或可靠文字说明，不能称风前与风后。官网检出 2013 旧文，旅行帖也未核得可标时相的成对原片。",
+    "decision": "沿用现有第 2 图作五花海地点与文章封面，熊猫海只指其所在位置的山影。现文写风吹倒影属于现场观察提示，分开 2025-05-28 无人机调查与 2026-05-11 地面原片。无新增稿、无风速判断、不裁剪拼接成动态变化。"
+  },
+  "sound": {
+    "query": [
+      "site:freesound.org Jiuzhaigou 五花海 Five Flower Lake China lake shore wind Wuhua Hai field recording 2026 2025 2024",
+      "site:freesound.org Feilaisi OR Laomudeng OR Meili Snow",
+      "site:xeno-canto.org Five Flower Lake Jiuzhaigou OR Feilaisi field recording",
+      "site:xeno-canto.org Feilaisi OR 老姆登",
+      "site:earth.fm 鸟声 怒江 老姆登 飞来寺 Meili Deqin Jiuzhaigou China 五花海",
+      "site:commons.wikimedia.org 飞来寺 五花海 老姆登 环境声 file .ogg",
+      "site:aporee.org Feilaisi OR Laomudeng OR Five Flower Lake",
+      "五花海 飞来寺 老姆登 环境音 现场声 采集 素材 版权 声音地图 2025 2026"
+    ],
+    "checked": [
+      "https://freesound.org/",
+      "https://xeno-canto.org/",
+      "https://earth.fm/",
+      "https://aporee.org/",
+      "https://commons.wikimedia.org/",
+      "https://www.vjshi.com/watch/7599639.html"
+    ],
+    "result": "仅查元数据与授权线索。未找到同时可核具体采录地、采录日、录制者和转载授权的三地自然声。飞来寺有多地重名，景区商业素材仅见视频线索。未找到允许图集复用的受访者声音、表演录音和作品授权。没有获取录音、音乐或视频，无人物实录、无替代配音。仅以文章转述。"
+  },
+  "uses": "新采两张白塔照片和一篇采访。五花海不把换了机位的照片当作同机位风前风后。没有取得三地可重播的原始声音。",
+  "additional": {
+    "url": "https://commons.wikimedia.org/wiki/File:Yushu_City.jpg",
+    "query": "Wikimedia Commons Yushu City 结古 寺院 桥 拍摄地 坐标",
+    "checked": [
+      "https://commons.wikimedia.org/wiki/File:Yushu_City.jpg",
+      "docs/material-review/settlement-sources.json",
+      "data/imagery/landmark-photos/jiegu-valleys.webp"
+    ],
+    "takenOn": "2026-07-23",
+    "decision": "原页给出玉树城，未提供相机坐标。保留结古街区、寺院红墙和坡上房屋，去掉桥边站位和不易辨认的塔，图注同步原图登记。"
+  },
+  "screenNote": "check/ 为当日匿名浏览的本机核验截图标识，仅用于复核。每幅采用的原片按随文的原作者链接、图号和许可登记。"
+}
