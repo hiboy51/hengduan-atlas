@@ -1217,12 +1217,22 @@ function northCompassBearing(view){
   return Math.atan2(position.x-target.x,position.z-target.z)*180/Math.PI;
 }
 
+// A village can share a tile with a much larger feature. Use the active
+// landmark's starting frame for both the rendered image and the orbit limit.
+// Otherwise the first touch or Back can silently shrink a saved close-up.
+function terrainZoomLimit({coreId,scenic}){
+  if(!coreId) return scenic?175:108;
+  const member=state.groupDetail?selectedGroupMember():null;
+  const id=member?.place||member?.id||state.place||coreId.slice('core-'.length);
+  const framing=lakeFraming[id];
+  const requested=scenic?currentViewpoint()?.zoom:member?.detailZoom??framing?.zoom??localFraming[id];
+  return Math.max(requested??0,framing?.maxZoom??340);
+}
+
 function drawTerrain(canvas,camera,options={}){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
-  // The same limit applies on entry and on the first manual orbit after a resize.
-  const preferred=options.scenic?currentViewpoint()?.zoom:0;
-  const maxZoom=options.coreId?Math.max(preferred||0,lakeFraming[state.place||options.coreId.slice('core-'.length)]?.maxZoom??340):options.scenic?175:108;
+  const maxZoom=terrainZoomLimit(options);
   const zoom=clamp(camera.zoom,options.extent?.24:.61,maxZoom);
   if(!rendererCache.has(canvas)) rendererCache.set(canvas,createRenderer(canvas));
   const view=rendererCache.get(canvas);

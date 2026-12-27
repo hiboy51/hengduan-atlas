@@ -8,6 +8,28 @@ function section(name,first,last){
   assert.ok(start>=0&&end>start);
   return code.slice(start,end);
 }
+// Use different IDs for the station, the group member and the shared image.
+// Returning to a village must not apply the image owner's default limit.
+{
+  const state={place:'village'};
+  const member={id:'stop',place:'village'};
+  const limit=runInNewContext(
+    section('map/terrain.js','function terrainZoomLimit','function drawTerrain')+'\nterrainZoomLimit',
+    {state,selectedGroupMember:()=>member,currentViewpoint:()=>({zoom:825}),
+     localFraming:{village:402,shore:230},lakeFraming:{shore:{zoom:310,maxZoom:610}}}
+  );
+  const shared={coreId:'core-shore'};
+  assert.equal(limit(shared),402);
+  assert.equal(limit({...shared,scenic:true}),825);
+  assert.equal(limit({scenic:true}),175);
+  assert.equal(limit({}),108);
+  state.place=null;
+  assert.equal(limit(shared),610);
+  state.groupDetail=true;
+  assert.equal(limit(shared),402);
+  member.detailZoom=460;
+  assert.equal(limit(shared),460);
+}
 const {markerBox,sightSegment,reserveSightline,drawSightline}=runInNewContext([
   section('atlas.js','function labelFits','function mapLabelObstacles'),
   section('atlas.js','const markerSlots','function stableLabelBox'),
