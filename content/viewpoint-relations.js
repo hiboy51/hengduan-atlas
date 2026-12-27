@@ -104,9 +104,10 @@ const viewpointRelations={
       99.97402,
       26.8863
     ],
-    "subject": "金沙江大弯",
-    "angle": 43,
-    "zoom": 55
+    "subject": "长江第一湾",
+    "angle": 53,
+    "zoom": 101,
+    "subjectSide": "right"
   },
   "yuzixi": {
     "stationArea": "close-xindu",
@@ -202,7 +203,8 @@ const viewpointRelations={
     "source": "https://m.yunnan.cn/system/2026/07/15/034083485.shtml",
     "area": "close-benzilan",
     "core": "core-jinsha-bend",
-    "angle": 44,
-    "zoom": 316
+    "angle": 49,
+    "zoom": 316,
+    "subjectSide": "left"
   }
 };

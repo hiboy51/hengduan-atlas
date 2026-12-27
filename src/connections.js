@@ -6,7 +6,7 @@ const placeConnections = {
   "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"]],
   "cizhong-church":[["cizhong-bridge","回到江面，看茨中大桥两端的坡地"]],
   "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
-  "bapo":[["dugong","往上游回到孔当，找集镇南边的桥"]],
+  "bapo":[["dugong","往上游回到孔当，隔着江看东岸的集镇"]],
   "dizhengdang":[["dugong","顺江往南，看孔当的房子怎样沿河弯排开"]],
   "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往南到沙溪，看古戏台对面是哪座寺院"]],
   "jianhu":[["yujin-bridge","顺着水系往南，到沙溪看玉津桥下的河道"]],
@@ -469,7 +469,7 @@ const articleObservations={
   },
   "dulong-portrait":{
     1:["ugong","在怒江边找贡山县城","从怒江边往西看，几道深沟从县城背后伸进山里。"],
-    2:["dugong","从孔当找独龙江两岸","从集镇南边的桥往上游看。房子排成一道弧，河湾另一侧是连成片的树林。"],
+    2:["dugong","从孔当找独龙江两岸","河湾东岸的一排排屋顶紧挨着江水。对岸，山坡上的树林一直长到水边。"],
     3:["dizhengdang","沿独龙江往北到迪政当村","顺着江水往南看，河谷转过一个弯，两边的山脚又靠到了一起。"]
   },
   "shaxi-paving":{

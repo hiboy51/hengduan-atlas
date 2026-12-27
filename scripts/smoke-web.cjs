@@ -369,6 +369,7 @@ async function checkViewpointScenes(browser) {
         });
         assert.equal(overlap,false,'Labels should not overlap: '+id);
         await detail.click();
+        assert.equal(new URL(page.url()).hash, '#place=' + id + '&view=photo');
         await graphic.waitFor({state:'hidden', timeout});
         assert.equal(await detail.getAttribute('aria-pressed'), 'true');
         await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.core==='core-'+id,id,{timeout});
@@ -393,7 +394,7 @@ async function checkObservationCoverage(browser) {
   const places = {
     'yunrao-yala':'雅拉雪山','balang-shengdu':'雅拉雪山','yaha-pass':'贡嘎主峰','zimei-pass':'贡嘎主峰',
     'feilai':'卡瓦格博','maobiliang':'幺妹峰','nuorilang-lookout':'诺日朗瀑布','bing':'怒江第一湾',
-    'yangtze-first-bend':'金沙江大弯','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
+    'yangtze-first-bend':'长江第一湾','jinsha-bend-view':'金沙江大湾','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
     'zheduo-lookout':'西侧坡面','lijiang-black-dragon':'玉龙雪山'
   };
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
@@ -412,10 +413,10 @@ async function checkObservationCoverage(browser) {
         await label.waitFor({state:'visible',timeout});
         assert.ok((await label.textContent()).includes(subject),place+' did not frame its subject');
         const pose=await page.evaluate(()=>history.state.atlas.camera);
-        assert.ok(pose.angle<=32||['bing','yangtze-first-bend','nuorilang-lookout'].includes(place),place+' opened from overhead');
+        assert.ok(pose.angle<=32||['bing','yangtze-first-bend','jinsha-bend-view','nuorilang-lookout'].includes(place),place+' opened from overhead');
         await page.close();
       }
-      console.log('Verified 14 observation subjects at '+viewport.width+' px.');
+      console.log('Verified '+Object.keys(places).length+' observation subjects at '+viewport.width+' px.');
     }finally{await context.close();}
   }
 }
