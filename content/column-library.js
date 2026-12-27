@@ -1,4 +1,12 @@
 const columnSources = {
+  shaxiPaving: ["《农民日报》陈艺娇 · 黄印武讲四方街的旧石板，北龙村的水泥路改铺石板","https://m.thepaper.cn/newsDetail_forward_22461981"],
+  shaxiMarket: ["《人民日报》张帆、李茂颖 · 四方街到东寨门的小巷、玉津桥与黑潓江","https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1"],
+  shaxiGate: ["云南网 · 过玉津桥进寨门，四方街两侧的戏台与兴教寺","https://m.yunnan.cn/system/2022/11/18/032357941.shtml"],
+  shaxiAlbum: ["新华社胡超 · 寺登村的古戏台与北龙村的粮仓书局","https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html"],
+  zhouWorkshop: ["新华社胡超 · 周城璞真染坊的扎花、浸染和拆花","https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html"],
+  zhouStitches: ["中国劳动关系学院文化传播学院 · 扎染的线结怎样挡住染液","https://news.culr.edu.cn/whcbxy/xsgz/xsmj/xzxjxsbz/7b50413521db49129d0ae4c32937b4c7.htm"],
+  zhouHands: ["《中国旅游报》曹燕 · 段银开谈手上的裂口与扎花针法","https://www.ctnews.com.cn/chanye/content/2026-01/29/content_183512.html"],
+  zhouFoothills: ["北京大学流域人居系统研究中心 · 苍山脚下的周城村与洱海","https://rbhrc.pku.edu.cn/info/1218/2937.htm"],
   ranwuField: ["罗伦、谢威等 · 然乌湖丰水期的盐度、岩屑和泥沙","https://zrzykpywh.magtechjournal.com/article/2025/2096-9791/2096-9791-44-3-42.shtml"],
   ranwuWater: ["Meizhuang Zhu 等 · 来古冰前湖与然乌湖沿途取水、过滤","https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2023JG007774"],
   baishuitaiLayers: ["徐洪阳等 · 白水台的明暗纹层、植物根和太阳活动","https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029%2F2023GL107434"],
@@ -235,6 +243,30 @@ const columnLibrary = {
     },
     sources: [columnSources.banda, columnSources.yelaRoad, columnSources.bridgeworks, columnSources.yelaBends, columnSources.tunnel],
     related: ["lixiao-road"]
+  }, {
+    id: "shaxi-paving",
+    title: "沙溪，哪条石板路比水泥路还新？",
+    summary: "沙溪寺登村的古戏台前，有一片铺了石板的空地。修这座老集市时，建筑师黄印武为脚下这些石板争了半年。",
+    place: "sideng-square",
+    entry: ["sideng-square","yujin-bridge","beilong"],
+    image: "yujin-bridge",
+    sections: [
+      ["先把路面揭起来", [
+        "在沙溪，从玉津桥西头往北走，穿过东寨门。巷子尽头忽然宽敞起来，到了四方街。广场东边是古戏台，西边是兴教寺。站在大树下朝戏台看，脚边一块挨着一块的石板，一直铺到台前。",
+        "当年要把管线埋进地下，得先把石板揭起来。石头风化得厉害，有的碎了。有人提议，管线埋好以后干脆换批新石板，省工夫，看着也齐整。",
+        "黄印武向《农民日报》记者陈艺娇讲起这场争论。照原来的样子铺一条石板路，工匠做得到。他舍不得的是石头上的印记。一块石板上的印子，也可能和村里某个人的经历有关。最后，旧石板留住了。"
+      ]],
+      ["北龙村换了路面", [
+        "从四方街往东北看，隔着黑潓江，田间还有一片屋顶。那里是北龙村。村里原来存粮食的仓房，后来开了书店。进门朝里望，尽头那面书架一直垒到屋梁底下。",
+        "出了书店再看村里的路。陈艺娇在报道中写道，北龙村把水泥路改成了石板路。改铺的理由里有一条，游客更喜欢。",
+        "两处都铺着石板。四方街的石板比地下的管线老。到了北龙村，先有了水泥路，才有脚下的石板路。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["sideng-square","place"]
+    },
+    sources: [columnSources.shaxiPaving, columnSources.shaxiMarket, columnSources.shaxiGate, columnSources.shaxiAlbum],
+    related: ["dege-printing-blocks"]
   }]},
   ranges: {title: "看山与看天", articles: [{
     id: "siguniang-ridge",
@@ -924,5 +956,25 @@ const columnLibrary = {
     ],
     sources: [columnSources.karuoWalk, columnSources.karuoPot],
     related: ["jiegu-valleys"]
+  }, {
+    id: "zhoucheng-knots",
+    title: "周城扎染，一朵白花是怎么留在蓝布上的？",
+    summary: "在周城村的染坊里，手艺人沿花样一针针缝，染完又一针针拆。凑近看一块方巾，白花的边缘还晕着一圈浅蓝。",
+    place: "zhoucheng",
+    entry: ["zhoucheng"],
+    sections: [
+      ["先看墙上，再看手里", [
+        "从喜洲镇区往西北，到苍山脚下的周城村。2025 年 11 月，新华社记者胡超在村里的璞真染坊拍下了一面挂满方巾的墙。",
+        "一只公鸡立在浅蓝底子上，斜上方有条盘起的蛇。方巾底色有深有浅，勾出鸡冠和蛇身的线条都是白的。",
+        "墙下坐着段银妹和段利兰，两个人手里的布也是白的。她们在扎花。针线顺着花样走，线一收，平展的布就拢成了一团团小疙瘩。"
+      ]],
+      ["蓝布上留白的地方", [
+        "胡超这组照片的第 5 张里，段袁把缝扎好的布放进染缸。摊开的布面容易吃进染液，线扎得紧的地方，染液很难渗到里面。线结旁边的褶缝里，染液能钻进去一些，布上便晕开一层层深浅不一的蓝。",
+        "漂洗过，还得拆花。在胡超拍的另一张照片里，段银妹和段利兰面前堆着一条条蜷曲的蓝布。缝进去的线拆掉，紧紧攒在一起的布才能展开。那些白花，留的正是布本来的颜色。",
+        "还有一种细缝也会吃进颜色。和丈夫一起开这家染坊的段银开告诉《中国旅游报》记者曹燕，她手上长了许多茧，还有裂口。两手往染缸里一浸，染料就顺着那些裂口渗了进去。"
+      ]]
+    ],
+    sources: [columnSources.zhouWorkshop, columnSources.zhouStitches, columnSources.zhouHands, columnSources.zhouFoothills],
+    related: ["nixi-black-pottery"]
   }]}
 };

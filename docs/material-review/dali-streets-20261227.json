@@ -1,0 +1,204 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "shaxi-paving",
+      "topic": "翻山进村",
+      "title": "沙溪，哪条石板路比水泥路还新？",
+      "selected": [
+        "shaxiPaving",
+        "shaxiMarket",
+        "shaxiGate",
+        "shaxiAlbum"
+      ],
+      "question": "两处石板路各自留下什么年代的线索？",
+      "query": [
+        "沙溪 古戏台 瑞士 修复 四方街 石板 黄印武 2024 2025 2026",
+        "在沙溪 守护 乌托邦 陈艺娇 零度往上 农民日报 before:2023-03-27",
+        "北龙村里的街道 水泥路 黄印武 争了半年 石板",
+        "site:commons.wikimedia.org 沙溪 寺登 四方街 2025 北龙 书局 图书馆"
+      ],
+      "checkedAlso": [
+        "https://m.thepaper.cn/baijiahao_22461876",
+        "https://designschool.sjtu.edu.cn/dynamic/news/detail/6687912ed7deb80559b35d7d",
+        "https://society.people.com.cn/n1/2026/0804/c1008-40773502.html",
+        "https://commons.wikimedia.org/wiki/Category:Shaxi,_Yunnan",
+        "https://commons.wikimedia.org/wiki/File:寺登街古戏台.jpg"
+      ],
+      "result": "四方街旧石板下埋新管线，另村由水泥换成石板，材料不等同于铺路年代。",
+      "decision": "上海交大 2024 年文注明来源忽然乡创，仅交叉复核；不写停工次数。砂石印记是黄印武举的可能性，不复原脚印来历。村与村仅作地图对照，不暗示过玉津桥直达北龙。",
+      "limits": "不推断石板逐块位置、数量、年代，不推断旧管线类型、安装年份及北龙具体换铺日。陈艺娇稿件取报社自有号明确署名原创的最早可核页，微信首发时刻未证。旧戏台图库拍摄过期。封面限玉津桥，不能替代戏台和书局。",
+      "paragraphEvidence": [
+        [
+          "shaxiGate 过桥入寨及东西方位，shaxiMarket 走在四方街通往东寨门的小巷，shaxiAlbum 图 12 大树、戏台前铺地。",
+          "shaxiPaving 检索“问题到了修复四方街”，拆板埋线、风化、换新提议。",
+          "shaxiPaving 检索“争了半年”“石板的印记”。将假设限定给当事人。"
+        ],
+        [
+          "shaxiAlbum 通稿第二段及图 16。东北为点位差，书架高度见图。",
+          "shaxiPaving 检索“北龙村里的街道”。",
+          "据前两节同一报道比较，不断定两地石料的开采年代。"
+        ]
+      ],
+      "mapEvidence": "shaxi/geometry.json 四方街中心到东寨门约向东 62 米，东寨门向南约 194 米到玉津桥，北龙村位于广场东北。实看 southern/staged/core-sideng-square.webp，2026-10-23，村落间河道和田块可辨，桥体与铺面不作卫星识别。320、1378 像素实际回图核到寺登村的河道与北龙村边的田地。",
+      "photoEvidence": "场景复核 verify/sx12.jpg、sx16.jpg，匿名浏览器原页及图注 verify/sessions-sx12.json。第 12 图调用四方街地点照。第 16 图仅作书局内景。封面复用已核 CC0 yujin-bridge。",
+      "backToMap": {
+        "1": "sideng-square",
+        "2": "beilong"
+      },
+      "furtherReading": "同是修补旧物。印经院师傅修一字时尽量留旧版，和四方街留旧石板对读。"
+    },
+    {
+      "id": "zhoucheng-knots",
+      "topic": "村里的手艺",
+      "title": "周城扎染，一朵白花是怎么留在蓝布上的？",
+      "selected": [
+        "zhouWorkshop",
+        "zhouStitches",
+        "zhouHands",
+        "zhouFoothills"
+      ],
+      "question": "布上留下的是白底，手上却沾了颜色。",
+      "query": [
+        "喜洲 周城 扎染 白色 拆线 段银开 2026 记者 围巾",
+        "周城 扎染 渗透 扎紧 防染 染液 2025 2026",
+        "site:commons.wikimedia.org Zhoucheng Dali Bai tie-dye 2025 2024",
+        "周城 拍摄 白族扎染 晾晒 染布 新华社 11月21日 胡超"
+      ],
+      "checkedAlso": [
+        "https://www.ctnews.com.cn/wenhua/content/2025-12/26/content_182481.html",
+        "https://www.ccwb.cn/content/202511/25/c824300.html",
+        "https://commons.wikimedia.org/wiki/File:大理喜洲扎染.jpg",
+        "https://commons.wikimedia.org/wiki/File:大理喜洲扎染染缸.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Bai_tie-dye"
+      ],
+      "result": "由段银妹和段利兰扎花、拆花的两张现场照，认白线与针脚的关系。另以段银开手上裂口作对照。",
+      "decision": "保留三人姓名，不推断前后同一块布或同一块方巾的制作经过。首图拍摄位置为染坊墙前，不能代村景。两张 Kcx36 可嵌原片确拍于喜洲严家大院，不能挪作周城配图或本篇封面。",
+      "limits": "不写时长、化学机理及独创针法数量。第 15 图为墙上成品与手中白布同框，第 1 图为两人拆花，图序与动作顺序相反。未将段银开与段银妹视作同一人。",
+      "paragraphEvidence": [
+        [
+          "zhouFoothills 地形段及坐标。zhouWorkshop 第 15 图。",
+          "zhouWorkshop 第 15 图。鸡与蛇据画面辨认，不断言纹样寓意。",
+          "zhouWorkshop 第 15、4 图及正文工序，zhouStitches “物理防染”。"
+        ],
+        [
+          "zhouWorkshop 第 5 图、zhouStitches 扎结松紧和渗染程度，仅作定性解释。",
+          "zhouWorkshop 第 1 图、图组正文漂洗再拆花，zhouStitches 防染。",
+          "zhouHands 曹燕采访，璞真染坊、手茧裂缝与染液。"
+        ]
+      ],
+      "mapEvidence": "shaxi/geometry.json 喜洲镇区往西北为周城，zhouFoothills 核西北背山、东面朝湖。村点不指染坊。实看 southern/staged/core-zhoucheng.webp，2026-10-23，林坡、村屋、田块与湖岸可辨。320、1378 像素实走，周城村回图时先缩小看湖边位置。",
+      "photoEvidence": "无登录浏览器逐页看图，verify/zc1.jpg、zc3.jpg、zc4.jpg、zc5.jpg、zc14.jpg、zc15.jpg 及 sessions-sx12.json，限定新标签页文字链接，不复制不嵌。",
+      "backToMap": {
+        "1": "zhoucheng"
+      },
+      "furtherReading": "陶壶在熏黑前嵌进白瓷片，和染蓝前把布扎紧的留白方法对读。"
+    }
+  ],
+  "sources": {
+    "shaxiPaving": [
+      "《农民日报》陈艺娇 · 黄印武讲四方街的旧石板，北龙村的水泥路改铺石板",
+      "https://m.thepaper.cn/newsDetail_forward_22461981"
+    ],
+    "shaxiMarket": [
+      "《人民日报》张帆、李茂颖 · 四方街到东寨门的小巷、玉津桥与黑潓江",
+      "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1"
+    ],
+    "shaxiGate": [
+      "云南网 · 过玉津桥进寨门，四方街两侧的戏台与兴教寺",
+      "https://m.yunnan.cn/system/2022/11/18/032357941.shtml"
+    ],
+    "shaxiAlbum": [
+      "新华社胡超 · 寺登村的古戏台与北龙村的粮仓书局",
+      "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html"
+    ],
+    "zhouWorkshop": [
+      "新华社胡超 · 周城璞真染坊的扎花、浸染和拆花",
+      "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html"
+    ],
+    "zhouStitches": [
+      "中国劳动关系学院文化传播学院 · 扎染的线结怎样挡住染液",
+      "https://news.culr.edu.cn/whcbxy/xsgz/xsmj/xzxjxsbz/7b50413521db49129d0ae4c32937b4c7.htm"
+    ],
+    "zhouHands": [
+      "《中国旅游报》曹燕 · 段银开谈手上的裂口与扎花针法",
+      "https://www.ctnews.com.cn/chanye/content/2026-01/29/content_183512.html"
+    ],
+    "zhouFoothills": [
+      "北京大学流域人居系统研究中心 · 苍山脚下的周城村与洱海",
+      "https://rbhrc.pku.edu.cn/info/1218/2937.htm"
+    ]
+  },
+  "sourceDates": {
+    "https://m.thepaper.cn/newsDetail_forward_22461981": {
+      "published": "2023-03-27",
+      "evidence": "《农民日报》社出品、该社官方澎湃号署名原创，陈艺娇《艺术乡建①‖ 在沙溪，守护“乌托邦”》，题下 08:48，文前编者按及出品署名。搜“问题到了修复四方街”“争了半年”“北龙村里的街道”。同社同日 11:09 再发不另计。按作者、系列名与原句倒查未见更早版本，原号「零度往上」的微信页需验证，单独的微信首发日未核。"
+    },
+    "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1": {
+      "published": "2022-09-12",
+      "evidence": "张帆、李茂颖《寺登村的古朴韵味》，人民日报第 7 版原版 PDF，版头日期，检索“四方街通往东寨门”“玉津桥横卧”“以四方街为中心”“以寺登街为中心”。"
+    },
+    "https://m.yunnan.cn/system/2022/11/18/032357941.shtml": {
+      "published": "2022-11-18",
+      "evidence": "云南网《沙溪古镇（亲子篇）——遛娃又出片的宝藏之地》题下 20:51，“东面是坐东朝西的古戏台”“玉津桥”“黑潓江”“东寨门”三段。"
+    },
+    "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html": {
+      "published": "2025-04-27",
+      "evidence": "新华社胡超《传统村落人文影像志｜沙溪镇：茶马古道千年古镇的“新生密码”》，新华网原组图题下 10:51:33，通稿第二段北龙村粮仓改为书局，图 12、16 分别核广场与书局室内。"
+    },
+    "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html": {
+      "published": "2025-11-22",
+      "evidence": "新华社胡超《白族扎染：指尖流转蓝白韵》，新华网原组图题下 19:15:41，正文介绍工序，图 1、4、5、15 逐幅核对姓名与动作。拍摄日见单图，不沿用刊期。"
+    },
+    "https://news.culr.edu.cn/whcbxy/xsgz/xsmj/xzxjxsbz/7b50413521db49129d0ae4c32937b4c7.htm": {
+      "published": "2025-12-09",
+      "evidence": "文化传播学院《博物志丨扎染》题下发布时间 08:05，检索“染料难以完全渗透”，仅取扎结、缝缀与防染的关系。"
+    },
+    "https://www.ctnews.com.cn/chanye/content/2026-01/29/content_183512.html": {
+      "published": "2026-01-29",
+      "evidence": "曹燕《“染”出大理旅游好风景》，中国旅游报原文题下日期和记者署名。检索“扎花”“双手浸泡”“裂缝”，受访者段银开与胡超照片里的段银妹分列。"
+    },
+    "https://rbhrc.pku.edu.cn/info/1218/2937.htm": {
+      "published": "2025-07-10",
+      "evidence": "北京大学流域人居系统研究中心《云南省大理白族自治州喜洲镇周城村》发布日期，水文环境及地形地貌段。"
+    }
+  },
+  "illustrations": {
+    "shaxi-paving": {
+      "2": {
+        "role": "illustration",
+        "title": "北龙村旧粮仓，书架上方露出一排木屋架（第 16 图）",
+        "source": "胡超 · 新华社",
+        "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=16",
+        "takenOn": "2025-04-20",
+        "dateEvidence": "新华网 2025-04-27 沙溪组图第 16 图，4 月 18 至 21 日现场组照，本图题注 4 月 20 日。无登录实看本图和署名。这是位于云南省大理州沙溪镇北龙村的先锋沙溪白族书局（4月20日摄）。"
+      }
+    },
+    "zhoucheng-knots": {
+      "1": {
+        "role": "illustration",
+        "title": "两人在方巾墙前扎花，右边是段银妹（第 15 图）",
+        "source": "胡超 · 新华社",
+        "url": "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=15",
+        "takenOn": "2025-11-21",
+        "dateEvidence": "新华网 2025-11-22《白族扎染：指尖流转蓝白韵》第 15 图，整组图均标 11 月 21 日同一染坊现场。无登录实看本图和署名。白族扎染技艺传承人段银妹（右）和手工艺人段利兰在周城村“璞真染坊”扎花（11月21日摄）。"
+      },
+      "2": {
+        "role": "illustration",
+        "title": "段银妹在左，段利兰在右，两人手里都是染过的布（第 1 图）",
+        "source": "胡超 · 新华社",
+        "url": "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=1",
+        "takenOn": "2025-11-21",
+        "dateEvidence": "新华网 2025-11-22《白族扎染：指尖流转蓝白韵》第 1 图，整组图均标 11 月 21 日同一染坊现场。无登录实看本图和署名。白族扎染技艺传承人段银妹（左）和手工艺人段利兰在周城村“璞真染坊”拆花（11月21日摄）。"
+      }
+    }
+  },
+  "covers": {
+    "shaxi-paving": "实际走法从玉津桥西头入村，用本批实看 Allen Warren 2025-09-27 的岸边桥照，CC0。广场为第一节原图，未把两个位置合并。",
+    "zhoucheng-knots": "喜洲宝成府、严家大院都不作扎染封面。第 15 图认缝扎，第 1 图认拆花，两图人物左右对调。没有证据表明是同一块布，不把两人作品认作墙上方巾。"
+  }
+}
