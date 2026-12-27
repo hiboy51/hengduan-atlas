@@ -1,0 +1,485 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "previous": "docs/material-review/lixiao-photos-20261227.json",
+  "method": "六处均按地点照。先复用上轮各图钉 Commons 地理邻域记录，再以中英文地名查 Commons、Flickr、Openverse，没有新找到可嵌照片。随后在新建的未登录 Chromium 会话核可见原帖，未绕过验证及权限限制。checked 为本轮实际请求的来源页，proof 区分实看、正文和失败。searchOnly 仅为搜索结果线索。截图只作本地核验，未获转载许可，不作图集内容。",
+  "places": [
+    {
+      "id": "sinanda",
+      "subject": "四南达村",
+      "role": "地点",
+      "query": [
+        "“四南达” “四南大” 朴头 山洪 走访 村民 摄 -招标",
+        "“许文超” “四南达村” 央广网 理小路 昌思荣 2025",
+        "浣溪 零公里 毕棚沟 朴头镇 四南达村 旅拍"
+      ],
+      "openSearch": {
+        "previousId": "sinanda",
+        "radiusM": 8000,
+        "returned": 3
+      },
+      "checked": [
+        "https://www.newslqy.com/news/296239",
+        "https://news.sina.cn/znl/2025-04-25/detail-ineukhha5126924.d.html?wm=3049_0015",
+        "https://mm.ctrip.com/html5/hotel/hoteldetail/132411478.html",
+        "https://c.abatour.com/book/hotelXcdetail.action?iscenicid=177"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "四南达可核地址的画面只见一处院落，央广网民宿外景缺具体村名与拍摄日期。",
+      "proof": [
+        {
+          "url": "https://www.newslqy.com/news/296239",
+          "status": "实看",
+          "detail": "龙泉驿转央广网《点赞“理小路”》正文第 3 图，昌思荣摄。坡下木屋、庭院及电线，图注只说沿线民宿。上段分别采访庄房村谢斌、四南达村许文超，不能把照片归入任何一村。",
+          "screenshots": [
+            {
+              "path": "cnr3-4.jpg",
+              "sha256": "d896ce4df39df1563aa0cc3ab3ad05cc31ee0c9b5ac59eaff369b23717061cdd"
+            }
+          ]
+        },
+        {
+          "url": "https://news.sina.cn/znl/2025-04-25/detail-ineukhha5126924.d.html?wm=3049_0015",
+          "status": "正文",
+          "detail": "新浪网央广网官方账号同题稿。报道日为 2025-04-25，未见单图日期。",
+          "screenshots": [
+            {
+              "path": "cnrs.jpg",
+              "sha256": "7fd11e78d6752ff4045f456a6accd6be2699ad80a5025e2c55395352702bfeb9"
+            }
+          ]
+        },
+        {
+          "url": "https://mm.ctrip.com/html5/hotel/hoteldetail/132411478.html",
+          "status": "实看",
+          "detail": "携程展示四南达村一组 8 号的民宿外墙与庭院，封面有播放标记。未见成排村屋及溪谷，开业年、住客入住月份不作拍摄日。",
+          "screenshots": [
+            {
+              "path": "sin2.jpg",
+              "sha256": "6dff80d50e4ddfab202c7c682bd77248f5588b405386b04ed8117c4e9984e629"
+            }
+          ]
+        },
+        {
+          "url": "https://c.abatour.com/book/hotelXcdetail.action?iscenicid=177",
+          "status": "访问失败",
+          "detail": "阿坝旅游网山果民宿页未连通，ERR_CONNECTION_CLOSED。"
+        }
+      ]
+    },
+    {
+      "id": "zhuangfang",
+      "subject": "庄房村",
+      "role": "地点",
+      "query": [
+        "“朴头镇” “庄房村” “摄” 双节 现场 村貌",
+        "“谢斌” “庄房村” 理县 毕棚拾光 民宿 游记 窗外",
+        "“毕棚沟” 景区外 早晨 酒店窗外 自驾 庄房村 2024 2025 2026"
+      ],
+      "openSearch": {
+        "previousId": "zhuangfang",
+        "radiusM": 6000,
+        "returned": 1
+      },
+      "checked": [
+        "https://www.newslqy.com/news/296239",
+        "https://www.ablixian.gov.cn/lxrmzf/c100050/202310/c5aeee1740364b50923e4e42a0141718.shtml",
+        "https://you.ctrip.com/travels/AbaPrefecture744/4083553.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "沿线民宿图无法定村，实地走访、住宿游记均未找到有拍摄日且能看到村落的原图。",
+      "proof": [
+        {
+          "url": "https://www.newslqy.com/news/296239",
+          "status": "实看",
+          "detail": "龙泉驿转央广网《点赞“理小路”》正文第 3 图，昌思荣摄。坡下木屋、庭院及电线，图注只说沿线民宿。上段分别采访庄房村谢斌、四南达村许文超，不能把照片归入任何一村。",
+          "screenshots": [
+            {
+              "path": "cnr3-4.jpg",
+              "sha256": "d896ce4df39df1563aa0cc3ab3ad05cc31ee0c9b5ac59eaff369b23717061cdd"
+            }
+          ]
+        },
+        {
+          "url": "https://www.ablixian.gov.cn/lxrmzf/c100050/202310/c5aeee1740364b50923e4e42a0141718.shtml",
+          "status": "实看",
+          "detail": "理县融媒体中心 2023-10-09 稿唯一正文图可见人员和路边碎石。10 月 6 日行程含庄房村干沟、梭罗沟村两地，无村景。",
+          "screenshots": [
+            {
+              "path": "zhu2-16.jpg",
+              "sha256": "69cc74b501c75a6a221edb42c725483d73295f480a6af9e41ee989b034655b2b"
+            }
+          ]
+        },
+        {
+          "url": "https://you.ctrip.com/travels/AbaPrefecture744/4083553.html",
+          "status": "正文",
+          "detail": "携程《2022深秋阿坝自驾（二）》11 月 7 日到毕棚·拾光，餐厅段图注为牦牛火锅。其他站明确为毕棚沟景区或甘堡藏寨。",
+          "screenshots": [
+            {
+              "path": "bpg.jpg",
+              "sha256": "2265e46e84d76954c0aa9af2586c0e06a35ff7ce2a0db9cca52a1e6b6d54bd6a"
+            }
+          ]
+        },
+        {
+          "url": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-1.html",
+          "status": "实看",
+          "detail": "羊马游记第 1 页第二日到店段，酒店外两图加载失败，电梯厅照片可见。行程自述 2026-05-23 至 05-26 共三天，未反推单日。",
+          "screenshots": [
+            {
+              "path": "tr-803.jpg",
+              "sha256": "d1706dd432692cf4e1f1837e3892aafe27dd914b66f8cae54345e395d1d80ba6"
+            }
+          ]
+        }
+      ],
+      "searchOnly": [
+        "https://m.zhipin.com/companys/308b508f33d034ed1XRz0tq9FVY~.html · 谢斌、毕棚拾光酒店、庄房村一组同现，只作检索店名线索。"
+      ]
+    },
+    {
+      "id": "xianghua",
+      "subject": "向花村",
+      "role": "地点",
+      "query": [
+        "“向花村” “结斯乡” “拍摄” 乡村 图为 藏寨 雷阵雨",
+        "“张连珍” “向花村” 7月31日 代永 中国天气网",
+        "“向花村” “马国瑞” 2024 2025 藏文化主题民宿 理小路 别斯满"
+      ],
+      "openSearch": {
+        "previousId": "xianghua",
+        "radiusM": 5500,
+        "returned": 0
+      },
+      "checked": [
+        "https://sc.weather.com.cn/gqtj/3641052_list.shtml",
+        "https://sc.weather.com.cn/gqtj/3641052.shtml",
+        "http://sc.weather.com.cn/gqtj/3641052.shtml",
+        "https://sj.scpo.cn/detail/11094",
+        "https://cbgc.scol.com.cn/news/5574473",
+        "https://epaper.scdaily.cn/shtml/scrb/20241029/1019254.html",
+        "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "中国天气网的 2023-07-31 组图有地点、作者和拍摄日，但无法看到照片。其他可见原图缺日期或没有村屋。下轮优先复查中国天气网组图。",
+      "proof": [
+        {
+          "url": "https://sc.weather.com.cn/gqtj/3641052_list.shtml",
+          "status": "图注可读，原图未显示",
+          "detail": "中国天气网四川站《一场阵雨过后 小金县结斯乡向花村景色怡人》列表 1 至 9 图，图注标明 7 月 31 日张连珍摄于向花村，报道为 2023-08-01。全部图像未解码。",
+          "screenshots": [
+            {
+              "path": "wl.jpg",
+              "sha256": "ce20efcea33787432ba9a61da037dc7a6db1d095376e149034f9deb21157b14b"
+            }
+          ]
+        },
+        {
+          "url": "https://sc.weather.com.cn/gqtj/3641052.shtml",
+          "status": "图像未显示",
+          "detail": "HTTPS 轮播页不能显示首图。",
+          "screenshots": [
+            {
+              "path": "w.jpg",
+              "sha256": "f157b4ee99f63003289447d1d47c36b5cf769ee0735e6cf791c56e02dc0a2be8"
+            }
+          ]
+        },
+        {
+          "url": "http://sc.weather.com.cn/gqtj/3641052.shtml",
+          "status": "图注可读，原图未显示",
+          "detail": "HTTP 轮播逐张翻到 9/9，9 张 naturalWidth 均为 0。直接打开页面所给首图返回 403，未继续请求受限资源。",
+          "screenshots": [
+            {
+              "path": "w2.jpg",
+              "sha256": "ebf5258487517fe1bca6c971e4fa08fddedf4787c46a671bcae44cfa7f1359e5"
+            },
+            {
+              "path": "weath9.jpg",
+              "sha256": "d563441a49c03e5403cb073bcbd0f46e9eeb06a6c98e97ffbdeafd89975aadd4"
+            }
+          ]
+        },
+        {
+          "url": "https://sj.scpo.cn/detail/11094",
+          "status": "正文",
+          "detail": "轩视界 11094，RM 版权管理，公开页未找到可核拍摄日期与署名。",
+          "screenshots": [
+            {
+              "path": "xi.jpg",
+              "sha256": "661cbeb66251d40d41dd7417fe21a995fd9bcb8a5164eed058e9990db25a822d"
+            }
+          ]
+        },
+        {
+          "url": "https://cbgc.scol.com.cn/news/5574473",
+          "status": "实看正文",
+          "detail": "川观新闻 2024-10-28 原稿记 10 月 24 日村内街道和成排藏房，正文没有附图。",
+          "screenshots": [
+            {
+              "path": "xina.jpg",
+              "sha256": "a5cf963e5c7d9c690c2ead6fa7d44bebcbedc42aaeb08482b330890389bd4e62"
+            }
+          ]
+        },
+        {
+          "url": "https://epaper.scdaily.cn/shtml/scrb/20241029/1019254.html",
+          "status": "正文",
+          "detail": "四川日报次日同题报道，未找到题内村景图。",
+          "screenshots": [
+            {
+              "path": "xi2.jpg",
+              "sha256": "251f93f34a0fb3d608723f1e9f2327490e7ae36b3d7346eaa2ea4329b12ca461"
+            }
+          ]
+        },
+        {
+          "url": "https://club.autohome.com.cn/bbs/threadowner/7fef9fb1232419c3/115222523-2.html",
+          "status": "实看",
+          "detail": "羊马游记第 2 页向花村段，首图失败，第 2 图只有石门楼和公路护栏。",
+          "screenshots": [
+            {
+              "path": "tr3-74.jpg",
+              "sha256": "d79c06ca9d5f5910330f86e131b9f97de12f83725a3632982aef2f96f019377f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daba",
+      "subject": "结斯乡 · 大坝村",
+      "role": "地点",
+      "query": [
+        "“结斯乡大坝村” 田间 村庄 图为 2025 2026 摄",
+        "“大坝村” “结斯” “黄正江” 高山生菜 2024 图片 农业 四川",
+        "“小金县” “大坝村” 拍摄 结斯 牧场 乡村 文旅"
+      ],
+      "openSearch": {
+        "previousId": "daba",
+        "radiusM": 8000,
+        "returned": 4
+      },
+      "checked": [
+        "https://www.rmzxw.com.cn/c/2026-09-11/3973574.shtml",
+        "https://abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "大二普牧场与大坝村居民点须分开。沿黄正江和生菜基地追查仍只找到既有报道，未核到村屋及坡田留影。",
+      "proof": [
+        {
+          "url": "https://www.rmzxw.com.cn/c/2026-09-11/3973574.shtml",
+          "status": "正文",
+          "detail": "人民政协报 2026-09-11 稿写在大坝村的大二普，未见大坝村居民点的配图。",
+          "screenshots": [
+            {
+              "path": "da1.jpg",
+              "sha256": "2772e1cfd7551b7f3cb693862536f3fb6a9c44b23206b89c48afbae6faa1b7bc"
+            }
+          ]
+        },
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202508/a9406dc8cf724e9a9e2d674c96f96ac6.shtml",
+          "status": "正文",
+          "detail": "阿坝新闻网 2025-08-14 稿写 8 月 9 日大坝村草原牧场搭帐篷，未见村屋、坡田地点照。",
+          "screenshots": [
+            {
+              "path": "da2.jpg",
+              "sha256": "4166a6a219f2bbb9af36ebd0879a13002e54af08e02333dc02b053078942d6d5"
+            }
+          ]
+        }
+      ],
+      "searchOnly": [
+        "https://epaper.scdaily.cn/shtml/scrb/20240627/1014267.html · 6 月 22 日高山蔬菜基地走访，复用旧记录。",
+        "https://cpc.people.com.cn/n1/2025/0227/c166757-40427381.html · 大二普属大坝村远牧点。"
+      ]
+    },
+    {
+      "id": "lixiao-west",
+      "subject": "理小隧道 · 小金洞口",
+      "role": "地点",
+      "query": [
+        "“理小隧道” “出口端” 小金 贯通 施工 摄 自驾 2025 2026",
+        "“自驾游理小路四姑娘山” 一路风歌 上 2026 5月 6月",
+        "“理小隧道” “小金” “理县” site:meipian.cn 大二普 返程 2024"
+      ],
+      "openSearch": {
+        "previousId": "lixiao-west",
+        "radiusM": 6000,
+        "returned": 0
+      },
+      "checked": [
+        "https://www.meipian.cn/58592kv0",
+        "https://www.meipian.cn/5hfedy9o",
+        "https://club.autohome.com.cn/bbs/threadowner/cfa1f56f0815f81b/115320421-1.html",
+        "https://www.sina.cn/news/detail/5098904452863426.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "有旅行日期的返程照片只见隧道长度牌，可见小金端洞门的原帖仍无拍摄日。",
+      "proof": [
+        {
+          "url": "https://www.meipian.cn/58592kv0",
+          "status": "实看",
+          "detail": "美篇一片蓝天《川版独库理小路》文首写明 2024-11-01 一日游。大二普返程“理小隧道7030米”下第 1 图，正文静态照片第 174 张，画面为蓝黄长度牌、山坡和停车处，未见洞门。",
+          "screenshots": [
+            {
+              "path": "qin2-actual-start-desk.jpg",
+              "sha256": "9a26213d3fe4e503dff51ab1bee2ed5dced83fc23f3fb6db5e7a9c2063394c04"
+            },
+            {
+              "path": "qin2-actual-187-desk.jpg",
+              "sha256": "6aab73d6e4f78aa264745623955699a5cbb565279a8112c71bd0ee6499d9f963"
+            }
+          ]
+        },
+        {
+          "url": "https://www.meipian.cn/5hfedy9o",
+          "status": "正文及相邻图",
+          "detail": "同作者另次行程由毕棚沟往小金，隧道段把大二普营地写作穿山另一侧，不能仅凭隧道名称确定小金端。",
+          "screenshots": [
+            {
+              "path": "west1-actual-81-desk.jpg",
+              "sha256": "8b82e9f1d84c36c49d5f5ad34652d838acf640700fcebe42564164e92834abb7"
+            }
+          ]
+        },
+        {
+          "url": "https://club.autohome.com.cn/bbs/threadowner/cfa1f56f0815f81b/115320421-1.html",
+          "status": "实看",
+          "detail": "汽车之家一路风歌《自驾游理小路四姑娘山（下）》从小金经大二普往理县，“过了这个隧道”下首图可见主洞及右侧小洞。原帖未列旅行日期，公开图未检出可用 EXIF 日期。",
+          "screenshots": [
+            {
+              "path": "west3-17.jpg",
+              "sha256": "5ac2216b57a89ab7cb914e669a9bd490b6332110183fef3dbdb4095f7667d124"
+            }
+          ]
+        },
+        {
+          "url": "https://www.sina.cn/news/detail/5098904452863426.html",
+          "status": "正文及部分图",
+          "detail": "红泥筱垣经沃日镇往毕棚沟，预览可见溪谷、营地，未核拍摄日期。",
+          "screenshots": [
+            {
+              "path": "west2-focus-6.jpg",
+              "sha256": "010dcc61ceb5e95996d5f7639d3bddafc0fb91d5e7e05a8470b2f35b04b96349"
+            }
+          ]
+        }
+      ],
+      "searchOnly": [
+        "https://i.ifeng.com/c/8xLg9feRWCO · 广告牌拆除报道指向理县方向出口。"
+      ]
+    },
+    {
+      "id": "liangtaigou",
+      "subject": "凉台沟 · 情人谷",
+      "role": "地点",
+      "query": [
+        "“凉台沟” “阳光情人谷” 自驾游 摄影 2026 行走日记1033",
+        "“云听风水” “川青甘自驾游” 第1站 越王楼 第3站 三星堆 第5站 毕棚沟 2025 6月",
+        "“理小路” 情人谷 游记 山谷 石滩 自驾 理县"
+      ],
+      "openSearch": {
+        "previousId": "liangtaigou",
+        "radiusM": 8000,
+        "returned": 2
+      },
+      "checked": [
+        "https://www.meipian.cn/5e8cw1xm",
+        "https://www.meipian.cn/c/9586672",
+        "https://bbs.8264.com/thread-5738567-1-1.html",
+        "https://you.ctrip.com/sight/licounty1445566/145603670.html",
+        "https://www.cqnews.net/1/detail/1303369437687009280/web/content_1303369437687009280.html"
+      ],
+      "selected": [],
+      "usage": "留缺",
+      "takenOn": null,
+      "note": "桥、林地可见，未查到能独立核对旅行日期或区间的同组行程记录。",
+      "proof": [
+        {
+          "url": "https://www.meipian.cn/5e8cw1xm",
+          "status": "实看",
+          "detail": "美篇云听风水《川青甘自驾游第4站》41 秒视频后“理小路情人谷”下第 1 张，桥上挂彩旗，溪流穿过石岸，背景有林坡和雪峰。未见能定位公路转向处的画面，文内只有时刻。",
+          "screenshots": [
+            {
+              "path": "mei-actual-59-desk.jpg",
+              "sha256": "137927acedb2f6959f25d2f1f807829552017af5194843d73645ffe99c4dca39"
+            }
+          ]
+        },
+        {
+          "url": "https://www.meipian.cn/c/9586672",
+          "status": "目录可读，进入第 1 站提示登录",
+          "detail": "作者目录可读第 1 至 16 站文章名。第 1 站点开要求登录，目录日期是页面日期，无法据此限定整次旅行。",
+          "screenshots": [
+            {
+              "path": "au-recheck.jpg",
+              "sha256": "996252da47df5652904db80b9b1bc2e9044ad0a2b098631b242e3b7fbdd3d207"
+            }
+          ]
+        },
+        {
+          "url": "https://bbs.8264.com/thread-5738567-1-1.html",
+          "status": "访问受限",
+          "detail": "8264 行走日记第 1033 篇显示安全验证，未继续。",
+          "screenshots": [
+            {
+              "path": "qin1.jpg",
+              "sha256": "17177eac1859f03e7c93420645a1a224fcc6ee89f3d3ef6839008124d72834a4"
+            }
+          ]
+        },
+        {
+          "url": "https://you.ctrip.com/sight/licounty1445566/145603670.html",
+          "status": "实看",
+          "detail": "携程景点仅有占位图，未显示署名实拍。",
+          "screenshots": [
+            {
+              "path": "qin3.jpg",
+              "sha256": "620abd05e6cca8e7559f85567b557123879957698040cea20585347b710a5ce3"
+            }
+          ]
+        },
+        {
+          "url": "https://www.cqnews.net/1/detail/1303369437687009280/web/content_1303369437687009280.html",
+          "status": "实看",
+          "detail": "华龙网张世钊 10 月 27 日游记，正文第 3 图出现房车及公路，未能对应情人谷。",
+          "screenshots": [
+            {
+              "path": "cq2-10.jpg",
+              "sha256": "f3358d9808445e64276af99bff9486b41fc879dbfde4984ee8d520ed5e955bdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "text": {
+    "subject": "向花村",
+    "original": "https://cbgc.scol.com.cn/news/5574473",
+    "source": {
+      "published": "2024-10-28",
+      "evidence": "李慧、王鑫、王攀，川观新闻原创，题下 2024-10-28 21:54，首段明确 10 月 24 日向花村街道改造时的成排藏式建筑、祥云和别斯满服饰装饰。次日《四川日报》同题见报。只用街上实见的细节，不推定房龄、工匠或纹样寓意。"
+    },
+    "checking": [
+      "https://epaper.scdaily.cn/shtml/scrb/20241029/1019254.html"
+    ],
+    "use": "按 2024 年 10 月 24 日走访的具体观察补村街，不说是卫星图可见的纹样，不补实拍。"
+  }
+}
