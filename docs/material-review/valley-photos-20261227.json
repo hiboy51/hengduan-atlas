@@ -1,0 +1,56 @@
+{
+  "reviewed": "2026-12-27",
+  "method": "先查开放许可图库，再以匿名会话核原帖。地点实拍及其机位与专题用途分开登记。",
+  "items": [
+    {
+      "scope": "external/qisehai/place",
+      "query": "site:commons.wikimedia.org 康定 七色海 木格措 Qisehai Mugecuo 2023 2024 2025 2026 / 新浪 大头仔110 七色海 第 7 图",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=30.183938%7C101.873167&ggsradius=2500&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22%E4%B8%83%E8%89%B2%E6%B5%B7%22&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://www.sina.cn/news/detail/5293886269561084.html"
+      ],
+      "selected": [
+        "https://www.sina.cn/news/detail/5293886269561084.html"
+      ],
+      "takenOn": "2026-03-17",
+      "note": "Commons 图钉 2500 米内四条均早于窗口。全文检索限流。新浪大头仔110 首图博物馆起数共九图。行记写 3 月 17 日、14:07 到七色海，落款 2026-03-21。第 7 图实见湖岸、青绿湖水、对岸有雪的树林。第 8 图另有湖岬和远山。保留第 7 图，平台 5 月 1 日发帖日不作拍摄日。"
+    },
+    {
+      "scope": "external/chonggu/place",
+      "query": "site:commons.wikimedia.org Chonggu Grassland Yading 稻城 冲古草坪 冲古草甸 2023 2024 2025 2026 / C视觉 3631365 庄永进",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=28.43061%7C100.361&ggsradius=2600&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22Chonggu%22+%22Yading%22&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/wiki/Category%3AChonggu_Grassland",
+        "https://www.scph.cn/media/3631365"
+      ],
+      "selected": [
+        "https://www.scph.cn/media/3631365"
+      ],
+      "takenOn": "2025-11-10",
+      "note": "Commons 图钉 2600 米内 15 条无合时原片，分类旧图亦不采用。全文检索限流。C视觉庄永进 3631365 单说明、拍摄地点和 2025-11-10 13:19:32 拍摄栏一致，实见溪水贴草甸转弯、两侧林坡和夏诺多吉。组图跨 11 月 9、10 日，平台发布于 2026-10-26，均不用作单图日期。仅外链。"
+    },
+    {
+      "scope": "external/shuangqiao/place",
+      "query": "Commons 双桥沟 Shuangqiao Siguniang 冬季 积雪 溪流 2024 2025 2026 / site:flickr.com 双桥沟 Creative Commons / 双桥沟 二月 雪景 林带 溪流 四姑娘山 摄影 2025 2026 / 中新社与 C视觉双桥沟组图",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.182753%7C102.75573&ggsradius=9900&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=31.11959%7C102.76919&ggsradius=8000&ggsnamespace=6&ggslimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22%E5%8F%8C%E6%A1%A5%E6%B2%9F%22&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=%22Shuangqiao%22+%22Siguniang%22&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=DateTimeOriginal%7CLicenseShortName%7CImageDescription%7CArtist&format=json",
+        "https://www.sgns.cn/info/weichat/6456-2026-03-02-06-34-50",
+        "https://www.scph.cn/media/3353982",
+        "https://www.scph.cn/media/3353979",
+        "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml"
+      ],
+      "selected": [
+        "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml"
+      ],
+      "note": "Polyphys 2022-02-04 原片自 2027-02-05 超期。Commons 两个坐标邻域去重 59 项，五年内有明确拍摄日的仅现用原片。中英文关键词检索有部分限流。景区 2026 年三月文章缺单图拍摄日，C视觉 3353982、3353979 拍摄地栏均写成都金牛区。中新社记者张浪 2024-12-02 七图逐幅匿名实看。第 6 图能辨林边弯曲水面、结冰处和草丛，宜按冬季谷底地点照链接。第 5 图高位俯视、第 7 图仅见山壁与林地。新图不能证明与旧照同一河弯或二月石滩积雪，不沿用旧图注。未获嵌入许可，仅链接。原二月可嵌照片仍在有效期内，保留并补充新外链。",
+      "retained": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1%E5%8F%8C%E6%A1%A5%E6%B2%9F.jpg",
+      "takenOn": "2024-12-02"
+    }
+  ]
+}
