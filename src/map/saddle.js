@@ -172,8 +172,13 @@ function updateSaddleProfile(data){
   saddleProfileSvg.append(saddleSvgElement('circle',{cx:160,cy:centerY,r:'4',class:'saddle-profile-pass'}));
   const at=(trace,i)=>Math.round(trace[i]/10)*10;
   const [ridge,cross]=traces;
-  saddleNumbers.textContent='海拔取自 30 米网格，均为约值。顺山脊 '+at(ridge,0)+' → '+at(ridge,20)+' → '+at(ridge,40)+
-    ' 米。横切 '+at(cross,0)+' → '+at(cross,20)+' → '+at(cross,40)+' 米。';
+  const side=p=>saddleSide(p,data.center);
+  const distances=[data.ridge,data.cross].map(([a,b])=>Math.round(surfaceDistance(a,b)*1000/40));
+  const step=distances[0]===distances[1]?distances[0]:distances.join('、');
+  const describe=(title,ends,values)=>title+'（'+side(ends[0])+' → '+side(ends[1])+'）'+
+    at(values,0)+' → '+at(values,20)+' → '+at(values,40)+' 米。';
+  saddleNumbers.textContent='从左到右，'+describe('顺山脊',data.ridge,ridge)+
+    describe('横切',data.cross,cross)+'高程取自 30 米网格，均为约值。剖面每隔约 '+step+' 米取一点。';
   saddleProfile.hidden=false;
 }
 

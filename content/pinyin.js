@@ -1,5 +1,6 @@
 // Offline search readings for the atlas vocabulary. Keep names, group labels and aliases covered.
-// Use extraAliases for alternate place-name readings. These values do not change displayed names.
+// Add alternative readings to the entry aliases or extraAliases. Keep 雀儿山 as que + er + shan for qes.
+// Spoken contractions such as quershan belong to the matching place, not to the character table.
 const atlasPinyin={
   着:'zhe',
   隔:'ge',

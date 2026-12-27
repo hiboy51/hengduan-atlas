@@ -8,6 +8,7 @@
 #hengduan-atlas .group-overlay line{stroke:#ffeac2;stroke-width:2.5;stroke-dasharray:4 5;filter:drop-shadow(0 1px 2px #0c1b15)}
 #hengduan-atlas .group-overlay path{stroke:#fff4d8;fill:none;filter:drop-shadow(0 1px 1px #102b22)}
 #hengduan-atlas .group-overlay :is(.group-road,.group-tunnel){stroke:#ffd074;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 1.4px #3e2517) drop-shadow(0 1px 1px #332018)}
+#hengduan-atlas .group-overlay .group-old-road{stroke:#fff;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 1.3px #241912)}
 #hengduan-atlas .group-overlay .group-tunnel{stroke-dasharray:4 5}
 #hengduan-atlas .group-marker{
   position:absolute;inset:0 auto auto 0;pointer-events:auto;white-space:nowrap;min-height:24px;

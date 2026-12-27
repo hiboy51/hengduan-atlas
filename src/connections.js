@@ -1,4 +1,11 @@
 const placeConnections = {
+  "dulong-se":[["dulong-nw","到独龙江一侧，看公路从哪里钻出山坡"]],
+  "dulong-nw":[["dugong","沿公路下到独龙江边，找孔当集镇"]],
+  "baima1-se":[["baima1-nw","穿到一号隧道西北端，看公路怎样从山影里伸出来"],["baima-pass","看旧路在白马雪山的哪儿翻过山脊"]],
+  "baima1-nw":[["wunongding-village","往德钦方向，在山脊上找雾浓顶组"],["baima-pass","往东南看老路上的白马雪山垭口"]],
+  "chola-east":[["chola-west","去隧道西端，找新旧两条路汇合的地方"],["chola-old-pass","往西北看山脊，旧公路从哪里翻过去？"]],
+  "chola-west":[["dege-town","往德格县城，看街区怎样沿着两条河铺开"],["chola-old-pass","沿山坡往东找雀儿山旧垭口"]],
+  "zheduotang":[["kangding","沿折多河下到康定老城，找两条河交汇的地方"],["zheduo-pass","往西北找折多山垭口，看公路怎样绕上山脊"]],
   "lugu-south-view":[["lugu","从南岸往北看，找泸沽湖东侧的大草海"],["daluoshui","到西南岸，看大洛水的村屋怎样沿湖拐弯"]],
   "daluoshui":[["langfang","沿南岸往东，到蒗放找山脚下的小湾"],["lige-village","换到西北岸，看里格村怎样挤在山口"]],
   "langfang":[["puluo","往东看普洛，湖岸和公路在村边分开"],["lugu-south-view","沿山坡向西，换到高处看里务比岛"]],
@@ -58,7 +65,7 @@ const placeConnections = {
   "helong-bridge":[["benzilan","溯江到奔子栏，看镇子占了哪一岸"]],
   "jinsha-bend-view":[["dongzhulin","接着往西，看东竹林寺旁的树林"]],
   "jinsha-bend":[["benzilan","顺江到奔子栏，看房屋怎样从沟口铺到江边"],["yangtze-first-bend","再往下游，到石鼓看金沙江折向东北"]],
-  "dongzhulin":[["baima-pass","沿翻山旧路看白马雪山垭口"],["wunongding-village","越过白马雪山，找雾浓顶组的山脊"]],
+  "dongzhulin":[["baima1-se","沿国道 214 往德钦，找一号隧道东南端"],["baima-pass","另看老滇藏公路翻过白马雪山的地方"]],
   "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"]],
   "cizhong-church":[["cizhong-bridge","回到江面，看茨中大桥两端的坡地"]],
   "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
@@ -140,7 +147,7 @@ const placeConnections = {
   "tangdui":[["nixi","往西北看尼西乡驻地，找公路绕过的山梁"]],
   "nixi":[["helong-bridge","下到金沙江，找老贺龙桥留下的钢索"]],
   "benzilan":[["jinsha-bend-view","往上游去观景台，俯看金沙江大湾"],["dongzhulin","离开江边，找东竹林寺的金顶"]],
-  "baima-pass":[["wunongding-village","翻过山脊，在澜沧江东侧找雾浓顶的房屋"]],
+  "baima-pass":[["baima1-nw","朝西北看，找一号隧道出来的公路"],["wunongding-village","翻过山脊，在澜沧江东侧找雾浓顶的房屋"]],
   "wunongding-village":[["deqin","隔谷向北，看德钦老城的街道怎样绕过山脚"],["wunongding","到村西北的观景台，隔江望梅里雪山"]],
   "wunongding":[["feilai","到西偏南的飞来寺，离卡瓦格博再近三公里多"],["wunongding-village","向东南找观景台附近的雾浓顶村落"]],
   "deqin":[["feilai","向西南到飞来寺，从山脊隔江望卡瓦格博"]],
@@ -163,7 +170,7 @@ const placeConnections = {
   "yubeng-ice-lake":[["yubeng","顺山谷向东找雨崩村，看看房屋聚在哪一段缓坡上"]],
   "yubeng-waterfall":[["yubeng-ice-lake","换到上村西北的冰湖，看陡壁脚下积水的湖盆"]],
   "manigango":[["yulongcuo","沿国道 317 向西找新路海，看公路贴近哪一侧湖岸"]],
-  "chola-old-pass":[["chola","向东南找雀儿山主峰，比较峰顶和垭口的高度"],["jianziwan-pass","换到剪子弯山垭口，看旧路怎样绕上山脊"]],
+  "chola-old-pass":[["chola-east","向东南找隧道东端，看桥头的两条路"],["chola","向东南找雀儿山主峰，比较峰顶和垭口的高度"]],
   "meilong-mouth":[["banshanmen","沿河向东北，到半扇门看两山夹着的镇子"],["danba-mouth","顺小金川向西南，看它与大金川汇合"]],
   "yela-pass":[["nujiang-bends","转向西南，看七十二拐怎样沿山坡逐层下降"],["banda-town","向北看邦达镇，找公路伸进草地的地方"]],
   "nujiang-bends":[["yela-pass","向东北看盘山路怎样绕上业拉山口"],["nujiang-bridge","下到江边往西，找峡谷里的怒江大桥"]],
@@ -313,11 +320,11 @@ const placeConnections = {
     ['garze-town','向西北到甘孜县城，比较雅砻江边开阔的滩地']
   ],
   kangding:[
-    ['zheduo-pass','沿折多河往上游，找折多山垭口的盘山路'],
+    ['zheduotang','沿折多河往上游，在国道旁找折多塘村'],
     ['muge','转入雅拉河上游，看木格措的湖盆']
   ],
   'zheduo-pass':[
-    ['kangding','到东侧的康定老城，找两条河交汇的地方'],
+    ['zheduotang','下到东南面的山脚，在河谷里找折多塘村'],
     ['xinduqiao','向西看新都桥开阔的谷底']
   ],
   'zheduo-lookout':[['zheduo-pass','到折多山垭口，看公路怎样越过山脊']],
@@ -386,10 +393,10 @@ const placeConnections = {
   "yangtze-first-bend":[["longpan","从石鼓顺江向北，看龙蟠乡旁的河岸平地"],["tiger","顺金沙江到虎跳峡，看江面怎样收进陡坡之间"]],
   kawagebo:[['mingyong','沿卡瓦格博东坡向下，找明永冰川的冰舌']],
   "bing":[["bing-town","沿江往北，在开阔的坝子里找丙中洛镇"],["ugong","顺怒江到贡山县城，找河岸与山脚之间的街区"]],
-  "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["dugong","穿过高黎贡山，在独龙江东岸找孔当集镇"]],
+  "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["dulong-se","向西看独龙江隧道，找高黎贡山东面的盘山路"]],
   "naba":[["ugong","往上游看贡山县城，找两岸街区之间的桥"],["fugong","向下游看福贡县城，比较街区沿江延伸的长度"]],
   chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
-  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["dege-town","穿过雀儿山隧道，看看德格县城怎样顺着两条河铺开"]],
+  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["chola-east","沿国道 317 向西，去雀儿山隧道东端找旧路"]],
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
     ['lenggu','向东北找山谷里的老冷古寺'],
@@ -521,6 +528,11 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "chola-roadmen":{
+    1:["chola-east","到雀儿山东端找两条路","图钉东边的路通向新路海，北边山坡上有几道折返。打开雀儿山公路群景，顺白线找旧垭口。"],
+    2:["chola-old-pass","看旧路翻过哪道山脊","沿绿色实线看两边的山肩。换到仅看卫星，找旧公路贴着坡面拐弯的地方。"],
+    3:["zheduotang","到折多塘看山脚的村子","找两侧山坡分开的地方，折多塘村就在谷底。往西北到折多山垭口，看公路怎样绕上山脊。"]
+  },
   "mountain-stations":{
     1:["zimei-pass","从子梅朝东北看贡嘎","地图上的虚线指向贡嘎主峰。到龙山看两峰之间的山脊，再回子梅，换到雅哈垭口比较看主峰的方向。"],
     2:["wunongding","从雾浓顶向西看卡瓦格博","沿梅里雪山东坡找到澜沧江谷。再到飞来寺看同一座山，比较两处观景台到峰顶的距离。"],

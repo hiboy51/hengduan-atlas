@@ -3659,5 +3659,172 @@ const travelGroups ={
         "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
       ]
     ]
+  },
+  "chola-crossing": {
+    "title": "雀儿山的隧道和旧垭口",
+    "area": "close-chola-old-pass",
+    "lead": "从新路海往德格，雀儿山东麓有两条路。沿白线看，旧路在坡上不断折返，翻过垭口才往下走。金色实线沿着新路，虚线连接隧道两端。",
+    "aliases": [
+      "雀儿山公路",
+      "雀儿山隧道",
+      "quershansuidao",
+      "雀儿山旧路",
+      "雀儿山垭口",
+      "国道317",
+      "雀儿山群景",
+      "德格",
+      "川西"
+    ],
+    "members": [
+      {
+        "id": "chola-east",
+        "place": "chola-east",
+        "label": "雀儿山隧道 · 东端",
+        "kind": "site",
+        "mapLabel": "隧道东端",
+        "overviewPriority": true
+      },
+      {
+        "id": "chola-west",
+        "place": "chola-west",
+        "label": "雀儿山隧道 · 西端",
+        "kind": "site",
+        "mapLabel": "隧道西端",
+        "overviewPriority": true
+      },
+      {
+        "id": "chola-old-pass",
+        "place": "chola-old-pass",
+        "label": "雀儿山垭口",
+        "kind": "pass",
+        "mapLabel": "旧垭口",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "中国自驾地理 · 从马尼干戈到德格",
+        "https://www.bjnews.com.cn/detail/1761312888019541.html"
+      ],
+      [
+        "新华社 · 桥头的两条公路",
+        "https://www.news.cn/photo/20241110/b162f3f7f1f443f094af775c013cb585/c.html"
+      ],
+      [
+        "四川在线 · 六道班的养路工",
+        "https://sichuan.scol.com.cn/ggxw/202409/82610524.html"
+      ],
+      [
+        "公路线位 · © OpenStreetMap 贡献者，ODbL",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    ]
+  },
+  "baima-roads": {
+    "title": "白马雪山一号隧道和垭口",
+    "area": "close-baima-pass",
+    "lead": "白线是老滇藏公路翻过山脊的一段。金色实线沿国道 214，虚线连起一号隧道两端。俯看时，虚线几乎穿过垭口。洞里的路怎么走，光凭两端的位置看不出来。",
+    "aliases": [
+      "白马雪山公路",
+      "白马雪山一号隧道",
+      "白马雪山1号隧道",
+      "白马雪山隧道",
+      "白茫雪山隧道",
+      "白马雪山垭口",
+      "白马雪山群景",
+      "滇藏公路",
+      "德钦",
+      "滇西北"
+    ],
+    "members": [
+      {
+        "id": "baima1-se",
+        "place": "baima1-se",
+        "label": "白马雪山一号隧道 · 东南端",
+        "kind": "site",
+        "mapLabel": "一号东南端",
+        "overviewPriority": true
+      },
+      {
+        "id": "baima1-nw",
+        "place": "baima1-nw",
+        "label": "白马雪山一号隧道 · 西北端",
+        "kind": "site",
+        "mapLabel": "一号西北端",
+        "overviewPriority": true
+      },
+      {
+        "id": "baima-pass",
+        "place": "baima-pass",
+        "label": "白马雪山垭口",
+        "kind": "pass",
+        "mapLabel": "旧垭口",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "新华社 · 滇藏公路的白马雪山段",
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11"
+      ],
+      [
+        "德钦公路分局 · 隧道之间的国道",
+        "https://www.ynsglj.org.cn/glzx/hygl/yhgl/yhscxx/content_51177"
+      ],
+      [
+        "人民网 · 金沙江与澜沧江的分水岭",
+        "https://finance.people.com.cn/n1/2025/1023/c461144-40588028.html"
+      ],
+      [
+        "公路线位 · © OpenStreetMap 贡献者，ODbL",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    ]
+  },
+  "dulong-tunnel": {
+    "title": "从怒江一侧穿过高黎贡山",
+    "area": "close-dulong-tunnel",
+    "lead": "从贡山县城往独龙江乡，公路钻进山里，隔着一道山脊又露出来。金色实线沿国道 353，虚线连接独龙江隧道两端。穿过 6.68 公里长的隧道，沿山坡盘旋而下，才能到达江边的孔当。",
+    "aliases": [
+      "独龙江隧道",
+      "独龙江公路隧道",
+      "高黎贡山独龙江隧道",
+      "高黎贡山独龙江公路隧道",
+      "国道353",
+      "贡山",
+      "滇西北"
+    ],
+    "members": [
+      {
+        "id": "dulong-se",
+        "place": "dulong-se",
+        "label": "独龙江隧道 · 东南端",
+        "kind": "site",
+        "mapLabel": "怒江一侧",
+        "overviewPriority": true
+      },
+      {
+        "id": "dulong-nw",
+        "place": "dulong-nw",
+        "label": "独龙江隧道 · 西北端",
+        "kind": "site",
+        "mapLabel": "独龙江一侧",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "中国新闻网 · 从贡山进独龙江峡谷",
+        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+      ],
+      [
+        "云南省交通运输厅 · 国道 353 独龙江隧道",
+        "https://jtyst.yn.gov.cn/xyxw/202606/t20260616_3431289.html"
+      ],
+      [
+        "公路线位 · © OpenStreetMap 贡献者，ODbL",
+        "https://www.openstreetmap.org/copyright"
+      ]
+    ]
   }
 };

@@ -676,6 +676,27 @@
       "sha256": "c4f5408fe8f338d2384e4893412312abcc80499e3bc328ccc8f90b6028fb4a0a",
       "cloudAndShadowPct": 0.23823
     },
+    "close-dulong-tunnel": {
+      "bounds": [
+        98.29200041538569,
+        27.64331377011219,
+        98.67799958461431,
+        28.00279734099892
+      ],
+      "w": 432,
+      "h": 455,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RML_20261025_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RML_20261025_0_L2A"
+      ],
+      "acquired": "2026-10-25",
+      "datatake": "GS2A_20261025T040201_059232_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "bc6fc5cc252cf71b2650189612fb295ba1de59a1736a514ce46ea9aceb28ae41",
+      "cloudAndShadowPct": 0.00509
+    },
     "close-fugong": {
       "bounds": [
         98.62955812,
@@ -2260,6 +2281,27 @@
       "nodata": 0,
       "sha256": "daea1c13eb5d86830da1186eecb5d2e717630589e9944ee8520848889fbe50b9",
       "cloudAndShadowPct": 0.08059
+    },
+    "close-zheduotang": {
+      "bounds": [
+        101.69858957172676,
+        29.83220265900108,
+        102.0719659838288,
+        30.1555751187767
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20261121_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RQP_20261121_0_L2A"
+      ],
+      "acquired": "2026-11-21",
+      "datatake": "GS2A_20261121T035151_059618_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "8fd6b158ff3e0d93e653d438f65a2c43746d7aae6448b3ac055433cc47d32ca3",
+      "cloudAndShadowPct": 0.0
     },
     "close-zhuka-village": {
       "bounds": [

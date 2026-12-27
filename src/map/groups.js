@@ -20,7 +20,33 @@ const landmarkGroups={
 };
 function groupMemberPoint(member){return geographicPlaces[member.place]||member.point;}
 /* @include-line data/vectors/lixiao.js */
-const roadSegments=lixiaoRoad.map(line=>line.map(point=>uv(...point)));
+/* @include-line data/vectors/pass-roads.js */
+const roadOverlays={lixiao:{approach:lixiaoRoad},...passRoads};
+const projectedRoadSamples=new Map();
+function roadSamples(group){
+  if(projectedRoadSamples.has(group)) return projectedRoadSamples.get(group);
+  const {approach,old=[]}=roadOverlays[group];
+  const samples=[...approach,old].map(line=>{
+    if(group==='lixiao') return line.map(point=>uv(...point));
+    // Sample long vector segments at the scale of the local terrain grid.
+    // Keep junctions and portals at the original OSM vertices.
+    const result=[];
+    for(const [i,p] of line.entries()){
+      const prev=line[i-1];
+      if(prev){
+        const count=Math.ceil(surfaceDistance(prev,p)/.06);
+        for(let j=1;j<count;j++){
+          const t=j/count;
+          result.push(uv(prev[0]+(p[0]-prev[0])*t,prev[1]+(p[1]-prev[1])*t));
+        }
+      }
+      result.push(uv(...p));
+    }
+    return result;
+  });
+  projectedRoadSamples.set(group,samples);
+  return samples;
+}
 function groupDetailCore(member){
   if(!member) return null;
   const id=member.place?placeCoreKey(member.place):'core-'+member.id;
@@ -75,7 +101,7 @@ groupOverlay.setAttribute('aria-label','群景地标');
 const groupSVG=document.createElementNS('http://www.w3.org/2000/svg','svg');
 groupSVG.setAttribute('aria-hidden','true');
 const groupLine=document.createElementNS('http://www.w3.org/2000/svg','line');
-const roadPaths=['group-road','group-road','group-tunnel'].map(name=>{
+const roadPaths=['group-road','group-road','group-old-road','group-tunnel'].map(name=>{
   const path=document.createElementNS(groupSVG.namespaceURI,'path');
   path.classList.add(name);
   return path;
@@ -197,6 +223,9 @@ const groupComposition={
   'lugu-houlong':{side:180,angle:62,maxZoom:104,desktopZoom:1.44,mobileZoom:1.08},
   'lugu-north':{side:180,angle:58,maxZoom:107,desktopZoom:1.22,mobileZoom:1.03},
   'lige-bay':{side:180,angle:63,maxZoom:310,desktopZoom:1.65,mobileZoom:1.86},
+  'chola-crossing':{side:180,angle:62,maxZoom:110,desktopZoom:1.28,mobileZoom:1.28},
+  'baima-roads':{side:180,angle:62,maxZoom:148,desktopZoom:1.28,mobileZoom:1.28},
+  'dulong-tunnel':{side:180,angle:62,maxZoom:128,desktopZoom:1.28,mobileZoom:1.28},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},
@@ -489,38 +518,51 @@ function groupMarkerSlots(x,y,w,h,spread){
     [x-w/2,y-2*h-12],[x-w/2,y+h+12]
   ];
 }
-// Drape the two surface sections on the same height field as the pins.
-// A tunnel only has two visible endpoints. Sampling the ridge in between
-// would draw a fictitious mountain pass when the camera tilts.
+// Only the surface roads follow the height field. The dashed chord joins
+// portal markers on screen and does not trace a surveyed tunnel alignment.
 function drawGroupRoad(projected){
-  if(state.group!=='lixiao'){
+  if(!Object.hasOwn(roadOverlays,state.group)){
     for(const path of roadPaths) if(path.hasAttribute('d')) path.removeAttribute('d');
     return;
   }
   const xy=([x,y])=>x.toFixed(1)+' '+y.toFixed(1);
-  const ends=roadSegments.map((line,index)=>{
-    let d='',start=true,portal;
+  const surface=Object.hasOwn(passRoads,state.group);
+  const ends=[],blocks=[];
+  // An intact bend can be narrower than its name button. Reserve slim
+  // strips along the roads, with a normal label fallback on tight screens.
+  function reserve([x,y],[x1,y1]){
+    const dx=x1-x,dy=y1-y;
+    const n=Math.min(128,Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/10)));
+    for(let j=0;j<n;j++){
+      const x0=x+dx*j/n,y0=y+dy*j/n,x2=x+dx*(j+1)/n,y2=y+dy*(j+1)/n;
+      blocks.push({left:Math.min(x0,x2),right:Math.max(x0,x2),top:Math.min(y0,y2),bottom:Math.max(y0,y2)});
+    }
+  }
+  roadSamples(state.group).forEach((line,index)=>{
+    let d='',previous=null;
     for(let i=0;i<line.length;i++){
-      const point=projected(...line[i]);
-      if(!point||point.clip){start=true;continue;}
-      const position=xy(point);
-      if(i===(index?0:line.length-1)) portal=position;
-      d+=(start?'M':'L')+position;
-      start=false;
+      const point=projected(...line[i],surface);
+      if(!point||point.clip){previous=null;continue;}
+      if((index===0&&i===line.length-1)||(index===1&&i===0)) ends.push(point);
+      if(surface&&previous) reserve(previous,point);
+      d+=(previous?'L':'M')+xy(point);
+      previous=point;
     }
     roadPaths[index].setAttribute('d',d);
-    return portal;
   });
-  roadPaths[2].setAttribute('d',ends.every(Boolean)?'M'+ends.join('L'):'');
+  roadPaths[3].setAttribute('d',ends.length===2?'M'+ends.map(xy).join('L'):'');
+  if(surface&&ends.length===2) reserve(...ends);
+  return blocks;
 }
 function drawGroupMarkers(projected){
   const group=selectedGroup(),active=selectedGroupMember();
   groupOverlay.hidden=!group||!projected||state.placeContext||Boolean(groupCloseup());
   if(groupOverlay.hidden) return;
-  drawGroupRoad(projected);
+  const roads=drawGroupRoad(projected);
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();
-  const positions=new Map(group.members.map(item=>[item.id,projected(...uv(...groupMemberPoint(item)))]));
+  const onRoad=Object.hasOwn(passRoads,state.group);
+  const positions=new Map(group.members.map(item=>[item.id,projected(...uv(...groupMemberPoint(item)),onRoad)]));
   const anchor=active?.target&&positions.get(active.id);
   const subject=active?.target&&positions.get(active.target);
   const visible=point=>point&&point[0]>6&&point[0]<width-6&&point[1]>6&&point[1]<height-6;
@@ -549,7 +591,15 @@ function drawGroupMarkers(projected){
     marker.title=focused&&state.groupDetail?item.label:item.label+'：'+groupDetailText(item);
     if(marker.hidden) continue;
     const [x,y]=point,w=marker.offsetWidth,h=marker.offsetHeight;
-    const boxes=groupMarkerSlots(x,y,w,h,spread).map(([left,top])=>{
+    const slots=groupMarkerSlots(x,y,w,h,spread);
+    if(onRoad&&spread){
+      // Above the tight switchbacks the nearest clear space may be
+      // farther away than a single row of labels.
+      for(const distance of [48,64,84]){
+        slots.push([x-w/2,y-h-distance],[x-w/2,y+distance]);
+      }
+    }
+    const boxes=slots.map(([left,top])=>{
       left=clamp(left,4,Math.max(4,width-w-4));
       top=clamp(top,4,Math.max(4,height-h-4));
       return {left,top,right:left+w,bottom:top+h};
@@ -557,7 +607,8 @@ function drawGroupMarkers(projected){
     // A label over the span or tributary can hide the distinction between two bridges.
     const lateral=spread&&!compactSection.matches?6:2;
     const preferred=item.labelSide==='left'?lateral:item.labelSide==='right'?lateral+1:-1;
-    const box=markerBox(marker,boxes,occupied,4,width,height,preferred);
+    const clearRoad=roads?.length&&markerBox(marker,boxes,occupied.concat(roads),4,width,height,preferred);
+    const box=clearRoad||markerBox(marker,boxes,occupied,4,width,height,preferred);
     marker.hidden=!box;
     if(box){
       occupied.push(box);

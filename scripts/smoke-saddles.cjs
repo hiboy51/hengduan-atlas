@@ -51,7 +51,7 @@ async function testSaddles(browser,viewport){
       if(data){
         assert.ok(!result.hidden&&result.labels.length===3,id+' is missing terrain labels '+JSON.stringify(result.labels));
         assert.ok(result.lines.every(x=>/^M.+L/.test(x)),id+' is missing a profile trace');
-        assert.match(result.profile,/顺山脊.+横切/);
+        assert.match(result.profile,/顺山脊（[东南西北]+ → [东南西北]+）.+横切（[东南西北]+ → [东南西北]+）.+30 米网格.+每隔约 [0-9、]+ 米取一点/);
         assert.deepEqual(result.offered,dual.includes(id)?['鞍部读图','观景视角','仅看卫星']:['鞍部读图','仅看卫星']);
         assert.equal(result.overflow,false,id+' tools overflow');
       }else{

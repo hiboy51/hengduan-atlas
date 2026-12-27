@@ -99,9 +99,10 @@ async function check(browser,width){
     await page.reload({waitUntil:'domcontentloaded',timeout:60000});
     await ready();await at(regional,1);
     assert.deepEqual(await order(),[
-      'lijiang-basin','jiantang','nixi-valley','benzilan-valley','deqin-valley','cizhong-valley','hutiao-villages','sanba',
+      'lijiang-basin','jiantang','nixi-valley','benzilan-valley','baima-roads','deqin-valley','cizhong-valley','hutiao-villages','sanba',
       'pihe-valley','fugong-valley','shiyueliang-valley','bing-villages',
-      'jianchuan','shaxi','xizhou-shore','heqing-basin','dulong-valley'
+      'jianchuan','shaxi','xizhou-shore','heqing-basin','dulong-tunnel','dulong-valley',
+      'lugu-south','lugu-grass','lugu-houlong','lugu-north','lige-bay'
     ]);
     assert.equal(await dialog.locator('[data-kind=cluster]').getAttribute('aria-pressed'),'true');
     await shot('region');

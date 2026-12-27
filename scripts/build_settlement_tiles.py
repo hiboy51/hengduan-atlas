@@ -25,6 +25,7 @@ from sentinel_scene import dem, photo_for_grid
 # WGS84 centre, width and height (km), RGB pixel spacing (m), GLO-30 stride.
 # The centres of the town views follow the named atlas points.
 OVERVIEWS = {
+    "close-dulong-tunnel": ("独龙江隧道两侧", [98.485, 27.823], (14, 16), 20, 2),
     "close-xiaojin": ("小金县城和沃日河谷", [102.428, 31.016], (23, 16), 20, 2),
     "close-baizha": ("白扎盐场和尕尔寺峡谷", [96.535, 31.89], (22, 22), 20, 2),
     "close-gangtuo": ("岗托镇、岗托村和龚垭镇", [98.576, 31.64], (16, 26), 20, 2),
@@ -47,9 +48,11 @@ OVERVIEWS = {
     "close-shiyueliang": ("石月亮乡", [98.886, 27.24], (13, 16), 20, 2),
     "close-nu-villages": ("丙中洛至秋那桶", [98.602, 28.05], (17, 22), 20, 2),
 }
-TOWNS = ("huangshengguan", "banyou", "jiangda", "rawok-outlet", "bomi", "helong-bridge", "basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
+TOWNS = ("zheduotang", "huangshengguan", "banyou", "jiangda", "rawok-outlet", "bomi", "helong-bridge", "basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
 # Reuse the existing valley extents, but take the new point's own crop.
 IN_EXISTING = {
+    "close-baima-pass": ("baima1-se",),
+    "close-chola-old-pass": ("chola-east", "chola-west"),
     "close-lugu": ("daluoshui", "luyuan", "dazu", "luowa", "wuzhiluo", "langfang", "lugu-south-view", "shekua", "puluo", "lugu-goddess-bay"),
     "close-meilong-mouth": ("banshanmen",),
     "close-danba": ("moluo", "jikayi"),
