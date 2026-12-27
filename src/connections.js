@@ -233,10 +233,10 @@ const placeConnections = {
   daddomain:[['gongga','向东南看达多曼因与贡嘎主峰之间的高差']],
   edgar:[['zhongshan','往南看贡嘎主峰东北面的中山峰']],
   zhongshan:[['gongga','隔着冰川谷地，向西南看贡嘎主峰']],
-  longshan:[['gongga','往西北看龙山和贡嘎主峰之间的山脊']],
+  longshan:[['gongga','往北偏西看龙山和贡嘎主峰之间的山脊']],
   'zimei-pass': [
     ['yaha-pass', '换到雅哈垭口，从西北看贡嘎'],
-    ['longshan', '到贡嘎东南侧找龙山，看看两峰之间的山脊']
+    ['longshan', '到贡嘎南偏东找龙山，看看两峰之间的山脊']
   ],
   'yaha-pass': [
     ['zimei-pass', '换到子梅垭口，从西南看贡嘎'],
@@ -495,11 +495,11 @@ const placeConnections = {
     ['long-lake','转入则查洼沟，看狭长的长海']
   ],
   'long-lake': [
-    ['jiuzhai-five-color','向北看五彩池，比较两片水面的大小']
+    ['jiuzhai-five-color','沿沟往北，到公路旁的林子里找五彩池']
   ],
   'jiuzhai-five-color': [
     ['long-lake','往南看长海，找给五彩池补水的大湖'],
-    ['huanglong-five-color','换到黄龙，比较另一处五彩池的大小和形状']
+    ['huanglong-five-color','换到黄龙，找古寺旁连成片的五彩池']
   ],
   'jiuzhai-pearl-shoal': [
     ['jiuzhai-mirror','顺流而下，看镜海平静的水面']
