@@ -124,6 +124,7 @@ function currentMapPose(){
 function navigationSnapshot(){
   const background=atlasRoute(),trail=exploreRoute();
   return {
+    ...(routePack?{pack:routePack.version}:{}),
     route:trail||background,background:trail?background:null,depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
@@ -224,9 +225,9 @@ function atlasBack(){
 // them before selecting a background map or restoring an obsolete scroll offset.
 function readingDestination(route){
   const topic=compatibleTopic(route.get('topic'));
-  if(!topic) return route;
+  if(!topic&&!routePack) return route;
   const id=route.get('article'),section=route.get('section');
-  const story=(key,part)=>new URLSearchParams(columnRoute(articlesById.get(key).topic,key,part).slice(1));
+  const story=(key,part)=>articlesById.has(key)?new URLSearchParams(columnRoute(articlesById.get(key).topic,key,part).slice(1)):route;
   switch(id){
     case 'what-is-hengduan':return story('lakes-and-pools',3);
     case 'mountains-rise-rivers-cut':return story('river-capture-evidence',4);
@@ -245,12 +246,44 @@ function readingDestination(route){
   return route;
 }
 
+// A single-file pack must never navigate into an unbundled scene.
+function packedDestination(route){
+  if(!routePack)return route;
+  const directory=()=>new URLSearchParams({trail:routePack.key});
+  const place=route.get('place'),group=route.get('group'),member=route.get('member');
+  if(route.has('category')){
+    const kind=route.get('category');
+    if(route.get('view')==='places'&&!Array.from(category.options).some(option=>option.value===kind))return directory();
+    if((route.has('trail')||route.has('photo'))&&!Object.hasOwn(exploreLabels,kind))return directory();
+  }
+  if(place&&!Object.hasOwn(places,place)){
+    const entry=groupDirectoryMembers.find(item=>item.member.id===place);
+    if(!entry)return directory();
+    const detail=!entry.member.target||route.get('view')==='photo';
+    return new URLSearchParams(groupHash(entry.id,place,detail,route.get('view')!=='terrain').slice(1));
+  }
+  if(group&&!Object.hasOwn(landmarkGroups,group)){
+    const alternative=routePack.aliases[group+'/'+member];
+    if(!alternative)return directory();
+    const target=new URLSearchParams({place:alternative});
+    if(viewpointRelations[alternative]&&(route.get('detail')==='1'||route.get('view')==='terrain'))target.set('view','photo');
+    return target;
+  }
+  if(group&&member&&!landmarkGroups[group].members.some(item=>item.id===member))return directory();
+  if(route.has('reach')&&!riverReachFor(route.get('reach'),route.get('river')))return directory();
+  if(route.has('topic')&&!Object.hasOwn(columnLibrary,compatibleTopic(route.get('topic'))))return directory();
+  if(route.has('article')&&!articlesById.has(route.get('article')))return directory();
+  if(route.has('trail')&&route.get('trail')!==routePack.key)return directory();
+  return route;
+}
+
 function restoreAtlasLocation(snapshot,initial=false){
   const previousPage=initial?null:uiMotion.key();
   const back=snapshot?.depth<navigationDepth;
   clearTimeout(navigationSaveTimer);
   const requested=new URLSearchParams(location.hash.slice(1));
-  let route=readingDestination(requested);
+  let route=packedDestination(readingDestination(requested));
+  if(routePack&&snapshot?.pack!==routePack.version)snapshot=null;
   // A tab left open on the old three-scale map can reload on this version.
   // Restore the saved close-up instead of interpreting a valley pose as one.
   if(snapshot?.map&&Object.hasOwn(snapshot.map,'placeNearby')){
@@ -268,6 +301,7 @@ function restoreAtlasLocation(snapshot,initial=false){
   }
   const validSnapshot=route===requested&&snapshot?.route===location.hash;
   const shared=validSnapshot?null:sharedExplore(route);
+  const outside=routePack&&shared&&route!==requested;
   if(validSnapshot&&snapshot.background&&snapshot.explore)route=new URLSearchParams(snapshot.background.slice(1));
   if(shared)route=new URLSearchParams();
   overviewReturn.disabled=false;
@@ -291,7 +325,7 @@ function restoreAtlasLocation(snapshot,initial=false){
     columnArticle=validSnapshot?snapshot.article:columnArticle;
     placeQuery.value=validSnapshot?snapshot.query:(route.get('q')||'').slice(0,100);
     const requestedCategory=validSnapshot?snapshot.category:route.get('category');
-    category.value=Object.hasOwn(types,requestedCategory)?requestedCategory:'all';
+    category.value=Array.from(category.options).some(option=>option.value===requestedCategory)?requestedCategory:'all';
     const topic=route.get('topic'),place=route.get('place'),mountain=route.get('range'),river=route.get('river');
     const group=route.get('group');
     const preview=route.get('preview');
@@ -367,12 +401,15 @@ function restoreAtlasLocation(snapshot,initial=false){
   }
   labelReturnButtons();
   restoreExplore(validSnapshot?snapshot.explore:shared);
+  if(outside)exploreDialog.querySelector('[role=status]').textContent='这份离线图集里没有这一项。请从「'+routePack.title+'」重新选。';
   if(!validSnapshot) saveNavigationSnapshot();
   if(!initial) uiMotion.changed(previousPage,back);
 }
 
 function initializeAtlasNavigation(){
   history.scrollRestoration='manual';
+  if(routePack)document.title=routePack.title+' · 穿行横断离线图集';
+  if(routePack&&!location.hash)history.replaceState(null,'','#trail='+routePack.key);
   addEventListener('popstate',event=>restoreAtlasLocation(event.state?.atlas));
   addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
   root.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});

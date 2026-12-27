@@ -105,7 +105,7 @@ function syncChapter(){
   rangeLabel.hidden=!section;
   root.querySelector('#ha-profile').hidden=!section;
   chapterKey.hidden=!river;
-  chapterJump.hidden=river&&state.river==='all';
+  chapterJump.hidden=!places[section?'gongga':riverVisits[state.river]?.[0]];
   if(section){
     const {latitude,difference}=profileAt(state.amount);
     range.value=Math.round(state.amount*100);
@@ -146,10 +146,13 @@ function updateRiverReading(){
   const figure=imageFigure(destination==='salt'?'lancang':destination);
   const text=document.createElement('p');
   text.textContent=copy;
-  const link=makeButton(destination,'list');
-  link.textContent='到'+name+'看'+channels[index].name+' →';
   if(figure) unit.append(figure);
-  unit.append(text,link);
+  unit.append(text);
+  if(places[destination]){
+    const link=makeButton(destination,'list');
+    link.textContent='到'+name+'看'+channels[index].name+' →';
+    unit.append(link);
+  }
   if(story){
     story.replaceWith(unit);
     if(!navigationInProgress){

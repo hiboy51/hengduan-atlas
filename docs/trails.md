@@ -2,6 +2,32 @@
 
 [打开离线图集](../dist/index.html)。下表中的链接在本机构建后，可以直接打开一条路线。网页上，在「探索」选择路线，等地址栏出现 `#trail=`，复制整个地址即可分享。同行的人打开同一份网页，能从相同的列表出发。离线使用时，请把单文件图集也带上。
 
+## 只带一段路
+
+选 [随行版](../dist/routes/README.md) 或 [沿途扩展版](../dist/routes-linked/README.md)，把相应的 HTML 文件存在手机或电脑上。试着先打开 [理小路](../dist/routes/lixiao.html)，关掉网络，从庄房村沿河走到凉台沟口，再读隧道两头的地形。卫星近景、专栏和图集内实拍都在同一份文件里。照片原帖与资料链接要联网。
+
+随行版收录这条路的各站、群景成员，以及观景、文章和回图用到的地点。沿途扩展版还带上从沿线各站能直接接着去的地方和河段。用旧地址打开未收录的地点时，会回到这条路线的目录。跨几条游线读图，直接带整本更方便。
+
+<details>
+<summary>在项目里生成和检查离线文件</summary>
+
+在项目根目录执行。只做一条时，把两处 `--all` 换成路线编号，例如 `lixiao`。单路线文件可独立使用，配套的 JSON 留给校验程序。
+
+```sh
+python3 scripts/build_route_pack.py --list
+python3 scripts/build_route_pack.py --all
+python3 scripts/verify_route_pack.py --all
+python3 scripts/build_route_pack.py --all --with-links --output-dir dist/routes-linked
+python3 scripts/verify_route_pack.py --all --with-links --dir dist/routes-linked
+node scripts/check-route-pack.cjs --shots lixiao palung lugu-ring
+node scripts/check-route-pack.cjs --2d --shots lixiao palung lugu-ring
+node scripts/check-route-urls.cjs
+```
+
+两条浏览器检查命令默认用随行版。检查扩展版时传入 `--dir=dist/routes-linked` 和单独的 `--out` 目录。旧地址检查单独使用随行版，包含未收录地点、群景别名、改题专栏和手机横屏。变更资料或源码后重建，检查会比对构建输入、原图、图幅和文件摘要。
+
+</details>
+
 ## 沿村镇找路
 
 | 游线 | 从哪里看起 | 换一条支路 |
