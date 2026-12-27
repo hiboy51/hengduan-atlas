@@ -1308,10 +1308,12 @@ function drawTerrain(canvas,camera,options={}){
   if(!nationalView.render(view)) view.renderer.render(view.graph,view.camera);
   const point=new T.Vector3();
   const cameraSpace=new T.Vector3();
-  return (u,v)=>{
+  return (u,v,onSurface=false)=>{
     const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
-    const y=(groundHeight*.001+(options.satellite?.034:.18))*exaggeration;
+    // Lifting a label by 34 m can take a small lake marker beyond its bank.
+    const lift=options.satellite?(onSurface?0:.034):.18;
+    const y=(groundHeight*.001+lift)*exaggeration;
     point.set(x,y,z);
     if(cameraSpace.copy(point).applyMatrix4(view.drawCamera.matrixWorldInverse).z>=0){
       // A point behind the eye is not a visible pin. Keep its homogeneous

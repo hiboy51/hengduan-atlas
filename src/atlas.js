@@ -219,7 +219,7 @@ const localFraming={
   daofu:215,luhuo:202,barkam:228,
   danba:232,'siguniang-town':242,'garze-town':189,tangke:235,kangding:220,
   yajiang:250,daocheng:196,songpan:254,chuanzhusi:222,'shangrila-town':242,'yading-village':263,
-  'tagong-monastery':310,'muya-stupa':310,'huanglong-five-color':320,'zhengyan-pools':305,'huanglong-temple':320,
+  'tagong-monastery':310,'muya-stupa':310,'zhengyan-pools':305,'huanglong-temple':320,
   // Keep the near river bend in frame, or the settlement and both valley walls.
   tiger:225,shuangqiao:216,balagezong:257,salt:255,
   'banda-town':260,'yela-pass':232,'nujiang-bends':238,liuku:255,
@@ -299,17 +299,18 @@ function terrainSourceText(area,real=false){
     zhaling:{zoom:167,angle:49},eling:{zoom:167,angle:51},
     'five-flower-lake':rizeFraming,'jiuzhai-panda':rizeFraming,
     'arrow-bamboo':{zoom:420,maxZoom:540,angle:50,valley:'rize'},
-    'genie-eye':{zoom:855,maxZoom:1050,angle:58},
+    'genie-eye':{zoom:855,maxZoom:1050,angle:58,smallWater:true},
+    'huanglong-five-color':{zoom:630,maxZoom:810,angle:57,smallWater:true},
     honghaizi:{zoom:510,maxZoom:645,angle:54},qisehai:{zoom:480,maxZoom:590,angle:51},longzhucuo:{zoom:490,maxZoom:610,angle:53},
-    lenggacuo:{zoom:730,maxZoom:930,angle:59},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
+    lenggacuo:{zoom:730,maxZoom:930,angle:59,smallWater:true},'yala-youcuo':{zoom:460,maxZoom:575,angle:50},'hulu-hai':{zoom:375,maxZoom:480,angle:51},
     'cuopu-sisters':{zoom:690,maxZoom:970,angle:62},
-    'midui-lake':{zoom:238,angle:60},'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:650,maxZoom:875,angle:58},
+    'midui-lake':{zoom:238,angle:60},'cuopu-lake':{zoom:246,angle:50},'longwang-hai':{zoom:465,maxZoom:565,angle:52},'panyang-lake':{zoom:650,maxZoom:875,angle:58,smallWater:true},
     'dagu-tear-lake':{zoom:565,maxZoom:670,angle:54},
     'jiuzhai-mirror':{zoom:325,angle:55,valley:'rize'},
     'jiuzhai-shuzheng':shuzhengFraming,'jiuzhai-rhinoceros':shuzhengFraming,
     // Compare the small pool with the north end of Long Lake along the same axis.
     'long-lake':{zoom:165,angle:49,valley:'zechawa'},
-    'jiuzhai-five-color':{zoom:1050,maxZoom:1240,angle:59,valley:'zechawa'},
+    'jiuzhai-five-color':{zoom:1050,maxZoom:1240,angle:59,smallWater:true,valley:'zechawa'},
     milk:yadingLakes,'yading-five-color':yadingLakes,
     pearl:{zoom:510,maxZoom:610,angle:56},yulongcuo:{zoom:222,angle:49},
     'yubeng-ice-lake':{zoom:515,maxZoom:715,angle:57},xingyicuo:{zoom:208,angle:54},
@@ -2331,10 +2332,12 @@ function renderReferencePreview(){
     let closeupPoint;
     if(state.place||localPoint||groupLocationUV&&!locatorNeighbors?.group){
       const [u,v]=groupLocationUV||(localPoint?uv(...groupMemberPoint(localPoint)):places[state.place].slice(2,4));
-      const [x,y]=projected(u,v);
+      // Keep the centre of a small water body visible through the open marker.
+      const smallWater=local&&lakeFraming[state.place||localPoint?.place||localPoint?.id]?.smallWater===true;
+      const [x,y]=projected(u,v,smallWater);
       closeupAnchor.hidden=relationDisplayed||x<5||x>canvas.clientWidth-5||y<5||y>canvas.clientHeight-5;
       if(!closeupAnchor.hidden){
-        closeupAnchor.classList.toggle('small-water',!state.placeContext&&['lenggacuo','panyang-lake','genie-eye','jiuzhai-five-color'].includes(state.place||localPoint?.id));
+        closeupAnchor.classList.toggle('small-water',smallWater);
         closeupAnchor.style.transform='translate3d('+x+'px,'+y+'px,0)';
       }
       if(!closeupAnchor.hidden) closeupPoint=[x,y];

@@ -393,7 +393,7 @@ const placeConnections = {
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
     ['lenggu','向东北找山谷里的老冷古寺'],
-    ['genie-eye','往东看格聂之眼，找草甸上的近圆形小湖']
+    ['genie-eye','往东看格聂之眼，找草甸上的浅色圆环']
   ],
   lenggu:[['lenggu-new','往东南看新冷古寺，比较两座寺院所在的谷底宽度']],
   'lenggu-new':[['genie','向西看格聂峰东侧伸向谷地的山脊']],
@@ -402,7 +402,7 @@ const placeConnections = {
     ['naiganduo','向西南找草甸旁的乃干多村']
   ],
   naiganduo:[['genie-eye','向东北看草甸上近圆的格聂之眼']],
-  xiazetong:[['genie-eye','向西南看格聂之眼的湖岸']],
+  xiazetong:[['genie-eye','向西南找公路拐弯处的格聂之眼']],
   'yilaka-pass':[['xiazetong','往西南看下则通的房屋怎样排在谷地里']],
   // Valley and slope relationships from content/other-peak-groups.js.
   'litang-monastery':[['letong','往西南看勒通古镇，找山脚下的密集街巷']],
@@ -460,7 +460,7 @@ const placeConnections = {
     ['huanglong-temple','找池群北侧的黄龙古寺'],
     ['zhengyan-pools','顺黄龙沟向下，看争艳池怎样沿沟底铺开']
   ],
-  'zhengyan-pools':[['huanglong-five-color','向上游看五彩池一级级抬升的池埂']],
+  'zhengyan-pools':[['huanglong-five-color','往上游找黄龙古寺背后的五彩池']],
   'huanglong-temple':[['huanglong-five-color','看寺后沿坡面铺开的五彩池']],
   // Group notes, sections, observation sources and coordinates: content/travel-groups.js.
   tangke:[['ese','从镇上向北，看俄色村和白河之间的草滩'],['zoige-yellow-river-bend','到镇北的黄河第一湾看白河汇入口']],
@@ -498,8 +498,8 @@ const placeConnections = {
     ['jiuzhai-five-color','向北看五彩池，比较两片水面的大小']
   ],
   'jiuzhai-five-color': [
-    ['five-flower-lake','换到日则沟，比较五花海的湖岸'],
-    ['huanglong-five-color','到黄龙看另一处五彩池的钙华埂']
+    ['long-lake','往南看长海，找给五彩池补水的大湖'],
+    ['huanglong-five-color','换到黄龙，比较另一处五彩池的大小和形状']
   ],
   'jiuzhai-pearl-shoal': [
     ['jiuzhai-mirror','顺流而下，看镜海平静的水面']
@@ -636,8 +636,8 @@ const articleObservations={
     3:["jiuzhai-shuzheng","到树正群海看分开的水面","沿树正沟找一道道深绿色的树带。浅蓝的水面在树带之间铺开，再往下游又分成几片。"]
   },
   "lakes-and-pools":{
-    1:["huanglong-five-color","去黄龙古寺上方找彩池","顺着狭长的黄龙沟往高处找，池群铺在两面山坡之间。"],
-    2:["jiuzhai-five-color","到林子里找九寨沟五彩池","先找山坡上来回拐弯的公路。路旁的深绿里，露出一小点浅蓝。"],
+    1:["huanglong-five-color","去黄龙古寺上方找彩池","先找林间浅蓝色的池群，再看它西北边的黄龙古寺。把图缩小，池群和寺院都在两面山坡之间。"],
+    2:["jiuzhai-five-color","到林子里找九寨沟五彩池","顺着弯曲的公路找，路西边的林子里露出一小块浅蓝。再到上游看长海，两处水面之间隔着山坡。"],
     3:["long-lake","回到上游看长海","把视野放宽，看看这片水怎样顺着山脚接连转了几道弯。"]
   },
   "cuopu-sisters":{
