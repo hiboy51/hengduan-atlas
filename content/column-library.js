@@ -1,4 +1,7 @@
 const columnSources = {
+  cholaComparison: ["新华社 · 沈伯韩镜头里的两条国道 317","https://www.news.cn/photo/20241110/b162f3f7f1f443f094af775c013cb585/c.html"],
+  cholaKeeper: ["四川在线 · 养路工罗启勇的雀儿山岁月","https://sichuan.scol.com.cn/ggxw/202409/82610524.html"],
+  zheduotangStop: ["四川在线 · 泽汪拉姆的疑问和隧道设计团队的回应","https://sichuan.scol.com.cn/ggxw/202610/83340045.html"],
   gonggaLongshan: ["四川在线 · 海螺沟一带的贡嘎主峰、龙山与中山峰","https://sichuan.scol.com.cn/ggxw/202409/82618049.html"],
   gonggaSides: ["在成都遥望雪山 · 子梅和雅哈两处垭口的贡嘎群峰","https://cbgc.scol.com.cn/news/5431645"],
   yalaSides: ["四川在线 · 八郎生都和云绕雅拉的远近两望","https://sichuan.scol.com.cn/ggxw/202507/83086779.html"],
@@ -273,7 +276,7 @@ const columnLibrary = {
       2: ["nujiang-bends","place"]
     },
     sources: [columnSources.banda, columnSources.yelaRoad, columnSources.bridgeworks, columnSources.yelaBends, columnSources.tunnel],
-    related: ["lixiao-road"]
+    related: ["lixiao-road","chola-roadmen"]
   }, {
     id: "shaxi-paving",
     title: "沙溪，哪条石板路比水泥路还新？",
@@ -351,6 +354,32 @@ const columnLibrary = {
       1: ["gangtuo-bridge","place"]
     },
     sources: [columnSources.gangtuoBank, columnSources.gangtuoSpans, columnSources.gangtuoShop]
+  }, {
+    id: "chola-roadmen",
+    title: "雀儿山通了隧道，山上的道班去哪儿了？",
+    summary: "罗启勇在雀儿山上养了 24 年公路。盼了那么久，隧道终于通车了，他又有点舍不得。山上那段路，以后用不着他去修了。",
+    place: "chola-east",
+    entry: ["chola-east","chola-old-pass","chola-west","zheduotang","zheduo-pass"],
+    sections: [
+      ["一座山脚，两条路", [
+        "从马尼干戈往德格走，过了新路海，就到了雀儿山东边。打开沈伯韩的航拍照，从画面下沿往上看。左边的路过了桥，在山脚消失。右边那条浅色的路还露在外面，沿着坡往上爬。",
+        "两条路都曾是国道 317。如今车从左边进山。要在地图上找到过去的垭口，得跟着右边那条路，一直看到两座山肩之间的缺口。"
+      ]],
+      ["司机下山时捎的空水桶", [
+        "过去翻雀儿山，四十公里土路分给四个道班。罗启勇所在的六道班，管其中约十公里。山上掉下大石头，得敲碎了再搬走。路面轧出坑，得填平。车在半道抛了锚，他们也去帮忙。",
+        "山上缺水。司机下山，有时就把道班的空桶捎下去打水。养路工下山买菜，有时也搭他们的车。",
+        "2017 年隧道通车，罗启勇调到二十多公里外的马尼干戈养护站。2024 年，他陪记者回到老路上。车开了几百米，前面横着几块大石头。他们下车，往山上走。"
+      ]],
+      ["山脚的民宿，还会有人停吗？", [
+        "换到国道 318。康定城外，折多塘村的民宿开在翻折多山的路边。村党支部书记泽汪拉姆想知道，以后车能直接穿山过去，还会有多少人在村里歇脚？",
+        "2026 年 10 月，四川在线记者探访时，折多山隧道还在掘进。设计团队说，盘山公路会保留。至于哪家门前还会停下过路车，得等到通车以后，回村里看。"
+      ]]
+    ],
+    fieldPhotos: {
+      3: {satellite:"zheduo-pass"}
+    },
+    sources: [columnSources.cholaComparison, columnSources.cholaKeeper, columnSources.zheduotangStop],
+    related: ["banda-road"]
   }]},
   ranges: {title: "看山与看天", articles: [{
     id: "siguniang-ridge",

@@ -4,7 +4,7 @@ const travelTrails=[
     ['沿线','kangding honghaizi yuzixi xinduqiao yajiang letong litang-monastery shangrila-town xinlong garze-town seda-town daofu moshi danba jiaju shuangqiao'],
     ['其他走法','barkam zheduo-pass luhuo'],['沿线延伸','daocheng yading-village seda jianziwan-pass siguniang-town']]],
   ['small','川西小环线','小环线',[
-    ['沿线','wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass kangding moxi hailuo'],
+    ['沿线','wenchuan maobiliang shuangqiao zhonglu danba jiaju bamei tagong balang-shengdu zheduo-pass zheduotang kangding moxi hailuo'],
     ['其他走法','moshi xinduqiao muge luding-bridge'],['沿线延伸','siguniang-town yala balang-pass yajiageng']]],
   ['lixiao','理小路','理县到小金 理县至小金 理小公路 国道662 g662',[
     ['全线','group:lixiao'],
@@ -17,8 +17,9 @@ const travelTrails=[
   ['north','道孚至德格','道孚到德格 甘孜至德格 甘孜到德格 川西北线 川藏北线 川藏北线东段 g317',[
     ['道孚经炉霍到甘孜','daofu luhuo garze-town'],
     ['沿国道 317 向西','manigango yulongcuo'],
+    ['穿过雀儿山隧道','group:chola-crossing chola-east chola-west'],
     ['另看旧垭口','chola-old-pass'],
-    ['穿过雀儿山隧道','group:dege-valley dege-town dege-press gengqing-temple']]],
+    ['到德格县城','group:dege-valley dege-town dege-press gengqing-temple']]],
   ['litang-west','理塘至巴塘','理塘到巴塘 理塘往西 理塘西线 理塘至措普沟',[
     ['从理塘县城出发','group:litang-basin letong litang-monastery'],
     ['沿国道 318 向西','maoya-grassland'],
@@ -44,7 +45,8 @@ const travelTrails=[
     ['山脚与坝中对照','group:heqing-basin heqing-xinhua heqing-dongcaohai']]],
   ['dulong','贡山至独龙江','贡山到独龙江 独龙江公路 独龙江沿线 独龙江峡谷 独龙江支线',[
     ['从怒江一侧出发','ugong'],
-    ['穿过高黎贡山到孔当','group:dulong-valley dugong'],
+    ['穿过高黎贡山','group:dulong-tunnel dulong-se dulong-nw'],
+    ['下到孔当','group:dulong-valley dugong'],
     ['从孔当向北','dizhengdang'],
     ['从孔当向南','bapo']]],
   ['palung','然乌至波密','然乌到波密 然乌湖到波密 帕隆藏布上游 帕隆藏布河谷 川藏南线波密段 318然乌波密段',[
@@ -109,6 +111,7 @@ const travelTrails=[
     ['经小中甸到建塘','group:jiantang xiaozhongdian dukzong songzanlin napa'],
     ['向北去奔子栏','group:nixi-valley tangdui nixi helong-bridge'],
     ['奔子栏往白马雪山','group:benzilan-valley benzilan jinsha-bend-view jinsha-bend dongzhulin'],
+    ['白马雪山一号隧道','group:baima-roads baima1-se baima1-nw'],
     ['翻岭旧路','baima-pass'],
     ['雾浓顶到飞来寺','group:deqin-valley wunongding-village wunongding deqin feilai'],
     ['过江去明永','mingyong-village mingyong'],

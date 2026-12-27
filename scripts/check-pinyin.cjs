@@ -43,6 +43,9 @@ for(const {name,terms} of exploreEntries){
 
 for(const [query,target] of [
   ['理小路','lixiao'],['lixiaolu','lixiao'],['lxl','lixiao'],['lixiaoluqunjing','lixiao'],
+  ['quershansuidao','chola-crossing'],['zheduotangcun','zheduotang'],['queershansuidaodongkou','chola-east'],['qessdxk','chola-west'],
+  ['baimaxueshanyihaosuidaodongnankou','baima1-se'],['白马雪山1号隧道西北端','baima1-nw'],
+  ['dulongjiangsuidaodongnankou','dulong-se'],['dulongjiangsuidaoxibeikou','dulong-nw'],
   ['kongdang','dugong'],['dulongjiangxiang','dugong'],['dulongjiangqunjing','dulong-valley'],
   ['dizhengdangcun','dizhengdang'],['bapocun','bapo'],
   ['helongqiao','helong-bridge'],['fulongqiao','helong-bridge'],['茨中教堂','cizhong-church'],['cizhongdaqiao','cizhong-bridge'],
@@ -127,7 +130,7 @@ function results(query,kind){
 }
 assert.deepEqual(results('道孚至德格 聚落'),['daofu','luhuo','garze-town','manigango','dege-town']);
 assert.deepEqual(results('g317 另看旧垭口'),['chola-old-pass']);
-assert.deepEqual(results('川藏北线 群景'),['group:dege-valley']);
+assert.deepEqual(results('川藏北线 群景'),['group:chola-crossing','group:dege-valley']);
 assert.deepEqual(results('理塘至巴塘 聚落'),['letong','batang']);
 assert.deepEqual(results('理塘往西 群景'),['group:litang-basin','group:cuopu']);
 assert.deepEqual(results('转进措普沟 理塘至巴塘 湖泊'),['cuopu-lake','cuopu-sisters']);
@@ -146,6 +149,10 @@ assert.deepEqual(results('剑川到沙溪 群景'),['group:jianchuan','group:sha
 assert.deepEqual(results('剑川至沙溪 另访北龙村'),['beilong']);
 assert.deepEqual(results('洱海西岸 村庄'),['zhoucheng']);
 assert.deepEqual(results('鹤庆坝 湖泊'),['heqing-dongcaohai']);
+assert.deepEqual(results('独龙江支线 穿过高黎贡山'),['group:dulong-tunnel','dulong-se','dulong-nw']);
+assert.deepEqual(results('川西北线 穿过雀儿山隧道'),['group:chola-crossing','chola-east','chola-west']);
+assert.deepEqual(results('丽江至德钦 白马雪山一号隧道'),['group:baima-roads','baima1-se','baima1-nw']);
+assert.deepEqual(results('小环线 折多塘 村庄'),['zheduotang']);
 assert.deepEqual(results('贡山到独龙江 聚落'),['ugong','dugong','dizhengdang','bapo']);
 assert.deepEqual(results('独龙江支线 村庄'),['dizhengdang','bapo']);
 assert.deepEqual(results('滇西北 贡山至独龙江 从孔当向南'),['bapo']);

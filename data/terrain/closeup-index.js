@@ -292,5 +292,12 @@ const closeupForPlace={
   "shekua":"close-lugu",
   "puluo":"close-lugu",
   "miwa":"close-lugu-walking-bridge",
-  "lugu-goddess-bay":"close-lugu"
+  "lugu-goddess-bay":"close-lugu",
+  "zheduotang":"close-zheduotang",
+  "chola-east":"close-chola-old-pass",
+  "chola-west":"close-chola-old-pass",
+  "baima1-se":"close-baima-pass",
+  "baima1-nw":"close-baima-pass",
+  "dulong-se":"close-dulong-tunnel",
+  "dulong-nw":"close-dulong-tunnel"
 };
