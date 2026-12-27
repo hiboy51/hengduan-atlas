@@ -1,0 +1,95 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "previous": [
+    "field-stories-20261227.json",
+    "column-evidence.json",
+    "travel-columns.md",
+    "dual-photos-20261227.json"
+  ],
+  "method": "按现有专栏分节核对。Commons 及许可检索后，用独立无登录浏览器实看采用图，按原帖图号计数。只链接原帖，未取得嵌入许可。",
+  "items": [
+    {
+      "scope": "illustration/nixi-black-pottery/1",
+      "query": "Commons 位置半径 1900 米 / site:commons.wikimedia.org \"Tibetan black pottery\" Tangdui Nixi Yunnan blackware potter 尼西乡 香格里拉市 制作 / site:flickr.com Tangdui Nixi \"black pottery\" Shangri-La craftsman \"creative commons\" 2024 OR 2025 OR 2026 / \"格茸汪堆\" \"摄\" \"汤堆\" 拍打 黑陶 传承 非遗 制作 2025 2026 2023 site:people.com.cn OR site:news.cn / \"尼西\" \"黑陶\" 制坯 拍坯 传承人 \"摄\" site:chinanews.com.cn OR site:people.com.cn 拍摄于 2024 2025 汤堆村",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.9967352%7C99.541932&gsradius=1900&gslimit=100",
+        "https://commons.wikimedia.org/wiki/File:Tibetan_Village_@_Nixi_-_panoramio.jpg",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-3.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-4.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-5.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-6.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-7.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-8.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-9.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-10.html",
+        "https://m.yunnan.cn/system/2025/09/29/033668572.shtml",
+        "https://www.ccwb.cn/content/202612/10/c944209.html",
+        "https://www.kunming.cn/news/c/2023-11-16/13779626.shtml",
+        "https://m.yunnan.cn/system/2024/08/01/033168607.shtml",
+        "https://www.chinanews.com.cn/txy/2026/12-10/10746552.shtml",
+        "https://www.chinanews.com.cn/sh/2023/08-29/10069074.shtml"
+      ],
+      "selected": [
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html"
+      ],
+      "note": "Commons 邻域只见 2008 年 7 月 3 日尼西村景。原有人民网第 2 图是窗前成品。改用同组第 1 图，图注和 EXIF 一致。手指贴着坯口，另一手扶着坯身，只写修坯，不指认木板拍打、镶瓷或鲁茸恩主做茶罐。昆明信息港第 2 图有工具，缺单图日期。黄兴能图身无 EXIF 拍摄日，黄兴鸿当珍批初一图只明确到尼西乡。第二节原有第 11 图不动。",
+      "takenOn": "2023-11-16"
+    },
+    {
+      "scope": "illustration/salt-and-caravan-valleys/2",
+      "query": "Commons 位置半径 1900 米 / site:commons.wikimedia.org \"salt\" Yanjing Mangkang Tibet Naxi salt farmer 收盐 芒康 盐田 / site:flickr.com \"Creative Commons\" Yanjing Salt pans Tibet Mangkang 2023 OR 2024 OR 2025 OR 2026 salt stalactites 加达村 / \"加达村\" \"盐田\" \"摄\" 村民 收盐 2024年 OR 2025年 OR 2026年 西藏 制盐 记者 site:news.cn OR site:chinanews.com.cn OR site:people.com.cn / \"加达村\" \"收盐\" 自拍 藏族 \"晒盐\" 盐工 2025年 OR 2024年 OR 2026年 site:meipian.cn OR site:gs.ctrip.com OR site:8264.com OR site:club.autohome.com.cn / \"刮盐\" \"盐田\" 芒康 \"加达\" 记者 摄 村民 正在 2025年 OR 2024年 OR 2026年 OR 2023年 / \"加达村\" 盐田 \"盐农\" 盐粒 收盐 摄 人民网 昌都 芒康 拍摄于 清晨 摄于 劳作 2024 OR 2025 OR 2026 / \"加达\" \"晒盐\" \"收盐\" 芒康 新华社 图为 收集 古盐田 藏族 收获 春天 桃花盐 2023年 OR 2024年 OR 2025年 / \"井盐晒制\" 比赛 芒康 2026 收盐 选手 摄影 参赛选手 加达村 5月 6月 / \"盐田\" \"盐\" \"收盐\" 加达村 芒康 井盐晒制 群众赛事 2025年 比赛 摄 参赛 / \"盐田\" \"刮\" 芒康 加达村 采盐 收盐 扫盐 制盐 site:meipian.cn OR site:gs.ctrip.com 2025 OR 2024 OR 2026 / \"刮盐\" 芒康盐井 采盐 盐巴 走访 加达村 记者 2025年 OR 2024年 OR 2026年 -site:xizang.gov.cn -site:people.com.cn / \"阿旺尼玛\" \"德吉央宗\" 2025 \"4月\" 芒康 加达村 昌都 采访活动 采风 走进芒康 盐田 开始 / \"阿旺尼玛\" \"盐田\" 芒康 4月 西藏 日 摄图 盐农 收盐 图为 2025年4月 / \"阿旺尼玛\" \"加达村\" 图为 近日 采风 盐田 2025 2026 盐工 芒康 图集 4月 / \"孙非\" \"加达村\" \"10月20日\" 芒康 盐田 劳作 收盐 2023 村民 图说 / \"孙非\" \"盐田\" \"收盐\" 10月20日 2023 芒康县 千年古盐田 新华社 劳作 / \"阿旺尼玛\" \"收盐\" 2025 年 摄 芒康 村民 月 日 西藏 图片 组图",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.04726%7C98.59337&gsradius=1900&gslimit=100",
+        "https://commons.wikimedia.org/wiki/File:Markam_County_Tibet.jpg",
+        "https://www.news.cn/photo/2023-10/22/c_1129930472.htm",
+        "https://www.xizang.gov.cn/xwzx_406/bmkx/202505/t20250522_479748.html",
+        "https://e.xzxw.com/xzsb/202612/16/content_380977.html",
+        "https://www.xzdw.gov.cn/xwzx/qnyw/202308/t20230819_388561.html",
+        "https://e.xzxw.com/xzrb/202505/22/content_309596.html",
+        "https://www.xizang.gov.cn/xwzx_406/qxxw/202505/t20250506_476581.html",
+        "https://www.changdu.gov.cn/cdrmzf/c100359/202504/77bda197b50441fd887b8045aef5d1b8.shtml",
+        "https://news.cri.cn/20250430/79b574d3-9cd3-67bf-3fb3-c3f95f3c6e98.html",
+        "https://www.xizang.gov.cn/xwzx_406/qxxw/202606/t20260615_545403.html",
+        "https://sthj.changdu.gov.cn/hjbhj/c101255/202607/67ccd9e299904734b5c4ab4120844602.shtml",
+        "https://www.xzxw.com/xw/2025-04/16/content_6510992.html",
+        "https://www.tibetol.cn/2025/08/18/24a52cfd20b94b7b84bd405c942cb32b.html",
+        "https://club.autohome.com.cn/bbs/threadowner/1cd6fc68c255cc59/115246307-1.html",
+        "https://bbs.youxiake.com/y/1080398.html"
+      ],
+      "selected": [],
+      "note": "Commons 邻域仅 2008 年 9 月 14 日芒康照片。阿旺尼玛《西藏日报》2025 年 5 月 22 日第 2 图可见收盐用的刮板和盆，同图见《西藏商报》署名稿第 1 图。拍摄日未注明，未读到 EXIF 拍摄日，「近日」不能限定行程。4 月洛隆杏花节在另一县，不能确定此图日期。孙非组图 2023 年 10 月 20 日首图只说纳西民族乡村民劳作，无法确定正刮盐或平整田底。同日加达村售盐图不能证明首图村名。周婷婷的比赛图说明为平整盐田。保留既有盐田环境图，刮盐动作仍留缺。"
+    },
+    {
+      "scope": "illustration/salt-and-caravan-valleys/3",
+      "query": "Commons 位置半径 1900 米 / site:commons.wikimedia.org \"salt\" Yanjing Mangkang Tibet Naxi salt farmer 收盐 芒康 盐田 / site:flickr.com \"Creative Commons\" Yanjing Salt pans Tibet Mangkang 2023 OR 2024 OR 2025 OR 2026 salt stalactites 加达村 / \"盐柱\" \"芒康\" \"盐田\" \"摄\" 加达村 2024 OR 2025 OR 2026 摄于 盐笋 / \"盐柱\" 芒康 加达 盐田 2024 OR 2025 OR 2026 site:meipian.cn OR site:you.ctrip.com OR site:gs.ctrip.com OR site:8264.com / \"盐田\" \"盐柱\" \"加达\" 盐井 千年盐田 游记 自驾 旅游 日期 拍于 2024年 OR 2025年 OR 2026年 -新华社 / \"盐钟乳\" \"盐井\" 芒康 \"盐田\" 2025年 OR 2024年 OR 2026年 游记 加达村 site:meipian.cn OR site:gs.ctrip.com OR site:club.autohome.com.cn / \"石榴花开\" \"古盐田\" \"9月\" \"芒康\" 2026年9月15日 16日 17日 走进 媒体 采访团 加达村 具体 / \"9月13日\" \"石榴花开\" 芒康 昌都 盐井 千年古盐田 / \"石榴花开\" 2026 \"西藏\" 启动 天 昌都 芒康 采访团 央广网 9月 / \"石榴花开\" 2026 \"9月\" 走进 西藏 网络主题活动 行程 启动 为期 拉萨 site:chinanews.com.cn / \"石榴花开\" \"9月\" \"古盐田\" 芒康 记者 9月13日 9月14日 9月12日 西藏 昌都 2026年 央广网 中国网",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=29.04726%7C98.59337&gsradius=1900&gslimit=100",
+        "https://commons.wikimedia.org/wiki/File:Markam_County_Tibet.jpg",
+        "https://www.news.cn/politics/20240922/3902a2b3089642fc83f3bbb78428ce1b/c.html",
+        "https://cpc.people.com.cn/n1/2026/0918/c64387-40801188.html",
+        "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202609/t20260911_558355.html",
+        "https://www.xzxw.com/xw/xzyw/2026-09/14/content_6956353.html",
+        "https://www.chinanews.com.cn/txy/2026/09-11/10694444.shtml",
+        "https://www.xizang.gov.cn/xwzx_406/qxxw/202505/t20250506_476581.html",
+        "https://www.8264.com/youji/5755635.html",
+        "https://bbs.youxiake.com/y/1080398.html",
+        "https://sichuan.scol.com.cn/ggxw/202409/82616804.html"
+      ],
+      "selected": [
+        "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml"
+      ],
+      "note": "Commons 邻域仅 2008 年旧照。新华社侯韶婧图未标拍摄日，益西康珠图只标纳西民族乡。中新网任思雨现场报道明确随团走进加达村，第一幅标明该村，第二幅接记者穿过棚架所见，署名和画面吻合。两份活动记录确定 2026 年 9 月 9 至 18 日的区间。未把其他图的日期套到第 2 图。只认梁上盐柱，不指认地面盐笋、盐田户主或上盐井村。",
+      "takenOn": "2026-09-09/2026-09-18",
+      "dateSources": [
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202609/t20260911_558355.html",
+        "https://www.xzxw.com/xw/xzyw/2026-09/14/content_6956353.html"
+      ]
+    }
+  ]
+}

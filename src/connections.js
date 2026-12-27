@@ -528,6 +528,12 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "heqing-silver":{
+    1:["heqing-xinhua","看新华村怎样沿山脚展开","从图钉向南，灰白的屋顶连成一条长带。往西是山坡，东面是一块块平整的田。"]
+  },
+  "heqing-birdwatcher":{
+    1:["heqing-dongcaohai","沿东草海西岸找伸入水面的田块","从图钉往南看，湖面收窄。一条细线横过水面，西岸的绿地从它下方伸到湖中。"]
+  },
   "wetland-seasons":{
     1:["napa","在纳帕海东岸找路弯","把湖面移到左边，放大东岸的田块。地图拍摄于另一天，先认村屋，再往南找靠水的路弯。"],
     2:["lugu-walking-bridge","从走婚桥看水面在哪里收窄","图钉在走婚桥一带。沿南岸的路往东看，隔着窄口，水面又往两边展开。"]

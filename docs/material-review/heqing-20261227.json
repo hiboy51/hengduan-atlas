@@ -1,0 +1,121 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "external/heqing-xinhua/place",
+      "query": "site:commons.wikimedia.org Heqing Xinhua Bai silversmith 新华村 大理 鹤庆 银器 2023 2024 2025 / site:flickr.com \"Heqing\" \"Xinhua\" Dali Yunnan silver Bai 2023 2024 2025 creative commons / \"鹤庆\" \"新华村\" \"摄\" 银器 银匠 \"拍摄\" 2025年 2026年 site:cicphoto.com OR site:news.cn OR site:people.com.cn / \"鹤庆\" \"新华村\" \"摄\" 游客 2025年 2024年 日 银器 银饰 银匠 \"新华村\" 寸发标 图 / \"Xinhua Village\" \"Heqing\" craftsman Xinhua 2024 silversmith photos 2025 site:english.news.cn OR site:chinadaily.com.cn OR site:ecns.cn / site:meipian.cn \"鹤庆\" \"新华村\" 银器 2025年 / site:meipian.cn \"新华银器\" 小镇 鹤庆村 2024年 银都水乡 / \"鹤庆\" \"新华村\" 银匠 \"日摄\" 2025 2026 新华社 摄影 / \"鹤庆县\" \"新华村\" \"拍摄\" 银器 2025年 2026年 打制 摄影 摄制 作品 / \"新华村\" \"鹤庆\" \"2025年\" 工匠 敲打 银壶 暑期调研 走访 见习 传承 拍摄 图为 / \"鹤庆县\" \"新华村\" \"图为\" 2024 暑期实践 \"摄\" 非遗 银器 锻制技艺 实践队 / \"新华村\" \"银器\" 鹤庆 2024年 现场 摄影 探访银器银壶 site:chinanews.com.cn OR site:cnr.cn OR site:chinadaily.com.cn OR site:yn.chinanews.com.cn",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.618961%7C100.1777676&ggsradius=1280&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AStreets_in_Heqing_County",
+        "https://www.peopleapp.com/column/30049159482-500006307066",
+        "https://www.meipian.cn/5fpr31bq",
+        "https://www.meipian.cn/5l94ilhz",
+        "https://app.xinhuanet.com/news/article.html?articleId=20261106c4063a06c565486e9f34c336ce51bdd4",
+        "https://www.sanxiaxiang.com/sxxhd/20037.html",
+        "https://kunming.cn/news/c/2026-07-24/14060954.shtml",
+        "https://cn.chinadaily.com.cn/a/202308/08/WS64d19974a3109d7585e48527_8.html",
+        "https://www.cnr.cn/yn/wlxf/20230509/t20230509_526245967.shtml"
+      ],
+      "selected": [
+        "https://www.meipian.cn/5fpr31bq",
+        "https://www.peopleapp.com/column/30049159482-500006307066"
+      ],
+      "note": "Commons 附近 1 条旧 Panoramio，最晚 2009 年已上传。2026 年 7 月 17 至 21 日云南交通职业技术大学实践原稿有拜访图和合影，未直接拍出街巷或制银动作。蒹葭原帖正文从墙绘起，作品日期 20250807，发帖为 8 月 25 日。第 9 图有人的行走空间、两旁店屋和水渠，第 2 图门牌作备选。第 18 图手中的小锤及器物比第 13 图两名匠人远景清楚，第 17 图是拍下的墙上装框照片，未用。符皓原帖第 3 图小锤保留相机原始日期，早于编辑和发布；第 2 图航拍只用于看屋顶排列。"
+    },
+    {
+      "scope": "external/heqing-dongcaohai/place",
+      "query": "site:commons.wikimedia.org Heqing Caohai wetland Dongcaohai 鹤庆 东草海 湿地 2025 云南 / site:flickr.com \"Heqing\" Yunnan Caohai wetland 鹤庆 东草海 2024 2025 2026 Creative Commons / \"东草海\" \"鹤庆\" \"摄\" 2026年 2025年 国家湿地公园 栈道 拍摄 site:news.cn OR site:cicphoto.com OR site:people.com.cn OR site:chinanews.com.cn / \"东草海\" \"鹤庆\" \"2025年\" 湿地公园 摄于 拍摄于 摄影 site:meipian.cn OR site:8264.com OR site:blog.sina.com.cn / \"东草海\" \"鹤庆\" \"拍摄\" 湿地 云南 拍摄时间 2024年 2025年 荷花 摄于 / site:meipian.cn \"东草海\" \"鹤庆\" / \"鹤庆东草海\" 拍摄 摄影 游记 2025年 2026年 摄于 风光 鹤庆县 东草海国家湿地公园 / \"Heqing\" \"Dongcaohai\" wetland park Yunnan photos birdwatching taken 2025 2026 site:english.news.cn OR site:chinadaily.com.cn OR site:ebird.org OR site:inaturalist.org / 云南 鹤庆  \"东草海\" 湿地公园 2026年 采风 摄影 比赛 健步走 活动 图为 观鸟 / \"东草海\" \"鹤庆\" 2024 湖畔 采风 走访 田野 调研 研学 观鸟 湿地公园 摄 2025年 / \"东草海\" 鹤庆 2024游记 骑行 2023 旅游攻略 大理 湿地公园 图 site:you.ctrip.com OR site:xcar.com.cn OR site:autohome.com.cn OR site:8264.com OR site:gs.ctrip.com / \"高原湿地蝶变记\" \"雷霁\" site:peopleapp.com OR site:news.bjd.com.cn OR site:xinwen.bjd.com.cn OR site:people.com.cn / \"东草海\" \"鹤庆\" \"人民网\" 雷霁 site:peopleapp.com OR site:people.cn OR site:rmw.cn OR site:news.sina.com.cn / \"鹤庆\" \"东草海\" 湿地 限时 2026年 研学 摄影师 2026 6月 摄影 鹤庆湿地 独家 图片 / \"东草海\" \"鹤庆\" 马拉松 环湖 赛 跑步 2025 2026 线路 开跑 公园 打卡 骑行 / \"东草海\" \"鹤庆\" 户外 采访 实习 暑期 三下乡 2026 观鸟 调研 生态 走进 东草海湿地 / \"东草海\" 鹤庆 2026 2025 湿地公园 site:heqing.gov.cn OR site:dalizhou.gov.cn OR site:dali.gov.cn 大理 县 调研 项目 图片 / \"鹤庆\" \"东草海\" site:gov.cn 2026年 2025年 林草 湿地公园 评选 治理 新闻配图 / \"东草海\" 鹤庆 site:mp.weixin.qq.com OR site:sohu.com OR site:news.qq.com 走进 东草海 拍摄 2025年 2026年 7月 民俗 采风 湿地 / \"鹤庆东草海湿地\" \"你不知道的大理\" 2023年3月 鹤庆 洱源 摄影 奇峰山 采风 / \"高原湿地蝶变记\" \"一片景\" 云南 人民网 2026 转载 -site:people.com.cn / \"鹤庆\" \"东草海\" 栈道 2025年 记者 图文 摄影 林草 雷霁 -site:people.com.cn -site:yunnan.cn -site:dalidaily.com -site:ynxc.gov.cn / \"2025鹤庆马拉松开跑\" \"郑婷婷\" 东草海 地点 跑者 鹤庆县委宣传部 / \"东草海国家湿地公园的步道\" \"2025\" 鹤庆站 8月10日 赛道 照片 / \"鹤庆\" \"东草海\" 2026年8月16日 大理乡愁马拉松 赛道 公园 跑者 摄 / \"鹤庆\" \"东草海\" 七孔桥 拱桥 位置 候鸟广场 公园 东草海栈道 地点 / \"鹤庆\" \"东草海\" \"调研\" 绿美河湖 拍摄 走进 大理日报 杨国宗 2025年 2026年 东草海 / \"東草海\" \"鶴慶\" 雲南 東草海濕地 2025年 2026年 遊記 公園 攝影 / \"鶴慶\" \"東草海\" \"攝\" 濕地 湖岸 2024 2025 鶴慶縣 東草海國家濕地公園 / \"邓丽\" \"鹤庆东草海湿地公园\" 秋天 2025 西雅图 复旦 鹤庆 \"薄雾\" / \"鹤庆东草海\" \"国家湿地公园\" 照片 游记 2025 2024 自驾 走访 开车 鹤庆之旅 -site:people.com.cn -site:xinhuanet.com -site:yunnan.cn 湖泊",
+      "checked": [
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=geosearch&ggsnamespace=6&ggscoord=26.60578098%7C100.20476247&ggsradius=2800&ggslimit=100&prop=imageinfo&iiprop=extmetadata%7Csize%7Curl&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl",
+        "https://commons.wikimedia.org/wiki/Category%3AGeography_of_Heqing_County",
+        "https://m.yunnan.cn/system/2025/12/08/033764607.shtml",
+        "https://www.ynxc.gov.cn/html/2025/whxdfocus_1208/3030992.html",
+        "https://society.yunnan.cn/system/2026/06/25/034056758.shtml",
+        "https://www.ztnews.net/article/show-476545.html",
+        "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html",
+        "https://yn.yunnan.cn/system/2025/09/18/033651241.shtml",
+        "https://dali.yunnan.cn/system/2026/06/22/034052839.shtml",
+        "https://xnjj.ynjstzkg.com/crawler?domain=xnjj.ynjstzkg.com",
+        "https://you.ctrip.com/travels/Heqing2204/4092060.html",
+        "https://gs.ctrip.com/html5/you/travels/2180/4092060.html",
+        "https://gs.ctrip.com/html5/you/travels/31/3966973.html",
+        "https://you.ctrip.com/sight/heqing2204/1479026.html",
+        "https://heqing.sport-china.cn/doc/964/7578",
+        "https://www.sohu.com/a/922702989_121117446",
+        "https://www.dalidaily.com/xw/dlxw/2026/0308/67280.html",
+        "https://www.yncaw.gov.cn/html/2025/jcck_1105/138237.html",
+        "https://cjjjd.ndrc.gov.cn/gongzuodongtai/bumendongtai/202411/t20241101_1394204.htm",
+        "https://www.sohu.com/a/827584854_121117446",
+        "https://www.worldjournal.com/wj/story/124749/9303902?from=wj_nextnews_story&zh-cn=",
+        "https://www.worldjournal.com/wj/story/124749/9303902",
+        "https://www.worldjournal.com/wj/story/121327/9303902?zh-cn=",
+        "https://www.sanxiaxiang.com/sxxhd/20037.html"
+      ],
+      "selected": [
+        "https://www.worldjournal.com/wj/story/124749/9303902"
+      ],
+      "note": "Commons 仅命中 West Caohai，非目标水体。2026 年云南网夏季组图和今日大理图集、2025 年秋花海组图有地名，实看所查资源未见可用原始日期。2025 年马拉松报道正文第 3 至 5 图附近文字并列东西草海，跑者图缺少单图地点。2023 年 3 月发布的携程《你不知道的大理》有东草海图注，出发月份与发稿日不足以证明出行年份。2026 年暑期调研手记提到 7 月 8 日在东草海拍摄合唱视频，文内 3 幅照片均未呈现该湖岸。世界新闻网邓丽明确 2025 年秋到云南，文末到鹤庆的次日上午写到在东草海湖边散步，图注明确东草海和作者供图。逐张依据作者供图说明，从恩来湖到东草海共 9 幅，末图在虎跳石后，繁简两个版本同一篇。"
+    },
+    {
+      "scope": "article/heqing-silver",
+      "query": "李耀华 新华村 斜剖錾 龙鳞錾 鱼鳞 两厘米 一百多把 镶錾 牡丹",
+      "checked": [
+        "https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html",
+        "https://society.yunnan.cn/system/2024/04/27/033030814.shtml"
+      ],
+      "selected": [
+        "https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html",
+        "https://society.yunnan.cn/system/2024/04/27/033030814.shtml"
+      ],
+      "note": "錾刀和小锤分开，手镯的金鱼取本人回忆。两张工坊照片只说明锤子和姿势，不作李耀华本人、作坊地址或同一把錾刀的证据。"
+    },
+    {
+      "scope": "article/heqing-birdwatcher",
+      "query": "寸玉周 老寸 退塘 东草海 西草海 巡护队 候鸟 刘怡 雷霁 水系连通",
+      "checked": [
+        "http://yn.people.com.cn/n2/2024/1116/c378439-41044278.html",
+        "http://yn.people.com.cn/n2/2026/0610/c378439-41606061.html"
+      ],
+      "selected": [
+        "http://yn.people.com.cn/n2/2024/1116/c378439-41044278.html",
+        "http://yn.people.com.cn/n2/2026/0610/c378439-41606061.html"
+      ],
+      "note": "两篇人民网云南频道原文按 HTTP 原址核对，HTTPS 证书与域名不符。鱼塘据刘怡的采访归东草海，巡护和观鸟按鹤庆草海湿地，未定位旧塘。2026 年 10 月 25 日的 10 米卫星图只用于现有水面、田块和村庄。"
+    }
+  ],
+  "dates": {
+    "https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html": {
+      "published": "2025-06-05",
+      "evidence": "《人民日报》叶传增《一把小锤敲响银器品牌（我的家乡我建设）》署名处标 2025 年 6 月 5 日第 14 版。开头两段写鹤庆新华村与李耀华敲着錾刀刻手镯。检索「两厘米长的鱼身」「斜剖錾」「壶身的花瓣」，分别记在上海学做首饰时的例子、两把自制錾刀的形状用途及直径、镶錾开槽填金属后再刻的次序和银壶上的牡丹。"
+    },
+    "https://society.yunnan.cn/system/2024/04/27/033030814.shtml": {
+      "published": "2024-04-27",
+      "evidence": "云南网《追风逐花 爱在大理 | 鹤庆银器里的錾刻美学：金银铜的交响乐》题下 2024 年 4 月 27 日 10:24:58，末署云报全媒体记者段苏航、许卓皓、秦蒙琳、殷洁。工坊采访开头写牡丹花瓣与黄金花蕊，末段区分李耀华最多时拥有的百余把錾刀和报道时常用的四五把。"
+    },
+    "http://yn.people.com.cn/n2/2024/1116/c378439-41044278.html": {
+      "published": "2024-11-16",
+      "evidence": "人民网云南频道刘怡《老寸与候鸟》署名下标 2024 年 11 月 16 日 09:09。开头记寸玉周放下望远镜写记录、列举鸟名和分片巡护。检索「板桥村」「五六米宽」「填了自家鱼塘」「2014年」，依次见两片湿地之间的家、东草海围塘养殖和水域缩至河道的历史描述、西草海先治理和东草海退塘、加入草海湿地巡护队。记录的鸟类按鹤庆草海湿地表述。"
+    },
+    "http://yn.people.com.cn/n2/2026/0610/c378439-41606061.html": {
+      "published": "2026-06-10",
+      "evidence": "人民网云南频道雷霁《高原湿地蝶变记：从一池水到一片景》署名下标 2026 年 6 月 10 日 09:01。开头区分东西草海。高树春受访一节叙述东草海周边曾有数百户养殖户，检索「2012年」可见东草海启动治理、退塘、清淤和河塘水系连通。"
+    }
+  },
+  "observations": {
+    "heqing-silver": {
+      "1": [
+        "heqing-xinhua",
+        "看新华村怎样沿山脚展开",
+        "从图钉向南，灰白的屋顶连成一条长带。往西是山坡，东面是一块块平整的田。"
+      ]
+    },
+    "heqing-birdwatcher": {
+      "1": [
+        "heqing-dongcaohai",
+        "沿东草海西岸找伸入水面的田块",
+        "从图钉往南看，湖面收窄。一条细线横过水面，西岸的绿地从它下方伸到湖中。"
+      ]
+    }
+  },
+  "images": "新华村图 9 水渠只作村景，图 18 银匠用于第 2 节。符皓图 3 作第 1 节锤子说明。东草海的湖岸图与地点共用，按走访年份和秋季登记，无具体机位，不给方位角。均已匿名实看，无转载许可只链接原页。"
+}
