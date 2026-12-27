@@ -677,6 +677,28 @@
       "sha256": "115bea009e1cc4e749b0c8baa79b36a8e8c4c0a2b3b700a8293a139536d14267",
       "cloudAndShadowPct": 0.0
     },
+    "close-gangtuo": {
+      "bounds": [
+        98.3650489901397,
+        31.415535992334412,
+        98.78717323208252,
+        31.86446400766559
+      ],
+      "w": 455,
+      "h": 568,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SMR_20261026_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47SMR_20261026_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RMQ_20261026_0_L2A"
+      ],
+      "acquired": "2026-10-26",
+      "datatake": "GS2C_20261026T040841_011171_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "6ebbb8beceda2a55f09343901f0985fb8e5117b1a2ca5e2d71ae750bc8392090",
+      "cloudAndShadowPct": 0.0
+    },
     "close-garze": {
       "bounds": [
         99.76667840166093,
@@ -923,6 +945,29 @@
       "nodata": 0,
       "sha256": "9faabf989fbac31c17305af6dd7df03b542dcf02dea86441832f54f4b03a8bb5",
       "cloudAndShadowPct": 0.0
+    },
+    "close-jiangda": {
+      "bounds": [
+        98.020521619782,
+        31.334702659001078,
+        98.40003393577355,
+        31.6580751187767
+      ],
+      "w": 409,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RMQ_20260504_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RMQ_20260504_0_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SLR_20260504_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47SMR_20260504_0_L2A"
+      ],
+      "acquired": "2026-05-04",
+      "datatake": "GS2B_20260504T040539_047835_N05.12",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "86d8f46d2c207b7f8f421800aeda8a481e92b9087cea36fce8ee19044bde7fd1",
+      "cloudAndShadowPct": 0.08309
     },
     "close-jianziwan": {
       "bounds": [

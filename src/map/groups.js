@@ -188,6 +188,8 @@ const groupComposition={
   'cizhong-valley':{side:180,angle:61,maxZoom:232,desktopZoom:1.26,mobileZoom:1.28},
   'midui-valley':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
   'palung-valley':{side:180,angle:55,maxZoom:108,desktopZoom:1.25,mobileZoom:1.4},
+  'gangtuo-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.3},
+  'gangtuo-crossing':{side:180,angle:63,maxZoom:282,desktopZoom:1.28,mobileZoom:1.43},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},
@@ -545,7 +547,10 @@ function drawGroupMarkers(projected){
       top=clamp(top,4,Math.max(4,height-h-4));
       return {left,top,right:left+w,bottom:top+h};
     });
-    const box=markerBox(marker,boxes,occupied,4,width,height);
+    // A label over the span or tributary can hide the distinction between two bridges.
+    const lateral=spread&&!compactSection.matches?6:2;
+    const preferred=item.labelSide==='left'?lateral:item.labelSide==='right'?lateral+1:-1;
+    const box=markerBox(marker,boxes,occupied,4,width,height,preferred);
     marker.hidden=!box;
     if(box){
       occupied.push(box);

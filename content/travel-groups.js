@@ -2881,5 +2881,108 @@ const travelGroups ={
         "https://fgw.changdu.gov.cn/cdsfgw/c101252/202302/0d33ac45354e471e95b95f521e65b097.shtml"
       ]
     ]
+  },
+  "gangtuo-valley": {
+    "title": "从岗托镇到岗托村，再看江对岸的龚垭",
+    "area": "close-gangtuo",
+    "lead": "先看西南面的岗托镇。公路从谷底绕向东北，到了金沙江边，村里的红屋顶才沿着河湾铺开。过江以后，往北去龚垭，公路改沿色曲走。",
+    "aliases": [
+      "岗托镇",
+      "岗托村",
+      "龚垭",
+      "川藏北线岗托段"
+    ],
+    "members": [
+      {
+        "id": "gangtuo",
+        "place": "gangtuo",
+        "label": "岗托镇",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "gangtuo-village",
+        "place": "gangtuo-village",
+        "label": "岗托村",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "gongya-town",
+        "place": "gongya-town",
+        "label": "龚垭镇",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "汽车之家 · 江达往德格的行程",
+        "https://club.m.autohome.com.cn/bbs/thread/db6b5f738e57804d/107398684-1.html"
+      ],
+      [
+        "四川在线 · 从四川一侧看岗托村",
+        "https://sichuan.scol.com.cn/spsc/202409/82601150.html"
+      ],
+      [
+        "德格县政府 · 龚垭镇与色曲",
+        "https://www.dege.gov.cn/xzqh/article/156411"
+      ]
+    ]
+  },
+  "gangtuo-crossing": {
+    "title": "色曲河口和两座桥",
+    "area": "close-gangtuo",
+    "lead": "在岗托村前，金沙江从西北方向来，色曲从东北来。沿合流后的江面向东南找，先过老桥，接着是国道 317 经过的新桥。",
+    "aliases": [
+      "岗托渡口",
+      "岗托大桥",
+      "新岗托大桥",
+      "岗托两座桥",
+      "色曲河口"
+    ],
+    "members": [
+      {
+        "id": "sequ-mouth",
+        "place": "sequ-mouth",
+        "label": "色曲河口",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "gangtuo-old-bridge",
+        "place": "gangtuo-old-bridge",
+        "label": "岗托大桥旧桥",
+        "kind": "site",
+        "overviewPriority": true,
+        "mapLabel": "老桥",
+        "labelSide": "left"
+      },
+      {
+        "id": "gangtuo-bridge",
+        "place": "gangtuo-bridge",
+        "label": "岗托金沙江大桥",
+        "kind": "site",
+        "overviewPriority": true,
+        "mapLabel": "新桥",
+        "labelSide": "right"
+      }
+    ],
+    "sources": [
+      [
+        "中新网 · 岗托的三次架桥",
+        "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"
+      ],
+      [
+        "昌波水电站环评征求意见稿 · 色曲入江一侧（第 38 页）",
+        "https://files.gzz.gov.cn/upload/file/17/zhengwen/fa36b09f0c744486993947b524ec27cc.pdf"
+      ],
+      [
+        "新华网 · 从金沙江上看岗托两桥与村子",
+        "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"
+      ]
+    ],
+    "overviewCore": "core-gangtuo-village"
   }
 };
