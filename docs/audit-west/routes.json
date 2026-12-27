@@ -2241,5 +2241,213 @@
     ],
     "source": "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
     "basis": "国道 350 经沃日接陈麻子桥理小路入口。"
+  },
+  {
+    "id": "group:lugu-south",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "从南岸入湖，先辨西南的大洛水，再沿岸向东。"
+  },
+  {
+    "id": "lugu-south-view",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "南岸进湖公路的观景点。原照有相机位置与里务比岛，采用地理描述名。"
+  },
+  {
+    "id": "lugu",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.nature.com/articles/s41598-022-17874-w",
+    "basis": "川滇交界的高原湖泊，观景方向指向湖区，数值采用论文的湖面口径。"
+  },
+  {
+    "id": "daluoshui",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "村在南岸西部，原规划写作大落水。"
+  },
+  {
+    "id": "langfang",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+    "basis": "贴着湖岸从大洛水骑向蒗放。"
+  },
+  {
+    "id": "puluo",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "原规划次序为大落水、蒗放、普洛。"
+  },
+  {
+    "id": "shekua",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+    "basis": "从普洛离岸，过舍垮进盐源。"
+  },
+  {
+    "id": "group:lugu-grass",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "取草海南岸至木桥和泸沽湖镇。"
+  },
+  {
+    "id": "miwa",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "草海南岸密洼村。"
+  },
+  {
+    "id": "lugu-walking-bridge",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html",
+    "basis": "单列走婚桥，过桥方向为东南到西北。"
+  },
+  {
+    "id": "lugu-dacaohai",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.scspc.gov.cn/xfjj/202412/157821.html",
+    "basis": "看桥旁与西南侧水道的分布。"
+  },
+  {
+    "id": "group:lugu-houlong",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "草海北岸在后龙山以南，山的另一侧是女神湾。"
+  },
+  {
+    "id": "wuzhiluo",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "走婚桥西北端沿北岸向西到五支洛。"
+  },
+  {
+    "id": "luowa",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "五支洛西侧洛洼村（北），不混用南岸村点。"
+  },
+  {
+    "id": "lugu-goddess-bay",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
+    "basis": "隔着山看西北侧的科考湖湾，非从洛洼直抵的道路。"
+  },
+  {
+    "id": "lugu-town",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+    "basis": "从桥头回到环湖行程，经泸沽湖镇北行。"
+  },
+  {
+    "id": "group:lugu-north",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "由川侧回云南，小洛水与尼塞隔着山嘴。"
+  },
+  {
+    "id": "dazu",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://m.bjnews.com.cn/detail/1769605380168134.html",
+    "basis": "沿北岸向西，达祖在泸沽湖镇。"
+  },
+  {
+    "id": "luyuan",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
+    "basis": "达祖与小洛水之间由具名点看山，出水洞另有节点。"
+  },
+  {
+    "id": "xiaoluoshui",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "北岸小落水村，进入云南。"
+  },
+  {
+    "id": "nisai",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+    "basis": "从小洛水到尼塞，山下索道不作峰顶点。"
+  },
+  {
+    "id": "gemu-peak",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://society.yunnan.cn/system/2024/10/25/033278959.shtml",
+    "basis": "格姆女神山为岸上另看山的支线。"
+  },
+  {
+    "id": "group:lige-bay",
+    "categories": [
+      "lugu-ring"
+    ],
+    "basis": "里格村、半岛和环湖公路观景台共用同一幅十米图，分别标记。",
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+  },
+  {
+    "id": "lige-lookout",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+    "basis": "到里格湾的公路旁观景台。"
+  },
+  {
+    "id": "lige-peninsula",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html",
+    "basis": "半岛小丘为景物点。"
+  },
+  {
+    "id": "lige-village",
+    "categories": [
+      "lugu-ring"
+    ],
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+    "basis": "从公路转进里格村，再沿西岸回大洛水。"
   }
 ]

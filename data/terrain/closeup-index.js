@@ -277,5 +277,20 @@ const closeupForPlace={
   "xiaojin":"close-xiaojin",
   "menggu-mouth":"close-xiaojin",
   "wori":"close-xiaojin",
-  "wori-tower":"close-xiaojin"
+  "wori-tower":"close-xiaojin",
+  "daluoshui":"close-lugu",
+  "lige-village":"close-lugu",
+  "nisai":"close-lugu",
+  "xiaoluoshui":"close-lugu",
+  "luyuan":"close-lugu",
+  "dazu":"close-lugu",
+  "lugu-town":"close-lugu-walking-bridge",
+  "wuzhiluo":"close-lugu",
+  "luowa":"close-lugu",
+  "langfang":"close-lugu",
+  "lugu-south-view":"close-lugu",
+  "shekua":"close-lugu",
+  "puluo":"close-lugu",
+  "miwa":"close-lugu-walking-bridge",
+  "lugu-goddess-bay":"close-lugu"
 };

@@ -610,6 +610,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Caohai,_Lugu_Lake_03.jpg",
     "width": 900
   },
+  "lugu-south-view-view": {
+    "alt": "从南岸山上看泸沽湖、里务比岛与对岸的格姆女神山",
+    "author": "祝鱼贵",
+    "caption": "里务比岛在画面中间，右边伸来的山嘴和小岛之间，留着一道水面",
+    "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，09:59:25。原页相机位置 27° 39′ 33.57″ N, 100° 48′ 24.81″ E。",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-26",
+    "title": "20260226 Lugu Lake and Liwubi Island.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_and_Liwubi_Island.jpg",
+    "width": 900
+  },
   "lugu-walking-bridge": {
     "alt": "游人穿过草海中的木桥，桥边是浅水和枯草",
     "author": "祝鱼贵",
@@ -621,6 +634,32 @@
     "takenOn": "2026-02-26",
     "title": "20260226 Walking Marriage Bridge, Lugu Lake 04.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Walking_Marriage_Bridge,_Lugu_Lake_04.jpg",
+    "width": 900
+  },
+  "luyuan": {
+    "alt": "泸源崖边的岩石、经幡和远处的湖面",
+    "author": "Liuxingy",
+    "caption": "泸源崖边，彩色经幡从公路旁一直挂到临水的岩石上",
+    "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，17:46:44。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2023-07-28",
+    "title": "泸沽湖泸源涯 02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B8%E6%B2%BD%E6%B9%96%E6%B3%B8%E6%BA%90%E6%B6%AF_02.jpg",
+    "width": 900
+  },
+  "luyuan-view": {
+    "alt": "从泸源崖看格姆女神山的林坡和岩壁，前景是水边的山嘴",
+    "author": "Ngguls",
+    "caption": "二月的格姆女神山，林子上方的灰色崖壁裂成一道道竖纹",
+    "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，13:27:54。原页相机位置 27° 44′ 39.23″ N, 100° 47′ 03.9″ E。",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-26",
+    "title": "20260226 Gemu Goddess Mountain 06.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
     "width": 900
   },
   "mianzimu": {
@@ -829,6 +868,19 @@
     "takenOn": "2024-06-02",
     "title": "贡山县城天际线 - 航拍 - 全景 - 2024-06-02.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E8%B4%A1%E5%B1%B1%E5%8E%BF%E5%9F%8E%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_%E5%85%A8%E6%99%AF_-_2024-06-02.jpg",
+    "width": 900
+  },
+  "xiaoluoshui": {
+    "alt": "格姆女神山下的湖岸、山坡和一排房屋",
+    "author": "Liuxingy",
+    "caption": "从泸源崖望向小洛水一带，左下方是临水的房屋，格姆女神山顶藏在云里",
+    "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，17:48:46。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2023-07-28",
+    "title": "在泸沽湖泸源涯看远处的小洛水村和格姆女神山.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%9C%A8%E6%B3%B8%E6%B2%BD%E6%B9%96%E6%B3%B8%E6%BA%90%E6%B6%AF%E7%9C%8B%E8%BF%9C%E5%A4%84%E7%9A%84%E5%B0%8F%E6%B4%9B%E6%B0%B4%E6%9D%91%E5%92%8C%E6%A0%BC%E5%A7%86%E5%A5%B3%E7%A5%9E%E5%B1%B1.jpg",
     "width": 900
   },
   "xiaozhongdian": {

@@ -21,6 +21,7 @@ const landmarkExtraCategories={
   "fugong":["town"],
   "bing":["viewpoint"],
   "feilai":["viewpoint"],
+  "luyuan":["viewpoint"],
   "milk":["site"],
   "shudu":["site"],
   "yulongcuo":["site"],

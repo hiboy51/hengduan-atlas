@@ -50,6 +50,7 @@ OVERVIEWS = {
 TOWNS = ("huangshengguan", "banyou", "jiangda", "rawok-outlet", "bomi", "helong-bridge", "basu", "nangqen", "cizhong", "shuangkuidi", "sangdui-town")
 # Reuse the existing valley extents, but take the new point's own crop.
 IN_EXISTING = {
+    "close-lugu": ("daluoshui", "luyuan", "dazu", "luowa", "wuzhiluo", "langfang", "lugu-south-view", "shekua", "puluo", "lugu-goddess-bay"),
     "close-meilong-mouth": ("banshanmen",),
     "close-danba": ("moluo", "jikayi"),
     "close-zoige-group": ("ese", "huahu-centre"),
