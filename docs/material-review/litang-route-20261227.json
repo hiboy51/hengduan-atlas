@@ -1,0 +1,149 @@
+{
+  "reviewed": "2026-12-27",
+  "query": [
+    "勒通古镇 理塘县城 仁康古街 2025 2026",
+    "理塘 毛垭 草原 措普沟 318 巴塘 路书",
+    "章德草原 志玛拥措 康珠拉措 措普寺 游览顺序",
+    "G227 桑堆镇 吉乙村 红草滩 稻城 亚丁村 仁村"
+  ],
+  "sources": {
+    "https://www.bjnews.com.cn/detail/169461212919935.html": {
+      "published": "2023-09-14",
+      "evidence": "《中国自驾地理》第271篇原创路书（川西赏秋），作者名下 07:18。第四站理塘首段 G318 向西经毛垭至措普沟，末段自驾小贴士 G227 过甲洼、桑堆到稻城县城。第五站说明香格里拉镇在亚丁景区前。"
+    },
+    "https://ent.scol.com.cn/lvy/202409/82928371.html": {
+      "published": "2024-09-04",
+      "evidence": "四川在线吴梦琳《感受理塘之变》标题下 18:02:13，仁康古街采访段明确勒通古镇在理塘县城、仁康古街在景区核心，只支持城市起点。"
+    },
+    "https://www.gzlt.gov.cn/ltyw/article/592205": {
+      "published": "2024-06-11",
+      "evidence": "理塘县政府刊甘孜融媒第二采访团《穿“阅”勒通古镇历史诗意》题下 21:37:10，开头和景区位置段定位高城镇格聂西路、县城北，不把古镇当两条国道的实际交叉口。"
+    },
+    "https://m.bjnews.com.cn/detail/172831165219996.html": {
+      "published": "2024-10-08",
+      "evidence": "《中国自驾地理》作者署名下 09:30，第三站后第二种走法分列措拉镇与岭卡溪游客中心。第四站列禾尼、毛垭、海子山姊妹湖、措普沟。第五站说明出沟后沿 G318 到巴塘。沟内另两小湖与公路旁姊妹湖分开。"
+    },
+    "https://www.thepaper.cn/newsDetail_forward_30758368": {
+      "published": "2025-05-05",
+      "evidence": "澎湃号《五一自驾天花板，巴塘措普沟》题下 18:15，标注原创 Silence Qu四川。G318 旁景区介绍及游客中心出发段，游览次序包括章德草原、措普湖、志玛拥措与康珠拉错、措普寺。不作现时驾车、票务或停车依据。"
+    },
+    "https://club.autohome.com.cn/bbs/thread/fc84571a60d1b583/113686598-1.html": {
+      "published": "2025-12-03",
+      "evidence": "汽车之家《格聂南线措普沟巴巴沟蓝松湖乡城八日自驾旅行记》第三天独立楼层发布 09:50:53，旅行日 2025-08-19。第三节及路况记巴塘、措普沟游客中心、返回 G318。实走方向与西行相反，只证进沟与折返。"
+    },
+    "https://www.batang.gov.cn/btjj1/article/650176": {
+      "published": "2025-05-27",
+      "evidence": "巴塘县政府《巴塘简介》页头 15:20:02，首段夏邛镇为县城所在地，2580 米是夏邛镇概述，不代图钉。"
+    },
+    "https://www.batang.gov.cn/old-btfhwj/article/628932": {
+      "published": "2024-10-21",
+      "evidence": "巴塘与白玉县政府第五轮联合检查报告题下 11:22，联检界线涉及乡镇段并列措拉镇和茶洛乡。只证为巴塘县不同单位。"
+    },
+    "https://blog.sina.com.cn/s/blog_4c727bdf0102z6kh.html": {
+      "published": "2023-11-03",
+      "evidence": "名动江湖《2023年金秋川滇藏之旅纪行(三)》题下 09:16:22，12:52 离开金沙江大拐弯段记从乡城循 G549 到桑堆镇转 G227，北上理塘。稻城、香格里拉镇在其南，只实走北段。"
+    },
+    "https://www.daocheng.gov.cn/xzdt/article/628428": {
+      "published": "2024-12-16",
+      "evidence": "稻城县政府桑堆镇《调研促发展 关怀励前行（桑堆镇）》页头 11:34:51，正文“一是产业全景洞察”点明吉乙红草地，镇辖景物与镇区分列。"
+    },
+    "https://sichuan.scol.com.cn/ggxw/202210/58741530.html": {
+      "published": "2022-10-07",
+      "evidence": "四川在线《秋色渐起，川西高原上新秋天的色彩》题下 18:01:21，首段说桑堆镇红草地的水蓼及岸边树木。只作物候，非旅程证据。"
+    },
+    "https://www.daocheng.gov.cn/ttxw/article/727344": {
+      "published": "2026-08-17",
+      "evidence": "稻城县政府载稻城微坛《理亚路“精装”上新》文首 11:18:44。第五站有桑堆红草滩后继续南行。只辅证路边红草地，桑堆服务区不得按镇图钉落点，路线顺序另用路书与矢量复核。"
+    },
+    "https://www.daocheng.gov.cn/bmdt/article/679577": {
+      "published": "2025-11-27",
+      "evidence": "稻城县政府刊平安稻城《两面锦旗背后，是稻城交警的“温度与担当”》文首 14:42:11，第二段为从稻城县城前往香格里拉镇途中的实地事件。"
+    },
+    "https://www.news.cn/politics/20260531/62239ec1161b469faaeac93fc4c61b65/c.html": {
+      "published": "2026-05-31",
+      "evidence": "新华每日电讯《稻城亚丁景区“道路设卡摆渡收费”调查》新华网电头 10:57。“涉事的是一条什么路？”记者从香格里拉镇游客中心入山至亚丁村，县交通运输局负责人指出道路起于仁村、止于亚丁村扎灌崩。只证进出关系，村址与道路终点分开。"
+    }
+  },
+  "decisions": [
+    "选县城古镇和理塘寺作共同起点，县城用群景表示。西线毛垭河湾为草原观察点，图钉不在公路。措普沟四点沿景区介绍次序。排除另外的海子山路旁姊妹湖、措拉镇中心、岭卡溪游客中心。措普沟至巴塘只取《中国自驾地理》第四站末、第五站的出沟次序，未将该篇经新龙、白玉的其余部分纳入。",
+    "南线以 2023 年路书第四站为准。2026 年报道中的服务区未充作镇中心。© OpenStreetMap contributors · ODbL。桑堆镇 node 2511551346 v9（2024-01-22），国道 227 / 549 共线处 way 38567118。吉乙村 node 11539999937 与红草地各有位置。新镇区图钉至已有湿地图钉直线约 15.9 千米，各取各自卫星近景。亚丁村、仁村和扎灌崩分开。保留稻城香格里拉镇的日瓦别名。",
+    "夏邛镇政府概述 2580 米、路书 2680 米，沿用巴塘图钉网格约值。亚丁村、日瓦的报道高度也未套用到具体图钉。桑堆镇没有同一口径公布值，取自新核心图 30 米高程网格。",
+    "镇区主图和近景选 2026-10-23 S2C_47RPN_20261023_1_L2A，含外围的拼接另用同次过境 S2C_47RNN_20261023_1_L2A。未用影像推断拍摄实地的原片许可。",
+    "复核 docs/sources-west-032.md 原钉位。https://www.openstreetmap.org/node/11539999937 是吉乙村参照，未作湿地坐标。湿地图钉位于村点西北约 235 米，国道东北侧、树带和公路之间。地点页的定位出处据 2026-10-18 所在影像，2022 年四川在线只核物候。"
+  ],
+  "locations": {
+    "sangdui-town": [
+      "https://www.openstreetmap.org/node/2511551346",
+      [
+        100.1073935,
+        29.1939283
+      ]
+    ],
+    "sangdui-wetland": [
+      "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPN_20261018_0_L2A",
+      [
+        100.2356,
+        29.10499
+      ]
+    ],
+    "letong": [
+      "https://www.openstreetmap.org/node/6052136786",
+      [
+        100.266834,
+        29.99581
+      ]
+    ],
+    "litang-monastery": [
+      "https://files.gzz.gov.cn/upload/file/zhengwen/5f6a993adfbc481cb40c0409ca9f06d3.pdf#page=67",
+      [
+        100.27444444,
+        30.00555556
+      ]
+    ],
+    "cuopu-sisters": [
+      "https://www.openstreetmap.org/way/659513898",
+      [
+        99.552412,
+        30.501639
+      ]
+    ]
+  },
+  "search": [
+    {
+      "subject": "共用许可排查",
+      "query": "site:commons.wikimedia.org Dêgê County / Derge Parkhang / 更庆镇 / 更庆寺 / Sangdui Town / 桑堆镇；site:flickr.com Gonchen monastery Dege / Sangdui town Creative Commons",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category:D%C3%AAg%C3%AA_County",
+        "https://commons.wikimedia.org/wiki/Category:Derge_Parkhang",
+        "https://commons.wikimedia.org/wiki/Category:Sangdui_Town",
+        "https://flickr.com/photos/reurinkjan/12606117494/"
+      ],
+      "note": "未找到日期、许可、目标三项均合格的可嵌入图。Commons 德格县目录含八邦等异地，印经院为旧照或同源裁图。桑堆镇乡驻地照片为 2012 年。Flickr 检到 2013 年僧人旧照。"
+    },
+    {
+      "subject": "桑堆镇地点与观景",
+      "query": "桑堆镇 乡城 稻城 骑行 到达镇上 -红草地；桑堆扎西假日酒店 地址；桑堆镇 镇上 远眺 河谷 乡政府 -吉乙 -红草地",
+      "checked": [
+        "https://www.sohu.com/a/607562973_100061833",
+        "https://tw.trip.com/hotels/daocheng-hotel-detail-11265109/daocheng-sangdui-zaxi-holiday-homestay/review.html",
+        "https://gs.ctrip.com/html5/you/sight/daochengcounty342/2593238.html",
+        "https://www.scph.cn/media/3421977"
+      ],
+      "note": "桑堆镇仅有沿街局部。Trip.com 与原帖同名旅店街面可相互核对，限内部辨认，不采用评论照和旧路号。桑堆河谷观光台另址待核，吉乙村红草地不作镇区或观景照。未确认镇区朝特定目标的观景机位。"
+    }
+  ],
+  "photos": [
+    {
+      "subject": "桑堆镇",
+      "use": "地点局部",
+      "source": "骑行川藏吧 · 搜狐",
+      "url": "https://www.sohu.com/a/607562973_100061833",
+      "figure": "正文从开头骑行合影数第 19 张，无名山隧道入口下一张，扎西假日酒店招牌",
+      "takenOn": "2022-11-09",
+      "dateEvidence": "《骑行格聂环线第六天：乡城县到桑堆》日记 2022.11.9。图右下角水印 2022.11.9 17:29。正文标明抵桑堆住宿，招牌和门面与镇上旅店吻合。正文头两图后 alt 重新编号，故不能照抄 alt 17。",
+      "note": "仅证镇区一处沿街门面和自行车。不能代表政府楼、全镇或吉乙村红草地。后两张已提及另两人去稻城，不能据此标成桑堆。",
+      "permission": "未见开放转载授权。仅文字外链到原帖，禁止内嵌、热链及打包。"
+    }
+  ],
+  "selected": "无登录实看骑行川藏吧原帖，自行车与街边店面仅作镇区局部。未取得桑堆全镇同日全景，不用吉乙村红草地实拍代替。"
+}

@@ -1473,6 +1473,28 @@
       "sha256": "6e548f7e5395b89f90ab379ad2c30bb0f0994f6e713be0af67e5fd5a0349e656",
       "cloudAndShadowPct": 0.15672
     },
+    "close-sangdui-town": {
+      "bounds": [
+        99.92207269375832,
+        29.03220265900108,
+        100.29292730624168,
+        29.3555751187767
+      ],
+      "w": 410,
+      "h": 409,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPN_20261023_1_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RPN_20261023_1_L2A",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RNN_20261023_1_L2A"
+      ],
+      "acquired": "2026-10-23",
+      "datatake": "GS2C_20261023T035821_011128_N05.13",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "90b56d85768abcce72881d9e61fcbc0f1b3a28a826e7ab95f89ab26e8b716cde",
+      "cloudAndShadowPct": 0.0
+    },
     "close-sangdui-wetland": {
       "bounds": [
         100.05051282503344,

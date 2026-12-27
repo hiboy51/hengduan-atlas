@@ -1286,5 +1286,128 @@
     ],
     "basis": "德格县城区划编号 2-17 的更庆寺。与印经院同一片区，地图建筑轮廓分立，二者无行程先后要求。",
     "source": "https://www.dege.gov.cn/jczwgkzcwj/article/323800"
+  },
+  {
+    "id": "group:litang-basin",
+    "categories": [
+      "litang-west",
+      "litang-south"
+    ],
+    "basis": "两条路线都从理塘县城看。先辨山坡上的寺与山脚的街巷，不把古镇当作公路岔口。",
+    "source": "https://www.gzlt.gov.cn/ltyw/article/592205"
+  },
+  {
+    "id": "letong",
+    "categories": [
+      "litang-west",
+      "litang-south"
+    ],
+    "basis": "第四站把理塘县城作为两条走法的共同起点，县城内选勒通古镇。未指认国道路口。",
+    "source": "https://www.bjnews.com.cn/detail/169461212919935.html"
+  },
+  {
+    "id": "litang-monastery",
+    "categories": [
+      "litang-west",
+      "litang-south"
+    ],
+    "basis": "第一站同在理塘县城，城北的长青春科尔寺，独立于勒通古镇。",
+    "source": "https://m.bjnews.com.cn/detail/172831165219996.html"
+  },
+  {
+    "id": "maoya-grassland",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "第四站从理塘沿 G318 向西经毛垭草原。草地的河弯标记与公路分开。",
+    "source": "https://www.bjnews.com.cn/detail/169461212919935.html"
+  },
+  {
+    "id": "group:cuopu",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "章德草原、措普湖、北岸小湖及寺院组成支线，出沟后接回国道 318。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_30758368"
+  },
+  {
+    "id": "zhangde-grassland",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "措普沟支路，沿沟在措普湖之前经过章德草原。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_30758368"
+  },
+  {
+    "id": "cuopu-lake",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "沿沟由章德草原转入措普湖一带。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_30758368"
+  },
+  {
+    "id": "cuopu-sisters",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "措普湖北侧林间的志玛拥措、康珠拉措。排除 G318 海子山路旁同名湖。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_30758368"
+  },
+  {
+    "id": "cuopu-temple",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "第四站措普沟在道路尽头列措普寺，沟内按游览次序列出湖与寺院。",
+    "source": "https://m.bjnews.com.cn/detail/172831165219996.html"
+  },
+  {
+    "id": "batang",
+    "categories": [
+      "litang-west"
+    ],
+    "basis": "第五站由措普沟出来后接 G318 到四川巴塘县城夏邛镇。",
+    "source": "https://m.bjnews.com.cn/detail/172831165219996.html"
+  },
+  {
+    "id": "sangdui-town",
+    "categories": [
+      "litang-south"
+    ],
+    "basis": "从理塘经甲洼、桑堆到稻城县城。桑堆镇与吉乙村红草地独立定位。",
+    "source": "https://www.bjnews.com.cn/detail/169461212919935.html"
+  },
+  {
+    "id": "sangdui-wetland",
+    "categories": [
+      "litang-south"
+    ],
+    "basis": "理亚路第五站所列桑堆红草地，按吉乙村和 G227 位置在桑堆镇区与稻城县城之间。",
+    "source": "https://www.daocheng.gov.cn/ttxw/article/727344"
+  },
+  {
+    "id": "daocheng",
+    "categories": [
+      "litang-south"
+    ],
+    "basis": "G227 自理塘经桑堆到稻城县城，县城另有前往香格里拉镇的实地记录。",
+    "source": "https://www.bjnews.com.cn/detail/169461212919935.html"
+  },
+  {
+    "id": "shangrila-town",
+    "categories": [
+      "litang-south"
+    ],
+    "basis": "稻城县城至香格里拉镇的实地记录。四川日瓦与云南香格里拉市分开，镇中心也与仁村游客中心分开。",
+    "source": "https://www.daocheng.gov.cn/bmdt/article/679577"
+  },
+  {
+    "id": "yading-village",
+    "categories": [
+      "litang-south"
+    ],
+    "basis": "调查记从香格里拉镇游客服务中心入山至亚丁村。终点扎灌崩与村庄图钉分开。",
+    "source": "https://www.news.cn/politics/20260531/62239ec1161b469faaeac93fc4c61b65/c.html"
   }
 ]

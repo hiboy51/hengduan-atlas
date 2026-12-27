@@ -15,8 +15,8 @@ const {travelTrails,travelGroups,catalogAdditions,closeupForPlace}=runInNewConte
   read('content/extra-landmarks.js'),read('data/terrain/closeup-index.js'),
   '({travelTrails,travelGroups,catalogAdditions,closeupForPlace})'
 ].join('\n'));
-const expected='lixiao chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley deqin-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
-const routes=['理小路','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
+const expected='lixiao dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley deqin-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
+const routes=['理小路','道孚至德格','理塘至巴塘','理塘至亚丁','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
   const trail=travelTrails.find(t=>t.title===title);
   assert.ok(trail,'Missing trail '+title);
   const stops=[...trail.stops.keys()];

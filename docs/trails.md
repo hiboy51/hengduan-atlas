@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | [理小路](../dist/index.html#trail=lixiao) | 在[四个村](../dist/index.html#trail=lixiao&filter=village)里选庄房村。往东看，能找到[毕棚沟口](../dist/index.html#place=bipeng-gate)向南岔开的山谷。 | [从小金一侧看村落](../dist/index.html#trail=lixiao&part=小金段&filter=village)，对照向花村和大坝村。选[理小路群景](../dist/index.html#group=lixiao)看地表公路和隧道两头。 |
 | [道孚至德格](../dist/index.html#trail=north) | 道孚经炉霍到甘孜，再往西经马尼干戈和新路海。隧道以西看[德格县城与印经院](../dist/index.html#group=dege-valley)。 | [雀儿山旧垭口](../dist/index.html#place=chola-old-pass)只看旧路怎样越过山脊。 |
+| [理塘至巴塘](../dist/index.html#trail=litang-west) | 从[理塘城北](../dist/index.html#group=litang-basin)往西，到毛垭草原找无量河的弯道。 | 离开国道看[措普沟群景](../dist/index.html#group=cuopu)，从章德草原看到措普寺。出沟后接回国道，往巴塘。 |
+| [理塘至亚丁](../dist/index.html#trail=litang-south) | 沿国道 227 到桑堆镇，往东南去吉乙村找红草地，再到稻城县城。 | [沿途聚落](../dist/index.html#trail=litang-south&filter=town)从勒通古镇到亚丁村。香格里拉镇也叫日瓦，进山的路从镇里的仁村起。 |
 | [玉树河谷](../dist/index.html#trail=yushu) | [从歇武到结古](../dist/index.html#group=yushu-valley)，经过直门达村，在桥边找通天河的弯道。 | 往南另看[玉树巴塘乡](../dist/index.html#place=batang-qinghai)。北边的[称多、郭吾与拉布](../dist/index.html#group=chenduo-valley)单列一段。 |
 | [藏东](../dist/index.html#trail=changdu) | [从芒康看起](../dist/index.html#group=mangkang-valley)，沿线会经过竹卡、左贡、邦达、八宿、然乌。 | 芒康向南另有[盐井一段](../dist/index.html#group=yanjing)。[从昌都沿江南下](../dist/index.html#group=karuo-valley)可以找另一条通向邦达的路。 |
 | [丽江至德钦](../dist/index.html#trail=diqing) | [丽江坝](../dist/index.html#group=lijiang-basin)的三座古镇各在什么位置？离开坝子后到桥头找金沙江，往北看建塘坝与奔子栏。 | [虎跳峡沿途聚落](../dist/index.html#group=hutiao-villages)分布在江边与山腰。高路徒步和东环线公路分别看。 |
