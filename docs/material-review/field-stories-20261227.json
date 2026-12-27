@@ -1,0 +1,540 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "dege-printing-blocks",
+      "topic": "村里的手艺",
+      "title": "德格印经院，木版上刻错一个字怎么改？",
+      "question": "一页纸和印它的木版各往哪里去？刻错一个字怎么办？",
+      "query": [
+        "德格印经院 记者 洗版 手柄 窗边 酥油 2025 2026",
+        "四川日报 吴晓铃 德格 雕版 档案 修复 剜下"
+      ],
+      "selected": [
+        "degeHands",
+        "degeRepair",
+        "degeValley"
+      ],
+      "checkedAlso": [
+        "https://ent.scol.com.cn/wh/202405/82923526.html",
+        "https://sichuan.scol.com.cn/ggxw/202405/82533592.html"
+      ],
+      "result": "印经分两人，纸页裁边，木版洗护，出错可以嵌字。",
+      "decision": "两层楼是记者所见。没有声称每印一页就洗版，也没有把新制印版的浸油与旧版保养合并。",
+      "limits": "未证单块木版连续流转、旧版是否继续使用。只回印经院附近看谷城，不指认具体工作间。",
+      "paragraphEvidence": [
+        [
+          "degeHands 清早穿集市、锣响、工人扛纸入门。",
+          "degeHands 窗边和二楼分工、两人对坐图说，普布揭纸推滚筒段。",
+          "degeHands 纸页裁切、刷色边图说。"
+        ],
+        [
+          "degeHands 一二楼分工、清洗雕版与涂酥油图说，degeRepair 末段交叉核养护。",
+          "degeRepair 末段彭措泽仁修版，剜下并另刻嵌字。",
+          "同上，收束在最小修复单位。"
+        ]
+      ],
+      "mapEvidence": "degeValley 首段及现有图钉范围，缩小只认色曲河谷的南北城带。",
+      "backToMap": {
+        "1": "dege-press"
+      }
+    },
+    {
+      "id": "laomudeng-names",
+      "topic": "村里的手艺",
+      "title": "老姆登，唱家谱的人去昆明认音标",
+      "question": "一份靠唱的家谱，为什么要到昆明请教懂国际音标的人？",
+      "query": [
+        "老姆登 江晓春 国际音标 家谱 胡伊文 昆明 走访",
+        "知子罗 八角楼 口弦 展陈 2026"
+      ],
+      "selected": [
+        "nuNames",
+        "nuMusic",
+        "nuLibrary",
+        "nuHills"
+      ],
+      "checkedAlso": [
+        "https://ynswtzb.gov.cn/info/30916"
+      ],
+      "result": "家谱按江晓春所说的父子联名理解，查书面音标和口语，另看知子罗的口弦。",
+      "decision": "火塘所唱是两人的作品，不能当作现场演唱家谱。按亲访稿用江晓春和张晓慧，另篇人名有别，未认定别名。",
+      "limits": "不外推两千年，不复述谱中人名，不把口弦认作江家竹口琴或把老照片认作江家照片。",
+      "paragraphEvidence": [
+        [
+          "nuNames 首段三月火塘、乐器和曲名。",
+          "nuNames 家谱项目配图前，nuMusic 守正创新传文化，父子联名归受访者。"
+        ],
+        [
+          "nuNames 家谱项目图前后，老人、书与音标。",
+          "nuNames 图后复原段，昆明求教。nuMusic 走访近两年及教学。"
+        ],
+        [
+          "nuLibrary 铁旋梯、老照片及口弦展陈段。"
+        ]
+      ],
+      "mapEvidence": "nuHills 匹知路与山腰，位置另据 pihe-valley，主角在老姆登，知子罗另看老县城。",
+      "backToMap": {
+        "1": "laomudeng",
+        "3": "zhiziluo"
+      },
+      "cover": "laomudeng",
+      "inText": {
+        "3": "landmark/zhiziluo"
+      }
+    },
+    {
+      "id": "zhimenda-fish",
+      "topic": "江河去向",
+      "title": "直门达，缆索上为什么吊着一条「鱼」？",
+      "question": "水文站用来测流的铅鱼怎样过河？科考队在哪儿找到刚孵出的鱼？",
+      "query": [
+        "直门达 水文站 铅鱼 2026 新华社",
+        "都江堰 流速仪 铅鱼 熊伟 王浩",
+        "直门达 2025 江源科考 启动 27日下午 小鱼 监测",
+        "流量 横断面 分段 流速面积法 水利 流速 平均流速 断面面积"
+      ],
+      "selected": [
+        "zhimendaLead",
+        "sectionFlow",
+        "flowRig",
+        "zhimendaSurvey",
+        "zhimendaNet"
+      ],
+      "checkedAlso": [
+        "https://app.xinhuanet.com/news/article.html?articleId=202604189e6a613cb8b94d678d523db76f541edb",
+        "https://www.qhnews.com/newscenter/system/2026/08/01/030591575.shtml"
+      ],
+      "result": "直门达铅鱼测流，调查在另一段时间的浅水区见两类鱼。",
+      "decision": "原站铅鱼由新华社直门达图说确认。仪器横渡是以都江堰原报核原理。两次报道分开，铅鱼影像未定年。",
+      "limits": "几毫米是鱼群中一部分，非记者所见那条的长度。未判到具体种、未点明采样位。",
+      "paragraphEvidence": [
+        [
+          "zhimendaLead 第 3、4 图图说，铅鱼用于直门达测流。",
+          "sectionFlow 正文第 146 页。解释流量的组成，不引用异地流量或仪器参数。",
+          "flowRig 中熊伟在柏条河介绍的实物，明写地点。"
+        ],
+        [
+          "zhimendaSurvey 首两段定日，zhimendaNet 采样和渔网。",
+          "zhimendaNet 队员伸手指出鱼，只到裂腹鱼类。",
+          "zhimendaSurvey 正文第 2 图前现场人员发言，几毫米限定有的。"
+        ]
+      ],
+      "mapEvidence": "zhimenda 为三江源河段代表点，直门达村为玉树河谷入口，图上仅看桥和两岸山脚。",
+      "backToMap": {
+        "2": "zhimenda"
+      },
+      "linkedFromPlaces": {
+        "1": [
+          "zhimenda",
+          "place"
+        ]
+      }
+    },
+    {
+      "id": "lijiang-water",
+      "topic": "江河去向",
+      "title": "大研古城，井水过三池，河水分三路",
+      "question": "三眼井用水有先后，三条河是怎么分的？谁在清晨下河？",
+      "query": [
+        "丽江古城 半月泉 2026 展演 三眼井 和丽菊",
+        "大研 三眼井 串联 规矩 邓建华",
+        "一脉清泉润古城 和乃清 张小秋 玉龙桥"
+      ],
+      "selected": [
+        "dayanPlayers",
+        "dayanPools",
+        "dayanRivers"
+      ],
+      "checkedAlso": [
+        "https://society.yunnan.cn/system/2026/10/13/034170035.shtml"
+      ],
+      "result": "半月泉社区复演，玉河下分三股，另有和乃清保洁实访。",
+      "decision": "一处池水串联，一处水系分流。10 月 14 日展演和两年前的 10 月 3 日劳动分开，人物喝水只在童年回忆。",
+      "limits": "没有把井接到玉河，未核当前水质、表演时刻或清扫班次。照片五孔桥不能代玉龙桥。",
+      "paragraphEvidence": [
+        [
+          "dayanPlayers 首段、17 人展演和游客反馈，记者 10 月 14 日所见。",
+          "dayanPools 检索从高向低串联。只写老规矩。"
+        ],
+        [
+          "dayanRivers 一脉清泉护古城，逆向追水。",
+          "同上，黑龙潭、玉河、玉龙桥、分流次序。"
+        ],
+        [
+          "dayanRivers 多措并举保水清，5:30 开始、9:00 现场。",
+          "同上，和乃清回忆与具体工作分开。"
+        ]
+      ],
+      "mapEvidence": "大研与黑龙潭两钉经纬及现有图录确认相对方位，卫星图不读三眼井。",
+      "backToMap": {
+        "2": "lijiang-black-dragon"
+      }
+    }
+  ],
+  "text": {
+    "degeHands": {
+      "label": "《南方人物周刊》大食、孟依依 · 窗边的印工与楼下的洗版工",
+      "url": "https://www.nfpeople.com/article/13125",
+      "published": "2024-09-09",
+      "evidence": "《南方人物周刊》大食、孟依依《德格印经院：工作也是修行》题下日期。2024 年 8 月下旬采访。清晨进院、楼层分工、普布推滚筒，另核大食的洗版、晾晒涂酥油和纸页裁边图说。末尾最新期刊日期无关。"
+    },
+    "degeRepair": {
+      "label": "《四川日报》吴晓铃、宁蕖 · 旧版的养护与彭措泽仁修版",
+      "url": "https://epaper.scdaily.cn/shtml/scrb/20240524/1013325.html",
+      "published": "2024-05-24",
+      "evidence": "《四川日报》2024-05-24 第 09 版天府周末，吴晓铃、宁蕖《32万余块雕版档案 汇成世界文化宝库的瑰宝》末段，旧版洗护、彭措泽仁剜字补字。同日四川在线 15:30:01 和 15:30:02 两版同文。"
+    },
+    "degeValley": {
+      "label": "德格县政府 · 色曲河谷里的县城",
+      "url": "https://www.dege.gov.cn/dgmj/article/157456",
+      "published": "2025-10-09",
+      "evidence": "德格县政府《最美县城——德格县城》题下 07:25:47，首段列雀儿山以西、金沙江支流色曲河下游峡谷，县城南北狭长。3240 米是县城概述值，经纬度只到整分，不作具体建筑或镇区图钉精确值。"
+    },
+    "zhimendaLead": {
+      "label": "新华社杜笑微等 · 直门达水文站的铅鱼和测流设备",
+      "url": "https://www.xinhuanet.com/20260417/3334fbcd4a194375b4eb3e01c00d1903/c.html",
+      "published": "2026-04-17",
+      "evidence": "新华社杜笑微、陈杰、宋积渊《“把脉”源头——三代水文人守护江源水文站70年》原页 22:08:34。首张夏景起数第 3、4 图的图说明确直门达铅鱼测流和仪器回收。次日客户端同文不续期，照片未标拍摄日。"
+    },
+    "flowRig": {
+      "label": "《人民日报海外版》王浩 · 铅鱼如何带着仪器测流，以都江堰灌区为例",
+      "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202604/27/content_30153241.html",
+      "published": "2026-04-27",
+      "evidence": "王浩《都江堰的春灌水，精准称出来》，《人民日报海外版》2026-04-27 第 02 版，水文测验员熊伟谈柏条河的缆索、铅鱼与流速仪。仅用以说明一种测流办法，未将该站配置、流量、色彩移到直门达。"
+    },
+    "zhimendaSurvey": {
+      "label": "新华社张阳、邱婧熠 · 直门达浅水里的幼鱼",
+      "url": "https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html",
+      "published": "2025-07-27",
+      "evidence": "新华社张阳、邱婧熠《2025年江源科考启动 持续追踪“中华水塔”保护现状》题下 22:56:08。首段写当日下午到通天河直门达，第 2 幅图前科考人员讲浅水区的两类鱼和刚孵出的幼鱼。"
+    },
+    "zhimendaNet": {
+      "label": "中国水利网郑浩伟、李博远 · 科考队的渔网与裂腹鱼",
+      "url": "https://www.chinawater.com.cn/ly/zj/202507/t20250728_1066679.html",
+      "published": "2025-07-28",
+      "evidence": "中国水利网郑浩伟、李博远《2025年江源综合科学考察启航》文末来源与日期。直门达站、采样铲、特制渔网和队员指给记者看的裂腹鱼类小鱼。首站调查日另据新华社 7 月 27 日报道。"
+    },
+    "dayanPlayers": {
+      "label": "丽江融媒和丽菊 · 半月泉边的生活展演",
+      "url": "https://www.lijiang.cn/article/182534.html",
+      "published": "2026-10-16",
+      "evidence": "和丽菊《三眼井边烟火暖：古城原住民演绎活态市井生活》，丽江网题下 10:18:34。10 月 14 日半月泉三眼井，首段、图说、17 名参演者和游客反馈段，属居民及社区工作人员演绎。"
+    },
+    "dayanPools": {
+      "label": "开屏新闻邓建华 · 大研三眼井的用水次序",
+      "url": "https://www.ccwb.cn/content/202304/05/c620331.html",
+      "published": "2023-04-05",
+      "evidence": "开屏新闻邓建华《法治观察｜丽江市检察机关：检察建议“掷地有声”，公益担当护民生福祉》正文题下 18:23:44。检索“从高向低串联”“用水公约”，说明三眼井分池用水的老规矩。"
+    },
+    "dayanRivers": {
+      "label": "丽江融媒张小秋 · 玉河分水与和乃清的清晨",
+      "url": "https://www.lijiang.cn/article/139284.html",
+      "published": "2024-10-16",
+      "evidence": "张小秋《一脉清泉润古城！丽江用心书写清水润城文章》丽江网题下 10:15:43。“一脉清泉护古城”黑龙潭经玉河、玉龙桥分水。“多措并举保水清”10 月 3 日早九时所见及和乃清自述。"
+    },
+    "nuNames": {
+      "label": "红星新闻胡伊文 · 江晓春回忆用国际音标读家谱",
+      "url": "https://static.cdsb.com/micropub/Articles/202503/fa5419000fb361e42b1d42d8d3b219d3.html",
+      "published": "2025-03-28",
+      "evidence": "红星新闻胡伊文《怒族音乐人恢复歌谣相传的“六十四代家谱”，把民族音乐唱到国家大剧院》原稿题下 12:40，页面 posttime 12:40:21。首段火塘、江晓春口述走访老人、昆明请教音标及教给学员。"
+    },
+    "nuMusic": {
+      "label": "《人民日报海外版》黄敬惟 · 江家小院里的父子联名",
+      "url": "https://paper.people.com.cn/rmrbhwb/pc/content/202504/17/content_30068442.html",
+      "published": "2025-04-17",
+      "evidence": "《人民日报海外版》2025-04-17 第 11 版黄敬惟《歌声飞过高黎贡山》，“守正创新传文化”首段和“复原家谱”段，江晓春讲父子联名及走访。与红星新闻同一轮媒体采访，不作第二份谱系证据。"
+    },
+    "nuLibrary": {
+      "label": "云南网李旭瑛 · 知子罗八角楼的老照片与口弦",
+      "url": "https://m.yunnan.cn/system/2026/02/26/033890321.shtml",
+      "published": "2026-02-26",
+      "evidence": "云南网李旭瑛《从闲置图书馆到文化坐标 知子罗八角楼镌刻怒江变迁》题下 20:28:00，楼的青灰砖墙、铁旋梯、旧图书馆与陈列的傈僳族口弦。"
+    },
+    "nuHills": {
+      "label": "《中国交通报》熊晓伟等 · 从匹河上山到老姆登、知子罗",
+      "url": "https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html",
+      "published": "2024-10-31",
+      "evidence": "《中国交通报》署名报道当日发布，写明匹知公路沿线的老姆登和知子罗。"
+    },
+    "sectionFlow": {
+      "label": "益阳市水利水电勘测设计研究院 · 断面分段与流量计算（正文第 146 页）",
+      "url": "https://jyzx.yiyang.gov.cn/TPFrame/AttachStorage2/202403/J1081/53d9c360-ac4a-4d45-bb0c-9857c535194f/f98c760c-786b-4ba0-bdb7-36e18f8d9067.pdf#page=153",
+      "published": "2024-01",
+      "evidence": "《益阳市资阳区迎丰灌区续建配套与节水改造项目实施方案》审定稿封面二〇二四年一月。流量计算原理、正文第 146 页横断面示意图与部分流量之和，表面流速须先折算为垂线平均流速。仅限通用原理。"
+    }
+  },
+  "photos": {
+    "search": [
+      {
+        "subject": "直门达村地点及河段封面",
+        "query": "site:commons.wikimedia.org Zhimenda Tongtian River Bridge Yushu 直门达；site:flickr.com Zhimenda Tongtian bridge；直门达村 称多县 摄 直本仓 村落 渡口 2025 2026",
+        "checked": [
+          "https://commons.wikimedia.org/wiki/Category:Tongtian_River",
+          "https://commons.wikimedia.org/wiki/Category:Road_bridges_in_Qinghai",
+          "https://www.qhnews.com/newscenter/system/2026/10/28/030627407.shtml",
+          "https://www.cqnews.net/1/detail/1149273471654383616/web/content_1149273471654383616.html",
+          "https://www.qhnews.com/newscenter/system/2026/08/01/030591631.shtml",
+          "https://www.xinhuanet.com/photo/20240720/2eae836ee8b3461dbb2db7dd1c4852d4/c.html"
+        ],
+        "note": "未找到可分发的同河段近五年地面照或封面。G109 和青藏铁路桥不是目标桥。旧缺直门达村仍缺，青海新闻网主图为采访人物，重庆报道另有楚玛尔河图。桥群仅用原有 2024 年河段外链。",
+        "evidence": [
+          "z-village-0.jpg",
+          "z-bridge-250.jpg"
+        ]
+      },
+      {
+        "subject": "铅鱼测流与设备回收",
+        "query": "直门达水文站 铅鱼 测流 2025 2026 记者 摄；七秩水文情 冯嘉珍 铅鱼 直门达水文站供图；直门达 流量测验 青海 摄影",
+        "checked": [
+          "https://www.xinhuanet.com/20260417/3334fbcd4a194375b4eb3e01c00d1903/c.html",
+          "https://app.xinhuanet.com/news/article.html?articleId=202604189e6a613cb8b94d678d523db76f541edb",
+          "https://www.sohu.com/a/1058088327_121106869",
+          "https://www.chinawater.com.cn/df/qh/202310/t20231028_888076.html"
+        ],
+        "note": "留缺。新华社 2026-04-17 首发原页正文第 3 图为铅鱼测流，第 4 图为回收设备，两图只署新华社发，未给拍摄时间、摄影者。4 月 18 日客户端同图。青海水利 2026-08-03 正文第 4 图铅鱼由站方供图，也未核到原片时间，前图为上世纪九十年代。不能借报道日期或其他站点照片替代。",
+        "evidence": [
+          "z-early-0.jpg",
+          "z-early-1750.jpg",
+          "z-early-2650.jpg",
+          "z-qh-i6.jpg"
+        ]
+      },
+      {
+        "subject": "直门达鱼类生态监测",
+        "query": "直门达 鱼类 江源科考 郑浩伟 7 月；2025 年江源综合科学考察 启动 首日 直门达 武汉 通天河；7月27日 直门达 鱼类",
+        "checked": [
+          "https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html",
+          "https://www.chinawater.com.cn/ly/zj/202507/t20250728_1066679.html",
+          "https://www.xinhuanet.com/photo/20240726/54ad04963e314d2aa8322afa6a656f94/c.html?page=6"
+        ],
+        "note": "两份同一首站的署名报道分列。2024 年组照同题另含其他采样地，搜索命中的第 6 页为牦牛，未按摘要误收。",
+        "evidence": [
+          "z-date-i16.jpg",
+          "z-fish-i3.jpg",
+          "z24-420.jpg"
+        ]
+      },
+      {
+        "subject": "大研古城地点和封面",
+        "query": "site:commons.wikimedia.org 丽江古城 大水车 2026 水道；Canals in Lijiang；Old Town of Lijiang 20260226",
+        "checked": [
+          "https://commons.wikimedia.org/wiki/Category:The_waterwheel_and_screen_wall_in_Lijiang_Old_Town",
+          "https://commons.wikimedia.org/wiki/Category:Canals_in_Lijiang",
+          "https://commons.wikimedia.org/wiki/File:20260226_Old_Town_of_Lijiang_10.jpg",
+          "https://commons.wikimedia.org/wiki/File:丽江古城大水车_2026-04-01_05.jpg",
+          "https://commons.wikimedia.org/wiki/File:丽江古城大水车_2026-04-01_03.jpg",
+          "https://www.flickr.com/photos/32916425@N04/55213257021/"
+        ],
+        "note": "可按 CC BY 4.0 用水车 03。02 右侧杂物较多，05 近景遮挡，旧有古城夜街可保留地点用途。",
+        "evidence": [
+          "l-wh03-0.jpg",
+          "l-wh02-0.jpg",
+          "wheel-0.jpg",
+          "l-cover-0.jpg"
+        ]
+      },
+      {
+        "subject": "半月泉三眼井与井边浣衣",
+        "query": "site:commons.wikimedia.org 半月泉 三眼井 丽江；site:flickr.com Three Wells Lijiang；半月泉 光义社区 10月14日 和丽菊；原住民演绎活态市井生活；丽江三眼井 拍摄时间 游记",
+        "checked": [
+          "https://www.lijiang.cn/article/182534.html",
+          "https://ljw.e.lijiang.cn/news/travel/article/182534.html",
+          "https://society.yunnan.cn/system/2026/10/13/034170035.shtml",
+          "https://www.ccwb.cn/content/202304/05/c620331.html",
+          "https://you.ctrip.com/travels/lijiang32/4154199.html"
+        ],
+        "note": "留缺。和丽菊的 2026-10-14 展演写明半月泉三眼井，正文首组题注写浣衣等演绎，浏览器打开原文时图片主机 static.lijiang.cn 返回 403，不能计为实看。云南网 10 月 13 日文章首图王子豪摄，画面可辨半月泉、塑像和游客，但原片无日期，不能借用 10 月 14 日的另一场。开屏为受访者供图，携程未指具体哪口井。",
+        "evidence": [
+          "l-half-0.jpg",
+          "l-yn-220.jpg"
+        ]
+      },
+      {
+        "subject": "水道保洁",
+        "query": "丽江古城 河道 保洁 摄 和乃清；古城大水车 小记者 观摩环卫工人清理河道 皮秀清；一脉清泉润古城 张小秋",
+        "checked": [
+          "https://www.lijiang.cn/article/139284.html",
+          "https://lijiang.yunnan.cn/system/2024/10/16/033268805.shtml",
+          "https://www.edehong.com/xinwen/znlgc/2025/1027/233208.html"
+        ],
+        "note": "可外链 2025 年活动，2024 年采访照片仍缺。张小秋的丽江网原稿图片未加载，云南网刊本第 2 图可看大水车下的水桶和工人，图注未将人物和拍摄日绑定到 10 月 3 日，不作当日照片。",
+        "evidence": [
+          "l-clean-i5.jpg",
+          "l-reprint-i9.jpg",
+          "l-work-0.jpg"
+        ]
+      },
+      {
+        "subject": "老姆登地点与封面",
+        "query": "site:commons.wikimedia.org Laomudeng Nujiang Yunnan village；site:flickr.com 老姆登 村庄 2024 2025",
+        "checked": [
+          "https://commons.wikimedia.org/wiki/Category:Laomudeng",
+          "https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%A7%86%E7%99%BB_-_2024-06-01.jpg",
+          "https://www.flickr.com/photos/rpflowershots/55496329787"
+        ],
+        "note": "复核现有 2024-06-01 CC BY-SA 4.0 原片，可用作村落环境封面。",
+        "evidence": [
+          "ncover-0.jpg",
+          "ncover-1040.jpg"
+        ]
+      },
+      {
+        "subject": "老姆登口述和教学",
+        "query": "老姆登 家谱 教唱 学生 公开教学 传习 怒族 口述 摄；怒族 口传家谱 教学 进校园 传习馆 现场 2024 2025 2026",
+        "checked": [
+          "https://paper.people.com.cn/rmrbhwb/pc/content/202504/17/content_30068442.html",
+          "https://www.kunming.cn/news/c/2026-02-20/14019951.shtml",
+          "https://sfe.nwpu.edu.cn/info/1173/14005.htm",
+          "http://www.yn.xinhuanet.com/20240611/0117c49def69451f9f83ac23d5ab223f/c.html"
+        ],
+        "note": "留缺。《人民日报海外版》2025-04-17 第 11 版该报道首图为黄敬惟摄演奏画面，未见学生听课和原片日期。昆明信息港刊登的活动报道第 3 图为尹馨摄吹奏口弦。另查非遗展演、大学实践，未确认同地同活动的家谱口述教学。仅记录公开活动，不作住址、亲属或谱系推断。",
+        "evidence": [
+          "n-lead-i7.jpg",
+          "n-pub-i7.jpg",
+          "n-xin-i13.jpg"
+        ]
+      },
+      {
+        "subject": "共用许可排查",
+        "query": "site:commons.wikimedia.org Dêgê County / Derge Parkhang / 更庆镇 / 更庆寺 / Sangdui Town / 桑堆镇；site:flickr.com Gonchen monastery Dege / Sangdui town Creative Commons",
+        "checked": [
+          "https://commons.wikimedia.org/wiki/Category:D%C3%AAg%C3%AA_County",
+          "https://commons.wikimedia.org/wiki/Category:Derge_Parkhang",
+          "https://commons.wikimedia.org/wiki/Category:Sangdui_Town",
+          "https://flickr.com/photos/reurinkjan/12606117494/"
+        ],
+        "note": "未找到日期、许可、目标三项均合格的可嵌入图。Commons 德格县目录含八邦等异地，印经院为旧照或同源裁图。桑堆镇乡驻地照片为 2012 年。Flickr 检到 2013 年僧人旧照。",
+        "evidence": [
+          "DegeCommons-1270.jpg",
+          "PressCommons-1190.jpg",
+          "SangCommons-1150.jpg"
+        ]
+      },
+      {
+        "subject": "更庆镇地点与观景",
+        "query": "德格县城 摄 2025 2026 县城全景；德格县城 site:meipian.cn 俯瞰 街头 县城 2025 2026 游记；更庆镇 俯瞰 远望 观景台",
+        "checked": [
+          "https://www.dege.gov.cn/tsdg/article/157333",
+          "https://www.meipian.cn/5ggndxvd",
+          "https://www.meipian.cn/5ijl6aks",
+          "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=2"
+        ],
+        "note": "政府全景仅有上网日期。新华社第 1、2 图为印经院航拍。地点采用候选表的地面原图。未核得指定观景机位与视线目标。",
+        "evidence": [
+          "xinhua-0.jpg",
+          "press1-420.jpg",
+          "townsearch-0.jpg"
+        ]
+      },
+      {
+        "subject": "更庆寺地点与观景",
+        "query": "更庆寺 大殿 德格 游记 现场 2025 2026；从更庆寺 俯瞰 德格县城；印经院 屋顶 远眺 更庆寺；Derge Gonchen monastery；デルゲ 更慶寺 旅行記",
+        "checked": [
+          "https://sj.scpo.cn/detail/69141",
+          "https://www.qings.com/memory/onroad/409337/",
+          "https://fo.ifeng.com/c/8cCbHqE4SUI",
+          "https://www.sina.cn/news/detail/5346785352484784.html",
+          "https://gs.ctrip.com/html5/you/sight/dege3140/1418369.html",
+          "https://note.com/kihachi_antique/n/n4a32d84509b0?hl=en"
+        ],
+        "note": "地点和观景均留缺。轩视界 69141 为 RM，未标拍摄时间。青の日记主殿图已在 2021-10-24 发出。凤凰网 2024-08-20 首图题为更庆寺，前景与新华社印经院正门一致，未载拍摄时间。Wangliren 图 9 未指认主殿，不能据文章同时提到两地推断机位。携程混有印经院内容，喜八为多次探访回忆。",
+        "evidence": [
+          "gallery-0.jpg",
+          "archive-0.jpg",
+          "archive-i7.jpg",
+          "newstem-190.jpg",
+          "press1-420.jpg",
+          "sinadege-i10.jpg",
+          "viewtem-0.jpg",
+          "templesearch-0.jpg"
+        ]
+      },
+      {
+        "subject": "德格印经院两项工序",
+        "query": "德格印经院 印刷 2025 2026 摄；德格印经院 洗版 清洗 经版 摄 -沈伯韩；更庆寺 德格 洗版 组图 法会",
+        "checked": [
+          "https://www.scph.cn/media/3697733",
+          "https://www.xinhuanet.com/culture/20240510/b2fdafadc3424001b683b54eb9961911/c.html?page=6",
+          "https://ganzi.scol.com.cn/xsztc/202604/83243745.html",
+          "https://www.sina.cn/news/detail/5346785352484784.html",
+          "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6"
+        ],
+        "note": "新华社 2024 年 5 月发稿洗版图单图日期 2021-10-03，已过期。四川在线 2026 年复工报道为筹备场面，未明确单图拍摄日。C视觉回廊不替代工序。印刷首选新华社，洗版取自当日行程原帖，均不作县城照片。",
+        "evidence": [
+          "scph-0.jpg",
+          "spring-0.jpg",
+          "press5-420.jpg",
+          "press7-420.jpg",
+          "sinadege-i3.jpg",
+          "press6-420.jpg"
+        ]
+      }
+    ],
+    "selected": {
+      "dege-printing-blocks": {
+        "1": {
+          "source": "沈伯韩 · 新华社",
+          "url": "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6",
+          "takenOn": "2024-11-02",
+          "dateEvidence": "2024 年 11 月 3 日组图第 6 页，图注直接给出 11 月 2 日、德格印经院、使用院藏印版印刷和拍摄人。",
+          "role": "illustration",
+          "title": "印版上方，工人正把纸揭起来（第 6 图）"
+        },
+        "2": {
+          "source": "Wangliren · 新浪",
+          "url": "https://www.sina.cn/news/detail/5346785352484784.html",
+          "takenOn": "2026-09-24",
+          "dateEvidence": "本人记录的当日上午行程明确列出德格印经院洗版。第 2 张可见戴着胶手套的工人在长槽边洗版，前后为进门和院内作业。署名取原帖账号，日期据行程，未见逐图时间戳。",
+          "role": "illustration",
+          "title": "戴胶手套的工人在长槽边洗版（第 18 天横向组图第 2 图）"
+        }
+      },
+      "zhimenda-fish": {
+        "2": {
+          "source": "邱婧熠 · 新华社",
+          "url": "https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html",
+          "takenOn": "2025-07-27",
+          "dateEvidence": "首段和次段明确本年 7 月 27 日下午通天河直门达河段开展采样，紧接当日观察，图注为刚孵化不久的高原特有鱼类。",
+          "role": "illustration",
+          "title": "手套指向白色网面上的小鱼（第 2 图）"
+        }
+      },
+      "lijiang-water": {
+        "3": {
+          "source": "皮秀清 · 丽江融媒，德宏网刊载",
+          "url": "https://www.edehong.com/xinwen/znlgc/2025/1027/233208.html",
+          "takenOn": "2025-10-25",
+          "dateEvidence": "图注点明小记者团在古城大水车旁观摩清理河道，紧接的活动说明明确 10 月 25 日清晨，2025 年 10 月 27 日刊载。",
+          "role": "illustration",
+          "title": "大水车旁，一名保洁员拿着长杆站在河里（第 1 图）"
+        }
+      }
+    },
+    "embedded": [
+      {
+        "subject": "大研古城",
+        "role": "封面首选，水车与水道环境",
+        "source": "Jeremy Thompson · Flickr / Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:丽江古城大水车_2026-04-01_03.jpg",
+        "original": "https://www.flickr.com/photos/32916425@N04/55213257021/",
+        "title": "丽江古城大水车 2026-04-01 03.jpg",
+        "figure": "Commons 单张，原组 03",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "takenOn": "2026-04-01",
+        "dateEvidence": "原帖 Taken on April 1, 2026，Commons 原片 Date and time of data generation 12:24，同日。Flickr 上传日期为 4 月 17 日。",
+        "originalSize": [
+          4080,
+          3072
+        ],
+        "note": "两座木轮、石座和前方浅水均可见。图 05 轮辐遮住大部分水面。可与清理河道一节对应，不能指认保洁工、井池或分流口。按 CC BY 4.0 标作者、来源、许可及所作修改。"
+      }
+    ],
+    "limits": "现有老姆登村与知子罗分别作环境封面、旧县城段落，不能指认当事人或馆藏。水车图没有分水口，清理河道的 2025 年照片不能指认 2024 年受访者。铅鱼照片没有拍摄日期。两篇作坊旧稿内汤堆做坯与盐台刮盐各有手上动作和地点实拍，保留原篇。"
+  }
+}

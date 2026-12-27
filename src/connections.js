@@ -46,7 +46,7 @@ const placeConnections = {
   "jitang":[["banda-town","往南到邦达镇，看两条国道在哪里相接"]],
   "quzika":[["upper-yanjing","沿江向南，找上盐井村的坡地"]],
   "upper-yanjing":[["salt","向西下到澜沧江边，近看晒盐台"]],
-  "old-lijiang":[["lijiang-black-dragon","沿古城北缘，找山脚的黑龙潭"],["shuhe","向西北看束河古镇，找山脚和田地的交界"]],
+  "old-lijiang":[["lijiang-black-dragon","沿古城北缘，找山脚的黑龙潭","photo"],["shuhe","向西北看束河古镇，找山脚和田地的交界"]],
   "lijiang-black-dragon":[["shuhe","往西北看束河古镇，找连着山脚的街区"]],
   "shuhe":[["baisha-town","向北看白沙古镇，找两镇之间的田地"]],
   "baisha-town":[["lashizhen","越过西南面的山梁，找拉市海边的拉市镇"],["yulong","沿坝子北缘仰望玉龙雪山，找林带上方的山脊"]],
@@ -445,6 +445,19 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "dege-printing-blocks":{
+    1:["dege-press","从印经院看县城的两条河谷","缩小地图，向西找支谷接上色曲河的地方。顺着色曲河往北看，街区一直伸到山脚下。"]
+  },
+  "zhimenda-fish":{
+    2:["zhimenda","看直门达桥下的河弯","找出横跨河面的公路桥。桥上游的河道沿山脚向东南流，到了桥边转向南。"]
+  },
+  "lijiang-water":{
+    2:["lijiang-black-dragon","在古城北边找黑龙潭","先看潭边哪一侧紧挨山脚，再向西南看，大研古城的屋顶就在那边。","photo"]
+  },
+  "laomudeng-names":{
+    1:["laomudeng","从老姆登村往西看","把地图缩小。村子的西边，山坡一直降到怒江岸边。河对岸又是一面陡坡。"],
+    3:["zhiziluo","到知子罗找旧县城","沿着山腰向北找老姆登。两处的房屋都聚在江面以上的缓坡上。"]
+  },
   "lixiao-road":{
     1:["bipeng-gate","在毕棚沟口辨认两条山谷","沟口往南，支谷通向毕棚沟。往西看，通往庄房村的谷地绕过了山脚。"],
     2:["lixiao-west","从小金洞口看大二普沟","雪坡夹着灰褐色的谷底，往西南，两边的山脚渐渐分开。"],

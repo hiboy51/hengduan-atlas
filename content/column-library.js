@@ -1,4 +1,19 @@
 const columnSources = {
+  degeHands: ["《南方人物周刊》大食、孟依依 · 窗边的印工与楼下的洗版工","https://www.nfpeople.com/article/13125"],
+  degeRepair: ["《四川日报》吴晓铃、宁蕖 · 旧版的养护与彭措泽仁修版","https://epaper.scdaily.cn/shtml/scrb/20240524/1013325.html"],
+  degeValley: ["德格县政府 · 色曲河谷里的县城","https://www.dege.gov.cn/dgmj/article/157456"],
+  zhimendaLead: ["新华社杜笑微等 · 直门达水文站的铅鱼和测流设备","https://www.xinhuanet.com/20260417/3334fbcd4a194375b4eb3e01c00d1903/c.html"],
+  flowRig: ["《人民日报海外版》王浩 · 铅鱼如何带着仪器测流，以都江堰灌区为例","https://paper.people.com.cn/rmrbhwb/pc/content/202604/27/content_30153241.html"],
+  zhimendaSurvey: ["新华社张阳、邱婧熠 · 直门达浅水里的幼鱼","https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html"],
+  zhimendaNet: ["中国水利网郑浩伟、李博远 · 科考队的渔网与裂腹鱼","https://www.chinawater.com.cn/ly/zj/202507/t20250728_1066679.html"],
+  dayanPlayers: ["丽江融媒和丽菊 · 半月泉边的生活展演","https://www.lijiang.cn/article/182534.html"],
+  dayanPools: ["开屏新闻邓建华 · 大研三眼井的用水次序","https://www.ccwb.cn/content/202304/05/c620331.html"],
+  dayanRivers: ["丽江融媒张小秋 · 玉河分水与和乃清的清晨","https://www.lijiang.cn/article/139284.html"],
+  nuNames: ["红星新闻胡伊文 · 江晓春回忆用国际音标读家谱","https://static.cdsb.com/micropub/Articles/202503/fa5419000fb361e42b1d42d8d3b219d3.html"],
+  nuMusic: ["《人民日报海外版》黄敬惟 · 江家小院里的父子联名","https://paper.people.com.cn/rmrbhwb/pc/content/202504/17/content_30068442.html"],
+  nuLibrary: ["云南网李旭瑛 · 知子罗八角楼的老照片与口弦","https://m.yunnan.cn/system/2026/02/26/033890321.shtml"],
+  nuHills: ["《中国交通报》熊晓伟等 · 从匹河上山到老姆登、知子罗","https://www.zgjtb.com/zhitong/2024-10/31/content_437607.html"],
+  sectionFlow: ["益阳市水利水电勘测设计研究院 · 断面分段与流量计算（正文第 146 页）","https://jyzx.yiyang.gov.cn/TPFrame/AttachStorage2/202403/J1081/53d9c360-ac4a-4d45-bb0c-9857c535194f/f98c760c-786b-4ba0-bdb7-36e18f8d9067.pdf#page=153"],
   roadValleys: ["阿坝州公路管理局 · 理县至小金段沿线沟谷","https://abazhou.gov.cn/abazhou/c109690/202309/2a6ef2940cbc46b9bacf5ec9868e07a9.shtml"],
   qionglaiTunnel: ["理县政府 · 邛崃山隧道工程长度","https://www.ablixian.gov.cn/lxrmzf/c100051/202310/7f4f719be6374298bc0003ace6acfe70.shtml"],
   woriValleys: ["李忠东、李馨宇 · 沃日河与结斯沟等支谷","https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml"],
@@ -384,6 +399,53 @@ const columnLibrary = {
     },
     sources: [columnSources.meilong, columnSources.meilongMechanism, columnSources.oldLake],
     related: ["cuopu-sisters","lixiao-road"]
+  }, {
+    id: "zhimenda-fish",
+    title: "直门达，缆索上为什么吊着一条「鱼」？",
+    summary: "通天河上，一条沉甸甸的「鱼」横着过河。岸边的浅水里，另一条鱼小得落进网里都难看见。",
+    place: "zhimenda",
+    entry: ["zhimenda-village","zhimenda"],
+    sections: [
+      ["铅鱼横着走，河水往下流", [
+        "直门达水文站有一条用来测流的「铅鱼」。新华社拍到过它下水工作。要算出通天河每秒流过多少水，只在岸边测一次流速，行吗？",
+        "河心和岸边，水深和流速都可能不同。想象从一岸到另一岸，给河水切出一个横截面，再把它分成许多竖长条。每一条的面积乘上它的平均流速，就是这一小段每秒通过的水量。把各段的数加起来，才是整条河的流量。",
+        "怎样换位置量流速？在都江堰灌区的柏条河，水文测验员熊伟给《人民日报海外版》记者看过一套装置。缆索横跨河面，铅鱼的尾部装着流速仪。操作员按下按钮，铅鱼降进水里，带着仪器从河的一边往另一边走。"
+      ]],
+      ["岸边的浅水里", [
+        "2025 年 7 月 27 日下午，江源科考队到了直门达。有人拿铲子在河边采砂，有人装水样。中国水利网的两位记者留意到，另有队员拿着一张特制的渔网，一次次往水里捞。",
+        "队员伸手指了指，记者这才看见，网里藏着一条小鱼。按记者的记录，它属于裂腹鱼类。",
+        "科考队员告诉新华社记者，当天下午在岸边浅水里，除了裂腹鱼，他们还找到了细尾高原鳅。有些小鱼刚孵化不久，身长只有几毫米。"
+      ]]
+    ],
+    fieldReferences: {
+      1: ["zhimenda","place"]
+    },
+    sources: [columnSources.zhimendaLead, columnSources.sectionFlow, columnSources.flowRig, columnSources.zhimendaSurvey, columnSources.zhimendaNet],
+    related: ["yushu-otters"]
+  }, {
+    id: "lijiang-water",
+    title: "大研古城，井水过三池，河水分三路",
+    summary: "半月泉边，有人打水，有人洗菜，有人洗衣。只看池子里水往哪边流，能猜出洗衣的人站在哪一头吗？",
+    place: "old-lijiang",
+    entry: ["old-lijiang","lijiang-black-dragon"],
+    sections: [
+      ["洗衣的人在下头", [
+        "2026 年 10 月 14 日，半月泉三眼井旁，几个人在井边干活，旁边还有人下棋。一些游客看了好一会儿才发觉，眼前是光义社区的居民和工作人员在演儿时的生活。",
+        "泉水从高往低，依次流过三个池子。按老规矩，人们在泉眼跟前那池打水喝，往下挪一池洗菜，再往下才洗衣裳。"
+      ]],
+      ["过了玉龙桥，水分头走", [
+        "沿着古城的西河、中河、东河，随便挑一条往上游找，最后都能找到玉河。",
+        "城北黑龙潭的水沿玉河向南流。过了玉龙桥，一股水分成三股，各走各的。进了古城，河水还会分成许多细流，有的穿墙进了人家。"
+      ]],
+      ["清晨五点半，带上火钳", [
+        "2024 年 10 月 3 日早上九点，丽江融媒记者张小秋见到和乃清时，她正站在河里，拿着垃圾桶和火钳，清理水面上的漂浮物。她和同事清晨五点半就下了河。",
+        "除了收拾水面，她们还得捞起沉到河底的东西，刷掉黏在河道里的污物。和乃清从小在古城长大。她记得，小时候口渴了，就从河里捧水喝。"
+      ]]
+    ],
+    sources: [columnSources.dayanPlayers, columnSources.dayanPools, columnSources.dayanRivers],
+    fieldPhotos: {
+      2: {key:"lijiang-water", caption:"大研古城的水车，左边的大轮高过屋檐，右边小轮的石座伸进河里"}
+    }
   }]},
   wetlands: {title: "湖边细看", articles: [{
     id: "five-flower-water",
@@ -697,5 +759,49 @@ const columnLibrary = {
     ],
     sources: [columnSources.wineInterview, columnSources.wineHarvest, columnSources.wineLabels, columnSources.wineChinese, columnSources.winePku],
     related: ["salt-and-caravan-valleys"]
+  }, {
+    id: "dege-printing-blocks",
+    title: "德格印经院，木版上刻错一个字怎么改？",
+    summary: "二楼窗边，两个人面对面坐着印经。一张纸揭起来，纸和木版就分了路。",
+    place: "dege-press",
+    entry: ["dege-press","dege-town"],
+    sections: [
+      ["先看一双手，再看另一双", [
+        "2024 年 8 月，《南方人物周刊》的记者顺着德格县城的缓坡走过早市，来到印经院门口。开门的锣一响，扛着藏纸的工人和前来朝拜的人一起进了院子。",
+        "二楼的工匠挨着窗户坐。看一页经书怎样印出来，眼睛得跟着两双手走。一人取来木版，在凸起的字上刷墨。对面的人铺开藏纸，推过裹着布的滚筒，揭起纸页。这时，搭档已经可以换版了。",
+        "印好的纸页摞起来，裁齐，沿着边刷上一道颜色。"
+      ]],
+      ["从一楼的水槽到二楼的晾版处", [
+        "在一楼，裁纸和洗木版各有一处地方。洗过的木版拿到楼上晾。摄影记者大食还拍下了工人往版上涂酥油的情景。",
+        "有的旧版还得请彭措泽仁动刀。据《四川日报》报道，早年有些木版校对得不够仔细。彭措泽仁修版，第一件事是逐字校读。",
+        "找出一个错字，他用刻刀把那一小块木头剜下来。另取一小块木头，刻好正确的字，嵌回原处。"
+      ]]
+    ],
+    sources: [columnSources.degeHands, columnSources.degeRepair, columnSources.degeValley]
+  }, {
+    id: "laomudeng-names",
+    title: "老姆登，唱家谱的人去昆明认音标",
+    summary: "江晓春和张晓慧在怒江边走访老艺人，想把一份快要失传的家谱重新唱出来。有位老人曾在书上记下那些名字，夫妻俩却得先弄懂他用的记号。",
+    place: "laomudeng",
+    entry: ["laomudeng","zhiziluo"],
+    image: "laomudeng",
+    sections: [
+      ["父亲的名，孩子的姓", [
+        "2025 年 3 月的一个晚上，老姆登村的江家小院里，江晓春和妻子张晓慧围着火塘，弹达比亚，吹竹口琴，唱起自己写的《老姆登之夜》。",
+        "江晓春还向来访的记者讲起另一首歌。怒族的「六十四代家谱」靠歌谣一代代传下来。按他讲的父子联名习惯，父亲的名，到了孩子这一辈就成了姓。听到一个熟悉的名字再出现，两代人就接上了。"
+      ]],
+      ["老人留在书上的记号", [
+        "到夫妻俩想把歌谣找回来时，村里的老人也记不全这串名字了。两人挨家走访老艺人，找来文献比对。江晓春告诉红星新闻记者胡伊文，有位老人曾把家谱记在自己的书上，用的是国际音标。",
+        "江晓春去了昆明，找到懂音标的老师，拿书上记下的读音和自己的母语一个个对。复原这首歌谣，夫妻俩花了近两年。后来，江晓春又把它教给学员，带进学校。"
+      ]],
+      ["山腰上的旧图书馆", [
+        "从老姆登沿山腰往南到知子罗，能找到一座青灰砖墙的八角楼，楼里有铁旋梯。这里原来是碧江县图书馆。如今，旧图书馆里陈列着老照片、麻布和农具，还有一件小乐器，傈僳族的口弦。"
+      ]]
+    ],
+    fieldPhotos: {
+      3: {key:"zhiziluo", caption:"从空中看知子罗，旧县城的街道和房屋挤在山坡上"}
+    },
+    sources: [columnSources.nuNames, columnSources.nuMusic, columnSources.nuLibrary, columnSources.nuHills],
+    related: ["nujiang-villages"]
   }]}
 };
