@@ -205,7 +205,7 @@
   #hengduan-atlas.folio:not([data-journal]) .atlas:has(.locator-controls:not([hidden])){
     grid-template-columns:minmax(0,1fr) max(206px,32%);gap:0;padding:0;
   }
-  #hengduan-atlas.folio .atlas:has(.locator-controls:not([hidden])) .mobile-map-switch{
+  #hengduan-atlas.folio .atlas .mobile-map-switch{
     grid-template-columns:2fr 3.3fr;container:reading-switch / inline-size;
   }
   @container reading-switch (width < 9.5rem){

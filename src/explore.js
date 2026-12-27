@@ -264,6 +264,7 @@ function restoreExplore(saved){
       uiMotion.stop();
       exploreDialog.close();
       savedList.close();
+      if(document.activeElement===document.body) exploreTrigger.focus({preventScroll:true});
       composing=false;
     }
     syncExplorationExits();
@@ -285,6 +286,11 @@ function restoreExplore(saved){
   }
   exploreTrigger.setAttribute('aria-expanded','true');
   savedList.restore(saved);
+  const previous=!saved.list&&exploreList.querySelector('[aria-current=true]');
+  if(previous){
+    const row=previous.getBoundingClientRect(),list=exploreScroll.getBoundingClientRect();
+    if(row.top<list.bottom&&row.bottom>list.top) previous.focus({preventScroll:true});
+  }
 }
 // Both search results and nearby links open the same camera and map route.
 // Only the dialog should replace the remembered search selection.
@@ -495,6 +501,11 @@ exploreTrigger.addEventListener('click',event=>{
 exploreDialog.addEventListener('keydown',event=>{
   if(composing||event.isComposing||event.altKey||event.ctrlKey||event.metaKey)return;
   const row=event.target.closest('[data-destination]');
+  if(row&&(event.key==='Home'||event.key==='End')){
+    event.preventDefault();
+    (event.key==='Home'?exploreList.firstElementChild:exploreList.lastElementChild).focus();
+    return;
+  }
   const next=event.key==='ArrowDown'?(row?row.nextElementSibling:
     event.target===exploreInput&&exploreList.querySelector('[data-destination]')):
     event.key==='ArrowUp'&&row&&(row.previousElementSibling||exploreInput);

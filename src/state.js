@@ -122,13 +122,35 @@ function currentMapPose(){
   return {camera:{...(flight?.savedPose||flight?.to||camera)},vertical:flight?.toVertical??vertical};
 }
 
+// Map links are recreated when the reader returns. A section can point to
+// the same place as another section, so retain both parts of the origin.
+function readingLinkKey(node){
+  if(!node) return null;
+  if(node===columnExample) return 'example';
+  if(node.matches('.trip-article')) return 'article';
+  if(node.dataset.tripTarget) return (node.closest('.column-section')?.id||'place')+':'+node.dataset.tripTarget;
+  if(node.dataset.groupSelect) return 'group:'+node.dataset.groupSelect;
+  if(node.dataset.nearby) return 'nearby:'+node.dataset.nearby;
+  return null;
+}
+function restoreReadingLink(key){
+  if(!key||exploreDialog.open) return;
+  const pane=columnView.hidden?readingPanel:columnView;
+  if(pane.inert) return;
+  const link=Array.from(pane.querySelectorAll('a,button')).find(node=>readingLinkKey(node)===key);
+  if(!link) return;
+  const bounds=pane.getBoundingClientRect(),box=link.getBoundingClientRect();
+  if(box.height&&box.top<bounds.bottom&&box.bottom>bounds.top) link.focus({preventScroll:true});
+}
+
 function navigationSnapshot(){
   const background=atlasRoute(),trail=exploreRoute();
   return {
     ...(routePack?{pack:routePack.version}:{}),
+    ...atlasPhotoViewer.snapshot(),
     route:trail||background,background:trail?background:null,depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
-    journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),
+    journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),readingLink:readingLinkKey(document.activeElement),
     map:flight?.locatorReset?{...state,locatorLayout:null}:{...state},...currentMapPose(),
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
     query:placeQuery.value,category:category.value,
@@ -152,6 +174,8 @@ function scheduleNavigationSnapshot(){
 
 function navigateAtlas(apply,replace=false){
   if(navigationInProgress) return apply();
+  const origin=document.activeElement;
+  const keyboard=origin?.matches(':focus-visible')&&(exploreDialog.open||stopList.contains(origin)||readingLinkKey(origin));
   saveNavigationSnapshot();
   const source=visibleMapDeparture();
   const previous=atlasRoute();
@@ -183,6 +207,11 @@ function navigateAtlas(apply,replace=false){
     }
     if(!state.group||destination.group!==state.group) lastGroupMember=null;
     labelReturnButtons();
+    if(keyboard&&columnView.hidden&&state.mode==='places'&&(state.place||state.group)){
+      const heading=compactSection.matches?root.querySelector('#ha-mobile-place-type'):title;
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
     if(replace) saveNavigationSnapshot();
     else history.pushState({atlas:navigationSnapshot()},'',route);
   }else{
@@ -301,6 +330,12 @@ function restoreAtlasLocation(snapshot,initial=false){
     if(!member||map.area!==groupDetailArea(member,group))snapshot=null;
   }
   const validSnapshot=route===requested&&snapshot?.route===location.hash;
+  const samePage=!initial&&validSnapshot&&!snapshot.explore&&snapshot.route===atlasRoute()&&snapshot.depth===navigationDepth;
+  if(!initial&&mediaDialog.open){
+    atlasPhotoViewer.dismiss(samePage);
+    if(samePage&&!snapshot.media)return;
+  }
+  if(samePage&&snapshot.media&&!exploreDialog.open&&atlasPhotoViewer.reopen(snapshot.media))return;
   const shared=validSnapshot?null:sharedExplore(route);
   const outside=routePack&&shared&&route!==requested;
   if(validSnapshot&&snapshot.background&&snapshot.explore)route=new URLSearchParams(snapshot.background.slice(1));
@@ -392,6 +427,7 @@ function restoreAtlasLocation(snapshot,initial=false){
           columnView.scrollTop=snapshot.journalScroll||0;
         }
         scrollAtlasTo(snapshot.scroll.window);
+        if(back) restoreReadingLink(snapshot.readingLink);
         if(columnView.hidden&&!state.place&&!state.preview&&!state.group&&state.mode==='places') placeQuery.focus({preventScroll:true});
       });
       queueRender();
@@ -402,6 +438,7 @@ function restoreAtlasLocation(snapshot,initial=false){
   }
   labelReturnButtons();
   restoreExplore(validSnapshot?snapshot.explore:shared);
+  if(validSnapshot&&snapshot.media&&!snapshot.explore)atlasPhotoViewer.reopen(snapshot.media);
   if(outside)exploreDialog.querySelector('[role=status]').textContent='这份离线图集里没有这一项。请从「'+routePack.title+'」重新选。';
   if(!validSnapshot) saveNavigationSnapshot();
   if(!initial) uiMotion.changed(previousPage,back);

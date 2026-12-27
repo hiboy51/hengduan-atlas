@@ -523,6 +523,7 @@ function satellitePlate(id){
 /* @include-line content/external-landmark-photos.js */
 /* @include content/exhibits.js */
 const mediaDialog=root.querySelector('#ha-media');
+/* @include src/photo-viewer.js */
 const diagramParts={
   life:{
     title:'山脊、深谷与生境',
@@ -678,18 +679,7 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
     img.style.aspectRatio='auto '+data.width+' / '+data.height;
   }
   action.append(img);
-  action.addEventListener('click',()=>{
-    const shown=mediaDialog.querySelector('img');
-    shown.src=data.src;shown.alt=data.alt;
-    const credit=data.satellite?'卫星图 · Contains modified Copernicus Sentinel data '+data.takenOn.slice(0,4):
-      '拍摄于 '+data.takenOn+(data.crop?' · 裁切缩图':'');
-    mediaDialog.querySelector('.media-caption').textContent=data.caption+' · '+data.author+' · '+credit;
-    mediaDialog.querySelector('.media-link').href=data.url;
-    const licence=mediaDialog.querySelector('.media-license');
-    licence.href=data.licenseUrl;
-    licence.textContent=data.license;
-    mediaDialog.showModal();
-  });
+  atlasPhotoViewer.bind(data,action);
   const caption=document.createElement('figcaption');
   const original=document.createElement('a');
   original.href=data.url;original.textContent=data.author+' · 原图与出处';
@@ -1165,8 +1155,9 @@ function setMobileView(view){
   if(changed&&compactSection.matches&&!navigationInProgress) uiMotion.page(!reading);
 }
 for(const button of mobileViewButtons){
-  button.addEventListener('click',()=>{
+  button.addEventListener('click',event=>{
     setMobileView(button.dataset.mobileView);
+    if(!event.detail&&button===mobileReadingButton&&!readingPanel.scrollTop) title.focus({preventScroll:true});
     scheduleNavigationSnapshot();
   });
 }
@@ -1657,6 +1648,7 @@ function openColumn(key,articleId,sectionId){
   else {
     scrollAtlasTo(0);
     columnHeading.focus({preventScroll:true});
+    if(compactSection.matches&&columnHeading.matches(':focus-visible')) columnHeading.scrollIntoView({block:'nearest'});
   }
 }
 

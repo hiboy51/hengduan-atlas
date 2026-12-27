@@ -201,6 +201,7 @@ const savedList=(()=>{
       notice.hidden=false;
       notice.textContent=fileError(result.error);
     }
+    if(!notice.hidden&&key===currentKey())notice.scrollIntoView({block:'nearest',behavior:'instant'});
   });
   open.addEventListener('click',()=>{
     uiMotion.stop();
@@ -228,6 +229,15 @@ const savedList=(()=>{
     saveNavigationSnapshot();
   });
   sheet.addEventListener('scroll',scheduleNavigationSnapshot,{passive:true});
+  list.addEventListener('keydown',event=>{
+    if(event.altKey||event.metaKey||event.ctrlKey||event.isComposing||!event.target.matches('[data-saved-visit]'))return;
+    const buttons=[...list.querySelectorAll('[data-saved-visit]')];
+    const i=buttons.indexOf(event.target);
+    const to={Home:0,End:buttons.length-1,ArrowUp:i-1,ArrowDown:i+1};
+    if(!Object.hasOwn(to,event.key))return;
+    event.preventDefault();
+    buttons[to[event.key]]?.focus();
+  });
   fileOut.addEventListener('click',()=>{
     const blob=new Blob([model.exportJSON()],{type:'application/json'});
     const a=document.createElement('a');

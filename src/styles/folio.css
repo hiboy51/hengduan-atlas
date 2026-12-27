@@ -331,8 +331,9 @@
 }
 @container explore-list (max-width:18rem){
   #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  #hengduan-atlas.folio #atlas-explore .explore-results button[aria-current=true]{grid-template-columns:minmax(0,1fr)}
-  #hengduan-atlas.folio #atlas-explore .explore-results button[aria-current=true]::after{grid-area:3/1;text-align:left}
+  #hengduan-atlas.folio #atlas-explore .explore-results button[aria-current=true]{grid-template-columns:minmax(0,1fr) auto}
+  #hengduan-atlas.folio #atlas-explore .explore-results button[aria-current=true]::after{grid-area:1/2;white-space:nowrap}
+  #hengduan-atlas.folio #atlas-explore .explore-results button[aria-current=true] small{grid-column:1/-1}
   #hengduan-atlas.folio #atlas-explore .explore-results button{padding-inline:2px}
 }
 #hengduan-atlas.folio #atlas-explore.explore-browsing .explore-types button{
@@ -361,6 +362,10 @@
 #hengduan-atlas.folio #ha-column-view .column-hero-inner>div:first-child{display:contents}
 #hengduan-atlas.folio #ha-column-view .column-hero-inner :is(h1,.column-topic,.column-deck){margin:0}
 #hengduan-atlas.folio #ha-column-view .column-hero-inner h1{text-wrap:balance;font-size:clamp(1.62rem,2.15vw,2.15rem)}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:390px){
+  #hengduan-atlas.folio:not([data-long-read]) #ha-column-view .column-hero-inner{padding-top:4px;gap:4px}
+  #hengduan-atlas.folio:not([data-long-read]) #ha-column-view .column-topic{line-height:1.25}
+}
 #hengduan-atlas.folio #ha-column-title span{display:inline-block;max-width:100%;vertical-align:top}
 #hengduan-atlas.folio #ha-column-topic:before{content:"";display:inline-block;width:24px;height:2px;margin-right:10px;background:currentColor;vertical-align:middle}
 #hengduan-atlas.folio #ha-column-view #ha-column-cover{margin:6px calc(-1 * var(--column-pad)) 2px}
