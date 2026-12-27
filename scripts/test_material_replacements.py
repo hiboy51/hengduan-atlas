@@ -34,6 +34,18 @@ class ReplacementTests(unittest.TestCase):
             review.reviewed_changes({both}, {self.new}, [partial])
         review.reviewed_changes({both}, {self.new}, [partial | dict(unfilled=['place'])])
 
+    def test_moving_a_tile_keeps_its_identity_and_still_needs_review(self):
+        old = ('satellite/detail-satellite.js/core-dugong', self.old[1])
+        scene = ('satellite/settlements.js/core-dugong', self.new[1])
+        item = self.item | dict(scope=old[0], query='独龙江乡 孔当', note='同一乡驻地，更新定位和高清图。')
+        with self.assertRaises(ValueError):
+            review.reviewed_changes({old}, {scene}, [])
+        review.reviewed_changes({old}, {scene}, [item])
+        for scope in ('satellite/settlements.js/core-bapo', 'satellite/settlements.js/close-dugong',
+                      'satellite/rim/core-dugong', 'use/article/river/1/satellite/dugong/core-dugong'):
+            with self.subTest(scope=scope), self.assertRaises(ValueError):
+                review.reviewed_changes({old}, {(scope, scene[1])}, [item])
+
     def test_no_silent_retirement(self):
         for rows in ([], [self.item, self.item], [self.item | dict(scope='external/peak/place')],
                      [self.item | dict(query=' ')], [self.item | dict(note='')],

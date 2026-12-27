@@ -57,6 +57,12 @@ def inventory():
 def roles(scope):
     """Compare the subject and view, independently of where a picture is hosted."""
     scope = scope.removeprefix('use/').partition('@')[0]
+    if scope.startswith('satellite/') and scope.count('/') == 2:
+        # The atlas resolves a central tile by its ID. Its JS bundle can change
+        # when a point moves to a new valley. Never equate it with a rim.
+        _, bundle, tile = scope.split('/')
+        if bundle.endswith('.js'):
+            return {(f'satellite/{tile}', None)}
     if scope.startswith('article/') and scope.count('/') >= 4:
         _, slug, number, source = scope.split('/', 3)
         if source.startswith(('landmark/', 'external/')):

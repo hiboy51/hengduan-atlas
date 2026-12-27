@@ -16,7 +16,7 @@
 | 内嵌实拍、组图和外部原帖 | 在 [地标](../data/imagery/landmark-photos.json)、[章节](../data/imagery/photographs.js)、[外链](../content/external-landmark-photos.js) 按图填 `takenOn` 与 `dateEvidence`。核原片 EXIF、作者作品日期或明确的拍摄图注。只有上传日期、新闻日期、论文刊期的照片留空。另查作者、许可、原始机位。组图必须有具体图号并无登录实开。 |
 | 专栏封面与分节插图 | 在 [专栏](../content/column-library.js) 显式选封面 `image`。正文用 `fieldPhotos` 放登记过的实拍或卫星图，用 `fieldReferences` 引用已审核的地点或观景原帖。只说明本节的器物、操作或设施照片放在[分节原图表](../content/column-photo-links.js)，按文章 ID、节号登记 `illustration`、图号、作者、出处、拍摄日及依据。同一篇报道里的不同照片分别核日期。 |
 | 卫星图、拼接及图注 | 用产品采集时间 `acquired` 和原产品链接，跨景核对所有产品号与同轨批次。跨日合成登记区间以及逐日输入摘要。首尾及每次过境均须合格。复用地图图幅作配图时沿用图幅日期，明确标为卫星图。 |
-| 探索分类 | 在 [路线](audit-west/routes.json)、[季节与湖泊](audit-west/seasons.json)、[雪山](audit-west/snow.json) 中逐点写明依据与来源。用 `node scripts/check-pinyin.cjs` 比对十二个入口的实际成员、游线里群景和单点的先后。卫星图可支持地形方位，不能由此推断别名、现场机位或往年秋色。 |
+| 探索分类 | 在 [路线](audit-west/routes.json)、[季节与湖泊](audit-west/seasons.json)、[雪山](audit-west/snow.json) 中逐点写明依据与来源。用 `node scripts/check-pinyin.cjs` 比对各个入口的实际成员、游线里群景和单点的先后。卫星图可支持地形方位，不能由此推断别名、现场机位或往年秋色。 |
 
 历史事件、观测时段和图表数据年份按原文保留，所引文献须在窗口内。基础高程网格、矢量、定位用地图对象、版权与许可保留原始版本信息。不能以地图位置链接代替地名来历、统计和测量出处。旧版设计稿、验收记录和开发日志只用于追溯。重新采用其中的内容要逐条过当日检查。
 
@@ -27,7 +27,7 @@
 3. 实拍先查可转载原片的许可、拍摄时间、作者和机位，再查近期图集、媒体组图和作者游记。未获转载许可的图片只链接原帖，用无登录浏览器定位到具体照片并实际看图。两种用途都能从同一张照片辨认时外链才用 `both`。行程能限定拍摄时段时，外链可填 `YYYY-MM-DD/YYYY-MM-DD` 并在 `dateEvidence` 记录上下限证据，整段须合格。上传、转载和旅行攻略的编辑日期不能推断拍摄日。
 4. 确实找不到合格资料，才撤下旧内容、图注和失效入口。可另用有日期的卫星图说明俯视地形，实拍仍记缺。检查离线与网页的图文、原图署名、组内入口和原路返回。脚本只能核对登记，实质内容须人工查证。
 
-只新增来源时，在写好日期证据后运行 `python3 scripts/material_replacements.py --update`。换源或下线时，在 `docs/material-review/` 新建本轮复核文件，以下为格式示例。把 `scope`、`old` 从 [current.json](material-review/current.json) 的原记录复制过来。旧网址仅供追溯，不在图集中展示。
+只新增来源时，在写好日期证据后运行 `python3 scripts/material_replacements.py --update`。换源或下线时，在 `docs/material-review/` 新建本轮复核文件，以下为格式示例。把 `scope`、`old` 从 [current.json](material-review/current.json) 的原记录复制过来。旧网址仅供追溯，不在图集中展示。卫星图换到另一份 JS 文件时，旧记录仍按原文件全名登记。选用新图须核对同一个图幅 ID、图钉位置和地物。另一处地标、外围影像和专题插图各自保留独立用途。
 
 ```json
 {
