@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {checkMapClick,checkReadingClick} = require('./check-interaction.cjs');
+const {checkMapClick,checkReadingClick,checkViewport} = require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const timeout = 20000;
@@ -339,6 +339,9 @@ async function checkDesktopGestures(page) {
 
 async function checkViewpointScenes(browser) {
   for (const viewport of [{width: 1378, height: 950}, {width: 320, height: 700}]) {
+    await checkViewport(browser, viewport.width, () => visit(viewport));
+  }
+  async function visit(viewport) {
     const mobile = viewport.width < 760;
     const page = await browser.newPage({viewport, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce'});
     try {
@@ -348,7 +351,14 @@ async function checkViewpointScenes(browser) {
         const together = page.getByRole('button', {name:'观景视角', exact:true});
         const detail = page.getByRole('button', {name:'查看观景点', exact:true});
         const graphic = page.locator('.viewpoint-graphic');
-        await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
+        // Both stations and the intervening peak reuse close-yala. Wait for
+        // the station's own scenic frame after the same-document navigation.
+        await page.waitForFunction(({id,name}) => {
+          const scene = document.querySelector('#ha-scene');
+          return location.hash === '#place=' + id && history.state?.atlas?.route === location.hash &&
+            scene?.dataset.scenic === 'true' && scene.querySelector(':scope > canvas')?.dataset.imagery === 'close-yala' &&
+            scene.querySelector('.viewpoint-graphic [data-kind="站位"] b')?.textContent.includes(name);
+        }, {id,name}, {timeout});
         assert.equal(await together.getAttribute('aria-pressed'), 'true');
         assert.equal(await page.locator('#ha-scene').getAttribute('data-scenic'),'true');
         assert.ok(await page.evaluate(()=>history.state.atlas.camera.angle<=30),'The initial view should not look down from above');
@@ -368,20 +378,21 @@ async function checkViewpointScenes(browser) {
           return Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
         });
         assert.equal(overlap,false,'Labels should not overlap: '+id);
-        await detail.click();
-        assert.equal(new URL(page.url()).hash, '#place=' + id + '&view=photo');
-        await graphic.waitFor({state:'hidden', timeout});
+        await checkMapClick(detail, id + ' detail', async budget => {
+          assert.equal(new URL(page.url()).hash, '#place=' + id + '&view=photo');
+          await graphic.waitFor({state:'hidden', timeout:budget});
+        }, timeout);
         assert.equal(await detail.getAttribute('aria-pressed'), 'true');
         await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.core==='core-'+id,id,{timeout});
-        await together.click();
-        await graphic.waitFor({state:'visible', timeout});
+        await checkMapClick(together, id + ' viewpoint', budget => graphic.waitFor({state:'visible', timeout:budget}), timeout);
         assert.equal(new URL(page.url()).hash, '#place=' + id);
         if (mobile) await checkReadingClick(page);
         const caption=page.locator('.viewpoint-reading .sight-distance-reading');
         await caption.waitFor({state:'visible',timeout});
         assert.equal(await caption.textContent(),await graphic.locator('.sight-distance').textContent()+' · 地形示意');
-        await page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}).click();
-        assert.equal(new URL(page.url()).hash,'#place=yala');
+        await checkMapClick(page.getByRole('link', {name:'在地图上看雅拉雪山',exact:true}), id + ' to Yala', () => {
+          assert.equal(new URL(page.url()).hash,'#place=yala');
+        }, timeout);
       }
     } finally {
       await page.close();
@@ -391,33 +402,66 @@ async function checkViewpointScenes(browser) {
 }
 
 async function checkObservationCoverage(browser) {
+  const source = require('node:fs').readFileSync(require.resolve('../content/viewpoint-relations.js'), 'utf8');
+  const relations = JSON.parse(source.slice(source.indexOf('=') + 1).trim().replace(/;$/, ''));
+  // Independent expected subjects, viewing angles and any required detail tiles.
   const places = {
-    'yunrao-yala':'雅拉雪山','balang-shengdu':'雅拉雪山','yaha-pass':'贡嘎主峰','zimei-pass':'贡嘎主峰',
-    'feilai':'卡瓦格博','maobiliang':'幺妹峰','nuorilang-lookout':'诺日朗瀑布','bing':'怒江第一湾',
-    'yangtze-first-bend':'长江第一湾','jinsha-bend-view':'金沙江大湾','suopo-view':'莫洛村','zhonglu-view':'基卡依村','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
-    'zheduo-lookout':'西侧坡面','lijiang-black-dragon':'玉龙雪山'
+    'yunrao-yala':['雅拉雪山',26],
+    'balang-shengdu':['雅拉雪山',26],
+    'yaha-pass':['贡嘎主峰',27],
+    'zimei-pass':['贡嘎主峰',27],
+    'feilai':['卡瓦格博',26],
+    'maobiliang':['幺妹峰',26],
+    'nuorilang-lookout':['诺日朗瀑布',40,'core-nuorilang'],
+    'bing':['怒江第一湾',55,'core-bing'],
+    'yangtze-first-bend':['长江第一湾',53],
+    'jinsha-bend-view':['金沙江大湾',49,'core-jinsha-bend'],
+    'suopo-view':['莫洛村',47,'core-moluo'],
+    'zhonglu-view':['基卡依村',50,'core-jikayi'],
+    'yuzixi':['雅拉雪山',26],
+    'ge-di-la-mu':['雅拉雪山',26],
+    'minor-rock':['贡嘎主峰',26],
+    'zheduo-lookout':['西侧坡面',30],
+    'lijiang-black-dragon':['玉龙雪山',26],
+    'juli-platform':['贡嘎主峰',27],
+    'lige-lookout':['里格半岛',53,'core-lige-peninsula'],
+    'jianziwan-bends-view':['天路十八弯',54,'core-jianziwan-pass'],
+    'luyuan':['格姆女神山',29],
+    'lugu-south-view':['泸沽湖',29]
   };
+  assert.deepEqual(Object.keys(places).sort(), Object.keys(relations).sort(), 'Missing or obsolete observation fixtures');
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
+    await checkViewport(browser, viewport.width, () => visit(viewport), Object.keys(places).length * timeout);
+  }
+  async function visit(viewport) {
     const mobile=viewport.width<760;
     // These are independent document loads, each with its own query. Keep
     // the same browser cache but don't navigate on a retiring WebGL surface.
     const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
     try{
-      for(const [place,subject] of Object.entries(places)){
+      for(const [place,[subject,angle,core]] of Object.entries(places)){
+        const {label:station,area,stationArea}=relations[place];
+        const hash='#place='+place;
         const page=await context.newPage();
         console.log('Checking observation',viewport.width,place,subject);
-        await page.goto(new URL('?scenic='+place+'#place='+place,base).href,{waitUntil:'commit',timeout});
-        await page.waitForFunction(()=>document.querySelector('#ha-scene')?.dataset.scenic==='true'&&
-          document.querySelector('#ha-scene canvas')?.dataset.imagery?.startsWith('close-'),null,{timeout});
+        await page.goto(new URL('?scenic='+place+hash,base).href,{waitUntil:'commit',timeout});
+        await page.waitForFunction(({hash,station,area,stationArea})=>{
+          const scene=document.querySelector('#ha-scene');
+          const view=scene?.querySelector(':scope > canvas')?.dataset;
+          const snapshot=history.state?.atlas;
+          return location.hash===hash && snapshot?.route===hash && scene?.dataset.scenic==='true' &&
+            scene.querySelector('.viewpoint-marker[data-kind="站位"] b')?.textContent==='观景点 · '+station &&
+            view?.imagery?.startsWith('close-') && view.imagery===area && view.terrain===area &&
+            (!stationArea || view.stationImagery===stationArea) &&
+            view.cameraPitch===snapshot.camera.angle.toFixed(3) && view.cameraZoom===snapshot.camera.zoom.toFixed(3);
+        },{hash,station,area,stationArea},{timeout});
+        await page.locator('.viewpoint-marker[data-kind="站位"] b').waitFor({state:'visible',timeout});
         const label=page.locator('.viewpoint-marker[data-kind="主峰"] b');
         await label.waitFor({state:'visible',timeout});
         assert.ok((await label.textContent()).includes(subject),place+' did not frame its subject');
         const pose=await page.evaluate(()=>history.state.atlas.camera);
-        if(['suopo-view','zhonglu-view'].includes(place)){
-          const [core,angle]=place==='suopo-view'?['core-moluo',47]:['core-jikayi',50];
-          assert.equal(pose.angle,angle,place+' should look across the short slope');
-          await page.locator('#ha-scene canvas[data-core="'+core+'"]').first().waitFor({state:'attached',timeout});
-        }else assert.ok(pose.angle<=32||['bing','yangtze-first-bend','jinsha-bend-view','nuorilang-lookout'].includes(place),place+' opened from overhead');
+        assert.equal(pose.angle,angle,place+' opened at the wrong viewing angle');
+        if(core) await page.locator('#ha-scene > canvas[data-core="'+core+'"]').waitFor({state:'attached',timeout});
         await page.close();
       }
       console.log('Verified '+Object.keys(places).length+' observation subjects at '+viewport.width+' px.');
