@@ -58,6 +58,7 @@ function plan(trail,includeLinks){
     for(const article of selected){
       articles.add(article.id);
       if(article.place)addPoint(article.place);
+      for(const [id] of article.angquFigure?.stations||[])addPoint(id);
       if(article.fieldProfile){
         const {key}=article.fieldProfile;
         addPoint(key);

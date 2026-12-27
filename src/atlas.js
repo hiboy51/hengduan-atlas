@@ -1596,6 +1596,7 @@ function openColumn(key,articleId,sectionId){
     }
     const illustration=columnPhotoLinks[article.id]?.[id];
     if(illustration) section.append(externalPhotoReferences([illustration],'h3'));
+    if(article.angquFigure?.section===index+1) section.append(angquFigure(article.angquFigure));
     if(article.fieldProfile?.section===index+1) section.append(sightProfileFigure(article.fieldProfile));
     if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
     const observation=articleObservations[article.id]?.[id];

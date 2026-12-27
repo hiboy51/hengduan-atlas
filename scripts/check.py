@@ -22,6 +22,7 @@ from build import (include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIA
 from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
 from build_lixiao_road import check_route
+from build_angqu_figure import check_angqu
 from build_pass_roads import check_pass_roads
 from seasonal import crop_bytes
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
@@ -320,6 +321,7 @@ def check_data():
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))
     check_route(read_literal("data/vectors/lixiao.js"), coordinates)
+    check_angqu(read_literal("data/vectors/angqu.js"), coordinates)
     check_pass_roads(read_literal("data/vectors/pass-roads.js"), coordinates, elevations)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     photo_dir = PHOTO_MANIFEST.parent / "landmark-photos"

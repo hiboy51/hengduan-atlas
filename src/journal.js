@@ -97,6 +97,44 @@ function addConnections(id){
   placeFacts.append(next);
 }
 
+/* @include-line data/vectors/angqu.js */
+// Compare one observed river with the road between the same villages.
+// Project the OSM traces and the atlas pins independently in WGS84.
+function angquFigure({caption,description,stations}){
+  const figure=saddleElement('figure','field-chart field-route');
+  const key=saddleElement('div','route-legend');
+  key.append(saddleElement('span','road','国道 214'),saddleElement('span','river','吉曲、昂曲'));
+  const map=saddleSvgElement('svg',{viewBox:'0 0 340 311',role:'img','aria-label':description});
+  const lonFactor=358*Math.cos(31.45*Math.PI/180);
+  const project=([lon,lat])=>[(40+(lon-96.31)*lonFactor).toFixed(2),(25+(31.82-lat)*358).toFixed(2)];
+  function label(text,x,y,group){
+    const node=saddleSvgElement('text',{x,y,class:group,'dominant-baseline':'central'});
+    node.textContent=text;
+    map.append(node);
+  }
+  for(const kind of ['river','road']){
+    const points=angquLines[kind].map(p=>project(p).join(',')).join(' ');
+    map.append(saddleSvgElement('polyline',{points,class:kind}));
+  }
+  // At 111.2 km per latitude degree, 20 km spans 64.4 viewBox units.
+  map.append(saddleSvgElement('path',{class:'scale',d:'M308 56 V23 M302 33 L308 20 L314 33 M16 269 V275 H80.4 V269'}));
+  label('北',302,8,'scale');
+  label('20 公里',22,288,'scale');
+  label('吉曲',107,39,'river');
+  label('昂曲',232,174,'river');
+  for(const [id,x,y,name] of stations){
+    const [cx,cy]=project(catalogAdditions[id].point);
+    map.append(saddleSvgElement('circle',{cx,cy,r:4.2}));
+    label(name||catalogAdditions[id].name,x,y,'station');
+  }
+  const credit=saddleElement('a','','© OpenStreetMap contributors · ODbL 1.0 ↗');
+  credit.href=root.querySelector('#ha-osm-credit').href;
+  credit.target='_blank';
+  credit.rel='noopener noreferrer';
+  figure.append(saddleElement('figcaption','',caption),key,map,credit);
+  return figure;
+}
+
 function sightProfileFigure({key,caption,legend}){
   const {eye,stations}=sightProfiles[key];
   const rows=Object.values(stations);

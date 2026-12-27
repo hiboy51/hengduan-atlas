@@ -287,7 +287,7 @@ function checkFieldChart({section,source,caption,sourceLabel,limit,step,decimals
 }
 const profiles=runInNewContext(read('content/sight-profiles.js')+'\nsightProfiles');
 const profileKeys=new Set(Object.keys(profiles));
-for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,fieldProfile,sources} of articles){
+for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldChart,fieldProfile,angquFigure,sources} of articles){
   assert.ok(targets.has(place)&&sections.length&&sources.length,'Incomplete article '+id);
   assert.ok(entry.length||articles.some(a=>a.entry.length&&a.related?.includes(id)),'No path from the map to '+id);
   assert.equal(new Set(sources.map(source=>source[1])).size,sources.length,'Repeated source '+id);
@@ -310,6 +310,14 @@ for(const {id,entry,place,related=[],sections,fieldPhotos,fieldReferences,fieldC
     const {section,key,caption,legend}=fieldProfile;
     assert.ok(profileKeys.delete(key)&&sections[section-1]&&caption&&legend,'Invalid terrain figure '+id);
     for(const site of [key,...Object.keys(profiles[key].stations)])assert.ok(entry.includes(site),'Missing profile endpoint '+site);
+  }
+  if(angquFigure){
+    const {section,caption,description,stations}=angquFigure;
+    assert.ok(Number.isInteger(section)&&sections[section-1]&&caption.trim()&&description.trim(),'Invalid road comparison '+id);
+    assert.deepEqual(Array.from(stations,([key])=>key),['jiasangka','jiduo','riwoche','sangduo','eluozhen']);
+    for(const [key,x,y] of stations){
+      assert.ok(entry.includes(key)&&Number.isFinite(x)&&Number.isFinite(y)&&x>0&&x<340&&y>0&&y<311,'Invalid road label '+key);
+    }
   }
   if(fieldChart)checkFieldChart(fieldChart,{id,sections,sources});
 }

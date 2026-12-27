@@ -13,6 +13,7 @@ import material_dates as dates
 
 ROOT = build.PROJECT
 TERRAIN = ROOT / "data/terrain"
+ANGQU = ROOT / "data/vectors/angqu.js"
 IMAGES = ROOT / "data/imagery"
 CONTENT = ROOT / "content"
 SCOPE = ROOT / "src/route-pack.js"
@@ -56,6 +57,7 @@ def runtime_data(path):
 
 class Resources:
     def __init__(self):
+        self.angqu = dates.read_literal(ANGQU)
         self.index = dates.read_literal(TERRAIN / "closeup-index.js")
         self.extra = dates.read_literal(CONTENT / "extra-landmarks.js")
         self.travel = dates.read_literal(CONTENT / "travel-groups.js")
@@ -176,7 +178,9 @@ class Resources:
                  "version": sha256(encoded(scope_id).encode()).hexdigest()[:16],
                  "groups": list(groups), "aliases": plan["aliases"],
                  "pins": [id for id in plan["stops"] if id in places][:4]}
+        compare = any("angquFigure" in a for topic in plan["library"].values() for a in topic["articles"])
         overrides = {
+            ANGQU: declaration("angquLines", self.angqu if compare else {}),
             SCOPE: declaration("routePack", scope),
             TERRAIN / "closeup-index.js": declaration("closeupForPlace", subset(self.index, places)),
             TERRAIN / "satellite-rims.js": declaration("satelliteRims", subset(self.rim_terrain, layers)),
