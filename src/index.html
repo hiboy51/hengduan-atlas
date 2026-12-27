@@ -19,6 +19,7 @@
 /* @include src/styles/national.css */
 /* @include src/styles/ui-motion.css */
 /* @include src/styles/appearance.css */
+/* @include src/styles/photo-viewer.css */
 </style>
 <style>/* @include src/styles/cover.css */</style>
 <header class="head">
@@ -292,11 +293,25 @@
     全部静音
   </button>
 </dialog>
-<dialog id="ha-media" aria-label="地貌大图">
-  <div class="dialog-head"><form method="dialog"><button type="submit">关闭大图</button></form></div>
-  <img alt="">
-  <p class="media-caption"></p>
-  <p><a class="media-link">查看原图与出处</a> · <a class="media-license">图片许可</a></p>
+<dialog id="ha-media" aria-label="图片与出处">
+  <div class="dialog-head">
+    <button type="button" data-media-scale aria-controls="ha-media-stage" aria-pressed="false" aria-keyshortcuts="+ -">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <circle cx="8" cy="8" r="6.5"/><path d="m13 13 5 5M5 8h6"/><path class="media-plus" d="M8 5v6"/>
+      </svg><span>放大</span>
+    </button>
+    <form method="dialog"><button type="submit" autofocus>关闭大图
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 2 12 12M14 2 2 14"/></svg>
+    </button></form>
+  </div>
+  <div id="ha-media-stage" class="media-stage" role="region" aria-label="整幅图片" tabindex="-1">
+    <div class="media-plane"><img alt="" draggable="false"></div>
+  </div>
+  <div class="media-details">
+    <p class="media-error" role="alert" hidden>图片没能打开。联网后可查看原图与出处。</p>
+    <p class="media-caption"><span class="media-subject"></span><span hidden> · </span><span class="media-byline"></span></p>
+    <p class="media-links"><a class="media-link" target="_blank" rel="noopener noreferrer">查看原图与出处</a><a class="media-license" target="_blank" rel="noopener noreferrer">图片许可</a></p>
+  </div>
 </dialog>
 <script>/* @include vendor/three-runtime.js */</script>
 <script>/* @include src/atlas.js */</script></div>

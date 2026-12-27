@@ -1,7 +1,8 @@
 // Two endpoint views, no intermediate operating mode or extra history entry.
 const nationalView=(()=>{
   const startup=window.atlasNational;
-  const originalDescription=canvas.getAttribute('aria-label');
+  let regionalDescription=canvas.getAttribute('aria-label');
+  const flatDescription='横断山区二维地形，北朝上。';
   const labels=scene.querySelector('.national-labels'),target=labels.querySelector('button');
   const status=scene.querySelector('.national-status');
   const points=[
@@ -74,6 +75,11 @@ const nationalView=(()=>{
     return true;
   }
   function flat(){
+    if(regionalDescription!==flatDescription){
+      regionalDescription=flatDescription;
+      if(!active())canvas.setAttribute('aria-label',regionalDescription);
+      root.querySelector('.map-help p').textContent='地图上方是北。点地标查看详情。在总览中选中地图，按减号看全国地势，按加号返回。浅虚线表示省界。';
+    }
     if(!active())return;
     const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
     const inset=mapIntro.offsetHeight*h/canvas.clientHeight;
@@ -119,7 +125,7 @@ const nationalView=(()=>{
     const view=rendererCache.get(canvas);
     if(view)view.orbit.enabled=!active()&&!draining;
     root.toggleAttribute('data-scale-flight',locked());
-    canvas.setAttribute('aria-label',active()?'全国地势。横断山脉位于青藏高原东南缘。放大或按加号返回横断山区。':originalDescription);
+    canvas.setAttribute('aria-label',active()?'全国地势。横断山脉位于青藏高原东南缘。放大或按加号返回横断山区。':regionalDescription);
     updateInk();
   }
   function finish(out){
