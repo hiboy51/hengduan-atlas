@@ -32,6 +32,20 @@
   }
   window.atlasDownloadTile=(path,report,signal)=>download(path,report,signal).then(response=>response.json());
 
+  // Native gzip decoding checks the trailer. Give the raw fallback the same
+  // protection against accidental corruption, even on plain HTTP.
+  function crc32(bytes){
+    const table=new Uint32Array(256);
+    for(let i=0;i<256;i++){
+      let n=i;
+      for(let bit=0;bit<8;bit++) n=(n>>>1)^((n&1)?0xedb88320:0);
+      table[i]=n;
+    }
+    let crc=-1;
+    for(let i=0;i<bytes.length;i++) crc=(crc>>>8)^table[(crc^bytes[i])&255];
+    return ~crc>>>0;
+  }
+
   async function readOverview(){
     const response=await download(url,loaded=>{
       const percent=Math.min(99,Math.floor(100*loaded/total));
@@ -42,10 +56,18 @@
     });
     const bytes=await (zipped?new Response(response.body.pipeThrough(new DecompressionStream('gzip'))):response).arrayBuffer();
     if(bytes.byteLength!==pack.raw[1]) throw new Error('Incomplete overview');
+    if(!zipped&&crc32(new Uint8Array(bytes))!==pack.rawCrc32) throw new Error('Corrupt overview');
     const size=new DataView(bytes).getUint32(0,true);
     const payload=new DataView(bytes,4+size);
     const paths=[];
-    const data=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,4,size)),(_,value)=>{
+    // Each dictionary entry is one complete quoted JSON string. Compact
+    // JSON escapes literal newlines and NULs, including those in CSS.
+    const words=new TextDecoder().decode(new Uint8Array(bytes,4,size)).split('\n');
+    const header=words.pop().replace(/\0(\d+)\0/g,(_,index)=>{
+      if(!Object.hasOwn(words,index)) throw new Error('Invalid overview string');
+      return words[index];
+    });
+    const data=JSON.parse(header,(_,value)=>{
       if(value?.$path===undefined) return value;
       if(!Array.isArray(value.$path)||value.$path.length!==6||!value.$path.every(Number.isSafeInteger)){
         throw new Error('Invalid map path header');
@@ -96,6 +118,14 @@
         data.region.set(data.context.subarray(at,at+width),i*width);
       }
     }
+    data.attachFiles=(key,files)=>{
+      const records=data[key];
+      for(const id of Object.keys(records)){
+        if(!Object.hasOwn(files,id)) throw new Error('Missing atlas asset');
+        Object.assign(records[id],files[id]);
+      }
+      return records;
+    };
     state.ready=true;
     state.paint?.();
     return data;

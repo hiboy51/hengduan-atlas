@@ -1,11 +1,38 @@
 """Exercise the lossless path format independently of real map extents."""
+import json
+import re
 import struct
 import unittest
 
 if __package__:
-    from .overview_pack import pack_lines
+    from .overview_pack import pack_header, pack_lines
 else:
-    from overview_pack import pack_lines
+    from overview_pack import pack_header, pack_lines
+
+
+class HeaderPackTest(unittest.TestCase):
+    def check_header(self, source):
+        encoded = pack_header(source)
+        *dictionary, payload = encoded.decode().split('\n')
+        self.assertEqual(len(set(dictionary)), len(dictionary))
+        self.assertTrue(all(isinstance(json.loads(word), str) for word in dictionary))
+        decoded = re.sub(r'\0(\d+)\0', lambda found: dictionary[int(found[1])], payload)
+        self.assertEqual(json.loads(decoded), source)
+        plain = json.dumps(source, ensure_ascii=False, separators=(',', ':')).encode()
+        self.assertLessEqual(len(encoded), len(plain))
+        return dictionary
+
+    def test_quoted_unicode_and_embedded_separators(self):
+        caption = '横断山\n"田间路"\0' + '42\0\\🌄\u2028' + r'"\n\\'
+        self.assertTrue(self.check_header([{caption: caption, 'text': 'a\\"b'}] * 9))
+
+    def test_dictionary_savings_count_utf8_bytes_and_reference_width(self):
+        self.assertFalse(self.check_header(['x'] * 10))
+        self.assertTrue(self.check_header(['滇'] * 10))
+        self.assertGreater(len(self.check_header([f'路口编号{n}' for n in range(124)] * 3)), 100)
+
+    def test_omit_dictionary_for_small_headers(self):
+        self.assertEqual(self.check_header({'line': ['a', 'a', '🔥', 'b', None, 3]}), [])
 
 
 class VectorPackTest(unittest.TestCase):

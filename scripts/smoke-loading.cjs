@@ -9,11 +9,13 @@ const base=process.argv[2]||'http://127.0.0.1:8890/';
 // all four terrain channels. The compressed and compatibility paths run once each.
 async function checkOverview(page){
   const {ridge,...lines}=await page.evaluate(async()=>{
-    const {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,ridge}=await window.testOpening;
+    const {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,passRoads,
+           provincialBoundaries,iceSource,ridge}=await window.testOpening;
     delete window.testOpening;
     let bytes='';
     for(let i=0;i<ridge.length;i+=16384)bytes+=String.fromCharCode(...ridge.subarray(i,i+16384));
-    return {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,ridge:btoa(bytes)};
+    return {waterSource,principalRiverPaths,rangeWater,localWater,lixiaoRoad,passRoads,
+            provincialBoundaries,iceSource,ridge:btoa(bytes)};
   });
   function source(name){
     const text=readFileSync(resolve(__dirname,'../data/'+name+'.js'),'utf8');
@@ -21,7 +23,8 @@ async function checkOverview(page){
   }
   for(const [key,file] of Object.entries({
     waterSource:'three-rivers',principalRiverPaths:'principal-rivers',rangeWater:'range-water',
-    localWater:'local-water',lixiaoRoad:'lixiao'
+    localWater:'local-water',lixiaoRoad:'lixiao',passRoads:'pass-roads',
+    provincialBoundaries:'provincial-boundaries',iceSource:'glaciers'
   }))assert.deepEqual(lines[key],source('vectors/'+file),file);
   assert.ok(ridge===source('terrain/ridge-colors').height,'Terrain colours differ from source');
 }
@@ -174,6 +177,27 @@ async function check(browser,width){
     console.log(width,'cover, byte counts, interrupted transfer, retry and obsolete layer passed');
   }finally{await page.close()}
 }
+
+async function checkRawChecksum(page){
+  let altered=false;
+  await page.addInitScript(()=>Object.defineProperty(window,'DecompressionStream',{value:undefined}));
+  await page.route('**/tiles/overview-raw-*.bin',async route=>{
+    const response=await route.fetch();
+    const body=await response.body();
+    // One changed byte can silently remove the attribution on every photograph.
+    // Keep the original length and a valid JSON string in the dictionary.
+    const position=body.indexOf('"author"\n',4);
+    assert.ok(position>=4,'Missing author dictionary entry');
+    body[position+6]^=1;
+    altered=true;
+    await route.fulfill({response,body});
+  },{times:1});
+  await page.goto(new URL('#place=five-flower-lake',base).href);
+  await page.locator('.atlas-loading-retry').click();
+  await page.waitForFunction(()=>document.querySelector('#ha-scene>canvas')?.dataset.core==='core-five-flower-lake');
+  assert.ok(altered&&page.url().endsWith('#place=five-flower-lake'));
+  console.log('Same-length corruption rejected, raw retry retained the deep link');
+}
 (async()=>{
   const browser=await launchAtlasBrowser();
   try{
@@ -186,5 +210,8 @@ async function check(browser,width){
     await page.waitForFunction(()=>document.querySelector('#ha-scene>canvas')?.dataset.imagery==='close-bipeng');
     assert.ok(page.url().endsWith('#group=bipeng'));
     console.log('Cover retry retained the deep link');
+    // A hash change inside the previous map would never reload the overview.
+    await page.close();
+    await checkRawChecksum(await browser.newPage());
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
