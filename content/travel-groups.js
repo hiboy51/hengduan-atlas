@@ -4150,5 +4150,199 @@ const travelGroups ={
       ]
     ],
     "overviewCore": "core-shuangkuidi"
+  },
+  "jiaduo": {
+    "title": "甲桑卡至吉多 · 离开吉曲",
+    "area": "close-jiaduo",
+    "lead": "在甲桑卡，河水和公路从村边一起往南走。山谷岔开后，公路往西南折进窄谷，谷底一排房子是吉多乡。吉曲在岔口转向东南。",
+    "aliases": [
+      "甲桑卡到吉多",
+      "甲桑卡与吉多",
+      "吉曲上游",
+      "吉拉山北侧"
+    ],
+    "members": [
+      {
+        "id": "jiasangka",
+        "place": "jiasangka",
+        "label": "甲桑卡乡",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "甲桑卡",
+        "overviewPriority": true
+      },
+      {
+        "id": "jiduo",
+        "place": "jiduo",
+        "label": "吉多乡",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "吉多",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "西藏日报 · 平措郎加、温凯、万慧、贡秋曲措 · 从甲桑卡到吉多的养路工区",
+        "https://e.xzxw.com/xzrb/202608/03/content_367240.html"
+      ],
+      [
+        "重庆昌步环保科技有限公司 · 西藏自治区生态环境厅公示 · 吉曲与吉拉山分水岭，报告第 81 页",
+        "https://ee.xizang.gov.cn/xwzx/gsgg/202208/P020220801634666704079.pdf"
+      ],
+      [
+        "类乌齐县吉多乡人民政府 · 盘明勇 · 吉多乡的国道 214",
+        "https://tougao.12371.cn/gaojian.php?tid=6588237"
+      ]
+    ]
+  },
+  "riwoche-town": {
+    "title": "类乌齐镇 · 查杰玛大殿",
+    "area": "close-riwoche",
+    "lead": "紫曲转弯的地方，北岸有一片屋顶。西边那座方形建筑是查杰玛大殿，顺街往东是镇上连片的民居。要到类乌齐县城，还得顺河去下游的桑多镇。",
+    "aliases": [
+      "类乌齐镇和大殿",
+      "类乌齐镇与查杰玛大殿",
+      "类乌齐寺与集市",
+      "查杰玛大殿附近"
+    ],
+    "members": [
+      {
+        "id": "riwoche",
+        "place": "riwoche",
+        "label": "类乌齐镇",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "类乌齐镇",
+        "overviewPriority": true
+      },
+      {
+        "id": "chajema",
+        "place": "chajema",
+        "label": "查杰玛大殿",
+        "kind": "site",
+        "labelSide": "left",
+        "mapLabel": "查杰玛大殿",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "西藏昌都文旅 · 西藏自治区文化和旅游厅刊载 · 大殿的层次和颜色",
+        "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202605/t20260525_541885.html"
+      ],
+      [
+        "昌都市文化和旅游局 · 从县城到殿旁的集市",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202503/c2ce12a6ee6d4188ab3be9119b38c6e2.shtml"
+      ],
+      [
+        "昌都市自然资源局 · 紫曲河两岸的乡镇",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml"
+      ]
+    ],
+    "overviewCore": "core-riwoche"
+  },
+  "sangduo-valley": {
+    "title": "达日通至扎西贡 · 桑多镇上下游",
+    "area": "close-riwoche",
+    "lead": "达日通村往南，河谷一度收紧。到桑多镇，谷底突然宽了，县城就铺在两条山谷交会的地方。沿河往东南，绕过山脚，河弯旁是扎西贡村。",
+    "aliases": [
+      "类乌齐县城上下游",
+      "达日通到扎西贡",
+      "达日通至扎西贡"
+    ],
+    "members": [
+      {
+        "id": "daritong",
+        "place": "daritong",
+        "label": "达日通村",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "达日通",
+        "overviewPriority": true
+      },
+      {
+        "id": "sangduo",
+        "place": "sangduo",
+        "label": "类乌齐县城",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "类乌齐县城",
+        "overviewPriority": true
+      },
+      {
+        "id": "zhaxigong",
+        "place": "zhaxigong",
+        "label": "扎西贡村",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "扎西贡",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "昌都市自然资源局 · 达日通村与紫曲河湿地",
+        "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml"
+      ],
+      [
+        "西藏自治区交通运输厅 · 从达日通到县城的国道",
+        "https://jtt.xizang.gov.cn/bsfw/cxfw/202609/t20260914_558593.html"
+      ],
+      [
+        "第1眼TV-华龙网 · 李天春 · 桑多镇的县城",
+        "https://www.changdu.gov.cn/cdrmzf/c100359/202506/4f8afdb963c54da5996997e15aa8645b.shtml"
+      ],
+      [
+        "华龙网 · 李春燕、张春霞、李天春 · 扎西贡村的田地和河道",
+        "https://news.cqnews.net/1/detail/1244675418856574976/h5/content_1244675418856574976.html"
+      ]
+    ]
+  },
+  "eluozhen-bend": {
+    "title": "昂曲河弯 · 加林至俄洛",
+    "area": "close-eluozhen",
+    "lead": "沿昂曲往东看，河道绕出两个方向相反的弯。加林村在南岸，俄洛镇在北岸。把两个弯放在一起看，房子都聚在河弯内侧的宽地上。",
+    "aliases": [
+      "加林到俄洛",
+      "加林与俄洛",
+      "俄洛镇河湾",
+      "昂曲河谷",
+      "昂曲河弯"
+    ],
+    "members": [
+      {
+        "id": "jialin",
+        "place": "jialin",
+        "label": "加林村",
+        "kind": "town",
+        "labelSide": "left",
+        "mapLabel": "加林村",
+        "overviewPriority": true
+      },
+      {
+        "id": "eluozhen",
+        "place": "eluozhen",
+        "label": "俄洛镇",
+        "kind": "town",
+        "labelSide": "right",
+        "mapLabel": "俄洛镇",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "光明日报 · 傅强、尕玛多吉 · 加林村的山脚和山腰",
+        "https://nynct.xizang.gov.cn/xwzx/xzsn/202608/t20260810_553300.html"
+      ],
+      [
+        "昌都交警 · 昌都市文化和旅游局刊载 · 俄洛镇旁的昂曲",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml"
+      ],
+      [
+        "昌都市水利局 · 类乌齐县和卡若区的昂曲",
+        "https://slj.changdu.gov.cn/cdsslj/c102606/202512/09d64ba3af484139ba8a861669d3efb8.shtml"
+      ]
+    ]
   }
 };

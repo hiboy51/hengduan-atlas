@@ -105,6 +105,12 @@ const travelTrails=[
     ['西岸往北看乡驻地','zhubalong-west'],
     ['回到国道，经海通沟上山','group:zongla jiasuding zongla-pass'],
     ['翻山下到县城','mangkang']]],
+  ['nangqen-qamdo','囊谦至昌都','香达至昌都 香达到昌都 类乌齐沿线 囊谦到昌都 国道214 G214',[
+    ['从香达到甲桑卡','nangqen group:jiaduo jiasangka jiduo'],
+    ['越过吉拉山','group:riwoche-town riwoche chajema'],
+    ['经达日通到县城','group:sangduo-valley daritong sangduo zhaxigong'],
+    ['穿珠角拉山到昂曲','group:eluozhen-bend jialin eluozhen'],
+    ['往东进昌都','qamdo-town']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
     ['沿巴塘河往城南','yushu-quake'],
@@ -165,7 +171,7 @@ const travelTrails=[
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金','汶川至理县']],
-  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康']],
+  ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康','囊谦至昌都']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖','茨中至康普']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();

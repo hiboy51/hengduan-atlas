@@ -2753,5 +2753,125 @@
     ],
     "source": "https://you.ctrip.com/travels/GanziPrefecture754/4169654.html",
     "basis": "经海通沟到达芒康县城，自此另有滇藏线南下。"
+  },
+  {
+    "id": "nangqen",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://www.news.cn/politics/20240719/8d1d7b965b3d490fa7bfec39851d6d4a/c.html",
+    "basis": "走国道 214，从囊谦县城香达经类乌齐往昌都。转入白扎村的支路另列。"
+  },
+  {
+    "id": "group:jiaduo",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://e.xzxw.com/xzrb/202608/03/content_367240.html",
+    "basis": "国道从甲桑卡乡向南经吉多乡，读沿路两处聚落的关系。"
+  },
+  {
+    "id": "jiasangka",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://nynct.xizang.gov.cn/xwzx/gsgg/202401/P020240112710584595383.pdf",
+    "basis": "经甲桑卡进西藏。标乡驻地，不用检查站坐标。"
+  },
+  {
+    "id": "jiduo",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://tougao.12371.cn/gaojian.php?tid=6588237",
+    "basis": "国道 214 吉拉山路段经过吉多乡。"
+  },
+  {
+    "id": "group:riwoche-town",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202503/c2ce12a6ee6d4188ab3be9119b38c6e2.shtml",
+    "basis": "翻岭后到类乌齐镇。殿旁有商贩摆摊。"
+  },
+  {
+    "id": "riwoche",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml",
+    "basis": "紫曲河边的类乌齐镇。"
+  },
+  {
+    "id": "chajema",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://wlt.xizang.gov.cn/ztzl_69/red_lvyou/202605/t20260525_541885.html",
+    "basis": "镇上查杰玛大殿的外墙分层，底层为三色相间的条纹。"
+  },
+  {
+    "id": "group:sangduo-valley",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://jtt.xizang.gov.cn/bsfw/cxfw/202609/t20260914_558593.html",
+    "basis": "达日通与县城沿国道相连，接县城东南的扎西贡村。"
+  },
+  {
+    "id": "daritong",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://leiwuqi.changdu.gov.cn/lwqxrmzf/c102126/202511/f5504a8491734e83a640fcdabee26f09.shtml",
+    "basis": "湿地公园西界有达日通村外的西景线。"
+  },
+  {
+    "id": "sangduo",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://www.changdu.gov.cn/cdrmzf/c100359/202506/4f8afdb963c54da5996997e15aa8645b.shtml",
+    "basis": "类乌齐县城在桑多镇，区别于上游的类乌齐镇。"
+  },
+  {
+    "id": "zhaxigong",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://news.cqnews.net/1/detail/1244675418856574976/h5/content_1244675418856574976.html",
+    "basis": "扎西贡村在桑多镇的河弯一侧，有成片田地。"
+  },
+  {
+    "id": "group:eluozhen-bend",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml",
+    "basis": "经珠角拉山隧道路段后转入昂曲河谷，在俄洛镇内比较两处河弯。"
+  },
+  {
+    "id": "jialin",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://nynct.xizang.gov.cn/xwzx/xzsn/202608/t20260810_553300.html",
+    "basis": "俄洛镇加林村在昂曲河谷，山脚与山腰各有种椒、制椒设施。"
+  },
+  {
+    "id": "eluozhen",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://lyfz.changdu.gov.cn/cdslyj4/c101235/202511/8d693487e9d846c19ff410a8995f85a0.shtml",
+    "basis": "昂曲经过俄洛镇，图钉取镇区，不推测桥梁的通行状态。"
+  },
+  {
+    "id": "qamdo-town",
+    "categories": [
+      "nangqen-qamdo"
+    ],
+    "source": "https://www.news.cn/publish/20250725/881e97c4ed574ff4a1d4780088f1a390/c.html",
+    "basis": "往东进昌都，昂曲和扎曲会合。"
   }
 ]

@@ -15,8 +15,8 @@ const {travelTrails,travelGroups,catalogAdditions,closeupForPlace}=runInNewConte
   read('content/extra-landmarks.js'),read('data/terrain/closeup-index.js'),
   '({travelTrails,travelGroups,catalogAdditions,closeupForPlace})'
 ].join('\n'));
-const expected='lixiao chenggan zhubalong zongla yezhi-valley zagunao chola-crossing baima-roads dulong-tunnel lugu-south lugu-grass lugu-houlong lugu-north lige-bay danba-valley xiaojin-valley songpan-valley zoige baizha-valley gangtuo-valley gangtuo-crossing midui-valley palung-valley dulong-valley jianchuan shaxi xizhou-shore heqing-basin dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley benzilan-valley deqin-valley cizhong-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
-const routes=['理小路','巴塘至芒康','茨中至康普','汶川至理县','泸沽湖环湖','丹巴至小金','松潘至若尔盖','香达至尕尔寺','江达至德格','然乌至波密','贡山至独龙江','剑川至沙溪','喜洲至周城','鹤庆坝','道孚至德格','理塘至巴塘','理塘至亚丁','三江源水系','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
+const expected='lixiao jiaduo riwoche-town sangduo-valley eluozhen-bend chenggan zhubalong zongla yezhi-valley zagunao chola-crossing baima-roads dulong-tunnel lugu-south lugu-grass lugu-houlong lugu-north lige-bay danba-valley xiaojin-valley songpan-valley zoige baizha-valley gangtuo-valley gangtuo-crossing midui-valley palung-valley dulong-valley jianchuan shaxi xizhou-shore heqing-basin dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley benzilan-valley deqin-valley cizhong-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
+const routes=['理小路','囊谦至昌都','巴塘至芒康','茨中至康普','汶川至理县','泸沽湖环湖','丹巴至小金','松潘至若尔盖','香达至尕尔寺','江达至德格','然乌至波密','贡山至独龙江','剑川至沙溪','喜洲至周城','鹤庆坝','道孚至德格','理塘至巴塘','理塘至亚丁','三江源水系','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
   const trail=travelTrails.find(t=>t.title===title);
   assert.ok(trail,'Missing trail '+title);
   const stops=[...trail.stops.keys()];
@@ -223,7 +223,7 @@ async function check(browser,width,height){
     }
     for(const [terms,parts] of [
       [['川西','chuanxi','cx'],['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金','汶川至理县']],
-      [['青藏高原东缘','qingzanggaoyuandongyuan','qzgydy'],['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康']],
+      [['青藏高原东缘','qingzanggaoyuandongyuan','qzgydy'],['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺','巴塘至芒康','囊谦至昌都']],
       [['滇西北','dianxibei','dxb'],['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江','泸沽湖环湖','茨中至康普']]
     ]){
       const ordered=new Map();
