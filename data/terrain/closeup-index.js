@@ -313,5 +313,6 @@ const closeupForPlace={
   "zhubalong-south":"close-zhubalong",
   "zhubalong-west":"close-zhubalong",
   "jiasuding":"close-zongla",
-  "zongla-pass":"close-zongla"
+  "zongla-pass":"close-zongla",
+  "engansiluo":"close-shuangkuidi"
 };

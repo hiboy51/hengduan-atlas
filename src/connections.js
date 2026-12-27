@@ -1,4 +1,5 @@
 const placeConnections = {
+  "engansiluo":[["shuangkuidi","往北到双奎地村，看房屋怎样从江边散上山坡"]],
   "weizhou":[["taoping","溯杂谷脑河，到桃坪找沟口的羌寨"],["wenchuan","顺岷江下行，看映秀的渔子溪汇口"]],
   "taoping":[["xuecheng","沿河往西，看薛城分岔的街区"],["ganbao","到甘堡看河里的石头怎样砌成墙"]],
   "xuecheng":[["ganbao","往西南沿河上行，看甘堡山坡上的石屋"]],
@@ -188,7 +189,7 @@ const placeConnections = {
   "meilong-mouth":[["banshanmen","沿河向东北，到半扇门看两山夹着的镇子"],["danba-mouth","顺小金川向西南，看它与大金川汇合"]],
   "yela-pass":[["nujiang-bends","转向西南，看七十二拐怎样沿山坡逐层下降"],["banda-town","向北看邦达镇，找公路伸进草地的地方"]],
   "nujiang-bends":[["yela-pass","向东北看盘山路怎样绕上业拉山口"],["nujiang-bridge","下到江边往西，找峡谷里的怒江大桥"]],
-  "liuku":[["shuangkuidi","沿怒江北上，看双奎地村的房屋怎样爬上山坡"],["fugong","沿怒江向北看福贡县城，比较两岸街区的宽窄"]],
+  "liuku":[["engansiluo","沿怒江北上，在恩感思落看公路与江岸间的楼房"],["fugong","沿怒江向北看福贡县城，比较两岸街区的宽窄"]],
   "mingyong-village":[["xidang","往东南到西当，看通往雨崩的山坡"],["mingyong","溯谷看明永冰川，找两侧林木夹住的冰舌"]],
   "sinong-glacier":[["mingyong","越过南侧山脊，看明永冰川怎样伸进林带"]],
   "zhangde-grassland":[["cuopu-lake","向西北看措普湖边的草坝和林带"]],

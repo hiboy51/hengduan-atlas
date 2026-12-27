@@ -77,6 +77,7 @@ for(const [query,target] of [
   ['xiaoluoshuicun','xiaoluoshui'],['小落水村','xiaoluoshui'],['luyuanya','luyuan'],['dazucun','dazu'],
   ['luguhuzhen','lugu-town'],['wuzhiluocun','wuzhiluo'],['luowabeicun','luowa'],['langfangcun','langfang'],
   ['luguhunananguanjingdian','lugu-south-view'],['shekuacun','shekua'],['puluocun','puluo'],['miwacun','miwa'],['nvshenwan','lugu-goddess-bay'],
+  ['engansiluoshequ','engansiluo'],['egslsq','engansiluo'],['chengganxiangqunjing','chenggan'],['chengganxiangshuangkuidicun','shuangkuidi'],
   ['weizhouzhen','weizhou'],['taopingqiangzhai','taoping'],['xuechengzhen','xuecheng'],['gbzz','ganbao'],
   ['zagunaozhen','lixian'],['yezhitusiyashu','yezhi'],['tonglelaozhai','tongle'],['tllz','tongle'],
   ['shouguosi','shouguo'],['四川竹巴龙乡','zhubalong-east'],['西藏朱巴龙乡','zhubalong-west'],
@@ -201,6 +202,8 @@ assert.deepEqual(results('茨中至康普 群景'),['group:cizhong-valley','grou
 assert.deepEqual(results('茨中至康普 东侧支路去同乐'),['tongle']);
 assert.deepEqual(results('巴塘至芒康 并排看江上两桥'),['zhubalong-bridge','zhubalong-south']);
 assert.deepEqual(results('巴塘至芒康 聚落'),['batang','zhubalong-east','zhubalong-west','jiasuding','mangkang']);
+assert.deepEqual(results('怒江峡谷 六库往北'),['liuku','group:chenggan','engansiluo','shuangkuidi','pihe']);
+assert.deepEqual(results('怒江峡谷 六库往北 聚落'),['liuku','engansiluo','shuangkuidi','pihe']);
 const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);

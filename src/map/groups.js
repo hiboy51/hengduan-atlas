@@ -238,6 +238,7 @@ const groupComposition={
   'yezhi-valley':{side:180,angle:61,maxZoom:108,desktopZoom:1.19,mobileZoom:1.08},
   'zhubalong':{side:180,angle:67,maxZoom:304,desktopZoom:1.36,mobileZoom:1.45},
   'zongla':{side:180,angle:62,maxZoom:108,desktopZoom:1.12,mobileZoom:1.1},
+  'chenggan':{side:180,angle:65,maxZoom:243,desktopZoom:1.35,mobileZoom:1.41},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},

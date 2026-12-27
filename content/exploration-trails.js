@@ -137,7 +137,7 @@ const travelTrails=[
     ['虎跳峡高路','bendiwan hetaoyuan'],
     ['回公路往白地','haba-village group:sanba baidi baishuitai']]],
   ['nujiang','怒江峡谷','怒江大峡谷 怒江美丽公路 六库至丙中洛 六库到丙中洛 怒江沿线 g219',[
-    ['六库往北','liuku shuangkuidi pihe'],
+    ['六库往北','liuku group:chenggan engansiluo shuangkuidi pihe'],
     ['从匹河上山','group:pihe-valley laomudeng zhiziluo'],
     ['回到江边往福贡','group:fugong-valley fugong lazhudi'],
     ['沿江去贡山','group:shiyueliang-valley mieluo shiyueliang naba ugong'],
