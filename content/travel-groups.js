@@ -2627,5 +2627,59 @@ const travelGroups ={
         "https://m.yunnan.cn/system/2025/12/08/033764607.shtml"
       ]
     ]
+  },
+  "dulong-valley": {
+    "title": "从孔当沿独龙江看南北村庄",
+    "area": "close-dulong",
+    "lead": "从贡山县城往西，穿过高黎贡山的隧道，才从怒江一侧来到独龙江一侧。先找孔当集镇。顺江往南是巴坡，往北看上游，山谷深处还有迪政当。",
+    "aliases": [
+      "独龙江乡",
+      "独龙江河谷",
+      "孔当",
+      "独龙江乡驻地",
+      "巴坡",
+      "迪政当"
+    ],
+    "members": [
+      {
+        "id": "dugong",
+        "place": "dugong",
+        "label": "孔当集镇",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "dizhengdang",
+        "place": "dizhengdang",
+        "label": "迪政当村",
+        "kind": "town",
+        "overviewPriority": true
+      },
+      {
+        "id": "bapo",
+        "place": "bapo",
+        "label": "巴坡村",
+        "kind": "town",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "中国新闻网 · 独龙江公路和高黎贡山隧道",
+        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+      ],
+      [
+        "云南网 · 孔当集市与南北两村",
+        "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"
+      ],
+      [
+        "人民日报 · 从乡驻地到迪政当的路",
+        "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"
+      ],
+      [
+        "云南网 · 江边的巴坡村",
+        "https://society.yunnan.cn/system/2026/07/05/034068609.shtml"
+      ]
+    ]
   }
 };

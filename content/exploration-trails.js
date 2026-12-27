@@ -42,6 +42,11 @@ const travelTrails=[
     ['从镇上往北','group:xizhou-shore xizhou zhoucheng']]],
   ['heqing','鹤庆坝','鹤庆坝子 鹤庆水乡 鹤庆草海',[
     ['山脚与坝中对照','group:heqing-basin heqing-xinhua heqing-dongcaohai']]],
+  ['dulong','贡山至独龙江','贡山到独龙江 独龙江公路 独龙江沿线 独龙江峡谷 独龙江支线',[
+    ['从怒江一侧出发','ugong'],
+    ['穿过高黎贡山到孔当','group:dulong-valley dugong'],
+    ['从孔当向北','dizhengdang'],
+    ['从孔当向南','bapo']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda giana jiegu-temple yushu'],
     ['结古以南的支路','wencheng batang-qinghai'],
@@ -100,7 +105,7 @@ const travelTrails=[
 const regionalTrails=[
   ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁']],
   ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系']],
-  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝']]
+  ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江']]
 ].map(([key,title,routes])=>{
   const stops=new Map(),sections=new Map();
   for(const name of routes){

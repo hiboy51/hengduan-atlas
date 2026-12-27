@@ -54,7 +54,7 @@ const closeupForPlace={
   "balagezong":"close-balagezong",
   "geili-pass":"close-benzilan",
   "benzilan":"close-benzilan",
-  "dugong":"close-ronglang",
+  "dugong":"close-dulong",
   "ronglang-pass":"close-ronglang",
   "diexi":"close-diexi",
   "wenchuan":"close-yingxiu",
@@ -229,5 +229,7 @@ const closeupForPlace={
   "xizhou":"close-xizhou",
   "zhoucheng":"close-xizhou",
   "heqing-xinhua":"close-heqing",
-  "heqing-dongcaohai":"close-heqing"
+  "heqing-dongcaohai":"close-heqing",
+  "dizhengdang":"close-dulong",
+  "bapo":"close-dulong"
 };

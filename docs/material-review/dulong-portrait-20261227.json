@@ -1,0 +1,121 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "dulong-portrait",
+      "title": "在独龙江，拍完证件照，老人又想拍一张",
+      "topic": "翻山进村",
+      "selected": [
+        "duRoad",
+        "duValley",
+        "duPost",
+        "duPackages",
+        "duPortrait"
+      ],
+      "question": "送快件沿江分两头走，原先拍一张照片却要走到山的另一面。",
+      "query": [
+        "独龙江 孔当 迪政当 巴坡 2026 马帮 邮路 快递 翻山",
+        "子光荣 快递 乡政府所在地孔当集市 牙刷 蜂蜜 2026",
+        "余润强 李文仕 正式合影 陶冶 独龙江 新春走基层 2026 拍照",
+        "site:commons.wikimedia.org Dulongjiang Kongdang Bapo 独龙江公路 独龙江隧道 2026 2025",
+        "site:news.cn OR site:chinanews.com.cn 独龙江公路 航拍 2026 2025 拍摄"
+      ],
+      "checkedAlso": [
+        "https://www.yndaily.com/html/2026/yunxinwen_0211/140800.html",
+        "https://www.zgjx.cn/20260212/633f5259d05b4662aec767d2803a9b7a/c.html",
+        "https://app.xinhuanet.com/news/article.html?articleId=3c4671f3f203d62456742e28eac4ebd7",
+        "https://www.meipian.cn/56hp0iee",
+        "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+        "https://www.news.cn/photo/20250523/217f3ab4c6924e979bb8ce730100865d/c.html?page=2"
+      ],
+      "result": "贡山往西换谷、抵孔当以后南北分流。两家快递分店与上门拍证件照是不同人、不同报道，未把两件事串为同一天的行程。",
+      "decision": "取 2026 年 11 月李寿华署名报道，另用李茂颖 2024 年本人采访核包裹品类。弃 749 和 794 两个弯数，不把隧道贯通日写成通车日。陶冶 3 月原文较 2 月现场记加入随身糖果等细节，未用云南日报转载给采访续期。握手取文字，刊登照片上双手拢在膝头，仅并列，不声称刊发的就是第一次按快门的那一帧。",
+      "limits": "不写当前车程、通行状态、全年可通行或具体网点门牌。报道说第一张正式合照，不外推为第一次同框。李文仕家未定位。2 月的中国记协微信版原发日未独立核到，中国记协网页本机证书不符。",
+      "paragraphEvidence": [
+        [
+          "duRoad 开篇及“从县城向西”，怒江以西翻越高黎贡山，县城往北另去丙中洛。摘要来回一天见 duPortrait 第一节。",
+          "duRoad “1964年，人马驿道”及隧道贯通、此前半载封山。",
+          "duValley 记者五进独龙江、错车点及拓宽后急弯的变化，历史观察。"
+        ],
+        [
+          "duPost 子光荣段，报社原文李寿华明确孔当集市、巴坡人、拂晓分拣前日快件。",
+          "duPost 子光荣段倒数第三段两辆车，duPackages “快递能进村”本人谈牙刷、冰箱与蜂蜜。",
+          "duPost 分店，duValley 迪政当在北，实际位置由 valley-sides 坐标复核。"
+        ],
+        [
+          "duPortrait 第一节糖果及迪政当村上门拍照。",
+          "duPortrait 调坐姿和头部、合影请求。",
+          "duPortrait 第一节合影段，原页第 4 幅正文署名照片及文字分开，见 verify/portrait-18.jpg。"
+        ]
+      ],
+      "mapEvidence": "实看 data/imagery/detail-satellite.js 的 core-ugong 2026-10-13、nu-side/staged/core-dugong 和 core-bapo、eastern/staged/core-dizhengdang 三幅 2026-11-14 及同日 close-dulong。迪政当村级点不借用更北的雄当组。地图只看河谷、屋顶和坡面，回图镜头待成品。",
+      "photoEvidence": "Commons 未查到同段可嵌路景或同场拍照。无登录浏览器实看 verify/road-17.jpg、seat-13.jpg、portrait-18.jpg，记录 verify/valley-sessions.json。选原文第一张公路照和孔当原有地点照。未将 2026-03-13 刊期当作合影拍摄日，原图仅可由当年新春采访限定为年初，未核定日或月，暂不单列插图。",
+      "backToMap": {
+        "1": "ugong",
+        "2": "dugong",
+        "3": "dizhengdang"
+      }
+    }
+  ],
+  "sources": {
+    "duRoad": [
+      "中新网陆希成、刘冉阳 · 从怒江翻高黎贡山到独龙江，驿道、公路与隧道",
+      "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+    ],
+    "duValley": [
+      "《人民日报》杨文明 · 五次进独龙江，迪政当村到乡里的路",
+      "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"
+    ],
+    "duPost": [
+      "云南网李寿华 · 子光荣在孔当集市分拣快件，往南北两头送",
+      "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"
+    ],
+    "duPackages": [
+      "《人民日报》李茂颖 · 送进独龙江的牙刷、冰箱和寄出去的蜂蜜",
+      "https://paper.people.com.cn/rmrb/pc/attachement/202412/19/0155dd14-2fd8-46ad-a7a5-66a2b5bf6344.pdf#page=1"
+    ],
+    "duPortrait": [
+      "《新华每日电讯》陶冶 · 去迪政当村拍证件照和合影",
+      "https://www.news.cn/20260313/2e1e43a696c04f0480f0df6e40348243/c.html"
+    ]
+  },
+  "textDates": {
+    "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml": {
+      "published": "2026-10-14",
+      "evidence": "陆希成、刘冉阳《中国唯一独龙族怒族自治县贡山走过七十载苦与甘》中国新闻网 10:25:36。开篇、独龙江公路隧道和孔玉花段。"
+    },
+    "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm": {
+      "published": "2024-01-06",
+      "evidence": "《大山深处路通达》人民日报第 4 版。首段、“记者五进独龙江”“最北边的迪政当村”。"
+    },
+    "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml": {
+      "published": "2026-11-25",
+      "evidence": "云报全媒体李寿华《众人共耕耘 山乡展新颜》云南网 07:57，检索“乡政府所在地孔当集市”“巴坡村、迪政当村”。"
+    },
+    "https://paper.people.com.cn/rmrb/pc/attachement/202412/19/0155dd14-2fd8-46ad-a7a5-66a2b5bf6344.pdf#page=1": {
+      "published": "2024-12-19",
+      "evidence": "人民日报 2024 年 12 月 19 日第 6 版《用双手创造更加美好的明天》，版头、记者署名及“隧道修通后，快递员子光荣”段。"
+    },
+    "https://www.news.cn/20260313/2e1e43a696c04f0480f0df6e40348243/c.html": {
+      "published": "2026-03-13",
+      "evidence": "陶冶《新华走笔丨独龙江“照相馆”》，新华网原页标题下 09:44:16，作者署名见文末。第一节拍摄证件照、合影及握手细节。2026 年 2 月 11 日已有较短的《婚后第一张合照，新华社记者拍的》，3 月作者扩写原稿新增包里糖果、先调头部、整理设备等现场。引 3 月稿时保留 2 月初已有同次采访的记录，不用刊期代拍摄日。"
+    }
+  },
+  "illustrations": {
+    "dulong-portrait": {
+      "1": {
+        "role": "illustration",
+        "title": "航拍独龙江公路，山腰一段路接连拐弯（第 1 图）",
+        "source": "刘冉阳 · 中国新闻网",
+        "url": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+        "takenOn": "2023-12-07",
+        "dateEvidence": "正文首幅署名实拍，贡山县城向西进入独龙江峡谷的首段之后。中新网图注明 2023 年 12 月 7 日、无人机、独龙江公路及刘冉阳署名。仅为沿线山腰，不把它定位成洞口或特定村寨。"
+      }
+    }
+  },
+  "furtherReading": "同从怒江州的人物故事出发，照片留下两个人的样子，老姆登村的音标记下了家人的名字。"
+}
