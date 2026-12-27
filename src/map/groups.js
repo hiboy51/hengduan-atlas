@@ -247,9 +247,10 @@ function groupPose(id,member,detail,direction,from=null){
   if(!member) return {values:[...uv(...center),zoom,yaw],angle};
   const point=groupMemberPoint(member);
   if(detail){
-    if(groupCloseup()?.kind==='lake') return lakePose(member.place||member.id,point,member.detailZoom??242,from);
+    const key=member.place||member.id;
     const hasCore=Boolean(groupDetailCore(member));
-    const detailZoom=hasCore?member.detailZoom??localFraming[member.place||member.id]??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
+    if(groupCloseup()&&(member.kind==='lake'||(hasCore&&Object.hasOwn(lakeFraming,key)))) return lakePose(key,point,member.detailZoom??242,from);
+    const detailZoom=hasCore?member.detailZoom??localFraming[key]??242:group.regionalScale?clamp(zoom*2.15,3.8,8.5):clamp(zoom*2.8,67,106);
     return {values:[...uv(...point),detailZoom,yaw],angle:member.detailAngle??placeViewingAngles[member.place]??(from?clamp(from.angle,35,50):Math.min(angle,42))};
   }
   if(member.kind==='viewpoint'&&member.target){

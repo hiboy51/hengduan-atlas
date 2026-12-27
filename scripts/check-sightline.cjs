@@ -35,6 +35,25 @@ function section(name,first,last){
   member.place='lookout';
   assert.equal(limit({...shared,scenic:true}),825);
 }
+// The same shore can be reached by an old group URL or as a standalone site.
+{
+  const member={id:'stop',place:'peninsula',kind:'site'};
+  const context={
+    lakeFraming:{peninsula:{zoom:492,angle:58}},localFraming:{},placeViewingAngles:{},sceneForPlace:{},
+    landmarkGroups:{bay:{}},groupComposition:{bay:{angle:48,side:150}},compactSection:{matches:true},
+    geographyOfGroup:()=>({center:[0,0],span:6}),groupMemberPoint:()=>[1,2],groupCloseup:()=>member,
+    clamp:(x,lo,hi)=>Math.min(Math.max(x,lo),hi),uv:(x,y)=>[x,y],groupDetailCore:()=>'core-shore'
+  };
+  const groupPose=runInNewContext([
+    section('atlas.js','function lakePose','function flyToCloseup'),
+    section('map/groups.js','function groupPose','function openLandmarkGroup'),'groupPose'
+  ].join('\n'),context);
+  const local=()=>groupPose('bay',member,true,null,{yaw:.8,angle:45});
+  assert.deepEqual([...local().values],[1,2,492,.8]);
+  assert.equal(local().angle,58);
+  context.groupDetailCore=()=>null;
+  assert.equal(local().values[2],106);
+}
 const {markerBox,sightSegment,reserveSightline,drawSightline}=runInNewContext([
   section('atlas.js','function labelFits','function mapLabelObstacles'),
   section('atlas.js','const markerSlots','function stableLabelBox'),
