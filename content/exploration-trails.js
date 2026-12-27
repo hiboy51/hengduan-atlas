@@ -71,6 +71,13 @@ const travelTrails=[
     ['若尔盖县城和达扎寺','group:zoige zoige-county zoige-dazha-monastery'],
     ['北支去花湖','huahu-centre zoige-flower-lake'],
     ['西南支去唐克','tangke ese zoige-yellow-river-bend zoige-observation']]],
+  ['danba-road','丹巴至小金','丹巴到小金 小金到丹巴 丹巴藏寨 丹巴小金线 丹巴到陈麻子桥',[
+    ['从丹巴县城看汇口','group:danba-valley danba danba-mouth'],
+    ['北支去甲居','jiaju-one jiaju'],
+    ['东南支去梭坡','suopo-view moluo'],
+    ['转入中路藏寨','zhonglu zhonglu-view jikayi'],
+    ['回到小金川往上游','meilong-mouth banshanmen group:xiaojin-valley xiaojin menggu-mouth'],
+    ['沿沃日河到理小路口','wori wori-tower chenmazi']]],
   ['yushu','玉树河谷','玉树沿线 玉树古道 青海玉树 唐蕃古道玉树段',[
     ['通天河到结古','group:yushu-valley xiewu zhimenda-village zhimenda zhimenda-bridge giana jiegu-temple yushu'],
     ['沿巴塘河往城南','yushu-quake'],
@@ -129,7 +136,7 @@ const travelTrails=[
 // A region collects distinct approaches. Preserve stops on the side roads
 // and label them with their own route rather than suggesting a through road.
 const regionalTrails=[
-  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖']],
+  ['chuanxi','川西',['川西大环线','川西小环线','理小路','道孚至德格','理塘至巴塘','理塘至亚丁','松潘至若尔盖','丹巴至小金']],
   ['plateau','青藏高原东缘',['玉树河谷','藏东','三江源水系','然乌至波密','江达至德格','香达至尕尔寺']],
   ['dianxibei','滇西北',['丽江至德钦','怒江峡谷','剑川至沙溪','喜洲至周城','鹤庆坝','贡山至独龙江']]
 ].map(([key,title,routes])=>{

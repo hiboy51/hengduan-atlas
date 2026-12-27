@@ -1,4 +1,15 @@
 const placeConnections = {
+  "danba-mouth":[["meilong-mouth","沿东北来的小金川，往上游找梅龙沟口"],["zhonglu","在小金川东南侧的高坡上，找中路藏寨"],["suopo-view","顺大渡河向东南，隔河看梭坡的石碉"]],
+  "jiaju-one":[["jiaju","再向北看，甲居的房子沿山坡铺到哪里？"],["danba","顺着大金川回到丹巴县城"]],
+  "suopo-view":[["moluo","换到对岸，俯看莫洛村南边的沟口"],["danba-mouth","沿大渡河往上游，看两条金川从哪边汇入"]],
+  "moluo":[["suopo-view","回到西岸的观景台，隔河看村屋和石碉"],["danba-mouth","从村旁沿河向西北，在丹巴找两条金川的汇口"]],
+  "zhonglu-view":[["jikayi","到基卡依村，看看这些石碉是怎样砌起来的"]],
+  "jikayi":[["zhonglu","放眼中路藏寨，看周围的村落分布在哪些坡上"],["meilong-mouth","回到谷底，沿小金川往上游找梅龙沟口"]],
+  "banshanmen":[["xiaojin","沿小金川往上游，找美兴镇的河湾"],["meilong-mouth","向西南看梅龙沟口，找对岸的坡脚"]],
+  "xiaojin":[["menggu-mouth","往城东的猛固桥一带，看两条河从哪里来"],["banshanmen","顺着小金川往下游，在半扇门看河谷转向"]],
+  "menggu-mouth":[["wori","沿东边的沃日河往上游，看小镇怎样临河铺开"],["xiaojin","顺小金川往西南，找县城的街道"]],
+  "wori":[["wori-tower","沿河南岸向西，找官寨前广场的经楼与石碉"],["chenmazi","顺山谷往东，在陈麻子桥找理小路的岔口"]],
+  "wori-tower":[["chenmazi","往东到陈麻子桥，看理小路怎样转进北侧的结斯沟"],["wori","看看广场东边，沃日镇的房屋怎样临河排列"]],
   "yousuotun":[["gaotunzi","顺着国道往北，找西岸的高屯子村"]],
   "gaotunzi":[["songpan-datun","隔着岷江往东北，看大屯村和河边的田块"]],
   "songpan-datun":[["huanglong-jiuzhai-station","向北看铁路，在河西找黄龙九寨站"],["gaotunzi","向西南看，找国道贴近高屯子的那段河湾"]],
@@ -68,7 +79,7 @@ const placeConnections = {
   "xianghua":[["jiesi","沿结斯沟往南，找乡驻地旁的盘山小路"]],
   "jiesi":[["daba","看下游大坝村东边顺着山势弯曲的田块"]],
   "daba":[["chenmazi","顺沟到陈麻子桥，看公路在哪里接上国道 350"]],
-  "chenmazi":[["shuangqiao","沿国道 350 向东，转进双桥沟看宽谷底"],["siguniang-town","沿主谷继续向东，找四姑娘山镇的街区"]],
+  "chenmazi":[["wori","沿国道 350 向西，找沃日镇河边的街道"],["shuangqiao","往东到双桥沟口，进沟看宽谷底"],["siguniang-town","沿主谷继续向东，找四姑娘山镇的街区"]],
   "chenduo":[["guowu","往南到郭吾村，找沟旁的台地"]],
   "guowu":[["labu","向东看拉布乡，比较台地和谷底的房屋"]],
   "labu":[["guowu","沿山谷往西找郭吾村的石屋"]],
@@ -137,7 +148,7 @@ const placeConnections = {
   "yubeng-waterfall":[["yubeng-ice-lake","换到上村西北的冰湖，看陡壁脚下积水的湖盆"]],
   "manigango":[["yulongcuo","沿国道 317 向西找新路海，看公路贴近哪一侧湖岸"]],
   "chola-old-pass":[["chola","向东南找雀儿山主峰，比较峰顶和垭口的高度"],["jianziwan-pass","换到剪子弯山垭口，看旧路怎样绕上山脊"]],
-  "meilong-mouth":[["danba","沿小金川河向下游看丹巴县城，找大金川和小金川的汇口"]],
+  "meilong-mouth":[["banshanmen","沿河向东北，到半扇门看两山夹着的镇子"],["danba-mouth","顺小金川向西南，看它与大金川汇合"]],
   "yela-pass":[["nujiang-bends","转向西南，看七十二拐怎样沿山坡逐层下降"],["banda-town","向北看邦达镇，找公路伸进草地的地方"]],
   "nujiang-bends":[["yela-pass","向东北看盘山路怎样绕上业拉山口"],["nujiang-bridge","下到江边往西，找峡谷里的怒江大桥"]],
   "liuku":[["shuangkuidi","沿怒江北上，看双奎地村的房屋怎样爬上山坡"],["fugong","沿怒江向北看福贡县城，比较两岸街区的宽窄"]],
@@ -307,15 +318,15 @@ const placeConnections = {
   qisehai:[['muge','沿沟向西南，看木格措开阔的湖面']],
   honghaizi:[['muge','越过东南侧的山脊，比较木格措的湖盆大小']],
   danba:[
-    ['jiaju','沿大金川向北，看甲居藏寨怎样铺上山坡'],
-    ['zhonglu','转向小金川，找中路藏寨的田块和屋舍']
+    ['danba-mouth','沿着城边的河往东，在山脚下找大小金川汇口'],
+    ['jiaju-one','往北看甲居一村，找大金川西岸的盘山路']
   ],
   jiaju:[
-    ['danba','顺大金川向南，在丹巴找两河交汇处'],
+    ['danba-mouth','顺大金川向南，在丹巴找两河交汇处'],
     ['barkam','到大金川上游的马尔康，看梭磨河两岸狭长的街区']
   ],
   barkam:[['danba','沿水系向下游，到丹巴看大金川与小金川汇合']],
-  zhonglu:[['danba','向西看丹巴县城的街道怎样沿河弯转向'],["meilong-mouth","沿小金川向上游看梅龙沟口，找隔河相对的两面坡"]],
+  zhonglu:[['zhonglu-view','到二号观景台看基卡依村一带的田地'],['meilong-mouth','沿小金川向上游看梅龙沟口，找隔河相对的两面坡']],
   dangling:[['hulu-hai','沿村西南的山谷向上，找葫芦海曲折的湖岸']],
   'hulu-hai':[['dangling','顺谷向东北，看党岭村周围的山坡']],
   'garze-town':[
@@ -494,6 +505,9 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "jikayi-stones":{
+    1:["jikayi","看基卡依村与小金川之间的山坡","沿着浅色田块往西北看。田地尽头，山坡一直落到河边。顺着谷底往西南找，小金川在山脚转了个弯。"]
+  },
   "zoige-oxbow":{
     1:["banyou","看班佑村南的河弯","沿村西的河往南看，哪道河弯的两头离得最近？"]
   },

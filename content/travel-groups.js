@@ -950,13 +950,16 @@ const travelGroups ={
   "danba-valley": {
     "title": "丹巴河谷与藏寨",
     "area": "close-danba",
-    "lead": "大金川和小金川在县城相会。沿大金川往北，甲居的房屋散落在谷坡上。县城东边，中路藏寨的田地也高出河谷。",
+    "lead": "在丹巴找三道河谷。沿大金川往北，甲居的村落在西岸山坡上。沿小金川往东北，转入中路藏寨。顺大渡河往东南，隔河能看见梭坡的石碉。",
     "aliases": [
       "丹巴",
       "甲居",
       "中路",
       "大金川",
-      "小金川"
+      "小金川",
+      "梭坡",
+      "莫洛",
+      "基卡依"
     ],
     "members": [
       {
@@ -964,21 +967,85 @@ const travelGroups ={
         "place": "danba",
         "label": "丹巴县城",
         "kind": "town",
-        "overviewPriority": true
+        "labelSide": "left",
+        "overviewPriority": true,
+        "section": "县城与汇口"
+      },
+      {
+        "id": "danba-mouth",
+        "place": "danba-mouth",
+        "label": "大小金川汇口",
+        "kind": "site",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "县城与汇口"
+      },
+      {
+        "id": "jiaju-one",
+        "place": "jiaju-one",
+        "label": "甲居一村",
+        "kind": "town",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "往北看甲居"
       },
       {
         "id": "jiaju",
         "place": "jiaju",
         "label": "甲居藏寨",
         "kind": "site",
-        "overviewPriority": true
+        "labelSide": "left",
+        "overviewPriority": true,
+        "section": "往北看甲居"
       },
       {
         "id": "zhonglu",
         "place": "zhonglu",
         "label": "中路藏寨",
         "kind": "site",
-        "overviewPriority": true
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "转入中路藏寨"
+      },
+      {
+        "id": "zhonglu-view",
+        "place": "zhonglu-view",
+        "label": "中路二号观景台",
+        "kind": "viewpoint",
+        "labelSide": "right",
+        "target": "jikayi",
+        "mapLabel": "中路二号台",
+        "overviewPriority": true,
+        "section": "转入中路藏寨"
+      },
+      {
+        "id": "jikayi",
+        "place": "jikayi",
+        "label": "基卡依村",
+        "kind": "town",
+        "labelSide": "left",
+        "overviewPriority": true,
+        "section": "转入中路藏寨"
+      },
+      {
+        "id": "suopo-view",
+        "place": "suopo-view",
+        "label": "梭坡古碉群观景台",
+        "kind": "viewpoint",
+        "labelSide": "left",
+        "target": "moluo",
+        "mapLabel": "梭坡观景台",
+        "overviewPriority": true,
+        "section": "下游的梭坡"
+      },
+      {
+        "id": "moluo",
+        "place": "moluo",
+        "label": "莫洛村",
+        "kind": "town",
+        "labelSide": "right",
+        "overviewPriority": true,
+        "section": "下游的梭坡"
       }
     ],
     "sources": [
@@ -993,6 +1060,26 @@ const travelGroups ={
       [
         "丹巴县城 · 大金川与小金川汇流",
         "https://www.peopo.org/news/834267"
+      ],
+      [
+        "丹巴县人民政府 · 进城沿途的梭坡古碉群和县城旁的村寨",
+        "https://www.danba.gov.cn/dbmj/article/739120"
+      ],
+      [
+        "丹巴县人民政府 · 甲居一村",
+        "https://www.danba.gov.cn/danba/c102331/202207/1521a3f8d7604c81aafaacfc1174c99e.shtml"
+      ],
+      [
+        "丹巴县人民政府 · 中路藏寨里的基卡依村",
+        "https://www.danba.gov.cn/yzdb/article/671769"
+      ],
+      [
+        "丹巴县发展和改革局 · 梭坡乡莫洛村",
+        "https://www.danba.gov.cn/dbxrmzf_zdxm_pzjgxx/article/682028"
+      ],
+      [
+        "LizzyonTrip · 中路的二号观景点",
+        "https://sg.trip.com/moments/detail/danba-704-131295313/"
       ]
     ]
   },
@@ -3152,6 +3239,71 @@ const travelGroups ={
       [
         "中新网 · 白扎村的屋顶与盐田",
         "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"
+      ]
+    ]
+  },
+  "xiaojin-valley": {
+    "title": "小金县城与沃日河谷",
+    "area": "close-xiaojin",
+    "lead": "从小金县城向东追到两河口，往西北的河谷通向抚边。顺着另一条向东伸展的河谷找，沃日镇和官寨都在河的南岸。",
+    "aliases": [
+      "小金河谷",
+      "小金川",
+      "沃日河谷",
+      "猛固桥两河口群景"
+    ],
+    "members": [
+      {
+        "id": "xiaojin",
+        "place": "xiaojin",
+        "label": "小金县城",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "id": "menggu-mouth",
+        "place": "menggu-mouth",
+        "label": "抚边河与沃日河汇口",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "mapLabel": "两河口"
+      },
+      {
+        "id": "wori",
+        "place": "wori",
+        "label": "沃日镇",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "id": "wori-tower",
+        "place": "wori-tower",
+        "label": "沃日土司官寨经楼与碉楼",
+        "kind": "site",
+        "overviewPriority": true,
+        "mapLabel": "沃日官寨",
+        "labelSide": "left"
+      }
+    ],
+    "sources": [
+      [
+        "四川在线 · 美兴镇与小金县城",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372328.html"
+      ],
+      [
+        "四姑娘山景区 · 猛固桥附近两条河的流向",
+        "https://www.sgns.cn/info/weichat/6002-2024-07-14-08-57-38"
+      ],
+      [
+        "四川在线 · 沃日土司官寨前的广场",
+        "https://sichuan.scol.com.cn/ggxw/202612/83372997.html"
+      ],
+      [
+        "汽车之家 · 从理小路到小金县城的行车记录",
+        "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html"
       ]
     ]
   }

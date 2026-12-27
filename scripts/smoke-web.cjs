@@ -394,7 +394,7 @@ async function checkObservationCoverage(browser) {
   const places = {
     'yunrao-yala':'雅拉雪山','balang-shengdu':'雅拉雪山','yaha-pass':'贡嘎主峰','zimei-pass':'贡嘎主峰',
     'feilai':'卡瓦格博','maobiliang':'幺妹峰','nuorilang-lookout':'诺日朗瀑布','bing':'怒江第一湾',
-    'yangtze-first-bend':'长江第一湾','jinsha-bend-view':'金沙江大湾','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
+    'yangtze-first-bend':'长江第一湾','jinsha-bend-view':'金沙江大湾','suopo-view':'莫洛村','zhonglu-view':'基卡依村','yuzixi':'雅拉雪山','ge-di-la-mu':'雅拉雪山','minor-rock':'贡嘎主峰',
     'zheduo-lookout':'西侧坡面','lijiang-black-dragon':'玉龙雪山'
   };
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){
@@ -413,7 +413,11 @@ async function checkObservationCoverage(browser) {
         await label.waitFor({state:'visible',timeout});
         assert.ok((await label.textContent()).includes(subject),place+' did not frame its subject');
         const pose=await page.evaluate(()=>history.state.atlas.camera);
-        assert.ok(pose.angle<=32||['bing','yangtze-first-bend','jinsha-bend-view','nuorilang-lookout'].includes(place),place+' opened from overhead');
+        if(['suopo-view','zhonglu-view'].includes(place)){
+          const [core,angle]=place==='suopo-view'?['core-moluo',47]:['core-jikayi',50];
+          assert.equal(pose.angle,angle,place+' should look across the short slope');
+          await page.locator('#ha-scene canvas[data-core="'+core+'"]').first().waitFor({state:'attached',timeout});
+        }else assert.ok(pose.angle<=32||['bing','yangtze-first-bend','jinsha-bend-view','nuorilang-lookout'].includes(place),place+' opened from overhead');
         await page.close();
       }
       console.log('Verified '+Object.keys(places).length+' observation subjects at '+viewport.width+' px.');

@@ -206,5 +206,27 @@ const viewpointRelations={
     "angle": 49,
     "zoom": 316,
     "subjectSide": "left"
+  },
+  "suopo-view": {
+    "label": "梭坡古碉群观景台",
+    "target": "moluo",
+    "subject": "莫洛村一带",
+    "explanation": "向东偏南看，大渡河对岸是莫洛村一带的坡地。屋舍在左，砌着石墙的沟口在右。",
+    "source": "https://www.meipian.cn/5px4tyhf",
+    "area": "close-danba",
+    "core": "core-moluo",
+    "angle": 47,
+    "zoom": 335
+  },
+  "zhonglu-view": {
+    "label": "中路二号观景台",
+    "target": "jikayi",
+    "subject": "基卡依村一带",
+    "explanation": "向东北看，基卡依村的田块和房屋铺在河谷上方，西北一侧的坡面一直落到小金川。",
+    "source": "https://sg.trip.com/moments/detail/danba-704-131295313/",
+    "area": "close-danba",
+    "core": "core-jikayi",
+    "angle": 50,
+    "zoom": 339
   }
 };

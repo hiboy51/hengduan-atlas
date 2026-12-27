@@ -1,4 +1,8 @@
 const columnSources = {
+  jikayiVisit: ["四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉","https://sichuan.scol.com.cn/ggxw/202612/83372455.html"],
+  jikayiTools: ["《人民日报》游仪 · 其米巴丹的铁锤和撮泥板","https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html"],
+  jikayiCorner: ["中新社王鹏 · 丹巴碉楼的石缝和转角处的「过江石」","https://www.chinanews.com/sh/2025/04-09/10396642.shtml"],
+  jikayiHammer: ["《四川日报》邵明亮、张立峰等 · 民居改造，石匠敲了敲新墙","https://epaper.scdaily.cn/shtml/scrb/20261016/1092105.html"],
   banyouDawn: ["四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213","https://sichuan.scol.com.cn/ggxw/202610/83344499.html"],
   zoigeBanks: ["Shuo Wang 等 · 若尔盖盆地黄河旧河道怎样变成湖和草地","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full"],
   zoigeLayers: ["《地理学报》赵嘉雯等 · 从蚯蚓洞到古河床，若尔盖的一处河岸剖面","https://www.geog.com.cn/CN/abstract/article/0375-5444/70269"],
@@ -289,7 +293,7 @@ const columnLibrary = {
       1: ["sideng-square","place"]
     },
     sources: [columnSources.shaxiPaving, columnSources.shaxiMarket, columnSources.shaxiGate, columnSources.shaxiAlbum],
-    related: ["dege-printing-blocks"]
+    related: ["jikayi-stones","dege-printing-blocks"]
   }, {
     id: "dulong-portrait",
     title: "在独龙江，证件照拍完，老伴想合个影",
@@ -1176,5 +1180,26 @@ const columnLibrary = {
     },
     sources: [columnSources.baizhaLens, columnSources.baizhaAerial, columnSources.baizhaFields, columnSources.baizhaHands, columnSources.baizhaSalt, columnSources.baizhaForest, columnSources.baizhaMacaques],
     related: ["salt-and-caravan-valleys"]
+  }, {
+    id: "jikayi-stones",
+    title: "丹巴古碉，门边的石缝为什么总在拐弯？",
+    summary: "浙江游客李宥进了丹巴基卡依村的一座古碉。顺着独木梯往上爬，他留意到了手边的墙。大小不一的石头，怎么能挨得这么紧？",
+    place: "jikayi",
+    entry: ["jikayi","zhonglu"],
+    sections: [
+      ["台阶凿在木头上", [
+        "2026 年 12 月 9 日，李宥在丹巴体验完模拟考古，接着去了基卡依村的一座古碉。里面很窄，主人拥初让他先看自己怎么上楼。",
+        "在四川在线记者张立峰拍的照片里，拥初一手扣住了斜靠在墙边的一根粗木头。顺着手往下看，木头上隔一段就凿去一块，留出一小截平面，正好落脚。",
+        "李宥后来跟记者说，爬起来才知道碉有多高。再看里面的墙，一块石头贴着一块，几乎找不出空隙。"
+      ]],
+      ["追着一条石缝往上看", [
+        "换到门外看。门框两旁，大块的石头扁扁地压在一起，中间夹着小石片。挑一条竖缝往上找，没走多远，就碰到了横在上面的一块石头。",
+        "这是丹巴石匠砌墙的手法。先挑石头，把不平的地方劈掉，磨平。往上垒的时候，上下两层的石缝要错开，空隙里填上黏土。到了两面墙相接的转角，还要嵌进一块厚重的石头加固，叫「过江石」。",
+        "基卡依村的石匠其米巴丹十九岁起学这门手艺。他的铁锤一头圆，另一头扁，收成楔形。还有一对撮泥板，可以用木板做，也可以用牛扇骨做。",
+        "村里改建民居，也请其米巴丹来看新墙。就在李宥来访前近两个月，《四川日报》记者看见他蹲在一堵新砌的石墙前。年轻工匠在旁边看着。他提起铁锤，轻轻一敲，石墙发出一声闷响。"
+      ]]
+    ],
+    sources: [columnSources.jikayiVisit, columnSources.jikayiTools, columnSources.jikayiCorner, columnSources.jikayiHammer],
+    related: ["shaxi-paving"]
   }]}
 };

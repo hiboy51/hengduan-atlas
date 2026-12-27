@@ -191,6 +191,7 @@ const groupComposition={
   'gangtuo-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.3},
   'gangtuo-crossing':{side:180,angle:63,maxZoom:282,desktopZoom:1.28,mobileZoom:1.43},
   'baizha-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.18},
+  'xiaojin-valley':{side:180,angle:61,maxZoom:108,desktopZoom:1.05,mobileZoom:0.84},
   'chenduo-valley':{side:180,angle:55,desktopZoom:1.22,mobileZoom:1.24},
   'yushu-valley':{side:180,angle:62,desktopZoom:1.2,mobileZoom:1.13},
   'karuo-valley':{side:177,angle:60,desktopZoom:1.12,mobileZoom:1.26},
@@ -209,7 +210,7 @@ const groupComposition={
   'fugong-valley':{side:180,angle:54,maxZoom:108,mobileZoom:1.35},
   'shiyueliang-valley':{side:180,angle:54,maxZoom:108,mobileZoom:1.35},
   'bing-villages':{side:180,angle:58,desktopZoom:1.19,mobileZoom:1.28},
-  'danba-valley':{side:174,angle:52},
+  'danba-valley':{side:180,angle:59,mobileZoom:1.72,desktopZoom:1.34},
   'tagong-basin':{side:180,angle:51,maxZoom:106,mobileZoom:1.4,desktopZoom:1.15},
   'muge-lakes':{side:151,angle:52,mobileZoom:1.5,desktopZoom:1.45},
   'huanglong-pools':{side:180,angle:54,maxZoom:106,mobileZoom:1.4,desktopZoom:1.15},
@@ -415,7 +416,6 @@ function renderGroupReading(){
   const distance=observed?sightDistanceText(groupMemberPoint(member),groupMemberPoint(observed)):'';
   if(groupSightDistance.textContent!==distance){
     groupSightDistance.textContent=distance;
-    mapLabelMeasures.delete(groupSightDistance);
   }
   if(observed){
     const note=document.createElement('p');

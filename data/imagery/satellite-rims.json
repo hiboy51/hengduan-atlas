@@ -1953,6 +1953,27 @@
       "sha256": "9657f4ef691e5752d372b6c4ab80cd6be6b61b2da5c3a317f3f223253c04f2be",
       "cloudAndShadowPct": 0.0
     },
+    "close-xiaojin": {
+      "bounds": [
+        102.18171876524701,
+        30.836369325667746,
+        102.6743923458641,
+        31.195852896554477
+      ],
+      "w": 534,
+      "h": 455,
+      "step": 88,
+      "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTV_20260505_0_L2A",
+      "sources": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48RTV_20260505_0_L2A"
+      ],
+      "acquired": "2026-05-05",
+      "datatake": "GS2A_20260505T035201_056758_N05.12",
+      "rendering": "reflectance",
+      "nodata": 0,
+      "sha256": "58f0d54e6ed40061d8d359e5480d7d2ffcbddb82788f8e4701ccd34c25cd6d9d",
+      "cloudAndShadowPct": 0.0
+    },
     "close-xindu-group": {
       "bounds": [
         101.28002777777779,
