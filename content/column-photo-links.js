@@ -262,5 +262,15 @@ const columnPhotoLinks={
       "takenOn": "2026-05",
       "dateEvidence": "同一趟行程的第 1 篇（https://www.chexun.com/2026-05-25/114387137.html）记 2006 年 5 月买车，满 20 周岁出发。返程篇（https://www.chexun.com/2026-06-05/114392015.html）记在巴干乡过夜后，次日翻越邦阳山垭口时已是 5 月。第 2 篇标明截至 2026 年 5 月。按作者当次行程限定到月，未细分到日。夏星《第20次从北京去西藏》川藏南线篇，「第2天：巴塘到怒江」第 1 图。"
     }
+  },
+  "mieluo-caoguo": {
+    "3": {
+      "role": "illustration",
+      "title": "米俄洛村，无人机的吊绳一直垂到树梢前（正文第 2 图）",
+      "source": "李子荣 · 新华网",
+      "url": "https://app.xinhuanet.com/news/article.html?articleId=202608266932366a5d1a40f5bc11c10689893259&timestamp=70011",
+      "takenOn": "2025-11-13",
+      "dateEvidence": "新华网客户端《一颗“红果”的“三级跳”》正文第 2 图，原图注明石月亮乡米俄洛村吊运草果的地点、作者和拍摄日期。第 1 图另拍马吉乡布腊村。不指认图中货物的重量或所属人。"
+    }
   }
 };
