@@ -1,4 +1,8 @@
 const columnSources = {
+  heqingChisels: ["《人民日报》叶传增 · 李耀华刻手镯用的錾刀和银壶上的牡丹","https://paper.people.com.cn/rmrb/pc/content/202506/05/content_30077281.html"],
+  heqingPeony: ["云南网段苏航等 · 李耀华的工坊、錾刀和黄金花蕊","https://society.yunnan.cn/system/2024/04/27/033030814.shtml"],
+  heqingPatrol: ["人民网刘怡 · 寸玉周在东草海养鱼，后来进了草海湿地巡护队","http://yn.people.com.cn/n2/2024/1116/c378439-41044278.html"],
+  heqingWater: ["人民网雷霁 · 东草海的鱼塘和重新连通的河道","http://yn.people.com.cn/n2/2026/0610/c378439-41606061.html"],
   cholaComparison: ["新华社 · 沈伯韩镜头里的两条国道 317","https://www.news.cn/photo/20241110/b162f3f7f1f443f094af775c013cb585/c.html"],
   cholaKeeper: ["四川在线 · 养路工罗启勇的雀儿山岁月","https://sichuan.scol.com.cn/ggxw/202409/82610524.html"],
   zheduotangStop: ["四川在线 · 泽汪拉姆的疑问和隧道设计团队的回应","https://sichuan.scol.com.cn/ggxw/202610/83340045.html"],
@@ -891,7 +895,32 @@ const columnLibrary = {
       2: {satellite:"caohai-may", compare:"caohai-august"}
     },
     sources: [columnSources.gooseGrass, columnSources.caohai],
-    related: ["seasonal-wetlands"]
+    related: ["seasonal-wetlands","heqing-birdwatcher"]
+  }, {
+    id: "heqing-birdwatcher",
+    title: "鹤庆东草海，老寸填了自家的鱼塘",
+    summary: "小时候，寸玉周年年冬天看鸟，叫不上名字。六十多岁时，听听叫声，看看飞行的姿态，他就能把这些候鸟认出来。",
+    place: "heqing-dongcaohai",
+    entry: ["heqing-dongcaohai"],
+    sections: [
+      ["水面一度只剩五六米宽", [
+        "鹤庆有两片草海，一东一西。板桥村就在两片湿地之间。村里人管寸玉周叫老寸。上世纪八十年代初，他在东草海围了一片水，养起了鱼。",
+        "东草海周边一度有几百户养殖户。据人民网记者刘怡的报道，水面最窄的时候，东草海只剩下一条五六米宽的水道。",
+        "西草海先清淤、退田还湿。2012 年，东草海也开始退塘。看见西边的水清了，老寸下决心填了自家的塘。此后，鹤庆县清理淤泥，把周边的河道和池塘重新连了起来。"
+      ]],
+      ["望远镜和一本记录簿", [
+        "2014 年，老寸进了鹤庆草海湿地巡护队，跟着专家学认鸟。入了冬，队员们分片巡查，一天要看好几遍。",
+        "刘怡在 2024 年 11 月的报道里记下一个清晨。老寸放下望远镜，拿起笔，边记边报鸟名。灰雁、赤麻鸭、绿头鸭……这还只是他口中的「先头小队」。"
+      ]]
+    ],
+    sources: [columnSources.heqingPatrol, columnSources.heqingWater],
+    related: ["seasonal-wetlands"],
+    fieldPhotos: {
+      1: {satellite:"heqing-dongcaohai"}
+    },
+    fieldReferences: {
+      2: ["heqing-dongcaohai","place"]
+    }
   }]},
   ice: {title: "冰川脚下", articles: [{
     id: "hailuogou-monitoring",
@@ -1121,7 +1150,7 @@ const columnLibrary = {
       ]]
     ],
     sources: [columnSources.nixiTeapot, columnSources.nixiClay, columnSources.blackTea, columnSources.nixiShards, columnSources.nixiKiln],
-    related: ["salt-and-caravan-valleys"]
+    related: ["heqing-silver","salt-and-caravan-valleys"]
   }, {
     id: "salt-and-caravan-valleys",
     title: "芒康盐井，棚顶刮盐，梁下长盐",
@@ -1301,5 +1330,28 @@ const columnLibrary = {
     ],
     sources: [columnSources.jikayiVisit, columnSources.jikayiTools, columnSources.jikayiCorner, columnSources.jikayiHammer],
     related: ["shaxi-paving"]
+  }, {
+    id: "heqing-silver",
+    title: "新华村，银匠左手里的那把刀",
+    summary: "鹤庆新华村的银器铺里，小锤叮叮地响。看李耀华刻手镯，锤子每落一下，先碰到的是他左手里的錾刀。",
+    place: "heqing-xinhua",
+    entry: ["heqing-xinhua"],
+    sections: [
+      ["墙上的小锤", [
+        "新华村一间银器作坊的木墙上，挂着好几排小锤。有的锤头又细又长，有的短而粗。要看银匠怎样刻花，目光还得往锤头下面移一点。",
+        "《人民日报》记者叶传增见过李耀华刻手镯。左手拿錾（zàn）刀，右手拿锤，锤子敲在刀上，刀尖沿着银面一点点挪，一朵祥云就出来了。",
+        "李耀华自己做錾刀。2024 年云报的记者去采访时，他常用的只有四五把，手头最多时却有一百多把。"
+      ]],
+      ["两厘米长的金鱼", [
+        "在上海学做首饰时，李耀华得把花纹刻得很细。拿他举的例子来说，手镯上的一条金鱼，鱼身只有两厘米长，鳞片却要一片片看得清。",
+        "他常用的两把錾刀，直径都不超过 5 毫米。一把叫斜剖錾，既能走直线，也能拐弯。另一把叫龙鳞錾，刀头做成了鳞片的形状，能刻龙鳞，也能刻鱼鳞。"
+      ]],
+      ["银壶上的牡丹", [
+        "李耀华拿出一把银壶给记者看。壶身上鼓起一朵牡丹，花瓣有高有低，中间的花蕊是用黄金做的。",
+        "这门手艺叫「镶錾」。先在器物表面开槽，往槽里填进金属。镶完了，还要在上面用錾刀一道道敲，才有了花瓣的起伏。"
+      ]]
+    ],
+    sources: [columnSources.heqingChisels, columnSources.heqingPeony],
+    related: ["nixi-black-pottery"]
   }]}
 };

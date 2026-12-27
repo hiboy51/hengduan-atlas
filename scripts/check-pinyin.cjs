@@ -358,6 +358,8 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
   assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','feilai','lugu-south-view','luyuan','lige-lookout']);
   assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','feilai']);
   assert.deepEqual(ids('汤堆','any','has'),[]);
+  assert.deepEqual(ids('鹤庆坝','place','links'),['heqing-xinhua','heqing-dongcaohai']);
+  assert.deepEqual(ids('鹤庆坝','observation','has'),[]);
   assert.deepEqual(ids('虎跳峡','any','inline').filter(id=>id==='tiger'),['tiger']);
   assert.equal(ids('','any','none','cluster').length,0);
 }

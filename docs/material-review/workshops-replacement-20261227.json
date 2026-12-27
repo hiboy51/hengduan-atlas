@@ -1,0 +1,35 @@
+{
+  "reviewed": "2026-12-27",
+  "items": [
+    {
+      "scope": "use/illustration/nixi-black-pottery/1@第 2 图",
+      "query": "Commons 位置半径 1900 米 / site:commons.wikimedia.org \"Tibetan black pottery\" Tangdui Nixi Yunnan blackware potter 尼西乡 香格里拉市 制作 / site:flickr.com Tangdui Nixi \"black pottery\" Shangri-La craftsman \"creative commons\" 2024 OR 2025 OR 2026 / \"格茸汪堆\" \"摄\" \"汤堆\" 拍打 黑陶 传承 非遗 制作 2025 2026 2023 site:people.com.cn OR site:news.cn / \"尼西\" \"黑陶\" 制坯 拍坯 传承人 \"摄\" site:chinanews.com.cn OR site:people.com.cn 拍摄于 2024 2025 汤堆村",
+      "checked": [
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-2.html",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=geosearch&gsnamespace=6&gscoord=27.9967352%7C99.541932&gsradius=1900&gslimit=100",
+        "https://commons.wikimedia.org/wiki/File:Tibetan_Village_@_Nixi_-_panoramio.jpg",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-3.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-4.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-5.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-6.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-7.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-8.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-9.html",
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150-10.html",
+        "https://m.yunnan.cn/system/2025/09/29/033668572.shtml",
+        "https://www.ccwb.cn/content/202612/10/c944209.html",
+        "https://www.kunming.cn/news/c/2023-11-16/13779626.shtml",
+        "https://m.yunnan.cn/system/2024/08/01/033168607.shtml",
+        "https://www.chinanews.com.cn/txy/2026/12-10/10746552.shtml",
+        "https://www.chinanews.com.cn/sh/2023/08-29/10069074.shtml"
+      ],
+      "selected": [
+        "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html"
+      ],
+      "note": "原第 2 图是窗前成品，罐肩菱纹不能证明镶瓷。第一节改取本组第 1 图的双手修坯，第二节保留黑陶锅。Commons 邻域只见 2008 年 7 月 3 日尼西村景。原有人民网第 2 图是窗前成品。改用同组第 1 图，图注和 EXIF 一致。手指贴着坯口，另一手扶着坯身，只写修坯，不指认木板拍打、镶瓷或鲁茸恩主做茶罐。昆明信息港第 2 图有工具，缺单图日期。黄兴能图身无 EXIF 拍摄日，黄兴鸿当珍批初一图只明确到尼西乡。第二节原有第 11 图不动。",
+      "takenOn": "2023-11-16",
+      "old": "https://world.people.com.cn/n1/2023/1118/c1002-40121150-2.html"
+    }
+  ]
+}
