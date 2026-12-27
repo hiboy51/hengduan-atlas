@@ -12,6 +12,47 @@ const base=process.argv[2]||'http://127.0.0.1:8890/';
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
   articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
 
+// Independent transcriptions of Figshare v2 (A5:A10, M5:M10) and Hou et al.
+// (section 3.3, Figure 5). The latter gives means, with no numeric error column.
+const series={
+  'baishuitai-layers':{
+    labels:['1510 年','1511 年','1512 年','1513 年','1514 年','1515 年'],values:['14','12','5','15','10','15'],
+    title:/白层.*毫米/,scale:['0','3','6','9','12','15'],source:'https://doi.org/10.6084/m9.figshare.25249030.v2'
+  },
+  'bipeng-streams':{
+    labels:['9—10 月','积雪期','融雪期','生长初期','生长期'],values:['1.79','1.37','1.22','1.32','1.43'],
+    title:/有机碳.*比/,scale:['0','0.5','1','1.5','2'],reference:1,
+    source:'https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2023.1093448/full'
+  }
+};
+async function checkSeries(view,id){
+  const {labels,values,title,scale,source,reference}=series[id];
+  const chart=view.locator('#ha-column-section-2 .field-chart');
+  assert.match(await chart.locator('figcaption').textContent(),title);
+  assert.deepEqual(await chart.locator('.field-scale span').allTextContents(),scale);
+  assert.equal(await chart.locator('a').first().getAttribute('href'),source);
+  assert.equal(await chart.locator('a[rel~=noopener][href="https://creativecommons.org/licenses/by/4.0/"]').count(),1);
+  const rows=await chart.locator('.field-track').evaluateAll(tracks=>tracks.map(track=>{
+    const bounds=track.getBoundingClientRect(),marker=track.querySelector('i')?.getBoundingClientRect();
+    return {
+      label:track.parentElement.querySelector('strong').textContent,
+      value:track.parentElement.querySelector('span').textContent,
+      bar:parseFloat(getComputedStyle(track,'::before').width)/bounds.width,
+      spread:getComputedStyle(track,'::after').content,
+      marker:marker?(marker.x+marker.width/2-bounds.x)/bounds.width:null
+    };
+  }));
+  assert.deepEqual(rows.map(r=>r.label),labels,id);
+  assert.deepEqual(rows.map(r=>r.value),values,id);
+  const max=Number(scale.at(-1));
+  for(const row of rows){
+    assert.ok(Math.abs(row.bar-Number(row.value)/max)<.001,id+' '+row.label);
+    assert.equal(row.spread,'none',id);
+    if(reference)assert.ok(Math.abs(row.marker-reference/max)<.001,id);
+    else assert.equal(row.marker,null,id);
+  }
+}
+
 async function checkChart(view){
   // PeerJ 2025, table 1. Years since retreat, mean Oe thickness (cm), SD.
   const samples=[[15,.8,.1],[35,1.1,.2],[45,1.4,.2],[57,1.8,.3],[85,2.3,.9],[125,3.6,.8]];
@@ -101,8 +142,9 @@ async function check(browser,width){
         assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
       }
     }
-    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'?1:0);
-    if(fieldChart)await checkChart(view);
+    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'||series[id]?1:0);
+    if(series[id])await checkSeries(view,id);
+    else if(fieldChart)await checkChart(view);
     if(fieldChart||fieldPhotos||illustrations[id]){
       const figure=view.locator(fieldChart?'.field-chart':illustrations[id]?'[data-reference-role=illustration]':'.field-photo').first();
       await figure.evaluate(el=>el.scrollIntoView({block:'center'}));
