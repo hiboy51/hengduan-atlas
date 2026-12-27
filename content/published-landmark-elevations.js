@@ -17,5 +17,7 @@ const publishedLandmarkElevations={
   "mangkang":{"metres":3870,"label":"县城海拔","source":"芒康县人民政府","url":"https://mangkang.changdu.gov.cn/mkx/c105856/202412/2ca36d03f63148319695feebec1c0551.shtml","approximate":false},
   "zuogong":{"metres":3806,"label":"县城海拔","source":"左贡县人民政府","url":"https://zuogong.changdu.gov.cn/zgx/c105852/202101/ccedef6c929847d8876df48e888fad72.shtml","approximate":false},
   "basu":{"metres":3260,"label":"县城海拔","source":"八宿县人民政府","url":"https://basu.changdu.gov.cn/bsxrmzf/c105852/202511/60cc9a77fc614a4db6bd917c627c236c.shtml","approximate":false},
-  "dege-town":{"metres":3240,"label":"县城海拔","source":"德格县人民政府","url":"https://www.dege.gov.cn/dgmj/article/157456","approximate":false}
+  "dege-town":{"metres":3240,"label":"县城海拔","source":"德格县人民政府","url":"https://www.dege.gov.cn/dgmj/article/157456","approximate":false},
+  "huanglong-jiuzhai-station":{"metres":2977,"label":"车站海拔","source":"中国新闻网 · 川青铁路黄龙九寨站","url":"https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml","approximate":false},
+  "banyou":{"metres":3500,"label":"村庄海拔","source":"新华每日电讯 · 班佑村","url":"https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html","approximate":false}
 };

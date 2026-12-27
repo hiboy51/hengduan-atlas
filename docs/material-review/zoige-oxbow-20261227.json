@@ -1,0 +1,101 @@
+{
+  "reviewed": "2026-12-27",
+  "window": [
+    "2021-12-27",
+    "2026-12-27"
+  ],
+  "articles": [
+    {
+      "id": "zoige-oxbow",
+      "topic": "江河去向",
+      "title": "若尔盖，草地下埋着一段黄河",
+      "selected": [
+        "banyouDawn",
+        "zoigeBanks",
+        "zoigeLayers"
+      ],
+      "question": "河道抄近路以后，原来那个弯去了哪里？",
+      "query": [
+        "site:commons.wikimedia.org Banyou Zoige Requ 若尔盖 班佑村 河 Yellow River 玛曲 牛轭湖",
+        "site:gov.cn 班佑村 若尔盖 牛轭湖 热曲 河道 班佑河 旧河道",
+        "“班佑河畔迎曙光” 李强 黄潇 熊晓雨 2026年10月14日",
+        "“NYQ-B” “33” Yellow River profile oxbow MAQU Xiao Qili paleochannel sediment location 2025 2022",
+        "若尔盖 盆地 黄河 牛轭湖 黄河古河道 NYQ-B 剖面 2026 2025 赵嘉雯 地理学报",
+        "site:frontiersin.org NYQ-B Zoige Yellow River overbank flood Fig 1C 3240"
+      ],
+      "checkedAlso": [
+        "https://aerial.scol.com.cn/xy/202610/83344498.html",
+        "https://www.ruoergai.gov.cn/regxrmzf/c101368/202302/654c6dea12e1469db65698860e26f2c2.shtml",
+        "https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html",
+        "https://env.nwu.edu.cn/info/1059/2503.htm",
+        "https://www.sciencedirect.com/science/article/pii/S1040618225002812",
+        "https://pubmed.ncbi.nlm.nih.gov/36007650/",
+        "https://commons.wikimedia.org/wiki/Category:The_First_Bend_of_Yellow_River"
+      ],
+      "result": "从班佑公路和河弯发问，转往西侧黄河干流，沿 NYQ-B 剖面自下往上读。最深处的斜层砂、静水湖泥、两期漫滩砂与表面蚯蚓洞，分清流水、积水、洪水和草甸。",
+      "decision": "地图只回班佑读近邻河段。剖面点缺乏足够精确的地图位置，不将它落在公路上。班佑不指认哪段已经截弯，也不把黄河干流的剖面归给班佑河。与若尔盖花湖专题问题不同，不挂仅凭同属盆地的推荐。",
+      "limits": "两个主年代均按研究者推算并保留误差，非整年纪事。第一期泛滥时段有单个误差值排印疑点，避免引入无关的年代。三层细砂不等于三次独立事件的直接计数。小河切开旧黄河沉积，今日小河的弯曲形状不等于古湖岸线，卫星也看不见岩土剖面。",
+      "paragraphEvidence": [
+        [
+          "banyouDawn 首段 10 月 14 日与第 2 图阳光、国道和河弯。",
+          "实看 2026-08-13 core-banyou 西侧与村南河道，找绕弯的同一条水路，不指认深色旧痕已经断流。",
+          "zoigeBanks §§3、5 Phase II、6 的河颈切穿与牛轭湖形成，条件句说明过程。"
+        ],
+        [
+          "zoigeBanks §3.1 图 1C、图 2，黄河阶地旧河道被 Niangyiqu 支流深切。zoigeLayers §2.1 & 表 1 记录距现代黄河约 1 km、地表高于黄河平水位约 5 米、深 215 cm 以下古河床，西侧据论文与班佑图点经度判断。",
+          "zoigeLayers 表 1 深 215 cm 以下交错层理、200–215 cm 棕黑色黏土质粉砂。zoigeBanks §5 Phase I、II，突变界面与缓流到滞水。",
+          "zoigeBanks §5 Phase II 及 §6 结论，3240 ± 260 年前自然裁弯和浅牛轭湖推论。"
+        ],
+        [
+          "zoigeLayers 表 1，170–200 cm 黄橙色砂、80–170 cm 褐色湖相粉砂互层、35–80 cm 三层细砂（黄橙、灰白、黄橙）。zoigeBanks §5 Phase III–V，漫滩洪水穿插两期湖相。",
+          "zoigeBanks §5 Phase VI 及 §6，1310 ± 50 年前起草甸土。zoigeLayers 表 1 顶部 0–35 cm 灰色松土有大量草根与蚯蚓洞。"
+        ]
+      ],
+      "mapEvidence": "班佑村用 2026-08-13 Sentinel-2A，原始 10 米。与 2026-10-14 报道组图第二张对照，河道与国道的左右关系随取景方向变。俄色与唐克河湾作为辨认河曲的阅读入口，均不标成古河道调查点。NYQ-B 文字位置与图 1C 标记相差数百米。",
+      "photoEvidence": "先找可嵌，Commons 黄河首曲与论文采样区不一致，班佑未得。四川在线无登录实看 verify/road.jpg 和 .json，视频下第 2 图中央公路、右侧河道、左侧在建路均可辨。只挂原站文字链接。同日同时航拍四川页复核三记者署名和拍摄日。新华社村庄图不用来代替该视角。ScienceDirect 另文未确认同点。Frontiers 2023 文章虽开放，verify/profile.jpg 实景无可核具体拍摄时间，未复用。黄河剖面仍缺当时可核实拍，封面未见可嵌。未从卫星推断通行。",
+      "backToMap": {
+        "1": "banyou"
+      }
+    }
+  ],
+  "sources": {
+    "banyouDawn": [
+      "四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213",
+      "https://sichuan.scol.com.cn/ggxw/202610/83344499.html"
+    ],
+    "zoigeBanks": [
+      "Shuo Wang 等 · 若尔盖盆地黄河旧河道怎样变成湖和草地",
+      "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full"
+    ],
+    "zoigeLayers": [
+      "《地理学报》赵嘉雯等 · 从蚯蚓洞到古河床，若尔盖的一处河岸剖面",
+      "https://www.geog.com.cn/CN/abstract/article/0375-5444/70269"
+    ]
+  },
+  "textDates": {
+    "https://sichuan.scol.com.cn/ggxw/202610/83344499.html": {
+      "published": "2026-10-23",
+      "evidence": "《班佑河畔迎曙光 追寻长征不朽印记》题下 11:58:47，开头记 10 月 14 日拂晓班佑河边的采访，视频后第 2 图图注班佑村、班佑河与国道 213。"
+    },
+    "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full": {
+      "published": "2023-02-23",
+      "evidence": "Frontiers in Earth Science 第 11 卷，Shuo Wang 等《Geochemistry of a paleo-oxbow lake sediments and its implications for the late Holocene extreme overbank flooding history of the Yellow River within the Zoige Basin, NE Tibetan Plateau》，DOI 10.3389/feart.2023.1144283。按正文及 PDF 首页 Published。§3.1 和图 1C、图 2，小河切开旧河道。§5 六期沉积环境与 §6 第 1 条结论，裁弯与草甸形成的估计年代。"
+    },
+    "https://www.geog.com.cn/CN/abstract/article/0375-5444/70269": {
+      "published": "2025-01-21",
+      "evidence": "《地理学报》80 卷 1 期 167–182 页，赵嘉雯、王龙升、张玉柱等《若尔盖盆地黄河牛轭湖古河道沉积物磁学特征及其古环境意义》，DOI 10.11821/dlxb202501011。按期刊原站网络出版日。第 1、2.1 节和表 1，NYQ-B 剖面位置与各层厚度、颜色、结构。"
+    }
+  },
+  "illustrations": {
+    "zoige-oxbow": {
+      "1": {
+        "role": "illustration",
+        "title": "班佑村在国道 213 和河水之间，最左边还有一条在建的路（视频下第 2 图）",
+        "source": "李强、黄潇、熊晓雨 · 四川在线",
+        "url": "https://sichuan.scol.com.cn/ggxw/202610/83344499.html",
+        "takenOn": "2026-10-14",
+        "dateEvidence": "《班佑河畔迎曙光 追寻长征不朽印记》2026-10-23，署名三名记者。开头记 10 月 14 日拂晓在班佑河拍摄。视频后第 1 图记者在河畔拍日出，实看第 2 图单图注班佑河在右、国道 213 居中、在建张汶高速在左。按同组此次拍摄记日，单图没有另署个人和日期。已无登录实看。"
+      }
+    }
+  }
+}

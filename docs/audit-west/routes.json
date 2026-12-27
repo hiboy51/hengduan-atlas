@@ -1945,5 +1945,157 @@
     ],
     "source": "https://jtyst.qinghai.gov.cn/jtyst/2024-10/17/article_2024101716042761691.html",
     "basis": "由村路折回盘山路，终点尕尔寺。"
+  },
+  {
+    "id": "group:songpan-valley",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.abazhou.gov.cn/abazhou/c109639/202510/fec568fd9a5449cc908ea2cca0f0c431.shtml",
+    "basis": "沿岷江上游，从松州古城到川主寺镇。"
+  },
+  {
+    "id": "songpan",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/c100050/202607/a3d24135b3f54055ad72b2ba01505d77.shtml",
+    "basis": "从古城看岷江两岸。"
+  },
+  {
+    "id": "yousuotun",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/c100131/201907/3d4da88113574f069b8d2503ca2742c2.shtml",
+    "basis": "十里回族乡佑所屯村。河东到河西的次序按河道与村落和卫星图复核。"
+  },
+  {
+    "id": "gaotunzi",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/c100053/202408/399b7863e2904dbf95397db360fdcbf8.shtml",
+    "basis": "高屯子村在国道 213 旁，与东北方向的大屯村隔河。"
+  },
+  {
+    "id": "songpan-datun",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/c100131/201907/3d4da88113574f069b8d2503ca2742c2.shtml",
+    "basis": "从高屯子看东北河弯另一面的村庄。"
+  },
+  {
+    "id": "huanglong-jiuzhai-station",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml",
+    "basis": "川青铁路黄龙九寨站在川主寺镇域。"
+  },
+  {
+    "id": "songpan-monument",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.news.cn/20240830/315752810fb04ea6bb416850229f9bc2/c.html",
+    "basis": "镇区南边元宝山主碑。"
+  },
+  {
+    "id": "chuanzhusi",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml",
+    "basis": "川主寺镇区，往北另有岷江与国道不同的方向。"
+  },
+  {
+    "id": "huangshengguan",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.songpan.gov.cn/spxrmzf/c100053/202406/ad0ba9812cb94861acfa861b5f05b27f.shtml",
+    "basis": "由川主寺往西北走黄胜关村、牧场村。另核公路局尕里台方向与车站不同村。"
+  },
+  {
+    "id": "banyou",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html",
+    "basis": "由尕里台转班佑，取国道 213 旁的村庄。"
+  },
+  {
+    "id": "group:zoige",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.abazhou.gov.cn/abazhou/c109639/202510/fec568fd9a5449cc908ea2cca0f0c431.shtml",
+    "basis": "在若尔盖县城分北去花湖和西南去唐克两支。"
+  },
+  {
+    "id": "zoige-county",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.ruoergai.gov.cn/regxrmzf/c100131/201904/0830d8e248784e628ce6a9aa149406c8.shtml",
+    "basis": "县城在达扎寺镇。"
+  },
+  {
+    "id": "zoige-dazha-monastery",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.ruoergai.gov.cn/regxrmzf/c100131/201904/0830d8e248784e628ce6a9aa149406c8.shtml",
+    "basis": "从同名镇区转到寺院。"
+  },
+  {
+    "id": "huahu-centre",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.ruoergai.gov.cn/regxrmzf/c100050/202508/d61e15c530684cf2a23f3082eebd7dee.shtml",
+    "basis": "北支公路旁游客中心，分开建筑与湖岸。"
+  },
+  {
+    "id": "zoige-flower-lake",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.forestry.gov.cn/c/www/dfdt/694158.jhtml",
+    "basis": "从游客中心看西南侧的花湖与湿地。"
+  },
+  {
+    "id": "tangke",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.abazhou.gov.cn/abazhou/c109639/202510/fec568fd9a5449cc908ea2cca0f0c431.shtml",
+    "basis": "另从县城向西南沿国道 248 到唐克。"
+  },
+  {
+    "id": "ese",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.ruoergai.gov.cn/regxrmzf/c100050/202606/b0d69631a1544ac297d9ebcdc1c37fc7.shtml",
+    "basis": "唐克镇向北转俄色村，村西的白河向西北汇入黄河。"
+  },
+  {
+    "id": "zoige-yellow-river-bend",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.xinhuanet.com/politics/2023-09/11/c_1129856669.htm",
+    "basis": "从俄色村西北的河弯看两条河。"
+  },
+  {
+    "id": "zoige-observation",
+    "categories": [
+      "songzoige"
+    ],
+    "source": "https://www.ruoergai.gov.cn/regxrmzf/c102317/202412/6b3c5c6b18a74efa9bf2d225c0a954a4.shtml",
+    "basis": "换到汇口东北的观景台，不标步行入口。"
   }
 ]

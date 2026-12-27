@@ -1,4 +1,13 @@
 const placeConnections = {
+  "yousuotun":[["gaotunzi","顺着国道往北，找西岸的高屯子村"]],
+  "gaotunzi":[["songpan-datun","隔着岷江往东北，看大屯村和河边的田块"]],
+  "songpan-datun":[["huanglong-jiuzhai-station","向北看铁路，在河西找黄龙九寨站"],["gaotunzi","向西南看，找国道贴近高屯子的那段河湾"]],
+  "huanglong-jiuzhai-station":[["songpan-monument","向东北越过岷江，看元宝山上的纪念碑"],["jiuzhai","向东北到九寨沟口，沿沟向上找湖泊"]],
+  "songpan-monument":[["chuanzhusi","从山上往北看，找岷江边的川主寺镇"]],
+  "huangshengguan":[["banyou","越过尕里台，到班佑村看公路两边的草地"],["huanglong-jiuzhai-station","回到岷江边，看火车在哪里停靠"]],
+  "banyou":[["zoige-county","沿国道向北再转西，到达扎寺镇找若尔盖县城"],["zoige-yellow-river-bend","换到唐克镇北，看黄河在草地上转出多大的弯"]],
+  "huahu-centre":[["zoige-flower-lake","往西南越过草甸，找花湖水边的深浅变化"]],
+  "ese":[["zoige-yellow-river-bend","顺着白河往西北找，在哪里汇入黄河？"],["tangke","往南看白河沿岸的唐克镇"]],
   "zhimenda-bridge":[["giana","过河往西，在新寨村找嘉那玛尼石堆"],["zhimenda-village","隔河向东北，看旧渡口旁的村子"]],
   "yushu-quake":[["wencheng","从城南转进贝纳沟，找崖下的文成公主庙"],["yushu","顺巴塘河往北，看街区在河口分成哪几路"]],
   "baizha-village":[["baizha-salt","往村南看，找路边那一片盐畦"],["bamai","往西南进峡谷，看巴麦村靠着什么样的山坡"]],
@@ -409,10 +418,11 @@ const placeConnections = {
   dagu:[['dagu-tear-lake','向东南找冰川旁的泪湖']],
   'dagu-tear-lake':[['dagu','向西北看达古 17 号冰川的冰面']],
   diexi:[['songpan','沿岷江向上游，看河水穿过松潘古城']],
-  songpan:[['chuanzhusi','沿岷江向北，到川主寺镇看河谷分岔']],
+  songpan:[['yousuotun','从北门出城，往上游看东岸的佑所屯村'],['chuanzhusi','沿岷江向北，到川主寺镇看河谷分岔']],
   chuanzhusi:[
     ['huanglong','越过东侧的山岭，看黄龙沟的钙华彩池'],
-    ['jiuzhai','向东北到九寨沟口，沿沟向上找湖泊']
+    ['jiuzhai','向东北到九寨沟口，沿沟向上找湖泊'],
+    ['huangshengguan','转向西北，沿国道看黄胜关村的沟口']
   ],
   huanglong:[
     ['huanglong-five-color','向上游看黄龙古寺旁的五彩池'],
@@ -426,10 +436,11 @@ const placeConnections = {
   'zhengyan-pools':[['huanglong-five-color','向上游看五彩池一级级抬升的池埂']],
   'huanglong-temple':[['huanglong-five-color','看寺后沿坡面铺开的五彩池']],
   // Group notes, sections, observation sources and coordinates: content/travel-groups.js.
-  tangke:[['zoige-yellow-river-bend','到镇北的黄河第一湾看白河汇入口']],
+  tangke:[['ese','从镇上向北，看俄色村和白河之间的草滩'],['zoige-yellow-river-bend','到镇北的黄河第一湾看白河汇入口']],
   'zoige-county':[
     ['zoige-dazha-monastery','向东北看达扎寺与县城相接的街区'],
-    ['zoige-flower-lake','向北看花湖水边的湿草甸']
+    ['huahu-centre','向北走国道 213，找草原上的花湖游客中心'],
+    ['tangke','向西南转国道 248，到唐克镇看白河']
   ],
   'zoige-dazha-monastery':[['zoige-county','向西南看若尔盖县城的街区']],
   'zoige-flower-lake':[['zoige-yellow-river-bend','往西南看黄河第一湾，比较湖滨湿草甸和河弯内侧的草滩']],
@@ -483,6 +494,9 @@ const placeConnections = {
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
+  "zoige-oxbow":{
+    1:["banyou","看班佑村南的河弯","沿村西的河往南看，哪道河弯的两头离得最近？"]
+  },
   "baizha-monkeys":{
     1:["baizha-village","对照航拍，找白扎村的盐田","从屋顶往南稍偏东看，一条浅色的带子斜着贴在公路旁。要分辨圆池和方格，看薛蒂拍的白扎村全景。"],
     2:["bamai","到巴麦村看林地和山路","从村子向南看，公路在山脚拐向东南。路旁几处深色的斑块是林子。"]

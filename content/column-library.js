@@ -1,4 +1,7 @@
 const columnSources = {
+  banyouDawn: ["四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213","https://sichuan.scol.com.cn/ggxw/202610/83344499.html"],
+  zoigeBanks: ["Shuo Wang 等 · 若尔盖盆地黄河旧河道怎样变成湖和草地","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full"],
+  zoigeLayers: ["《地理学报》赵嘉雯等 · 从蚯蚓洞到古河床，若尔盖的一处河岸剖面","https://www.geog.com.cn/CN/abstract/article/0375-5444/70269"],
   baizhaLens: ["中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦，第 4 图","https://www.cpanet.org.cn/detail_news_135711.html"],
   baizhaAerial: ["中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田，第 1 图","https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
   baizhaFields: ["《青海日报》余晖 · 盐畦里的三种颜色与猴子喝泉水的传说","https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml"],
@@ -595,7 +598,34 @@ const columnLibrary = {
       licenseUrl: "https://creativecommons.org/licenses/by/3.0/"
     },
     sources: [columnSources.jinshaBay, columnSources.baigeMud, columnSources.shiguPlace],
-    related: ["river-capture-evidence"]
+    related: ["zoige-oxbow","river-capture-evidence"]
+  }, {
+    id: "zoige-oxbow",
+    title: "若尔盖，草地下埋着一段黄河",
+    summary: "班佑村东边是笔直的国道，西边的河却连着兜圈子。水要是抄了近路，撇下的那个弯会怎么样？",
+    place: "banyou",
+    entry: ["banyou","zoige-yellow-river-bend","ese"],
+    sections: [
+      ["草地两边，竟是同一条河", [
+        "2026 年 10 月 14 日清晨，四川在线的三位记者在班佑河畔等日出。他们从空中拍了一张照片。正中是国道 213，左边是一条在建的高速公路。右边，晨光顺着河弯照亮了草地。",
+        "两个月前的卫星图上，河在左，公路在右。从屋顶密集的地方往下看，有几处只隔着一小块草地，就能看见两段水面。用手指沿着水边描一遍，要绕好大一圈才能从这一段走到那一段。",
+        "如果水冲开中间的窄地，河道就有了近路。原来的大弯一旦和主河道断开，弯里还留着水，便成了一座牛轭湖。"
+      ]],
+      ["小河切开了大河的旧河床", [
+        "班佑往西，到了若尔盖盆地里的黄河干流。离黄河约一公里的地方，一条小河切开了草地，露出一面层层叠叠的土壁。这里的地面比今天黄河的平水位高约五米，向下两米多，竟是黄河的旧河床。",
+        "从土壁底下往上看。最深处是斜着一层层叠起来的砂。到了距地面 2.15 米的地方，突然换成一层棕黑色的细泥，厚 15 厘米。水流慢下来，甚至几乎不动了，这么细的泥才容易沉下来。",
+        "研究人员推算，大约 3240 年前，黄河在这里裁弯取直，留下了一座浅浅的牛轭湖。测年的误差约有 260 年。"
+      ]],
+      ["黄河还回来过", [
+        "这层湖泥上，压着 30 厘米厚的黄橙色砂。黄河涨水漫过河岸，把砂带进了湖里。再往上又是湖泥，接着又有洪水带来的三层细砂，中间那层灰白，上下两层黄橙。",
+        "再往上就到了草根底下。最上面 35 厘米的灰土里，满是细根和蚯蚓洞。研究人员推算，大约从 1310 年前开始，这里逐渐发育出草甸土，测年的误差约为 50 年。"
+      ]]
+    ],
+    fieldPhotos: {
+      1: {satellite:"banyou"}
+    },
+    sources: [columnSources.banyouDawn, columnSources.zoigeBanks, columnSources.zoigeLayers],
+    related: ["benzilan-flood-silt"]
   }]},
   wetlands: {title: "湖边细看", articles: [{
     id: "five-flower-water",
