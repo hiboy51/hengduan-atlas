@@ -8,12 +8,12 @@ function section(name,first,last){
   assert.ok(start>=0&&end>start);
   return code.slice(start,end);
 }
-const {markerBox,sightSegment,drawSightline}=runInNewContext([
+const {markerBox,sightSegment,reserveSightline,drawSightline}=runInNewContext([
   section('atlas.js','function labelFits','function mapLabelObstacles'),
   section('atlas.js','const markerSlots','function stableLabelBox'),
   section('map/viewpoints.js','function sightSegment','const viewpointGraphic'),
-  '({markerBox,sightSegment,drawSightline})'
-].join('\n'),{labelMeasure:()=>[94,22],clamp:(x,min,max)=>Math.min(max,Math.max(min,x))});
+  '({markerBox,sightSegment,reserveSightline,drawSightline})'
+].join('\n'),{clamp:(x,min,max)=>Math.min(max,Math.max(min,x))});
 const node={},box=(x,y)=>({left:x,top:y,right:x+60,bottom:y+24});
 const place=(x,blocks)=>markerBox(node,[box(x,40),box(x,80)],blocks,4,320,240);
 assert.equal(place(100,[box(100,40)]).top,80);
@@ -28,7 +28,7 @@ for(const [a,b,visible] of [
   assert.equal(!!segment,visible);
   for(const [x,y] of segment||[])assert.ok(x>=-.001&&x<=320.001&&y>=-.001&&y<=240.001);
   const line={style:{},setAttribute(){}};
-  const badge={textContent:'直线约 70 米',style:{},classList:{toggle(){}}};
+  const badge={textContent:'直线约 70 米',offsetWidth:94,offsetHeight:22,style:{},classList:{toggle(){}}};
   const occupied=[box(80,80),box(150,110),box(130,150)];
   drawSightline(line,badge,a,b,320,240,occupied);
   assert.equal(line.style.visibility,visible?'visible':'hidden');
@@ -36,4 +36,22 @@ for(const [a,b,visible] of [
   const r=occupied.pop();
   assert.ok(r.left>=0&&r.top>=0&&r.right<=320&&r.bottom<=240);
 }
-console.log('Verified sticky label slots, sightline clipping, and persistent distance.');
+// A short view across the Dadu and a long station name at increased text size.
+const occupied=[],station=[160,152],village=[160,113];
+const line={style:{},setAttribute(){}};
+const badge={textContent:'直线约 450 米',offsetWidth:80,offsetHeight:22,style:{},classList:{toggle(){}}};
+const segment=reserveSightline(station,village,320,300,occupied);
+const above={left:40,right:280,top:114,bottom:143};
+const below={left:40,right:280,top:162,bottom:191};
+assert.equal(markerBox({},[above,below],occupied,4,320,300),below);
+occupied.push(below);
+for(const width of [80,113,139]){
+  badge.offsetWidth=width;
+  const count=occupied.length;
+  drawSightline(line,badge,station,village,320,300,occupied,segment);
+  assert.equal(occupied.length,count+1);
+  const box=occupied.pop();
+  assert.equal(box.right-box.left,width);
+  assert.ok(box.right<156||box.left>164||box.bottom<109||box.top>156);
+}
+console.log('Verified sticky label slots, sightline clipping, endpoint clearance and text zoom.');
