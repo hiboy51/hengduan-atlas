@@ -209,6 +209,8 @@ assert.deepEqual(results('怒江峡谷 六库往北'),['liuku','group:chenggan',
 assert.deepEqual(results('怒江峡谷 六库往北 聚落'),['liuku','engansiluo','shuangkuidi','pihe']);
 assert.deepEqual(results('囊谦至昌都 越过吉拉山'),['group:riwoche-town','riwoche','chajema']);
 assert.deepEqual(results('香达至昌都 经达日通到县城'),['group:sangduo-valley','daritong','sangduo','zhaxigong']);
+assert.equal(exploreEntries.find(r=>r.id==='tuanjie-diexi').note,'小海子西南岸');
+assert.equal(exploreEntries.find(r=>r.id==='lianghekou-songping').note,'松坪沟下游的岔谷');
 assert.deepEqual(results('叠溪与松坪沟 聚落'),['songpan','diexi-shawan','diexi-town','tuanjie-diexi','lianghekou-songping']);
 assert.deepEqual(results('叠溪松坪沟 从长海沿水磨沟下行'),['group:shuimo-valley','songping-long','songping-ink','songping-white']);
 assert.deepEqual(results('叠溪与松坪沟 湖泊'),['diexi-upper','diexi','baila-lower','baila-upper','songping-long','songping-ink','songping-white']);
