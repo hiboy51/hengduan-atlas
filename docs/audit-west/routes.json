@@ -1489,5 +1489,109 @@
     ],
     "basis": "沿扎曲往下游，比较囊谦香达镇河床的宽度和分汊。",
     "source": "https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"
+  },
+  {
+    "id": "group:jianchuan",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "第 6 日从县城到湖再回县城，途经工艺站、甸南。",
+    "source": "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+  },
+  {
+    "id": "jianchuan-old-town",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "金华山与剑湖之间，沿城内旧街看丁字街，西门街有宅院。",
+    "source": "https://paper.people.com.cn/rmrb/html/2023-04/29/nw.D110000renmrb_20230429_1-07.htm"
+  },
+  {
+    "id": "jianhu",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "湖区在黑惠江上游，取水面另看，先后据大理文旅第 6 日。",
+    "source": "https://www.forestry.gov.cn/c/kmy/cgzs/641121.jhtml"
+  },
+  {
+    "id": "group:shaxi",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "第 7 日起自县城，至沙溪游四方街和玉津桥，亦可另访先锋书局。",
+    "source": "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+  },
+  {
+    "id": "sideng-square",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "寺登村集市，古戏台在东、兴教寺在西。出东寨门到河边。",
+    "source": "https://m.yunnan.cn/system/2022/11/18/032357941.shtml"
+  },
+  {
+    "id": "yujin-bridge",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "东寨门南侧，玉津桥跨黑潓江。桥下仅作沿河观察，未标为通往北龙村的唯一一座桥。",
+    "source": "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1"
+  },
+  {
+    "id": "beilong",
+    "categories": [
+      "shaxi"
+    ],
+    "basis": "沙溪另访先锋书局所在的北龙村，图钉取村巷，不借书局作全村中心。",
+    "source": "https://paper.people.com.cn/rmrb/pad/content/202608/19/content_30175806.html"
+  },
+  {
+    "id": "group:xizhou-shore",
+    "categories": [
+      "xizhou"
+    ],
+    "basis": "第 3 日，喜洲、蝴蝶泉、周城，由镇上向北。",
+    "source": "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html"
+  },
+  {
+    "id": "xizhou",
+    "categories": [
+      "xizhou"
+    ],
+    "basis": "喜洲古镇与苍山、洱海的位置。",
+    "source": "https://society.yunnan.cn/system/2025/06/28/033528652.shtml"
+  },
+  {
+    "id": "zhoucheng",
+    "categories": [
+      "xizhou"
+    ],
+    "basis": "周城村在喜洲镇北部，未以扎染博物馆代替村址。",
+    "source": "https://rbhrc.pku.edu.cn/info/1218/2937.htm"
+  },
+  {
+    "id": "group:heqing-basin",
+    "categories": [
+      "heqing"
+    ],
+    "basis": "鹤庆坝的聚落和水面位置对照。东、西草海分开，不将坝子接成洱海一岸。",
+    "source": "https://m.yunnan.cn/system/2025/12/08/033764607.shtml"
+  },
+  {
+    "id": "heqing-xinhua",
+    "categories": [
+      "heqing"
+    ],
+    "basis": "草海镇新华村在凤凰山脚，村巷有银器铺。",
+    "source": "https://m.yunnan.cn/system/2025/08/01/033568598.shtml"
+  },
+  {
+    "id": "heqing-dongcaohai",
+    "categories": [
+      "heqing"
+    ],
+    "basis": "东南方向的水面在漾弓江流域，只作方位对照，不据泛称草海湿地的路线判断去过东草海。",
+    "source": "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html"
   }
 ]

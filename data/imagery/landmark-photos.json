@@ -233,6 +233,19 @@
     "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_Si.jpg",
     "width": 900
   },
+  "jianchuan-old-town": {
+    "alt": "剑川古城街角的土墙、瓦檐和石板路",
+    "author": "Kcx36",
+    "caption": "西门街何桂枝宅院，两条石板路绕过土墙的转角",
+    "dateEvidence": "Commons 原图 Date 及 DateTimeOriginal 记录 2024-08-07 12:50:24",
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2024-08-07",
+    "title": "西门街古建筑群-何桂枝宅院 2024-08-07 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E4%BD%95%E6%A1%82%E6%9E%9D%E5%AE%85%E9%99%A2_2024-08-07_01.jpg",
+    "width": 900
+  },
   "jiegu-valleys": {
     "alt": "从桥边看结古北山的寺院",
     "author": "Wikiwakhan",
@@ -738,6 +751,32 @@
     "takenOn": "2025-05-08",
     "title": "小中甸镇 - 阳塘路 - 2025-05-08.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E4%B8%AD%E7%94%B8%E9%95%87_-_%E9%98%B3%E5%A1%98%E8%B7%AF_-_2025-05-08.jpg",
+    "width": 900
+  },
+  "xizhou": {
+    "alt": "喜洲宝成府的拱门、题字和门前石路",
+    "author": "Kcx36",
+    "caption": "宝成府门前，拱门右边是一整面题了字的白墙",
+    "dateEvidence": "Commons 原图 Date 及 DateTimeOriginal 记录 2025-02-10 18:19:30",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-02-10",
+    "title": "喜洲古镇-宝成府 2025-02-10 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E5%AE%9D%E6%88%90%E5%BA%9C_2025-02-10_01.jpg",
+    "width": 900
+  },
+  "yujin-bridge": {
+    "alt": "横跨黑潓江的单孔石拱桥",
+    "author": "Allen Warren",
+    "caption": "站在岸边看玉津桥，拱顶下能望见对岸的树",
+    "dateEvidence": "Commons Date、元数据 DateTimeOriginal 及原作者 Flickr Taken on 均指向 2025-09-27。拍摄 11:27:50，Flickr 上传 10-11。",
+    "height": 600,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2025-09-27",
+    "title": "沙溪玉津桥 2025-09-27.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
     "width": 900
   },
   "yushu": {

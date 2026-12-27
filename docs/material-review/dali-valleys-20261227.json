@@ -1,0 +1,1045 @@
+{
+  "reviewed": "2026-12-27",
+  "sourceChecks": {
+    "limits": {
+      "url": "https://www.geog.com.cn/CN/abstract/article/0375-5444/56567",
+      "published": "2024-04-02",
+      "evidence": "《地理学报》横断山区暴雨型山洪灾害发育特征与形成模式，文章页网络出版日期，§1 研究区及图 1。",
+      "query": "site:geog.com.cn 横断山脉 研究区 保山 南涧 腾冲 2024",
+      "claim": "保山、南涧、攀枝花为南缘参照，剑川、沙溪、鹤庆及洱海北段未见跨出此大尺度范围。",
+      "limits": "按文中区域口径初筛，不具精细界址效力。"
+    },
+    "route": {
+      "url": "https://www.dlzrm.cn/daliwenl/2026/0627/77852.html",
+      "published": "2026-06-27",
+      "evidence": "大理州融媒体中心大理文旅《大理7日亲子慢游线路请查收！》题下 14:57，Day3、Day6、Day7。",
+      "query": "\"周城村\" \"喜洲古镇\" 大理 线路 游客 2026 2025 骑行 喜洲 云南网",
+      "claim": "第三日喜洲古镇、蝴蝶泉、周城村；第六日剑川古城经工艺站和甸南至剑湖，回古城；第七日从古城去沙溪，四方街、戏台、玉津桥与黑惠江，并可另访先锋书局。",
+      "limits": "文旅行程序，不证交通、必经或古道。舍弃唯一性和联合国称号。精确题名、日期检索未见更早刊本。"
+    },
+    "city": {
+      "url": "https://paper.people.com.cn/rmrb/html/2023-04/29/nw.D110000renmrb_20230429_1-07.htm",
+      "published": "2023-04-29",
+      "evidence": "杨文明《茶马古道悠悠 翰墨书香流芳》人民日报第 7 版，文尾落款与版次，检索“金华山与剑湖”“丁字街”“西门外街”。",
+      "query": "site:paper.people.com.cn 剑川 翰墨书香 剑湖 县城 茶马古道 2023",
+      "claim": "古城在金华山和剑湖之间，四门错位、正街呈丁字，西门外街聚集古宅。城门与城墙有损拆。另述沙溪的修缮。",
+      "limits": "格局不等于四座现存城门。义督是文中剑川古称，非现代古城规范别名。"
+    },
+    "lake": {
+      "url": "https://www.mdpi.com/2073-4441/14/17/2624",
+      "published": "2022-08-26",
+      "evidence": "Water 14(17), 2624，doi:10.3390/w14172624，Published 26 August 2022；§2.1 Overview of Lake Jian、Figure 1。",
+      "query": "\"Jianhu\" \"Haiwei\" lake elevation 2188 Yunnan Jianchuan site:mdpi.com OR site:frontiersin.org OR site:nature.com",
+      "claim": "剑湖位于滇西北横断山南部。论文按流域口径记黑惠江为外泄水系。",
+      "limits": "不把整条黑惠江的源头定在剑湖；出湖河道另有海尾河分段名。不要从该文延伸其他江名。"
+    },
+    "market": {
+      "url": "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf#page=1",
+      "published": "2022-09-12",
+      "evidence": "张帆、李茂颖《寺登村的古朴韵味》，人民日报第 7 版原版 PDF，版头日期，检索“四方街通往东寨门”“玉津桥横卧”“以四方街为中心”“以寺登街为中心”。",
+      "query": "云南 剑川 先锋书局 北龙村 黑潓江 沙溪 寺登 site:news.cn OR site:yn.gov.cn OR site:people.com.cn",
+      "claim": "四方街通往东寨门有巷，集市东西向大道与南北向巷相接。玉津桥跨黑潓江，寺登街、四方街、兴教寺、古戏台和玉津桥有别。",
+      "limits": "资料图片无逐张拍摄日。集市不等同于广场。冰臼成因及马帮年代未复核。"
+    },
+    "gate": {
+      "url": "https://m.yunnan.cn/system/2022/11/18/032357941.shtml",
+      "published": "2022-11-18",
+      "evidence": "云南网《沙溪古镇（亲子篇）——遛娃又出片的宝藏之地》题下 20:51，“东面是坐东朝西的古戏台”“玉津桥”“黑潓江”“东寨门”三段。",
+      "query": "\"东寨门\" \"玉津桥\" 沙溪 古镇 黑潓江 2025 2026 旧道",
+      "claim": "四方街东为古戏台，西为兴教寺。自寺登街出东寨门即至江边，桥跨江；反向先过桥后入寨门。剑湖与坝中河道有水系关系。",
+      "limits": "出门后不径直往东上桥。舍去河源、始建年代、必经之路与经营信息。"
+    },
+    "alias": {
+      "url": "https://m.yunnan.cn/system/2022/11/18/032357960.shtml",
+      "published": "2022-11-18",
+      "evidence": "云南网《沙溪古镇丨在云南遇见慢时光（休闲篇）》题下 21:28，检索“街子门”。",
+      "query": "\"东寨门\" \"玉津桥\" 沙溪 古镇 黑潓江 2025 2026 旧道",
+      "claim": "东寨门当地称街子门，文中记为土坯砌筑。",
+      "limits": "只取别名与材料。不用书局到大理古城的距离，不据此合并镇村。"
+    },
+    "north": {
+      "url": "https://paper.people.com.cn/rmrb/pad/content/202608/19/content_30175806.html",
+      "published": "2026-08-19",
+      "evidence": "《古镇飘书香》人民日报电子版，页眉日期及正文首段。",
+      "query": "云南 剑川 先锋书局 北龙村 黑潓江 沙溪 寺登 site:news.cn OR site:yn.gov.cn OR site:people.com.cn",
+      "claim": "沙溪镇北龙村内的先锋沙溪白族书局由旧粮仓改建。",
+      "limits": "未证明村点为书店门址，未证明过玉津桥后直达村庄。"
+    },
+    "xizhou": {
+      "url": "https://society.yunnan.cn/system/2025/06/28/033528652.shtml",
+      "published": "2025-06-28",
+      "evidence": "云南网《喜洲古镇：枕苍山洱海，赏四季稻浪》题下 08:19:18，检索“西枕苍山”“三坊一照壁”。",
+      "query": "大理 喜洲古镇 四方街 田园 苍山 洱海 2026 新华网 云南网",
+      "claim": "镇西为苍山，东临洱海，有白族民居和街巷。",
+      "limits": "不把镇区点当作水边机位，不指固定季节的水稻颜色。"
+    },
+    "zhou": {
+      "url": "https://rbhrc.pku.edu.cn/info/1218/2937.htm",
+      "published": "2025-07-10",
+      "evidence": "北京大学流域人居系统研究中心《云南省大理白族自治州喜洲镇周城村》发布日期，水文环境及地形地貌段。",
+      "query": "大理 喜洲 周城 扎染 苍山 洱海 走进 after:2024-01-01 人民日报 新华社",
+      "claim": "周城村在喜洲镇，西北背山，东部向洱海和坝地。",
+      "limits": "村址不代桃源码头。页面汇编的旧文不单独作来源，未采工艺因果与溪名。"
+    },
+    "dye": {
+      "url": "https://dali.yunnan.cn/system/2026/06/15/034045501.shtml",
+      "published": "2026-06-15",
+      "evidence": "云南网《我们村里有绝活 | 白族扎染从这里走向世界》题下 09:20，检索“喜洲镇周城村”“璞真白族扎染博物馆”。",
+      "query": "\"村\" 大理 周城 喜洲 扎染 2026 记者 探访 site:yunnan.cn OR site:news.cn OR site:people.com.cn",
+      "claim": "村中民居院落有染缸和晾布。博物馆另有扎染体验。",
+      "limits": "村落与工艺馆不是同一点。"
+    },
+    "silver": {
+      "url": "https://m.yunnan.cn/system/2025/08/01/033568598.shtml",
+      "published": "2025-08-01",
+      "evidence": "云报全媒体常旭辉、李文诗《旅居大理丨小锤千年敲出的宝藏！鹤庆，藏着你不知道的银和远方》云南网题下 17:03，首段、检索“周边龙潭”“附近的草海湿地”。",
+      "query": "云南 鹤庆 新华村 黑龙潭 银器 草海 水乡 after:2023-01-01 新华社",
+      "claim": "草海镇新华村在凤凰山下，有银器锻制店铺、龙潭与邻近草海湿地。",
+      "limits": "草海湿地不特指东草海，不作村口紧贴东草海湖岸的依据。"
+    },
+    "east": {
+      "url": "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html",
+      "published": "2026-05-12",
+      "evidence": "鹤庆融媒王静《候鸟栖居、环湖如画！鹤庆生态秘境》今日大理页首 15:53，首段“鹤庆东草海位于”。同日 11:34 有同稿转载。",
+      "query": "云南省 鹤庆 \"东草海\" \"漾弓江\" \"坝子\" 2193 site:gov.cn OR site:dalidaily.com OR site:yunnan.cn",
+      "claim": "东草海位于鹤庆坝子中部、漾弓江流域。",
+      "limits": "2193.2 米属报道背景值，水位基准和时段未明。不代湿地公园、村落或鹤庆坝海拔。"
+    },
+    "watershed": {
+      "url": "https://m.yunnan.cn/system/2025/12/08/033764607.shtml",
+      "published": "2025-12-08",
+      "evidence": "云报全媒体李丽《旅居云南 | 冬来风景好 寄情山水间》云南网题下 07:40，检索“初冬的鹤庆县坝子”“漾弓江”。",
+      "query": "\"云南\" \"旅居云南\" \"冬来风景好\" \"李丽\" 草海 大理 12月 2025",
+      "claim": "东草海和西草海分列，前者国家湿地公园、后者州级自然保护区，草海湿地与金沙江上游漾弓江相关。",
+      "limits": "不能将两片草海合并为一个湖面，不能连成洱海岸线。"
+    },
+    "upstream": {
+      "url": "https://www.forestry.gov.cn/c/kmy/cgzs/641121.jhtml",
+      "published": "2025-09-05",
+      "query": "剑湖 水位 湖面海拔 2188 2186 2026 剑川 云南 湿地 监测 site:gov.cn OR site:cnki.net OR site:cas.cn OR site:yn.cn OR site:dalidaily.com",
+      "evidence": "国家林业和草原局西南调查规划院《西南院编制的〈云南省剑川县剑湖国家重要湿地修复方案（2025～2029年）〉通过专家评审》署名日期，检索“地处滇西北横断山脉中南段”。",
+      "claim": "剑湖国家重要湿地在澜沧江一级支流黑惠江上游，横断山脉中南段。",
+      "limits": "湿地范围不等同湖面；评审通过与发布日区分，不推断开放范围。"
+    }
+  },
+  "visitEvidence": [
+    {
+      "key": "city",
+      "type": "landmarks",
+      "ids": [
+        "jianchuan-old-town",
+        "jianhu",
+        "jianchuan-old-town"
+      ],
+      "sources": [
+        "city",
+        "route",
+        "upstream"
+      ],
+      "scope": "按 Day6 可核先城后湖再返回，实际中间另经工艺站和甸南，地图不画直通线。"
+    },
+    {
+      "key": "city-shaxi",
+      "type": "landmarks",
+      "ids": [
+        "jianchuan-old-town",
+        "sideng"
+      ],
+      "sources": [
+        "route",
+        "gate"
+      ],
+      "scope": "Day7 由古城去沙溪，以寺登街为镇内观察起点；未证必须经石宝山或剑湖。"
+    },
+    {
+      "key": "shaxi",
+      "type": "walk-order",
+      "ids": [
+        "sideng",
+        "sideng-square",
+        "shaxi-east-gate",
+        "yujin-bridge"
+      ],
+      "sources": [
+        "market",
+        "gate",
+        "alias"
+      ],
+      "scope": "由街西段至广场，东北角出小巷，东寨门之后接河边再转向南侧桥头。geometry.json 前三段交叉核验。"
+    },
+    {
+      "key": "river",
+      "type": "comparison",
+      "ids": [
+        "jianhu",
+        "heihui-shaxi",
+        "yujin-bridge"
+      ],
+      "sources": [
+        "upstream",
+        "lake",
+        "gate",
+        "market",
+        "route"
+      ],
+      "scope": "黑惠江上游湿地→沙溪段取样点→玉津桥下。沙溪当地也写黑潓江。只作水系对照，不是步行顺序。"
+    },
+    {
+      "key": "village",
+      "type": "optional",
+      "ids": [
+        "sideng-square",
+        "beilong"
+      ],
+      "sources": [
+        "route",
+        "north"
+      ],
+      "scope": "Day7 另访先锋书局，北龙村为所在村。旧粮仓不以村巷点定位。玉津桥往东北不是单一过桥动作。"
+    },
+    {
+      "key": "erhai",
+      "type": "landmarks",
+      "ids": [
+        "xizhou",
+        "zhoucheng"
+      ],
+      "sources": [
+        "route",
+        "xizhou",
+        "zhou",
+        "dye"
+      ],
+      "scope": "Day3 在喜洲古镇和周城之间另经蝴蝶泉。两个聚落点均不在洱海湖心或码头。"
+    },
+    {
+      "key": "heqing",
+      "type": "comparison",
+      "ids": [
+        "heqing-xinhua",
+        "heqing-dongcaohai"
+      ],
+      "sources": [
+        "silver",
+        "east",
+        "watershed"
+      ],
+      "scope": "新华村龙潭与东南侧的东草海水面对照。原文只提草海湿地，未明具体前往东草海的行程。"
+    },
+    {
+      "key": "erhai-heqing",
+      "type": "reject",
+      "ids": [
+        "zhoucheng",
+        "heqing-xinhua"
+      ],
+      "sources": [
+        "zhou",
+        "watershed"
+      ],
+      "scope": "洱海与鹤庆坝分开，水系和地形单元不同，周城至新华村未核游序，不能续作同一湖岸。"
+    }
+  ],
+  "locationCredit": "© OpenStreetMap contributors · ODbL · https://www.openstreetmap.org/copyright",
+  "locations": {
+    "jianchuan-old-town": {
+      "point": [
+        99.90205104,
+        26.53272131
+      ],
+      "method": "polygon",
+      "source": "https://www.openstreetmap.org/way/1306908626",
+      "version": 1,
+      "edited": "2024-08-10T18:56:09Z"
+    },
+    "jianhu": {
+      "point": [
+        99.93194641,
+        26.48935585
+      ],
+      "method": "multipolygon",
+      "source": "https://www.openstreetmap.org/relation/14741497",
+      "version": 1,
+      "edited": "2022-10-28T08:29:03Z"
+    },
+    "sideng": {
+      "point": [
+        99.8506973,
+        26.3199
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/41106225",
+      "version": 7,
+      "edited": "2025-12-11T11:34:13Z"
+    },
+    "sideng-square": {
+      "point": [
+        99.85196634,
+        26.31954908
+      ],
+      "method": "polygon",
+      "source": "https://www.openstreetmap.org/way/41106263",
+      "version": 8,
+      "edited": "2022-10-28T11:34:11Z"
+    },
+    "shaxi-east-gate": {
+      "point": [
+        99.8525817,
+        26.3195984
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/501541635",
+      "version": 8,
+      "edited": "2025-12-09T20:00:32Z"
+    },
+    "yujin-bridge": {
+      "point": [
+        99.8522061,
+        26.31785285
+      ],
+      "method": "midpoint",
+      "source": "https://www.openstreetmap.org/way/137550933",
+      "version": 6,
+      "edited": "2022-10-28T11:34:11Z"
+    },
+    "heihui-shaxi": {
+      "point": [
+        99.854211,
+        26.3201068
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/1289355018",
+      "version": 5,
+      "edited": "2025-12-11T18:42:37Z"
+    },
+    "beilong": {
+      "point": [
+        99.8623016,
+        26.3261873
+      ],
+      "method": "vertex",
+      "source": "https://www.openstreetmap.org/way/1457869708",
+      "version": 1,
+      "edited": "2025-12-11T19:29:12Z"
+    },
+    "xizhou": {
+      "point": [
+        100.1304383,
+        25.853639
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/704424224",
+      "version": 12,
+      "edited": "2026-08-01T23:42:41Z"
+    },
+    "zhoucheng": {
+      "point": [
+        100.1047611,
+        25.8988198
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/662749558",
+      "version": 7,
+      "edited": "2023-09-23T17:32:10Z"
+    },
+    "heqing-xinhua": {
+      "point": [
+        100.1777676,
+        26.618961
+      ],
+      "method": "node",
+      "source": "https://www.openstreetmap.org/node/9206661465",
+      "version": 4,
+      "edited": "2023-07-21T03:06:45Z"
+    },
+    "heqing-dongcaohai": {
+      "point": [
+        100.20476247,
+        26.60578098
+      ],
+      "method": "polygon",
+      "source": "https://www.openstreetmap.org/way/997619126",
+      "version": 2,
+      "edited": "2026-01-14T07:39:07Z"
+    }
+  },
+  "geometry": {
+    "credits": "© OpenStreetMap contributors, ODbL. https://www.openstreetmap.org/copyright",
+    "extent": {
+      "jianchuan-old-town": true,
+      "jianhu": true,
+      "sideng": true,
+      "sideng-square": true,
+      "shaxi-east-gate": true,
+      "yujin-bridge": true,
+      "heihui-shaxi": true,
+      "beilong": true,
+      "xizhou": true,
+      "zhoucheng": true,
+      "heqing-xinhua": true,
+      "heqing-dongcaohai": true
+    },
+    "extentLimit": "src/map/atlas-mask.js:4-9 + src/atlas.js:121，渐隐多边形点内判别，不能作研究区矢量边界。",
+    "offsetsEastNorthMetres": {
+      "jianchuan-old-town->jianhu": [
+        2990,
+        -4822
+      ],
+      "jianchuan-old-town->sideng": [
+        -5135,
+        -23666
+      ],
+      "sideng->sideng-square": [
+        127,
+        -39
+      ],
+      "sideng-square->shaxi-east-gate": [
+        62,
+        5
+      ],
+      "shaxi-east-gate->yujin-bridge": [
+        -38,
+        -194
+      ],
+      "yujin-bridge->heihui-shaxi": [
+        200,
+        251
+      ],
+      "heihui-shaxi->beilong": [
+        809,
+        676
+      ],
+      "sideng-square->beilong": [
+        1034,
+        738
+      ],
+      "xizhou->zhoucheng": [
+        -2568,
+        5024
+      ],
+      "zhoucheng->heqing-xinhua": [
+        7301,
+        80080
+      ],
+      "heqing-xinhua->heqing-dongcaohai": [
+        2699,
+        -1466
+      ]
+    },
+    "offsetsLimit": "在纬度 26° 近似取每度 100000 和 111200 米的点位差。只据此校方向，不作里程。",
+    "crossing": [
+      [
+        99.8523005,
+        26.3179929
+      ],
+      [
+        99.8521897,
+        26.317697
+      ]
+    ],
+    "crossingWays": [
+      137550933,
+      1289355018
+    ],
+    "topology": [
+      {
+        "a": 6908639789,
+        "b": 501541633,
+        "ways": [
+          {
+            "id": 41106225,
+            "edited": "2025-12-11",
+            "name": "寺登街",
+            "isBridge": false
+          },
+          {
+            "id": 1457752551,
+            "edited": "2025-12-11",
+            "name": "寺登街",
+            "isBridge": false
+          }
+        ]
+      },
+      {
+        "a": 501541634,
+        "b": 501541635,
+        "ways": [
+          {
+            "id": 839657783,
+            "edited": "2025-12-09",
+            "name": null,
+            "isBridge": false
+          }
+        ]
+      },
+      {
+        "a": 501541635,
+        "b": 4237398724,
+        "ways": [
+          {
+            "id": 839657783,
+            "edited": "2025-12-09",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 41106272,
+            "edited": "2025-12-09",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 41106285,
+            "edited": "2021-10-13",
+            "name": null,
+            "isBridge": false
+          }
+        ]
+      },
+      {
+        "a": 10135301466,
+        "b": 3137285411,
+        "ways": [
+          {
+            "id": 839657785,
+            "edited": "2022-10-28",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 839657784,
+            "edited": "2025-12-11",
+            "name": "二桥",
+            "isBridge": true
+          },
+          {
+            "id": 873078501,
+            "edited": "2022-10-28",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 539648966,
+            "edited": "2025-12-11",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 137550928,
+            "edited": "2025-12-11",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 627497800,
+            "edited": "2020-11-02",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 1457869707,
+            "edited": "2025-12-11",
+            "name": null,
+            "isBridge": false
+          },
+          {
+            "id": 1457869708,
+            "edited": "2025-12-11",
+            "name": null,
+            "isBridge": false
+          }
+        ]
+      }
+    ],
+    "limit": "仅作几何排错。街东端接广场西北角，东寨门巷自广场东北出，跨江后到北龙还需经其他桥。最短网络连接含旧测绘要素，不代表可通行路线、历史走向或实际行程。"
+  },
+  "pending": [
+    {
+      "key": "water",
+      "query": "沙溪 黑潓江 黑惠江 剑湖 流经 剑川 水系 海拔 2025 2026 site:gov.cn OR site:cnki.net",
+      "urls": [
+        "https://www.jianchuan.gov.cn/jcxrmzf/c108704/1984237844309315584/f4DA0RGf.pdf"
+      ],
+      "reason": "PDF 第 4 页交代 2022 年整改与后续再修订，第 6–7 页 §2.1 说明金龙河入剑湖、甸南称海尾河、后称黑惠江、沙溪流过北龙寺登。正文未见本次正式刊发日，不能把旧底稿或修订公示当作这版原文日期。2188.1 米为节制闸调控正常水位，未采为湖面实测。"
+    },
+    {
+      "key": "lake-altitude",
+      "query": "Jianhu Lake Yunnan Heihui River exit pollution water level Jianchuan sediments 2024 2025 altitude",
+      "urls": [
+        "https://www.sciencedirect.com/science/article/pii/S100107422500631X",
+        "https://api.crossref.org/works/10.1016/j.jes.2025.09.054",
+        "https://www.openstreetmap.org/relation/14741497"
+      ],
+      "reason": "Liu 等，研究区段写 2188 米、海尾河出湖。Crossref 仅有 2026-06 纸刊，2025-10-01 为 DOI 建档日，未查清在线首发。论文面积单位另与 Water 2022 不同，不采。OSM ele=2186.0 无观测口径，未采。"
+    },
+    {
+      "key": "town-altitudes",
+      "query": "\"沙溪\" \"海拔\" 寺登村 剑川县 城海拔 政府 2025 2026 site:gov.cn OR site:yunnan.cn",
+      "urls": [
+        "https://www.jianchuan.gov.cn/jcxrmzf/c108704/1984237844309315584/23xOhFwh.pdf",
+        "https://www.jianchuan.gov.cn/jcxrmzf/c108704/1984237844309315584/f4DA0RGf.pdf",
+        "https://www.jianchuan.gov.cn/jcxrmzf/c102421/1998237172778504192/bmntpzao.pdf"
+      ],
+      "reason": "县域极值、沙溪镇最低点与寺登街不同；未核定县城、古城、广场、桥面、河段或村庄的同点公布值。"
+    },
+    {
+      "key": "east-altitude",
+      "query": "云南省 鹤庆 \"东草海\" \"漾弓江\" \"坝子\" 2193 site:gov.cn OR site:dalidaily.com OR site:yunnan.cn",
+      "urls": [
+        "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html",
+        "https://www.sohu.com/a/1021460909_121117446"
+      ],
+      "reason": "2193.2 米仅见鹤庆融媒体概述，测点、季节和高程口径未明。原报道与转载同日，不扩大数字适用范围。"
+    },
+    {
+      "key": "xinhua-name",
+      "query": "\"新华村\" \"石寨子\" 鹤庆 寸发标 人民日报 光明日报 实地 after:2022-01-01",
+      "urls": [
+        "https://www.dlzrm.cn/daliwenl/2025/0610/48830.html",
+        "https://www.sohu.com/a/902730440_121117446",
+        "https://m.yunnan.cn/system/2023/09/14/032756798.shtml"
+      ],
+      "reason": "石寨子为旧称线索。州站 2025-06-10 14:18 已有同署名 06-09 14:04 转载，未核刊发原版。云南网另一篇 2023-09-15 22:38 文末为多源汇编，未选。保留检索线索，不给 1961 年改名日期或石寨子广场同点。"
+    },
+    {
+      "key": "english",
+      "query": "\"Shaxi\" \"Yujin\" \"Sideng\" \"bridge\" North Gate travel China after:2024-01-01 Yunnan historical village first hand blog",
+      "urls": [
+        "https://fieldguidetochina.com/places/shaxi/",
+        "https://travelchinawith.me/attractions/yunnan/dali/shaxi-ancient-town/"
+      ],
+      "reason": "Joy Wang 页首 Published 2026-09-29，10-12 更新不续期；Yujin Bridge 后一段为经东寨门返回，另一英文游记在 08:15、10:00 和书局段分列门、广场、北龙，正文夹有经营信息。只核对游序，不采用经营时间、行程、票价和里程。"
+    },
+    {
+      "key": "alternate",
+      "query": "剑川古城 县城 金华镇 剑湖 古城 街巷 沙溪 路线 2025 2026",
+      "urls": [
+        "https://society.yunnan.cn/system/2023/10/14/032791876.shtml",
+        "https://zfcxjst.yn.gov.cn/ywdt/gsgg/202611/P020261102369793785369.pdf"
+      ],
+      "reason": "2023-10-14 云南网 D1 古城至剑湖、D2 石宝山与千狮山、D3 沙溪。多源整理，采用 2026-06-27 另一独立路线。规划稿可核街巷格局，首发公示日未清。石宝山留作独立支线。"
+    },
+    {
+      "key": "imagery",
+      "query": "剑川 沙溪古镇 寺登街 玉津桥 黑潓江 东寨门 after:2022-01-01",
+      "urls": [
+        "https://www.ynxc.gov.cn/html/2025/focus_0703/3025964.html",
+        "https://paper.people.com.cn/rmrb/images/2022-09/12/07/rmrb2022091207.pdf"
+      ],
+      "reason": "实拍、机位、许可和拍摄日期另组处理。新闻白描和资料图不用于补照片。"
+    },
+    {
+      "key": "beilong",
+      "query": "\"北龙村\" \"寺登\" 沙溪 黑潓江 以东 东岸 书局 2024 2025 2026",
+      "urls": [
+        "https://www.openstreetmap.org/node/2212569758",
+        "https://www.openstreetmap.org/way/867411970",
+        "https://www.openstreetmap.org/way/1457869708"
+      ],
+      "reason": "2021 村节点及 2020 书局轮廓作旧技术参照。2025 年道路上取点，顶点自身年份更早。若要求顶点本身五年内更新则舍北龙，保留村级关联。"
+    }
+  ],
+  "scope": [
+    "四方街的中心用广场多边形，交叉核对兴教寺、古戏台和巷道。寺登街、东寨门、黑潓江近邻不另标点，东寨门与广场约 62 米。西边沙溪古镇群景和北龙村以同一片河道解释，桥东没有直接指向村庄的单一过桥动作。",
+    "喜洲、周城看聚落，不给宝成府、染坊另立村景图钉。鹤庆坝单列，未用景区海拔或报道中的公园总面积替代水面网格。所有九个图钉从各自 30 米高程网格按坐标取样。",
+    "剑川、喜洲和鹤庆采用 2026-10-23、10-23、10-25 的 Sentinel-2 L2A，核心 10 米。北龙村、玉津桥与四方街共幅，海拔逐点取样。未将 10 米影像当成能辨房檐、城门或石桥纹饰的实拍。"
+  ],
+  "photos": {
+    "checkedOn": "2026-12-27",
+    "range": [
+      "2021-12-27",
+      "2026-12-27"
+    ],
+    "scope": "仅地点实拍。射向特定景物的观景、专栏或封面不在本批用途内。只在角色指定的地物和范围内用图。",
+    "dates": "Commons 作者Date与原始文件元数据分别核，上传日不计。新华社原发新闻组图中月日据图注，未在图注明写年份时在每条记录交代同组现场采访期间的归年依据。单纯新闻发布日期、跨年或资料图片不作拍摄日期。",
+    "prior": "已按原项目要求先运行 python3 scripts/material_dates.py，并查 docs/material-review/README.md 与 settlements.md，未找到本批12点独立旧缺口。",
+    "openSearch": "Commons 文件、名称前缀、分类 Yujin Bridge 与 Shaxi, Yunnan，按坐标查附近文件并读 DateTimeOriginal、作者及许可。部分全文检索 API 繁忙或限频，改查文件名索引、分类与公开搜索，未将失败请求当无图。",
+    "locations": {
+      "jianchuan-old-town": {
+        "name": "剑川古城（县城内）",
+        "anchor": [
+          99.90205104,
+          26.53272131
+        ],
+        "query": "剑川古城 西门街 古建筑群 2024 街巷 剑川古城的街市，Commons 西门街古建筑群",
+        "decision": "选能看清墙角两侧道路的何桂枝宅院01。另两处主要见门牌或门扇，县城附近也检出洱源文庙，均未混用。",
+        "reviewed": [
+          "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E4%BD%95%E6%A1%82%E6%9E%9D%E5%AE%85%E9%99%A2_2024-08-07_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E7%8E%8B%E8%8B%B1%E5%AE%B6%E5%AE%85_2024-08-07_03.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E9%99%88%E5%AE%B6%E5%A4%A7%E9%99%A2_2024-08-07_01.jpg"
+        ],
+        "otherEvidence": [
+          "w151355431-0.jpg",
+          "w151355255-0.jpg"
+        ]
+      },
+      "jianhu": {
+        "name": "剑湖",
+        "anchor": [
+          99.93194641,
+          26.48935585
+        ],
+        "query": "剑川剑湖 Jianhu Lake 剑湖 2026年7月4日 滇藏公路 胡超；剑湖湿地 巡湖",
+        "decision": "Commons 坐标周边命中海门口遗址与公路，未核到合用湖面。新华社原图4的湖面和岸线清楚。段耀武2025年11月的巡湖照片主体是人和船。",
+        "reviewed": [
+          "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=4",
+          "http://pic.people.com.cn/n1/2026/0706/c1016-40754406.html",
+          "http://www.yn.news.cn/20260522/e4fbaa79e3a944f0b79fc8a935d013da/c.html"
+        ],
+        "otherEvidence": [
+          "jh-0.jpg",
+          "jh4-i14.jpg"
+        ]
+      },
+      "sideng": {
+        "name": "寺登街西段",
+        "anchor": [
+          99.8506973,
+          26.3199
+        ],
+        "query": "Shaxi Sideng Street Tea Horse Road 寺登街 西段 古道 西寨门",
+        "decision": "Commons 老街茶马古道图摄于2014。Yangpeifu 2023年只标沙溪，朱朱第41、44图未能确认西段路口。胡超第3、4图只到寺登村和茶马古道，陈欣波图3也未标街段。",
+        "reviewed": [
+          "https://commons.wikimedia.org/wiki/File:Shaxi_town.jpg",
+          "https://commons.wikimedia.org/wiki/Category:Shaxi,_Yunnan",
+          "https://www.flickr.com/photos/j316/albums/72177720329589935/",
+          "https://commons.wikimedia.org/wiki/File:The_Ancient_Tea_Horse_Road_in_Sideng_Street.JPG",
+          "https://www.meipian.cn/50jr1dvy",
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=3",
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=4",
+          "http://www.yn.news.cn/20250318/14507831ba994d8197e906bd9a7491c5/c.html"
+        ],
+        "otherEvidence": [
+          "h3-480.jpg",
+          "h4-480.jpg",
+          "sx2-i15.jpg",
+          "mp-44.jpg",
+          "mp-47.jpg"
+        ]
+      },
+      "sideng-square": {
+        "name": "寺登四方街",
+        "anchor": [
+          99.85196634,
+          26.31954908
+        ],
+        "query": "寺登街古戏台 沙溪古镇 四方街 戏台前 寺登村 一景 胡超 陈欣波",
+        "decision": "Commons 寺登街古戏台、02、夜景依次为2008、2018、2019。新华社图12图注点名寺登村，树影、戏台、广场均清楚。云南网核戏台和广场相对位置。",
+        "reviewed": [
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12",
+          "https://www.news.cn/photo/20250318/de6e1f845956469698983004512fe860/c.html?page=8",
+          "https://commons.wikimedia.org/wiki/Category:Shaxi,_Yunnan",
+          "https://commons.wikimedia.org/wiki/File:寺登街古戏台.jpg",
+          "https://commons.wikimedia.org/wiki/File:寺登街古戏台_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:寺登街古戏台夜景.jpg",
+          "https://m.yunnan.cn/system/2022/11/18/032357941.shtml"
+        ],
+        "otherEvidence": []
+      },
+      "shaxi-east-gate": {
+        "name": "东寨门",
+        "anchor": [
+          99.8525817,
+          26.3195984
+        ],
+        "query": "Shaxi East Gate 云南 沙溪 东寨门 拍摄 2024 寺登街 site:meipian.cn",
+        "decision": "Commons 与 Allen Warren 同日相册未见可以定位的正面照。朱朱原帖在东门说明牌后紧接土墙门洞正面，署名和行程可对。西门和北门段不沿用。",
+        "reviewed": [
+          "https://www.meipian.cn/50jr1dvy",
+          "https://commons.wikimedia.org/wiki/Category:Shaxi,_Yunnan",
+          "https://www.flickr.com/photos/j316/albums/72177720329589935/",
+          "https://m.yunnan.cn/system/2022/11/18/032357941.shtml",
+          "https://www.meipian.cn/5db20npj"
+        ],
+        "otherEvidence": []
+      },
+      "yujin-bridge": {
+        "name": "玉津桥",
+        "anchor": [
+          99.8522061,
+          26.31785285
+        ],
+        "query": "沙溪玉津桥 Yujin Bridge September 27 2025 Allen Warren",
+        "decision": "选可辨拱券和桥台的 CC0 横幅。Flickr 第13项与 Commons 本图一致。旧桥图2018年，Rainy Day in Shaxi 只见桥面和人物。",
+        "reviewed": [
+          "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
+          "https://commons.wikimedia.org/wiki/Category:Yujin_Bridge",
+          "https://www.flickr.com/photos/j316/albums/72177720329589935/",
+          "https://www.flickr.com/photos/j316/54846750076/",
+          "https://commons.wikimedia.org/wiki/File:Rainy_Day_in_Shaxi,_Yunnan.jpg"
+        ],
+        "otherEvidence": [
+          "albumFull-2.jpg",
+          "w131570588-0.jpg"
+        ]
+      },
+      "heihui-shaxi": {
+        "name": "黑潓江沙溪段",
+        "anchor": [
+          99.854211,
+          26.3201068
+        ],
+        "query": "沙溪 黑潓江 黑惠江 Heihui River 玉津桥 2025 河道 记者 摄",
+        "decision": "玉津桥横跨黑潓江，云南网原文可核。开放图能显示桥下水面，可在合并桥与河段时优先用。另核两张有河面纵深、岸线及浅滩的外链，均只限玉津桥处。",
+        "reviewed": [
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=10",
+          "https://www.news.cn/photo/20250318/de6e1f845956469698983004512fe860/c.html?page=2",
+          "https://commons.wikimedia.org/wiki/Category:Yujin_Bridge",
+          "https://www.flickr.com/photos/j316/albums/72177720329589935/",
+          "https://m.yunnan.cn/system/2022/11/18/032357941.shtml",
+          "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg"
+        ],
+        "otherEvidence": []
+      },
+      "beilong": {
+        "name": "北龙村巷道",
+        "anchor": [
+          99.8623016,
+          26.3261873
+        ],
+        "query": "北龙村 先锋书局 巷 沙溪 摄影 村子 2025 年 村民 街巷 记者 摄",
+        "decision": "Commons 无北龙巷道定位实拍。新华社影像志16、17均在旧粮仓内。人民日报图亦在室内且仅写暑期，部分美篇游记混入网络配图。",
+        "reviewed": [
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=16",
+          "https://commons.wikimedia.org/wiki/Category:Shaxi,_Yunnan",
+          "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=17",
+          "https://www.news.cn/photo/20250318/de6e1f845956469698983004512fe860/c.html?page=7",
+          "https://www.peopleapp.com/column/30052961391-500007656353",
+          "https://www.meipian.cn/5cv4gscz"
+        ],
+        "otherEvidence": [
+          "h17-0.jpg",
+          "sx2-i19.jpg"
+        ]
+      },
+      "xizhou": {
+        "name": "喜洲镇",
+        "anchor": [
+          100.1304383,
+          25.853639
+        ],
+        "query": "喜洲古镇 宝成府 转角楼 Xizhou Old Town 转角楼 2022 喜洲古镇 2025",
+        "decision": "宝成府门外较新且距锚点近。转角楼02能见沿街立面，01只见楼上。2022年备选至2027年8月1日止。",
+        "reviewed": [
+          "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E5%AE%9D%E6%88%90%E5%BA%9C_2025-02-10_01.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E8%BD%AC%E8%A7%92%E6%A5%BC_02.jpg",
+          "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E8%BD%AC%E8%A7%92%E6%A5%BC_01.jpg"
+        ],
+        "otherEvidence": [
+          "w121770894-0.jpg"
+        ]
+      },
+      "zhoucheng": {
+        "name": "周城村",
+        "anchor": [
+          100.1047611,
+          25.8988198
+        ],
+        "query": "Zhoucheng Dali tie-dye 周城村 村景 大理 无人机 璞真染坊 2025",
+        "decision": "Commons 多为蝴蝶泉、崇圣寺或旧图，喜洲扎染图片也不可挪到周城。新华社原图2只确证染坊院落，若文章提到可作该院外链，未用作村景。",
+        "reviewed": [
+          "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=2",
+          "http://www.yn.xinhuanet.com/20230702/fc495f6ef8984c6bb81e35d8cc89ef3d/c.html",
+          "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html"
+        ],
+        "otherEvidence": []
+      },
+      "heqing-xinhua": {
+        "name": "新华村",
+        "anchor": [
+          100.1777676,
+          26.618961
+        ],
+        "query": "Heqing Xinhua 新华村 鹤庆 银器小镇 11月16日 杨婉芝 2025 2026 航拍",
+        "decision": "Commons 鹤庆新华村 Panoramio 2009年已上传，县城文庙、武庙等与目标不同。新华网首图 HTTP 能看，但 HTTPS 证书不符，原图只标月日。",
+        "reviewed": [
+          "http://www.yn.xinhuanet.com/20261221/6884e2cb25474fe792d753e943aecdb5/c.html",
+          "http://www.yn.news.cn/20261221/6884e2cb25474fe792d753e943aecdb5/c.html",
+          "https://www.yn.xinhuanet.com/20261221/6884e2cb25474fe792d753e943aecdb5/c.html",
+          "https://www.yn.news.cn/20261221/6884e2cb25474fe792d753e943aecdb5/c.html"
+        ],
+        "otherEvidence": []
+      },
+      "heqing-dongcaohai": {
+        "name": "东草海",
+        "anchor": [
+          100.20476247,
+          26.60578098
+        ],
+        "query": "东草海 鹤庆 国家湿地公园 摄影 拍摄时间 2025 2026 月 日摄 东草海湿地 雷霁 Dongcaohai",
+        "decision": "无相符 CC 实拍。人民网雷霁（图1栈道）与云南日报李丽（图1步道）有署名无拍摄年月。云南网花海与公园组图只标上线日期。排除西草海、威宁草海和泸沽湖。",
+        "reviewed": [
+          "http://yn.people.com.cn/n2/2026/0610/c378439-41606061.html",
+          "http://www.yn.xinhuanet.com/20251208/c93e54b99c2746eeb243899ea0ab2a47/c.html",
+          "https://society.yunnan.cn/system/2026/06/25/034056758.shtml",
+          "https://dali.yunnan.cn/system/2026/06/22/034052839.shtml",
+          "https://m.yunnan.cn/system/2025/09/18/033651241.shtml"
+        ],
+        "otherEvidence": [
+          "dh2-i50.jpg",
+          "dh-i14.jpg",
+          "dh3-i8.jpg",
+          "dc5-i8.jpg",
+          "dc55-i5.jpg"
+        ]
+      }
+    },
+    "chosen": {
+      "jianchuan-old-town": {
+        "type": "embed",
+        "role": "place",
+        "file": "西门街古建筑群-何桂枝宅院 2024-08-07 01.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E4%BD%95%E6%A1%82%E6%9E%9D%E5%AE%85%E9%99%A2_2024-08-07_01.jpg",
+        "dimensions": [
+          2825,
+          2122
+        ],
+        "takenOn": "2024-08-07",
+        "dateEvidence": "Commons 原图 Date 及 DateTimeOriginal 记录 2024-08-07 12:50:24",
+        "author": "Kcx36",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "剑川古城西门街何桂枝宅院街角，土墙、石路和连续屋檐均可辨。",
+        "cameraLonLat": [
+          99.902046,
+          26.534302
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      },
+      "jianhu": {
+        "type": "external",
+        "role": "place",
+        "source": "滇藏公路：一路好风光-新华网",
+        "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=4",
+        "figure": "新华社原版第4页（第4图）",
+        "takenOn": "2026-07-04",
+        "dateEvidence": "本图图注明列完整拍摄年月日及无人机。",
+        "author": "胡超（新华社）",
+        "license": "无可分发授权，仅新标签页文字外链至原文并标明图号，无嵌入、热链、封面或复制许可。",
+        "reason": "剑湖湖面、岸线和田野，空中地点照。人民网转载重排为第1图，不用转载次序。"
+      },
+      "sideng-square": {
+        "type": "external",
+        "role": "place",
+        "source": "传统村落人文影像志｜沙溪镇：茶马古道千年古镇的“新生密码”-新华网",
+        "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12",
+        "figure": "第12页（第12图）",
+        "takenOn": "2025-04-21",
+        "dateEvidence": "图注明4月21日摄。年份据2025-04-27新华原发同组4月18日至21日连续采访。",
+        "author": "胡超（新华社）",
+        "license": "无可分发授权，仅新标签页文字外链至原文并标明图号，无嵌入、热链、封面或复制许可。",
+        "reason": "四方街广场，可辨戏台、树与铺地，图注点名寺登村古戏台。"
+      },
+      "yujin-bridge": {
+        "type": "embed",
+        "role": "place",
+        "file": "沙溪玉津桥 2025-09-27.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
+        "dimensions": [
+          6000,
+          4000
+        ],
+        "takenOn": "2025-09-27",
+        "dateEvidence": "Commons Date、元数据 DateTimeOriginal 及原作者 Flickr Taken on 均指向 2025-09-27。拍摄 11:27:50，Flickr 上传 10-11。",
+        "author": "Allen Warren",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "reason": "沙溪玉津桥岸侧，桥拱、桥台和水面均可见。可说明桥下河道，仅作桥位实拍。",
+        "originalSource": "https://www.flickr.com/photos/j316/54846750076/",
+        "rights": "CC0 1.0，保留作者、原始出处、许可链接与处理信息。Commons 2026-01-27 确认 Flickr 许可。"
+      },
+      "xizhou": {
+        "type": "embed",
+        "role": "place",
+        "file": "喜洲古镇-宝成府 2025-02-10 01.jpg",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E5%AE%9D%E6%88%90%E5%BA%9C_2025-02-10_01.jpg",
+        "dimensions": [
+          4096,
+          3072
+        ],
+        "takenOn": "2025-02-10",
+        "dateEvidence": "Commons 原图 Date 及 DateTimeOriginal 记录 2025-02-10 18:19:30",
+        "author": "Kcx36",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "reason": "喜洲古镇宝成府门外，门洞和墙面可辨。日期较新且靠近镇内锚点。",
+        "cameraLonLat": [
+          100.130353,
+          25.855011
+        ],
+        "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+      }
+    },
+    "separateUses": {
+      "zhoucheng": [
+        {
+          "type": "external",
+          "role": "specific-courtyard",
+          "source": "白族扎染：指尖流转蓝白韵-新华网",
+          "url": "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=2",
+          "figure": "第2页（第2图）",
+          "takenOn": "2025-11-21",
+          "dateEvidence": "图注明11月21日摄，当日染坊系列采集，新华社原发2025-11-22。",
+          "author": "胡超（新华社）",
+          "license": "无可分发授权，仅新标签页文字外链至原文并标明图号，无嵌入、热链、封面或复制许可。",
+          "reason": "只可说明周城村璞真染坊场院和晾布，非周城村巷或村景。图注标无人机。"
+        }
+      ],
+      "beilong": [
+        {
+          "type": "external",
+          "role": "bookstore-interior",
+          "source": "传统村落人文影像志｜沙溪镇：茶马古道千年古镇的“新生密码”-新华网",
+          "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=16",
+          "figure": "第16页（第16图）",
+          "takenOn": "2025-04-20",
+          "dateEvidence": "图注明4月20日摄。年份据2025-04-27新华原发同组4月18日至21日连续采访。",
+          "author": "胡超（新华社）",
+          "license": "无可分发授权，仅新标签页文字外链至原文并标明图号，无嵌入、热链、封面或复制许可。",
+          "reason": "只可说明北龙村先锋沙溪白族书局内的屋架与书墙，非村巷景。"
+        }
+      ],
+      "heqing-xinhua": [
+        {
+          "type": "external",
+          "role": "settlement-aerial",
+          "source": "云岭同心·文化瑰宝丨产业振兴：银器小镇的文化传承_新华网",
+          "url": "http://www.yn.xinhuanet.com/20261221/6884e2cb25474fe792d753e943aecdb5/c.html",
+          "figure": "正文第1张静态配图（片头视频之后）",
+          "takenOn": null,
+          "dateEvidence": "图注11月16日未明示年份，2026-12-21为栏目发布日。",
+          "author": "杨婉芝（新华网发）",
+          "license": "无可分发授权，仅新标签页文字外链至原文并标明图号，无嵌入、热链、封面或复制许可。",
+          "reason": "新华村新华银器小镇，画面为聚落、田地与水面。两域HTTP均实看，HTTPS证书域名不符。scripts/material_dates.py要求HTTPS，不可采用。"
+        }
+      ],
+      "sideng": [
+        {
+          "type": "embed",
+          "role": "town-only",
+          "file": "Shaxi town.jpg",
+          "source": "Wikimedia Commons",
+          "url": "https://commons.wikimedia.org/wiki/File:Shaxi_town.jpg",
+          "dimensions": [
+            700,
+            881
+          ],
+          "takenOn": "2023-09-11",
+          "dateEvidence": "作者自摄说明 Date 2023-09-11。历史首传为2023-09-14。",
+          "author": "Yangpeifu",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "reason": "仅限合并为沙溪古镇时考虑。作者只明确 Shaxi Ancient Town，单图木楼与巷道无可核方位，不可安到寺登街西段、东寨门、北龙村或四方街。",
+          "rights": "保留作者、原始出处、许可链接并注明缩放、裁切等修改。衍生图片须同许可共享。"
+        }
+      ]
+    },
+    "gaps": [
+      "周城村只核到院落，北龙村只核到书局室内，未拿内景充作村景。新华村空中原照未核拍摄年和合规 HTTPS。鹤庆东草海没有可用实拍。",
+      "喜洲选较新的宝成府门前，墙面、题字可辨。剑川古城取西门街宅院外墙，玉津桥取岸边地面照。剑湖与四方街分别无登录查新华社第 4、12 图。"
+    ]
+  }
+}

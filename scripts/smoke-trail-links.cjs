@@ -98,7 +98,11 @@ async function check(browser,width){
     await at(regional,1);
     await page.reload({waitUntil:'domcontentloaded',timeout:60000});
     await ready();await at(regional,1);
-    assert.equal(await rows.count(),10);
+    assert.deepEqual(await order(),[
+      'lijiang-basin','jiantang','nixi-valley','deqin-valley','hutiao-villages','sanba',
+      'pihe-valley','fugong-valley','shiyueliang-valley','bing-villages',
+      'jianchuan','shaxi','xizhou-shore','heqing-basin'
+    ]);
     assert.equal(await dialog.locator('[data-kind=cluster]').getAttribute('aria-pressed'),'true');
     await shot('region');
     await press(dialog.locator('[data-destination=pihe-valley]'));await at('#group=pihe-valley',2);

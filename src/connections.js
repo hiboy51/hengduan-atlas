@@ -1,4 +1,13 @@
 const placeConnections = {
+  "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往西南到沙溪，看古戏台正对着什么"]],
+  "jianhu":[["yujin-bridge","顺着水系往南，到沙溪看玉津桥下的河道"]],
+  "sideng-square":[["yujin-bridge","穿过东寨门，沿河往南找玉津桥"],["beilong","另访东北面的北龙村，找旧粮仓改成的书局"]],
+  "yujin-bridge":[["jianhu","往上游找到剑湖，看看水从哪里来"]],
+  "beilong":[["sideng-square","越过田地往西南看，回到寺登村四方街"]],
+  "xizhou":[["zhoucheng","沿苍山脚下往北，看周城村的田地分布在哪一边"]],
+  "zhoucheng":[["xizhou","沿山脚向东南看喜洲，比较古镇离湖有多远"]],
+  "heqing-xinhua":[["heqing-dongcaohai","往东南看坝子里的水面，找东草海收窄的地方"]],
+  "heqing-dongcaohai":[["heqing-xinhua","向西北看凤凰山下，找新华村与农田的交界"]],
   "sanjiang-maduo":[["eling","向西找离县城较近的鄂陵湖"]],
   "eling":[["zhaling","逆着水流，到西边的扎陵湖比较湖面高度"]],
   "tongtian-bridge":[["zhimenda","顺通天河看下游，在直门达找桥下的河弯"]],
