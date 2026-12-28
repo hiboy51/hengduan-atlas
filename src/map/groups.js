@@ -657,7 +657,7 @@ function drawGroupMarkers(projected){
   const roads=drawGroupRoad(projected);
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();
-  const onRoad=Object.hasOwn(passRoads,state.group)||Boolean(group.road);
+  const onRoad=Object.hasOwn(roadOverlays,state.group)||Boolean(group.road);
   const positions=new Map(group.members.map(item=>[item.id,projected(...uv(...groupMemberPoint(item)),onRoad)]));
   const anchor=active?.target&&positions.get(active.id);
   const subject=active?.target&&positions.get(active.target);
@@ -691,8 +691,13 @@ function drawGroupMarkers(projected){
     if(onRoad&&spread){
       // Above the tight switchbacks the nearest clear space may be
       // farther away than a single row of labels.
-      for(const distance of [48,64,84]){
+      // Lixiao also has stops close to the inset map and both tunnel portals.
+      const valley=state.group==='lixiao';
+      for(const distance of valley?[48,64,84,104,124]:[48,64,84]){
         slots.push([x-w/2,y-h-distance],[x-w/2,y+distance]);
+        if(valley)for(const left of [x+distance,x-w-distance]){
+          slots.push([left,y-h/2],[left,y-h-24],[left,y+24]);
+        }
       }
     }
     const boxes=slots.map(([left,top])=>{

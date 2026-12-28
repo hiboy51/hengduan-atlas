@@ -37,6 +37,16 @@ def read_literal(relative_path):
     return json.loads(source.split("=", maxsplit=1)[1].removesuffix(";"))
 
 
+def full_detail(layer, point):
+    """Match the map's constant longitude scale and maximum shader fade."""
+    west, south, east, north = layer["bounds"]
+    lon, lat = point
+    dx = 111.32 * math.cos(math.radians(29.1))
+    margin = min((lon-west)*dx, min(lat-south, north-lat)*111.32)
+    return (margin >= 1.38*layer["featherKm"] > 0 and
+            (east-lon)*dx >= 1.38*layer.get("eastFeatherKm", layer["featherKm"]) > 0)
+
+
 def road_position(pin, paths):
     """Nearest position along a map trace. Never join separate parts across a gap."""
     def positions():
@@ -200,6 +210,11 @@ def check_data():
         area = relation["area"]
         assert area in imagery and elevations[area]["bounds"] == imagery[area]["bounds"], f"Invalid observation imagery: {name}"
         assert contains(elevations[area]["bounds"], point), f"Subject outside its detailed terrain: {name}"
+        if outer := relation.get("surroundArea"):
+            assert outer != area and outer in outer_images and "stationArea" not in relation, name
+            w, s, e, n = imagery[area]["bounds"]
+            assert all(contains(rims[outer]["bounds"], p) for p in ((w, s), (e, n))), name
+            assert contains(imagery[outer]["bounds"], point), name
         if station_area := relation.get("stationArea"):
             assert station_area != area and station_area in imagery, f"Invalid station imagery: {name}"
             assert elevations[station_area]["bounds"] == imagery[station_area]["bounds"]
@@ -247,15 +262,36 @@ def check_data():
         review = reviewed[key]
         scene = review["scene"]
         assert photo["source"].endswith("/" + scene) and photo["acquired"].replace("-", "") == scene.split("_")[2], key
+        sections = review.get("sections", [review])
         if "scenes" in review:
             sources = photo["sources"]
-            assert sources[0] == photo["source"] and review["datatake"], key
+            assert sources[0] == photo["source"] and sections, key
             assert [src.rsplit("/", 1)[-1] for src in sources] == review["scenes"], key
             assert all(item.split("_")[2] == scene.split("_")[2] for item in review["scenes"]), key
-        assert not (review["nodata"] or review["defect"]) and review["target"] not in (3, 8, 9, 10), key
-        if review["center_clouds"]:
-            assert review["center_clouds"] <= .4 and review.get("reviewNote"), key
-        assert review["clouds"] + review["cloud_shadow"] <= .4, key
+            assert list(dict.fromkeys(item for part in sections for item in part["scenes"])) == review["scenes"], key
+            assert all(part["datatake"] for part in sections), key
+        if "sections" in review:
+            # Each adjacent section is one fully covered pass of the same day.
+            w, s, e, n = photo["bounds"]
+            axis = 0 if sections[0]["bounds"][0::2] != [w, e] else 1
+            cursor = w if axis == 0 else n
+            for part in sections:
+                a, b, c, d = part["bounds"]
+                assert a < c and b < d and part["scene"] == part["scenes"][0], key
+                if axis == 0:
+                    assert (a, b, d) == (cursor, s, n), key
+                    cursor = c
+                else:
+                    assert (a, c, d) == (w, e, cursor), key
+                    cursor = b
+                assert all(part["datatake"].startswith("G" + item[:3] + "_" + item.split("_")[2] + "T")
+                           for item in part["scenes"]), key
+            assert cursor == (e if axis == 0 else s), key
+        for part in sections:
+            assert not (part["nodata"] or part["defect"]) and part["target"] not in (3, 8, 9, 10), key
+            if part["center_clouds"]:
+                assert part["center_clouds"] <= .4 and part.get("reviewNote"), key
+            assert part["clouds"] + part["cloud_shadow"] <= .4, key
         assert hashlib.sha256(b64decode(photo["image"].split(",")[1], validate=True)).hexdigest() == review["sha256"], key
     print(f"Validated {len(rendered)} reviewed satellite scenes and their image checksums.")
     for name, relation in relations.items():

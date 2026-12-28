@@ -52,6 +52,8 @@ const terrainFragment=`
     uniform sampler2D stationOptical;
     uniform vec4 stationOpticalBounds;
     uniform float hasStationOptical;
+    uniform vec2 closeLimit;
+    uniform float coreLimit;
     uniform float hasCloseOptical;
     uniform sampler2D coreOptical;
     uniform vec4 coreOpticalBounds;
@@ -288,7 +290,10 @@ const terrainFragment=`
         vec3 natural=clamp((color-reliefTint)/reliefLight,0.0,1.0);
         vec3 coarse=natural;
         float coverage=0.0;
-        float closeFeather=imageryFeather(closeOpticalBounds,.285,2.55,22.0);
+        // The east end of a long route can have much less spare coverage.
+        // Keep the broader fade along the two sides of the corridor.
+        float eastLimit=max(closeLimit.y,(closeOpticalBounds.z-model.x)/1.5);
+        float closeFeather=min(min(closeLimit.x,eastLimit),imageryFeather(closeOpticalBounds,.285,2.55,22.0));
         bool covered=hasCloseOptical==1.0&&opticalPatchWeight(model.xz,closeOpticalBounds,closeFeather)==1.0;
         if(wideOpticalBounds.z>wideOpticalBounds.x){
           natural=blendOpticalPatch(natural,coarse,wideOptical,model.xz,wideOpticalBounds,
@@ -333,7 +338,7 @@ const terrainFragment=`
         }
         if(coreMix>0.0){
           natural=blendOpticalPatch(natural,coarse,coreOptical,model.xz,coreOpticalBounds,
-            imageryFeather(coreOpticalBounds,.31,.78,2.55),.05,coreMix,coverage,false);
+            min(coreLimit,imageryFeather(coreOpticalBounds,.31,.78,2.55)),.05,coreMix,coverage,false);
         }
         vec3 graded=mix(natural,vec3(luma(natural)),.09*coverage);
         color=graded*reliefLight+reliefTint;

@@ -21,7 +21,7 @@ from build_landmark_elevations import literal, waypoint_positions
 from sentinel_scene import CACHE, COLORS, SENTINEL_ITEMS, _save, _window, meta
 
 
-def assemble(bounds, point, step, scenes, *, cache=CACHE, interior=False):
+def assemble(bounds, point, step, scenes, *, cache=CACHE, interior=False, return_pixels=False):
     """Return a photo, scene review and target point. Keep the original degree bounds."""
     if not 1 <= len(scenes) <= 256 or len(set(scenes)) != len(scenes) or step < 20:
         raise ValueError("Expected at least one scene and no duplicates and grid spacing >= 20 m")
@@ -38,30 +38,28 @@ def assemble(bounds, point, step, scenes, *, cache=CACHE, interior=False):
         raise ValueError("Target outside the mosaic")
     # Use the first valid classification on the exact same WGS84 grid.
     owner = None
-    if interior:
-        # At a granule edge a valid nearest-neighbour SCL sample can lie
-        # just outside the bilinear RGB footprint. In the overlap prefer
-        # an interior sample of the same pass, for SCL and all bands alike.
-        # Use coverage only. Cloud and shadow classes have no effect here.
-        if len(scenes) != 2:
-            raise ValueError("Interior seam selection needs a pair of granules")
-        masks = []
-        for scene in scenes:
-            valid = _window(scene, bounds, "scl", 20, None, cache) > 1
-            masks.append(np.asarray(Image.fromarray(valid.astype("uint8")).filter(ImageFilter.MinFilter(9))))
-        prefer_second = (masks[0] == 0) & (masks[1] != 0)
     for i, scene in enumerate(scenes):
         layer = _window(scene, bounds, "scl", 20, None, cache)
         if owner is None:
             owner = np.zeros(layer.shape, dtype="uint8")
             scl = np.zeros_like(layer)
+            if interior:
+                protected = np.zeros(layer.shape, dtype=bool)
         use = (layer > 1) & (scl == 0)
-        if interior and i == 0:
-            use &= ~prefer_second
-        if not use.any():
-            raise ValueError(f"Unnecessary scene {scene}")
+        if interior:
+            # Close to the edge, a valid SCL sample can lie outside the
+            # coarser bilinear RGB footprint. Prefer the first interior
+            # observation of the same pass, irrespective of cloud class.
+            mask = Image.fromarray((layer > 1).astype("uint8"))
+            safe = np.asarray(mask.filter(ImageFilter.MinFilter(9))) != 0
+            use |= safe & ~protected
+            protected |= safe
         owner[use] = i
         scl[use] = layer[use]
+    counts = np.bincount(owner.ravel(), minlength=len(scenes))
+    for scene, count in zip(scenes, counts):
+        if not count:
+            raise ValueError(f"Unnecessary scene {scene}")
     if (scl < 2).any():
         raise ValueError("Incomplete or defective SCL coverage")
 
@@ -110,6 +108,8 @@ def assemble(bounds, point, step, scenes, *, cache=CACHE, interior=False):
         raise ValueError("All three RGB channels absent at one or more pixels")
     stats["affected_rgb_pixels"] = int(np.logical_or.reduce(missing).sum())
     rgb = Image.fromarray(np.stack(channels, axis=-1))
+    if return_pixels:
+        return rgb, stats
     blob = BytesIO()
     rgb.save(blob, "WEBP", quality=92, method=4)
     sources = [f"{SENTINEL_ITEMS}/{s}" for s in scenes]
