@@ -367,8 +367,8 @@ for(const [id,observations] of Object.entries(articleObservations)){
 }
 console.log('Verified map links for '+Object.keys(placeConnections).length+' destinations, '+entrances.size+' article entrances and '+articles.length+' articles.');
 
-// A reach needs two uniquely named anchors, in the order of flow, on one
-// reviewed main stem. A nearby city on a separate tributary is not an anchor.
+// Both anchors follow the reviewed channel. Local confluences carry their
+// own river geometry and must join between the two anchors.
 {
   const {riverReaches,catalogAdditions,principalRiverPaths}=runInNewContext([
     read('content/river-reaches.js'),read('content/extra-landmarks.js'),
@@ -376,9 +376,16 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
   ].join('\n'));
   const starts=new Set();
   const east=111.32*Math.cos(29.1*Math.PI/180);
-  for(const {from,to,labels,river,title,lead} of riverReaches){
-    const line=principalRiverPaths[river]?.[0];
+  for(const {from,to,labels,river,title,lead,paths,name} of riverReaches){
+    const line=(paths||principalRiverPaths[river])?.[0];
     assert.ok(line&&from!==to&&!starts.has(from)&&title&&lead&&labels.length===2,'Invalid river reach '+from);
+    if(paths){
+      assert.ok(name&&!Object.hasOwn(principalRiverPaths,river)&&paths.length===2,'Local reach must use its own river key');
+      for(const channel of paths){
+        assert.ok(channel.length>1&&channel.every(p=>p.length===2&&p.every(Number.isFinite)));
+        assert.equal(new Set(channel.map(p=>p.join())).size,channel.length,'Repeated channel vertex');
+      }
+    }
     assert.ok(placeConnections[from]?.length,'No onward links for '+from);
     starts.add(from);
     const [first,last]=[from,to].map((id,i)=>{
@@ -387,10 +394,16 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
       const [lon,lat]=place.point;
       const distances=line.map(([x,y])=>Math.hypot((x-lon)*east,(y-lat)*111.32));
       const closest=Math.min(...distances);
-      assert.ok(closest<3,'Anchor outside the reviewed tolerance for the regional map '+id);
+      assert.ok(closest<(paths?0.6:3),'Anchor outside the reviewed tolerance for the map '+id);
       return distances.indexOf(closest);
     });
     assert.ok(first<last,'Wrong direction for '+from+' to '+to);
+    if(paths){
+      const arm=paths[1],join=line.findIndex(p=>p.join()===arm.at(-1).join());
+      assert.ok(first<join&&join<last,'Tributary must join between '+from+' and '+to);
+      const main=new Set(line.map(p=>p.join()));
+      assert.ok(arm.slice(0,-1).every(p=>!main.has(p.join())),'Two incoming arms should meet only once');
+    }
   }
 }
 

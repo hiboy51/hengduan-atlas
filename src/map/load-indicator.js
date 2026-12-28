@@ -40,7 +40,7 @@ function paintLayerNotice(){
     layerPercent.textContent='';
   }
 }
-function followLayer(area,core){
+function followLayer(area,core,relief=false){
   // Follow the parent first. A large-scale crop is meaningful only on top of it.
   const id=pendingSceneLayers.has(demSource[area]?.bundle)?area:core;
   const asset=demSource[id];
@@ -49,8 +49,8 @@ function followLayer(area,core){
     if(layerFocus) clearLayerNotice();
     return;
   }
-  const name=id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
-  if(layerFocus?.bundle===asset.bundle) return;
+  const name=relief?'地形':id.startsWith('core-')?'高清影像':isLocalTile(id)?'卫星图':'地形';
+  if(layerFocus?.bundle===asset.bundle&&layerFocus.name===name) return;
   clearLayerNotice();
   layerFocus={bundle:asset.bundle,bytes:asset.bytes,name};
   if(job.failed) return paintLayerNotice();

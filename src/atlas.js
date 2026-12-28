@@ -366,7 +366,7 @@ function terrainSourceText(area,real=false){
     if(state.group&&state.placeContext) return overviewVertical;
     if(state.group) return 1.1;
     if(state.place) return state.placeContext?overviewVertical:state.passView==='saddle'?1.35:1.1;
-    if(overviewScene()) return overviewVertical;
+    if(overviewScene()) return currentTributary()?1:overviewVertical;
     if(state.ridge) return 2.42;
     const nominal=chapters[state.mode==='story'?state.story:'overview'][7][2];
     return Math.max(1.12,5.8/Math.sqrt(nominal));
@@ -753,7 +753,7 @@ function toggleResearchExtent(){
 }
 extentButton.addEventListener('click',toggleResearchExtent);
 function highlightNamedRiver(id,point,origin=null){
-  if(!principalRivers.some(item=>item[0]===id)||!point) return;
+  if(!overviewRiver(id,origin)||!point) return;
   if(!navigationInProgress) return navigateAtlas(()=>highlightNamedRiver(id,point,origin));
   if(!overviewScene()||mapView.hidden) showStory('overview');
   if(state.extent){
@@ -768,7 +768,7 @@ function highlightNamedRiver(id,point,origin=null){
   for(const label of root.querySelectorAll('.range-river-toggle')){
     label.setAttribute('aria-pressed',String(label.dataset.river===id));
   }
-  fly(indexRiverPose(id,point),true,72);
+  fly(indexRiverPose(id,point),true,currentTributary()?tributaryPitch:72);
   scrollToMapOnMobile();
 }
 function appendGeographyGuide(host,inFocus=false){
@@ -890,7 +890,7 @@ function prepareRangeMarkers(){
   mapIntro.hidden=!ridgeMapScene()||state.extent;
   const range=mountainRanges[state.ridge];
   const focus=rangeSegment();
-  const river=principalRivers.find(([key])=>key===state.indexRiver);
+  const river=overviewRiver(state.indexRiver,state.reach);
   rangeCaption.textContent=focus?.name||range?.name||river?.[1]||'';
   if(range){
     const segment=document.createElement('small');
@@ -1067,12 +1067,14 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
   // Reserve the actual caption and obstacles, not a second toolbar inside it.
   const outsideControls=compactSection.matches&&(h<320||overviewScene());
   const caption=outsideControls?mapIntro.offsetHeight:0;
+  const tributary=currentTributary();
   for(const node of rangeLabels.children){
     const id=node.dataset.mountain;
     const entry=mountainRanges[id];
     const wideAnchor=!compactSection.matches&&wideRiverAnchors.get(node);
     const coords=wideAnchor||uv(...(entry?entry.label:[+node.dataset.longitude,+node.dataset.latitude]));
-    const [x,y]=projected(...coords);
+    const bank=tributary&&node.dataset.geographyLabel;
+    const [x,y]=projected(...coords,Boolean(bank));
     const secondaryRiver=reduceRiverLabels&&node.dataset.inlandTributary==='true';
     const margin=node.hidden?6:0;
     const extent=node.classList.contains('extent-label');
@@ -1090,7 +1092,12 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
     const px=x-width/2+dx,py=y-height/2+dy;
     // Try the mapped ridge itself before displacing its name along the
     // valley. A long, wrapped name can also clear a neighbour diagonally.
-    const shifts=geography?[
+    const side=width/2+4;
+    const shifts=bank?[
+      ...(bank===tributary.from?[[-side,14],[-side,24],[side,14],[side,24]]:[]),
+      [0,0],[0,-10],[0,-22],[side,0],[-side,0],[side,-14],[-side,-14],
+      [0,40],[side,37],[-side,37],[width+6,12],[-width-6,12],[0,58]
+    ]:geography?[
       [0,0],[0,-31],[0,22],[24,0],[-24,0],[24,-24],[-24,-24],[0,-53],[0,47]
     ]:entry?[
       [0,0],[-dx,-dy],[-dx-24,0],[-dx+24,0],[0,-24],[0,24],[-18,-12],[18,12],[-dx-16,-dy],[-dx+16,-dy],
@@ -1101,7 +1108,7 @@ function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
     ]:[[0,0],[0,-24],[0,24],[-18,0],[18,0],[0,-49],[0,49],[-22,-28],[22,28],[0,-76],[0,76]];
     const [top,bottom]=compact?[Math.max(8,caption+8),h-8]:[64,h-73];
     const choices=shifts.map(([ox,oy])=>[clamp(px+ox,7,w-width-7),clamp(py+oy,top,bottom-height)]);
-    const box=stableLabelBox(node,x,y,[7,w-7],[top,bottom],width,height,occupied,compactSection.matches?8:5,choices);
+    const box=stableLabelBox(node,x,y,[7,w-7],[top,bottom],width,height,occupied,bank?3:compactSection.matches?8:5,choices);
     node.hidden=!box;
     if(!box) continue;
     placeMapLabel(node,coords,x,y,box.left,box.top);
@@ -1785,8 +1792,9 @@ function renderReferencePreview(){
       const [label,,,,cta]=chapters[state.story];
       const reach=state.indexRiver&&riverReachFor(state.reach,state.indexRiver);
       const article=reach||atlasArticles[state.story];
-      tag.textContent=reach?riverNames[reach.river]:label;
-      title.textContent=article.title;
+      tag.textContent=reach?(reach.name||riverNames[reach.river]):label;
+      if(reach) setGeographicText(title,article.title);
+      else title.textContent=article.title;
       // Let the opening question start on its own line when both sentences fit.
       const pause=article.lead.indexOf('。')+1;
       if(!reach&&state.story==='overview'&&pause&&pause<article.lead.length){
@@ -2090,6 +2098,12 @@ function renderReferencePreview(){
   const ridgeRiverPaths=principalRivers.map(([id],index)=>({
     id,color:ridgeRiverPalette[index],...riverOverlayPaths('#b1f1f6',principalRiverPaths[id],ridgeRiverGroup)
   }));
+  for(const {river:id,from,paths} of riverReaches){
+    if(!paths)continue;
+    const trace=riverOverlayPaths(tributaryTone,paths,ridgeRiverGroup);
+    for(const path of trace.pair)path.dataset.reach=from;
+    ridgeRiverPaths.push({id,from,color:tributaryTone,...trace});
+  }
   function riverChoice(id,name){
     const label=document.createElement('button');
     label.type='button';
@@ -2114,7 +2128,12 @@ function renderReferencePreview(){
     riverTraces.setAttribute('viewBox','0 0 '+width+' '+height);
     const paths=atlas?ridgeRiverPaths:riverPaths;
     const selection=atlas?state.indexRiver:state.river;
-    paths.forEach(({id,pair,data,color})=>{
+    let banks;
+    paths.forEach(({id,pair,data,color,from})=>{
+      if(from&&(state.reach!==from||selection!==id)){
+        if(pair[0].hasAttribute('d'))for(const path of pair)path.removeAttribute('d');
+        return;
+      }
       const active=selection===null||selection==='all'||selection===id;
       if(chapter){
         pair[0].setAttribute('stroke-width',selection===id?'5.5':'3.8');
@@ -2139,7 +2158,11 @@ function renderReferencePreview(){
       for(const points of data){
         let previous=null;
         for(const point of points){
-          const [x,y]=projected(...point);
+          const [x,y]=projected(...point,Boolean(from));
+          if(from&&x>=0&&x<=width&&y>=0&&y<=height){
+            // The town label must leave both arms of a small junction visible.
+            (banks??=[]).push({left:x-3,right:x+3,top:y-3,bottom:y+3});
+          }
           if(channel){
             if(x>=4&&x<=width-4&&y>=4&&y<=height-4) channel.push({x,y,i});
             i++;
@@ -2155,6 +2178,7 @@ function renderReferencePreview(){
         path.setAttribute('d',commands);
       }
     });
+    return banks;
   }
   addFlowArrows();
   const mobileControlSlots=[
@@ -2244,9 +2268,11 @@ function renderReferencePreview(){
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
     const stationArea=scenic?currentViewpoint()?.stationArea:null;
     const local=state.mode==='places'&&!state.placeContext;
+    const tributary=currentTributary();
+    const reachArea=tributary?closeupForPlace[tributary.from]:null;
     // The original valley can still be on screen while pulling back to its
     // regional locator. Do not cancel and immediately restart it each frame.
-    retireLocalLayers(local||!model?state.area:null,local||!model?targetCore:null,stationArea);
+    retireLocalLayers(local||!model?state.area:reachArea,local||!model?targetCore:null,stationArea);
     scene.dataset.model=String(model);
     scene.dataset.range=state.ridge||'';
     scene.dataset.group=group?state.group:'';
@@ -2255,7 +2281,7 @@ function renderReferencePreview(){
     scene.dataset.scenic=String(scenic);
     const projected=drawTerrain(canvas,camera,{
       area:state.area,departureArea:departure?.area,group:Boolean(group&&!localPoint),focusRange:state.ridge,indexRiver:state.indexRiver,
-      model,scenic,extent:overviewScene()&&state.extent,stationArea,satellite:!model,
+      model,scenic,extent:overviewScene()&&state.extent,stationArea,reachArea,satellite:!model,
       locatorCamera:locatorNeighbors?placeRegionCamera(state.place):null,
       locatorGroup:locatorNeighbors?.group||null,
       reading:compactSection.matches&&mapView.dataset.mobileView==='reading',
@@ -2268,8 +2294,8 @@ function renderReferencePreview(){
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
-    const loadingArea=state.ridge||local&&targetZoom>=5?state.area:null;
-    followLayer(loadingArea,local&&targetZoom>106?targetCore:null);
+    const loadingArea=state.ridge||local&&targetZoom>=5?state.area:reachArea;
+    followLayer(loadingArea,local&&targetZoom>106?targetCore:null,Boolean(reachArea));
     drawGroupMarkers(projected);
     const saddleDisplayed=drawSaddle(projected,model);
     if(!projected){viewpointGraphic.hidden=true;return;}
@@ -2330,7 +2356,7 @@ function renderReferencePreview(){
     const placeRelief=model&&Boolean(place||localPoint||groupLocationUV);
     const showLocator=placeRelief&&state.placeContext&&(!flight||flight.locatorReset);
     const locatorChannels=showLocator?new Map(principalRivers.map(([id])=>[id,[]])):null;
-    drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||placeRelief,
+    const banks=drawRiverTraces(state.mode==='story'&&story==='rivers',(ridgeMapScene()&&!state.extent)||placeRelief,
       projected,canvas.clientWidth,canvas.clientHeight,locatorChannels);
     locatorRivers.hidden=!showLocator;
     const imageryCredit=coreDate?(stationId?'目标区':'卫星影像')+' · Sentinel-2 · '+coreDate:'区域影像 · NASA Terra / MODIS';
@@ -2404,6 +2430,7 @@ function renderReferencePreview(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const regionalOverview=overviewScene()&&!state.extent&&!state.indexRiver;
     const occupied=mapLabelObstacles();
+    if(banks)occupied.push(...banks);
     let locatorLayout=[];
     if(showNeighbors&&locatorNeighbors.group){
       locatorLayout=positionLocatorGroups(projected,w,h,occupied);

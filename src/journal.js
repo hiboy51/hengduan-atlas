@@ -75,11 +75,11 @@ function addConnections(id){
   next.append(...links.map(tripButton));
   const reach=riverReachFor(id);
   if(reach){
-    const [key,name,,point]=principalRivers.find(([river])=>river===reach.river);
+    const [key,name,,point]=overviewRiver(reach.river,id);
     const button=document.createElement('button');
     button.type='button';
     button.dataset.riverReach=id;
-    button.textContent='看'+name+'河段 · '+reach.title.replace(/^从/,'')+'\u00a0→';
+    button.textContent=(reach.paths?'看两河汇口':'看'+name+'河段')+' · '+reach.title.replace(/^从/,'')+'\u00a0→';
     button.addEventListener('click',()=>highlightNamedRiver(key,point,id));
     next.append(button);
   }

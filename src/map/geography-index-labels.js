@@ -5,6 +5,21 @@ function riverReachFor(from,river=null){
   return riverReaches.find(item=>item.from===from&&(!river||river===item.river)&&
     Object.hasOwn(places,item.from)&&Object.hasOwn(places,item.to));
 }
+// Short tributaries have their own geometry. They are available only at a
+// reviewed starting point and never enter the six-river index or locator.
+const tributaryTone='#78deed';
+const tributaryPitch=80;
+function currentTributary(){
+  const reach=state.reach&&riverReachFor(state.reach,state.indexRiver);
+  return reach?.paths?reach:null;
+}
+function overviewRiver(id,from){
+  if(!id)return;
+  const main=principalRivers.find(([key])=>key===id);
+  if(main)return main;
+  const local=riverReachFor(from,id);
+  if(local?.paths)return [id,local.name,local.lead,geographicPlaces[from]];
+}
 function currentGeographyLabels(ridge=state.ridge,river=state.indexRiver){
   if(state.mode!=='story'||state.story!=='overview'||state.extent) return [];
   const reach=river&&!ridge&&riverReachFor(state.reach,river);
@@ -15,7 +30,8 @@ function currentGeographyLabels(ridge=state.ridge,river=state.indexRiver){
 }
 function appendGeographyIndexLabels(){
   const entries=currentGeographyLabels();
-  const tone=state.ridge?mountainRanges[state.ridge].color:ridgeRiverPalette[principalRivers.findIndex(([id])=>id===state.indexRiver)];
+  const tone=state.ridge?mountainRanges[state.ridge].color:
+    ridgeRiverPalette[principalRivers.findIndex(([id])=>id===state.indexRiver)]||tributaryTone;
   for(const {group,anchor,place,label} of entries){
     const [lon,lat]=geographicPlaces[anchor||place];
     const link=document.createElement('a');
@@ -37,12 +53,18 @@ function riverReachPoints(reach){
   // The anchors are real places. The intervening vertices frame the mapped
   // bends, without drawing a straight route between the two endpoints.
   const ends=[reach.from,reach.to].map(place=>geographicPlaces[place]);
-  const line=principalRiverPaths[reach.river][0];
-  const [start,end]=ends.map(([lon,lat])=>{
-    const d=([x,y])=>((x-lon)*longitudeScale)**2+((y-lat)*latitudeScale)**2;
-    return line.reduce((best,p,i)=>d(p)<d(line[best])?i:best,0);
-  });
-  const points=[...ends,...line.slice(start,end+1)];
+  const points=[...ends];
+  if(reach.paths){
+    // Include both upstream arms, even when the town lies near the junction.
+    points.push(...reach.paths.flat());
+  }else{
+    const line=principalRiverPaths[reach.river][0];
+    const [start,end]=ends.map(([lon,lat])=>{
+      const d=([x,y])=>((x-lon)*longitudeScale)**2+((y-lat)*latitudeScale)**2;
+      return line.reduce((best,p,i)=>d(p)<d(line[best])?i:best,0);
+    });
+    points.push(...line.slice(start,end+1));
+  }
   const center=[0,1].map(i=>{
     const values=points.map(p=>p[i]);
     return (Math.min(...values)+Math.max(...values))/2;
@@ -54,8 +76,10 @@ function riverReachPose(reach){
   // In a short landscape view the chapter title and the two endpoint
   // labels occupy a sizeable fraction of the height. Allow for both.
   const short=compactSection.matches&&canvas.clientHeight<320;
-  const zoom=fitMapPoints(points,center,0,72,5.6,{model:true,vertical:overviewVertical,padX:84,padY:108});
-  if(short) center[1]+=(ends[0][1]-ends[1][1])*.18;
+  const zoom=fitMapPoints(points,center,0,reach.paths?tributaryPitch:72,reach.paths?108:5.6,{
+    model:true,vertical:reach.paths?1:overviewVertical,padX:reach.paths?40:84,padY:108
+  });
+  if(short)center[1]+=(ends[0][1]-ends[1][1])*(reach.paths?-.4:.18);
   return [...uv(...center),zoom,0];
 }
 function indexRiverPose(id,point){
