@@ -7,7 +7,7 @@
 - **陆地与岛屿**　[Natural Earth 1:1000 万 Countries (China POV)](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) 5.1.1，采用[中国视角版本](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)。按 CH1 的外缘合并中国大陆、港澳与各岛屿，台湾岛、海南岛分别保留完整外环。Natural Earth 为[公有领域数据](https://www.naturalearthdata.com/about/terms-of-use/)。
 - **海上标记**　[国家地理信息公共服务平台“天地图”](https://cloudcenter.tianditu.gov.cn/administrativeDivision/) 的 2024 年 5 月数据，经 [JayMuShui 整理](https://github.com/JayMuShui/chinese-global-compliant-geodata/tree/main/src/geojson/countries/as/chn/global)。取 chn-level-1.json 第 41 个要素中的十条独立线段，保留东海段。包装方的 [MIT 许可](https://github.com/JayMuShui/chinese-global-compliant-geodata/blob/main/LICENSE) [单独留存](LICENSE-tianditu-pack.txt)。未使用 Natural Earth 5.1.0 的九条南海线段替代全部十段。
 - **补充岛礁定位**　[国家海洋局公布的地理坐标](https://www.mfa.gov.cn/diaoyudao/chn/xwdt/201209/t20120915_8523866.htm) 第 1、37 项对应钓鱼岛与赤尾屿。[《2017 年南海航行状况研究报告》](https://info.shmtu.edu.cn/_upload/article/files/da/f7/3d13acd241db9cf595f7d21ee92a/0de7b4e2-7307-4fe8-a4b6-2adf3e606a9b.pdf#page=7) 记载东沙岛位置。黄岩岛采用[政府公布的第 1 号领海基点](https://www.mfa.gov.cn/ziliao_674904/1179_674909/202411/t20241110_11524120.shtml)，仅作岛礁位置示意，不绘制领海基线。曾母暗沙位置取[中国大百科全书出版社《军事环境》卷第 1041 页的主礁坐标](https://js.bkzx.cn/item/50m127657qnk)。
-- **引用范围**　海上断续线引自天地图（[www.tianditu.gov.cn](https://www.tianditu.gov.cn/)），经 JayMuShui 整理。按平台[版权声明](https://www.tianditu.gov.cn/about/copyright)注明来源和网站，离线与网页同时保留整理方许可。图集只在全国地势图中展示处理后的线条，没有在网页包中提供上游行政区划包。整理方的 MIT 许可不替代原始权利人的声明。
+- **引用范围**　海上断续线引自天地图（[www.tianditu.gov.cn](https://www.tianditu.gov.cn/)），经 JayMuShui 整理。按平台[版权声明](https://www.tianditu.gov.cn/about/copyright)注明来源和网站，网页保留整理方许可。图集只在全国地势图中展示处理后的线条，没有在网页包中提供上游行政区划包。整理方的 MIT 许可不替代原始权利人的声明。
 
 ## 0.28 发布复核 · 2026-12-17
 
@@ -19,7 +19,7 @@
 
 ## 重建与校验
 
-在项目根目录执行 `python3 scripts/build_national_lines.py`，仅需 Python 标准库。直接读取缓存或获取源文件并核对 SHA-256。网站运行和离线打开时均不向上游请求数据。
+在项目根目录执行 `python3 scripts/build_national_lines.py`，仅需 Python 标准库。直接读取缓存或获取源文件并核对 SHA-256。网站运行时不向上游请求数据。
 
 大陆边界逐边判别与邻国共享的陆界和临海部分。港澳与大陆共享的 14 对反向边合并，保留岸线，无内部分界线。经纬坐标在图集的近似平面比例下简化，陆界容差 0.046°、海岸 0.045°、海上断续线 0.002°。狭窄海湾出现交叠时只补回原岸线顶点，直到圆整到 0.001° 后三个外环均无自交。相邻线段保留共同端点。陆界与海岸同源，低分辨率高程图的海岸仅供示意，局部可能有差异。
 

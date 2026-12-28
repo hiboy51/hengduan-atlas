@@ -1,4 +1,4 @@
-"""Build offline Dangling and Larung valley scenes from Copernicus GLO-30 and Sentinel-2."""
+"""Build Dangling and Larung valley scenes from Copernicus GLO-30 and Sentinel-2."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json

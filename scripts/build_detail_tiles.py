@@ -1,4 +1,4 @@
-"""Refresh the three offline detail tiles from Copernicus DEM and Sentinel-2.
+"""Refresh the three detail tiles from Copernicus DEM and Sentinel-2.
 
 Requires Pillow, NumPy and Rasterio. The regular HTML build uses the committed tiles and
 does not need these dependencies or network access.

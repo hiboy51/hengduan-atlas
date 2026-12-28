@@ -103,7 +103,6 @@ function startAtlas(opening){
     queueRender();
   });
 /* @include content/catalog.js *//* @include-line content/extra-landmarks.js */
-/* @include src/route-pack.js */
 for(const [id,entry] of Object.entries(catalogAdditions)){
   places[id]=[entry.name,entry.type,0,0,entry.description,entry.story];
 }
@@ -171,10 +170,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
   }
 }
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
-if(xinduGroupElevation['core-juli-platform']){
-  detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
-  detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-}
+detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
+detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
 Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation);
 Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite);
 /* @include-line data/terrain/ridge-colors.js */
@@ -273,10 +270,6 @@ chapters.life[3]='俯视亚丁的高山谷地与湖盆。';
 chapters.people[3]='顺着澜沧江找盐井，再看两岸哪里有平地可铺盐田。';
 chapters.ice[3]='冰蓝色线条是开放街图收录的冰川轮廓。';
 chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。';
-// Regional chapter framing still needs the full coordinate table.
-if(routePack) for(const id of Object.keys(places)){
-  if(!Object.hasOwn(closeupForPlace,id)) delete places[id];
-}
 function terrainSourceText(area,real=false){
   const group=state.group&&selectedGroup();
   const place=state.place||(state.groupDetail&&selectedGroupMember()?.place);
@@ -513,7 +506,7 @@ function satellitePlate(id){
   if(!plate) return null;
   const scene=plate.scene||satelliteData[plate.tile];
   return {
-    satellite:true,expandTop:plate.expandTop,src:plate.src||scene.image,width:scene.w,height:scene.h,caption:plate.caption,
+    satellite:true,expandTop:plate.expandTop,src:plate.src,width:scene.w,height:scene.h,caption:plate.caption,
     alt:plate.caption+'（卫星图）',url:scene.source,author:'Sentinel-2 · '+scene.acquired+(plate.scene?' · '+scene.step+' 米':''),
     license:'Copernicus',licenseUrl:'https://dataspace.copernicus.eu/terms-and-conditions',
     takenOn:scene.acquired
@@ -1207,9 +1200,6 @@ const rangeLandmarks={
   '卡瓦格博':'kawagebo','嘎娃嘎普峰':'gawagapu','雪宝顶':'xuebaoding','黄龙沟':'huanglong',
   '四姑娘山 · 幺妹峰':'siguniang','双桥沟':'shuangqiao','白马雪山 · 扎拉雀尼':'baima'
 };
-if(routePack) for(const [name,id] of Object.entries(rangeLandmarks)){
-  if(!places[id]) delete rangeLandmarks[name];
-}
 function focusRangeSpot(id,anchor=rangeKeySpot(mountainRanges[id])){
   const [name]=anchor;
   if(rangeLandmarks[name]){
@@ -1282,7 +1272,6 @@ function updateOverviewPlate(){
   credit.textContent=(data.satellite?'卫星图 · ':'')+data.author+detail;
   credit.setAttribute('aria-label','原图出处 · '+credit.textContent);
   caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
-  if(!places[key]){plate.append(figure);return;}
   const visit=makeButton(key,'list');
   visit.textContent='在地图上看'+(reach?.labels[1]||'石鼓 · 长江第一湾');
   plate.append(figure,visit);
@@ -1376,13 +1365,11 @@ function renderAtlasArticle(story,place){
     const landmark=document.createElement('section');
     landmark.className='featured-landmark';
     landmark.innerHTML='<p class="tag">代表地标</p><h2>贡嘎山</h2><p>大雪山主峰 · 7508.9 米</p>';
-    if(places.gongga){
-      const visit=makeButton('gongga','list');
-      visit.classList.add('primary');
-      visit.textContent='查看卫星近景';
-      visit.setAttribute('aria-label','查看贡嘎山卫星近景');
-      landmark.append(visit);
-    }
+    const visit=makeButton('gongga','list');
+    visit.classList.add('primary');
+    visit.textContent='查看卫星近景';
+    visit.setAttribute('aria-label','查看贡嘎山卫星近景');
+    landmark.append(visit);
 
     const narrative=document.createElement('div');
     narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。</p></section>';
@@ -1420,7 +1407,6 @@ const columnView=root.querySelector('#ha-column-view');
 /* @include content/column-photo-links.js */
 const legacyTopics={climate:'ranges',conservation:'rivers'};
 const columnTopics=Object.keys(columnLibrary);
-if(!columnTopics.length)root.querySelectorAll('[data-mode="columns"]').forEach(node=>node.hidden=true);
 const columnHeading=root.querySelector('#ha-column-title');
 const columnNav=columnView.querySelector('.column-library-topics');
 const columnDirectory=columnView.querySelector('.column-library');
@@ -1783,7 +1769,6 @@ function renderReferencePreview(){
       reading.replaceChildren();
       appendRangeReading(reading,state.ridge);
       const [spotName]=rangeKeySpot(entry);
-      if(routePack)action.hidden=!rangeLandmarks[spotName]&&spotName!==entry.focus?.anchor;
       action.textContent=rangeLandmarks[spotName]?'进入'+spotName+'卫星近景':'聚焦'+spotName;
       syncChapter();
       return;
@@ -1801,8 +1786,6 @@ function renderReferencePreview(){
         description.replaceChildren(article.lead.slice(0,pause),document.createElement('br'),article.lead.slice(pause));
       }else description.textContent=article.lead;
       renderAtlasArticle(state.story,null);
-      const next=chapters[state.story][5];
-      if(next.startsWith('place:')&&!places[next.slice(6)])action.hidden=true;
       action.textContent=state.story==='overview'?'继续阅读三江并流':cta;
       if(reach)action.hidden=true;
       syncChapter();
@@ -1811,7 +1794,7 @@ function renderReferencePreview(){
         updateRiverReading();
       }
       if(overviewScene()&&!state.extent){
-        const representative=routePack?routePack.pins:['gongga','siguniang','kawagebo','milk','tiger'];
+        const representative=['gongga','siguniang','kawagebo','milk','tiger'];
         for(const id of [...representative,...Object.keys(places).filter(id=>!representative.includes(id))]){
           const button=makeButton(id,'pin');
           button.dataset.overviewTier=representative.includes(id)?'1':['peak','lake','ice'].includes(places[id][1])?'2':'3';
@@ -2699,15 +2682,13 @@ function renderReferencePreview(){
   queueRender();
 }
 
-if(window.atlasOpening){
-  window.atlasOpening.then(data=>{
-    delete window.atlasOpening;
-    if(!data) return;
-    document.getElementById('ha-atlas-style').textContent=data.css;
-    delete data.css;
-    startAtlas(data);
-  }).catch(error=>{
-    window.atlasOpeningFailed();
-    console.error(error);
-  });
-}else startAtlas();
+window.atlasOpening.then(data=>{
+  delete window.atlasOpening;
+  if(!data) return;
+  document.getElementById('ha-atlas-style').textContent=data.css;
+  delete data.css;
+  startAtlas(data);
+}).catch(error=>{
+  window.atlasOpeningFailed();
+  console.error(error);
+});

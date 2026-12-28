@@ -1,4 +1,4 @@
-"""Validate the offline build and the landmark data contracts."""
+"""Validate the web build and the landmark data contracts."""
 
 import argparse
 from material_replacements import check_replacements
@@ -17,7 +17,7 @@ import tempfile
 import zlib
 from pathlib import Path
 
-from build import (include_preview, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS,
+from build import (OUTPUT, ENTRY, PROJECT, PHOTO_MANIFEST, EXTRA_SPATIAL_LAYERS,
                    DETAIL_ELEVATION, DETAIL_IMAGERY, expand)
 from overview_pack import PACKED_SOURCES
 from build_landmark_elevations import OUTPUT as ELEVATION_SAMPLES, render as render_samples, sample_grids
@@ -426,7 +426,7 @@ def check_data():
     print(f"Photo coverage across {len(dual)} dual-role landmarks: {complete} complete, "
           f"{len(only_place)} place only, {len(only_view)} view only, {len(none)} without photos.")
 
-    # A source link can fill an online gap but is not an offline photograph.
+    # A source link must not be counted as an embedded photograph.
     missing_roles = []
     for id in sorted(dual):
         roles = {entry["role"] for entry in external_photos.get(id, [])}
@@ -455,36 +455,26 @@ def check_data():
           f"{len(set(index.values()))} scenes, {len(places - set(index))} with regional coverage.")
 
 
-def check_page(page, runtime=None):
+def check_page(page, runtime):
     head = page[:page.index("</head>")]
     for ext, mime, size in (("png", "image/png", "32x32"), ("svg", "image/svg+xml", "any")):
         icon = (PROJECT / f"src/illustrations/favicon.{ext}").read_bytes()
         link = f'<link rel="icon" type="{mime}" sizes="{size}" href="'
         url, = re.findall(re.escape(link) + r'([^"]+)"', head)
-        if runtime is None:
-            prefix = f"data:{mime};base64,"
-            assert url.startswith(prefix) and b64decode(url[len(prefix):], validate=True) == icon, ext
-        else:
-            assert url == f"tiles/favicon-{hashlib.sha256(icon).hexdigest()[:12]}.{ext}", url
+        assert url == f"tiles/favicon-{hashlib.sha256(icon).hexdigest()[:12]}.{ext}", url
 
     scripts = re.findall(r'<script\b[^>]*\bsrc\s*=\s*"([^"]+)"', page, re.I)
-    assert len(scripts) == (1 if runtime is not None else 0), "Unexpected external scripts."
-    assert 'globalThis.Hengduan3D' in (runtime if runtime is not None else page)
+    assert len(scripts) == 1, "Unexpected external scripts."
+    assert 'globalThis.Hengduan3D' in runtime
     assert 'id="ha-scene"' in page
     assert '引自天地图' in page and 'https://www.tianditu.gov.cn/' in page, 'Missing national map source credit.'
     assert (PROJECT / 'docs/LICENSE-tianditu-pack.txt').read_text().strip() in page, 'Missing linework license.'
     assert '__ATLAS_SHADE__' not in page and '__ATLAS_NATIONAL__' not in page
-    if runtime is None:
-        national, = re.findall(r'data-national="data:application/octet-stream;base64,([^"]+)"', page)
-        assert b64decode(national, validate=True) == (PROJECT / 'data/terrain/national-view.bin').read_bytes()
-        encoded, = re.findall(r'data-shade="data:image/webp;base64,([^"]+)"', page)
-        assert b64decode(encoded, validate=True) == (PROJECT / 'data/terrain/atlas-shade.webp').read_bytes()
-    assert not re.search(r"/\* @include(?:-line)? ", page + (runtime or "")), "An include marker was not expanded."
+    assert not re.search(r"/\* @include(?:-line)? ", page + runtime), "An include marker was not expanded."
     node = shutil.which("node")
     if node:
         sources = re.findall(r"<script>(.*?)</script>", page, re.S)
-        if runtime is not None:
-            sources.append(runtime)
+        sources.append(runtime)
         with tempfile.TemporaryDirectory() as directory:
             for i, script in enumerate(sources):
                 target = Path(directory) / f"atlas-{i}.js"
@@ -678,16 +668,9 @@ def check_streaming_build(index):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web", type=Path, help="Also validate the generated web entry page and its referenced tiles.")
+    parser.add_argument("--web", type=Path, default=OUTPUT, help="Web entry point (default: dist/web/index.html)")
     args = parser.parse_args()
     check_materials()
     check_replacements()
     check_data()
-    offline = include_preview(expand(ENTRY))
-    check_page(offline)
-    built = PROJECT / "dist/index.html"
-    if built.exists():
-        assert built.read_bytes() == offline.encode("utf-8"), "Stale offline file. Run python3 scripts/build.py."
-    print("Offline HTML build validated.")
-    if args.web:
-        check_streaming_build(args.web)
+    check_streaming_build(args.web)

@@ -1,9 +1,9 @@
 // Run from the project root. Optionally pass the URL of the local labels page.
 const assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
-const {chromium}=require('playwright');
-const url=process.argv[2]||pathToFileURL(resolve('dist/labels/index.html')).href;
+const {launchAtlasBrowser}=require('../../scripts/atlas-browser.cjs');
+const {webURL}=require('../../scripts/atlas-web.cjs');
+const url=webURL(process.argv[2]||new URL('labels/',webURL()));
 
 async function pinch(page,frame,canvas,zoom){
   const rect=await canvas.boundingBox();
@@ -138,7 +138,7 @@ async function check(browser,width,height){
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const size of [[390,844],[1378,900],[320,700]])await check(browser,...size)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

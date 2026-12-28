@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const {execFileSync,spawnSync}=require('node:child_process');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const dir='dist/debug/listen';
+const dir='dist/web/listen';
 const code=execFileSync('python3',['-c',
   'import sys; sys.path.insert(0,"scripts"); from build import expand,PROJECT; print(expand(PROJECT/"src/sound.js"))'
 ],{encoding:'utf8'}).split('const atlasSound=')[0];

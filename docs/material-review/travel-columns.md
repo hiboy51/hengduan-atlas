@@ -8,42 +8,42 @@
 
 | 从哪里出发 | 顺路读 | 另走一段 |
 | --- | --- | --- |
-| [理小路](../../dist/index.html#group=lixiao) | 从二道桥往上游走。过毕棚沟口到庄房，读[溪水怎样换了方向](../../dist/index.html#topic=people&article=lixiao-road&section=2)，在小金洞口回看大二普沟。 | 在沟口向南转入毕棚沟。若继续走主线，到陈麻子桥后才接国道 350。 |
-| [玉树河谷](../../dist/index.html#group=yushu-valley) | 从新寨到结古寺，顺着山坡望向河岸。下到城里，看看[水獭怎样上岸](../../dist/index.html#topic=life&article=yushu-otters)。过岭到香达，再问[这条扎曲流向哪里](../../dist/index.html#topic=rivers&article=jiegu-valleys&section=2)。 | [称多、郭吾、拉布](../../dist/index.html#group=chenduo-valley)在北段另走。 |
-| [藏东](../../dist/index.html#group=mangkang-valley) | 从芒康西行，下到澜沧江畔的竹卡。经过左贡和田妥到邦达镇，翻业拉山旧路时，跟着[一个发夹弯](../../dist/index.html#topic=people&article=banda-road&section=2)走。 | 从芒康南下曲孜卡、上盐井。看[晒盐台](../../dist/index.html#topic=crafts&article=salt-and-caravan-valleys)时，记得往木梁底下找盐柱。 |
-| [丽江至德钦](../../dist/index.html#group=lijiang-basin) | 在龙蟠往上游找[石鼓的河弯](../../dist/index.html#topic=rivers&article=river-capture-evidence)。过建塘去纳帕海找[斑头雁](../../dist/index.html#topic=life&article=seasonal-wetlands)。再从[汤堆村的黑陶作坊](../../dist/index.html#topic=crafts&article=nixi-black-pottery)出发，经尼西、奔子栏到德钦，留个清晨给[飞来寺](../../dist/index.html#topic=ranges&article=feilai-morning)。 | 桥头另进[虎跳峡](../../dist/index.html#topic=people&article=tiger-leaping-gorge)，高路经过本地湾和核桃园。德钦往澜沧江下游另有[茨中村的葡萄园](../../dist/index.html#topic=crafts&article=cizhong-wine-labels)。 |
-| [怒江峡谷](../../dist/index.html#group=bing-villages) | 六库往北，经福贡、贡山到丙中洛。看公路怎样拐过石门关，再读[进雾里村的古道](../../dist/index.html#topic=people&article=nujiang-villages&section=2)。 | 过桥进雾里后，回沿江公路。秋那桶在北面的另一条沟里。 |
+| [理小路](http://127.0.0.1:8890/#group=lixiao) | 从二道桥往上游走。过毕棚沟口到庄房，读[溪水怎样换了方向](http://127.0.0.1:8890/#topic=people&article=lixiao-road&section=2)，在小金洞口回看大二普沟。 | 在沟口向南转入毕棚沟。若继续走主线，到陈麻子桥后才接国道 350。 |
+| [玉树河谷](http://127.0.0.1:8890/#group=yushu-valley) | 从新寨到结古寺，顺着山坡望向河岸。下到城里，看看[水獭怎样上岸](http://127.0.0.1:8890/#topic=life&article=yushu-otters)。过岭到香达，再问[这条扎曲流向哪里](http://127.0.0.1:8890/#topic=rivers&article=jiegu-valleys&section=2)。 | [称多、郭吾、拉布](http://127.0.0.1:8890/#group=chenduo-valley)在北段另走。 |
+| [藏东](http://127.0.0.1:8890/#group=mangkang-valley) | 从芒康西行，下到澜沧江畔的竹卡。经过左贡和田妥到邦达镇，翻业拉山旧路时，跟着[一个发夹弯](http://127.0.0.1:8890/#topic=people&article=banda-road&section=2)走。 | 从芒康南下曲孜卡、上盐井。看[晒盐台](http://127.0.0.1:8890/#topic=crafts&article=salt-and-caravan-valleys)时，记得往木梁底下找盐柱。 |
+| [丽江至德钦](http://127.0.0.1:8890/#group=lijiang-basin) | 在龙蟠往上游找[石鼓的河弯](http://127.0.0.1:8890/#topic=rivers&article=river-capture-evidence)。过建塘去纳帕海找[斑头雁](http://127.0.0.1:8890/#topic=life&article=seasonal-wetlands)。再从[汤堆村的黑陶作坊](http://127.0.0.1:8890/#topic=crafts&article=nixi-black-pottery)出发，经尼西、奔子栏到德钦，留个清晨给[飞来寺](http://127.0.0.1:8890/#topic=ranges&article=feilai-morning)。 | 桥头另进[虎跳峡](http://127.0.0.1:8890/#topic=people&article=tiger-leaping-gorge)，高路经过本地湾和核桃园。德钦往澜沧江下游另有[茨中村的葡萄园](http://127.0.0.1:8890/#topic=crafts&article=cizhong-wine-labels)。 |
+| [怒江峡谷](http://127.0.0.1:8890/#group=bing-villages) | 六库往北，经福贡、贡山到丙中洛。看公路怎样拐过石门关，再读[进雾里村的古道](http://127.0.0.1:8890/#topic=people&article=nujiang-villages&section=2)。 | 过桥进雾里后，回沿江公路。秋那桶在北面的另一条沟里。 |
 
 ## 从哪篇读起
 
 刚开过理小隧道，先沿两头的水找乐山。想找一段可以坐着慢慢看的时间，翻到飞来寺同一早晨的三个时刻。若在结古河边散步，先读水獭的故事，再给两条扎曲各记一个下游。喜欢地质调查的，可以从措普湖的一小截粗砂读到丹巴一座早已消失的湖。
 
-本地执行 `python3 scripts/build.py` 后，点标题打开离线页。表中每篇列一条可追查的线索，全文在篇末列来源。[逐篇核查表](column-evidence.json)留有检索词、原始页面、证据位置、日期和结论边界。题图与正文的实拍、外站原图、卫星图分开登记。
+本地执行 `python3 scripts/debug.py` 后，点标题打开对应的文章。表中每篇列一条可追查的线索，全文在篇末列来源。[逐篇核查表](column-evidence.json)留有检索词、原始页面、证据位置、日期和结论边界。题图与正文的实拍、外站原图、卫星图分开登记。
 
 | 主题 | 篇目 | 读完再看什么 | 一条线索 |
 | --- | --- | --- | --- |
-| 翻山进村 | [理小路两头的水，到乐山才会合](../../dist/index.html#topic=people&article=lixiao-road) | 开车只隔一座隧道。换成水从两头往下流，为什么要到乐山才相逢？ | [乐山三江岸线调研](https://www.93sc.gov.cn/view/49279.html) |
-| 翻山进村 | [虎跳峡，树上的手机与墙上的明信片](../../dist/index.html#topic=people&article=tiger-leaping-gorge) | 为什么有人把第一部手机装进塑料瓶挂上树枝？再下到江边看看客人怎么留信。 | [云南网](https://society.yunnan.cn/system/2026/09/18/034154458.shtml) |
-| 翻山进村 | [隔江看得见雾里村，进村的路藏在崖壁里](../../dist/index.html#topic=people&article=nujiang-villages) | 过桥进雾里，路在崖上。去秋那桶，要从江边转进支谷。 | [怒江州融媒体中心](https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html) |
-| 翻山进村 | [怒江七十二拐，修直路的人先修了弯路](../../dist/index.html#topic=people&article=banda-road) | 在山坡上跟完一个发夹弯。再看开隧道的人怎样把重型机械送到崖边。 | [河南日报](https://henandaily.cn/news/2026/1216/1277883.html) |
-| 看山与看天 | [认出幺妹峰，再比比二峰和三峰](../../dist/index.html#topic=ranges&article=siguniang-ridge) | 从猫鼻梁比两座峰尖。二峰比三峰低 79 米，为什么举起相机，反倒可能显得高一点？ | [四姑娘山地质公园](https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38) |
-| 看山与看天 | [飞来寺的早晨，金色褪去以后](../../dist/index.html#topic=ranges&article=feilai-morning) | 看完金色的山尖，等一等雪坡上的暗边和脚边的一道影子。 | [三张照片中的第一张](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg) |
-| 看山与看天 | [稻城海子山，宇宙线观测站里有条船](../../dist/index.html#topic=ranges&article=daocheng-sky) | 检修宇宙线探测器为什么要划船、带手电？白屋顶和草地上的圆环各藏着什么？ | [《人民日报》游仪](https://paper.people.com.cn/rmrb/pad/content/202412/08/content_30033514.html) |
-| 江河去向 | [从结古到囊谦，路上有两条扎曲](../../dist/index.html#topic=rivers&article=jiegu-valleys) | 给两条扎曲各添一个下游。在香达看浅滩分水，在昌都找两河之间的街角。 | [青海日报](https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml) |
-| 江河去向 | [在石鼓看金沙江，去大理找它带来的泥沙](../../dist/index.html#topic=rivers&article=river-capture-evidence) | 同一条江，泥沙留下旧去向，断层擦痕记录岩块的运动。两组证据能各自解释到哪一步？ | [Xudong Zhao 等](https://pubs.usgs.gov/publication/70275367) |
-| 江河去向 | [梅龙沟对岸，曾有一座山挡住了河](../../dist/index.html#topic=rivers&article=mountain-flood-chain) | 2020 年河水偏向阿娘寨。再沿岸找古湖沉积，原来对岸也曾滑下来堵过江。 | [谢佐彬等](https://cjournal.hep.com.cn/1671-9727/CN/1159905847053837091) |
-| 湖边细看 | [五花海的水里，有两片树林](../../dist/index.html#topic=wetlands&article=five-flower-water) | 水下的倒木和水面的倒影，起风时哪一片树林会散？再比较三片水面的颜色。 | [Minyuan Zhang 等](https://www.mdpi.com/2072-4292/18/15/2596) |
-| 湖边细看 | [两个五彩池，一边漏水，一边等水来](../../dist/index.html#topic=wetlands&article=lakes-and-pools) | 同叫五彩池。一处要留些水往下渗，一处要循着补给去找长海。 | [九寨沟管理局](https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21) |
-| 湖边细看 | [措普湖底，45 厘米泥沙里的粗砂层](../../dist/index.html#topic=wetlands&article=cuopu-sisters) | 一根湖底泥芯里为什么夹着粗砂？把沉积年代和县志里的地震年份并排看。 | [刘梦佳等](https://cjournal.hep.com.cn/1000-2383/CN/10.3799/dqkx.2022.107) |
-| 湖边细看 | [泸沽湖，到了走婚桥，湖岸在哪里](../../dist/index.html#topic=wetlands&article=lugu-shores) | 从里格半岛清晰的岸线转到走婚桥。看水道怎样没入枯草，夏天的白花又从哪里长上来。 | [四川在线华小峰、张蒙](https://sichuan.scol.com.cn/ggxw/202406/82552758.html) |
-| 冰川脚下 | [海螺沟，冰面盖上碎石以后](../../dist/index.html#topic=ice&article=hailuogou-monitoring) | 顺着弯月形冰崖找碎石下的冰，再看一个只覆一厘米碎石的测站里，夜间的热从哪里来。 | [《The Cryosphere》· 海螺沟的季风与夜间融冰，图 7f](https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html) |
-| 冰川脚下 | [冰退了四年，石滩上已有小杨树](../../dist/index.html#topic=ice&article=forest-line-observations) | 比较冰川退去后露出不久的石滩和下游的林地。落叶层底下，哪一层已经能用尺子量？ | [《PeerJ》· 树种和林下有机层厚度，表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/) |
-| 山野生灵 | [斑头雁 2639 号，在纳帕海过了两个冬天](../../dist/index.html#topic=life&article=seasonal-wetlands) | 同一只雁隔年回到纳帕海，常去的草滩换了地方。等它转头，数一数脑后的黑纹。 | [孟子文等](https://dwxzz.alljournals.cn/dwxben/article/pdf/21285#page=6) |
-| 山野生灵 | [熊蜂落稳了，怎么还在嗡嗡响](../../dist/index.html#topic=life&article=pedicularis-buzz) | 留意熊蜂落稳之后的第二声嗡响。它在用哪儿咬、哪儿振，花粉又落到身上哪里？ | [徐苑卿等](https://files.sciengine.com/pdfs/1674-7305/2A8918B085254455A6F46F00C411E918.pdf#page=4) |
-| 山野生灵 | [玉树河边，给水獭铺一小块地毯](../../dist/index.html#topic=life&article=yushu-otters) | 涨水淹掉岸边小路，调查员用玩具藏狐试镜。铺地毯的隐蔽所和新巢箱，谁肯进门？ | [韩雪松](https://www.yixi.tv/h5/speech/1219/) |
-| 村里的手艺 | [汤堆的黑陶壶，先镶花，后熏黑](../../dist/index.html#topic=crafts&article=nixi-black-pottery) | 黑壶上的花纹要趁泥软时镶。顺着制陶人的手往下看，红泥到哪一步才转黑？ | [昆明信息港](https://www.kunming.cn/news/c/2023-11-16/13779626.shtml) |
-| 村里的手艺 | [芒康盐井，棚顶刮盐，梁下长盐](../../dist/index.html#topic=crafts&article=salt-and-caravan-valleys) | 先看棚顶的白弧，再到木梁底下认盐柱。同一块盐田，有两处能收盐。 | [新华社](https://www.news.cn/politics/20240922/3902a2b3089642fc83f3bbb78428ce1b/c.html) |
-| 村里的手艺 | [酒标上写着茨中，葡萄长在哪个村？](../../dist/index.html#topic=crafts&article=cizhong-wine-labels) | 同一酒庄标签上，一大一小两种村名。拿同年份的两瓶酒，把产地放回澜沧江两岸。 | [Ian D’Agata](https://terroirsense.com/en/p/10232.html) |
+| 翻山进村 | [理小路两头的水，到乐山才会合](http://127.0.0.1:8890/#topic=people&article=lixiao-road) | 开车只隔一座隧道。换成水从两头往下流，为什么要到乐山才相逢？ | [乐山三江岸线调研](https://www.93sc.gov.cn/view/49279.html) |
+| 翻山进村 | [虎跳峡，树上的手机与墙上的明信片](http://127.0.0.1:8890/#topic=people&article=tiger-leaping-gorge) | 为什么有人把第一部手机装进塑料瓶挂上树枝？再下到江边看看客人怎么留信。 | [云南网](https://society.yunnan.cn/system/2026/09/18/034154458.shtml) |
+| 翻山进村 | [隔江看得见雾里村，进村的路藏在崖壁里](http://127.0.0.1:8890/#topic=people&article=nujiang-villages) | 过桥进雾里，路在崖上。去秋那桶，要从江边转进支谷。 | [怒江州融媒体中心](https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0103/3018677.html) |
+| 翻山进村 | [怒江七十二拐，修直路的人先修了弯路](http://127.0.0.1:8890/#topic=people&article=banda-road) | 在山坡上跟完一个发夹弯。再看开隧道的人怎样把重型机械送到崖边。 | [河南日报](https://henandaily.cn/news/2026/1216/1277883.html) |
+| 看山与看天 | [认出幺妹峰，再比比二峰和三峰](http://127.0.0.1:8890/#topic=ranges&article=siguniang-ridge) | 从猫鼻梁比两座峰尖。二峰比三峰低 79 米，为什么举起相机，反倒可能显得高一点？ | [四姑娘山地质公园](https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38) |
+| 看山与看天 | [飞来寺的早晨，金色褪去以后](http://127.0.0.1:8890/#topic=ranges&article=feilai-morning) | 看完金色的山尖，等一等雪坡上的暗边和脚边的一道影子。 | [三张照片中的第一张](https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1%E5%85%A8%E6%99%AF_-_2025-05-10_02.jpg) |
+| 看山与看天 | [稻城海子山，宇宙线观测站里有条船](http://127.0.0.1:8890/#topic=ranges&article=daocheng-sky) | 检修宇宙线探测器为什么要划船、带手电？白屋顶和草地上的圆环各藏着什么？ | [《人民日报》游仪](https://paper.people.com.cn/rmrb/pad/content/202412/08/content_30033514.html) |
+| 江河去向 | [从结古到囊谦，路上有两条扎曲](http://127.0.0.1:8890/#topic=rivers&article=jiegu-valleys) | 给两条扎曲各添一个下游。在香达看浅滩分水，在昌都找两河之间的街角。 | [青海日报](https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml) |
+| 江河去向 | [在石鼓看金沙江，去大理找它带来的泥沙](http://127.0.0.1:8890/#topic=rivers&article=river-capture-evidence) | 同一条江，泥沙留下旧去向，断层擦痕记录岩块的运动。两组证据能各自解释到哪一步？ | [Xudong Zhao 等](https://pubs.usgs.gov/publication/70275367) |
+| 江河去向 | [梅龙沟对岸，曾有一座山挡住了河](http://127.0.0.1:8890/#topic=rivers&article=mountain-flood-chain) | 2020 年河水偏向阿娘寨。再沿岸找古湖沉积，原来对岸也曾滑下来堵过江。 | [谢佐彬等](https://cjournal.hep.com.cn/1671-9727/CN/1159905847053837091) |
+| 湖边细看 | [五花海的水里，有两片树林](http://127.0.0.1:8890/#topic=wetlands&article=five-flower-water) | 水下的倒木和水面的倒影，起风时哪一片树林会散？再比较三片水面的颜色。 | [Minyuan Zhang 等](https://www.mdpi.com/2072-4292/18/15/2596) |
+| 湖边细看 | [两个五彩池，一边漏水，一边等水来](http://127.0.0.1:8890/#topic=wetlands&article=lakes-and-pools) | 同叫五彩池。一处要留些水往下渗，一处要循着补给去找长海。 | [九寨沟管理局](https://www.jiuzhai.com/news/scenic-news/8902-2023-04-22-09-27-21) |
+| 湖边细看 | [措普湖底，45 厘米泥沙里的粗砂层](http://127.0.0.1:8890/#topic=wetlands&article=cuopu-sisters) | 一根湖底泥芯里为什么夹着粗砂？把沉积年代和县志里的地震年份并排看。 | [刘梦佳等](https://cjournal.hep.com.cn/1000-2383/CN/10.3799/dqkx.2022.107) |
+| 湖边细看 | [泸沽湖，到了走婚桥，湖岸在哪里](http://127.0.0.1:8890/#topic=wetlands&article=lugu-shores) | 从里格半岛清晰的岸线转到走婚桥。看水道怎样没入枯草，夏天的白花又从哪里长上来。 | [四川在线华小峰、张蒙](https://sichuan.scol.com.cn/ggxw/202406/82552758.html) |
+| 冰川脚下 | [海螺沟，冰面盖上碎石以后](http://127.0.0.1:8890/#topic=ice&article=hailuogou-monitoring) | 顺着弯月形冰崖找碎石下的冰，再看一个只覆一厘米碎石的测站里，夜间的热从哪里来。 | [《The Cryosphere》· 海螺沟的季风与夜间融冰，图 7f](https://tc.copernicus.org/articles/16/1631/2022/tc-16-1631-2022.html) |
+| 冰川脚下 | [冰退了四年，石滩上已有小杨树](http://127.0.0.1:8890/#topic=ice&article=forest-line-observations) | 比较冰川退去后露出不久的石滩和下游的林地。落叶层底下，哪一层已经能用尺子量？ | [《PeerJ》· 树种和林下有机层厚度，表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/) |
+| 山野生灵 | [斑头雁 2639 号，在纳帕海过了两个冬天](http://127.0.0.1:8890/#topic=life&article=seasonal-wetlands) | 同一只雁隔年回到纳帕海，常去的草滩换了地方。等它转头，数一数脑后的黑纹。 | [孟子文等](https://dwxzz.alljournals.cn/dwxben/article/pdf/21285#page=6) |
+| 山野生灵 | [熊蜂落稳了，怎么还在嗡嗡响](http://127.0.0.1:8890/#topic=life&article=pedicularis-buzz) | 留意熊蜂落稳之后的第二声嗡响。它在用哪儿咬、哪儿振，花粉又落到身上哪里？ | [徐苑卿等](https://files.sciengine.com/pdfs/1674-7305/2A8918B085254455A6F46F00C411E918.pdf#page=4) |
+| 山野生灵 | [玉树河边，给水獭铺一小块地毯](http://127.0.0.1:8890/#topic=life&article=yushu-otters) | 涨水淹掉岸边小路，调查员用玩具藏狐试镜。铺地毯的隐蔽所和新巢箱，谁肯进门？ | [韩雪松](https://www.yixi.tv/h5/speech/1219/) |
+| 村里的手艺 | [汤堆的黑陶壶，先镶花，后熏黑](http://127.0.0.1:8890/#topic=crafts&article=nixi-black-pottery) | 黑壶上的花纹要趁泥软时镶。顺着制陶人的手往下看，红泥到哪一步才转黑？ | [昆明信息港](https://www.kunming.cn/news/c/2023-11-16/13779626.shtml) |
+| 村里的手艺 | [芒康盐井，棚顶刮盐，梁下长盐](http://127.0.0.1:8890/#topic=crafts&article=salt-and-caravan-valleys) | 先看棚顶的白弧，再到木梁底下认盐柱。同一块盐田，有两处能收盐。 | [新华社](https://www.news.cn/politics/20240922/3902a2b3089642fc83f3bbb78428ce1b/c.html) |
+| 村里的手艺 | [酒标上写着茨中，葡萄长在哪个村？](http://127.0.0.1:8890/#topic=crafts&article=cizhong-wine-labels) | 同一酒庄标签上，一大一小两种村名。拿同年份的两瓶酒，把产地放回澜沧江两岸。 | [Ian D’Agata](https://terroirsense.com/en/p/10232.html) |
 
 ## 旧目录里的 27 篇去了哪里
 
@@ -67,9 +67,9 @@
 
 ## 旅行中怎样接着看
 
-- 在[理小路](../../dist/index.html#group=lixiao)点毕棚沟口，沿谷到庄房村，读隧道两端的水。第二节去小金洞口看大二普沟，第三节去丹巴找大小金川的汇口。陈麻子桥仍在第三节的卫星插图里，文末按来处决定是否显示二道桥。两边的水流到哪里才汇合，见文末的乐山三江岸线调查。
-- 从[玉树河谷](../../dist/index.html#group=yushu-valley)的嘉那嘛呢石经城到结古寺，接着读两条扎曲。第二节先把香达镇东边的桥和浅滩移到画面中央，再放大数水道。第三节看昌都两河夹出的街角。回结古城区可以读水獭和步道的故事，不给出隐蔽所的具体位置。
-- 在[丙中洛](../../dist/index.html#group=bing-villages)沿江到石门关。峡口收窄，路绕过山脚。第二节的地图上能认出雾里屋旁的田，古道的宽度来自走过崖壁的记者。向北去秋那桶还须转入支谷。
+- 在[理小路](http://127.0.0.1:8890/#group=lixiao)点毕棚沟口，沿谷到庄房村，读隧道两端的水。第二节去小金洞口看大二普沟，第三节去丹巴找大小金川的汇口。陈麻子桥仍在第三节的卫星插图里，文末按来处决定是否显示二道桥。两边的水流到哪里才汇合，见文末的乐山三江岸线调查。
+- 从[玉树河谷](http://127.0.0.1:8890/#group=yushu-valley)的嘉那嘛呢石经城到结古寺，接着读两条扎曲。第二节先把香达镇东边的桥和浅滩移到画面中央，再放大数水道。第三节看昌都两河夹出的街角。回结古城区可以读水獭和步道的故事，不给出隐蔽所的具体位置。
+- 在[丙中洛](http://127.0.0.1:8890/#group=bing-villages)沿江到石门关。峡口收窄，路绕过山脚。第二节的地图上能认出雾里屋旁的田，古道的宽度来自走过崖壁的记者。向北去秋那桶还须转入支谷。
 - 冰川和退冰地用同一个海螺沟图钉。从冰川篇接读林地，缩小地图看两侧林坡之间的弯道。两份论文分别调查 7 处植物样地和 6 处土壤样地。林下层厚度取 Oe 层，画出 6 组均值与一倍标准差，单位为厘米。退冰年数是各样地的估计，无法据此给一株树定年。
 - 从金沙江石鼓河弯读到措普湖，把两地的沉积物对着看。一处找泥沙的来路，一处查粗砂突然增多的年代。读到阿娘寨古堰塞湖，再看同一条小金川河的两岸怎样轮流堵江和受冲。
 
@@ -111,7 +111,6 @@
 ```sh
 node scripts/smoke-journal.cjs http://127.0.0.1:8890/
 node scripts/smoke-column-links.cjs http://127.0.0.1:8890/
-node scripts/smoke-column-links.cjs "file://$PWD/dist/index.html"
 node scripts/smoke-settlement-routes.cjs http://127.0.0.1:8890/
 ```
 

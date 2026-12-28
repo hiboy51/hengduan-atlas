@@ -2,14 +2,14 @@
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {openFullTrail}=require('./check-interaction.cjs');
 
 const args=process.argv.slice(2);
 const fullRoad=args.includes('--lixiao');
-const base=args.find(arg=>arg!=='--lixiao')||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(arg=>!arg.startsWith('--')));
 const read=file=>readFileSync(resolve(__dirname,'..',file),'utf8');
 const {travelTrails,travelGroups,catalogAdditions,closeupForPlace}=runInNewContext([
   read('content/exploration-trails.js'),read('content/travel-groups.js'),

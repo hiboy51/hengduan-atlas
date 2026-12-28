@@ -1,33 +1,32 @@
 # 横断山脉地理图集
 
-可离线浏览的三维科普图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口、观景台与聚居地在卫星近景中探索。当前有 336 处独立地标、44 处仅在群景内定义的地点和 73 组群景，共 453 个搜索入口。380 处地点中有 162 处聚居地。地标分布在 118 个卫星近景区。[旅行专栏](docs/reading-index.md)按 7 个主题收录 53 篇，有 96 处段落可直接回地图观察。
+一张可以沿山谷、河流和游线探索的三维地理图集。山系、河流和剖面使用真实高程构成的模拟地形，景点、山峰、湖泊、冰川、垭口、观景台与聚居地在卫星近景中探索。当前有 336 处独立地标、44 处仅在群景内定义的地点和 73 组群景，共 453 个搜索入口。380 处地点中有 162 处聚居地。地标分布在 118 个卫星近景区。[旅行专栏](docs/reading-index.md)按 7 个主题收录 53 篇，有 96 处段落可直接回地图观察。
 
 打开「探索」，从[游线和主题](docs/trails.md)选一段路。搜「理小路 村庄」，可以从庄房村沿岔谷去凉台沟，也能从专栏追踪隧道两端的溪水。沿国道 214 从囊谦去昌都，在甲桑卡离开的那条河，过了两座山又出现在公路旁。沿滇西北的怒江峡谷，去米俄洛村看一袋草果怎样下山。
 
 ## 运行
 
-需要 Python 3.9 或更新版本。构建过程无需联网。
+需要 Python 3.9 或更新版本。构建过程无需联网。运行以下命令后，打开[本机图集](http://127.0.0.1:8890/)。
 
 ```sh
-python3 scripts/build.py
-python3 scripts/check.py
+python3 scripts/debug.py
 ```
 
-用浏览器打开 `dist/index.html`。支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。离线页面内嵌地形、影像与实拍缩图，打开后按当前地标解码；文件大小会随素材增加。
+支持 WebGL 2 的浏览器可交互旋转、平移和缩放。浏览器无法使用 WebGL 时，页面使用二维坡影。安装 Node.js 后，检查脚本还会验证生成的 JavaScript 语法。
 
-部署静态网站时，运行 `python3 scripts/build.py --streaming` 并托管 `dist/web/` 整个目录。网页版先显示按真实高程和三江河道绘制的扉页，主程序与总览地形包并行下载。非首屏地形和光照、卫星底图、地标近景、高清核心区和实拍图片均按需加载；直接打开地标链接会优先请求对应近景。单文件离线版不需要额外的瓦片目录。
+单独构建和检查时，依次运行 `python3 scripts/build.py` 和 `python3 scripts/check.py`。静态网站托管 `dist/web/` 内的 `index.html` 和 `tiles/`，通过 HTTP 或 HTTPS 打开。扉页使用真实高程和三江河道，主程序与总览地形并行下载。进入地标后才请求对应的近景、高清核心区和实拍。地标直达链接会优先加载对应的近景。
 
 ## 本机 Debug 预览
 
-快速迭代默认在本机提交和验证。运行 `python3 scripts/debug.py`，在[侧边栏或本机浏览器](http://127.0.0.1:8890/)查看。脚本构建并检查离线与按需加载两版，仅在回环地址提供 `dist/debug/`。服务运行时用 `python3 scripts/debug.py --build-only` 更新，然后刷新原页。Ctrl+C 停止。Debug 流程不执行推送或部署。
+快速迭代默认在本机提交和验证。运行 `python3 scripts/debug.py`，在[侧边栏或本机浏览器](http://127.0.0.1:8890/)查看。脚本构建和检查一次网页版，仅在回环地址提供 `dist/web/`。服务运行时用 `python3 scripts/debug.py --build-only` 更新，然后刷新原页。Ctrl+C 停止。Debug 流程不执行推送或部署。
 
-只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。直接打开 `dist/index.html` 也可以浏览离线版，无需启动服务。
+只做本机回归时，运行 `python3 scripts/debug.py --check terrain-blocks satellite-seams`。它在空闲端口启动一次临时预览，按顺序运行指定检查，完成、失败或中断后自动关闭。
 
 - 触屏与画布回归用 `python3 scripts/debug.py --check mobile-viewport`。它模拟大字号、地址栏高度变化、横竖屏、手势和页面暂离。真实系统字号、锁屏和来电仍需在手机上核验。
-- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check map-labels basin-framing` 复查按需版的纸签命中、河流选中、静态地名、连续缩放、群景中的两处湖泊和沿沟取景。用 `node scripts/smoke-paper-labels.cjs` 检查已生成的离线版。下方的地名试样单独保留原版、A、B 和 C 的对照。
+- 总览默认采用 C 纸签。用 `python3 scripts/debug.py --check map-labels basin-framing` 复查纸签命中、河流选中、静态地名、连续缩放、群景中的两处湖泊和沿沟取景。下方的地名试样单独保留原版、A、B 和 C 的对照。
 - 本机性能复测用 `python3 scripts/debug.py --check returns startup group-render`。分别记录进入雅拉主峰和返回贡嘎、梅里群景的耗时，模拟慢网下的首屏加载，测量法螺观景台的镜头切换。卫星近景分开记录图层选中时间与画面完成切换的时间。
-- 运行 `node design/v019/compare.cjs` 可将本轮离线图集与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
-- 构建后运行 `python3 design/v019/labels.py` 生成[地名交互试样](dist/labels/index.html)。同目录的 `atlas.html` 随页面一起保留。用 `node design/v019/labels-check.cjs` 检查离线试样。按需版先运行 `python3 scripts/build.py --streaming`，再运行 `python3 design/v019/labels.py --web dist/web`。用同一个检查脚本附上本机服务的 `/labels/` 完整地址即可复测。
+- 运行 `node design/v019/compare.cjs` 可将当前本机预览与保存在 `dist/v019/` 的 0.18 截图制作成[双端对照页](dist/compare019/index.html)。如需准备历史截图，参见[美术专项](docs/art-direction-019.md)。对照页独立于地图，读者打开地图时无需下载对照图。
+- 启动本机预览后，运行 `python3 design/v019/labels.py` 生成[地名交互试样](http://127.0.0.1:8890/labels/)，用 `node design/v019/labels-check.cjs` 复查。若要复看 0.12 版界面试稿，执行 `cp -R design/v012 dist/web/` 后打开[界面试稿](http://127.0.0.1:8890/v012/)。这些试样仅供本地比较，不进入候选。
 
 [0.20 取景记录](docs/framing-020.md) · [首次飞入与影像复核](docs/render-020.md)
 
@@ -39,7 +38,7 @@ python3 scripts/check.py
 
 [返回与慢网测量](docs/return-025.md) · [实拍来源](data/imagery/landmark-photos.json) · [叠溪地理关系](docs/diexi-025.md) · [首页地图美术专项](docs/relief-art-025.md)
 
-保留 0.25.0-rc1 离线页时，可用 `python3 design/v025/build.py` 复原当时的独立[山影试印](dist/relief-025/index.html)。总览、地势和三江并流均可切换设色，离线可用。正式图集不加载试印数据。已生成的离线页可用 `node scripts/smoke-chapter-touch.cjs` 检查手机大字号、视口变化和连续触摸。
+保留 0.25.0-rc1 封存原件时，可用 `python3 design/v025/build.py` 复原当时的独立[山影试印](dist/relief-025/index.html)。正式图集不加载试印数据。当前预览用 `node scripts/smoke-chapter-touch.cjs` 检查手机大字号、视口变化和连续触摸。
 
 ## Git 开发与测试版
 
@@ -51,7 +50,7 @@ python3 scripts/check.py
 
 ## 正式发布
 
-验收后仍等明确发布指令。获授权后只快进 `main` 至验收提交，运行 `python3 scripts/candidate.py 0.25.0-rc1 preflight`，确认本地候选匹配后再同步。新工作流同步后，推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。正式发布需手动选择 main 并同时填写候选编号和 40 位提交号。正式发布不重复跑浏览器。重建后核对候选的检查记录、离线页和全量网页清单，校验包内文件，通过后才并行部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
+验收后仍等明确发布指令。获授权后只快进 `main` 至验收提交，运行 `python3 scripts/candidate.py 0.25.0-rc1 preflight`，确认本地候选匹配后再同步。新工作流同步后，推送到 `main`、拉取请求或手动留空运行 [GitHub Actions](https://github.com/hiboy51/hengduan-atlas/actions/workflows/publish.yml) 都只做验证。正式发布需手动选择 main 并同时填写候选编号和 40 位提交号。正式发布不重复跑浏览器。重建后核对候选的检查记录和全量网页清单，校验包内文件，通过后才并行部署到 [GitHub Pages](https://hiboy51.github.io/hengduan-atlas/) 和已配置的镜像。发布后核对线上首页、地图程序和高清瓦片。
 
 花生壳 Drop 使用同一次构建的 ZIP。构建时对照首页引用的地图程序和图片逐一检查包内文件。首次上传并认领后，在仓库 Actions 变量中设置 `DROP_RESOURCE_ID`，在 `drop` 环境的 Secrets 中配置 `DROP_API_KEY`。密钥来自认领账号，需有花生壳文件托管权限。后续发布按资源 ID 原址更新。未设置资源 ID 时跳过镜像任务。已设置资源 ID 但缺少密钥时，工作流会注明镜像未同步，GitHub Pages 仍独立发布。见[花生壳静态托管文档](https://service.oray.com/question/57314.html)。
 
@@ -59,9 +58,9 @@ python3 scripts/check.py
 
 ## 首屏与加载反馈
 
-直接打开离线版即可浏览，扉页和地形都在单文件中。网站在下载首屏地形时按实际收到的字节显示进度，进入绘图阶段后只显示阶段名。进入卫星近景时，超过 350 毫秒仍未到齐的目标图层使用地图左上角的图例位置显示进度。重试失败图层时保留当前视角。切换目标、看全局或返回后不显示无关请求的提示。
+网站在下载首屏地形时按实际收到的字节显示进度，进入绘图阶段后只显示阶段名。进入卫星近景时，超过 350 毫秒仍未到齐的目标图层使用地图左上角的图例位置显示进度。重试失败图层时保留当前视角。切换目标、看全局或返回后不显示无关请求的提示。
 
-网站须保留 `tiles/` 中散列文件名对应的两份 `.bin` 数据，并按二进制原样托管。支持 `DecompressionStream` 的浏览器只请求压缩版，其余请求原始版。总览区域与外围重合的高程只传一次，构建时核对完整重合，原始高程发生变化时可独立保存两份。运行 `python3 scripts/check.py --web dist/debug/index.html` 可比对两种传输文件和原始网格、光照、色彩、河网及样式。用 `python3 scripts/debug.py --check loading` 复查半途停传、重试、旧请求返回、深链和兼容路径。
+网站须保留 `tiles/` 中散列文件名对应的两份 `.bin` 数据，并按二进制原样托管。支持 `DecompressionStream` 的浏览器只请求压缩版，其余请求原始版。总览区域与外围重合的高程只传一次，构建时核对完整重合，原始高程发生变化时可独立保存两份。运行 `python3 scripts/check.py` 可比对两种传输文件和原始网格、光照、色彩、河网及样式。用 `python3 scripts/debug.py --check loading` 复查半途停传、重试、旧请求返回、深链和兼容路径。
 
 ## 首屏测量
 
@@ -80,10 +79,10 @@ python3 scripts/check.py
 | `src/map/` | Three.js 地形、相机、着色器与剖面 |
 | `content/` | 章节、地标、山系、海拔和资料来源 |
 | `data/` | 高程、卫星影像、河流、冰川、实拍和地标近景映射 |
-| `vendor/` | 用于离线运行的 Three.js 与 OrbitControls |
-| `scripts/` | 单文件构建及数据一致性检查 |
+| `vendor/` | 随网站提供的 Three.js 与 OrbitControls |
+| `scripts/` | 网页构建及数据一致性检查 |
 
-页面和运行时代码通过 `/* @include 路径 */` 在构建时内联。内嵌数据声明使用 `/* @include-line 路径 */`，保留调用位置自身的换行。改动后重新生成 `dist/index.html`。生成文件由 Git 忽略。
+页面和运行时代码通过 `/* @include 路径 */` 在构建时内联。内嵌数据声明使用 `/* @include-line 路径 */`，保留调用位置自身的换行。改动后重新生成 `dist/web/`。生成文件由 Git 忽略。
 
 ## 数据来源
 
@@ -115,9 +114,9 @@ python3 scripts/build_landmark_elevations.py
 
 ## 地标实拍
 
-检视栏直接展示可核对主体与再分发权利的照片。优先公有领域和 CC0，其余使用 CC BY 或 CC BY-SA；论文配图需逐个确认照片本身适用开放许可，再注明论文、图号和处理方式。缩图随站托管，离线版内嵌，点击图注可找作者、原图文件页与具体许可；缩小和转码后的图片仍适用各自许可，不属于站点代码许可。没有可靠照片的地标不使用其他地点的照片填空。没有可嵌入实拍但能核对地点或机位时，检视栏可提供打开新标签页的原帖文字链接，不复制图片、不发出第三方图片请求。不用从别处拍的同一山峰补位。景点实拍拍地点，观景实拍拍从那里看到的景。兼属两类的地标展示两种照片；同一照片同时满足两种用途时不重复。单峰主图只用能辨认目标峰的照片；高分辨率原片如有必要可裁切，并标注「裁切缩图」。观景照片只标明可核对的站位；在观景台附近而非台上拍摄时，图注注明。
+检视栏直接展示可核对主体与再分发权利的照片。优先公有领域和 CC0，其余使用 CC BY 或 CC BY-SA；论文配图需逐个确认照片本身适用开放许可，再注明论文、图号和处理方式。缩图随站托管，点击图注可找作者、原图文件页与具体许可；缩小和转码后的图片仍适用各自许可，不属于站点代码许可。没有可靠照片的地标不使用其他地点的照片填空。没有可嵌入实拍但能核对地点或机位时，检视栏可提供打开新标签页的原帖文字链接，不复制图片、不发出第三方图片请求。不用从别处拍的同一山峰补位。景点实拍拍地点，观景实拍拍从那里看到的景。兼属两类的地标展示两种照片；同一照片同时满足两种用途时不重复。单峰主图只用能辨认目标峰的照片；高分辨率原片如有必要可裁切，并标注「裁切缩图」。观景照片只标明可核对的站位；在观景台附近而非台上拍摄时，图注注明。
 
-维护时以 `data/imagery/landmark-photos.json` 为授权台账，先核对 Wikimedia Commons 文件页主体、作者、版本及再分发许可，再用 `python3 scripts/import_landmark_photos.py reviewed.json` 制作 WebP 缩图。日常离线版与网页版构建不访问 Wikimedia。
+维护时以 `data/imagery/landmark-photos.json` 为授权台账，先核对 Wikimedia Commons 文件页主体、作者、版本及再分发许可，再用 `python3 scripts/import_landmark_photos.py reviewed.json` 制作 WebP 缩图。日常网页构建不访问 Wikimedia。
 
 ## 地标海拔
 
@@ -131,13 +130,13 @@ python3 scripts/build_landmark_elevations.py
 
 ## 沿聚落游览
 
-[沿村镇找路 · 游线和主题直达](docs/trails.md)列出各条支路。试搜“理小路 村庄”或“滇西北 群景”，复制出现 `#trail=` 的完整网页地址，同行的人可从同一个列表出发。离线版可以打开[理小路四村](dist/index.html#trail=lixiao&filter=village)与[滇西北群景](dist/index.html#trail=dianxibei&category=cluster)。用 `node scripts/smoke-trail-links.cjs` 复查直达、连续阅读和返回，加 `--2d` 复查二维模式。
+[沿村镇找路 · 游线和主题直达](docs/trails.md)列出各条支路。试搜“理小路 村庄”或“滇西北 群景”，复制出现 `#trail=` 的完整网页地址，同行的人可从同一个列表出发。在本机预览中可以打开[理小路四村](http://127.0.0.1:8890/#trail=lixiao&filter=village)与[滇西北群景](http://127.0.0.1:8890/#trail=dianxibei&category=cluster)。用 `node scripts/smoke-trail-links.cjs` 复查直达、连续阅读和返回，加 `--2d` 复查二维模式。
 
 图集有 31 条游线和主题。搜「川西」合并查看 10 条路，搜「青藏高原东缘」或「滇西北」各有 8 条。共用站按第一次路过的顺序显示。组合搜索可以试「叠溪与松坪沟 湖泊」「青藏高原东缘 聚落」「滇西北 群景」。点「实拍筛选」可分别找地点照与观景照。在地点介绍里选「加入清单」，回到探索后可调整顺序，或把清单导出给另一台设备。
 
-[理小路群景](dist/index.html#group=lixiao)从理县二道桥到小金陈麻子桥。金色实线沿地表公路，虚线连接理小隧道两端。沿途缩放可分开相邻地名，也可在阅读栏按顺序选择 13 站。道路 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，ODbL 1.0。另见[游线、实拍与卫星资料](docs/material-review/settlements.md)。
+[理小路群景](http://127.0.0.1:8890/#group=lixiao)从理县二道桥到小金陈麻子桥。金色实线沿地表公路，虚线连接理小隧道两端。沿途缩放可分开相邻地名，也可在阅读栏按顺序选择 13 站。道路 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，ODbL 1.0。另见[游线、实拍与卫星资料](docs/material-review/settlements.md)。
 
-构建后运行 `node scripts/smoke-settlement-routes.cjs --lixiao` 检查离线页的 24 条聚落游线、59 组群景、理小路主路 13 站和青藏高原边缘的近景图钉。检查本机网页版时，在选项前加预览地址。
+启动本机预览后运行 `node scripts/smoke-settlement-routes.cjs --lixiao` 检查 24 条聚落游线、59 组群景、理小路主路 13 站和青藏高原边缘的近景图钉。其他服务器的地址写在选项前。
 
 ## 地图切换
 

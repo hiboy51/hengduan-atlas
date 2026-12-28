@@ -12,7 +12,7 @@
 
 外围地形与局部地形使用同一世界坐标。每一层边缘落在父层渲染三角面上，粗细网格交界处按像素覆盖范围保留底层，防止抗锯齿采样漏出背景。纹理按地面位置和地形起伏改变过渡宽度，向外逐步匹配粗层像素大小，单独调整低频色差。不同镜头共用同一地理位置，不将边缘像素拉伸到图幅之外。
 
-日常构建只用仓库内的数据。网页将外围数据放入原来的近景请求，首屏及 10 米核心图层无需再下载一份。离线页内嵌全部数据。
+日常构建只用仓库内的数据。网页将外围数据放入原来的近景请求，首屏及 10 米核心图层无需再下载一份。
 
 - 重建外围高程用 `python3 scripts/build_satellite_rims.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/relief-sources/cache/9` 和 `dist/sanjiang-context` 的源文件。移除检查选项才会写入。
 - 核对影像用 `python3 scripts/build_rim_imagery.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/satellite-audit` 缓存。首次取数可加 `--fetch`。更新时复查拼接线、云斑和来源变化，再移除检查选项重建。

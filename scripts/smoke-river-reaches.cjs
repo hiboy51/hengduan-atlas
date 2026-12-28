@@ -2,15 +2,15 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkImageDecode}=require('./check-interaction.cjs');
 const {readFileSync,mkdirSync}=require('node:fs');
-const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
 const assert=require('node:assert/strict');
 const args=process.argv.slice(2),flat=args.includes('--2d'),shots=args.includes('--shots');
-const base=args.find(s=>!s.startsWith('--'))||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL,watchExternalRequests}=require('./atlas-web.cjs');
+const base=webURL(args.find(arg=>!arg.startsWith('--')));
 const reaches=JSON.parse(readFileSync(resolve(__dirname,'../content/river-reaches.js'),'utf8').split('=')[1].trim().slice(0,-1));
 const tiles=JSON.parse(readFileSync(resolve(__dirname,'../data/terrain/closeup-index.js'),'utf8').split('=')[1].trim().slice(0,-1));
 const groups={'danba-mouth':'danba-valley','qamdo-town':'karuo-valley','sequ-mouth':'gangtuo-crossing',yushu:'yushu-valley'};
-const folder=resolve('dist/river-reaches',base.startsWith('file:')?'file':'web',flat?'2d':'3d');
+const folder=resolve('dist/river-reaches','web',flat?'2d':'3d');
 const route=({river,from})=>'#story=overview&river='+river+'&reach='+from;
 const panel='#ha-reading-panel',canvas='#ha-scene>canvas';
 async function check(browser,width,height,font){
@@ -19,7 +19,7 @@ async function check(browser,width,height,font){
     reducedMotion:'reduce',colorScheme:width===334||(!mobile&&flat)?'dark':'light'});
   const get=s=>page.locator(s),hit=el=>mobile?el.tap():el.click();
   page.on('pageerror',error=>errors.push(error.message));
-  if(base.startsWith('file:'))page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())});
+  watchExternalRequests(page,base,errors);
   page.setDefaultTimeout(24000);
   if(flat)await page.addInitScript(()=>{
     const original=HTMLCanvasElement.prototype.getContext;
@@ -93,7 +93,7 @@ async function check(browser,width,height,font){
   };
   try{
     const inset=reaches.find(r=>r.paths);
-    if(inset&&width!==844&&!base.startsWith('file:')){
+    if(inset&&width!==844){
       // Cancel a slow relief tile, revisit, then fail and retry. The late
       // error from the first visit must not replace the second request.
       await page.addInitScript(({area,hash})=>{

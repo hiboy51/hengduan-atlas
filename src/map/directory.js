@@ -56,12 +56,6 @@ function atlasSearchRank(name,terms,query){
 }
 
 /* @include content/exploration-trails.js */
-if(routePack){
-  const route=travelTrails.find(trail=>trail.key===routePack.key);
-  placeQuery.placeholder='地名、拼音或首字母';
-  travelTrails.splice(0,travelTrails.length,route);
-  regionalTrails.length=0;
-}
 function lakeTerms(kinds){
   return kinds.includes('lake')?['湖泊']:[];
 }
@@ -169,7 +163,7 @@ function renderLandmarkDirectory(){
   searchClear.hidden=!placeQuery.value;
   searchEmpty.hidden=Boolean(entries.length);
   stopList.replaceChildren(...entries.map(entry=>entry.node));
-  const homePins=routePack?routePack.pins:['gongga','tiger','milk','kawagebo','salt','bing'];
+  const homePins=['gongga','tiger','milk','kawagebo','salt','bing'];
   const featured=category.value==='all'&&!query?items.filter(({id})=>homePins.includes(id)):items.slice(0,24);
   pinHost.replaceChildren(...featured.map(({id})=>makeButton(id,'pin')));
   queueRender();

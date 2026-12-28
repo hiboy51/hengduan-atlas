@@ -63,9 +63,8 @@ jobs:
         if: github.event_name != 'push'
         run: |
           python scripts/build.py
-          python scripts/build.py --streaming
-          python scripts/check.py --web dist/web/index.html
-      - name: Match the accepted commit, RC checks and both builds
+          python scripts/check.py
+      - name: Match the accepted commit, RC checks and web build
         id: gate
         if: github.event_name == 'workflow_dispatch' && (inputs.accepted_sha != '' || inputs.candidate != '')
         env:

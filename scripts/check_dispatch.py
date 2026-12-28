@@ -18,8 +18,6 @@ def check(env):
     version = env.get('RC_VERSION', '')
     checksums = candidate.tag_checksums(version, sha)
     candidate.require_unreleased(version)
-    if checksums['Offline'] != candidate.digest(candidate.ROOT / 'dist/index.html'):
-        raise SystemExit('离线页与已验收的候选不一致，停止发布')
     candidate.verify_release(version, sha, checksums, candidate.ROOT / 'dist/web')
 
 

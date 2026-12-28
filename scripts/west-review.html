@@ -101,8 +101,8 @@ figcaption{margin:5px 0 8px;overflow-wrap:anywhere}
 <button id="clear">重置</button><a href="west.csv" download>导出全表 ↓</a></div>
 <p id="lead"></p><p id="counts" role="status"></p>
 <section id="cards"></section><p hidden id="empty">没有符合条件的条目。可重置筛选后再查。</p>
-<footer>每个点按可独立打开的入口计。同一入口可属多个主题。冷嘎措湖面与湖畔望峰共用位置，分别检查。默认构图取自离线深链接，实际从地图进入时可能继承上一次朝向。照片原图与分类来源需联网查看。<br>
-<a href="../index.html#story=overview" target="_blank" rel="noopener">打开地图总览</a>　·　<a href="west.csv">逐点记录</a>　·　<a href="pixels/index.html" target="_blank" rel="noopener">全站卫星原片对照</a></footer>
+<footer>每个点按可独立打开的入口计。同一入口可属多个主题。冷嘎措湖面与湖畔望峰共用位置，分别检查。默认构图取自地标直达链接，实际从地图进入时可能继承上一次朝向。照片原图与分类来源需联网查看。<br>
+<a href="http://127.0.0.1:8890/#story=overview" target="_blank" rel="noopener">打开地图总览</a>　·　<a href="west.csv">逐点记录</a>　·　<a href="pixels/index.html" target="_blank" rel="noopener">全站卫星原片对照</a></footer>
 </main>
 <dialog aria-labelledby="name"><div class="bar"><h2 id="name"></h2><button id="close" autofocus>关闭 ×</button></div><div class="detail" id="detail"></div></dialog>
 <script>
@@ -116,7 +116,7 @@ const intro={
  small:'以五日小环线为主样本。巴朗山与八郎生都分开，主峰与景区入口分开。别线和延伸排在后面。',
  autumn:'有赏秋资料的地点与周边林带。照片季节、卫星拍摄月和地面变色时间分开核对。海螺沟的赏秋位置在冰舌下方的谷坡。',
  snow:'9 座有独立近景的具名山峰，另有 11 座同组辨峰参照。先核峰顶与山脊能否认出，再看配图。',
- view:'11 处能对准具名雪峰，其中 2 处可离线看对应观景照。另有 7 处可看山的区域，尚无定向镜头。',
+ view:'11 处能对准具名雪峰，其中 2 处可在图集里看对应观景照。另有 7 处可看山的区域，尚无定向镜头。',
  meadow:'从谷底溪流、山脊草地或湖周草甸确认地物。花湖湿地与整个若尔盖草原不因有草地而一并归入。',
  lake:'26 个湖泊入口，树正群海计一个。九寨五彩池是海子，黄龙五彩池为钙华池群。格聂之眼的定位圈几乎与湖面等大。',
  other:'保留未归入七类的周边点，便于检查现有去向和分类边界。折多山观雪台朝向山肩，法螺观景台朝向河弯。',
@@ -125,7 +125,7 @@ const intro={
 const tabs={any:'七类合计',...labels,other:'其他点位',groups:'群景',all:'所有点位'};
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(url,text,cls='')=>'<a target="_blank" rel="noopener" class="'+cls+'" href="'+esc(url)+'">'+esc(text)+'</a>';
-const map=(hash,text,cls)=>link('../index.html'+hash,text,cls);
+const map=(hash,text,cls)=>link('http://127.0.0.1:8890/'+hash,text,cls);
 const title=e=>e.id==='jiuzhai-five-color'?'九寨沟 · 五彩池':e.name;
 const place=id=>byId[id]?map(byId[id].hash,title(byId[id])):esc(id);
 const photo=p=>'../../data/imagery/landmark-photos/'+p.asset+'.webp';
@@ -190,7 +190,7 @@ function openDetail(e){
  $('detail').innerHTML='<div class="sub">'+flag(e)+'　'+e.role+' · '+esc(e.labels.join(' / '))+'　'+esc(tags)+'</div><p class="note">'+esc(e.review)+'</p>'+
    '<div class="pair">'+screen(390,0)+screen(1378,1)+'</div><div class="split"><div>'+
    '<h3>地图实测</h3><p>'+e.kind+' · '+esc(e.stamp||'未显示单一日期')+'</p><p class="sub">'+esc(e.grid)+'<br>手机栏名　'+esc(e.rail)+'</p>'+where+stats+
-   map(e.hash,'打开离线地图 ↗','jump')+'<h3>现版文字</h3><p>'+esc(e.body)+'</p>'+details+
+   map(e.hash,'打开地图 ↗','jump')+'<h3>现版文字</h3><p>'+esc(e.body)+'</p>'+details+
    '</div><div>'+(isGroup(e)?'':'<h3>'+esc(e.photo)+'</h3>'+site+more+(site||more?'':'<p>没有地点照或观景照记录。</p>'))+
    '<h3>分类依据</h3>'+(e.refs.map(r=>'<p>'+esc(r.basis)+' '+link(r.source,'资料 ↗')+'</p>').join('')||(isGroup(e)?'群景总图单列。':'作为周边对照保留，未列入七类。'))+
    '<p class="sub">项目键　'+e.id+(e.point?'<br>地图参考位置　'+e.point.map(x=>x.toFixed(5)+'°').join('，'):'')+'</p></div></div>';

@@ -2,16 +2,16 @@
 const assert=require('node:assert/strict');
 const {readFileSync,mkdirSync}=require('node:fs');
 const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkViewport,checkImageDecode,pressFrom}=require('./check-interaction.cjs');
 const args=process.argv.slice(2);
-const base=args.find(arg=>!arg.startsWith('--'))||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(arg=>!arg.startsWith('--')));
 const relief=args.includes('--2d'),shots=args.includes('--shots');
 const routes=runInNewContext(readFileSync(resolve(__dirname,'../content/exploration-trails.js'),'utf8')+
   '\n;[...travelTrails,...regionalTrails]');
-const output=resolve('dist/trail-links',base.startsWith('file:')?'offline':'web',relief?'2d':'webgl');
+const output=resolve('dist/trail-links','web',relief?'2d':'webgl');
 if(shots)mkdirSync(output,{recursive:true});
 
 async function check(browser,width){

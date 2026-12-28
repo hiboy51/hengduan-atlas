@@ -1,9 +1,8 @@
 // Check the built atlas itself, without the label comparison frame.
 const assert=require('node:assert/strict');
-const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 const home='#story=overview';
 
 async function checkOverview(page,width){

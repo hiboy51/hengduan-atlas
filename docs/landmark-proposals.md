@@ -26,7 +26,7 @@
 | [盐源盆地](https://geodoi.ac.cn/DOIPaper/HTML/2021139403/202103139410.html)，论文表内 101.4°E、27.5°N | 0 / 0 / 1 | 泸沽湖 64.7 公里 | [河网研究图 2d 的 4 号区域](https://esurf.copernicus.org/articles/12/783/2024/index.html)可与缓坡专题第 2 节对读。粗坐标只参加筛查，图钉待选。 |
 | [如美镇 · 竹卡村](https://mapcarta.com/32790634)，村落代表点 | 0 / 0 / 1 | 芒康盐井 67.9 公里 | 沿同一条澜沧江，从坡上的晒盐台换到[竹卡大桥](https://sthj.changdu.gov.cn/hjbhj/c101255/202201/e9d2a2f610ac4bd28004855efaad1b1a.shtml)。[支流河口](https://slt.xizang.gov.cn/zwgk/tzgg/201709/t20170911_222621.html)与村庄分开定位。 |
 | [八宿 · 邦达镇](https://mapcarta.com/N332543107)，镇区节点 | 0 / 0 / 0 | 巴塘县城 176.5 公里 | [从草原翻过山口，再下到沟谷](https://ee.xizang.gov.cn/xwzx/gsgg/202303/P020230309408116288599.pdf#page=6)。镇区、机场分开。 |
-| [昌都城区](https://mapcarta.com/Qamdo)，城关镇节点 | 0 / 0 / 0 | 德格印经院 152.0 公里 | 在[两河汇流处](https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html)区分扎曲、昂曲和澜沧江，沿扎曲上溯至[昂赛乡](../dist/index.html#group=sanjiangyuan&member=sanjiang-angsai&detail=1)。 |
+| [昌都城区](https://mapcarta.com/Qamdo)，城关镇节点 | 0 / 0 / 0 | 德格印经院 152.0 公里 | 在[两河汇流处](https://wlt.xizang.gov.cn/xccx/lytg/202509/t20250916_500166.html)区分扎曲、昂曲和澜沧江，沿扎曲上溯至[昂赛乡](http://127.0.0.1:8890/#group=sanjiangyuan&member=sanjiang-angsai&detail=1)。 |
 | [泸水 · 六库城区](https://mapcarta.com/Liuku)，街道代表点 | 0 / 0 / 0 | 知子罗 76.9 公里 | 从福贡沿怒江向南，比一比[两岸的街区与桥梁](https://society.yunnan.cn/system/2021/04/21/031407787.shtml)。知子罗在谷坡上，不能用来代替谷底。 |
 
 五处代表五个待补区域。业拉山口与七十二拐周围 75 公里也为零，和邦达同属一段路，归入延伸线。泸沽湖已有全湖入口，五个细部都归入延伸线。
@@ -54,21 +54,21 @@
 
 ## 第一轮 · 两处专题落点、一段江岸和一条山路
 
-**缓坡在哪里结束？** 从[缓坡专题](../dist/index.html#topic=ranges&article=mountains-rise-rivers-cut)第 2 节回看盐源盆地。先沿山坡找到谷底开始变窄的地方，再对照论文的河网和剖面。[盆地研究](https://www.dzdz.ac.cn/article/2021/1322/0253-4967-43-3-576.html)给出地质背景。单幅卫星图不能证明过去发生过河流袭夺。
+**缓坡在哪里结束？** 从[缓坡专题](http://127.0.0.1:8890/#topic=ranges&article=mountains-rise-rivers-cut)第 2 节回看盐源盆地。先沿山坡找到谷底开始变窄的地方，再对照论文的河网和剖面。[盆地研究](https://www.dzdz.ac.cn/article/2021/1322/0253-4967-43-3-576.html)给出地质背景。单幅卫星图不能证明过去发生过河流袭夺。
 
-**泥石流如何影响河对岸？** 从[梅龙沟专题](../dist/index.html#topic=conservation&article=mountain-flood-chain)第 1 节回看支沟汇入小金川河的位置，把阿娘寨古滑坡坡脚放在同一画面。[灾害链调查](https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620)和[成灾机理研究](https://doi.org/10.16031/j.cnki.issn.1003-8035.2022.03-03)用于核对 2020 年事件。近期影像只解释相对位置。向下游接[丹巴县城](../dist/index.html#place=danba)的两河汇口，不把县城或村庄图钉用作灾害现场。
+**泥石流如何影响河对岸？** 从[梅龙沟专题](http://127.0.0.1:8890/#topic=conservation&article=mountain-flood-chain)第 1 节回看支沟汇入小金川河的位置，把阿娘寨古滑坡坡脚放在同一画面。[灾害链调查](https://www.geores.com.cn/sdxb/CN/abstract/article/1008-2786/62620)和[成灾机理研究](https://doi.org/10.16031/j.cnki.issn.1003-8035.2022.03-03)用于核对 2020 年事件。近期影像只解释相对位置。向下游接[丹巴县城](http://127.0.0.1:8890/#place=danba)的两河汇口，不把县城或村庄图钉用作灾害现场。
 
-**同一条江的岸边怎样利用？** 从[芒康盐井](../dist/index.html#place=salt)沿澜沧江上溯到竹卡村，找跨江的石拱桥。第二轮再接昌都与扎曲上游。现有盐田专题仍回到晒盐台。沿江比较时先拉远辨认水系，不表示公路全程贴江。
+**同一条江的岸边怎样利用？** 从[芒康盐井](http://127.0.0.1:8890/#place=salt)沿澜沧江上溯到竹卡村，找跨江的石拱桥。第二轮再接昌都与扎曲上游。现有盐田专题仍回到晒盐台。沿江比较时先拉远辨认水系，不表示公路全程贴江。
 
-**过了山口，公路怎样下到沟里？** 在[剪子弯山垭口](../dist/index.html#place=jianziwan-pass)看完旧路翻过的鞍部，可换到业拉山口看另一侧的下坡弯道。也能从邦达镇向南找山口，再沿嘎玛沟找七十二拐。[八宿县资料](https://basu.changdu.gov.cn/bsxrmzf/c100810/202005/b86ab231f4f549b9bd562f899cfb9d46.shtml)对山口有 4618 米与 4651 米两种说法，海拔留空。用[山口具名面](https://mapcarta.com/W785755392)选片，用[旧路线形](https://www.openstreetmap.org/way/1574057189)找折返段。两处与[观景台](https://mapcarta.com/N2777294462)各自分开。只讨论地图中的地形与道路，不把地名当作弯道实数或通行指引。
+**过了山口，公路怎样下到沟里？** 在[剪子弯山垭口](http://127.0.0.1:8890/#place=jianziwan-pass)看完旧路翻过的鞍部，可换到业拉山口看另一侧的下坡弯道。也能从邦达镇向南找山口，再沿嘎玛沟找七十二拐。[八宿县资料](https://basu.changdu.gov.cn/bsxrmzf/c100810/202005/b86ab231f4f549b9bd562f899cfb9d46.shtml)对山口有 4618 米与 4651 米两种说法，海拔留空。用[山口具名面](https://mapcarta.com/W785755392)选片，用[旧路线形](https://www.openstreetmap.org/way/1574057189)找折返段。两处与[观景台](https://mapcarta.com/N2777294462)各自分开。只讨论地图中的地形与道路，不把地名当作弯道实数或通行指引。
 
 ## 第一轮并行核片 · 措普、雨崩和雀儿山
 
-**措普湖的北岸有几片水面？** 从已有的[措普湖](../dist/index.html#place=cuopu-lake)看志玛拥措，再向东北辨认小得多的康珠拉措，接着找林地旁的措普寺。保留原来直达寺院的入口。两湖的名字见[巴塘县政府“姊妹湖”条目](https://www.batang.gov.cn/lyjd/article/278902)，相对位置见下表。国道 318 海子山还有[另一对姊妹湖](https://m.bjnews.com.cn/detail/172831165219996.html)，不共用“姊妹湖”作单点别名。若手机上定位环盖住小湖，先在大湖的北岸图注里指认，不强拆两点。
+**措普湖的北岸有几片水面？** 从已有的[措普湖](http://127.0.0.1:8890/#place=cuopu-lake)看志玛拥措，再向东北辨认小得多的康珠拉措，接着找林地旁的措普寺。保留原来直达寺院的入口。两湖的名字见[巴塘县政府“姊妹湖”条目](https://www.batang.gov.cn/lyjd/article/278902)，相对位置见下表。国道 318 海子山还有[另一对姊妹湖](https://m.bjnews.com.cn/detail/172831165219996.html)，不共用“姊妹湖”作单点别名。若手机上定位环盖住小湖，先在大湖的北岸图注里指认，不强拆两点。
 
-**从雨崩村往哪里看？** 从[雨崩村](../dist/index.html#place=yubeng)分两支，上村一侧看雨崩冰湖，下村一侧看雨崩神瀑。[上海市政府合作交流办实地报道](https://hzjl.sh.gov.cn/n1309/20230711/cf93daa80e644fb89015f7b3312b53bb.html)交代两组与景物的对应。[德钦县文旅局](https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202112/20211216_157749.html)分列冰湖和圣湖。保留一个村落入口，湖与瀑布之间缺少水系证据，暂不互链。
+**从雨崩村往哪里看？** 从[雨崩村](http://127.0.0.1:8890/#place=yubeng)分两支，上村一侧看雨崩冰湖，下村一侧看雨崩神瀑。[上海市政府合作交流办实地报道](https://hzjl.sh.gov.cn/n1309/20230711/cf93daa80e644fb89015f7b3312b53bb.html)交代两组与景物的对应。[德钦县文旅局](https://www.deqin.gov.cn/zfxxgk_deqin_whhlyj/fdzdgknr/jytabljggk/rdjybljggk/202112/20211216_157749.html)分列冰湖和圣湖。保留一个村落入口，湖与瀑布之间缺少水系证据，暂不互链。
 
-**路从哪里翻过雀儿山？** 先从[马尼干戈镇区](https://www.dege.gov.cn/xzqh/article/156411)沿国道 317 找到已有的[新路海](../dist/index.html#place=yulongcuo)，湖与公路的关系见[四川在线航拍](https://aerial.scol.com.cn/xy/202311/82416354.html)。再沿[马尼干戈至雀儿山隧道路段](https://sichuan.scol.com.cn/ggxw/202107/58214456.html)对照旧路翻过的鞍部。[国家发改委](https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201709/t20170930_1147709.html)记载的 5050 米仅指旧垭口。先核旧路与山脊的交点，排除[凉山同名山口](https://mapcarta.com/N8197959961)。主峰和新路海已有独立入口，保留两者的原有联系。此处只比较地形与道路，不说明道路通行状况。
+**路从哪里翻过雀儿山？** 先从[马尼干戈镇区](https://www.dege.gov.cn/xzqh/article/156411)沿国道 317 找到已有的[新路海](http://127.0.0.1:8890/#place=yulongcuo)，湖与公路的关系见[四川在线航拍](https://aerial.scol.com.cn/xy/202311/82416354.html)。再沿[马尼干戈至雀儿山隧道路段](https://sichuan.scol.com.cn/ggxw/202107/58214456.html)对照旧路翻过的鞍部。[国家发改委](https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201709/t20170930_1147709.html)记载的 5050 米仅指旧垭口。先核旧路与山脊的交点，排除[凉山同名山口](https://mapcarta.com/N8197959961)。主峰和新路海已有独立入口，保留两者的原有联系。此处只比较地形与道路，不说明道路通行状况。
 
 这三条线索从现有地图增加四个去向，均须等目标通过核验才接入。按[现有地点关系](../src/connections.js)计，三个出发点各自最多保留两条推荐。马尼干戈镇从聚居地进入，再沿路到新路海。
 
@@ -91,7 +91,7 @@
 
 ## 第三轮 · 5 处，同一座湖的两种岸线
 
-[泸沽湖](../dist/index.html#place=lugu)现在只有全湖入口。先试一张能看清两岸关系的中景，保留“一湖两岸”的对照。
+[泸沽湖](http://127.0.0.1:8890/#place=lugu)现在只有全湖入口。先试一张能看清两岸关系的中景，保留“一湖两岸”的对照。
 
 - 北岸先找**里格半岛**与陆地相连的窄处，再从**里格观景台**俯看两侧湖湾。**格姆女神山**单看山脊与湖岸的关系。[云南林草部门规划图](https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf#page=97)分列半岛、村、岛和索道站。[宁蒗县文旅局申报资料](https://www.lijiang.cn/index.php?s=Home/TourismContest/index/formid/18/)区分里格和南门两个平台。里格观景台只指向半岛，复用[观景目标入口](../src/map/viewpoints.js)的 `target`，不重复列为文字推荐。
 - 东侧从开阔水面移到**大草海**，再找**走婚桥**下露出的水面。[四川省规划附表 1-1](https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf#page=27)区分大、小草海，[川渝湖泊资料](https://fzggw.cq.gov.cn/hdjl/yjzq/202206/P020220608351826244981.pdf#page=81)说明东侧水系，[四川人大调查](https://www.scspc.gov.cn/cxjshjzybhwyh_gzdt_683/202412/162718.html)记载桥下水草。待核湿地边界与桥体位置，无法辨桥时只作图注。大草海按湿地景点处理，不重复计算整座湖。

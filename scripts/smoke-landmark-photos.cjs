@@ -2,10 +2,10 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {createHash}=require('node:crypto');
-const {pathToFileURL}=require('node:url');
+const {webURL}=require('./atlas-web.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkReadingClick,checkImageDecode}=require('./check-interaction.cjs');
-const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
+const base=new URL(webURL(process.argv[2]));
 const photos=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/imagery/landmark-photos.json'),'utf8'));
 function content(name){
   const source=fs.readFileSync(path.join(__dirname,'../content/'+name+'.js'),'utf8');
@@ -78,7 +78,7 @@ for(const id of destinations) if(!groupOnly.has(id)) routes.set('#place='+id,id)
 const files=Object.fromEntries(Object.keys(photos).map(key=>{
   const bytes=fs.readFileSync(path.join(__dirname,'../data/imagery/landmark-photos',key+'.webp'));
   const digest=createHash('sha256').update(bytes).digest('hex').slice(0,12);
-  return [key,{web:'tiles/photo-'+key+'-'+digest+'.webp',offline:'data:image/webp;base64,'+bytes.toString('base64')}];
+  return [key,'tiles/photo-'+key+'-'+digest+'.webp'];
 }));
 
 function monitor(page,origin){
@@ -110,7 +110,7 @@ async function destination(page,route){
   await reading(page);
   await page.locator(facts).waitFor({timeout});
 }
-async function checkPhoto(page,key,kind,offline){
+async function checkPhoto(page,key,kind){
   const article=articlePhotos.get(key);
   const data=article?{...photos[key],caption:article.caption}:photos[key];
   const figure=article?page.locator(article.selector).nth(article.index):
@@ -121,7 +121,7 @@ async function checkPhoto(page,key,kind,offline){
   assert.deepEqual(await img.evaluate(image=>[image.alt,image.naturalWidth,image.naturalHeight]),
     [data.alt,data.width,data.height],key);
   const file=await img.getAttribute('src');
-  assert.ok(file===files[key][offline?'offline':'web'],key+' loaded the wrong file');
+  assert.equal(file,files[key],key+' loaded the wrong file');
   const caption=figure.locator('figcaption');
   const text=await caption.textContent();
   assert.ok(text.includes(data.caption)&&text.includes(data.takenOn)&&!text.includes('。。'),key+' caption');
@@ -148,18 +148,18 @@ async function checkPhoto(page,key,kind,offline){
   await dialog.waitFor({state:'detached',timeout});
   assert.equal(new URL(page.url()).hash,hash,'Closing a photograph must not move the map');
 }
-async function checkArticlePhoto(page,key,source,offline=false){
+async function checkArticlePhoto(page,key){
   const {topic,id}=articlePhotos.get(key);
   const route='#topic='+topic+'&article='+id;
-  await page.goto(new URL(route,source).href,{waitUntil:'commit',timeout});
+  await page.goto(new URL(route,base).href,{waitUntil:'commit',timeout});
   await page.waitForFunction(({route,topic,id})=>{
     const state=history.state?.atlas;
     return location.hash===route&&state?.route===route&&state.topic===topic&&state.article===id&&
       document.querySelector('#hengduan-atlas:not([data-atlas-loading]) #ha-column-view:not([hidden])');
   },{route,topic,id},{timeout});
-  await checkPhoto(page,key,'article',offline);
+  await checkPhoto(page,key,'article');
 }
-async function checkCards(page,id,coverage,offline=false){
+async function checkCards(page,id,coverage){
   const place=photos[id],view=photos[id+'-view'];
   const both=place&&(place.alsoObservation||place.url===view?.url);
   const expected=both?[[id,'both']]:[[id,'place'],[id+'-view','observation']].filter(([key])=>photos[key]);
@@ -168,7 +168,7 @@ async function checkCards(page,id,coverage,offline=false){
   assert.deepEqual(await page.locator(figures).evaluateAll(items=>items.map(el=>el.dataset.photoKind)),kinds,id);
   assert.equal(await page.locator(facts+' figure.photo').count(),expected.length,id+' unexpected placeholder');
   for(const [key,kind] of expected){
-    await checkPhoto(page,key,kind,offline);
+    await checkPhoto(page,key,kind);
     coverage?.photos.add(key);
   }
   const box=page.locator(refSelector);
@@ -260,7 +260,7 @@ async function checkExternalClick(page){
         }
       }
       for(const id of articlePhotos.keys()){
-        await checkArticlePhoto(page,id,base);
+        await checkArticlePhoto(page,id);
         coverage.photos.add(id);
         healthy(id);
       }
@@ -271,21 +271,20 @@ async function checkExternalClick(page){
       await page.close();
       console.log('Verified',routes.size+articlePhotos.size,'routes,',coverage.photos.size,'photos and',coverage.links.size,'references at',width+'px.');
     }
-    const offline=await browser.newPage({viewport:{width:1280,height:860},reducedMotion:'reduce'});
-    const healthy=monitor(offline,'null');
-    const local=pathToFileURL(path.join(__dirname,'../dist/index.html'));
+    const desktop=await browser.newPage({viewport:{width:1280,height:860},reducedMotion:'reduce'});
+    const healthy=monitor(desktop,base.origin);
     for(const id of ['gongga','yunrao-yala','hailuo','feilai',stone,'balang-shengdu']){
-      local.hash='place='+id;
-      await offline.goto(local.href,{waitUntil:'commit',timeout});
-      await destination(offline,local.hash);
-      await checkCards(offline,id,null,true);
-      healthy('offline '+id);
+      const route='#place='+id;
+      await desktop.goto(new URL(route,base).href,{waitUntil:'commit',timeout});
+      await destination(desktop,route);
+      await checkCards(desktop,id);
+      healthy('1280px '+id);
     }
     for(const id of articlePhotos.keys()){
-      await checkArticlePhoto(offline,id,local,true);
-      healthy('offline article '+id);
+      await checkArticlePhoto(desktop,id);
+      healthy('1280px article '+id);
     }
-    await offline.close();
-    console.log('Verified embedded photos, original links and missing photos in the offline file.');
+    await desktop.close();
+    console.log('Verified photos, original links and missing photos at 1280px.');
   }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

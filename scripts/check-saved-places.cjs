@@ -175,9 +175,6 @@ const keys=saved=>Array.from(saved.snapshot().keys);
   db.raw=json(lake,absent,group,place);
   assert.equal(saved.undo().changed,false);
   assert.equal(db.raw,json(lake,absent,group,place));
-  const small=create(entries.slice(0,2),keyOf,()=>store(null),{'jiuzhai/five-flower':'five-flower-lake'});
-  small.merge(json(alias,lake));
-  assert.deepEqual(Array.from(small.snapshot().keys),[lake]);
 }
 {
   const db=store(json(place)),saved=model(db);

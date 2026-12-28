@@ -1,6 +1,6 @@
 // The list shares the exploration sheet. Only the underlying public search is linkable.
 const savedList=(()=>{
-  const model=createSavedPlaces(exploreEntries,resultKey,undefined,routePack?.aliases);
+  const model=createSavedPlaces(exploreEntries,resultKey);
   const dialog=exploreDialog,heading=dialog.querySelector('h2'),form=dialog.querySelector('form');
   const icon='<svg aria-hidden="true" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 2h12v16l-6-4-6 4Z"/></svg>';
   const button=(name,text)=>{

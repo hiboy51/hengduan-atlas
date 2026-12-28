@@ -1,22 +1,10 @@
-// node scripts/smoke-column-links.cjs [Debug URL or file:///.../index.html]
+// node scripts/smoke-column-links.cjs [web URL]
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {createHash}=require('node:crypto');
+const {webURL,documentHash}=require('./atlas-web.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkImageDecode}=require('./check-interaction.cjs');
-const base=process.argv[2]||'http://127.0.0.1:8890/';
-// Chromium can evict the single-file atlas from its response cache before it
-// finishes loading. Hash that file from disk and keep the HTTP response check.
-async function documentHash(response){
-  const hash=createHash('sha256');
-  const url=new URL(response.url());
-  if(url.protocol==='file:'){
-    url.hash='';
-    assert.equal(url.href,new URL(base).href);
-    for await(const chunk of fs.createReadStream(url))hash.update(chunk);
-  }else hash.update(await response.body());
-  return hash.digest('hex');
-}
+const base=webURL(process.argv[2]);
 const library=require('node:vm').runInNewContext(fs.readFileSync('content/column-library.js','utf8')+'\ncolumnLibrary');
 const column=(topic,id,part)=>'#topic='+topic+(id?'&article='+id:'')+(part?'&section='+part:'');
 const luorong='#group=yading&member=luorong&detail=1';

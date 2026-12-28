@@ -6,12 +6,11 @@ const assert=require('node:assert/strict');
 const {mkdir,writeFile}=require('node:fs/promises');
 const {resolve}=require('node:path');
 const {setTimeout:pause}=require('node:timers/promises');
-const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
-const [url=pathToFileURL(resolve(__dirname,'../dist/index.html')).href,
-  device='both',scheme='both',groupFilter='all']=process.argv.slice(2);
-const base=new URL(url);
+const {webURL}=require('./atlas-web.cjs');
+const [url,device='both',scheme='both',groupFilter='all']=process.argv.slice(2);
+const base=new URL(webURL(url));
 const groups={
   jiuzhai:{title:'九寨沟',area:'close-jiuzhai',mobile:[0,3],desktop:[0,4]},
   'tagong-basin':{title:'塔公',area:'close-yala',mobile:[0,0],desktop:[0,0]},
@@ -387,8 +386,7 @@ async function check(page,session,device,theme,id){
       for(const theme of ['light','dark']){
         if(scheme!=='both'&&scheme!==theme) continue;
         const page=await browser.newPage({viewport,colorScheme:theme,isMobile:mobile,hasTouch:mobile,
-          reducedMotion:process.env.ATLAS_GROUP_MOTION==='1'?'no-preference':'reduce',
-          offline:base.protocol==='file:'});
+          reducedMotion:process.env.ATLAS_GROUP_MOTION==='1'?'no-preference':'reduce'});
         page.setDefaultTimeout(12000);
         try{
           const session=mobile?await page.context().newCDPSession(page):null;

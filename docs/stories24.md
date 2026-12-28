@@ -1,12 +1,12 @@
 # 川西的三条地图读图线索
 
-以[川西审校快照](audit-west/README.md)为基线。全站保留原有 17 篇，新增 3 篇，共 20 篇。带正文地图观察的文章从 15 篇增至 18 篇，观察位置从 17 个增至 23 个。下表给出本地离线版的入口，构建后可直接打开。
+以[川西审校快照](audit-west/README.md)为基线。全站保留原有 17 篇，新增 3 篇，共 20 篇。带正文地图观察的文章从 15 篇增至 18 篇，观察位置从 17 个增至 23 个。启动[本机预览](../README.md#本机-debug-预览)后，可从下表打开文章。
 
 | 从哪里开始 | 读到哪一段回地图 | 能核实到什么程度 |
 | --- | --- | --- |
-| [从猫鼻梁望去，哪一座是幺妹峰？](../dist/index.html#topic=ranges&article=siguniang-ridge) | 第一节到猫鼻梁看视线，第二节到长坪沟木骡子看西壁 | [猫鼻梁可见四峰](https://cbgc.scol.com.cn/news/5686572)。[地质公园记录](https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511)说明天气晴好时能从木骡子看到西侧数片悬冰川。三维地形用于分辨方位与坡度，无法确定该日遮挡或积雪边界。 |
-| [九千年前，木格措为什么突然变深了？](../dist/index.html#topic=wetlands&article=muge-lakes) | 第一节看七色海弯曲的湖岸，第二节回木格措找东北角的出口 | [硅藻记录与水深的关系](https://journals.sagepub.com/doi/10.1177/0959683615618263)和[中文综述图 3](https://jlakes.alljournals.cn/hpkx/article/pdf/20200511#page=6)支持木格措约九千年前加深。地震诱发滑坡堵水是论文提出的解释，不能由今日照片断定。两湖仅对照岸线，未把两湖的大小差别归因于这次事件。 |
-| [亚丁的雪峰下，溪水怎么拐出这么多弯？](../dist/index.html#topic=life&article=yading-meadows) | 第一节去洛绒牛场看陡壁与宽谷，第二节顺谷到冲古草甸比较溪谷的宽窄 | [稻城县亚丁规划](https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml)与[亚丁景区材料](https://www.yading.cn/_20170925/0925499837.pdf#page=11)支持当地谷地和水系关系。[冰川拓宽山谷](https://www.nps.gov/articles/ushapedvalleysfjordshangingvalleys.htm)与[河曲外岸侵蚀、内岸堆积](https://www.usgs.gov/educational-resources/find-feature-meander)是一般机制。近处的河弯看实拍，卫星图看谷地，不据单幅影像推断迁移速度。 |
+| [从猫鼻梁望去，哪一座是幺妹峰？](http://127.0.0.1:8890/#topic=ranges&article=siguniang-ridge) | 第一节到猫鼻梁看视线，第二节到长坪沟木骡子看西壁 | [猫鼻梁可见四峰](https://cbgc.scol.com.cn/news/5686572)。[地质公园记录](https://www.sgnsgeopark.cn/conservation/databases/589-2022-01-01-12-00-12511)说明天气晴好时能从木骡子看到西侧数片悬冰川。三维地形用于分辨方位与坡度，无法确定该日遮挡或积雪边界。 |
+| [九千年前，木格措为什么突然变深了？](http://127.0.0.1:8890/#topic=wetlands&article=muge-lakes) | 第一节看七色海弯曲的湖岸，第二节回木格措找东北角的出口 | [硅藻记录与水深的关系](https://journals.sagepub.com/doi/10.1177/0959683615618263)和[中文综述图 3](https://jlakes.alljournals.cn/hpkx/article/pdf/20200511#page=6)支持木格措约九千年前加深。地震诱发滑坡堵水是论文提出的解释，不能由今日照片断定。两湖仅对照岸线，未把两湖的大小差别归因于这次事件。 |
+| [亚丁的雪峰下，溪水怎么拐出这么多弯？](http://127.0.0.1:8890/#topic=life&article=yading-meadows) | 第一节去洛绒牛场看陡壁与宽谷，第二节顺谷到冲古草甸比较溪谷的宽窄 | [稻城县亚丁规划](https://www.daocheng.gov.cn/dcxrmzf/c102548/201611/535e102ad1fc4747bbd84564b4b2978a.shtml)与[亚丁景区材料](https://www.yading.cn/_20170925/0925499837.pdf#page=11)支持当地谷地和水系关系。[冰川拓宽山谷](https://www.nps.gov/articles/ushapedvalleysfjordshangingvalleys.htm)与[河曲外岸侵蚀、内岸堆积](https://www.usgs.gov/educational-resources/find-feature-meander)是一般机制。近处的河弯看实拍，卫星图看谷地，不据单幅影像推断迁移速度。 |
 
 ## 照片与方位
 

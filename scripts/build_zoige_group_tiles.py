@@ -1,7 +1,7 @@
 """Build the Zoige group from Copernicus GLO-30 and same-day Sentinel-2 scenes.
 
 Run with Pillow, numpy and rasterio installed; evaluation reads official scene
-classification before imagery. Normal web/offline builds use the committed assets.
+classification before imagery. Normal web builds use the committed assets.
 """
 import argparse
 from base64 import b64encode

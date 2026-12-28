@@ -2,13 +2,13 @@
 const assert=require('node:assert/strict');
 const {readFileSync,mkdirSync}=require('node:fs');
 const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkViewport}=require('./check-interaction.cjs');
 const args=process.argv.slice(2),flat=args.includes('--2d'),shots=args.includes('--shots');
-const base=args.find(arg=>!arg.startsWith('--'))||pathToFileURL(resolve('dist/index.html')).href;
-const out=resolve('dist/guide-checks',base.startsWith('file:')?'offline':'web',flat?'2d':'webgl');
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(arg=>!arg.startsWith('--')));
+const out=resolve('dist/guide-checks','web',flat?'2d':'webgl');
 mkdirSync(out,{recursive:true});
 const {travelTrails,journeyGuide:guide}=runInNewContext(
   readFileSync(resolve(__dirname,'../content/exploration-trails.js'),'utf8')+'\n;({travelTrails,journeyGuide})');
@@ -22,7 +22,7 @@ async function check(browser,width){
   const [,height,font,theme]=viewports.find(([w])=>w===width);
   const mobile=width<761||height<500,full=width===390||width===1378;
   const page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile,
-    colorScheme:theme,reducedMotion:'reduce',offline:base.startsWith('file:')});
+    colorScheme:theme,reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(23000);

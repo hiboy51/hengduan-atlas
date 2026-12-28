@@ -19,9 +19,6 @@ const landmarkGroups={
   ...travelGroups
 };
 function groupMemberPoint(member){return geographicPlaces[member.place]||member.point;}
-if(routePack)for(const id of Object.keys(landmarkGroups)){
-  if(!routePack.groups.includes(id))delete landmarkGroups[id];
-}
 /* @include-line data/vectors/lixiao.js */
 /* @include-line data/vectors/pass-roads.js */
 const roadOverlays={lixiao:{approach:lixiaoRoad},...passRoads};

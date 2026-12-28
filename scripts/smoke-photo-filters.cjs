@@ -2,19 +2,19 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkViewport,pressFrom,checkImageDecode}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
 const {resolve}=require('node:path');
 const {mkdirSync}=require('node:fs');
 const args=process.argv.slice(2);
-const base=args.find(arg=>!arg.startsWith('--'))||pathToFileURL(resolve('dist/index.html')).href;
-const web=base.startsWith('http'),relief=args.includes('--2d'),shots=args.includes('--shots');
-const output=resolve('dist/photo-filters',web?'web':'offline',relief?'2d':'webgl');
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(arg=>!arg.startsWith('--')));
+const relief=args.includes('--2d'),shots=args.includes('--shots');
+const output=resolve('dist/photo-filters','web',relief?'2d':'webgl');
 if(shots)mkdirSync(output,{recursive:true});
 
 async function check(browser,width){
   const mobile=width<760,small=width===320,wide=width===1378;
   const page=await browser.newPage({viewport:{width,height:small?633:mobile?844:900},
-    isMobile:mobile,hasTouch:mobile,colorScheme:small||wide?'dark':'light',reducedMotion:'reduce',offline:!web});
+    isMobile:mobile,hasTouch:mobile,colorScheme:small||wide?'dark':'light',reducedMotion:'reduce'});
   const errors=[],external=[];
   page.on('request',req=>{if(/^https?:/.test(req.url())&&new URL(req.url()).origin!==new URL(base).origin)external.push(req.url())});
   page.on('pageerror',e=>errors.push(e.message));

@@ -8,7 +8,7 @@ from pathlib import Path
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-PREVIEW = ROOT / "dist" / "debug"
+PREVIEW = ROOT / "dist" / "web"
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
@@ -34,9 +34,7 @@ def main():
     args = parser.parse_args()
     preview = args.destination.resolve()
     for command in [
-        ["scripts/build.py"],
-        ["scripts/check.py"],
-        ["scripts/build.py", "--streaming", "--output", str(preview / "index.html")],
+        ["scripts/build.py", "--output", str(preview / "index.html")],
         ["scripts/check.py", "--web", str(preview / "index.html")],
     ]:
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)

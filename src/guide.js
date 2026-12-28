@@ -1,5 +1,4 @@
-// The shortcuts open the same entries as the search results. A route pack
-// supplies exactly one itinerary and never links outside its own inventory.
+// Shortcuts and search results open the same entries.
 const trailNav=exploreDialog.querySelector('.explore-trails');
 const classicButtons=new Map();
 const otherTrails=document.createElement('div');
@@ -47,7 +46,7 @@ function trailButton(host,{title,key}){
   button.textContent=title;
   button.addEventListener('click',()=>{
     trailOrigin={title,scroll:exploreScroll.scrollTop};
-    shortTrail=!routePack&&journeyGuide.stops[key]?key:null;
+    shortTrail=journeyGuide.stops[key]?key:null;
     exploreInput.value=title;
     exploreKind='all';
     renderExplore();
@@ -59,9 +58,7 @@ function trailButton(host,{title,key}){
   });
   host.append(button);
 }
-if(routePack){
-  trailButton(trailNav,travelTrails[0]);
-}else{
+{
   const placesGrid=guideSection(trailNav,'经典目的地');
   for(const [id,name] of journeyGuide.destinations){
     const entry=exploreEntries.find(item=>exploreStopId(item)===id);

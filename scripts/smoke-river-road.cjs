@@ -1,9 +1,8 @@
-// node scripts/smoke-river-road.cjs [offline.html | web URL] [output directory]
+// node scripts/smoke-river-road.cjs [web URL] [output directory]
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const input=process.argv[2]||'dist/index.html';
-const base=input.includes('://')?input:pathToFileURL(path.resolve(input)).href;
+const {webURL,watchExternalRequests}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 const directory=path.resolve(process.argv[3]||'dist/river-road');
 const route='#topic=rivers&article=angqu-detour&section=2';
 fs.mkdirSync(directory,{recursive:true});
@@ -27,11 +26,11 @@ function measure(svg){
 async function check(browser,w,h,colorScheme){
   const mobile=w<=760,tag=w+'-'+colorScheme;
   const page=await browser.newPage({viewport:{width:w,height:h},colorScheme,hasTouch:mobile,
-    isMobile:mobile,reducedMotion:'reduce',offline:base.startsWith('file:')});
+    isMobile:mobile,reducedMotion:'reduce'});
   const problems=[],log={base,w,h,colorScheme,problems};
   const get=s=>page.locator(s);
   page.on('pageerror',e=>problems.push(e.message));
-  page.on('request',r=>{if(base.startsWith('file:')&&/^https?:/.test(r.url()))problems.push(r.url())});
+  watchExternalRequests(page,base,problems);
   const reach=hash=>page.waitForFunction(h=>location.hash===h&&history.state?.atlas?.route===h,hash);
   const touch=locator=>mobile?locator.tap():locator.click();
   const shot=name=>page.screenshot({path:path.join(directory,tag+'-'+name+'.png')});

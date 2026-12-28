@@ -2,9 +2,8 @@
 // acceptance separate from this regression test.
 const assert=require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {pathToFileURL}=require('node:url');
-const path=require('node:path');
-const base=process.argv[2]||pathToFileURL(path.resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 
 async function check(browser){
   const width=393,full=852,short=731;

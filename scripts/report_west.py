@@ -1,4 +1,4 @@
-"""Make an offline field index from the reviewed memberships and the two rendered atlases."""
+"""Make a review index from the western Sichuan inventory and both web viewports."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import csv

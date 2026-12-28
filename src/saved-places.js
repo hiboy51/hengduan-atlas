@@ -1,10 +1,9 @@
-// Keep the full list even when this edition only knows part of the catalogue.
-function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStorage,packedAliases={}){
+// Keep unknown keys when a list was exported with a different catalogue.
+function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStorage){
   const storageKey='hengduan.saved-places.v1';
   const maxBytes=128*1024,maxKeys=1024;
   const catalog=new Map(entries.map(entry=>[resultKey(entry),entry]));
   const aliases=new Map();
-  for(const [path,id] of Object.entries(packedAliases))aliases.set('member:'+path,'place:'+id);
   for(const {id,group} of entries){
     for(const member of group?.members||[]){
       if(member.place)aliases.set(resultKey({id,member}),'place:'+member.place);
