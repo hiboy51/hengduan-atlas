@@ -4,9 +4,13 @@ const {mkdirSync,readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {webURL,documentHash}=require('./atlas-web.cjs');
-const {pressFrom}=require('./check-interaction.cjs');
+const {pressFrom,checkViewport}=require('./check-interaction.cjs');
+const {observeTiles,roadLayers,placeLayers,stopsByRoad}=require('./smoke-road-imagery.cjs');
 const args=process.argv.slice(2),flat=args.includes('--2d');
-const base=webURL(args.find(a=>!a.startsWith('--')));
+const urls=args.filter(a=>!a.startsWith('--'));
+assert.ok(urls.length<=1&&new Set(args).size===args.length,'Duplicate road navigation argument');
+for(const arg of args.filter(a=>a.startsWith('--')))assert.ok(['--2d','--shots'].includes(arg),'Unknown option '+arg);
+const base=webURL(urls[0]);
 const out=resolve('dist/scenic-qa',flat?'relief':'webgl');
 mkdirSync(out,{recursive:true});
 const roads=require('../docs/audit-west/routes.json').filter(r=>r.categories.includes('scenic-roads'));
@@ -15,14 +19,14 @@ function content(name){
   const source=readFileSync(resolve(__dirname,'../content/'+name+'.js'),'utf8');
   return JSON.parse(source.slice(source.indexOf('=')+1).trim().replace(/;$/,''));
 }
-const places=content('extra-landmarks'),views=content('viewpoint-relations'),saddles=content('saddle-data');
+const views=content('viewpoint-relations'),saddles=content('saddle-data');
 
 async function check(browser,width){
   const mobile=width<761;
   const page=await browser.newPage({viewport:{width,height:mobile?844:900},hasTouch:mobile,isMobile:mobile,
     colorScheme:mobile?'dark':'light',reducedMotion:'reduce'});
   page.setDefaultTimeout(16000);
-  const errors=[];
+  const errors=[],tiles=observeTiles(page,base);
   page.on('pageerror',e=>errors.push(e.message));
   if(flat)await page.addInitScript(()=>{
     const orig=HTMLCanvasElement.prototype.getContext;
@@ -124,13 +128,11 @@ async function check(browser,width){
     assert.equal(await q('[data-kind=cluster]').getAttribute('aria-pressed'),'true');
     assert.deepEqual(await order(),ids);
     console.log(width,hash,'shared place, article and map returns',scroll,first.scroll,second.scroll,third.scroll);
-    for(const [i,{members}] of roads.entries()){
-      if(!members)continue;
-      const id=ids[i];
+    for(const [id,members] of stopsByRoad){
       await press(q('[data-destination="'+id+'"]'));
       await at('#group='+id);
       for(const member of members)await marker(member).waitFor();
-      if(!flat)await get('#ha-scene>canvas[data-imagery=regional]').waitFor();
+      if(!flat)await roadLayers(page,tiles,id);
       await snap(id);
       for(const member of members){
         await enter(member);
@@ -138,11 +140,7 @@ async function check(browser,width){
         assert.equal(state.groupReturn.id,id);
         const view=views[member];
         if(view)assert.ok(state.placeRelation,member+' should open the viewpoint');
-        if(!flat&&!view?.regional){
-          const core=view?view.core:'core-'+(places[member]?.sharedCore||member);
-          const layer=core?'data-core="'+core+'"':'data-imagery="'+view.area+'"';
-          await get('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas['+layer+']').waitFor();
-        }
+        if(!flat)await placeLayers(page,tiles,member,new URL(page.url()).hash);
         await goBack('#group='+id);
         await marker(member).and(get('[data-last-visited]')).waitFor();
       }
@@ -174,6 +172,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [1378,390])await check(browser,width)}
+  try{for(const width of [1378,390])await checkViewport(browser,width,check,360000)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

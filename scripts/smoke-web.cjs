@@ -428,7 +428,10 @@ async function checkObservationCoverage(browser) {
     'jianziwan-bends-view':['天路十八弯',54,'core-jianziwan-pass'],
     'luyuan':['格姆女神山',29],
     'lugu-south-view':['泸沽湖',29],
-    'diexi-lookout':['叠溪小海子',47,'core-diexi']
+    'diexi-lookout':['叠溪小海子',47,'core-diexi'],
+    'shouling':['炉霍县城',47,'core-luhuo'],
+    'kasa-view':['卡萨湖',42,'core-kasa-lake'],
+    'qingrao':['青绕神山一带的岩脊',29]
   };
   assert.deepEqual(Object.keys(places).sort(), Object.keys(relations).sort(), 'Missing or obsolete observation fixtures');
   for(const viewport of [{width:320,height:700},{width:1378,height:950}]){

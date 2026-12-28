@@ -14,6 +14,7 @@ SUITES = [
     'navigation-reference-startup', 'terrain-entry', 'content-photos',
     'layout-mobile', 'layout-typography', 'layout-geography',
     'map-labels', 'groups-desktop-marker', 'sightlines', 'satellite-seams-mobile',
+    'road-imagery', 'road-navigation',
     'west-sichuan', 'groups-mobile-slow-return', 'groups-mobile-marker-normal',
     'content-atlas', 'loading', 'chapters', 'basin-framing', 'exploration',
     'navigation-desktop', 'scenic-mobile', 'extents', 'saddles', 'navigation-mobile', 'trails',

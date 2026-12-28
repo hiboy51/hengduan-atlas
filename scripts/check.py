@@ -327,13 +327,36 @@ def check_data():
     scenic_roads = read_literal("data/vectors/scenic-roads.js")
     evidence = json.loads((PROJECT / "docs/material-review/scenic-vectors-20261228.json").read_text())
     assert set(scenic_roads) == {key for key, group in group_entries.items() if group.get("road")}
+    lixiao_lines = read_literal("data/vectors/lixiao.js")
+    road_groups = {r["id"].removeprefix("group:") for r in
+                   json.loads((PROJECT / "docs/audit-west/routes.json").read_text())
+                   if "scenic-roads" in r["categories"]}
+    assert road_groups == set(scenic_roads) | {"lixiao"}
     for key, group in group_entries.items():
         terrain = elevations[group["area"]]
         photo = imagery[group["area"]]
+        if key in road_groups:
+            assert group["area"].startswith("close-"), key
+            assert terrain["bounds"] == photo["bounds"] and terrain["step"] <= 300, key
+            assert photo["step"] <= 75 and group["area"] in reviewed, key
+            assert len(b64decode(terrain["height"], validate=True)) == 2*terrain["w"]*terrain["h"], key
+            assert max(photo["w"], photo["h"]) <= 4096, key
+            for member in group["members"]:
+                place = member["place"]
+                assert full_detail(photo, coordinates[place]), key
+                core = "core-" + shared.get(place, place)
+                assert core_elevations[core]["parent"] == index[place], (key, place)
+                assert contains(core_imagery[core]["bounds"], coordinates[place]), (key, place)
+                if view := relations.get(place):
+                    if "core" not in view:
+                        layer = imagery[view["area"]]
+                        target = view.get("point") or coordinates[view["target"]]
+                        assert layer["step"] == 10 and all(full_detail(layer, p)
+                            for p in (coordinates[place], target)), (key, place)
+            if key == "lixiao":
+                assert all(full_detail(photo, point) for line in lixiao_lines for point in line), key
         if key in scenic_roads:
-            # The regional MODIS mosaic is wider than the base DEM. Both must
-            # contain every trace, portal and landmark, even at the ends.
-            assert group["area"] == "regional" and group["regionalScale"]
+            assert group["regionalScale"], key
             record = evidence["routes"][group["road"]]
             lines = scenic_roads[key]
             assert lines and len(lines) == len(record["parts"])
@@ -343,12 +366,11 @@ def check_data():
                 assert len(line) == part["simplified"]["vertexCount"] >= 2
                 assert len(tunnels) == 2 * len(part["tunnels"]) and tunnels == sorted(tunnels)
                 assert all(0 <= a < b < len(line) for a, b in zip(tunnels[::2], tunnels[1::2]))
-                assert all(contains(layer["bounds"], point) for point in line for layer in (terrain, photo)), key
+                assert all(full_detail(photo, point) for point in line), key
             previous = (-1, 0)
             for member in group["members"]:
                 assert member.keys() <= {"place", "section", "overviewPriority", "mapLabel", "label", "labelSide"}, key
                 place = member["place"]
-                assert contains(photo["bounds"], coordinates[place]), key
                 offset, position = road_position(coordinates[place], lines)
                 assert position > previous, f"Out of order along {key}: {place}"
                 previous = position
@@ -410,7 +432,7 @@ def check_data():
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))
-    check_route(read_literal("data/vectors/lixiao.js"), coordinates)
+    check_route(lixiao_lines, coordinates)
     check_angqu(read_literal("data/vectors/angqu.js"), coordinates)
     check_pass_roads(read_literal("data/vectors/pass-roads.js"), coordinates, elevations)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))

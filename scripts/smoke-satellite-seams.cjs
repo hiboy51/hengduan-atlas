@@ -4,11 +4,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {checkViewport}=require('./check-interaction.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
-const device = process.argv[3]?.startsWith('--') ? process.argv[3].slice(2) : 'both';
+const args = process.argv.slice(3);
+const device = args[0]?.startsWith('--') ? args.shift().slice(2) : 'both';
 assert.ok(['desktop', 'mobile', 'both'].includes(device), 'Unknown satellite viewport');
-const captures = device === 'both' ? process.argv[3] : process.argv[4];
+assert.ok(args.length <= 1 && !args[0]?.startsWith('--'), 'Expected a single viewport and capture directory');
+const captures = args[0];
 const timeout = 30000;
 const scenarios = [
   ['songduo','#place=songduo-pass','close-yading','core-songduo-pass'],
@@ -25,7 +28,11 @@ const scenarios = [
   ['jiuzhai-core','#group=jiuzhai&member=jiuzhai-five-color&detail=1','close-jiuzhai','core-jiuzhai-five-color'],
   ['lijiang','#place=old-lijiang','close-lijiang'],
   ['black-dragon','#place=lijiang-black-dragon','close-yulong-group',null,'close-lijiang'],
-  ['maobiliang','#place=maobiliang','close-siguniang',null,'close-jiajin'],
+  ['maobiliang','#place=maobiliang','close-view-maobiliang'],
+  ['qingrao','#place=qingrao','close-view-qingrao'],
+  ['feilai','#place=feilai','close-view-feilai'],
+  ['s434','#group=road-s434','close-road-s434'],
+  ['g318','#group=road-g318','close-road-g318'],
   ['yuzixi','#place=yuzixi','close-yala',null,'close-xindu'],
   ['ge-di-la-mu','#place=ge-di-la-mu','close-yala',null,'close-xindu'],
   ['minor-rock','#place=minor-rock','close-gongga-group',null,'close-xindu'],
@@ -36,7 +43,9 @@ const scenarios = [
 const waitForLayers=(page,imagery,core,station)=>page.waitForFunction(({imagery,core,station})=>{
   const canvas=document.querySelector('#ha-scene > canvas');
   return canvas?.dataset.mode==='webgl'&&canvas.dataset.imagery===imagery&&canvas.dataset.modelBlend==='0.000'&&
-    (!core||canvas.dataset.core===core)&&(!station||canvas.dataset.stationImagery===station);
+    (!core||canvas.dataset.core===core)&&(!station||canvas.dataset.stationImagery===station)&&
+    (!imagery.startsWith('close-road-')||canvas.dataset.regionalImagery==='true')&&
+    (!imagery.startsWith('close-view-')||canvas.dataset.rimImagery&&canvas.dataset.rimImagery===canvas.dataset.stationImagery);
 },{imagery,core,station},{timeout});
 
 // Check the framebuffer, not the CSS backdrop. Even a partially uncovered
@@ -60,88 +69,112 @@ async function main(){
     for(const viewport of [{width:1378,height:930},{width:320,height:750}]){
       const mobile=viewport.width<=760;
       if(device!=='both' && device!==(mobile?'mobile':'desktop')) continue;
-      const page=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
-      const errors=[];
-      page.on('pageerror',e=>errors.push(e.message));
-      page.on('console',m=>{if(m.type()==='error'&&/shader|webgl/i.test(m.text())) errors.push(m.text());});
-      try{
-        const scene=page.locator('#ha-scene');
-        // The local image must actually replace the simulated relief even
-        // if neither of the larger basemap requests completes.
-        const backgrounds=/\/tiles\/(overview-context|regional)-[a-f\d]+\.json$/;
-        const blocked=new Set();
-        await page.route(backgrounds,route=>{
-          blocked.add(route.request().url().match(backgrounds)[1]);
-          return route.abort('failed');
-        });
-        await page.goto(new URL('?satellite-seam-check=local-only#place=yala',base).href);
-        await waitForLayers(page,'close-yala');
-        assert.equal(blocked.size,2,'Test must withhold both backgrounds');
-        assert.deepEqual(errors,[]);
-        await page.unroute(backgrounds);
-        console.log(viewport.width,'Yala visible without regional or wide imagery');
-        for(const [name,hash,imagery,core,station] of scenarios){
-          const url=new URL(base);
-          url.searchParams.set('satellite-seam-check',name);
-          url.hash=hash;
-          await page.goto(url.href,{waitUntil:'commit',timeout});
-          await waitForLayers(page,imagery,core,station);
-          assert.deepEqual(errors,[],name+' failed to render all satellite layers');
-          if(name==='genie-south'||name==='siguniang'){
-            await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.rimImagery===id,imagery,{timeout});
-            const credit=page.locator('#ha-secondary-credit');
-            assert.equal(await credit.getAttribute('hidden'),null);
-            assert.match(await credit.textContent(),/过渡影像 Sentinel-2 L2A · .*?约 \d+ 米/);
-          }
-          if(name==='zoige'||name==='sanjiangyuan') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
-          const inspect=['genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name);
-          if(inspect) await checkCoverage(scene,name);
-          if(station){
-            const credit=page.locator('#ha-secondary-credit');
-            assert.match(await credit.textContent(),/站位影像 .+ · \d{4}.* · 约 \d+ 米/,name);
-            assert.ok(await credit.locator('a').count(),name+' station source');
-            assert.equal(await page.locator('#ha-primary-caption').textContent(),'目标区影像');
-          }else{
-            assert.doesNotMatch(await page.locator('#ha-secondary-credit').textContent(),/站位影像/);
-          }
-          const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
-          await shot('');
-          if(['siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name)){
-            const canvas=scene.locator(':scope > canvas');
-            // A cluster label can sit at the old fixed start, especially at 320px.
-            const {sx,sy,ex,ey}=await canvas.evaluate(node=>{
-              const box=node.getBoundingClientRect();
-              for(const v of [.50,.70,.32,.62,.22]) for(const u of [.31,.18,.42,.53]){
-                const sx=box.x+box.width*u,sy=box.y+box.height*v;
-                if([-6,0,6].every(dx=>document.elementFromPoint(sx+dx,sy)===node))
-                  return {sx,sy,ex:sx+box.width*.24,ey:sy-box.height*.06};
-              }
-              throw Error('No clear drag start on the terrain canvas');
-            });
-            const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);
-            if(mobile){
-              const cdp=await page.context().newCDPSession(page);
-              const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
-              await touch('touchStart',[{x:sx,y:sy}]);
-              for(let i=1;i<=8;i++) await touch('touchMove',[{x:sx+(ex-sx)*i/8,y:sy+(ey-sy)*i/8}]);
-              await touch('touchEnd',[]);
-              await cdp.detach();
-            }else{
-              await page.mouse.move(sx,sy);await page.mouse.down();
-              await page.mouse.move(ex,ey,{steps:8});await page.mouse.up();
-            }
-            await page.waitForFunction(yaw=>{
-              const now=history.state?.atlas?.camera?.yaw;
-              return Number.isFinite(now)&&Number.isFinite(yaw)&&Math.abs(now-yaw)>.15;
-            },heading,{timeout});
+      await checkViewport(browser,viewport.width,async()=>{
+        const page=await browser.newPage({viewport,hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+        const errors=[];
+        page.on('pageerror',e=>errors.push(e.message));
+        page.on('console',m=>{if(m.type()==='error'&&/shader|webgl/i.test(m.text())) errors.push(m.text());});
+        try{
+          const scene=page.locator('#ha-scene');
+          // The local image must actually replace the simulated relief even
+          // if neither of the larger basemap requests completes.
+          const backgrounds=/\/tiles\/(overview-context|regional)-[a-f\d]+\.json$/;
+          const blocked=new Set();
+          await page.route(backgrounds,route=>{
+            blocked.add(route.request().url().match(backgrounds)[1]);
+            return route.abort('failed');
+          });
+          await page.goto(new URL('?satellite-seam-check=local-only#place=yala',base).href);
+          await waitForLayers(page,'close-yala');
+          assert.equal(blocked.size,2,'Test must withhold both backgrounds');
+          assert.deepEqual(errors,[]);
+          await page.unroute(backgrounds);
+          console.log(viewport.width,'Yala visible without regional or wide imagery');
+          // A delayed mountain sheet must neither block the 10 m subject nor
+          // leave a cached mesh without its rim once the request finishes.
+          const yala=/\/tiles\/close-yala-[a-f\d]+\.json$/;
+          let resume,held=false;
+          const gate=new Promise(resolve=>{resume=resolve});
+          await page.route(yala,async route=>{held=true;await gate;await route.continue()});
+          try{
+            await page.goto(new URL('?satellite-seam-check=late-rim#place=qingrao',base).href,{waitUntil:'commit',timeout});
+            await page.waitForSelector('#ha-scene > canvas[data-imagery="close-view-qingrao"][data-rim-imagery=""]',{timeout});
+            assert.ok(held,'Expected a paused Yala backdrop');
+            await checkCoverage(scene,'Qingrao without backdrop');
+          }finally{resume()}
+          await waitForLayers(page,'close-view-qingrao');
+          await checkCoverage(scene,'Qingrao after backdrop');
+          await page.unroute(yala);
+          console.log(viewport.width,'Qingrao visible before and after the delayed Yala sheet');
+          for(const [name,hash,imagery,core,station] of scenarios){
+            const url=new URL(base);
+            url.searchParams.set('satellite-seam-check',name);
+            url.hash=hash;
+            await page.goto(url.href,{waitUntil:'commit',timeout});
             await waitForLayers(page,imagery,core,station);
-            assert.deepEqual(errors,[],name+' failed under rotation');
-            await checkCoverage(scene,name+' rotated');
-            await shot('-rotated');
+            assert.deepEqual(errors,[],name+' failed to render all satellite layers');
+            if(name==='genie-south'||name==='siguniang'){
+              await page.waitForFunction(id=>document.querySelector('#ha-scene > canvas').dataset.rimImagery===id,imagery,{timeout});
+              const credit=page.locator('#ha-secondary-credit');
+              assert.equal(await credit.getAttribute('hidden'),null);
+              assert.match(await credit.textContent(),/过渡影像 Sentinel-2 L2A · .*?约 \d+ 米/);
+            }
+            if(imagery.startsWith('close-view-')){
+              const credit=await page.locator('#ha-secondary-credit').textContent();
+              assert.match(credit,/外围影像 Sentinel-2 L2A · .*?约 \d+ 米/,name);
+              assert.match(credit,/过渡影像 Sentinel-2 L2A · .*?约 \d+ 米/,name);
+              assert.match(await page.locator('#ha-image-scale').textContent(),/影像约 10 米$/,name);
+            }
+            if(name==='zoige'||name==='sanjiangyuan') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
+            const inspect=['maobiliang','qingrao','feilai','s434','g318','genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name);
+            if(inspect) await checkCoverage(scene,name);
+            if(station){
+              const credit=page.locator('#ha-secondary-credit');
+              assert.match(await credit.textContent(),/站位影像 .+ · \d{4}.* · 约 \d+ 米/,name);
+              assert.ok(await credit.locator('a').count(),name+' station source');
+              assert.equal(await page.locator('#ha-primary-caption').textContent(),'目标区影像');
+            }else{
+              assert.doesNotMatch(await page.locator('#ha-secondary-credit').textContent(),/站位影像/);
+            }
+            const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
+            await shot('');
+            if(['maobiliang','qingrao','feilai','s434','g318','siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name)){
+              const canvas=scene.locator(':scope > canvas');
+              // A cluster label can sit at the old fixed start, especially at 320px.
+              const {sx,sy,ex,ey}=await canvas.evaluate(node=>{
+                const box=node.getBoundingClientRect();
+                for(const v of [.50,.70,.32,.62,.22]) for(const u of [.31,.18,.42,.53]){
+                  const sx=box.x+box.width*u,sy=box.y+box.height*v;
+                  if([-6,0,6].every(dx=>document.elementFromPoint(sx+dx,sy)===node))
+                    return {sx,sy,ex:sx+box.width*.24,ey:sy-box.height*.06};
+                }
+                throw Error('No clear drag start on the terrain canvas');
+              });
+              const heading=await page.evaluate(()=>history.state?.atlas?.camera?.yaw);
+              if(mobile){
+                const cdp=await page.context().newCDPSession(page);
+                const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+                await touch('touchStart',[{x:sx,y:sy}]);
+                for(let i=1;i<=8;i++) await touch('touchMove',[{x:sx+(ex-sx)*i/8,y:sy+(ey-sy)*i/8}]);
+                await touch('touchEnd',[]);
+                await cdp.detach();
+              }else{
+                await page.mouse.move(sx,sy);await page.mouse.down();
+                await page.mouse.move(ex,ey,{steps:8});await page.mouse.up();
+              }
+              await page.waitForFunction(yaw=>{
+                const now=history.state?.atlas?.camera?.yaw;
+                return Number.isFinite(now)&&Number.isFinite(yaw)&&Math.abs(now-yaw)>.15;
+              },heading,{timeout});
+              await waitForLayers(page,imagery,core,station);
+              assert.deepEqual(errors,[],name+' failed under rotation');
+              await checkCoverage(scene,name+' rotated');
+              await shot('-rotated');
+            }
+            console.log(viewport.width,name,'satellite layers verified');
           }
-          console.log(viewport.width,name,'satellite layers verified');
-        }
-      }finally{await page.close();}
+        }finally{await page.close();}
+      },300000);
     }
   }finally{await browser.close();}
 }

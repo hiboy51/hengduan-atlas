@@ -49,7 +49,7 @@ async function check(browser,width){
     await page.waitForFunction(({id,relief})=>{
       const a=history.state.atlas,c=document.querySelector('#ha-scene>canvas')?.dataset;
       return (a.map.place===id||a.map.groupMember===id)&&(relief||c.imagery?.startsWith('close-')&&Math.abs(+c.cameraZoom-a.camera.zoom)<.002&&
-        Math.abs(+c.cameraPitch-a.camera.angle)<.002&&c.imagery==='close-meili'&&(id==='mingyong'?c.core==='core-mingyong':
+        Math.abs(+c.cameraPitch-a.camera.angle)<.002&&c.imagery===(id==='feilai'?'close-view-feilai':'close-meili')&&(id==='mingyong'?c.core==='core-mingyong':
           id==='wunongding'?a.map.groupDirection&&a.map.group==='meili':!!document.querySelector('.viewpoint-graphic')?.getClientRects().length));
     },{id,relief});
     return page.evaluate(()=>history.state.atlas.camera);
