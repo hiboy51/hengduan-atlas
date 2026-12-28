@@ -161,5 +161,6 @@ python3 scripts/build_landmark_elevations.py
 ## 复核记录
 
 - [地形比例与数据精度](docs/terrain-audit.md)
+- [探索数据新增标准 · 地标与群景](docs/exploration-data-workflow.md)：新增与扩充点位、群景的必读流程、验收清单与维护原则。
 - [地图、地标与专题的导航](docs/ui-navigation.md)
 - [动态地名定位的实现路径](docs/dynamic-place-review.md)
