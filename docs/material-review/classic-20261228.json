@@ -1,0 +1,86 @@
+{
+  "reviewed": "2026-12-28",
+  "window": [
+    "2021-12-28",
+    "2026-12-28"
+  ],
+  "previous": [
+    "photos.json",
+    "photo-revisit-20261227.json",
+    "dual-photos-20261227.json",
+    "public-recheck-20261227.json",
+    "palung-valley-20261227.json"
+  ],
+  "items": [
+    {
+      "scope": "landmark/ranwu-lake",
+      "role": "place",
+      "query": "然乌湖、然乌、然乌措、然乌错、安目措、安目错、Ranwu、Rawok、Rakwa Tso、Rawu Lake。Commons 分区、分类和地理坐标，Openverse 许可检索，Flickr 地面照片，Unsplash、Pexels、Pixabay 和独立博客。补查 “然乌湖 CC0 摄影”、“然乌湖 Creative Commons 博客 自驾 川藏”、“Ranwu Lake stock free CC0 Tibet”。",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category:Rakwa_Tso",
+        "https://commons.wikimedia.org/wiki/File:%E7%84%B6%E4%B9%8C%E6%B9%96_2013_(9527239709).jpg",
+        "https://commons.wikimedia.org/wiki/File:Ranwu_lake.jpg",
+        "https://unsplash.com/photos/29m8Bh5HB7Y",
+        "https://www.flickr.com/photos/75275041@N00/558039762/",
+        "https://www.flickr.com/photos/75275041@N00/562084309/",
+        "https://www.flickr.com/photos/75275041@N00/543163307/",
+        "https://www.flickr.com/photos/75275041@N00/562090085/",
+        "https://www.flickr.com/photos/95460729@N08/9527239709/",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggsnamespace=6&ggscoord=29.46%7C96.7893&ggsradius=10000&ggslimit=500",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggsnamespace=6&ggscoord=29.47%7C96.698&ggsradius=10000&ggslimit=500",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggsnamespace=6&ggscoord=29.39%7C96.843&ggsradius=10000&ggslimit=500",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=categorymembers&gcmtitle=Category%3ARakwa+Tso&gcmnamespace=6&gcmlimit=500",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=search&gsrnamespace=6&gsrsearch=%22%E7%84%B6%E4%B9%8C%E6%B9%96%22&gsrlimit=120",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=search&gsrnamespace=6&gsrsearch=%22%E7%84%B6%E4%B9%8C%22+filetype%3Abitmap&gsrlimit=120",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=search&gsrnamespace=6&gsrsearch=%22%E7%84%B6%E4%B9%8C%E6%8E%AA%22+OR+%22%E7%84%B6%E4%B9%8C%E9%94%99%22&gsrlimit=120",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=search&gsrnamespace=6&gsrsearch=%22%E5%AE%89%E7%9B%AE%E9%94%99%22+OR+%22%E5%AE%89%E7%9B%AE%E6%8E%AA%22&gsrlimit=120",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=search&gsrnamespace=6&gsrsearch=Ranwu+OR+%22Rawok+Tso%22+OR+%22Rakwa+tso%22+OR+%22Rawu+Lake%22&gsrlimit=120",
+        "https://api.openverse.org/v1/images/?q=%22Rakwa+Tso%22&page_size=20&license_type=commercial%2Cmodification",
+        "https://api.openverse.org/v1/images/?q=%22Ranwu%22&page_size=20&license_type=commercial%2Cmodification",
+        "https://api.openverse.org/v1/images/?q=%22Rawok%22&page_size=20&license_type=commercial%2Cmodification",
+        "https://api.openverse.org/v1/images/?q=%22%E7%84%B6%E4%B9%8C%E6%B9%96%22&page_size=20&license_type=commercial%2Cmodification&page=2",
+        "https://api.openverse.org/v1/images/?q=%22%E7%84%B6%E4%B9%8C%E6%B9%96%22&page_size=20&license_type=commercial%2Cmodification&page=3",
+        "https://api.openverse.org/v1/images/?q=%22%E7%84%B6%E4%B9%8C%E6%B9%96%22&page_size=20&license_type=commercial%2Cmodification"
+      ],
+      "selected": [],
+      "note": "仅补查可内嵌的地面主图。Commons 在湖面、中下湖及上游三个圆心各查 10 公里，分别返回 21、28、3 项，范围有重叠，上传均早于窗口。Rakwa Tso 分类 22 项。邢福君 CC BY-SA 2.0 的然乌湖于 2025-10-02 转入 Commons，原作者 Flickr 和 Commons 都记拍摄于 2013-05-25。Nihongarden 的 Ranwu lake 为 2011-08-02，CC BY-SA 4.0。Flickr 另核 Chen Zhao 的湖滩、晨景、湖面、湖边冰川四幅，CC BY 2.0，拍于 2006-09-17 至 18。Unsplash 的 Yuheng Chen 作品 2021-08-13 已发布，亦早于窗口。没有找到摄影时间合格且可分发的地面湖岸主图，不用航拍或其他点位替补。现有两条美篇外链沿用 12 月 27 日匿名看图记录，未重查、未新增同类链接。"
+    },
+    {
+      "scope": "external/nuorilang-lookout/place",
+      "role": "place",
+      "query": "Commons Nuo Ri Lang Waterfall 分类及 10 km 地理查询、Flickr、Openverse。补查 “诺日朗瀑布 上面的观景平台 阶梯 爬 2026”、“诺日朗瀑布 山坡上 台阶 2025”、“諾日朗瀑布 公路 階梯 觀景平臺”、“Nuorilang steps viewing platform upper deck travel blog”、“九寨溝 ノリラン滝 展望台 道路 階段” 等。",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/Category:Nuo_Ri_Lang_Waterfall",
+        "https://www.flickr.com/photos/32856635@N00/18451501501/",
+        "https://lynan.cn/sichuan-travel-journal-2026/",
+        "https://you.ctrip.com/travels/MaoCounty3164/4114244.html",
+        "https://classic-blog.udn.com/shine016/184386860",
+        "https://bbs.wenxuecity.com/travel/767882.html",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_1.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_3.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_4.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_6.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_5.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_7.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_8.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_9.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_10.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_11.jpg",
+        "https://commons.wikimedia.org/wiki/File:1_nuorilang_jiuzhaigou_2023.jpg",
+        "https://commons.wikimedia.org/wiki/File:20250513_Norilang_Pubu.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_20260511-1.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_20260511-2.jpg",
+        "https://commons.wikimedia.org/wiki/File:Nuo_Ri_Lang_Waterfall_20260511-3.jpg",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=categorymembers&gcmtitle=Category%3ANuo+Ri+Lang+Waterfall&gcmnamespace=6&gcmlimit=500",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=timestamp%7Cextmetadata%7Curl%7Csize&iiextmetadatafilter=DateTimeOriginal%7CArtist%7CLicenseShortName%7CImageDescription%7CLicenseUrl%7CGPSLatitude%7CGPSLongitude&generator=geosearch&ggsnamespace=6&ggscoord=33.165516%7C103.905131&ggsradius=10000&ggslimit=500",
+        "https://api.openverse.org/v1/images/?q=%22Nuorilang%22&page_size=20&license_type=commercial%2Cmodification&page=2",
+        "https://api.openverse.org/v1/images/?q=%22Nuorilang%22&page_size=20&license_type=commercial%2Cmodification",
+        "https://api.openverse.org/v1/images/?q=%22%E8%AF%BA%E6%97%A5%E6%9C%97%22&page_size=20&license_type=commercial%2Cmodification"
+      ],
+      "selected": [],
+      "note": "Commons 分类 48 件，逐张看 16 幅时限内缩略图。EditQ 2023-09-12 的 11 幅（CC BY-SA 4.0）中，第 8、10、11 幅有瀑前木栏或台阶，看不出是隔谷高台，其他多为瀑壁和林间水流。Chensiyuan 2023-08-24 为航拍，Yumeto 2025-05-13 拍瀑面，均 CC BY-SA 4.0。Suicasmo 2026-05-11 三幅 CC0 均是瀑面近照。Flickr 的 jmhullot 作品拍于 2015-04-28（CC BY 2.0）。匿名实看 Lynan《四川旅行2026》Day 2，行程表为 2026-06-13，6 月 21 日为发表日，页尾标 CC BY-NC 4.0。诺日朗瀑布小节从左到右计，第 1、2 图为瀑面，第 3 图 DSC08931 是登台木梯，第 4、5 图是从上方看湖和瀑布，第 6 图 DSC08950 在文中下台之后，林间木栈道折返。两段木道都不能确证为平台本体。携程 4114244 瀑布介绍后连排 3 图匿名实看只见瀑面，文末记 2023 年 10 月，出发栏记 9 月，不推单片日。UDN shine016 匿名页面触发验证，未能实看。文学城 767882 的上山说明在回帖，不能定位照片。保留已有观景外链，不新增重复角度，地点照留缺。"
+    }
+  ],
+  "limitations": "不宣称穷尽图库。Openverse 已返回的九页共 97 个不同原帖地址，含跨站重复原片，按候选抽核原始日期。Nuorilang 第 3 页及 Ranwu 第 2 页起因匿名限额未读。Commons 两个单项查询和一次中文合并查询遇忙，已另查中文词、英文别名、分类与地理坐标，不计失败查询为无结果。未复制外站未授权图片，外链候选用匿名无界面浏览器临时看图，仅保留文字结论。"
+}
