@@ -69,7 +69,7 @@ async function verify(browser,key,width){
   const page=await context.newPage();
   page.setDefaultTimeout(25000);
   const result={key,sha256:spec.sha256,width,height,mode,theme,browser:browser.version(),
-    errors:[],requests:[],scenes:{},groups:{},groupVisits:{},articles:{},files:[]};
+    errors:[],requests:[],scenes:{},groups:{},groupVisits:{},groupFrames:{},articles:{},files:[]};
   if(flat)await page.addInitScript(()=>{
     const get=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...rest){
@@ -192,6 +192,7 @@ async function verify(browser,key,width){
     for(const [id,group] of Object.entries(spec.groups)){
       const hash='#group='+id;
       await go(hash);const overview=await scene(hash,group);
+      result.groupFrames[id]={entry:overview.pose};
       const links=get(panel+' [data-group-select]');
       const members=await links.evaluateAll(nodes=>nodes.map(node=>node.dataset.groupSelect));
       assert.deepEqual(members,Object.keys(group.members));
@@ -211,7 +212,8 @@ async function verify(browser,key,width){
         await press(back);await at(hash);await scroll(panel,leave.scroll);
         assert.equal(await get(panel+' [data-group-select][data-last-visited]').getAttribute('data-group-select'),mid);
         if(mobile)await press(get('button[data-mobile-view=map]'));
-        assert.deepEqual((await scene(hash,group)).pose,overview.pose);
+        result.groupFrames[id].back=(await scene(hash,group)).pose;
+        assert.deepEqual(result.groupFrames[id].back,overview.pose);
         result.groupVisits[id]=mid;
       }
       for(const [mid,item] of Object.entries(group.members)){
