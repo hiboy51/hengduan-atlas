@@ -463,6 +463,16 @@ function renderGroupReading(){
     placeFacts.hidden=false;
     const elevation=groupMemberElevation(member,group);
     if(elevation)placeFacts.append(elevationFigure(elevation));
+    // Road links can open a member directly, without its standalone panel.
+    const note=group.road&&landmarkGeography[member.place]?.[2];
+    if(note){
+      const location=document.createElement('div');
+      location.className='place-geography';
+      const text=document.createElement('p');
+      text.textContent=note;
+      location.append(text);
+      placeFacts.append(location);
+    }
     placeFacts.append(description);
     renderStationPhotos(member.place||member.id,member);
   }else if(elevations.length){

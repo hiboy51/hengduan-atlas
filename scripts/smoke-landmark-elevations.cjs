@@ -16,7 +16,8 @@ const literal = name => {
   const peaks=literal('content/peak-elevations.js');
   const published=literal('content/published-landmark-elevations.js');
   const publications=require('../data/text-sources.json');
-  const places=Object.keys(literal('content/landmark-geography.js'));
+  const geography=literal('content/landmark-geography.js');
+  const places=Object.keys(geography);
   const groups={
     gongga:literal('content/gongga-group.js'),
     ...literal('content/other-peak-groups.js'),
@@ -28,10 +29,13 @@ const literal = name => {
     return item?{method:'published',label:item.label,url:item.url,text:(item.approximate?'约 ':'')+item.metres+' 米'}
       :{method:'grid',text:'约 '+sampled[id][0]+' 米'};
   }
-  const checks=places.map(id=>['#place='+id,expected(id)]);
+  const checks=places.map(id=>['#place='+id,expected(id),peaks[id]?null:geography[id][2]]);
   for(const [id,group] of Object.entries(groups)){
     for(const member of group.members){
-      checks.push(['#group='+id+'&member='+(member.id||member.place),expected(member.place||member.id,member.elevation,member.elevationApproximate,member.elevationSource)]);
+      const point=member.place||member.id;
+      checks.push(['#group='+id+'&member='+(member.id||point),
+        expected(point,member.elevation,member.elevationApproximate,member.elevationSource),
+        group.road?geography[point]?.[2]:null]);
     }
   }
 
@@ -52,6 +56,7 @@ const literal = name => {
       return {
         ordered:before(elevation,intro)&&(!next||before(intro,next))&&photos.every(photo=>
           photo.classList.contains('context-photo')?before(intro,photo)&&(!next||before(photo,next)):before(photo,elevation)),
+        locationNote:facts.querySelector('.place-geography')?.textContent,
         text:elevation?.querySelector('strong')?.textContent,
         method:elevation?.dataset.elevationMethod,
         label:elevation?.querySelector('span')?.textContent,
@@ -61,10 +66,11 @@ const literal = name => {
         shown:!facts.hidden,
       };
     }),checks.map(([route])=>route));
-    checks.forEach(([route,expected],number)=>{
+    checks.forEach(([route,expected,note],number)=>{
       const result=results[number];
       assert.ok(result.ordered,route+' detail order should be primary photos, elevation, introduction, context photos, then links');
       assert.ok(result.shown,route+' did not open with an elevation');
+      if(note)assert.ok(result.locationNote?.includes(note),route+' missing location note: '+note);
       assert.equal(result.text,expected.text,route);
       assert.equal(result.method,expected.method,route);
       if(expected.label)assert.equal(result.label,expected.label,route);

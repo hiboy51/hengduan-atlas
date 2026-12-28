@@ -65,8 +65,8 @@ for(const [topic,{articles}] of Object.entries(library)){
 }
 const photoStation=key=>Object.hasOwn(viewpoints,key)?key:key.replace(/-view$/,'');
 const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(photoStation),...Object.keys(referenceData)]);
-// Road stops without photographs also need clean standalone and group panels.
-for(const id of ['muge-junction','zhonggu','wolong-town']) destinations.add(id);
+// Keep both entrances when a stop has no photograph or its last link is retired.
+for(const id of ['muge-junction','zhonggu','wolong-town','bamai']) destinations.add(id);
 const groupOnly=new Set();
 for(const [group,{members}] of Object.entries(groups)){
   assert.equal(new Set(members.map(member=>member.id)).size,members.length,'Duplicate group member: '+group);
