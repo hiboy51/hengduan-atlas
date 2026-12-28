@@ -74,6 +74,7 @@ function section(name,first,last){
   };
   const groupPose=runInNewContext([
     section('atlas.js','function lakePose','function flyToCloseup'),
+    section('map/terrain.js','function terrainZoomLimit','function drawTerrain'),
     section('map/groups.js','function groupPose','function openLandmarkGroup'),'groupPose'
   ].join('\n'),context);
   const local=()=>groupPose('bay',member,true,null,{yaw:.8,angle:45});
@@ -81,6 +82,22 @@ function section(name,first,last){
   assert.equal(local().angle,58);
   context.groupDetailCore=()=>null;
   assert.equal(local().values[2],106);
+  // baima-roads and eluozhen-bend can fit closer than the overview
+  // layer permits. The first history entry must already respect the limit.
+  const overview=mobile=>{
+    context.compactSection.matches=mobile;
+    return groupPose('bay',null,false,null).values[2];
+  };
+  for(const [desktopZoom,mobileZoom,maxZoom,phone] of [[1.28,1.28,148,96],[1.42,1.16,168,87]]){
+    Object.assign(context.groupComposition.bay,{desktopZoom,mobileZoom,maxZoom});
+    assert.equal(overview(false),108);
+    assert.equal(overview(true),phone);
+  }
+  context.landmarkGroups.bay.overviewCore='core-shore';
+  context.geographyOfGroup=()=>({center:[0,0],span:3});
+  Object.assign(context.groupComposition.bay,{desktopZoom:1.86,mobileZoom:2.1,maxZoom:335});
+  assert.equal(overview(false),335);
+  assert.equal(overview(true),315);
 }
 const {markerBox,sightSegment,reserveSightline,drawSightline}=runInNewContext([
   section('atlas.js','function labelFits','function mapLabelObstacles'),

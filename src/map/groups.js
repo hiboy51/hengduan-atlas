@@ -294,7 +294,11 @@ function groupPose(id,member,detail,direction,from=null){
   const zoom=clamp(shrink*(mobile?450*(composition.mobileZoom||1):550*(composition.desktopZoom||1))/Math.max(minimumSpan,span),group.regionalScale?1.1:7,composition.maxZoom??77);
   const yaw=from?.yaw??(180-composition.side)*Math.PI/180;
   const angle=member&&from?clamp(from.angle,35,group.regionalScale?70:Math.max(50,composition.angle)):composition.angle;
-  if(!member) return {values:[...uv(...center),zoom,yaw],angle};
+  if(!member){
+    // Save the same frame that the orbit can hold, including on first entry.
+    const overviewZoom=group.overviewCore?zoom:Math.min(zoom,terrainZoomLimit({}));
+    return {values:[...uv(...center),overviewZoom,yaw],angle};
+  }
   const point=groupMemberPoint(member);
   if(detail){
     const key=member.place||member.id;
