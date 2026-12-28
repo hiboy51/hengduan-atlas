@@ -61,6 +61,8 @@ async function check(browser,width){
     const {scroll:y}=await pressAt(link(key));
     await at('#trail='+key+'&stops=main');
     assert.deepEqual(await order(),main(key));
+    assert.ok(!await q('.explore-trails').isVisible());
+    if(key==='lixiao')assert.doesNotMatch(await dialog.ariaSnapshot(),/经典目的地|经典游线|庄房村|图片来源与许可/);
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     assert.ok((await toggle.innerText()).includes(String(all(key).length)));
     await fit();
@@ -77,6 +79,8 @@ async function check(browser,width){
     await snap('home');
     assert.deepEqual(await q('[data-featured]').allTextContents(),Array.from(guide.destinations,pair=>pair[1]));
     await accessible(q('[data-featured]').first());
+    await accessible(reset);
+    assert.doesNotMatch(await dialog.ariaSnapshot(),/怒江峡谷|庄房村|↗/);
     assert.deepEqual(await q('[data-trail]:visible').allTextContents(),Array.from(guide.routes,title));
     const targets=full?guide.destinations:guide.destinations.slice(2,3);
     for(const [id] of targets){
