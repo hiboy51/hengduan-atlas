@@ -6,17 +6,49 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {createHash}=require('node:crypto');
-const args=process.argv.slice(2);
-const flat=args.includes('--2d'),shots=args.includes('--shots'),quick=args.includes('--quick');
-const folder=path.resolve(args.find(arg=>arg.startsWith('--dir='))?.slice(6)||'dist/routes');
-const output=path.resolve(args.find(arg=>arg.startsWith('--out='))?.slice(6)||'dist/route-check');
+const {parseArgs}=require('node:util');
+const vm=require('node:vm');
+const {values:options,positionals:keys,tokens}=parseArgs({allowPositionals:true,tokens:true,options:{
+  '2d':{type:'boolean'},shots:{type:'boolean'},quick:{type:'boolean'},all:{type:'boolean'},
+  'keep-going':{type:'boolean'},dir:{type:'string'},out:{type:'string'}
+}});
+const flags=tokens.filter(t=>t.kind==='option').map(t=>t.name);
+assert.equal(new Set(flags).size,flags.length,'Duplicate option');
+const flat=options['2d'],shots=options.shots,quick=options.quick;
+const folder=path.resolve(options.dir??'dist/routes');
+const output=path.resolve(options.out??'dist/route-check');
 const journeys={
   lixiao:['zhuangfang','liangtaigou','lixiao-road','lixiao-west'],
   palung:['midui-gate','midui-houses','midui-depths','midui-lake'],
-  'lugu-ring':['lugu','lige-peninsula','lugu-shores','lugu-dacaohai']
+  'lugu-ring':['lugu','lige-peninsula','lugu-shores','lugu-dacaohai'],
+  'diexi-songping':['diexi-upper','diexi-town','diexi-terraces','tuanjie-diexi'],
+  'nangqen-qamdo':['jiasangka','jiduo','angqu-detour','eluozhen']
 };
-const keys=args.filter(arg=>!arg.startsWith('--'));
-if(!keys.length)keys.push(...Object.keys(journeys));
+// Read the complete catalogue before any UI filtering. Directory contents
+// alone cannot tell us whether a pair was omitted from a build.
+const source=fs.readFileSync(path.join(__dirname,'../content/exploration-trails.js'),'utf8');
+const trails=vm.runInNewContext(source+'\n;travelTrails');
+const catalogue=new Map(trails.map(t=>[t.key,t]));
+assert.ok(catalogue.size&&catalogue.size===trails.length,'Empty or duplicate route catalogue');
+if(options.all){
+  assert.equal(keys.length,0,'Specify --all or route keys');
+  keys.push(...catalogue.keys());
+  const pairs=fs.readdirSync(folder).filter(n=>/\.(html|json)$/i.test(n));
+  assert.deepEqual(pairs.sort(),keys.flatMap(k=>[k+'.html',k+'.json']).sort(),'Missing or extra route files');
+}else if(!keys.length)keys.push('lixiao','palung','lugu-ring');
+assert.equal(new Set(keys).size,keys.length,'Duplicate route key');
+let edition;
+for(const key of keys){
+  assert.ok(catalogue.has(key),'Unknown route '+key);
+  const meta=JSON.parse(fs.readFileSync(path.join(folder,key+'.json')));
+  assert.equal(meta.key,key);
+  assert.equal(meta.title,catalogue.get(key).title);
+  assert.deepEqual(meta.stops,[...catalogue.get(key).stops.keys()],key+' ordered stops');
+  assert.equal(typeof meta.withLinks,'boolean');
+  assert.match(meta.inputSha256,/^[a-f0-9]{64}$/);
+  edition??=[meta.withLinks,meta.inputSha256];
+  assert.deepEqual([meta.withLinks,meta.inputSha256],edition,'Mixed route editions');
+}
 
 function file(key){
   assert.match(key,/^[a-z0-9-]+$/);
@@ -37,7 +69,7 @@ async function verify(browser,key,width){
   const page=await context.newPage();
   page.setDefaultTimeout(25000);
   const result={key,sha256:spec.sha256,width,height,mode,theme,browser:browser.version(),
-    errors:[],requests:[],scenes:{},groups:{},articles:{},files:[]};
+    errors:[],requests:[],scenes:{},groups:{},groupVisits:{},articles:{},files:[]};
   if(flat)await page.addInitScript(()=>{
     const get=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...rest){
@@ -75,6 +107,7 @@ async function verify(browser,key,width){
     await at(trail);
     await dialog.waitFor();
     assert.deepEqual(await dialog.locator('[data-destination]').evaluateAll(nodes=>nodes.map(n=>n.dataset.destination)),order);
+    assert.equal(await dialog.locator('[data-destination]:visible').count(),order.length);
     assert.equal(await dialog.locator('[data-trail]').count(),1);
     assert.equal(await dialog.locator('input[type=search]').inputValue(),spec.title);
     assert.equal(await page.title(),spec.title+' · 穿行横断离线图集');
@@ -158,10 +191,29 @@ async function verify(browser,key,width){
     }
     for(const [id,group] of Object.entries(spec.groups)){
       const hash='#group='+id;
-      await go(hash);await scene(hash,group);
-      const members=await get(panel+' [data-group-select]').evaluateAll(nodes=>nodes.map(node=>node.dataset.groupSelect));
+      await go(hash);const overview=await scene(hash,group);
+      const links=get(panel+' [data-group-select]');
+      const members=await links.evaluateAll(nodes=>nodes.map(node=>node.dataset.groupSelect));
       assert.deepEqual(members,Object.keys(group.members));
+      assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))),members.map(mid=>{
+        const item=group.members[mid];
+        return item.place?'#place='+item.place:hash+'&member='+mid+(item.target?'':'&detail=1');
+      }));
       result.groups[id]=members;
+      // A group list opens standalone members through their own place route.
+      // Exercise one such round trip per group, preferring a shared core.
+      const shared=members.filter(mid=>group.members[mid].place);
+      if(shared.length){
+        const mid=shared.find(m=>spec.targets[group.members[m].place].core!=='core-'+group.members[m].place)||shared[0];
+        await read();
+        const leave=await pressFrom(links.nth(members.indexOf(mid)),mobile,panel);
+        await place(group.members[mid].place);
+        await press(back);await at(hash);await scroll(panel,leave.scroll);
+        assert.equal(await get(panel+' [data-group-select][data-last-visited]').getAttribute('data-group-select'),mid);
+        if(mobile)await press(get('button[data-mobile-view=map]'));
+        assert.deepEqual((await scene(hash,group)).pose,overview.pose);
+        result.groupVisits[id]=mid;
+      }
       for(const [mid,item] of Object.entries(group.members)){
         if(item.place)continue;
         // A pre-group, bare place URL for a member must still find its map.
@@ -243,7 +295,7 @@ async function verify(browser,key,width){
     for(const key of keys)for(const width of [1365,390]){
       try{await verify(browser,key,width)}
       catch(error){
-        if(!args.includes('--keep-going'))throw error;
+        if(!options['keep-going'])throw error;
         console.error(key,width,error);
         process.exitCode=1;
       }
