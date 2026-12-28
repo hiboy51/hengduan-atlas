@@ -67,7 +67,8 @@ async function check(browser,width){
     await pick('role','any');
     assert.equal(await clear.isVisible(),false);
     assert.deepEqual(await order(),unfiltered);
-    await pick('role','observation');await pick('media','inline');await at(filtered);
+    await pick('role','observation');await at(filtered);
+    assert.equal(await inside('[data-media=inline]').getAttribute('aria-pressed'),'true');
     assert.deepEqual(await order(),['lijiang-black-dragon','feilai']);
     await fits();await shot('diqing');
     await press(toggle);await at(filtered);
@@ -83,7 +84,10 @@ async function check(browser,width){
     await shot('feilai');
     const a=await pressFrom(get(panel+' .continue-trip [data-trip-target=wunongding]'),mobile,panel);
     const second=await map('wunongding');await read();
-    assert.equal(await get(panel+' [data-reference-role=observation]').count(),1);
+    const views=get(panel+' [data-reference-role=observation]');
+    assert.equal(await views.count(),2);
+    assert.match(await views.first().getAttribute('href'),/aumjumma\.com\/.*#0d82$/);
+    assert.match(await views.last().getAttribute('href'),/autohome\.com\.cn/);
     const b=await pressFrom(get(panel+' .continue-trip .trip-article'),mobile,panel);
     await get(article).waitFor();
     const story=new URL(page.url()).hash;
@@ -132,7 +136,11 @@ async function check(browser,width){
       ['#place=feilai&photo=any&media=links','#place=feilai'],['#photo=observation&media=inline','#photo=observation&media=inline']]){
       await page.evaluate(hash=>location.hash=hash,query);await at(target);
     }
-    await dialog.waitFor();assert.equal((await order()).length,5);
+    await dialog.waitFor();
+    assert.deepEqual((await order()).sort(),[
+      'feilai','maobiliang','yuzixi','lijiang-black-dragon','jianziwan-bends-view',
+      'lige-lookout','luyuan','lugu-south-view','lengga',
+    ].sort());
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     console.log(width,relief?'2D':'WebGL',links.length,'link-only, two roles, shared link, four returns, no external requests');
   }catch(e){

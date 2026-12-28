@@ -12,6 +12,7 @@ function content(name){
   return JSON.parse(source.slice(source.indexOf('=')+1).trim().replace(/;$/,''));
 }
 const referenceData=content('external-landmark-photos');
+const viewpoints=content('viewpoint-relations');
 const plates=content('satellite-plates');
 // Include the inline groups as well as the three catalogues. Otherwise
 // standalone photos can mask missing checks for their group entrances.
@@ -23,7 +24,7 @@ const groups=require('node:vm').runInNewContext(groupParts[0]+'\nlandmarkGroups'
 const timeout=25000;
 const facts='#ha-place-facts';
 const figures=facts+' .landmark-photo';
-const refSelector=facts+' .external-photo-references';
+const refSelector='#ha-knowledge .article-references ul.external-photo-list';
 const stone='yangtze-first-bend';
 
 // Keep past entry points even when a place no longer has a verified photo.
@@ -62,7 +63,8 @@ for(const [topic,{articles}] of Object.entries(library)){
     }
   }
 }
-const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
+const photoStation=key=>Object.hasOwn(viewpoints,key)?key:key.replace(/-view$/,'');
+const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(photoStation),...Object.keys(referenceData)]);
 const groupOnly=new Set();
 for(const [group,{members}] of Object.entries(groups)){
   assert.equal(new Set(members.map(member=>member.id)).size,members.length,'Duplicate group member: '+group);
@@ -115,7 +117,8 @@ async function checkPhoto(page,key,kind){
   const data=article?{...photos[key],caption:article.caption}:photos[key];
   const figure=article?page.locator(article.selector).nth(article.index):
     page.locator(figures+'[data-photo-kind="'+kind+'"]');
-  const img=figure.locator('button img');
+  const preview=figure.locator(':scope > button');
+  const img=preview.locator('img');
   await img.scrollIntoViewIfNeeded({timeout});
   await checkImageDecode(img,timeout);
   assert.deepEqual(await img.evaluate(image=>[image.alt,image.naturalWidth,image.naturalHeight]),
@@ -124,23 +127,33 @@ async function checkPhoto(page,key,kind){
   assert.equal(file,files[key],key+' loaded the wrong file');
   const caption=figure.locator('figcaption');
   const text=await caption.textContent();
-  assert.ok(text.includes(data.caption)&&text.includes(data.takenOn)&&!text.includes('。。'),key+' caption');
-  assert.equal(text.includes('裁切缩图'),Boolean(data.crop),key);
+  assert.ok(text.includes(data.caption)&&!text.includes('。。'),key+' caption');
+  const frame=data.sourceType==='peopo'?' · 视频截帧 '+data.frameAt:'';
+  const disclosure=data.reportDisclosesAI?' · 原报道注明使用 AI 辅助，未说明具体环节':'';
+  const thumbnail=frame+(data.crop?' · 裁切缩图':' · 缩图')+disclosure;
+  assert.ok((await caption.locator('.photo-credit').textContent()).includes(' · '+data.takenOn+thumbnail),key+' credit');
   if(article)assert.equal(await caption.locator('.photo-role').count(),0,key);
-  else assert.match(await caption.locator('.photo-role').textContent(),
-    kind==='observation'?/^观景实拍$/:kind==='both'?/^景点与观景实拍$/:/^(景点|地标)实拍$/,key);
+  else{
+    assert.equal(await figure.evaluate(el=>el.classList.contains('context-photo')),Boolean(data.context),key);
+    assert.match(await caption.locator('.photo-role').textContent(),data.context?/^山景实拍$/:
+      kind==='observation'?/^观景实拍$/:kind==='both'?/^景点与观景实拍$/:/^(景点|地标)实拍$/,key);
+  }
+  const sourceLabel={publication:'转载自论文原图',unsplash:'转载自 Unsplash',flickr:'转载自 Flickr',
+    peopo:'转载自 PeoPo《'+data.title+'》',commons:'转载自维基共享资源'}[data.sourceType||'commons'];
+  assert.ok(sourceLabel,key+' unknown source');
   assert.deepEqual(await caption.locator('a').evaluateAll(links=>links.map(link=>[link.getAttribute('href'),link.textContent])),
-    [[data.url,data.author+' · 原图与出处'],[data.licenseUrl,data.license]],key);
+    [[data.url,data.author+' · '+sourceLabel],[data.licenseUrl,data.license]],key);
   const hash=new URL(page.url()).hash;
-  await figure.locator('button').click({timeout});
+  await preview.click({timeout});
   const dialog=page.locator('#ha-media[open]');
   await dialog.waitFor({timeout});
   await checkImageDecode(dialog.locator('img'),timeout);
   assert.ok(await dialog.locator('img').getAttribute('src')===file,key+' dialog shows another photo');
   assert.equal(await dialog.locator('img').getAttribute('alt'),data.alt,key);
   assert.equal(await dialog.locator('.media-caption').textContent(),
-    data.caption+' · '+data.author+' · 拍摄于 '+data.takenOn+(data.crop?' · 裁切缩图':''),key);
+    data.caption+' · '+data.author+' · 拍摄于 '+data.takenOn+thumbnail,key);
   assert.equal(await dialog.locator('.media-link').getAttribute('href'),data.url,key);
+  assert.equal(await dialog.locator('.media-link').textContent(),sourceLabel,key);
   assert.equal(await dialog.locator('.media-license').getAttribute('href'),data.licenseUrl,key);
   assert.equal(await dialog.locator('.media-license').textContent(),data.license,key);
   assert.equal(new URL(page.url()).hash,hash,'Opening a photograph must not move the map');
@@ -160,7 +173,7 @@ async function checkArticlePhoto(page,key){
   await checkPhoto(page,key,'article');
 }
 async function checkCards(page,id,coverage){
-  const place=photos[id],view=photos[id+'-view'];
+  const place=photos[id],view=Object.hasOwn(viewpoints,id+'-view')?null:photos[id+'-view'];
   const both=place&&(place.alsoObservation||place.url===view?.url);
   const expected=both?[[id,'both']]:[[id,'place'],[id+'-view','observation']].filter(([key])=>photos[key]);
   const kinds=expected.map(([,kind])=>kind);
@@ -171,18 +184,33 @@ async function checkCards(page,id,coverage){
     await checkPhoto(page,key,kind);
     coverage?.photos.add(key);
   }
+  assert.equal(await page.locator(facts).locator('.external-photo-list, [data-reference-role]').count(),0,id+' photo sources in place facts');
   const box=page.locator(refSelector);
-  assert.equal(await box.count(),Number(refs.length>0),id+' missing or empty external card');
+  assert.equal(await box.count(),Number(refs.length>0),id+' missing or empty photo source list');
   assert.equal(await box.locator('img,iframe,video,picture,embed,object').count(),0,id+' must not embed external media');
   if(!refs.length) return;
+  if(new URLSearchParams(new URL(page.url()).hash.slice(1)).has('group')){
+    const details=page.locator('#ha-knowledge details.group-references').filter({has:page.locator('ul.external-photo-list')});
+    assert.equal(await details.count(),1,id+' group photo sources must share the references disclosure');
+    assert.equal(await details.evaluate(el=>el.open),false,id+' group sources must start collapsed');
+    await details.locator(':scope > summary').click({timeout});
+    assert.equal(await details.evaluate(el=>el.open),true,id);
+    if(id==='baizha-village'||id==='baizha-salt'){
+      const report=details.locator('a[href="'+refs[0].url+'"]');
+      const figures=await report.evaluateAll(links=>links.map(a=>a.textContent.match(/第 (\d+) 图/)?.[1]));
+      assert.deepEqual(figures,id==='baizha-village'?['4']:['4','5'],id+' report figures');
+    }
+  }
   await box.scrollIntoViewIfNeeded({timeout});
   assert.ok(await box.evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+1),id+' external link overflows');
-  assert.equal(await box.locator('li').count(),refs.length,id);
-  assert.deepEqual(await box.locator('a').evaluateAll(links=>links.map(link=>[
+  assert.equal(await box.locator(':scope > li').count(),refs.length,id);
+  assert.equal(await box.locator('a').count(),refs.length,id);
+  assert.deepEqual(await box.locator(':scope > li > a[data-reference-role]').evaluateAll(links=>links.map(link=>[
     link.getAttribute('href'),link.target,link.rel,link.dataset.referenceRole,
-    link.querySelector('span')?.textContent,link.querySelector('small')?.textContent
+    link.querySelector('span')?.textContent,link.querySelector('small')?.textContent,link.getAttribute('aria-haspopup')
   ])),refs.map(ref=>[ref.url,'_blank','noopener noreferrer',ref.role,ref.title,
-    (ref.role==='both'?'地点与观景照':ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn.replace('/',' 至 ')]),id);
+    (ref.role==='both'?'地点与观景照':ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn.replace('/',' 至 '),
+    require('../content/source-reader.json')[ref.url]?'dialog':null]),id);
   refs.forEach((ref,i)=>coverage?.links.add(id+'/'+i));
 }
 async function checkOverview(page,mobile){
@@ -273,7 +301,7 @@ async function checkExternalClick(page){
     }
     const desktop=await browser.newPage({viewport:{width:1280,height:860},reducedMotion:'reduce'});
     const healthy=monitor(desktop,base.origin);
-    for(const id of ['gongga','yunrao-yala','hailuo','feilai',stone,'balang-shengdu']){
+    for(const id of ['gongga','yunrao-yala','hailuo','feilai',stone,'balang-shengdu','yulong']){
       const route='#place='+id;
       await desktop.goto(new URL(route,base).href,{waitUntil:'commit',timeout});
       await destination(desktop,route);

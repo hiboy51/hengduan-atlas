@@ -1,0 +1,526 @@
+{
+  "verified": "2026-12-28",
+  "method": [
+    "本机 Chromium 空白会话。1378 × 900 深色桌面、390 × 844 浅色触屏视口，每个入口各点一次，分别查 3 张授权原片、15 个见图的原站入口、1 个正文、1 个图说。按地标和完整出处计，共 20 对。原片使用 WebGL 地图，外站实测使用二维地图。没有使用实体手机、登录或媒体转存。",
+    "点按前无原站请求。打开后核对首个原片或原文请求地址、HTTP 200、无 Cookie 和 Referer。原片核解码尺寸、作者、日期、许可链接和作品页。原站核整页入口、题注与署名，正文或图说再查页面文本。关闭后核原路由、阅读位置和弹窗状态。WebGL 与二维地图上的本机模拟页另测故障、拒绝、子页与历史。",
+    "source 为原站文章或作品页。original 的 size 为未缩小的在线原片宽高。offset 是原站自身锚点相对框架顶部的像素，day4 复核 Day 4 标题。initialTop 为滚动到该图之前目标图的顶部位置，虚拟相册另记到达该节点前模拟滚动的次数 albumScrolls。image 依次为浏览器解码的自然宽、高、页面显示宽和定位后图心命中，尺寸单位为像素。text 为目标文字命中。图片宽度可能随原站自适应档位变化。",
+    "html 为本条所依据的首页摘要前 16 位。两次对照重建。首次仅交换 jinsha-bend 的前两条出处，用新版重测该地两条原文。第二次调整弹窗题注断行与图说的无障碍名称，逐项核验解包后的地图、数据、图片及出处全部相同。终版另从实际页面重测 7 对入口，核对链接、弹窗和内页的名称。其余入口按表中版本留存。"
+  ],
+  "htmlBeforeOrder": "9fc911193b33bccef003270a9eaf88c67b37b262f6d0e8fbbd9fd16356c05f14",
+  "rechecks": [
+    "九曲黄河第一湾和雾浓顶初测独立地点超时。按实际群景地址重新进入，雾浓顶先展开资料来源。两端均核到返回时群景位置。",
+    "金沙江大湾第 1 图有一次窄屏初测在资源加载时锚点仍距顶 702 像素。调整两条资料的先后顺序后，双端从终版重新点击，锚点距顶 0，图片距顶 4。保留首次偏移记录，原站页面加载速度仍影响落点。",
+    "雾浓顶 Day 4 标题在两端均距顶约 134 像素。与原先 1040 和 360 宽独立加载所见吻合。复查该标题为实际 :target、名称相符且完整可见，未按距顶为零判定。并核对该节第 6 图。",
+    "雨崩冰湖的原站虚拟相册按滚动载入。窄屏首次只等节点超时，按通常阅读方式滚动，依据照片自带的完整名称定位，再核尺寸和可见位置。"
+  ],
+  "checks": [
+    {
+      "route": "#place=kangding",
+      "mode": "original",
+      "html": "9fc911193b33bcce",
+      "source": "https://commons.wikimedia.org/wiki/File:Kangding_Love_Song_Hotel_(20260205094243).jpg",
+      "author": "N509FZ",
+      "takenOn": "2026-02-05",
+      "size": [
+        7272,
+        4853
+      ]
+    },
+    {
+      "route": "#place=shudu",
+      "mode": "page",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562",
+      "caption": "属都湖，木栈道穿过草地，拐向林坡下的木屋（正文第 1 图）",
+      "credit": "CY 游记 · Musings（图档标 Ling）",
+      "takenOn": "2025-12-10",
+      "1378": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          1000,
+          667,
+          683,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          389,
+          260,
+          332,
+          true
+        ]
+      },
+      "accessibleLabel": "原文"
+    },
+    {
+      "route": "#place=ge-di-la-mu",
+      "mode": "caption",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://www.scph.cn/media/3414227",
+      "caption": "格底拉姆远望，雅拉和雅姆雪山之间是起伏的山脊",
+      "credit": "陈子卓 · C视觉",
+      "takenOn": "2023-10-31",
+      "1378": {
+        "text": true
+      },
+      "390": {
+        "text": true
+      },
+      "accessibleLabel": "图说"
+    },
+    {
+      "route": "#place=yubeng-ice-lake",
+      "mode": "gallery",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://sourcexu.com/yubeng",
+      "caption": "雨崩冰湖，几道瀑布从湖后的岩壁落下（第 14 图《雨崩冰湖全景》）",
+      "credit": "XPhotos · 雨崩相册",
+      "takenOn": "2025-08-30",
+      "1378": {
+        "albumScrolls": 0,
+        "initialTop": 1107,
+        "image": [
+          1600,
+          1066,
+          251,
+          true
+        ]
+      },
+      "390": {
+        "albumScrolls": 1,
+        "initialTop": 1063,
+        "image": [
+          1600,
+          1066,
+          180,
+          true
+        ]
+      },
+      "accessibleLabel": "原文"
+    },
+    {
+      "route": "#place=lugu-goddess-bay",
+      "mode": "original",
+      "html": "9fc911193b33bcce",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B3%B8%E6%B2%BD%E6%B9%96%E5%A5%B3%E7%A5%9E%E6%B9%BE%E7%9A%84%E8%BD%BB%E8%88%9F_02.jpg",
+      "author": "Liuxingy",
+      "takenOn": "2023-07-28",
+      "size": [
+        6000,
+        4000
+      ]
+    },
+    {
+      "route": "#place=bitahai",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540",
+      "caption": "碧塔海，右边的栈道伸向湖面，路旁还留着积雪（正文第 2 图）",
+      "credit": "CY 游记 · Musings",
+      "takenOn": "2025-12-10",
+      "1378": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          1000,
+          667,
+          683,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          389,
+          260,
+          332,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=balagezong",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537",
+      "caption": "巴拉格宗大峡谷，栈道沿右侧岩壁伸进河弯（正文第 8 图）",
+      "credit": "CY · Musings",
+      "takenOn": "2025-12-11",
+      "1378": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          675,
+          900,
+          675,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          332,
+          442,
+          332,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=jinsha-bend",
+      "mode": "page",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "caption": "金沙江大湾，阳光照亮山脊，江水转进阴影里（正文第 1 图）",
+      "credit": "CY 游记 · Musings",
+      "takenOn": "2025-12-12",
+      "1378": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          1000,
+          667,
+          683,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          389,
+          260,
+          332,
+          true
+        ]
+      },
+      "accessibleLabel": "原文"
+    },
+    {
+      "route": "#place=jinsha-bend-view",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560",
+      "caption": "金沙江大湾观景台，红栏杆沿山坡伸到一座圆台（正文第 2 图）",
+      "credit": "CY 游记 · Musings（图档标 Ling）",
+      "takenOn": "2025-12-12",
+      "1378": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          675,
+          900,
+          675,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 4,
+        "image": [
+          389,
+          519,
+          332,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=hulu-hai",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731",
+      "caption": "葫芦海，金黄的落叶松和雪峰一同映在湖里（正文第 1 图）",
+      "credit": "王傳 · 王傳的旅遊&攝影天地",
+      "takenOn": "2025-10-22",
+      "1378": {
+        "offset": 0,
+        "initialTop": 169,
+        "image": [
+          800,
+          550,
+          816,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 251,
+        "image": [
+          800,
+          550,
+          362,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=yubeng",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+      "caption": "从雨崩上村看下村，几缕烟从屋顶飘向林边（正文第 2 图）",
+      "credit": "王傳 · 王傳的旅遊&攝影天地",
+      "takenOn": "2024-10-16/2024-10-28",
+      "1378": {
+        "initialTop": 1007,
+        "image": [
+          800,
+          550,
+          816,
+          true
+        ]
+      },
+      "390": {
+        "initialTop": 926,
+        "image": [
+          800,
+          550,
+          362,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=pearl",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "caption": "珍珠海近岸有一带浅绿色的水，后面是仙乃日的雪壁（「短線」第 5 图）",
+      "credit": "最果て放浪記",
+      "takenOn": "2026-04-09/2026-04-11",
+      "1378": {
+        "offset": 0,
+        "initialTop": 2132,
+        "image": [
+          1024,
+          577,
+          654,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 1500,
+        "image": [
+          390,
+          219,
+          358,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=barkam",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+      "caption": "马尔康城区，沿街的铺子从路边一直排到高楼下（「金川→馬爾康」第 2 图）",
+      "credit": "最果て放浪記",
+      "takenOn": "2026-04",
+      "1378": {
+        "offset": 0,
+        "initialTop": 719,
+        "image": [
+          1024,
+          577,
+          654,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 557,
+        "image": [
+          390,
+          219,
+          358,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=garze-monastery",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "caption": "甘孜寺，长排殿宇横在山坡上，坡脚挤满了房屋（「甘孜寺」第 1 图）",
+      "credit": "最果て放浪記",
+      "takenOn": "2026-04",
+      "1378": {
+        "offset": 0,
+        "initialTop": 171,
+        "image": [
+          1024,
+          577,
+          654,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 177,
+        "image": [
+          390,
+          219,
+          358,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=letong",
+      "mode": "page",
+      "html": "9fc911193b33bcce",
+      "source": "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6",
+      "caption": "勒通古镇，仁康古街的石墙后露出一排木窗（「仁康古街」第 1 图）",
+      "credit": "最果て放浪記",
+      "takenOn": "2026-04",
+      "1378": {
+        "offset": 0,
+        "initialTop": 171,
+        "image": [
+          1024,
+          577,
+          654,
+          true
+        ]
+      },
+      "390": {
+        "offset": 0,
+        "initialTop": 148,
+        "image": [
+          390,
+          219,
+          358,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#place=erdaoqiao",
+      "mode": "text",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://www.8264.com/youji/5738257.html",
+      "caption": "二道桥起点一带，理小路零公里标志和沿街店铺（正文第 20 图）",
+      "credit": "听雨-江南 · 8264",
+      "takenOn": "2024-09-27/2024-10-31",
+      "1378": {
+        "text": true
+      },
+      "390": {
+        "text": true
+      },
+      "accessibleLabel": "原文"
+    },
+    {
+      "route": "#place=jinsha-bend",
+      "mode": "gallery",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://cthks.com/20261214/161690",
+      "caption": "金沙江绕过山脚，沿江公路也跟着转了个大弯（正文第 18 图）",
+      "credit": "冯赣勇 · 中華時報 China Times",
+      "takenOn": "2023-09-24",
+      "1378": {
+        "initialTop": 14486,
+        "image": [
+          1200,
+          900,
+          640,
+          true
+        ]
+      },
+      "390": {
+        "initialTop": 10406,
+        "image": [
+          1200,
+          900,
+          350,
+          true
+        ]
+      },
+      "accessibleLabel": "原文"
+    },
+    {
+      "route": "#place=bing",
+      "mode": "gallery",
+      "html": "9fc911193b33bcce",
+      "source": "https://www.cthks.com/20261220/162384",
+      "caption": "怒江第一湾，靠近河滩的田地被江水从三面围住（正文第 7 图）",
+      "credit": "冯赣勇 · 中華時報 China Times",
+      "takenOn": "2023-09-17",
+      "1378": {
+        "initialTop": 5502,
+        "image": [
+          1200,
+          900,
+          640,
+          true
+        ]
+      },
+      "390": {
+        "initialTop": 3888,
+        "image": [
+          1200,
+          900,
+          350,
+          true
+        ]
+      }
+    },
+    {
+      "route": "#group=zoige&member=zoige-yellow-river-bend",
+      "mode": "original",
+      "html": "ec5292bab447d2ed",
+      "source": "https://commons.wikimedia.org/wiki/File:%E8%8B%A5%E5%B0%94%E7%9B%96_%E9%BB%84%E6%B2%B3%E4%B9%9D%E6%9B%B2%E7%AC%AC%E4%B8%80%E6%B9%BE%E6%99%AF%E5%8C%BA_03.jpg",
+      "author": "Liuxingy",
+      "takenOn": "2023-08-11",
+      "size": [
+        6000,
+        4000
+      ]
+    },
+    {
+      "route": "#group=meili&member=wunongding",
+      "mode": "page",
+      "html": "f72ffdf135cde4d6",
+      "source": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+      "caption": "从雾浓顶的栏杆旁望向梅里雪山，云层下露出一条白色的冰川（Day 4 第 6 图）",
+      "credit": "Aumjumma · Aunchalee Tippayapong 游记",
+      "takenOn": "2024-10",
+      "1378": {
+        "offset": 134,
+        "day4": true,
+        "initialTop": 3271,
+        "image": [
+          716,
+          476,
+          716,
+          true
+        ]
+      },
+      "390": {
+        "offset": 134,
+        "day4": true,
+        "initialTop": 2514,
+        "image": [
+          358,
+          238,
+          358,
+          true
+        ]
+      },
+      "accessibleLabel": "原文"
+    }
+  ],
+  "htmlAfterOrder": "ec5292bab447d2ed0cc3e497bf5cd40561cffa500e8ca2a500a72f3686d8be49",
+  "scriptBeforeLabels": "73b4c157f68ebffd0171203ea9504b57a0ff2120b979ee06474b848e54000e23",
+  "htmlFinal": "f72ffdf135cde4d69073c885caafdb029d0db5abd3f6bb0e82f104e0d6ad24fb",
+  "script": "22732a9f9cf9e6c4f580138808ba42be1271a365257e5a7873300bff50574258"
+}

@@ -1,9 +1,60 @@
+function photoSourceLabel(data){
+  if(data.satellite)return '原图与出处';
+  if(data.sourceType==='unsplash')return '转载自 Unsplash';
+  if(data.sourceType==='flickr')return '转载自 Flickr';
+  if(data.sourceType==='peopo')return '转载自 PeoPo《'+data.title+'》';
+  return data.sourceType==='publication'?'转载自论文原图':'转载自维基共享资源';
+}
+function photoCopyNote(data){
+  const frame=data.frameAt?' · 视频截帧 '+data.frameAt:'';
+  const note=data.reportDisclosesAI?' · 原报道注明使用 AI 辅助，未说明具体环节':'';
+  return frame+(data.crop?' · 裁切缩图':' · 缩图')+note;
+}
 // One photograph, two scales. Pan the enlarged copy without changing the map.
 const atlasPhotoViewer=(()=>{
   const get=selector=>mediaDialog.querySelector(selector);
   const stage=get('.media-stage'),image=get('img'),head=get('.dialog-head');
   const footer=get('.media-details'),zoom=get('[data-media-scale]');
   const frames=new WeakMap();
+  const status=get('.media-original-status'),error=get('.media-error');
+  let originalRequest=null,originalUrl=null;
+  // Only a reviewed file may replace the local preview, and only on request.
+  // Keep the same frame and pan position until the original has decoded.
+  async function loadOriginal(data){
+    const controller=originalRequest=new AbortController();
+    const cancel=setTimeout(()=>controller.abort(),15000);
+    status.hidden=false;
+    status.textContent='正在加载原片…';
+    let url;
+    try{
+      const {integrity}=data.original;
+      if(!integrity||!('integrity' in Request.prototype))throw Error('Integrity verification unavailable');
+      const response=await fetch(data.original.url,{
+        integrity,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
+      });
+      if(!response.ok)throw Error('Original unavailable');
+      url=URL.createObjectURL(await response.blob());
+      const preload=new Image();
+      preload.src=url;
+      await preload.decode();
+      if(originalRequest!==controller)return;
+      if(controller.signal.aborted)throw Error('Original timed out');
+      originalUrl=url;
+      image.src=url;
+      get('.media-byline').textContent=data.author+' · 拍摄于 '+data.takenOn+' · 原片';
+      status.hidden=true;
+    }catch{
+      if(originalRequest===controller){
+        status.textContent='原片没能打开，当前显示图集缩图。';
+        status.hidden=!image.naturalWidth;
+        error.hidden=!image.complete||Boolean(image.naturalWidth);
+      }
+    }finally{
+      clearTimeout(cancel);
+      if(url&&url!==originalUrl)URL.revokeObjectURL(url);
+      if(originalRequest===controller)originalRequest=null;
+    }
+  }
   let zoomed=false,pointer=null,opened=null,dimensions=null,entry=null,leaving=false;
   function layout(keepCenter=true){
     if(!mediaDialog.open||!dimensions)return;
@@ -79,13 +130,17 @@ const atlasPhotoViewer=(()=>{
     if(!mediaDialog.open||!image.naturalWidth)return;
     dimensions=[image.naturalWidth,image.naturalHeight];
     zoom.disabled=false;
+    error.hidden=true;
+    if(entry?.online&&!originalRequest)status.hidden=Boolean(originalUrl);
     layout();
   }
   image.addEventListener('load',loaded);
   image.addEventListener('error',()=>{
-    if(!mediaDialog.open)return;
+    if(!mediaDialog.open||!image.complete||image.naturalWidth)return;
     zoom.disabled=true;
-    get('.media-error').hidden=false;
+    if(originalRequest)return;
+    status.hidden=true;
+    error.hidden=false;
   });
   // A photo has a history entry at the article's URL. A native Back, Escape
   // and the close button all consume that one entry without rebuilding the map.
@@ -97,7 +152,11 @@ const atlasPhotoViewer=(()=>{
     if(restoreFocus&&opened?.isConnected)opened.focus({preventScroll:true});
     opened=null;
     dimensions=null;
+    originalRequest?.abort();
+    originalRequest=null;
     image.removeAttribute('src');
+    if(originalUrl)URL.revokeObjectURL(originalUrl);
+    originalUrl=null;
   }
   function requestClose(event){
     event.preventDefault();
@@ -116,25 +175,29 @@ const atlasPhotoViewer=(()=>{
     return Array.from((columnView.hidden?readingPanel:columnView).querySelectorAll('button')).filter(b=>frames.has(b));
   }
   function present(data,opener,token){
-    entry={index:token.index,alt:token.alt};
+    entry={index:token.index,alt:token.alt,online:Boolean(data.online)};
     opened=opener;
     image.alt=data.alt;
     zoom.disabled=true;
-    get('.media-error').hidden=true;
+    error.hidden=status.hidden=true;
     const original=opener.querySelector('img');
-    dimensions=original.naturalWidth?[original.naturalWidth,original.naturalHeight]:[data.width||4,data.height||3];
+    dimensions=original?.naturalWidth?[original.naturalWidth,original.naturalHeight]:[data.width||4,data.height||3];
     image.src=data.src;
     const credit=data.satellite?'卫星图 · Contains modified Copernicus Sentinel data '+data.takenOn.slice(0,4):
-      '拍摄于 '+data.takenOn+(data.crop?' · 裁切缩图':'');
+      '拍摄于 '+data.takenOn+photoCopyNote(data);
     get('.media-subject').textContent=data.caption;
     get('.media-byline').textContent=data.author+' · '+credit;
-    get('.media-link').href=data.url;
+    const source=get('.media-link');
+    source.href=data.url;
+    source.textContent=photoSourceLabel(data);
+    source.title=data.title||'';
     get('.media-license').href=data.licenseUrl;
     get('.media-license').textContent=data.license;
     mediaDialog.showModal();
     footer.scrollTop=0;
     setScale(Boolean(token.enlarged));
     if(image.complete)loaded();
+    if(data.online)loadOriginal(data);
     if(zoomed){
       stage.scrollLeft=token.x*(stage.scrollWidth-stage.clientWidth);
       stage.scrollTop=token.y*(stage.scrollHeight-stage.clientHeight);
@@ -147,7 +210,7 @@ const atlasPhotoViewer=(()=>{
       opener.addEventListener('click',()=>{
         if(mediaDialog.open)return;
         saveNavigationSnapshot();
-        const media={index:items().indexOf(opener),alt:data.alt};
+        const media={index:items().indexOf(opener),alt:data.alt,online:Boolean(data.online)};
         history.pushState({atlas:{...history.state.atlas,media}},'',location.href);
         present(data,opener,media);
       });
@@ -160,7 +223,7 @@ const atlasPhotoViewer=(()=>{
     },
     reopen(token){
       const opener=items()[token.index],data=frames.get(opener);
-      if(!data||data.alt!==token.alt||mediaDialog.open)return false;
+      if(!data||data.alt!==token.alt||Boolean(data.online)!==Boolean(token.online)||mediaDialog.open)return false;
       present(data,opener,token);
       return true;
     }

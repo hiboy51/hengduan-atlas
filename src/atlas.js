@@ -114,6 +114,7 @@ function landmarkCategoryText(id){
   return landmarkCategories[id].map(type=>types[type][0]).join(' · ');
 }
 /* @include src/map/elevations.js */
+/* @include data/text-sources.json */
 /* @include-line content/landmark-geography.js */
 const principalRivers=[["367","岷江","长江上游支流，大渡河在乐山汇入岷江。",[103.57,31.47]],["309","大渡河","经川西高山峡谷，在乐山汇入岷江。",[102.19,29.63]],["540","雅砻江","上游部分河段流经大雪山与沙鲁里山之间，在攀枝花汇入金沙江。",[101.1,29.62]],["15","金沙江","长江上游，在宜宾与岷江汇合后，干流通常称长江。",[99.03,29.61]],["40","澜沧江","出境后称湄公河，流入南海。",[98.59,28.26]],["146","怒江","出境后称萨尔温江，流入安达曼海。",[98.8,27.83]]];
 const ridgeRiverPalette=['#efd0ff','#88daff','#a6e679','#ffd063','#4fe8d3','#81aaff'];
@@ -520,6 +521,7 @@ function satellitePlate(id){
 /* @include content/exhibits.js */
 const mediaDialog=root.querySelector('#ha-media');
 /* @include src/photo-viewer.js */
+/* @include src/source-reader.js */
 const diagramParts={
   life:{
     title:'山脊、深谷与生境',
@@ -611,47 +613,76 @@ function imageFigure(key){
   return data?photoFigure(data):null;
 }
 /* @include src/explore-photos.js */
-function landmarkPhotos(id,member=null){
-  const {place,view,both,references}=stationPhotos(id);
-  if(both)return [photoFigure(place,'both','景点与观景实拍')];
-  const isScenicSite=landmarkCategories[id]?.includes('site')||member?.kind==='site';
-  const siteLabel=isScenicSite?'景点实拍':'地标实拍';
-  const photos=[place?photoFigure(place,'place',siteLabel):null,view?photoFigure(view,'observation','观景实拍'):null].filter(Boolean);
-  if(references.length){
-    const links=externalPhotoReferences(references);
-    // A station photograph alone cannot show readers which peak to look for.
-    if(references.some(item=>item.role!=='place')) photos.unshift(links);
-    else photos.push(links);
+// Supplementary landscapes follow the explanation, separate from a peak portrait.
+function renderStationPhotos(id,member=null){
+  const {place,view,both}=stationPhotos(id);
+  const scenic=landmarkCategories[id]?.includes('site')||member?.kind==='site';
+  const lead=[];
+  if(both)lead.push(photoFigure(place,'both','景点与观景实拍'));
+  else{
+    if(place?.context){
+      const landscape=photoFigure(place,'place','山景实拍');
+      landscape.classList.add('context-photo');
+      description.after(landscape);
+    }else if(place)lead.push(photoFigure(place,'place',scenic?'景点实拍':'地标实拍'));
+    if(view)lead.push(photoFigure(view,'observation','观景实拍'));
   }
-  return photos;
+  placeFacts.prepend(...lead);
 }
-function externalPhotoReferences(references,headingTag='h2'){
-  const section=document.createElement('aside'),heading=document.createElement(headingTag),list=document.createElement('ul');
-  section.className='external-photo-references';
-  const paired=references.some(item=>item.role==='both')||new Set(references.map(item=>item.role)).size>1;
-  section.classList.toggle('paired-photos',paired);
-  heading.textContent=paired?'观景点与所见景物':references[0].role==='observation'?'从这里望出去':
-    references[0].role==='illustration'?'看原图':'外部实拍';
-  list.className='external-photo-list';
-  for(const {role,title,source,url,takenOn} of references){
-    const item=document.createElement('li'),link=document.createElement('a');
-    const text=document.createElement('span'),meta=document.createElement('small'),arrow=document.createElement('span');
-    text.textContent=title;
-    const kind=role==='both'?'地点与观景照':role==='observation'?'观景照':role==='illustration'?'':'地点照';
-    meta.textContent=(kind?kind+' · ':'')+source+' · '+takenOn.replace('/',' 至 ');
-    arrow.textContent='↗';
-    arrow.className='external-photo-arrow';
-    arrow.setAttribute('aria-hidden','true');
-    link.href=url;
+// A citation alone never grants permission to display the file.
+function sourceReference(url,label,newTab=false){
+  const credit=printedSources[url];
+  if(credit){
+    const [publisher,day]=credit,cite=document.createElement('cite');
+    cite.className='print-source';
+    cite.textContent=[label,!label.includes(publisher)&&publisher,day].filter(Boolean).join(' · ');
+    return cite;
+  }
+  const link=document.createElement('a');
+  link.href=url;
+  link.textContent=label;
+  if(newTab){
     link.target='_blank';
     link.rel='noopener noreferrer';
-    link.setAttribute('aria-label',meta.textContent+'，'+title+'（新标签页打开）');
-    link.dataset.referenceRole=role;
-    link.append(text,meta,arrow);
-    item.append(link);list.append(item);
   }
-  section.append(heading,list);
-  return section;
+  return link;
+}
+function appendPhotoSources(host,references,articleLabels=null){
+  if(!references?.length)return;
+  const list=document.createElement('ul');
+  list.className='external-photo-list';
+  // One article can cite several photographs from the same report.
+  const reports=new Map();
+  for(const {role,title,source,url,takenOn,section,reader} of references){
+    const label=articleLabels?.get(url);
+    let link=reports.get(url);
+    if(!link){
+      const item=document.createElement('li'),text=document.createElement('span');
+      link=document.createElement('a');
+      text.textContent=label||title;
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.dataset.referenceRole=role;
+      if(reader)sourceReader.bind(link,reader);
+      link.append(text);
+      item.append(link);
+      list.append(item);
+      if(articleLabels)reports.set(url,link);
+    }
+    const meta=document.createElement('small');
+    const kind=role==='both'?'地点与观景照':role==='observation'?'观景照':role==='illustration'?'插图':'地点照';
+    if(section){
+      meta.dataset.section=section;
+      meta.dataset.referenceRole=role;
+    }
+    const detail=(label||link.childElementCount>1)?title+' · ':'';
+    meta.textContent=(section?'第 '+section+' 节 · ':'')+kind+' · '+detail+source+' · '+takenOn.replace('/',' 至 ');
+    link.append(meta);
+    link.setAttribute('aria-label',Array.from(link.children,n=>n.textContent).join('，')+
+      (reader?'（弹窗阅读'+sourceReader.kind(reader)+'）':'（新标签页打开）'));
+  }
+  host.append(list);
 }
 function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
@@ -678,10 +709,12 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   atlasPhotoViewer.bind(data,action);
   const caption=document.createElement('figcaption');
   const original=document.createElement('a');
-  original.href=data.url;original.textContent=data.author+' · 原图与出处';
+  original.href=data.url;original.textContent=data.author+' · '+photoSourceLabel(data);
+  original.target='_blank';original.rel='noopener noreferrer';
   if(data.title) original.title=data.title;
   const licence=document.createElement('a');
   licence.href=data.licenseUrl;licence.textContent=data.license;
+  licence.target='_blank';licence.rel='noopener noreferrer';
   if(role){
     const label=document.createElement('strong');
     label.className='photo-role';
@@ -691,7 +724,17 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   caption.append(data.caption+'。');
   const credit=document.createElement('span');
   credit.className='photo-credit';
-  credit.append(original,' · ',licence,data.satellite?' · 卫星图':' · '+data.takenOn+(data.crop?' · 裁切缩图':''));
+  credit.append(original,' · ',licence,data.satellite?' · 卫星图':' · '+data.takenOn+photoCopyNote(data));
+  if(data.original){
+    const full=document.createElement('button');
+    full.type='button';
+    full.dataset.originalPhoto='';
+    full.textContent='查看在线原片';
+    full.setAttribute('aria-haspopup','dialog');
+    full.setAttribute('aria-label','查看在线原片，'+data.caption);
+    atlasPhotoViewer.bind({...data,online:true},full);
+    credit.append(full);
+  }
   caption.append(credit);
   figure.append(action,caption);
   return figure;
@@ -721,8 +764,7 @@ const riverNames={'367':'岷江','15':'金沙江','125':'独龙江','134':'怒�
   footer.append(label);
   for(const key of keys){
     const [text,href]=sources[key];
-    const link=document.createElement('a');link.href=href;link.textContent=text;
-    footer.append(link);
+    footer.append(sourceReference(href,text));
   }
   return footer;
 }
@@ -875,9 +917,7 @@ function appendRangeReading(host,id){
   label.textContent='资料来源';
   reference.append(label);
   for(const [name,href] of entry.links){
-    const link=document.createElement('a');
-    link.href=href;link.textContent=name;
-    reference.append(link);
+    reference.append(sourceReference(href,name));
   }
   host.append(reference);
 }
@@ -1240,8 +1280,8 @@ function renderPlaceFacts(place){
     identity.append(paragraph);
   }
   if(identity.childElementCount) placeFacts.append(identity);
-  placeFacts.prepend(...landmarkPhotos(place));
   placeFacts.append(description);
+  renderStationPhotos(place);
   addConnections(place);
   addNearbyLandmarks(place);
 }
@@ -1271,8 +1311,12 @@ function updateOverviewPlate(){
   const observation=document.createElement('span');
   observation.textContent=data.caption+'。';
   const credit=caption.querySelector('a');
-  const detail=!reach?'':data.satellite?' · '+satelliteData[satellitePlates[key].tile].step+' 米':' · '+data.takenOn;
-  credit.textContent=(data.satellite?'卫星图 · ':'')+data.author+detail;
+  if(data.satellite){
+    const detail=reach?' · '+satelliteData[satellitePlates[key].tile].step+' 米':'';
+    credit.textContent='卫星图 · '+data.author+detail;
+  }else{
+    credit.textContent+=' · '+data.takenOn+photoCopyNote(data);
+  }
   credit.setAttribute('aria-label','原图出处 · '+credit.textContent);
   caption.replaceChildren(observation,credit,' · ',caption.querySelector('a:last-of-type'));
   const visit=makeButton(key,'list');
@@ -1304,40 +1348,34 @@ function renderAtlasArticle(story,place){
       host.append(observe);
     }
     const addition=catalogAdditions[place];
+    let references;
     if(addition){
-      const references=document.createElement('footer');
+      references=document.createElement('footer');
       references.className='article-references';
       const heading=document.createElement('h2');
       heading.textContent='资料来源';
-      const link=document.createElement('a');
-      link.href=addition.source;
-      link.textContent=addition.source.includes('openstreetmap.org')?'OpenStreetMap · 地图定位':
+      const label=addition.source.includes('openstreetmap.org')?'OpenStreetMap · 地图定位':
         addition.source.includes('earth-search.aws.element84.com')?'Sentinel-2 · 地标所在图幅':addition.name+' · 地理资料';
-      references.append(heading,link);
+      references.append(heading,sourceReference(addition.source,label));
       if(addition.backgroundSource){
-        const background=document.createElement('a');
-        background.href=addition.backgroundSource;
-        background.textContent=addition.backgroundLabel||(addition.backgroundSource.includes('earth-search.aws.element84.com')?
+        const background=addition.backgroundLabel||(addition.backgroundSource.includes('earth-search.aws.element84.com')?
           'Sentinel-2 · 地标所在图幅':'地理资料');
-        references.append(background);
+        references.append(sourceReference(addition.backgroundSource,background));
       }
       if(addition.travelRole){
-        const travel=document.createElement('a');
-        travel.href=addition.travelSource;
-        travel.textContent=addition.travelLabel||addition.travelRole;
-        references.append(travel);
+        references.append(sourceReference(addition.travelSource,addition.travelLabel||addition.travelRole));
       }
-      host.append(references);
     }else{
       const image=satelliteData['core-'+place];
       const keys={gongga:['officialPeak','climate'],tiger:['tiger','dryValley'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
-      const references=referenceList(keys[place]||[]);
+      references=referenceList(keys[place]||[]);
       const link=document.createElement('a');
       link.href=image.source;
       link.textContent='Sentinel-2 · 地标所在图幅 · '+image.acquired;
       references.append(link);
-      host.append(references);
     }
+    appendPhotoSources(references,stationPhotos(place).references);
+    host.append(references);
     return;
   }
   if(story==='overview'){
@@ -1357,10 +1395,7 @@ function renderAtlasArticle(story,place){
       references.append(heading);
       for(const [i,key] of [reach.from,reach.to].entries()){
         const place=catalogAdditions[key];
-        const link=document.createElement('a');
-        link.textContent=reach.labels[i]+' · 地理资料';
-        link.href=place.backgroundSource||place.source;
-        references.append(link);
+        references.append(sourceReference(place.backgroundSource||place.source,reach.labels[i]+' · 地理资料'));
       }
       host.append(guide,references);
       return;
@@ -1584,14 +1619,6 @@ function openColumn(key,articleId,sectionId){
         section.append(photo);
       }
     }
-    const reference=article.fieldReferences?.[id];
-    if(reference){
-      const [place,role]=reference;
-      const links=landmarkExternalPhotos[place]?.filter(photo=>photo.role===role);
-      if(links?.length)section.append(externalPhotoReferences(links,'h3'));
-    }
-    const illustration=columnPhotoLinks[article.id]?.[id];
-    if(illustration) section.append(externalPhotoReferences([illustration],'h3'));
     if(article.angquFigure?.section===index+1) section.append(angquFigure(article.angquFigure));
     if(article.fieldProfile?.section===index+1) section.append(sightProfileFigure(article.fieldProfile));
     if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
@@ -1621,14 +1648,29 @@ function openColumn(key,articleId,sectionId){
 
   const sourceList=root.querySelector('#ha-column-source');
   sourceList.replaceChildren();
+  const photos=[];
+  article.sections.forEach((_,index)=>{
+    const section=index+1;
+    const reference=article.fieldReferences?.[section];
+    if(reference){
+      const [place,role]=reference;
+      for(const photo of landmarkExternalPhotos[place]||[]){
+        if(photo.role===role)photos.push({...photo,section});
+      }
+    }
+    const illustration=columnPhotoLinks[article.id]?.[section];
+    if(illustration)photos.push({...illustration,section});
+  });
+  const photoUrls=new Set(photos.map(photo=>photo.url));
+  const articleLabels=new Map();
   for(const [label,url] of article.sources){
-    const link=document.createElement('a');
-    link.href=url;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.textContent=label;
-    sourceList.append(link);
+    if(photoUrls.has(url)){
+      articleLabels.set(url,label);
+      continue;
+    }
+    sourceList.append(sourceReference(url,label,true));
   }
+  appendPhotoSources(sourceList,photos,articleLabels);
   const place=Object.hasOwn(places,article.place)?article.place:null;
   columnExample.hidden=!place||state.place===place||
     Object.values(articleObservations[article.id]||{}).some(([target])=>target===place);
@@ -1702,9 +1744,7 @@ function renderReferencePreview(){
   description.textContent='图钉标示大致位置。';
   renderAtlasArticle(null,null);
   if(candidate.source?.startsWith('https://')){
-    const source=document.createElement('a');
-    source.href=candidate.source;
-    source.textContent='参考定位资料';
+    const source=sourceReference(candidate.source,'参考定位资料');
     const reading=root.querySelector('#ha-knowledge');
     reading.hidden=false;
     reading.append(source);

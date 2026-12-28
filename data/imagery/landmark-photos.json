@@ -25,6 +25,25 @@
     "url": "https://commons.wikimedia.org/wiki/File:20240503_Baisha.jpg",
     "width": 900
   },
+  "baishui": {
+    "alt": "白水一号冰川近景，灰白的冰面在陡坎处露出一排裂隙，右边是深色岩壁",
+    "author": "Liuxingy",
+    "caption": "冰面在岩壁旁向下折，横向的裂隙一道挨着一道",
+    "crop": [
+      0,
+      2420,
+      1950,
+      1300
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2023:07:26 12:30:31。Liuxingy 自摄，注明接近 4680 石碑。按科研图 7b 核对冰流和岩壁，裁去原片下沿的游客头部。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2023-07-26",
+    "title": "无雪的玉龙雪山（接近4680） 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%97%A0%E9%9B%AA%E7%9A%84%E7%8E%89%E9%BE%99%E9%9B%AA%E5%B1%B1%EF%BC%88%E6%8E%A5%E8%BF%914680%EF%BC%89_01.jpg",
+    "width": 900
+  },
   "benzilan": {
     "alt": "金沙江沿奔子栏镇旁的山谷流过",
     "author": "瑞丽江的河水",
@@ -36,6 +55,25 @@
     "takenOn": "2025-05-09",
     "title": "奔子栏镇天际线 - 航拍 - 2025-05-09 01.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E5%A5%94%E5%AD%90%E6%A0%8F%E9%95%87%E5%A4%A9%E9%99%85%E7%BA%BF_-_%E8%88%AA%E6%8B%8D_-_2025-05-09_01.jpg",
+    "width": 900
+  },
+  "bing-town": {
+    "alt": "丙中洛镇的多层楼房沿坡排开，房屋下方和身后山谷里都有雾",
+    "author": "归零者",
+    "caption": "丙中洛的楼房沿山坡排开，上下各有一层云雾",
+    "crop": [
+      663,
+      0,
+      900,
+      300
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2025:11:03 08:32:10。归零者自摄，作品说明为雨雾天的丙中洛观景台风景。取横幅中可辨的镇区，未指定具体观景台。",
+    "height": 300,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-11-03",
+    "title": "Bingzhongluo banner.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bingzhongluo_banner.jpg",
     "width": 900
   },
   "blue-moon-valley": {
@@ -118,6 +156,55 @@
     "takenOn": "2025-05-11",
     "title": "茨中教堂 - 2025-05-11 01.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E8%8C%A8%E4%B8%AD%E6%95%99%E5%A0%82_-_2025-05-11_01.jpg",
+    "width": 900
+  },
+  "daerpu": {
+    "alt": "大二普溪边的彩色经幡，远处的雪峰从两侧山坡之间露出来",
+    "author": "Edge Tung",
+    "caption": "溪边的经幡一近一远。沿着石滩往谷里看，林梢上方露出雪峰",
+    "dateEvidence": "作者原作 QTwhhyQ5JDo 的源图元数据 Exif.DateTimeOriginal 2026:02:20 11:24:14 +08:00，TIFF.Artist 为 Edge Tung，详见复核表。",
+    "height": 600,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2026-02-20",
+    "title": "Prayer flag in Daer Pu",
+    "url": "https://unsplash.com/photos/prayer-flags-flutter-in-a-mountain-valley-with-snow-capped-peaks-QTwhhyQ5JDo",
+    "width": 900
+  },
+  "daluoshui": {
+    "alt": "从泸沽湖南岸望向大洛水村，密集的村屋建在一片伸进湖里的平地上，背后是山坡",
+    "author": "祝鱼贵",
+    "caption": "大洛水村建在伸进湖里的一片平地上。临水的房屋沿着岸线拐了个弯",
+    "crop": [
+      2580,
+      1460,
+      3072,
+      2048
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2026:02:26 10:00:59。祝鱼贵自摄于泸沽湖南岸。比对同一位置 10:00:59 的全景和 09:59:19 的西北向单幅，截取全景左侧村落。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2026-02-26",
+    "title": "20260226 Lugu Lake PANO 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_PANO_2.jpg",
+    "width": 900
+  },
+  "danba": {
+    "alt": "丹巴县城的红色桥面伸向一排白楼，背后较高的楼房紧挨着山坡",
+    "author": "阿Ben",
+    "caption": "吊桥两边垂着黄索，对岸的楼房从桥头一直排到山脚",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川丹巴縣 大小金川匯流》01:59。按作者文末行程“時間：114年5月26日”换算，同一段步行至桥头可见丹巴县人民医院。只标县城街景，不凭色彩或桥形确定河名。",
+    "frameAt": "01:59",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-26",
+    "title": "四川丹巴縣 大小金川匯流",
+    "url": "https://www.peopo.org/news/834267",
     "width": 900
   },
   "deqin": {
@@ -289,6 +376,46 @@
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
     "width": 900
   },
+  "genie": {
+    "alt": "格聂峰航拍，雪顶下方的山壁一半在阴影里，近处的草坡上有一小片树林",
+    "author": "leoon liang",
+    "caption": "航拍格聂峰，峰顶的积雪一直伸到右侧岩脊下方，山脚是起伏的草坡",
+    "crop": [
+      1380,
+      400,
+      1344,
+      896
+    ],
+    "dateEvidence": "作者原作 3PtMhYxdG0g 的源图元数据 Exif.DateTimeOriginal 2026:07:05 07:00:19。EXIF 该字段无时区，XMP.CreateDate 为 2026-07-05T07:00:19+08:00。DJI FC9113 航拍。原片 GPS 29.7488°N、99.6808°E，按山脊和雪顶核定格聂峰。保留原有地面拍摄出处。",
+    "height": 600,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2026-07-05",
+    "title": "Majestic snow-capped mountain towering over a valley village",
+    "url": "https://unsplash.com/photos/majestic-snow-capped-mountain-towering-over-a-valley-village-3PtMhYxdG0g",
+    "width": 900
+  },
+  "gongga": {
+    "alt": "贡嘎主峰呈三角形，左侧雪脊边缘发亮，雪壁下方有两道云带，近处的黑色山脊挡住了山脚",
+    "author": "Jimmy Liu",
+    "caption": "贡嘎主峰左侧的雪脊迎着光，薄云横在雪壁和近处的黑色岩脊之间",
+    "crop": [
+      2950,
+      1900,
+      1660,
+      1106
+    ],
+    "dateEvidence": "作者原作 ljmgY1ncXao 的源图元数据 Exif.DateTimeOriginal 2025:10:06 06:53:50 +08:00。LEICA Q2，等效 28 毫米。取原拍时间，原站英文标题含 sunset，与早晨时间有出入，不据此推定时段。地点标注贡嘎山，山脊和邻峰投影核定主峰，未定位营地。",
+    "height": 600,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2025-10-06",
+    "title": "Tents set up on a rocky mountain landscape at sunset",
+    "url": "https://unsplash.com/photos/tents-set-up-on-a-rocky-mountain-landscape-at-sunset-ljmgY1ncXao",
+    "width": 900
+  },
   "hailuo": {
     "alt": "海螺沟冰川从远处的雪山间伸向近处，右侧陡坡上方是深色的森林",
     "author": "Chatsven",
@@ -367,6 +494,42 @@
     "url": "https://commons.wikimedia.org/wiki/File:20250512_Huanglong_Si.jpg",
     "width": 900
   },
+  "jiajin-pass": {
+    "alt": "夹金山垭口的草坡上，公路沿着白色挡墙拐弯，山脊右侧笼着云雾",
+    "author": "ダモ リ（darmau）",
+    "caption": "公路在草坡上接连拐了两道弯。左边的弯道外侧有一堵白色挡墙",
+    "dateEvidence": "作者原作 DOareNKaK9E 的源图元数据 Exif.DateTimeOriginal 2022:08:20 16:57:11 +08:00。相机 ILCE-7M4，TIFF.Artist 为 darmau，作者注明四川夹金山垭口，原片 GPS 距图集标点约 23 米。",
+    "height": 600,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2022-08-20",
+    "title": "四川夹金山垭口",
+    "url": "https://unsplash.com/photos/a-large-green-mountain-DOareNKaK9E",
+    "width": 900
+  },
+  "jiaju": {
+    "alt": "甲居藏寨的山坡上，几座红白相间的藏房被茂密的树木隔开，身后是两道山脊",
+    "author": "阿Ben",
+    "caption": "树丛里露出几座藏房，屋顶的白色墙角高出红色屋檐",
+    "crop": [
+      0,
+      22,
+      960,
+      552
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川丹巴縣 甲居藏寨》03:43。按作者文末行程“時間：114年5月26日”换算，山坡与藏房出现在作者走访甲居藏寨的现场段。只认定藏寨范围。",
+    "frameAt": "03:43",
+    "height": 518,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-26",
+    "title": "四川丹巴縣 甲居藏寨",
+    "url": "https://www.peopo.org/news/834278",
+    "width": 900
+  },
   "jianchuan-old-town": {
     "alt": "剑川古城街角的土墙、瓦檐和石板路",
     "author": "Kcx36",
@@ -378,6 +541,42 @@
     "takenOn": "2024-08-07",
     "title": "西门街古建筑群-何桂枝宅院 2024-08-07 01.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E9%97%A8%E8%A1%97%E5%8F%A4%E5%BB%BA%E7%AD%91%E7%BE%A4-%E4%BD%95%E6%A1%82%E6%9E%9D%E5%AE%85%E9%99%A2_2024-08-07_01.jpg",
+    "width": 900
+  },
+  "jianziwan-bends-view": {
+    "alsoObservation": true,
+    "alt": "天路十八弯观景台下层的木栏和栈桥，山坡上的几道回头弯从树木间露出",
+    "author": "阿Ben",
+    "caption": "越过下层平台的木栏，能看见公路在林间接连折了几个弯",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川318國道 天路十八彎-後段》05:16。按作者文末行程“時間：114年5月28日”换算，从上层望向下层木平台和国道弯道。与 05:22 上层木栏、孤松、旗杆和谷口相互定位，同帧可辨观景台与所见公路。",
+    "frameAt": "05:16",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-28",
+    "title": "四川318國道 天路十八彎-後段",
+    "url": "https://www.peopo.org/news/835548",
+    "width": 900
+  },
+  "jiegu-temple": {
+    "alt": "山坡上是红墙金顶的结古寺，一排排白房子从左边的坡脚一直延伸到寺旁",
+    "author": "Wikiwakhan",
+    "caption": "结古寺的红墙下有一座白塔，左边成排的白色房屋沿山坡逐级升高",
+    "crop": [
+      1510,
+      1480,
+      1200,
+      720
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2026:07:25 17:42:46。Wikiwakhan 以 CC0 公开的玉树城区全景。比对两河交会、桥位与城北山头，截取寺院局部。",
+    "height": 540,
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "takenOn": "2026-07-25",
+    "title": "Yushu city, Qinghai province, China.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Yushu_city,_Qinghai_province,_China.jpg",
     "width": 900
   },
   "jiegu-valleys": {
@@ -497,6 +696,23 @@
     "url": "https://commons.wikimedia.org/wiki/File:Shuzheng_Lakes_20260511-1.jpg",
     "width": 900
   },
+  "kangding": {
+    "alt": "康定老城的十字路口，左边是红绿灯，正面楼下是影院，楼房两侧露出山坡",
+    "author": "N509FZ",
+    "caption": "康定老城，路口两边都是楼房，屋顶后面露出一截山坡",
+    "dateEvidence": "维基共享资源作者 N509FZ 自摄，文件页与 EXIF 同为 2026-02-05 09:42:43。作品标注康定情歌大酒店，拍摄点在老城图钉以南约 223 米。比照影像的街口、沿山楼房和康定市政府 2023 年国际情歌节所列情歌大酒店至水井子街区。只作街面地点照，河谷全景另见原出典。",
+    "height": 601,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "integrity": "sha256-dv7rj8kU8amVUJSWuGyjoA9AhTK2GaZ3MEqXXP74VKA=",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Kangding_Love_Song_Hotel_%2820260205094243%29.jpg"
+    },
+    "takenOn": "2026-02-05",
+    "title": "Kangding Love Song Hotel (20260205094243).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Kangding_Love_Song_Hotel_(20260205094243).jpg",
+    "width": 900
+  },
   "kawagebo": {
     "alt": "梅里雪山 · 卡瓦格博",
     "author": "瑞丽江的河水",
@@ -521,6 +737,40 @@
     "takenOn": "2024-06-01",
     "title": "老姆登 - 2024-06-01.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:%E8%80%81%E5%A7%86%E7%99%BB_-_2024-06-01.jpg",
+    "width": 900
+  },
+  "lengga-view": {
+    "alt": "冷嘎措对岸的山脊上站着几个人，身后是受夕阳照亮的雪壁，厚云盖住了贡嘎主峰的峰顶",
+    "author": "Jimmy Liu",
+    "caption": "从冷嘎措往东偏南看，贡嘎主峰顶上笼着厚云，下面的雪壁还照着夕阳",
+    "crop": [
+      2870,
+      910,
+      4200,
+      2360
+    ],
+    "dateEvidence": "作者原作 tkMtKIuyEoc 的源图元数据 Exif.DateTimeOriginal 2025:10:05 18:49:09 +08:00。相机 LEICA Q2。原作标注贡嘎山，按月亮方位、倒影和前后山脊核定为冷嘎措湖畔，非原作者提供的坐标。",
+    "height": 506,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2025-10-05",
+    "title": "Snow-capped mountains reflected in a calm lake at sunset",
+    "url": "https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-calm-lake-at-sunset-tkMtKIuyEoc",
+    "width": 900
+  },
+  "lenggacuo": {
+    "alt": "冷嘎措近岸有一摞石头，湖面映着月亮、金色的雪峰和云层，几个人站在对岸",
+    "author": "Jimmy Liu",
+    "caption": "对岸的人影连成一线。近处石堆的右边，水面映出一轮月亮",
+    "dateEvidence": "作者原作 tkMtKIuyEoc 的源图元数据 Exif.DateTimeOriginal 2025:10:05 18:49:09 +08:00。相机 LEICA Q2。原作标注贡嘎山，按月亮方位、倒影和前后山脊核定为冷嘎措湖畔，非原作者提供的坐标。",
+    "height": 506,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2025-10-05",
+    "title": "Snow-capped mountains reflected in a calm lake at sunset",
+    "url": "https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-calm-lake-at-sunset-tkMtKIuyEoc",
     "width": 900
   },
   "lige-lookout-view": {
@@ -666,6 +916,23 @@
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Caohai,_Lugu_Lake_03.jpg",
     "width": 900
   },
+  "lugu-goddess-bay": {
+    "alt": "女神湾的两只木船一近一远，左边是长满树的岸坡，对岸山脊笼着云雾",
+    "author": "Liuxingy",
+    "caption": "两只木船一近一远。左边的林坡伸进湖里，对岸的山脊隐在云雾里",
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2023:07:28 16:50:22。作者 Liuxingy 自摄，组内另有同岸远景和标注女神湾的照片。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "integrity": "sha256-Xn33FyveI0rrE1DpMuz00AjqqOSeCYCArBmjZvOuPus=",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/%E6%B3%B8%E6%B2%BD%E6%B9%96%E5%A5%B3%E7%A5%9E%E6%B9%BE%E7%9A%84%E8%BD%BB%E8%88%9F_02.jpg"
+    },
+    "takenOn": "2023-07-28",
+    "title": "泸沽湖女神湾的轻舟 02.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%B3%B8%E6%B2%BD%E6%B9%96%E5%A5%B3%E7%A5%9E%E6%B9%BE%E7%9A%84%E8%BD%BB%E8%88%9F_02.jpg",
+    "width": 900
+  },
   "lugu-south-view-view": {
     "alt": "从南岸山上看泸沽湖、里务比岛与对岸的格姆女神山",
     "author": "祝鱼贵",
@@ -690,6 +957,28 @@
     "takenOn": "2026-02-26",
     "title": "20260226 Walking Marriage Bridge, Lugu Lake 04.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Walking_Marriage_Bridge,_Lugu_Lake_04.jpg",
+    "width": 900
+  },
+  "luorong": {
+    "alt": "洛绒牛场的草地上，左侧的木栈道通往河边，后方的灰色岩层倾斜着露出林梢",
+    "author": "阿Ben",
+    "caption": "木栈道从草甸左侧绕过，右边的溪流贴着草地拐了个弯",
+    "crop": [
+      0,
+      0,
+      1280,
+      585
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《洛絨牛場 自助補給站 朗舍驛站》00:08。按作者文末行程“時間：114年5月29日”换算，同页上段写民国115年5月29日（四），晚于 2026-04-07 刊发且星期不符。取文末114年5月29日（四），同日的前后行程与《從 沖古寺服務區 到 洛絨牛場》《從 牛奶海 到 五色海》相印证。凭木道、河道、岩层与右侧尖脊区分冲古草甸。裁去下缘引导字幕。",
+    "frameAt": "00:08",
+    "height": 411,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-29",
+    "title": "洛絨牛場 自助補給站 朗舍驛站",
+    "url": "https://www.peopo.org/news/836843",
     "width": 900
   },
   "luyuan": {
@@ -718,6 +1007,28 @@
     "url": "https://commons.wikimedia.org/wiki/File:20260226_Gemu_Goddess_Mountain_06.jpg",
     "width": 900
   },
+  "maobiliang-view": {
+    "alt": "猫鼻梁观景台望向四姑娘山，近处两道山脊之间露出积雪的山坡，上方有大片云层",
+    "author": "阿Ben",
+    "caption": "从猫鼻梁望去，两道山坡之间露出四姑娘山的雪脊，云遮住了部分峰顶",
+    "crop": [
+      112,
+      72,
+      780,
+      540
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川都江堰 到 貓鼻樑觀景台》07:08。按作者文末行程“時間：114年5月25日”换算，作者说明站在观景台，前后镜头见猫鼻梁公路服务区标识。云层遮住部分峰顶，只作观景照。",
+    "frameAt": "07:08",
+    "height": 540,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-25",
+    "title": "四川都江堰 到 貓鼻樑觀景台",
+    "url": "https://www.peopo.org/news/833619",
+    "width": 780
+  },
   "mianzimu": {
     "alt": "云从缅茨姆峰旁掠过，露出尖顶和多道雪脊",
     "author": "Reowa seigi",
@@ -742,6 +1053,41 @@
     "takenOn": "2025-09-18",
     "title": "Yading National Park Milk Lake.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Yading_National_Park_Milk_Lake.jpg",
+    "width": 900
+  },
+  "mingyong": {
+    "alt": "阳光照在卡瓦格博峰顶，明永冰川宽阔的冰面夹在两壁之间，向画面右下方弯去",
+    "author": "瑞丽江的河水",
+    "caption": "左上方是卡瓦格博。明永冰川从雪壁下向右伸进阴影里",
+    "crop": [
+      2600,
+      700,
+      1360,
+      1220
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2025:05:10 06:51:32。瑞丽江的河水自摄梅里雪山全景。按卡瓦格博、邻峰与冰流位置核定，取全景中部偏右，未定位拍摄者。",
+    "height": 760,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-10",
+    "title": "梅里雪山 - 核心山峰全景 - 2025-05-10 IMG 3415.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E6%A0%B8%E5%BF%83%E5%B1%B1%E5%B3%B0%E5%85%A8%E6%99%AF_-_2025-05-10_IMG_3415.jpg",
+    "width": 847
+  },
+  "moshi": {
+    "alt": "墨石公园灰黑色的尖峰紧挨在一起，左侧是草坡，两段白色栈道沿着石林弯折",
+    "author": "阿Ben",
+    "caption": "两段白栏栈道伸进石林，石峰之间只留下一道道窄缝",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川墨石公園 山谷區》02:25。按作者文末行程“時間：114年5月27日”换算，山谷区现场步道，往下可见栈道和灰黑石林。",
+    "frameAt": "02:25",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-27",
+    "title": "四川墨石公園 山谷區",
+    "url": "https://www.peopo.org/news/835098",
     "width": 900
   },
   "muya-stupa": {
@@ -848,6 +1194,22 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%8C%B9%E6%B2%B3%E4%B9%A1%E8%A1%97%E9%81%93_-_2024-06-01_01.jpg",
     "width": 900
   },
+  "shangrila-town": {
+    "alt": "稻城香格里拉镇广场的夜景，高灯下的地砖围着火盆铺成一个个圆圈",
+    "author": "阿Ben",
+    "caption": "广场上，地砖围着火盆铺成一圈圈圆环。栏杆外的铺面亮起了灯",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川省稻城縣日瓦鄉 香格里拉鎮》00:52。按作者文末行程“時間：114年5月28日”换算，作者在日瓦夜访，前后镜头有同一处栏杆、街灯与“香巴拉广场”标牌。只取镇内广场夜景，保留原来另一处入口的来源。",
+    "frameAt": "00:52",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-28",
+    "title": "四川省稻城縣日瓦鄉 香格里拉鎮",
+    "url": "https://www.peopo.org/news/835702",
+    "width": 900
+  },
   "shiyueliang": {
     "alt": "石月亮乡，山脚的公路旁有一排黄楼",
     "author": "瑞丽江的河水",
@@ -900,6 +1262,70 @@
     "url": "https://commons.wikimedia.org/wiki/File:20240503_Shuhe.jpg",
     "width": 900
   },
+  "siguniang": {
+    "alt": "近处一面雪坡斜穿画面，左上方是幺妹峰尖顶和陡峭的雪壁",
+    "author": "Stefanos Nikologianis",
+    "caption": "幺妹峰在左上方，尖顶右侧的雪脊上露出一排黑色岩尖",
+    "dateEvidence": "Flickr 作品 54609529942 的官方 RSS 单图字段 dc:date.Taken 记为 2025-06-11。按作者登记的拍摄日，未换算时区。",
+    "height": 508,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceType": "flickr",
+    "takenOn": "2025-06-11",
+    "title": "Yiaomei Peak Siguniang",
+    "url": "https://www.flickr.com/photos/snikologiannis/54609529942/",
+    "width": 900
+  },
+  "siguniang-er": {
+    "alt": "二峰雪脊上有一队登山者，脚印沿脊延伸，远处的山峰高出云层",
+    "author": "Stefanos Nikologianis",
+    "caption": "二峰的雪脊上，一串脚印通向登山队。云层填满了两侧的山谷",
+    "context": true,
+    "dateEvidence": "Flickr 作品 54610607564 的官方 RSS 单图字段 dc:date.Taken 记为 2025-06-11。按作者登记的拍摄日，未换算时区。",
+    "height": 508,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "sourceType": "flickr",
+    "takenOn": "2025-06-11",
+    "title": "Erfeng Ridge Climbers Sunrise",
+    "url": "https://www.flickr.com/photos/snikologiannis/54610607564/",
+    "width": 900
+  },
+  "siguniang-town": {
+    "alt": "四姑娘山镇的街口，一座红色凉亭把路分成两岔，亭边停着几匹马",
+    "author": "阿Ben",
+    "caption": "几匹上了鞍的马停在红亭旁，亭子右侧的街道沿坡往上",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《環 四川四姑娘山鎮》01:12。按作者文末行程“時間：114年5月26日”换算，同一段清晨步行沿街上坡，稍后可见小金县四姑娘山镇金山小学校名。",
+    "frameAt": "01:12",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-26",
+    "title": "環 四川四姑娘山鎮",
+    "url": "https://www.peopo.org/news/834210",
+    "width": 900
+  },
+  "sinong-glacier": {
+    "alt": "斯农冰川的灰白色冰面从左向右延伸，在画面中央转向下方，下段被暗色的山脊遮住",
+    "author": "瑞丽江的河水",
+    "caption": "斯农冰川在岩脊间向下转弯，近处的山坡挡住了下游",
+    "crop": [
+      4340,
+      1170,
+      800,
+      490
+    ],
+    "dateEvidence": "维基共享资源原作页与原片 EXIF DateTimeOriginal 一致，2025:05:10 06:51:32。瑞丽江的河水自摄梅里雪山全景。按峰序、冰流及前景遮挡核定右下局部，非冰舌末端。",
+    "height": 490,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "takenOn": "2025-05-10",
+    "title": "梅里雪山 - 核心山峰全景 - 2025-05-10 IMG 3415.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E6%A0%B8%E5%BF%83%E5%B1%B1%E5%B3%B0%E5%85%A8%E6%99%AF_-_2025-05-10_IMG_3415.jpg",
+    "width": 800
+  },
   "songpan": {
     "alt": "松潘古城城门与两侧城墙，城内街道穿过屋顶之间",
     "author": "Bob Tan",
@@ -937,6 +1363,20 @@
     "takenOn": "2022-08-25",
     "title": "Tagong monastery.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Tagong_monastery.jpg",
+    "width": 900
+  },
+  "taoping": {
+    "alt": "桃坪羌寨黑白照片，前方高碉楼的墙面上开着小窗，后面两座碉楼隔着成片的石屋",
+    "author": "Leongsan",
+    "caption": "近处的碉楼上开着几扇小窗，越过它，还能看见两座碉楼",
+    "dateEvidence": "作者原作 ybzU10kwgaM 的源图元数据 Exif.DateTimeOriginal 2025:05:10 13:32:40。相机 RICOH GR III，无时区字段，按原作记录日。作品页标注四川理县桃坪羌寨村。",
+    "height": 506,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2025-05-10",
+    "title": "Aerial view of ancient stone buildings in a village",
+    "url": "https://unsplash.com/photos/aerial-view-of-ancient-stone-buildings-in-a-village-ybzU10kwgaM",
     "width": 900
   },
   "tiger": {
@@ -991,6 +1431,22 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B1%B6%E5%B7%9D%E5%8E%BF%E4%B8%9C%E8%A1%97%E5%A4%9C%E6%99%AF_03.jpg",
     "width": 900
   },
+  "xiaojin": {
+    "alt": "小金县城一条弯曲的街道，右侧窗框和墙角勾着红边，街道尽头就是山坡",
+    "author": "阿Ben",
+    "caption": "街道在树荫下向左拐，右侧楼房的窗框镶着红边",
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《從 四姑娘山 到 丹巴縣》03:30。按作者文末行程“時間：114年5月26日”换算，片中先过“小金欢迎您”标志，随后进入县城，沿街走过路灯、超市和加油站。只认定县城街景，不指定街名。",
+    "frameAt": "03:30",
+    "height": 675,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-26",
+    "title": "從 四姑娘山 到 丹巴縣",
+    "url": "https://www.peopo.org/news/834261",
+    "width": 900
+  },
   "xiaoluoshui": {
     "alt": "格姆女神山下的湖岸、山坡和一排房屋",
     "author": "Liuxingy",
@@ -1030,6 +1486,112 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%95%87-%E5%AE%9D%E6%88%90%E5%BA%9C_2025-02-10_01.jpg",
     "width": 900
   },
+  "yading-five-color": {
+    "alt": "灰色碎石坡围着五色海，近岸的水从浅绿过渡到深蓝，右上方是成层的岩壁",
+    "author": "阿Ben",
+    "caption": "五色海靠近岸边的水呈浅绿色，往湖心渐渐变成深蓝",
+    "crop": [
+      80,
+      110,
+      1110,
+      604
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《從 牛奶海 到 五色海》07:58。按作者文末行程“時間：114年5月29日”换算，返程报道开头的鞍部、右侧岩壁、雪沟与该湖岸角吻合，另以两湖岸线和近坡判别。",
+    "frameAt": "07:58",
+    "height": 490,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-29",
+    "title": "從 牛奶海 到 五色海",
+    "url": "https://www.peopo.org/news/836901",
+    "width": 900
+  },
+  "yading-village": {
+    "alt": "亚丁村的路绕过一座石屋，深色窗框上方装饰着两排黑白方格，房子背后是山林",
+    "author": "阿Ben",
+    "caption": "沿着矮石墙转弯，窗楣上黑白相间的方格一直绕到屋侧",
+    "crop": [
+      0,
+      0,
+      1150,
+      720
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《稻城亞丁景區接駁車 欣賞風景 導覽解說》04:16。按作者文末行程“時間：114年5月29日”换算，一路进入村落，前有“扎西”“空墅”店招，后有亚丁村导览牌与站点。裁去画面右边的车窗印字。",
+    "frameAt": "04:16",
+    "height": 563,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-29",
+    "title": "稻城亞丁景區接駁車 欣賞風景 導覽解說",
+    "url": "https://www.peopo.org/news/836820",
+    "width": 900
+  },
+  "yajiang": {
+    "alt": "雅江县城紧贴山坡的两排楼房，前排楼基下露出岩壁和树丛，后排高楼的屋顶是暗红色",
+    "author": "阿Ben",
+    "caption": "前排楼房的地基露在陡坡上，后面高出一排红顶楼房",
+    "crop": [
+      106,
+      0,
+      708,
+      544
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川318國道 天路十八彎-前段》04:25。按作者文末行程“時間：114年5月28日”换算，从新都桥经雅江往理塘。相邻镜头可核对临江高架、桥位、同一排悬挑楼基及松茸标牌。只标雅江县城，不指定门牌或河岸。",
+    "frameAt": "04:25",
+    "height": 544,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": true,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-28",
+    "title": "四川318國道 天路十八彎-前段",
+    "url": "https://www.peopo.org/news/835543",
+    "width": 708
+  },
+  "yala": {
+    "alt": "雅拉雪山的三角形峰顶，右侧山脊起伏如锯齿，近处山脊挡住了下半段雪壁",
+    "author": "leoon liang",
+    "caption": "雅拉雪山的峰顶向右连着几座岩尖，积雪沿着岩槽向下延伸",
+    "crop": [
+      395,
+      2300,
+      1620,
+      960
+    ],
+    "dateEvidence": "作者原作 HIiXWx5ayX8 的源图元数据 Exif.DateTimeOriginal 2026:07:06 13:18:34 +08:00。相机 NIKON Z 6_2，96 毫米。原图有鱼子西地名，山脊与从鱼子西向东北望见的雅拉雪山吻合。",
+    "height": 533,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2026-07-06",
+    "title": "Man in white pants gazes at mountains and yaks",
+    "url": "https://unsplash.com/photos/man-in-white-pants-gazes-at-mountains-and-yaks-HIiXWx5ayX8",
+    "width": 900
+  },
+  "yang": {
+    "alt": "央迈勇的尖顶在秋林上方，雪脊向左降至一处鞍部。近处是长着金黄色树木的岩坡",
+    "author": "lastmayday",
+    "caption": "雪脊在央迈勇左侧凹成鞍部，右边岩壁下的树林已经转黄",
+    "crop": [
+      2620,
+      1210,
+      3780,
+      2520
+    ],
+    "dateEvidence": "作者原作 zOMpwdCzZUo 的源图元数据 Exif.DateTimeOriginal 2026:10:28 14:03:51。相机 Hasselblad X2D 100C，EXIF 没有时区，IPTC.TimeCreated 标为 14:03:51+00:00。采用两者相同的拍摄日，不推算当地时刻。作品标注稻城，按峰顶、鞍部及右侧岩壁位置确认央迈勇。",
+    "height": 600,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2026-10-28",
+    "title": "Lake below snow-capped mountains in autumn",
+    "url": "https://unsplash.com/photos/lake-below-snow-capped-mountains-in-autumn-zOMpwdCzZUo",
+    "width": 900
+  },
   "yezhi": {
     "alt": "叶枝土司衙署的议事堂和院子两侧的厢房",
     "author": "Kcx36",
@@ -1056,6 +1618,24 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
     "width": 900
   },
+  "yulong": {
+    "alt": "蓝月谷的林坡后方，阳光从两道山脊间的云边透出",
+    "author": "ShuQizhe",
+    "caption": "从蓝月谷望玉龙雪山，林坡背后露出一排山脊",
+    "context": true,
+    "dateEvidence": "Commons 原作页与原片 EXIF DateTimeOriginal 一致，2026-02-21 18:53:46。作者注明拍摄地为蓝月谷。",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "integrity": "sha256-uvKgo2Y+sgOXIqRlXXz6JrDa82mOtunofvATNWtExdQ=",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"
+    },
+    "takenOn": "2026-02-21",
+    "title": "Main Peak of Jade Dragon Snow Mountain 20260221 185346.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+    "width": 900
+  },
   "yushu": {
     "alt": "玉树城区两岸的街区和远山",
     "author": "Wikiwakhan",
@@ -1068,6 +1648,48 @@
     "title": "Yushu city, Qinghai province, China.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:Yushu_city,_Qinghai_province,_China.jpg",
     "width": 900
+  },
+  "yuzixi": {
+    "alt": "鱼子西营地的木秋千和一排白色帐篷，远处的山脊笼着低云",
+    "author": "阿Ben",
+    "caption": "木秋千立在草地边，右边的白顶帐篷排成一行",
+    "crop": [
+      335,
+      70,
+      620,
+      455
+    ],
+    "dateEvidence": "阿Ben 的 PeoPo 现场报道《從 魚子西 到 新都橋》01:21。按作者文末行程“時間：114年5月27日”换算，返程起点，与同日鱼子西标牌、秋千和帐篷相互核对。只作营地照，裁去左上角讲解者画中画。",
+    "frameAt": "01:21",
+    "height": 455,
+    "license": "CC BY 3.0 TW",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/tw/",
+    "reportDisclosesAI": false,
+    "sourceType": "peopo",
+    "takenOn": "2025-05-27",
+    "title": "從 魚子西 到 新都橋",
+    "url": "https://www.peopo.org/news/835147",
+    "width": 620
+  },
+  "yuzixi-view": {
+    "alt": "近处牦牛低头吃草，草坡上立着一座小铁塔，雅拉雪山在深色山脊后方",
+    "author": "leoon liang",
+    "caption": "牦牛在鱼子西的草坡上吃草。远处，雅拉雪山从一道深色山脊后面露出来",
+    "crop": [
+      180,
+      2250,
+      2080,
+      3120
+    ],
+    "dateEvidence": "作者原作 HIiXWx5ayX8 的源图元数据 Exif.DateTimeOriginal 2026:07:06 13:18:34 +08:00。相机 NIKON Z 6_2，96 毫米。原图有鱼子西地名，山脊与从鱼子西向东北望见的雅拉雪山吻合。",
+    "height": 760,
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceType": "unsplash",
+    "takenOn": "2026-07-06",
+    "title": "Man in white pants gazes at mountains and yaks",
+    "url": "https://unsplash.com/photos/man-in-white-pants-gazes-at-mountains-and-yaks-HIiXWx5ayX8",
+    "width": 507
   },
   "zhengyan-pools": {
     "alt": "争艳池一带的钙华彩池、栈道和两侧的森林",
@@ -1119,6 +1741,23 @@
     "takenOn": "2023-04-30",
     "title": "20230430 Hua Hu, Zoigê.jpg",
     "url": "https://commons.wikimedia.org/wiki/File:20230430_Hua_Hu,_Zoig%C3%AA.jpg",
+    "width": 900
+  },
+  "zoige-yellow-river-bend": {
+    "alt": "若尔盖九曲黄河第一湾，宽阔的河道在草滩两侧并排伸向远处，近岸有一条公路",
+    "author": "Liuxingy",
+    "caption": "近处的公路沿河岸延伸。隔着草滩，远处的河道又折了回来",
+    "dateEvidence": "维基共享资源文件页作者自摄日期和原片 Canon EOS 800D 的 EXIF DateTimeOriginal 均为 2023-08-11 10:51:42。",
+    "height": 600,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "integrity": "sha256-jwzWVa19JT6dAl0x6bzQWhWorFr4lkrUL/TSwN/cUOI=",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/58/%E8%8B%A5%E5%B0%94%E7%9B%96_%E9%BB%84%E6%B2%B3%E4%B9%9D%E6%9B%B2%E7%AC%AC%E4%B8%80%E6%B9%BE%E6%99%AF%E5%8C%BA_03.jpg"
+    },
+    "takenOn": "2023-08-11",
+    "title": "若尔盖 黄河九曲第一湾景区 03.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E8%8B%A5%E5%B0%94%E7%9B%96_%E9%BB%84%E6%B2%B3%E4%B9%9D%E6%9B%B2%E7%AC%AC%E4%B8%80%E6%B9%BE%E6%99%AF%E5%8C%BA_03.jpg",
     "width": 900
   }
 }

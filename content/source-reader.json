@@ -1,0 +1,1053 @@
+{
+  "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "站点介绍和原文说明为作者团队所写，未查见明确禁止整页阅读。只引用原文，水印和全文留在原站。",
+    "terms": [
+      "https://aumjumma.com/?travel_view=about"
+    ],
+    "verified": "原站 Day 4 标题 #0d82，两端均落在视口内。该节第 6、7、8 图可见。",
+    "narrow": true,
+    "limits": "向上回看第 4、5 图有其他江弯机位，未混用。"
+  },
+  "https://cthks.com/20261214/161690": {
+    "mode": "gallery",
+    "reviewed": "2026-12-28",
+    "rights": "报社版权声明第 1 条欢迎注明出处链接整页。第 2 条保留部分图片许可要求，不能单独取图。署摄影者和中華時報 China Times。",
+    "terms": [
+      "https://www.cthks.com/%E9%9A%B1%E7%A7%81%E6%AC%8A%E6%94%BF%E7%AD%96"
+    ],
+    "verified": "无脚本时为 150px 占位。只允许原页运行脚本的隔离框架内，桌面与窄屏实际滚动到第 18、20 图，原文自带照片均解码为 1200 × 900。",
+    "narrow": true,
+    "limits": "加载依赖报社原文的延迟加载与第三方图床。只记文章地址。"
+  },
+  "https://lionhill2000.blogspot.com/2026/05/70p.html": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "原页未见作者明确限制整页转引。平台条款要求尊重他人内容权利，只打开带作者署名和原页导航的原站。",
+    "terms": [
+      "https://policies.google.com/terms?hl=zh-CN"
+    ],
+    "verified": "正文第 21 图的图注、作者、日期已核，按正文计数。两端实际滚到该图核对解码和可见性。",
+    "narrow": true,
+    "limits": "原站没有到单图的锚点。窄屏正文照片 328px。"
+  },
+  "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《仙乃日流星》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2023/06/22/11476/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《气辉与银河》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《银河落九曲》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《血色贡嘎》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《凝望星空的眼睛》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登，未见原站整页展示禁条。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "匿名双端看到《雪巅织锦》的单幅主图、作者与拍摄信息。",
+    "narrow": true,
+    "limits": "另两张峰顶较小或人物入画，未另收。"
+  },
+  "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/?p=10944": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《贡嘎与黄道光》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/?p=11891": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《星光织梦》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/?p=12060": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《山火映贡嘎》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/?p=13104": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://nightchina.net/?p=13497": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
+    "terms": [
+      "https://nightchina.net/联系投稿/"
+    ],
+    "verified": "双端实见《星耀雅拉》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "独立游记。作者栏和站点版权署名最果て放浪記，未见禁止转载、普通链接或展示原站的明确条款，不另用单图。",
+    "terms": [
+      "https://saihate-travel.com/?p=7513",
+      "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
+    ],
+    "verified": "#toc6 仁康古街第 1 图，窗框、檐角和临街墙面可辨。两端均落在小节标题，实际核到所列照片。",
+    "narrow": true,
+    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
+  },
+  "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "独立游记。作者栏和站点版权署名最果て放浪記，未见禁止转载、普通链接或展示原站的明确条款，不另用单图。",
+    "terms": [
+      "https://saihate-travel.com/?p=7513",
+      "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
+    ],
+    "verified": "#toc4 甘孜寺，第 1 图为山坡寺院，第 4 图为从寺院看到的城边田地。两端均落在小节标题，实际核到所列照片。",
+    "narrow": true,
+    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
+  },
+  "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "独立游记。作者栏和站点版权署名最果て放浪記，未见禁止转载、普通链接或展示原站的明确条款，不另用单图。",
+    "terms": [
+      "https://saihate-travel.com/?p=7513",
+      "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
+    ],
+    "verified": "#toc9 第 3 天行程，取该节第 2 图街景，剔除第 1 图河谷与第 3 图酒店。两端均落在小节标题，实际核到所列照片。",
+    "narrow": true,
+    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
+  },
+  "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "作者本人具名行程记录。原文、题署和站点版权栏未见禁止整页引用的条款，无图片再使用许可。",
+    "terms": [],
+    "verified": "原站 #toc10 指向短線，两端落到标题。小节第 5、8、12 图分别实见珍珠海、冲古寺和草甸。",
+    "narrow": true,
+    "limits": "原站地图子框架未加载，不影响照片。"
+  },
+  "https://sourcexu.com/yubeng": {
+    "mode": "gallery",
+    "reviewed": "2026-12-28",
+    "rights": "关于页保留版权，未取得相册作品转载许可，也未查得禁止链接或整页框架的文字。",
+    "terms": [
+      "https://sourcexu.com/about"
+    ],
+    "verified": "空权限仅站名、导航，没有相册。只允许脚本后，滚动至第 14 图，替代文字准确匹配雨崩冰湖全景，双端均解码并在视口内命中。",
+    "narrow": true,
+    "limits": "仅本站此页需 allow-scripts。相册按滚动位置增减页面节点，窄屏解码后节点序号可能变化。"
+  },
+  "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "原页未见作者明确限制整页转引。平台条款要求尊重他人内容权利，只打开带作者署名和原页导航的原站。",
+    "terms": [
+      "https://policies.google.com/terms?hl=zh-CN"
+    ],
+    "verified": "正文第 2 图的图注、作者、日期已核，按正文计数。两端实际滚到该图核对解码和可见性。原版在窄屏宽 1200px，改用作者同一篇的 Blogger 手机版。360px 屏图宽 332px。",
+    "narrow": true,
+    "limits": "原站没有到单图的锚点。"
+  },
+  "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "作者的博客署名为王傳，正文与同站检索未见禁止转载、链接或原站阅读。平台要求尊重原有权利，未获图片使用许可。",
+    "terms": [
+      "https://policies.google.com/terms?hl=zh-CN"
+    ],
+    "verified": "Blogger 原文手机版。两端打开后在正文首图，手机图片宽 332px，首图下方的署名游记图注标有日期和 08:55。",
+    "narrow": true,
+    "limits": "原版固定宽 1200px。博客手机版同日同图。"
+  },
+  "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "作者个人行记，历史正文未见禁止整篇转载、框架或普通链接的声明。可检索范围有限。",
+    "terms": [],
+    "verified": "英文游记正文和首图可见。窄屏首图距顶 1320px。部分 WordPress 样式及第三方组件未载入。",
+    "narrow": true,
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+  },
+  "https://www.8264.com/youji/5700388.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 17052 字。正文出现相关地点或路段。本地湾仅匹配中途客栈及相邻路段，未命中本地湾三字。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5704705.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 5411 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5708956.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 4840 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5715824.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "两端标题、作者和行程可读。正文第 48 图所在的图片区在整页沙箱内显示为重复占位。",
+    "narrow": false,
+    "limits": "原站另开能看到第 48 图。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5722090.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 1958 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5728607.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 3411 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5736136.html#:~:text=我们在城内上游江边的一家酒店入住": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 11096 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5738257.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 2506 字。正文出现相关地点或路段。可见理小路和雷神王，未命中二道桥三字。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5739736.html#:~:text=明永冰川": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 3735 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.8264.com/youji/5742037.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+    "terms": [
+      "https://www.8264.com/about-contact.html"
+    ],
+    "verified": "可见题头和游记。长段合计 2008 字。正文出现相关地点或路段。",
+    "narrow": false,
+    "limits": "原照为重复占位，具体图号未实见。窄屏固定宽 980px，需横向滚动。"
+  },
+  "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "署名 CY 的行程原文，未见明令禁止转载、链接或在原页阅读。保留原站页面与图注，不单取媒体。",
+    "terms": [
+      "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
+      "https://www.chekyang.com/musings/travelling/"
+    ],
+    "verified": "第 2 图的图注明示碧塔海，过了前一张属都湖栈道。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "narrow": true,
+    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+  },
+  "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "署名 CY 的行程原文，未见明令禁止转载、链接或在原页阅读。保留原站页面与图注，不单取媒体。",
+    "terms": [
+      "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
+      "https://www.chekyang.com/musings/travelling/"
+    ],
+    "verified": "第 1 图的图注明示属都湖，画面木屋和围栏可见。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "narrow": true,
+    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+  },
+  "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "原站署名 CY，未查见禁止整页阅读的条款。不引用独立媒体或视频。",
+    "terms": [
+      "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/"
+    ],
+    "verified": "文章第 1、7、8 图双端实见，取大峡谷一张。原生 #attachment_37537，实测第 8 图上沿在双端框内 4px。",
+    "narrow": true,
+    "limits": "原站同时包含其他媒体，只核照片。"
+  },
+  "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "署名 CY 的行程原文，未见明令禁止转载、链接或在原页阅读。保留原站页面与图注，不单取媒体。",
+    "terms": [
+      "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
+      "https://www.chekyang.com/musings/travelling/"
+    ],
+    "verified": "第 1 图为完整江湾，原站下方另有红色平台。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "narrow": true,
+    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+  },
+  "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "署名 CY 的行程原文，未见明令禁止转载、链接或在原页阅读。保留原站页面与图注，不单取媒体。",
+    "terms": [
+      "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
+      "https://www.chekyang.com/musings/travelling/"
+    ],
+    "verified": "第 2 图宽幅说明下可见红色步道和圆台，此图为竖幅。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "narrow": true,
+    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+  },
+  "https://www.cthks.com/20261220/162384": {
+    "mode": "gallery",
+    "reviewed": "2026-12-28",
+    "rights": "报社版权声明第 1 条欢迎注明出处链接整页。第 2 条保留部分图片许可要求，不能单独取图。署摄影者和中華時報 China Times。",
+    "terms": [
+      "https://www.cthks.com/%E9%9A%B1%E7%A7%81%E6%AC%8A%E6%94%BF%E7%AD%96"
+    ],
+    "verified": "无脚本时为 150px 占位。只允许原页运行脚本的隔离框架内，桌面与窄屏实际滚动到第 7、21 图，原文自带照片均解码为 1200 × 900。",
+    "narrow": true,
+    "limits": "加载依赖报社原文的延迟加载与第三方图床。只记文章地址。"
+  },
+  "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html": {
+    "mode": "page",
+    "reviewed": "2026-12-28",
+    "rights": "四川教育在线的机构介绍及原稿现存证据无明确转载、框架或链接禁条，稿件署学校提供者。",
+    "terms": [
+      "https://www.scjyxw.com/about/index.html"
+    ],
+    "verified": "7 个不同图位解码，桌面可读，窄屏页面固定 1000px，主图宽 600px。",
+    "narrow": false,
+    "limits": "窄屏需要水平滚动。"
+  },
+  "https://www.scph.cn/media/3222216": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3222216、署名 刘学懿、拍摄日期 2023-07-17 相符。署名距原页顶部分别约 687、930px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3351235": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3351235、署名 薛良全、拍摄日期 2024-05-31 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3351310": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3351310、署名 肖飚、拍摄日期 2023-10-23 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3366608": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3366608、署名 李孝鑫、拍摄日期 2023-10-28 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3389602": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3389602、署名 华小峰、拍摄日期 2024-08-21 相符。署名距原页顶部分别约 599、754px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3390616": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3390616、署名 李强、拍摄日期 2024-08-24 相符。署名距原页顶部分别约 687、974px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3414227": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3414227、署名 陈子卓、拍摄日期 2023-10-31 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3421977": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3421977、署名 刘国兴、拍摄日期 2024-11-01 相符。署名距原页顶部分别约 907、1546px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3422725": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3422725、署名 周静、拍摄日期 2024-11-09 相符。署名距原页顶部分别约 643、842px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3423561": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3423561、署名 向真、拍摄日期 2024-11-09 相符。署名距原页顶部分别约 555、534px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3423765": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3423765、署名 向真、拍摄日期 2024-11-10 相符。署名距原页顶部分别约 555、534px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3423945": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3423945、署名 王小明、拍摄日期 2024-11-17 相符。署名距原页顶部分别约 599、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3426342": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3426342、署名 张元戎、拍摄日期 2024-05-23 相符。署名距原页顶部分别约 687、974px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3439666": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3439666、署名 韦洪涛、拍摄日期 2023-10-29 相符。署名距原页顶部分别约 1039、1744px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3446858": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3446858、署名 彭银高、拍摄日期 2024-12-03 相符。署名距原页顶部分别约 555、622px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3538861": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3538861、署名 郝东磊、拍摄日期 2025-05-18 相符。署名距原页顶部分别约 731、1084px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3544427": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3544427、署名 张家坤、拍摄日期 2025-05-25 相符。署名距原页顶部分别约 577、666px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3553330": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3553330、署名 张家坤、拍摄日期 2025-06-07 相符。署名距原页顶部分别约 599、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3563071": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3563071、署名 杨志愚、拍摄日期 2025-06-29 相符。署名距原页顶部分别约 577、710px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3576879": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3576879、署名 郝东磊、拍摄日期 2025-07-27 相符。署名距原页顶部分别约 599、666px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3576880": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3576880、署名 郝东磊、拍摄日期 2025-07-27 相符。署名距原页顶部分别约 599、666px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3601089": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3601089、署名 沈军、拍摄日期 2022-07-26 相符。署名距原页顶部分别约 577、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3617025": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3617025、署名 黄加荣、拍摄日期 2025-10-30 相符。署名距原页顶部分别约 577、644px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3623710": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3623710、署名 马再鸣、拍摄日期 2025-11-09 相符。署名距原页顶部分别约 577、622px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3631365": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3631365、署名 庄永进、拍摄日期 2025-11-10 相符。署名距原页顶部分别约 643、842px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3631371": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3631371、署名 庄永进、拍摄日期 2025-11-09 相符。署名距原页顶部分别约 665、930px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3631373": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3631373、署名 庄永进、拍摄日期 2025-11-10 相符。署名距原页顶部分别约 687、952px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3635231": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3635231、署名 安咏涛、拍摄日期 2025-11-30 相符。署名距原页顶部分别约 599、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3635307": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3635307、署名 沈军、拍摄日期 2025-11-29 相符。署名距原页顶部分别约 599、732px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3639813": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3639813、署名 张晗、拍摄日期 2025-11-29 相符。署名距原页顶部分别约 555、622px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3673856": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3673856、署名 郝东磊、拍摄日期 2026-02-17 相符。署名距原页顶部分别约 577、644px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3697733": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3697733、署名 何涛、拍摄日期 2025-11-19 相符。署名距原页顶部分别约 863、1436px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3732244": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3732244、署名 曾春海、拍摄日期 2026-04-27 相符。署名距原页顶部分别约 577、644px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3733680": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3733680、署名 李向雨、拍摄日期 2026-05-24 相符。署名距原页顶部分别约 643、886px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3741741": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3741741、署名 朱志宏、拍摄日期 2026-06-10 相符。署名距原页顶部分别约 643、820px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3759267": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3759267、署名 黄健、拍摄日期 2026-07-10 相符。署名距原页顶部分别约 577、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3760092": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3760092、署名 朱志宏、拍摄日期 2026-07-15 相符。署名距原页顶部分别约 643、820px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3769844": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3769844、署名 沈军、拍摄日期 2025-07-29 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3772067": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3772067、署名 周利庚、拍摄日期 2026-08-09 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3777539": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3777539、署名 廖辉、拍摄日期 2025-08-02 相符。署名距原页顶部分别约 687、952px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3778732": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3778732、署名 李旭、拍摄日期 2026-08-20 相符。署名距原页顶部分别约 687、930px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3842000": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3842000、署名 朱志宏、拍摄日期 2026-09-05 相符。署名距原页顶部分别约 665、908px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3866197": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3866197、署名 唐磊、拍摄日期 2026-09-23 相符。署名距原页顶部分别约 555、600px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3874102": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3874102、署名 郭竞翔、拍摄日期 2026-10-02 相符。署名距原页顶部分别约 643、776px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3880096": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3880096、署名 吴聃、拍摄日期 2026-10-07 相符。署名距原页顶部分别约 599、688px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3884348": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3884348、署名 林建、拍摄日期 2026-10-15 相符。署名距原页顶部分别约 599、710px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3886645": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3886645、署名 刘建强、拍摄日期 2025-11-04 相符。署名距原页顶部分别约 643、886px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.scph.cn/media/3887878": {
+    "mode": "caption",
+    "reviewed": "2026-12-28",
+    "rights": "购买方协议限制使用媒资作品。页面与已核协议未见对原站整页的访问禁条。仅在读者点击后阅读原站图说，不复制图片、索取授权或操作购买。",
+    "terms": [
+      "https://www.scph.cn/media/3773666"
+    ],
+    "verified": "在 1040、360 宽度均读到原站图说，编号 3887878、署名 朱志宏、拍摄日期 2026-10-29 相符。署名距原页顶部分别约 621、842px。",
+    "narrow": true,
+    "limits": "只验图说。主预览不计为已显示的照片。"
+  },
+  "https://www.sina.cn/news/detail/5293886269561084.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+    "terms": [
+      "https://corp.sina.com.cn/chn/copyright.html"
+    ],
+    "verified": "可见博主署名及与地点相符的原帖文字。长段合计 916 字，含目标地名。",
+    "narrow": true,
+    "limits": "无独立文章大标题，原站帖子式展示，照片未显示。"
+  },
+  "https://www.sina.cn/news/detail/5309468019785945.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+    "terms": [
+      "https://corp.sina.com.cn/chn/copyright.html"
+    ],
+    "verified": "博主署名、木雅白塔的地名短句及日期说明可见，具体地点只在 7 字短句命中。",
+    "narrow": true,
+    "limits": "正文极短，另有标签和链接，原图未显示，阅读价值有限。"
+  },
+  "https://www.sina.cn/news/detail/5309780285458525.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+    "terms": [
+      "https://corp.sina.com.cn/chn/copyright.html"
+    ],
+    "verified": "可见博主署名及与地点相符的原帖文字。长段合计 138 字，含目标地名。",
+    "narrow": true,
+    "limits": "无独立文章大标题，原站帖子式展示，照片未显示。"
+  },
+  "https://www.sina.cn/news/detail/5313071343994950.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+    "terms": [
+      "https://corp.sina.com.cn/chn/copyright.html"
+    ],
+    "verified": "可见博主署名及与地点相符的原帖文字。长段合计 105 字，含目标地名。",
+    "narrow": true,
+    "limits": "无独立文章大标题，原站帖子式展示，照片未显示。"
+  },
+  "https://www.sina.cn/news/detail/5346785352484784.html": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+    "terms": [
+      "https://corp.sina.com.cn/chn/copyright.html"
+    ],
+    "verified": "可见博主署名及与地点相符的原帖文字。长段合计 432 字，含目标地名。",
+    "narrow": true,
+    "limits": "无独立文章大标题，原站帖子式展示，照片未显示。"
+  },
+  "https://www.worldjournal.com/wj/story/124749/9303902": {
+    "mode": "text",
+    "reviewed": "2026-12-28",
+    "rights": "目标原页面历史记录为保留权利；官网副刊投稿说明规定向本报和报系授权。未查到适用于这一 2025 年秋邓丽供图网页的特定转载或框架禁令。",
+    "terms": [
+      "https://www.worldjournal.com/page/topic/17652%3Fzh-cn"
+    ],
+    "verified": "可见标题和文章。长段共 4974 字，正文包含鶴慶、東草海、恩來湖。目标段桌面宽 489px，窄屏宽 326px。",
+    "narrow": true,
+    "limits": "无大图。桌面整页宽 1125px，正文区完整，窄屏适配。"
+  }
+}

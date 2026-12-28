@@ -458,20 +458,15 @@
 }
 
 
-/* Public photo references are plain links, never thumbnails or remote frames. */
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-references{margin:12px 0 15px;padding-block:9px;border-block:1px solid var(--atlas-line)}
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-references :is(h2,h3){margin:0 0 6px;font-size:.9rem}
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-list a{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;
-  padding:7px 8px;border:1px solid var(--atlas-line);border-radius:6px;color:var(--atlas-action);
-  font-size:.83rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere;
+/* Source citations share the existing bibliography. */
+#hengduan-atlas .external-photo-list{display:grid;gap:5px;margin:5px 0 0;padding:0;list-style:none;min-width:0}
+#hengduan-atlas .external-photo-list a{
+  display:grid;align-content:center;gap:2px;padding:3px 0;min-height:44px;line-height:1.5;
+  font-size:.82rem;text-decoration:none;color:var(--water);overflow-wrap:anywhere
 }
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-list a:is(:hover,:focus-visible) span:first-child{
-  text-decoration:underline;text-underline-offset:.16rem;
-}
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-list small{grid-column:1;font-size:.72rem;color:var(--atlas-muted)}
-#hengduan-atlas :is(.panel,#ha-column-view) .external-photo-arrow{grid-area:1/2/3/3;padding-inline:1px}
+#hengduan-atlas .external-photo-list a span{text-decoration:underline;text-underline-offset:.16em}
+#hengduan-atlas .external-photo-list a span:after{content:" ↗";font-size:.85em;white-space:pre}
+#hengduan-atlas .external-photo-list small{font-size:.76rem;color:var(--muted)}
 #hengduan-atlas .sight-distance.sight-key::before{
   content:"";position:absolute;top:-4px;left:22%;right:22%;border-top:2px dashed #fff4d7;
   filter:drop-shadow(0 1px 1px #142821)

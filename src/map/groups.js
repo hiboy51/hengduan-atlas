@@ -415,19 +415,22 @@ function groupDetailText(member){
   if(groupDetailCore(member)||member?.place&&demSource['core-'+member.place]) return '进入高清近景';
   return selectedGroup()?.regionalScale?'聚焦所在源区':'局部近看';
 }
-function groupReferences(entries){
+function groupReferences(entries,photos){
   const footer=document.createElement('details');
   footer.className='article-references group-references';
+  footer.addEventListener('toggle',scheduleNavigationSnapshot);
   const label=document.createElement('summary');
   label.textContent='资料来源';
   footer.append(label);
   const links=document.createElement('div');
   for(const [name,href] of entries){
-    const link=document.createElement('a');
-    link.href=href;
-    link.textContent=name;
-    links.append(link);
+    // A report may cover several members. Only a matching, numbered
+    // photograph supersedes its short citation in the group bibliography.
+    const number=name.match(/（第 \d+ 图）$/)?.[0];
+    if(number&&photos.some(photo=>photo.url===href&&photo.title.endsWith(number)))continue;
+    links.append(sourceReference(href,name));
   }
+  appendPhotoSources(links,photos);
   footer.append(links);
   return footer;
 }
@@ -458,10 +461,10 @@ function renderGroupReading(){
   if(member){
     placeFacts.dataset.kind=member.kind||places[member.place]?.[1]||'site';
     placeFacts.hidden=false;
-    placeFacts.append(...landmarkPhotos(member.place||member.id,member));
     const elevation=groupMemberElevation(member,group);
     if(elevation)placeFacts.append(elevationFigure(elevation));
     placeFacts.append(description);
+    renderStationPhotos(member.place||member.id,member);
   }else if(elevations.length){
     placeFacts.append(description);
     if(group.road){
@@ -543,7 +546,8 @@ function renderGroupReading(){
   const heightSources=elevations.map(([item,{source,url,method}])=>[method==='grid'?source:item.label+'海拔 · '+source,url]);
   const refs=[...memberSource,...group.sources,...heightSources,...imagerySources];
   const listed=new Set();
-  host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url))));
+  const photos=member?stationPhotos(member.place||member.id).references:[];
+  host.append(groupReferences(refs.filter(([,url])=>url&&!listed.has(url)&&listed.add(url)),photos));
   if(member){
     addConnections(member.place||member.id);
     addNearbyLandmarks(member.place||member.id);

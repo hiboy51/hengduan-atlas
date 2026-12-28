@@ -131,16 +131,6 @@ const columnPhotoLinks={
       "dateEvidence": "新华网 2025-11-22《白族扎染：指尖流转蓝白韵》第 1 图，整组图均标 11 月 21 日同一染坊现场。无登录实看本图和署名。白族扎染技艺传承人段银妹（左）和手工艺人段利兰在周城村“璞真染坊”拆花（11月21日摄）。"
     }
   },
-  "dulong-portrait": {
-    "1": {
-      "role": "illustration",
-      "title": "航拍独龙江公路，山腰一段路接连拐弯（第 1 图）",
-      "source": "刘冉阳 · 中国新闻网",
-      "url": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
-      "takenOn": "2023-12-07",
-      "dateEvidence": "正文首幅署名实拍，贡山县城向西进入独龙江峡谷的首段之后。中新网图注明 2023 年 12 月 7 日、无人机、独龙江公路及刘冉阳署名。仅为沿线山腰，不把它定位成洞口或特定村寨。"
-    }
-  },
   "gangtuo-bags": {
     "2": {
       "role": "illustration",
@@ -154,11 +144,11 @@ const columnPhotoLinks={
   "baizha-monkeys": {
     "1": {
       "role": "illustration",
-      "title": "白扎盐场，圆池边露出一圈碎石（第 4 图）",
-      "source": "朱天羽 · 中国摄影家协会网",
-      "url": "https://www.cpanet.org.cn/detail_news_135711.html",
-      "takenOn": "2023-07-24/2023-07-30",
-      "dateEvidence": "8 月 7 日原文明确系首届中国野生动物摄影大展期间赴囊谦的采风作品，主办方 https://www.cpanet.org.cn/detail_news_135618.html 于 2023 年 7 月 26 日发布活动期为 7 月 24 日至 30 日。未给单图确切日。"
+      "title": "木栈道旁，弧形的池沿镶着一道白边（第 5 图）",
+      "source": "Tang Rufeng · 新华社",
+      "url": "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html",
+      "takenOn": "2024-08-20",
+      "dateEvidence": "新华社英文原稿 2024 年 8 月 21 日刊出，第 5 图单独注明 8 月 20 日摄于囊谦白扎盐场，署 Xinhua/Tang Rufeng。无登录实看左侧木栈道和近处一排排弧形池沿。"
     },
     "2": {
       "role": "illustration",
@@ -167,44 +157,6 @@ const columnPhotoLinks={
       "url": "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml",
       "takenOn": "2023-06-03",
       "dateEvidence": "《青海日报》2023-06-05《白扎林场邂逅野生藏猕猴》无登录实看第 2 图「休憩」，图组总注记者 6 月 3 日在白扎林场，三人共同署名。与 2024 年久安同行的那次记录分开。"
-    }
-  },
-  "zoige-oxbow": {
-    "1": {
-      "role": "illustration",
-      "title": "班佑村在国道 213 和河水之间，最左边还有一条在建的路（视频下第 2 图）",
-      "source": "李强、黄潇、熊晓雨 · 四川在线",
-      "url": "https://sichuan.scol.com.cn/ggxw/202610/83344499.html",
-      "takenOn": "2026-10-14",
-      "dateEvidence": "《班佑河畔迎曙光 追寻长征不朽印记》2026-10-23，署名三名记者。开头记 10 月 14 日拂晓在班佑河拍摄。视频后第 1 图记者在河畔拍日出，实看第 2 图单图注班佑河在右、国道 213 居中、在建张汶高速在左。按同组此次拍摄记日，单图没有另署个人和日期。已无登录实看。"
-    }
-  },
-  "jikayi-stones": {
-    "1": {
-      "role": "illustration",
-      "title": "独木梯上方，一扇小窗透进光来（第 3 图）",
-      "source": "张立峰 · 四川在线",
-      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
-      "takenOn": "2026-12-09",
-      "dateEvidence": "2026-12-11 四川在线原稿第 1 图为考古人员，第二、第三图均署张立峰。正文记 12 月 9 日记者走访基卡依村，紧接着两张现场照片夹叙「9号当天」李宥到访、拥初示范。按此次走访核日期，单图无另标日期。已无登录实看第 3 图「拥初带游客体验碉楼攀爬」。"
-    },
-    "2": {
-      "role": "illustration",
-      "title": "从门槛右边看起，几排扁石一直叠到门楣旁（第 2 图）",
-      "source": "张立峰 · 四川在线",
-      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
-      "takenOn": "2026-12-09",
-      "dateEvidence": "2026-12-11 四川在线原稿第 1 图为考古人员，第二、第三图均署张立峰。正文记 12 月 9 日记者走访基卡依村，紧接着两张现场照片夹叙「9号当天」李宥到访、拥初示范。按此次走访核日期，单图无另标日期。已无登录实看第 2 图「罕额依古碉」。"
-    }
-  },
-  "lugu-shores": {
-    "3": {
-      "role": "illustration",
-      "title": "女神湾，右下角是一条船，左上方靠岸的浅水里是熊勤犁（第 2 图）",
-      "source": "韦维 · 四川在线",
-      "url": "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
-      "takenOn": "2024-07-17/2024-07-19",
-      "dateEvidence": "2024-07-29 四川在线原稿署摄影韦维，正文总注 7 月 17 至 19 日跟随中国科学院成都生物研究所团队夏季科考。实看第 2 图「熊勤犁在泸沽湖女神湾潜水」，按这次现场的起讫日期登记，未推到其中某一天。匿名原页，首图为泸沽湖全景。"
     }
   },
   "chola-roadmen": {
@@ -233,16 +185,6 @@ const columnPhotoLinks={
       "url": "https://www.meipian.cn/5fpr31bq",
       "takenOn": "2025-08-07",
       "dateEvidence": "蒹葭《云南行，大理鹤庆县银匠村》文首自署摄影，作品时间写作 20250807。正文从「鹤庆银匠村」墙绘起数，未计播放器封面。第 18 图在「走进新华银匠村」段前，墙上写着「手工银器」。"
-    }
-  },
-  "salt-and-caravan-valleys": {
-    "3": {
-      "role": "illustration",
-      "title": "加达村的盐棚里，细长的白色盐柱悬在水面上（第 2 图）",
-      "source": "任思雨 · 中国新闻网",
-      "url": "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml",
-      "takenOn": "2026-09-09/2026-09-18",
-      "dateEvidence": "任思雨随「石榴花开·籽籽同心」采访团走进芒康县加达村，第 2 图署名任思雨，图注为古盐田棚架上的盐柱。昌都发布记载 2026 年 9 月 9 日采访活动启动，并点名任思雨。中国西藏新闻网记载活动持续到 9 月 18 日。按随团采访区间登记，单图未标具体拍摄日。"
     }
   },
   "zhubalong-banks": {

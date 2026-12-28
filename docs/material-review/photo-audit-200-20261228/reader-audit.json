@@ -1,0 +1,3166 @@
+{
+  "reviewed": "2026-12-28",
+  "method": [
+    "以完整网址去重，保留原生锚点。uses 标注地点与专题的实际入口。页面署名和图号保存在 content/external-landmark-photos.js 与 content/column-photo-links.js 中。旧页历史证据按 prior.json 逐项追溯。",
+    "rights 由 1 起，指向本表 rules 的许可判断，terms 为另查的条款和原站例页。未发现禁条只作整页审查线索，未视为图像或文字转载许可。原页明确限制转载、框架或使用的，不在图集内打开。限制普通链接及供稿关系存疑的逐项追溯。",
+    "page 为禁脚本原站页，gallery 为额外核准脚本的 3 个原站页，text 在框架中读到原文但不能可靠显示目标图，caption 可读原站图说，不能据此认定主图可见。逐网址复核见 content/source-reader.json。external 只开原站，withdrawn 撤下。初步评估与后来实测不同时以 result 为准。",
+    "无登录 Chromium 1040×740 与 360×670。由本机空白页实际点击打开原站，不模拟已登录权限。检查浏览器拒绝、原文内容、日期、署名、实际目标照片和版面，停在原站限制处。检查字段只存指标和校核结果。非弹窗记录的 checks 是本轮整页测试过的组合，空缺表示无本轮框架实测记录，不能理解为全部重新看过原图。",
+    "C视觉最初抽查 3 个商品页，主预览高度为零。后逐页复核两端的原站编号、拍摄日期、图说与署名，仅启用图说阅读。新华影像网抽样收到 SAMEORIGIN，同站未逐页尝试。访问规则不许、拒绝框架或同站样本已拒绝时不绕过。",
+    "美篇按用户协议索引与前次核对记录复核。自动审批拒绝了 3 条原帖的匿名浏览尝试，提示协议 7.2 的书面同意与使用限制。未重试，不对该站作本轮图像复看、复制或框架展示的声明。"
+  ],
+  "counts": {
+    "external": 133,
+    "withdrawn": 22,
+    "page": 28,
+    "gallery": 3,
+    "text": 16,
+    "caption": 48
+  },
+  "rightsQueries": [
+    "site:8264.com 用户协议 版权 转载 网站链接 镜像 框架 8264 户外",
+    "美篇 用户协议 未经书面同意 不得 链接 框架 镜像 转载 官方 meipian.cn 服务协议",
+    "site:2bulu.com 两步路 用户协议 知识产权 转载 链接 框架 镜像 网页",
+    "site:ctrip.com 携程网站服务条款 不得 链接 深层链接 框架 frame 未经 书面 许可",
+    "site:nightchina.net 夜空中国 版权 转载 使用 授权 图片 链接",
+    "site:scph.cn C视觉 摄影 版权 声明 链接 镜像 许可",
+    "site:tsinghua.edu.cn 清华大学 网站 版权 链接 网页框架 未经许可 镜像",
+    "site:gingkoc.edu.cn 网站声明 转载 镜像 版权 银杏酒店管理学院",
+    "site:news.cn 新华网 版权声明 网页 链接 框架 镜像 不得 擅自",
+    "site:meipian.cn/1000 美篇用户协议 \"链接\" \"镜像\" 非法抓取 网页 嵌套 复制 转发 7.1",
+    "site:meipian.cn/1000 \"页面\" \"展示\" 美篇 用户协议 \"6.1\" 外部链接 传播 禁止",
+    "site:2bulu.com/about/terms_use.htm 链接 镜像 复制 第三方 未经 书面许可 展示 两步路",
+    "site:8264.com \"未经\" \"转载\" 8264 版权声明 用户协议 网站声明 本网站内容 镜像 资料",
+    "site:you.ctrip.com/htmlpages/eula.html 携程攻略社区用户协议 转载 非商业",
+    "site:ctrip.com 携程 \"框架\" \"链接\" 携程网站 不得 使用 frame 网站链接 网站条款",
+    "site:nightchina.net \"转载\" \"授权\" 夜空中国 图片 未经 许可",
+    "site:news.cn/linktous.htm 链接 首页 框架 网页 新华网 我要链接 目的",
+    "site:2bulu.com 两步路 \"链接\" \"镜像\" 用户 不得 复制 展示 内容",
+    "site:meipian.cn/1000 \"7.1\" \"展示\" \"书面许可\" “美篇” \"分享、转发\" 第三方",
+    "site:meipian.cn/1000 \"7.2\" \"7.3\" 链接 网页 展示 源网页 数据 \"同意\"",
+    "site:2bulu.com/about/terms_use.htm \"第三方\" \"未经\" \"内容\" 商业用途 复制 展示 软件 两步路 禁止",
+    "8264户外网 网站 \"版权声明\" 未经授权 镜像 用户服务协议 页脚 户外资料网",
+    "site:qxcm.tsjc.tsinghua.edu.cn 版权 声明 未经授权 转载 清新时报 清新传媒",
+    "site:lygl.gingkoc.edu.cn 转载 未经许可 版权声明 网页 内容 成都银杏",
+    "site:worldjournal.com 世界新闻网 使用條款 \"框架\" 網頁 轉載 連結",
+    "site:qunar.com 去哪儿 法律声明 链接 框架 镜像 转载 未经",
+    "site:people.com.cn 人民网 版权声明 未经书面授权 禁止使用 镜像 链接",
+    "site:2bulu.com/about/terms_use.htm \"不得\" \"复制\" \"商业用途\" 网站 材料 个人 两步路 本公司 产权 展示",
+    "site:scph.cn \"链接\" \"镜像\" C视觉 用户服务协议 网站 展示 页面 嵌套",
+    "site:sohu.com 搜狐服务协议 未经 \"转载\" 信息内容 网站 嵌套 镜像 法律声明",
+    "site:sina.com.cn 新浪网站 版权声明 未经授权 转载 使用 链接 镜像 嵌入",
+    "site:wenxuecity.com 文学城 版权声明 转载 链接 框架 未经书面同意 使用条款",
+    "site:bjd.com.cn 北京日报客户端 版权声明 未经授权 转载",
+    "site:kunming.cn 版权声明 昆明信息港 转载 链接 镜像",
+    "site:66wz.com 温州网 版权声明 转载 链接 镜像",
+    "site:yunnan.cn 云南网 版权声明 链接 镜像 转载",
+    "site:ifeng.com 凤凰网 法律声明 链接 镜像 转载 原创 未经",
+    "site:cnhubei.com 荆楚网 版权声明 镜像 转载 书面授权",
+    "site:2bulu.com/about/terms_use.htm \"产品和材料\" \"个人\" 框架 建立链接 不得 复制 展示 五、 知识产权",
+    "site:scph.cn C视觉 用户服务协议 \"平台\" \"链接\" 书面许可 \"网页\" 媒资 复制 展示 C视觉",
+    "site:worldjournal.com 世界新聞網 轉載 前書面同意 內容 未經 版權 世界日報 服務條款",
+    "site:sohu.com 搜狐 网络服务使用协议 网站内容 未经书面 转载 网站 \"不得\" 权利声明 搜狐 自媒体",
+    "site:chexun.com 车讯网 版权声明 转载 来源 车讯网 未经",
+    "site:edehong.com 德宏网 版权声明 转载 原创",
+    "site:scjyxw.com 四川教育在线 版权声明 转载 未经 书面",
+    "site:thepaper.cn 澎湃新闻 未经授权 不得转载 原创 版权声明",
+    "site:peopleapp.com 人民日报客户端 转载 版权 声明 未经",
+    "site:ynxc.gov.cn 云南宣传网 版权声明 转载 原创 未经 授权",
+    "site:xiaopeng.com 小鹏社区 用户协议 未经 转载 分享 社区 内容 镜像",
+    "site:scph.cn \"未经\" \"平台\" \"转载\" C视觉 网站信息 C视觉用户注册协议 嵌入 提供链接",
+    "site:scph.cn \"不得以\" \"链接\" C视觉 平台展示内容 传播 用户服务协议",
+    "site:english.news.cn copyright \"frame\" hyperlink Xinhua terms conditions reproduction written permission",
+    "site:flickr.com/help forum \"iframe\" photo page embedding official embed flickr terms sharing photo pages no iframe",
+    "site:wenxuecity.com/aboutus/privacy.shtml \"frame\" \"link\" Website linking to this website WenxueCity frame",
+    "site:thepaper.cn \"澎湃新闻\" \"未经授权不得转载\" 澎湃版权声明 原创 文章 链接 转载内容",
+    "site:worldjournal.com 世界新闻网 \"未經\" \"授權\" \"轉載\" 世界新聞網 版權所有 轉載須知",
+    "site:peopleapp.com \"未经\" \"授权\" \"转载\" 人民日报社 客户端 记者 原创版权 转载声明",
+    "site:scjyxw.com \"未经\" \"转载\" 四川教育在线 本网稿件 版权声明",
+    "site:lsnu.edu.cn 乐山师范学院 网站版权声明 链接 未经 转载 马克思主义学院",
+    "WenXueCity terms \"frame\" \"Wenxuecity\" link frame display without permission terms of use",
+    "site:rulecenter.ctrip.com 携程 版权 \"框架\" 链接 iframe 禁止 网站 连结 转载",
+    "site:2bulu.com \"七、知识产权\" \"产品和材料\" 事先书面同意",
+    "site:worldjournal.com/wj/story/124749/9303902 \"版權\" \"轉載\" 鄧麗",
+    "site:thepaper.cn/newsDetail_forward_28640885 未经授权 转载 原创 雪山 图片 澎湃新闻",
+    "site:8264.com \"未经\" \"转载请\" 5704705 5738257 5736136 5728607 转载 8264",
+    "site:8264.com 禁止转载 安静的猫bike 远海云 星空20080808 青云游 心语关怀 作者 转载 本帖 作品",
+    "site:sourcexu.com 关于 版权 转载 授权 照片 图片 all rights reserved",
+    "site:wiseclaninstanland.blog copyright republish use permission frame Gary Wise blog",
+    "site:blog.ye11ow.me/terms 链接 许可 转载 禁止商业 图片",
+    "site:riowang.com viewer pictures Creative Commons noncommercial permission link pages",
+    "site:worldjournal.com 版權 內容授權 \"世界日報\" \"轉載\" 聯絡授權 世界新聞網 關於我們",
+    "site:flickr.com \"may not frame\" terms Yahoo Flickr SmugMug frame linking frame any portion",
+    "site:chinanews.com.cn 版权声明 授权 网站 链接 网页 镜像 中新网 网站链接",
+    "site:thepaper.cn 授权 services 澎湃新闻版权声明 \"未经\" 原创内容 申请授权 www.thepaper.cn",
+    "site:news.cn 新闻信息产品版权声明 新华社 互联网 用户 未经 转载 English 新华社条款",
+    "site:flickr.com/help/terms \"frame\" \"frame\" framing techniques hyperlink prior written consent literally",
+    "澎湃新闻 未经授权 禁止转载 授权码 未经澎湃新闻授权 不得转载 thepaper.cn copyright www.thepaper.cn 获取授权 版权 联系",
+    "site:tsjc.tsinghua.edu.cn 清新国新 张智超 冻结 达扎寺 作品 供稿",
+    "site:english.news.cn \"Copyright\" \"prior written consent\" Xinhua content reproduce republish",
+    "site:zk.cicphoto.com/cn/copyright.php 版权声明 链接 转载 镜像 网站 中国图片集团 网站网页 版权图片",
+    "site:scph.cn C视觉 服务协议 免责声明 网站权利 本平台 用户 禁止转载 网站链接",
+    "site:corp.sohu.com 版权声明 搜狐网 未经转载 内容版权 用户发布 图文",
+    "site:news.qq.com OR site:thepaper.cn \"未经许可\" \"澎湃新闻\" \"转载\" 版权声明 内容 开办 2014 澎湃 新闻版权 网站 客户端",
+    "泉州 清华大学 银杏 酒店 图文 学院 站点版权 转载 要求 lygl.gingkoc.edu.cn",
+    "site:news.cn \"All rights reserved\" Xinhua \"written permission\" website Xinhua English copyright statement",
+    "site:worldjournal.com 關於版權 轉授權 聯合知識庫 世界日報著作權 授權",
+    "site:thepaper.cn \"未经授权不得转载\" \"胥辉\" 达古 冰川 盖被子 2024",
+    "\"山外有山\" \"曾桥\" 中国摄影网 \"未经\" 版权所有 转载 摄影 原创 网站",
+    "\"格聂之眼\" \"李政\" 中国摄影网 版权 声明 转载 中国摄影网 链接",
+    "site:worldjournal.com 世界新闻网 \"著作權\" \"利用\" 會員條款 內容轉載 聯合報",
+    "site:worldjournal.com/terms 世界新聞網 服務條款 轉載 使用 網站",
+    "site:news.cn 媒体版权 新华社 \"不得转载\" \"严禁\" 新华社声明 新闻信息产品 未经授权",
+    "site:news.cn \"链接\" \"未经\" 新华社 版权声明 点击链接 转载",
+    "site:8264.com/about \"用户\" 版权声明 8264 媒体转载 联系我们 合作",
+    "site:scph.cn C视觉购买方许可协议 未经许可 不得使用数字内容 样图 展示 预览",
+    "中国唯一独龙族怒族自治县贡山走过七十载苦与甘 10月14日 电 刘冉阳 2026 中新社"
+  ],
+  "rules": [
+    {
+      "basis": "两步路用户协议知识产权章节 2、4 限制未经同意的商业使用、再发行、重新发布和传输。原帖作者授予平台的使用权不授予访客。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.2bulu.com/web/footer_column_info.htm?id=36"
+      ]
+    },
+    {
+      "basis": "四川在线服务协议第6条要求按获得的授权再用内容。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html"
+      ]
+    },
+    {
+      "basis": "署新华社或新华网的自有新闻作品，原图或稿件复用须获授权。新华网专页欢迎网站作普通链接。英文稿署新华社摄影记者，同样保留整篇外链。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "official-link-page-welcomes-links",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/linktous.htm"
+      ]
+    },
+    {
+      "basis": "署新华社或新华网的自有新闻作品，原图或稿件复用须获授权。新华网专页欢迎网站作普通链接。英文稿署新华社摄影记者，同样保留整篇外链。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "official-link-page-welcomes-links",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/linktous.htm",
+        "https://www.news.cn/copyrightad.htm"
+      ]
+    },
+    {
+      "basis": "小鹏社区规范禁止在社区未经许可使用他人材料。未查到本帖作者具体限制站外展示完整原网页的声明。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://bbs.xiaopeng.com/article/63299"
+      ]
+    },
+    {
+      "basis": "北京日报集团的服务条款及版权说明将擅自转载、复制等列为受限。该篇署北京晚报摄影者。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.bjd.com.cn/common/service.shtml",
+        "https://news.bjd.com.cn/common/aboutcontact.html"
+      ]
+    },
+    {
+      "basis": "作者使用条款限制作品商业用途，图集未有限定非商业，保留原文外链。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://blog.ye11ow.me/terms/"
+      ]
+    },
+    {
+      "basis": "川观原稿明示未经授权严禁转载，另提供转载联系办法。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "汽车之家论坛帮助第五条要求转载联系原帖作者。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://club.autohome.com.cn/Help/UserSearch?content="
+      ]
+    },
+    {
+      "basis": "人民网版权公告限制对自有或获授权作品的擅自使用。拉布乡摄影署青海日报，原图供稿约定未明。专栏尼西稿按同一人民网版权口径仅外开。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://gonggao.people.com.cn/GB/459726/index.html"
+      ]
+    },
+    {
+      "basis": "攻略社区协议第一节及第三节第6项要求使用者具备相应转载授权，商业使用需与网站及原作者确认。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://you.ctrip.com/htmlpages/eula.html/"
+      ]
+    },
+    {
+      "basis": "健行笔记页脚对转载有明确限制。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "书载中心版权所有，未见普通文字链接禁条。仅建议普通新窗原文外链，标明原书作者与出版单位，无独立摄影者署名。不可署作者摄、复制、内嵌或从上图推断授权。"
+    },
+    {
+      "basis": "新浪法律声明要求新浪拥有版权的内容经书面许可才可使用，并禁止镜像。这里为具名作者发布，未有新浪拥有这些作品版权的记录。完整源页通过原站传输，没有另设镜像。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://corp.sina.com.cn/chn/copyright.html"
+      ]
+    },
+    {
+      "basis": "学院首页有版权脚注，学校新媒体发布规范涉及校内流程，未发现对外部原页链接或框架的明示限制。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://lygl.gingkoc.edu.cn/index.aspx",
+        "https://www.gingkoc.edu.cn/news-info-id-7145.html"
+      ]
+    },
+    {
+      "basis": "本校院系稿；未查得这一院系明示禁止整篇原网页转载、框架或链接的条款。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "原页题下明列中新网，照片署中新社记者。按上游声明撤掉转引页，不以发布方自己的条款作为许可。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.66wz.com/corp/st/statement.html",
+        "https://www.chinanews.com.cn/common/footer/law.shtml"
+      ]
+    },
+    {
+      "basis": "上轮确认新华社摄影署名，门户转载该社稿件。按原供稿权利限制保留原目的地的外链。新华社的网站许可未用作这些转载站的框架禁令。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.cnhubei.com/about/about.html",
+        "https://www.news.cn/copyrightad.htm"
+      ]
+    },
+    {
+      "basis": "原页注明海外网版权保留，未经授权不得使用。按页内的摄影者与 IC photo 供图登记，仅原文普通链接。"
+    },
+    {
+      "basis": "上轮确认新华社摄影署名，门户转载该社稿件。按原供稿权利限制保留原目的地的外链。新华社的网站许可未用作这些转载站的框架禁令。未取得凤凰对该转载页设框的明确说明。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/copyrightad.htm"
+      ]
+    },
+    {
+      "basis": "投稿页载明投稿人同意夜空中国刊登作品。三篇作者分别登记，查到的投稿约定没有禁止以原站整页展示。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://nightchina.net/联系投稿/"
+      ]
+    },
+    {
+      "basis": "对应站点已审原稿页脚明确要求转载前取得授权。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "清新传媒申明其原创或独家内容须获授权才可转载、播出或提供观看服务。该条为本刊自己的采访报道。",
+      "frameRule": "viewing-service-restricted",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://qxcm.tsjc.tsinghua.edu.cn/folder150/folder587/2020-11-19/QC23RqkW51prvdhv.html"
+      ]
+    },
+    {
+      "basis": "关于页保留版权，未取得相册作品转载许可，也未查得禁止链接或整页框架的文字。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://sourcexu.com/about"
+      ]
+    },
+    {
+      "basis": "用户协议3.3限制复制及商业使用，5.2是向网站授权，5.3对获准浏览、复制、打印、传播站内资料也列非商业等条件，并限制擅自展示。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://user.qunar.com/rules.html"
+      ]
+    },
+    {
+      "basis": "作者霍小鹏在该篇结尾明确要求先联系原作者获转载授权。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "作者个人行记，历史正文未见禁止整篇转载、框架或普通链接的声明。可检索范围有限。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "已核原帖署名和一般版权页脚。官网联系页无框架条文，检索所见其他作者自订转载要求不能套在这些游记。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.8264.com/about-contact.html"
+      ]
+    },
+    {
+      "basis": "车讯网法律声明对受保护内容转载等要求取得许可。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.chexun.com/about/shengming.html"
+      ]
+    },
+    {
+      "basis": "中新网版权声明第1项限制指向符合条件的稿件的普通链接。文字适用条件为来源中国新闻网或中新社、中新网电头。图片稿需同时有指定水印和署名。既有摄影者署名不单独证明水印。本次未重新取图核水印。历史文本留有通讯社电头，文字稿条件成立。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-written-consent",
+      "terms": [
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.chinanews.com.cn/end_navigation/11.html",
+        "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml"
+      ]
+    },
+    {
+      "basis": "中新网版权声明第1项限制指向符合条件的稿件的普通链接。文字适用条件为来源中国新闻网或中新社、中新网电头。图片稿需同时有指定水印和署名。既有摄影者署名不单独证明水印。本次未重新取图核水印。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "conditional-prohibition-applicability-pending",
+      "terms": [
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.chinanews.com.cn/end_navigation/11.html",
+        "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml"
+      ]
+    },
+    {
+      "basis": "中新网版权声明第1项限制指向符合条件的稿件的普通链接。文字适用条件为来源中国新闻网或中新社、中新网电头。图片稿需同时有指定水印和署名。既有摄影者署名不单独证明水印。本次未重新取图核水印。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "conditional-prohibition-applicability-pending",
+      "terms": [
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.chinanews.com.cn/end_navigation/11.html"
+      ]
+    },
+    {
+      "basis": "中新网版权声明第1项限制指向符合条件的稿件的普通链接。文字适用条件为来源中国新闻网或中新社、中新网电头。图片稿需同时有指定水印和署名。既有摄影者署名不单独证明水印。本次未重新取图核水印。 原稿电头由历史记录及中央统战部转载同名报道核实，稿首为中新网怒江10月14日电；整篇文字稿满足第1项。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-written-consent",
+      "terms": [
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.chinanews.com.cn/end_navigation/11.html",
+        "https://www.zytzb.gov.cn/zytzb/2026-10/14/article_16076.shtml"
+      ]
+    },
+    {
+      "basis": "新华影像版权声明限协议用户按约下载使用图片等素材。当前目的地是含署名和购买界面的详情页，不得单独取图；未见该版权说明限制原网页框架。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://zk.cicphoto.com/cn/copyright.php"
+      ]
+    },
+    {
+      "basis": "旧目标原文页脚曾明示未获同意不得转载、使用及链接。两条仅供历史核对。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-written-consent"
+    },
+    {
+      "basis": "德宏网刊登丽江融媒原稿。公开说明以隐私等为主，未找到适用于这篇具体转载的禁止链接或框架、转载的规则。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.edehong.com/site.html"
+      ]
+    },
+    {
+      "basis": "Flickr 服务条款第5节允许符合条件的不误导文字链接，事先书面许可前禁止给网站页面或材料加框。官方作品分享另有独立规则。",
+      "frameRule": "explicit-prior-written-consent",
+      "ordinaryLinkRule": "nonmisleading-text-link-allowed",
+      "terms": [
+        "https://flickr.com/help/terms",
+        "https://www.flickrhelp.com/hc/en-us/articles/10710266545556-Using-Flickr-images-shared-by-other-members"
+      ]
+    },
+    {
+      "basis": "上轮确认新华社摄影署名，门户转载该社稿件。按原供稿权利限制保留原目的地的外链。新华社的网站许可未用作这些转载站的框架禁令。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/copyrightad.htm"
+      ]
+    },
+    {
+      "basis": "作者的关于页及原帖要求先获授权再行转载。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.leitao.cn/benzhan.html"
+      ]
+    },
+    {
+      "basis": "美篇用户协议 7.1、7.2 涉及第三人使用、书面同意后分享或转发及保留完整来源页。官方公开索引核条文，未访问受限制原帖。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.meipian.cn/1000"
+      ]
+    },
+    {
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "official-link-page-welcomes-links",
+      "terms": [
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/linktous.htm",
+        "https://www.news.cn/copyrightad.htm"
+      ],
+      "basis": "新华网、新华社自有稿件使用须经授权，版权声明欢迎普通网页链接。未转载图文。"
+    },
+    {
+      "basis": "人民日报客户端云南频道为不同产品。已检到的官宣系针对有偿发稿，未核得适用于此处整篇原网页的有效限制，人民网治理范围未自动外推。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.peopleapp.com/column/30050008958-500007040084"
+      ]
+    },
+    {
+      "basis": "青海新闻网已审原稿版权声明要求书面授权。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "作者 Viewer 说明对透过该查看器的摄影原片采用 CC BY-NC，本项目未获另行复制许可。未见其禁止在原主机加载未改动的旅行文章页。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.riowang.com/2014/01/viewer.html",
+        "https://creativecommons.org/licenses/by-nc/2.0/"
+      ]
+    },
+    {
+      "basis": "四川教育在线的机构介绍及原稿现存证据无明确转载、框架或链接禁条，稿件署学校提供者。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.scjyxw.com/about/index.html"
+      ]
+    },
+    {
+      "basis": "C视觉购买方协议按被授权人和许可用途管制对媒资作品的使用。未见约款把这一要求扩及带原站购买界面、署名、水印的商品详情页普通链接或整页框架。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.scph.cn/media/3773666"
+      ]
+    },
+    {
+      "basis": "原帖为署名账号作品。未检到对该篇有效的转载、框架或链接禁令。搜狐限制自动访问，逐篇例外仅据已有记录。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    },
+    {
+      "basis": "原帖为署名账号作品。未检到对该篇有效的转载、框架或链接禁令。搜狐限制自动访问，逐篇例外仅据已有记录。该图署 CICPHOTO，不能取图；新华影像的素材许可与搜狐承载页分别判断。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://zk.cicphoto.com/cn/copyright.php"
+      ]
+    },
+    {
+      "basis": "文末明确「图片由活动主办方提供」，无中新社署名。与已撤稿旧图可能来自同一活动供图，不能凭文件摘要不同断言两次快门不同。该页面有自己的署名和供图记录，原站声明限制未授权引用、复制、转载及摘编，未见明令限制普通超链接。只建议新窗文字链接，不授权转载、热链、框架或摘录。"
+    },
+    {
+      "basis": "此稿署澎湃新闻记者胥辉。澎湃在自有原创报道声明未经授权不得转载，并设版权联系方式。其他澎湃号的单篇声明未用于该项。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.thepaper.cn/newsDetail_forward_19126968",
+        "https://www.thepaper.cn/contact_us"
+      ]
+    },
+    {
+      "basis": "钛媒体投稿协议规定第三方转载须取得同意。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.tmtpost.com/postagreement.html"
+      ]
+    },
+    {
+      "basis": "四川在线版权声明明列《华西都市报》网络版并限制未获许可的复制、引用、镜像。只保留报纸站点原页的普通链接。该域名有独立纸版入口，不套用四川在线站内服务协议。",
+      "terms": [
+        "https://www.scol.com.cn/wj/wj.htm",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html"
+      ]
+    },
+    {
+      "basis": "文学城使用条款对网站及其内容的商业复制、展示、散发要求明确书面同意。未取得项目非商业限定或同意。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.wenxuecity.com/aboutus/privacy.shtml"
+      ]
+    },
+    {
+      "basis": "目标原页面历史记录为保留权利；官网副刊投稿说明规定向本报和报系授权。未查到适用于这一 2025 年秋邓丽供图网页的特定转载或框架禁令。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established",
+      "terms": [
+        "https://www.worldjournal.com/page/topic/17652%3Fzh-cn"
+      ]
+    },
+    {
+      "basis": "云南宣传网承载云报客户端摄影者作品。原文登记未见针对该转载页的禁止全文转载、链接或框架条款，不能把云南日报网其他文章的页脚扩及这个站。",
+      "frameRule": "specific-frame-clause-not-established",
+      "ordinaryLinkRule": "explicit-ordinary-link-prohibition-not-established"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://2bulu.com/community/gotohuatinfo.htm?id=75926228&type=2",
+      "uses": [
+        "place/mingyong-village/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://aerial.scol.com.cn/xy/202509/83114512.html",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "四川在线服务协议第6条要求取得授权，按许可范围使用；文章及图片未找到独立开放许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://app.xinhuanet.com/news/article.html?articleId=202608266932366a5d1a40f5bc11c10689893259&timestamp=70011",
+      "uses": [
+        "article/mieluo-caoguo/3/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://app.xinhuanet.com/news/article.html?articleId=a1680518fe507b1de9879c8e6b84f140",
+      "uses": [
+        "place/yading-village/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+      "uses": [
+        "place/wunongding/observation"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://bbs.xiaopeng.com/article/2721785",
+      "uses": [
+        "place/danba/place"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'frameAncestors': [\" frame-ancestors 'self' dmp.xiaopeng.com\"]} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 5
+    },
+    {
+      "url": "https://bjwb-app.bjd.com.cn/content/s68f5d201e4b0221b9bee6fdc.html#:~:text=近日，记录队员在与探险家金敦",
+      "uses": [
+        "place/sinong-glacier/place"
+      ],
+      "result": "external",
+      "status": "policy-hold",
+      "reason": "先前依据原帖无明示限制抽查，双端有正文和大图，后续许可复核提示限制。",
+      "risk": "能显示不能替代使用许可。",
+      "checks": [
+        "desktop",
+        "narrow"
+      ],
+      "rights": 6
+    },
+    {
+      "url": "https://blog.ye11ow.me/posts/siguniangshan_second_peak/",
+      "uses": [
+        "place/siguniang-er/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "作者条款限制商业用途，现有项目无法按非商业用途采用。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 7
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "川观原帖标注未经授权严禁转载，并提供转载联系方法；未取得授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 8
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/8010775",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "川观原帖标注未经授权严禁转载，并提供转载联系方法；未取得授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 8
+    },
+    {
+      "url": "https://cbgc.scol.com.cn/news/8255481",
+      "uses": [
+        "place/daerpu/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "川观原帖标注未经授权严禁转载，并提供转载联系方法；未取得授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 8
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/068645976646e6ac/106657079-3.html#:~:text=D34，2023.09.22",
+      "uses": [
+        "place/manigango/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "论坛帮助条款第五条要求转载联系原帖作者，未查到个人为该张照片给出的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 9
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥",
+      "uses": [
+        "place/tongtian-bridge/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "论坛帮助条款第五条要求转载联系原帖作者，未查到个人为该张照片给出的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 9
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/4b2949ae9db237fd/109186371-1.html#:~:text=再游唐克",
+      "uses": [
+        "place/tangke/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "论坛帮助条款第五条要求转载联系原帖作者，未查到个人为该张照片给出的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 9
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/800ce563a30b9f17/107019638-1.html#:~:text=已经是旅游的淡季",
+      "uses": [
+        "place/wunongding/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "论坛帮助条款第五条要求转载联系原帖作者，未查到个人为该张照片给出的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 9
+    },
+    {
+      "url": "https://club.autohome.com.cn/bbs/threadowner/e962f85716f2aba4/105648127-1.html",
+      "uses": [
+        "place/balang-pass/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "论坛帮助条款第五条要求转载联系原帖作者，未查到个人为该张照片给出的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 9
+    },
+    {
+      "url": "https://cpc.people.com.cn/n1/2023/0323/c448645-32649737.html#:~:text=拉司通村古色古香的街道",
+      "uses": [
+        "place/labu/place"
+      ],
+      "result": "external",
+      "status": "policy-hold",
+      "reason": "正文与首图可读，窄屏照片宽 344px，整页宽 396px，人民网版权公告限制作品使用，青海日报供稿转授未明。",
+      "risk": "能显示不能替代使用许可。",
+      "checks": [
+        "desktop",
+        "narrow"
+      ],
+      "rights": 10
+    },
+    {
+      "url": "https://cthks.com/20261214/161690",
+      "uses": [
+        "place/jinsha-bend/place",
+        "place/jinsha-bend-view/observation",
+        "article/benzilan-flood-silt/1/jinsha-bend/place"
+      ],
+      "result": "gallery",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html",
+      "uses": [
+        "place/baizha-village/place",
+        "place/baizha-salt/place",
+        "article/baizha-monkeys/1/baizha-village/place",
+        "article/baizha-monkeys/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/100003/4114456.html",
+      "uses": [
+        "place/zhuka-village/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/100032/4140873.html",
+      "uses": [
+        "place/jiegu-temple/place",
+        "place/wencheng/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/110000/4141358.html",
+      "uses": [
+        "place/sanjiang-zaduo/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/143878/4122453.html",
+      "uses": [
+        "place/shuangqiao/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/2185306/4161536.html",
+      "uses": [
+        "place/bing-town/place",
+        "place/qiunatong/place",
+        "place/wuli/place",
+        "article/nujiang-villages/2/wuli/place",
+        "article/nujiang-villages/3/qiunatong/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/3165/4107258.html#:~:text=若尔盖县城一瞥",
+      "uses": [
+        "place/zoige-county/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/704/4074609.html",
+      "uses": [
+        "place/jiaju-one/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://gs.ctrip.com/html5/you/travels/754/4152087.html",
+      "uses": [
+        "place/seda/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://hiking.biji.co/index.php?act=info&q=review&review_id=29358",
+      "uses": [
+        "place/siguniang-san/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原文由黃家小隊署名，网站页脚标明版權所有、轉載必究，找不到适用于该张无人机图的另行许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 12
+    },
+    {
+      "url": "https://hsstudyc.org.hk/wp-content/uploads/2024/06/%E9%83%AD%E6%9B%89%E5%B9%B3%E4%BF%AE%E5%A5%B3_%E7%B6%BB%E6%94%BE%E5%9C%A8%E8%A5%BF%E8%97%8F20240516.pdf#page=65",
+      "uses": [
+        "place/upper-yanjing/place"
+      ],
+      "result": "external",
+      "risk": "原刊署编著者，无独立摄影署名。普通浏览器实看通过。内置浏览器黑屏，独立 urllib 请求 403，网页工具仅有文字索引。无权转载。平台忽略片段时手动翻到 PDF 第 65 页。",
+      "status": "new-reference",
+      "rights": 13
+    },
+    {
+      "url": "https://k.sina.cn/article_3307478560_c5241e200010109b1.html",
+      "uses": [
+        "place/zhoucheng/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots redirect to https://sina.com.cn/?from=kandian",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 14
+    },
+    {
+      "url": "https://lionhill2000.blogspot.com/2026/05/70p.html",
+      "uses": [
+        "place/sideng-square/place",
+        "article/shaxi-paving/1/sideng-square/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://lygl.gingkoc.edu.cn/info.aspx?cid=12&id=3828&pid=11",
+      "uses": [
+        "place/diexi-town/place"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN', 'frameAncestors': [\"frame-ancestors 'self'\"]} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 15
+    },
+    {
+      "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+      "uses": [
+        "article/xiaojin-stitches/2/illustration"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN'} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 16
+    },
+    {
+      "url": "https://news.66wz.com/system/2024/06/28/105641970.shtml",
+      "result": "withdrawn",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN'} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 17
+    },
+    {
+      "url": "https://news.cnhubei.com/tupian/p/16756661.html#:~:text=理塘县勒通古镇千户藏寨",
+      "uses": [
+        "place/letong/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原站页脚禁止未经同意复制或镜像。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 18
+    },
+    {
+      "url": "https://news.haiwainet.cn/n/2022/0614/c3541092-32443240.html",
+      "uses": [
+        "place/cuopu-lake/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 19
+    },
+    {
+      "url": "https://news.ifeng.com/c/8utDXWE3l0z#:~:text=这是7月12日在青海省果洛藏族自治州玛多县境内拍摄的鄂陵湖一角",
+      "uses": [
+        "place/eling/place"
+      ],
+      "result": "external",
+      "status": "policy-hold",
+      "reason": "先前依据原帖无明示限制抽查，双端有正文和大图，后续许可复核提示限制。窄屏固定宽度，内容超框。",
+      "risk": "能显示不能替代使用许可。",
+      "checks": [
+        "desktop",
+        "narrow"
+      ],
+      "rights": 20
+    },
+    {
+      "url": "https://news.ifeng.com/c/8yAw5s92NCV#:~:text=拍摄的巴拉格宗景区景色",
+      "uses": [
+        "place/balagezong/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同期授权核查提示限制，停止同站后续检查。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 20
+    },
+    {
+      "url": "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/",
+      "uses": [
+        "place/xian/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+      "uses": [
+        "place/xingyicuo/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json",
+      "rights": 21
+    },
+    {
+      "url": "https://nightchina.net/2023/06/22/11476/",
+      "uses": [
+        "place/yulongcuo/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/",
+      "uses": [
+        "place/zoige-yellow-river-bend/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/",
+      "uses": [
+        "place/zimei-pass/observation"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/",
+      "uses": [
+        "place/genie-eye/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/",
+      "uses": [
+        "place/haba/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+      "uses": [
+        "place/ge-di-la-mu/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json",
+      "rights": 21
+    },
+    {
+      "url": "https://nightchina.net/?p=10944",
+      "uses": [
+        "place/lengga/observation",
+        "place/lenggacuo/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/?p=11891",
+      "uses": [
+        "place/yading-village/place",
+        "place/xianuo/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/?p=12060",
+      "uses": [
+        "place/gongga/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nightchina.net/?p=13104",
+      "uses": [
+        "place/yaha-pass/observation",
+        "article/mountain-stations/1/yaha-pass/observation"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json",
+      "rights": 21
+    },
+    {
+      "url": "https://nightchina.net/?p=13497",
+      "uses": [
+        "place/yunrao-yala/observation",
+        "article/mountain-stations/3/yunrao-yala/observation"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://nujiang.yunnan.cn/system/2026/10/09/034167241.shtml",
+      "uses": [
+        "place/lazhudi/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原文页脚明确要求转载前取得授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 22
+    },
+    {
+      "url": "https://qxcm.tsjc.tsinghua.edu.cn/pc/gjxw/2024-10-11/caKgQbbXWlxvelW1.html",
+      "uses": [
+        "place/zoige-dazha-monastery/place"
+      ],
+      "result": "external",
+      "status": "policy-hold",
+      "reason": "先前依据原帖无明示限制抽查，双端有正文和大图，后续许可复核提示限制。窄屏固定宽度，内容超框。",
+      "risk": "能显示不能替代使用许可。",
+      "checks": [
+        "desktop",
+        "narrow"
+      ],
+      "rights": 23
+    },
+    {
+      "url": "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6",
+      "uses": [
+        "place/letong/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "uses": [
+        "place/garze-monastery/place",
+        "place/garze-town/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+      "uses": [
+        "place/barkam/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "uses": [
+        "place/chonggu/place",
+        "place/chonggu-temple/place",
+        "place/pearl/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "四川在线服务协议第6条要求取得授权，按许可范围使用；文章及图片未找到独立开放许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，冷嘎措湖边",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "四川在线服务协议第6条要求取得授权，按许可范围使用；文章及图片未找到独立开放许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，明净澄澈的冷嘎措",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "四川在线服务协议第6条要求取得授权，按许可范围使用；文章及图片未找到独立开放许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202610/83344499.html",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 2
+    },
+    {
+      "url": "https://sourcexu.com/yubeng",
+      "uses": [
+        "place/yubeng-ice-lake/place"
+      ],
+      "result": "gallery",
+      "review": "content/source-reader.json",
+      "rights": 24
+    },
+    {
+      "url": "https://touch.travel.qunar.com/youji/7845746",
+      "uses": [
+        "place/yangtze-first-bend/observation",
+        "article/river-capture-evidence/1/yangtze-first-bend/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同期授权核查提示限制，停止同站后续检查。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 25
+    },
+    {
+      "url": "https://touch.travel.qunar.com/youji/7895261#:~:text=直接去诺日朗瀑布",
+      "uses": [
+        "place/nuorilang-lookout/observation"
+      ],
+      "result": "external",
+      "status": "placeholder-risk",
+      "reason": "正文大量图位未显示，仅首尾 4 个大图位解码，目标图还需要脚本操作。授权核查另提示限制。",
+      "risk": "有文字或图位，正文照片可能只有占位图。",
+      "checks": [
+        "desktop",
+        "narrow"
+      ],
+      "rights": 25
+    },
+    {
+      "url": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+      "uses": [
+        "place/yubeng/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731",
+      "uses": [
+        "place/hulu-hai/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+      "uses": [
+        "place/diexi/place",
+        "place/diexi-lookout/observation",
+        "place/songping-long/place",
+        "place/songping-ink/place",
+        "place/songping-white/place",
+        "article/diexi-terraces/1/diexi-lookout/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "霍小鹏原文结尾要求联系原作者获得转载授权，且另有引用他人图片；原文具名的现场图也无本图授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 26
+    },
+    {
+      "url": "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+      "uses": [
+        "place/yubeng-waterfall/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json",
+      "rights": 27
+    },
+    {
+      "url": "https://world.people.com.cn/n1/2023/1118/c1002-40121150-11.html",
+      "uses": [
+        "article/nixi-black-pottery/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "人民网版权公告限制未经许可使用作品。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 10
+    },
+    {
+      "url": "https://world.people.com.cn/n1/2023/1118/c1002-40121150.html",
+      "uses": [
+        "article/nixi-black-pottery/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "人民网版权公告限制未经许可使用作品。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 10
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75595763",
+      "uses": [
+        "place/lige-lookout/place",
+        "place/lige-village/place",
+        "place/hetaoyuan/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
+      "uses": [
+        "place/daluoshui/place",
+        "place/lugu-town/place",
+        "place/langfang/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75970782#:~:text=新冷古寺，金碧辉煌",
+      "uses": [
+        "place/lenggu-new/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75970782#:~:text=旧冷古寺（航拍）",
+      "uses": [
+        "place/lenggu/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=76085288",
+      "uses": [
+        "place/shangrila-town/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots 468",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 1
+    },
+    {
+      "url": "https://www.8264.com/youji/5700388.html",
+      "uses": [
+        "place/xidang/place",
+        "place/bendiwan/place",
+        "place/ninong/place",
+        "place/qiaotou/place",
+        "article/tiger-leaping-gorge/1/bendiwan/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5704705.html",
+      "uses": [
+        "place/tongtian-bridge/place",
+        "place/giana/place",
+        "place/yushu-quake/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5708956.html",
+      "uses": [
+        "place/songduo-pass/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5715824.html",
+      "uses": [
+        "place/lashihai/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.8264.com/youji/5722090.html",
+      "uses": [
+        "place/songzong/place",
+        "place/bomi/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5728607.html",
+      "uses": [
+        "place/xiaogongga/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5736136.html#:~:text=我们在城内上游江边的一家酒店入住",
+      "uses": [
+        "place/xinlong/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5738257.html",
+      "uses": [
+        "place/erdaoqiao/place",
+        "place/leishenwang/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5739736.html#:~:text=明永冰川",
+      "uses": [
+        "place/mingyong/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.8264.com/youji/5742037.html",
+      "uses": [
+        "place/haba-village/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 28
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540",
+      "uses": [
+        "place/bitahai/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562",
+      "uses": [
+        "place/shudu/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537",
+      "uses": [
+        "place/balagezong/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "uses": [
+        "place/jinsha-bend/place",
+        "article/benzilan-flood-silt/1/jinsha-bend/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560",
+      "uses": [
+        "place/jinsha-bend-view/place"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.chexun.com/2026-05-27/114387529.html",
+      "uses": [
+        "article/zhubalong-banks/1/illustration",
+        "article/zhubalong-banks/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 29
+    },
+    {
+      "url": "https://www.chinanews.com.cn/sh/2023/02-15/9954088.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 30
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2023/08-04/10055775.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 31
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 32
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/2026/12-18/10751050.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 31
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 32
+    },
+    {
+      "url": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 31
+    },
+    {
+      "url": "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 32
+    },
+    {
+      "url": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 33
+    },
+    {
+      "url": "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 30
+    },
+    {
+      "url": "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 31
+    },
+    {
+      "url": "https://www.chinanews.com/m/tp/hd/2025/0815/175301.shtml",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "中新网图集明确要求书面授权；手机版作品亦无对图集公开授予使用权的证据。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 31
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14362786",
+      "uses": [
+        "place/ganbao/place"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "详情页返回 X-Frame-Options SAMEORIGIN，浏览器未显示正文。",
+      "risk": "不可嵌入。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 34
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14410219",
+      "uses": [
+        "place/nujiang-bends/place",
+        "article/banda-road/2/nujiang-bends/place"
+      ],
+      "result": "external",
+      "status": "site-sample-denied",
+      "reason": "同站甘堡藏寨样本拒绝框架，未逐页尝试。",
+      "risk": "其余页面未独立核实，保留原网页链接。",
+      "rights": 34
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14427933",
+      "uses": [
+        "place/baishuitai/place",
+        "article/baishuitai-layers/1/baishuitai/place"
+      ],
+      "result": "external",
+      "status": "site-sample-denied",
+      "reason": "同站甘堡藏寨样本拒绝框架，未逐页尝试。",
+      "risk": "其余页面未独立核实，保留原网页链接。",
+      "rights": 34
+    },
+    {
+      "url": "https://www.cicphoto.com/cn/view14453465",
+      "uses": [
+        "place/yuzixi/observation",
+        "place/yuzixi/place"
+      ],
+      "result": "external",
+      "status": "site-sample-denied",
+      "reason": "同站甘堡藏寨样本拒绝框架，未逐页尝试。",
+      "risk": "其余页面未独立核实，保留原网页链接。",
+      "rights": 34
+    },
+    {
+      "url": "https://www.cpanet.org.cn/detail_news_135711.html",
+      "result": "withdrawn",
+      "status": "policy-skip",
+      "reason": "协会原文页脚同时限制未经同意的转载、使用和链接。当前未见同意证明，建议撤除现有原帖超链接并按原用途补采。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 35
+    },
+    {
+      "url": "https://www.cthks.com/20261220/162384",
+      "uses": [
+        "place/bing/place",
+        "place/qiunatong/place",
+        "article/nujiang-villages/3/qiunatong/place"
+      ],
+      "result": "gallery",
+      "review": "content/source-reader.json"
+    },
+    {
+      "url": "https://www.edehong.com/xinwen/znlgc/2025/1027/233208.html",
+      "uses": [
+        "article/lijiang-water/3/illustration"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots.txt 重定向，未请求原帖。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 36
+    },
+    {
+      "url": "https://www.flickr.com/photos/152918949@N03/54346058800/",
+      "uses": [
+        "place/minor-rock/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "本次图号逐条匹配12月28日早一轮 Flickr 单图及 oEmbed 记录，作品均保留全部权利。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 37
+    },
+    {
+      "url": "https://www.flickr.com/photos/152918949@N03/54352558899/",
+      "uses": [
+        "place/minor-rock/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "本次图号逐条匹配12月28日早一轮 Flickr 单图及 oEmbed 记录，作品均保留全部权利。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 37
+    },
+    {
+      "url": "https://www.flickr.com/photos/bohong796/53294711017/",
+      "uses": [
+        "article/bipeng-streams/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 37
+    },
+    {
+      "url": "https://www.kunming.cn/news/c/2025-02-28/13919370.shtml",
+      "uses": [
+        "place/shudu/place"
+      ],
+      "result": "external",
+      "status": "site-sample-denied",
+      "reason": "昆明信息港同站首例 190-1040.json 被 X-Frame-Options SAMEORIGIN 阻止，未直接重试此页。",
+      "risk": "同站样本拒绝，未对该篇单独下结论。",
+      "rights": 38
+    },
+    {
+      "url": "https://www.kunming.cn/news/c/2026-10-17/14080501.shtml",
+      "uses": [
+        "place/bing/both"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN'} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 38
+    },
+    {
+      "url": "https://www.leitao.cn/11478.html#toc-18",
+      "uses": [
+        "place/garze-monastery/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "水拍石原帖及关于本站皆要求先获授权再转载。未见本图例外。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 39
+    },
+    {
+      "url": "https://www.meipian.cn/4c24rspj",
+      "uses": [
+        "place/mangkang/place",
+        "place/ranwu-lake/place",
+        "place/ranwu/place",
+        "article/ranwu-silt/2/ranwu-lake/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/4spzqlse",
+      "uses": [
+        "place/zuogong/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/4uv8ep52",
+      "uses": [
+        "place/jiangda/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/4zdq668n",
+      "uses": [
+        "place/wunongding/place",
+        "article/mountain-stations/2/wunongding/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/51kf49uw",
+      "uses": [
+        "place/gangtuo-old-bridge/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/51rsw15j",
+      "uses": [
+        "place/basu/place",
+        "place/ranwu-lake/place",
+        "article/ranwu-silt/2/ranwu-lake/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5272mgqm",
+      "uses": [
+        "place/nujiang-bridge/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/54chseye",
+      "uses": [
+        "place/maobiliang/place",
+        "place/xiaojin/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/54meqshn",
+      "uses": [
+        "place/bipeng-gate/place",
+        "place/lixiao-east/place",
+        "place/chenmazi/place",
+        "place/jiesi/place",
+        "article/lixiao-road/1/bipeng-gate/place",
+        "article/lixiao-road/2/lixiao-east/place",
+        "article/lixiao-road/3/jiesi/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/56hp0iee",
+      "uses": [
+        "place/bapo/place",
+        "place/dizhengdang/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/56vu2z7u",
+      "uses": [
+        "place/chola-east/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5fpr31bq",
+      "uses": [
+        "place/heqing-xinhua/place",
+        "article/heqing-silver/2/illustration"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5fz4kpcq",
+      "uses": [
+        "place/zongla-pass/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5ggndxvd",
+      "uses": [
+        "place/dege-town/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5go2vv7g",
+      "uses": [
+        "place/midui-lake/place",
+        "article/midui-depths/1/midui-lake/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5nb02bj0",
+      "uses": [
+        "place/riwoche/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5ndabnbc",
+      "uses": [
+        "place/jinsha-bend-view/place",
+        "place/jinsha-bend-view/observation"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5o5sydin",
+      "uses": [
+        "place/wori/place",
+        "place/wori-tower/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.meipian.cn/5px4tyhf",
+      "uses": [
+        "place/suopo-view/place",
+        "place/suopo-view/observation"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "美篇访问审批已拒绝，不再访问。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 40
+    },
+    {
+      "url": "https://www.news.cn/2022-10/02/c_1129048095.htm",
+      "uses": [
+        "place/sanjiang-angsai/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 41
+    },
+    {
+      "url": "https://www.news.cn/20250727/72d54389117c443c9dff5973dacb33f4/c.html",
+      "uses": [
+        "article/zhimenda-fish/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "uses": [
+        "article/gangtuo-bags/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/20260928/d396b572e73c418eb7c2e16c253a1495/c.html#D1l7BJrk5j7T6PMphsch",
+      "uses": [
+        "place/yanyuan-basin/place",
+        "article/river-capture-evidence/4/yanyuan-basin/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html",
+      "uses": [
+        "place/banyou/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/2022-07/08/c_1128817061_11.htm",
+      "uses": [
+        "article/karuo-jar/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-01/14/c_1129283924.htm#:~:text=驶入雨崩村检修电路",
+      "uses": [
+        "place/yubeng/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-07/05/c_1129733167.htm",
+      "uses": [
+        "place/yangtze-first-bend/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-09/11/c_1129856815.htm",
+      "uses": [
+        "place/zoige-yellow-river-bend/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-10/11/c_1129910583_13.htm",
+      "uses": [
+        "place/maoya-grassland/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 41
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-10/22/c_1129930472_2.htm",
+      "uses": [
+        "place/salt/place",
+        "article/salt-and-caravan-valleys/2/salt/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/2023-10/22/c_1129930472_6.htm",
+      "uses": [
+        "place/salt/place",
+        "article/salt-and-caravan-valleys/2/salt/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/20241110/b162f3f7f1f443f094af775c013cb585/c.html?page=13",
+      "uses": [
+        "article/chola-roadmen/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12",
+      "uses": [
+        "place/sideng-square/place",
+        "article/shaxi-paving/1/sideng-square/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=16",
+      "uses": [
+        "article/shaxi-paving/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/photo/20250622/7356a30ae8c642969f5031e8efda059e/c.html?page=9",
+      "uses": [
+        "place/chola/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/20260311/14391a5cb9a54423863453fac441a192/c.html",
+      "uses": [
+        "place/zhaling/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/20260825/72236cb88d514e19b63061ecb1f9664b/c.html?page=8",
+      "uses": [
+        "place/songpan-monument/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/photo/20260909/9f6da36b4e9d4da4a7910905344c5e43/c.html",
+      "uses": [
+        "place/dugong/place",
+        "article/dulong-portrait/2/dugong/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/politics/20240115/df6a3a673f994425b13e362ff3f8a7b9/c.html#:~:text=玉龙雪山站科研人员携带设备行走在白水河1号冰川上",
+      "uses": [
+        "place/baishui/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为八郎生都观景平台全景",
+      "uses": [
+        "place/balang-shengdu/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山",
+      "uses": [
+        "place/balang-shengdu/observation",
+        "place/yala/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.news.cn/politics/20241225/d930a0719f854fe990d5959bb68bf6aa/c.html",
+      "uses": [
+        "article/ranwu-silt/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
+      "uses": [
+        "article/daocheng-sky/2/illustration",
+        "article/daocheng-sky/3/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.peopleapp.com/column/30049159482-500006307066",
+      "uses": [
+        "article/heqing-silver/1/illustration"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots.txt 重定向，未请求原帖。",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 42
+    },
+    {
+      "url": "https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml",
+      "uses": [
+        "article/baizha-monkeys/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 43
+    },
+    {
+      "url": "https://www.qhnews.com/newscenter/system/2023/06/20/030039050.shtml#:~:text=直本仓故居。张多钧",
+      "uses": [
+        "place/zhimenda-village/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原页要求转载前取得青海新闻网专门书面授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 43
+    },
+    {
+      "url": "https://www.qhnews.com/newscenter/system/2026/10/26/030626129.shtml",
+      "uses": [
+        "place/guowu/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原页要求转载前取得青海新闻网专门书面授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 43
+    },
+    {
+      "url": "https://www.riowang.com/2024/09/the-towers-of-the-himalayas-danba-suopo-traveling-in-kham.html",
+      "uses": [
+        "place/moluo/place"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN'} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 44
+    },
+    {
+      "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+      "uses": [
+        "article/xiaojin-stitches/1/illustration"
+      ],
+      "result": "page",
+      "review": "content/source-reader.json",
+      "rights": 45
+    },
+    {
+      "url": "https://www.scph.cn/media/3222216",
+      "uses": [
+        "place/xinduqiao/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3351235",
+      "uses": [
+        "place/xianuo/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3351310",
+      "uses": [
+        "place/yang/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3366608",
+      "uses": [
+        "place/panyang-lake/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3389602",
+      "uses": [
+        "place/zheduo-pass/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3390616",
+      "uses": [
+        "place/yajiang/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3414227",
+      "uses": [
+        "place/ge-di-la-mu/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3421977",
+      "uses": [
+        "place/sangdui-wetland/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3422725",
+      "uses": [
+        "place/jiagenba/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3423561",
+      "uses": [
+        "place/zheduo-lookout/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3423765",
+      "uses": [
+        "place/tagong/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3423945",
+      "uses": [
+        "place/honghaizi/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3426342",
+      "uses": [
+        "place/muge/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3439666",
+      "uses": [
+        "place/hulu-hai/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3446858",
+      "uses": [
+        "place/longwang-hai/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3538861",
+      "uses": [
+        "place/juli-platform/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3544427",
+      "uses": [
+        "place/cuopu-sisters/place",
+        "article/cuopu-sisters/1/cuopu-sisters/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3553330",
+      "uses": [
+        "place/batang/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3563071",
+      "uses": [
+        "place/yala-youcuo/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3576879",
+      "uses": [
+        "place/maobiliang/observation",
+        "article/siguniang-ridge/1/maobiliang/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3576880",
+      "uses": [
+        "place/maobiliang/observation",
+        "article/siguniang-ridge/1/maobiliang/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3601089",
+      "uses": [
+        "place/chonggu-temple/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3617025",
+      "uses": [
+        "place/siguniang-town/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3623710",
+      "uses": [
+        "place/siguniang/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3631365",
+      "uses": [
+        "place/chonggu/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3631371",
+      "uses": [
+        "place/pearl/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3631373",
+      "uses": [
+        "place/yading-five-color/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3635231",
+      "uses": [
+        "place/zhongshan/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3635307",
+      "uses": [
+        "place/edgar/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3639813",
+      "uses": [
+        "place/zimei-pass/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3673856",
+      "uses": [
+        "place/juli-platform/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3697733",
+      "uses": [
+        "place/dege-press/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "description-only",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3732244",
+      "uses": [
+        "place/wenchuan/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3733680",
+      "uses": [
+        "place/kangding/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3741741",
+      "uses": [
+        "place/yulongcuo/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "description-only",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3759267",
+      "uses": [
+        "place/luorong/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3760092",
+      "uses": [
+        "place/zhangde-grassland/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3769844",
+      "uses": [
+        "place/genie/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3772067",
+      "uses": [
+        "place/barkam/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "description-only",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3777539",
+      "uses": [
+        "place/moxi/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3778732",
+      "uses": [
+        "place/dangling/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3842000",
+      "uses": [
+        "place/yajiageng/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3866197",
+      "uses": [
+        "place/garze-town/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3874102",
+      "uses": [
+        "place/zimei-pass/observation"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3880096",
+      "uses": [
+        "place/jiajin-pass/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3884348",
+      "uses": [
+        "place/xian/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3886645",
+      "uses": [
+        "place/longzhucuo/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.scph.cn/media/3887878",
+      "uses": [
+        "place/jiaju/place"
+      ],
+      "result": "caption",
+      "review": "content/source-reader.json",
+      "initial": "site-sample-description",
+      "rights": 46
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5293886269561084.html",
+      "uses": [
+        "place/qisehai/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 14
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309468019785945.html",
+      "uses": [
+        "place/waze/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 14
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309780285458525.html",
+      "uses": [
+        "place/zesangla/observation"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 14
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5313071343994950.html",
+      "uses": [
+        "place/luhuo/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 14
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5346785352484784.html",
+      "uses": [
+        "article/dege-printing-blocks/2/illustration"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 14
+    },
+    {
+      "url": "https://www.sohu.com/a/1014807252_99999710#:~:text=《格聂之眼》©李政",
+      "uses": [
+        "place/genie-eye/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 47
+    },
+    {
+      "url": "https://www.sohu.com/a/607562973_100061833",
+      "uses": [
+        "place/sangdui-town/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 47
+    },
+    {
+      "url": "https://www.sohu.com/a/714831819_267106",
+      "uses": [
+        "place/moshi/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 48
+    },
+    {
+      "url": "https://www.sohu.com/a/799293026_99965453",
+      "uses": [
+        "place/seda-town/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 47
+    },
+    {
+      "url": "https://www.sohu.com/a/997607099_99999710#:~:text=2025年7月26日，拍摄于四姑娘山长坪沟",
+      "uses": [
+        "place/siguniang-changping/place",
+        "article/siguniang-ridge/3/siguniang-changping/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 47
+    },
+    {
+      "url": "https://www.swbd.cn/welv/detail/124663206500326400.html",
+      "uses": [
+        "place/xuecheng/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 49
+    },
+    {
+      "url": "https://www.thepaper.cn/newsDetail_forward_28640885#:~:text=技术人员对造雪机进行测试",
+      "uses": [
+        "article/dagu-ice-step/3/illustration"
+      ],
+      "result": "external",
+      "status": "not-cleared",
+      "reason": "未取得可测试的原帖及站点边界复核，保留未测。",
+      "risk": "原站访问或授权边界未核。",
+      "rights": 50
+    },
+    {
+      "url": "https://www.tmtpost.com/6235779.html#edit_6235787",
+      "uses": [
+        "place/jianziwan-bends-view/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原帖署名提示适用于取得转载权后，投稿协议规定第三方须征得同意；未见能单独截取原图使用的开放授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 51
+    },
+    {
+      "url": "https://www.tmtpost.com/6235779.html#edit_6235788",
+      "uses": [
+        "place/jianziwan-bends-view/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原帖署名提示适用于取得转载权后，投稿协议规定第三方须征得同意；未见能单独截取原图使用的开放授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 51
+    },
+    {
+      "url": "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川",
+      "uses": [
+        "place/dagu/place",
+        "article/dagu-ice-step/2/dagu/place"
+      ],
+      "result": "external",
+      "status": "new-reference",
+      "rights": 52
+    },
+    {
+      "url": "https://www.wenxuecity.com/blog/202411/69153/17876.html#:~:text=在山顶垭口",
+      "uses": [
+        "place/yela-pass/place",
+        "article/banda-road/1/yela-pass/place"
+      ],
+      "result": "external",
+      "status": "access-skip",
+      "reason": "robots disallow",
+      "risk": "访问限制，未发出原页请求。",
+      "rights": 53
+    },
+    {
+      "url": "https://www.worldjournal.com/wj/story/124749/9303902",
+      "uses": [
+        "place/heqing-dongcaohai/place",
+        "article/heqing-birdwatcher/2/heqing-dongcaohai/place"
+      ],
+      "result": "text",
+      "review": "content/source-reader.json",
+      "rights": 54
+    },
+    {
+      "url": "https://www.xinhuanet.com/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
+      "uses": [
+        "place/gangtuo-village/place",
+        "place/gangtuo-bridge/place",
+        "article/gangtuo-bags/1/gangtuo-bridge/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.xinhuanet.com/culture/20230919/dcd123dedae34f15ac9fbb9f293f2b0b/c.html?page=6",
+      "uses": [
+        "place/taoping/place",
+        "article/taoping-channels/1/taoping/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20240720/2eae836ee8b3461dbb2db7dd1c4852d4/c.html",
+      "uses": [
+        "place/zhimenda/place",
+        "article/zhimenda-fish/1/zhimenda/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=6",
+      "uses": [
+        "article/dege-printing-blocks/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=1",
+      "uses": [
+        "article/zhoucheng-knots/2/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20251122/60577af78eeb4681a387f395f0cbd934/c.html?page=15",
+      "uses": [
+        "article/zhoucheng-knots/1/illustration"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "同站或同一发布机构已有使用限制，未单独调用原页。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 3
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=2",
+      "uses": [
+        "place/jinsha-bend/place",
+        "article/benzilan-flood-silt/1/jinsha-bend/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.xinhuanet.com/photo/20260706/09591475866e43aeab09713fb333539d/c.html?page=4",
+      "uses": [
+        "place/jianhu/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://www.yndaily.com/html/2026/yunxinwen_0827/144784.html",
+      "uses": [
+        "place/bitahai/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "原文页脚明确要求转载前取得授权。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 22
+    },
+    {
+      "url": "https://www.ynxc.gov.cn/html/2024/dianyoumudedi_0102/1544.html",
+      "uses": [
+        "place/haba/place"
+      ],
+      "result": "external",
+      "status": "frame-denied",
+      "reason": "浏览器未展示原文。{'xfo': 'SAMEORIGIN'} net::ERR_BLOCKED_BY_RESPONSE",
+      "risk": "浏览器阻止跨站嵌入，不应放宽权限重试。",
+      "checks": [
+        "desktop"
+      ],
+      "rights": 55
+    },
+    {
+      "url": "https://www1.xinhuanet.com/photo/20250715/7e365e553148484e8d1025a88b72477e/c.html",
+      "uses": [
+        "place/qamdo-town/place",
+        "article/jiegu-valleys/3/qamdo-town/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "新华网版权声明要求取得授权，原摄影作品未查到单图例外许可。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 4
+    },
+    {
+      "url": "https://you.ctrip.com/travels/China110000/4097121.html",
+      "uses": [
+        "place/daofu/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/Qinghai100032/4140881.html",
+      "uses": [
+        "place/zhimenda-bridge/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/daocheng342/4075100.html#:~:text=七、稻城县城初体验",
+      "uses": [
+        "place/daocheng/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ganzi754/4079965.html#:~:text=【折多山观雪台】4298m",
+      "uses": [
+        "place/zheduo-lookout/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/qinghai100032/4142022.html",
+      "uses": [
+        "place/sanjiang-maduo/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ruoergai3165/4107258.html",
+      "uses": [
+        "place/huahu-centre/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/ruoergai3165/4109937.html#:~:text=此刻，你站在观景台上再看九曲黄河",
+      "uses": [
+        "place/zoige-observation/observation"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    },
+    {
+      "url": "https://you.ctrip.com/travels/yunnan100007/4128964.html",
+      "uses": [
+        "place/lugu-goddess-bay/place"
+      ],
+      "result": "external",
+      "status": "policy-skip",
+      "reason": "《携程攻略社区用户协议》第一节及第三节第6款涉及转载许可、保留姓名出处、非商业与商业使用差异；项目未限定非商业，未查到本站与该作者另行同意。",
+      "risk": "许可限制，未试嵌入。",
+      "rights": 11
+    }
+  ]
+}

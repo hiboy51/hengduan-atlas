@@ -1,0 +1,606 @@
+{
+  "reviewed": "2026-12-28",
+  "scope": "照片及相关来源的逐项复核，覆盖同时用作文字、分节图和群景的来源。旧网址为维护记录。",
+  "policy": "中国新闻网法律声明第 1 项限定特定署源、署名和水印。含有该社稿件或未能排除适用条件时，保守地不保留链接。四川在线协议第 6.2 条明确包括链接。川观新闻按独立协议检查。普通出处链接、在原站阅读和复制图片分开核。checked 包含曾见的原稿、索引线索及条款，不表示所有候选都已实看单图。",
+  "items": [
+    {
+      "scope": "landmark/zheduo-pass",
+      "old": "https://unsplash.com/photos/cars-and-trucks-on-a-snowy-mountain-road-gHHzcU3Tio0",
+      "query": "折多山 垭口近景 Zheduo Pass gHHzcU3Tio0 Pic Kaca CO @kacapic 作者与版权",
+      "checked": [
+        "https://unsplash.com/photos/cars-and-trucks-on-a-snowy-mountain-road-gHHzcU3Tio0",
+        "https://unsplash.com/@kacapic",
+        "https://unsplash.com/license",
+        "https://images.unsplash.com/photo-1767627650446-0326937f2ac5?fm=json",
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&list=search&srnamespace=6&srsearch=%22%E6%8A%98%E5%A4%9A%E5%B1%B1%22+OR+%22%E6%8A%98%E5%A4%9A%E5%B1%B1%E5%8F%A3%22+OR+%22%E6%8A%98%E5%A4%9A%E5%B1%B1%E5%9E%AD%E5%8F%A3%22+OR+%22Zheduo%22+OR+%22Zheduoshan%22+OR+%22Zheduo+Pass%22&srlimit=100&srprop=size%7Ctimestamp&sroffset=0",
+        "https://www.scph.cn/media/3389602"
+      ],
+      "selected": [
+        "https://www.scph.cn/media/3389602"
+      ],
+      "note": "候选在本轮调试阶段试入，独立审查后撤回。网页署名 Pic Kaca，TIFF 作者和版权、XMP creator 与 rights、IPTC Byline 及版权均为 CO。两者关系未核实，保留原有华小峰署名的垭口弯道资料，仍缺内嵌照。"
+    },
+    {
+      "scope": "text",
+      "old": "https://cbgc.scol.com.cn/news/6801636",
+      "query": "达古冰川 揭被记 庄立超 刘彦君 华西都市报",
+      "checked": [
+        "https://cbgc.scol.com.cn/news/6801636",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "selected": [
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "note": "同一作者组、同一试验。原入口有预览提示的索引，改用报刊 A12 版。保留封面新闻 2025-09-30 原发日。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml",
+      "query": "黄龙九寨站 海拔2977米 26 90 站房 2024 川青铁路 新华社 / 川主寺 两河口村 黄胜关站 成兰铁路有限公司",
+      "checked": [
+        "https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.news.cn/20240710/5e1ade3748c64c9c9ed8e492009eefe4/c.html",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202407/e13092b093f24b009f989bd418ffa142.shtml",
+        "https://www.songpan.gov.cn/spxrmzf/zzfxx/202608/61f879f6a24746718025c78e2c42777e.shtml"
+      ],
+      "selected": [
+        "https://www.news.cn/20240710/5e1ade3748c64c9c9ed8e492009eefe4/c.html",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202407/e13092b093f24b009f989bd418ffa142.shtml"
+      ],
+      "note": "新华社《川青铁路黄龙九寨站建成》。题下18:42:26，站房外景后首段明确松潘县川主寺镇、车站海拔2977米、站房距黄龙景区约26公里、距九寨沟景区约90公里。公布值不指站台或广场，不是网格取样。阿坝州政府《黄龙九寨站来了！川青铁路镇黄段新建车站亮相》。08:26政务页载四川观察，报道7月10日从成兰铁路有限公司获悉。两站段明确黄龙九寨站2977米、两景区距离及黄胜关站在川主寺镇两河口村，与同镇黄胜关村分开。政府页日期不等于四川观察首发日，全文有当年范围。站房背后山坡与广场方位依据项目站址及影像。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/gn/2022/08-04/9820035.shtml",
+      "query": "八宿县 新老两座怒江大桥 两桥一墩 / 第二代怒江大桥 第三代 位置 王妍丹 八宿 318",
+      "checked": [
+        "https://www.chinanews.com.cn/gn/2022/08-04/9820035.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://paper.people.com.cn/rmrbhwb/pc/content/202605/28/content_30159497.html",
+        "https://www.changdu.gov.cn/cdrmzf/c101579/202603/215a1fd5b96040d48435921a374c5419.shtml",
+        "https://m.thepaper.cn/newsDetail_forward_29066445"
+      ],
+      "selected": [
+        "https://paper.people.com.cn/rmrbhwb/pc/content/202605/28/content_30159497.html",
+        "https://m.thepaper.cn/newsDetail_forward_29066445"
+      ],
+      "note": "《人民日报海外版》黄敬惟《格桑花开，换了人间》。八宿县国道318线怒江大峡谷、三代桥梁及初代已拆仅留桥墩。第二代桥址2013年改钢架，第三代桥于2018年通车。中国西藏网王妍丹《怒江大桥细节里的红色印记》。原发16:35，原站搜索索引与2024-10-17 21:40澎湃号转文比对。图说在第二代桥位取景，初代遗留墩和第三代桥同框。转文可读，原页证书不匹配，原地址只留内部查证。仅凭三代沿革不能推出两座桥均供车行。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/gn/2025/11-19/10518449.shtml",
+      "query": "结古寺 玉树市 北侧 北山 山坡 层层 建筑 俯瞰 河流 巴塘河 2024 2025 2026 中国西藏网 -中新",
+      "checked": [
+        "https://www.chinanews.com.cn/gn/2025/11-19/10518449.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.8264.com/youji/5715043.html",
+        "https://www.tibet.cn/cn/news/zcdt/202306/t20230629_7442223.html",
+        "https://www.news.cn/local/2023-07/27/c_1129769968.htm",
+        "https://www.news.cn/tech/20260810/76b1bf7fdc5c46d6b155a19b6a9170e6/c.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5715043.html"
+      ],
+      "note": "CirnyChan 在结古寺段亲述登高俯瞰结古镇，对面是当代山观景台。坡向和街区范围据卫星图。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/sh/2024/02-20/10166671.shtml",
+      "query": "上盐井村 \"214\" 天主教堂 公路 穿村 昌都 芒康 2024 2025 2026 -中新网 -中新社",
+      "checked": [
+        "https://www.chinanews.com.cn/sh/2024/02-20/10166671.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://hongdou.gxnews.com.cn/viewthread-18152321.html",
+        "https://toutiao.xzdw.gov.cn/ly/202404/t20240403_455514.html",
+        "https://www.xizang.gov.cn/xwzx_406/qxxw/202612/t20261223_574712.html",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml"
+      ],
+      "selected": [
+        "https://toutiao.xzdw.gov.cn/ly/202404/t20240403_455514.html"
+      ],
+      "note": "中国西藏网记者杨眉笑、闫洁、龙真多吉的现场行记。首段明确上下盐井隔沟、教堂坐落在上盐井村。坡向、道路和下水方向另据地图和盐田资料。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/sh/2024/03-31/10190518.shtml",
+      "query": "迪政当村 木屋 林子 独龙江 滩地 江畔 迪政当村 木房 2024 2025 2026 -中新网 -中新社",
+      "checked": [
+        "https://www.chinanews.com.cn/sh/2024/03-31/10190518.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.yndaily.com/html/2024/yunguanzhu_0821/127826.html",
+        "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm",
+        "https://yn.yunnan.cn/system/2026/11/25/034202244.shtml",
+        "https://nync.yn.gov.cn/html/2022/zhoushilianbo-new_0408/385214.html"
+      ],
+      "selected": [
+        "https://www.yndaily.com/html/2024/yunguanzhu_0821/127826.html"
+      ],
+      "note": "云南日报蹲点采访。村在乡北端，溪流穿村；当时安居房门前有水泥地，李文仕家的院子宽敞，村委会在独龙江畔。略去仅十多年前旧照能证的木屋与屋檐。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml",
+      "query": "昌都 姜帆 昂曲 扎曲 澜沧江 解码文化自信",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"
+      ],
+      "selected": [
+        "https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"
+      ],
+      "note": "新华社《和合共生蕴华章——解码“藏东明珠”昌都的文化自信样本》。19:21:20，首段东扎曲、西昂曲，两河自北而来汇为澜沧江。姜帆鸟瞰图说明标昌都交汇处。同题7月25日为再刊。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/tp/hd2011/2025/08-20/1162148.shtml",
+      "query": "新寨 嘉那嘛呢 石经城 玉树 石墙 石板 巷道 走廊 新寨村 2023 2024 2025 2026 玉树市政府 新华社 -中新社 -中新网",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/hd2011/2025/08-20/1162148.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://you.ctrip.com/travels/Qinghai100032/4140881.html",
+        "https://www.8264.com/youji/5704705.html",
+        "https://www.news.cn/tech/20260810/76b1bf7fdc5c46d6b155a19b6a9170e6/c.html"
+      ],
+      "selected": [
+        "https://you.ctrip.com/travels/Qinghai100032/4140881.html"
+      ],
+      "note": "冯赣勇《青海旅游：从玉树到玛多行散记（图）下》，6月28日段亲见经石垒成石墙、石面刻经文，列新寨在结古以东。窄道由同期另核的游记照片补证，城区方位据底图。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+      "query": "白扎盐场 白扎村 公路 方形 圆形 盐田 木屋 唐汝峰 aerial Baizha salt fields road rectangular round Xinhua Tang Rufeng 2024 2025",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html",
+        "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"
+      ],
+      "selected": [
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
+      ],
+      "note": "唐汝峰（原署名 Xinhua/Tang Rufeng），全稿5幅；第4幅的图注明确无人机、白扎乡盐场、2024-08-20。左缘部分村舍、田地、公路及过沟小桥，中部成排方格，右侧圆池；第2图可对照较完整的村屋。第 4、5 幅分别用于村口和栈道。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+      "query": "岗托1956 1974 2008 吊桥 双曲拱 317 / 西藏解放第一村 文旅融合闯新路 农民日报 2026年7月 往期",
+      "checked": [
+        "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://szb.farmer.com.cn/nmrb/html/2026/20260715/20260715_4/nmrb_20260715_13351_4_2077106758006968366.html",
+        "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"
+      ],
+      "selected": [
+        "https://szb.farmer.com.cn/nmrb/html/2026/20260715/20260715_4/nmrb_20260715_13351_4_2077106758006968366.html"
+      ],
+      "note": "《农民日报》李鹏《西藏解放第一村　文旅融合闯新路》第4版。往期目录原版及正文均已核。“岗托村的变化”段按顺序写1956年斜缆式吊桥建成、1974年钢筋混凝土空腹式双曲拱桥建成、2008年平板式钢筋混凝土梁桥建成通车与317国道。旧桥原文仅写1974建成，未核到期内独立原文明确当年通车。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+      "query": "独龙江 早年 贡山 翻高黎贡山 巴坡 三天 1999 2014 隧道",
+      "checked": [
+        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.zgjtb.com/zhitong/2024-11/15/content_440220.html",
+        "https://news.gmw.cn/2025-04/11/content_37958647.htm",
+        "https://jtj.xuancheng.gov.cn/News/show/1581735.html",
+        "https://jtyst.yn.gov.cn/xyxw/202606/t20260616_3431289.html"
+      ],
+      "selected": [
+        "https://www.zgjtb.com/zhitong/2024-11/15/content_440220.html",
+        "https://news.gmw.cn/2025-04/11/content_37958647.htm",
+        "https://jtj.xuancheng.gov.cn/News/show/1581735.html"
+      ],
+      "note": "中国交通报新跃华、汪新晨，茨开镇经高黎贡山森林至独龙江乡、孔当乡政府驻地。《光明日报》斯雄。核到贡山县城沿普拉河上行，第二天翻越高黎贡山到第三天抵巴坡，一般三天；该文同时记录从县城经高黎贡山至独龙江乡的行程。正文第37、43、45、48行。独龙江乡东隔高黎贡山；1999年修通简易公路，每年大雪封山约半年；6.68千米隧道于2014年4月10日打通。贯通日有据，不能改写为正式通车日。2014 年指隧道贯通。"
+    },
+    {
+      "scope": "text",
+      "old": "https://www.chinanews.com/sh/2025/04-09/10396642.shtml",
+      "query": "基卡依 转角 过江石 黏土 四川日报 / 其米巴丹 19岁 建碉房 2024 不负山河",
+      "checked": [
+        "https://www.chinanews.com/sh/2025/04-09/10396642.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20251019/1055075.html",
+        "https://www.ganzitv.com/cms/a/149971509/content"
+      ],
+      "selected": [
+        "https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html",
+        "https://epaper.scdaily.cn/shtml/scrb/20251019/1055075.html",
+        "https://www.ganzitv.com/cms/a/149971509/content"
+      ],
+      "note": "《人民日报》游仪《雪山下的“非遗”藏寨》第7版。石材挑选、劈砍、打磨、错缝、黄泥黏合、关键位置过江石，亦有铁锤和撮泥板。《四川日报》吴忧、宁蕖、杨孟双《四川这座千年村落何以吸引世界目光？》。基卡依村然布谈古碉的下一段，说明错缝砌筑、填黏土、转角嵌厚重过江石加固。《四川经济日报》杜静、胡敏、刘婕、杨琦《丹巴：不负山河不负民》。原报索引与甘孜州传媒中心同日10:42载文相符。其米巴丹谈花花墙等手艺后，写19岁开始补碉楼、建碉房。原报移动页证书异常，建议用已核甘孜州传媒中心同日署名全文。"
+    },
+    {
+      "scope": "use/article/baizha-monkeys/1/external/baizha-village/place@第 1 图",
+      "old": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+      "query": "白扎盐场 囊谦 白扎乡 新华社 2025 / Baizha Salt Field drone Yushu Qinghai Xinhua",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
+      ],
+      "selected": [
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
+      ],
+      "note": "同段来源随地标同步。采用 Tang Rufeng 第 4 图，公路、村舍与两种形状的盐畦同框。第 5 图留作栈道插图，区分图号。"
+    },
+    {
+      "scope": "use/article/dagu-ice-step/2/external/dagu/place@“今年5月，盖好‘被子’后的冰川”图",
+      "old": "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+      "query": "达古17号冰川 铺设 被子 2025 2026 试验",
+      "checked": [
+        "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "selected": [
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "note": "同段来源随地标同步。565×424，人员在雪地上俯身铺设白色条带，旁有细杆。仅证明铺膜过程，无法据此描述整片膜铺完后的全景。原川观入口有预览提示的索引，改用同一团队报纸现场图的出处。"
+    },
+    {
+      "scope": "use/article/mountain-stations/3/external/yunrao-yala/observation@第 7 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+      "query": "云绕雅拉 摄于 观景台 2025 2026 nightchina",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://nightchina.net/联系投稿/",
+        "https://nightchina.net/?p=13497"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13497"
+      ],
+      "note": "同段来源随地标同步。正文唯一作品 1240×698，银河拱下中央白色峰顶与放射状山肋，两边近脊包围，峰右为低鞍，前景裸地，左侧小灯光。地图标点与作品页文字有出入。用作者标注及山脊轮廓核站位，不按插件坐标指认精确站点。"
+    },
+    {
+      "scope": "use/external/baizha-village/place@第 1 图",
+      "old": "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+      "query": "白扎盐场 囊谦 白扎乡 新华社 2025 / Baizha Salt Field drone Yushu Qinghai Xinhua",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
+      ],
+      "selected": [
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
+      ],
+      "note": "采用 Tang Rufeng 第 4 图，公路、村舍与两种形状的盐畦同框。第 5 图留作栈道插图，区分图号。"
+    },
+    {
+      "scope": "use/external/bomi/place@组图第 2 图",
+      "old": "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+      "query": "波密 扎木镇 穗波双拥广场 8264 骑行 百变营地",
+      "checked": [
+        "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.8264.com/youji/5722090.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5722090.html"
+      ],
+      "note": "第 71 图改见清晨的江岸，无日落时刻主张。"
+    },
+    {
+      "scope": "use/external/dagu/place@“今年5月，盖好‘被子’后的冰川”图",
+      "old": "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+      "query": "达古17号冰川 铺设 被子 2025 2026 试验",
+      "checked": [
+        "https://cbgc.scol.com.cn/news/6801636#:~:text=今年5月，盖好",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "selected": [
+        "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"
+      ],
+      "note": "565×424，人员在雪地上俯身铺设白色条带，旁有细杆。仅证明铺膜过程，无法据此描述整片膜铺完后的全景。原川观入口有预览提示的索引，改用同一团队报纸现场图的出处。"
+    },
+    {
+      "scope": "use/external/giana/place@组图第 8 图",
+      "old": "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml",
+      "query": "玉树 新寨 嘉那嘛呢 石经城 旅行 8264 / 玉树 地震纪念馆 2023 5月",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/hd2011/2025/04-13/1147967.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "note": "游记第 75 图，沿窄道辨红石白字。"
+    },
+    {
+      "scope": "use/external/gongga/place@视频下方第 1 图",
+      "old": "https://cbgc.scol.com.cn/news/8010775",
+      "query": "雅哈垭口 贡嘎 摄于 夜空中国",
+      "checked": [
+        "https://cbgc.scol.com.cn/news/8010775",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://nightchina.net/联系投稿/",
+        "https://nightchina.net/?p=12060"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=12060"
+      ],
+      "note": "正文唯一作品 1240×677，左侧雪峰呈红色，画面约66%处的三角雪峰对应贡嘎主峰。画面以星空和山群为主，单峰细节有限，保留内嵌主图。改为可在原站整页看到的雅哈群峰补景，仍以可嵌的主峰近景为主。"
+    },
+    {
+      "scope": "use/external/lashihai/place@第 1 图",
+      "old": "https://www.chinanews.com.cn/tp/2026/12-18/10751050.shtml",
+      "query": "丽江 拉市海 候鸟 拍摄 新华社 2026 / 拉市海 骑行 湿地 丽江 8264 2023",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/2026/12-18/10751050.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.8264.com/youji/5715824.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5715824.html"
+      ],
+      "note": "第 48 图是湿地浅水和草地，没有确认越冬候鸟。"
+    },
+    {
+      "scope": "use/external/lengga/observation@第 5 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，冷嘎措湖边",
+      "query": "康定冷嘎措 贡嘎 倒影 摄于 夜空中国",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，冷嘎措湖边",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://nightchina.net/联系投稿/",
+        "https://nightchina.net/?p=10944"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=10944"
+      ],
+      "note": "正文唯一作品1240×827，左下有薄冰，右侧近岸石块，湖面见群峰和主峰倒影。可同时证实湖面及由湖边望贡嘎的方向。只找到这一幅同时适用的独立原作，不计作两幅；两处现有内嵌优先。地图标点与作品页文字有出入。用作者标注及山脊轮廓核站位，不按插件坐标指认精确站点。"
+    },
+    {
+      "scope": "use/external/lenggacuo/place@第 6 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，明净澄澈的冷嘎措",
+      "query": "康定冷嘎措 贡嘎 倒影 摄于 夜空中国",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月中旬，明净澄澈的冷嘎措",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://nightchina.net/联系投稿/",
+        "https://nightchina.net/?p=10944"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=10944"
+      ],
+      "note": "正文唯一作品1240×827，左下有薄冰，右侧近岸石块，湖面见群峰和主峰倒影。可同时证实湖面及由湖边望贡嘎的方向。只找到这一幅同时适用的独立原作，不计作两幅；两处现有内嵌优先。地图标点与作品页文字有出入。用作者标注及山脊轮廓核站位，不按插件坐标指认精确站点。"
+    },
+    {
+      "scope": "use/external/maoya-grassland/place@视频下方第 1 图",
+      "old": "https://aerial.scol.com.cn/xy/202509/83114512.html",
+      "query": "毛垭草原 Maoya Grassland MaoYa Litang 毛娅大草原 2024 2025 2026 Commons Unsplash Flickr / 毛垭大草原 摄 理塘县 无量河 禾尼 2024 2025 2026 航拍 草地 记者 2023 新华社 / 2022年5月31日 毛垭草原 旺修 理塘印象 新华网",
+      "checked": [
+        "https://aerial.scol.com.cn/xy/202509/83114512.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://www.news.cn/xinhua_copyright.htm",
+        "https://www.news.cn/photo/2023-10/11/c_1129910583_13.htm"
+      ],
+      "selected": [
+        "https://www.news.cn/photo/2023-10/11/c_1129910583_13.htm"
+      ],
+      "note": "题下16:40:03。单图说明明示实际拍摄年月日、四川甘孜藏族自治州理塘县毛垭草原、无人机照片，说明后署名。匿名实见开阔草地上接连回转的深色水道、浅色河滩、分汊和远山，无显著人像。未指定河名。"
+    },
+    {
+      "scope": "use/external/sanjiang-angsai/place@第 1 图",
+      "old": "https://www.chinanews.com/m/tp/hd/2025/0815/175301.shtml",
+      "query": "昂赛大峡谷 航拍 新华社 张宏祥 6月29日",
+      "checked": [
+        "https://www.chinanews.com/m/tp/hd/2025/0815/175301.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.news.cn/2022-10/02/c_1129048095.htm"
+      ],
+      "selected": [
+        "https://www.news.cn/2022-10/02/c_1129048095.htm"
+      ],
+      "note": "开篇第 2 张无人机照片能同时辨认红崖和弯道。"
+    },
+    {
+      "scope": "use/external/shuangqiao/place@第 6 图",
+      "old": "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml",
+      "query": "双桥沟 冬天 冰河 2023 12月 游记 结冰 / 双桥沟 冰面 河边 新华社 川西秋冬 磨桂宾",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/2024/12-02/10329272.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://gs.ctrip.com/html5/you/travels/143878/4122453.html"
+      ],
+      "selected": [
+        "https://gs.ctrip.com/html5/you/travels/143878/4122453.html"
+      ],
+      "note": "同沟冬季第 6 图为斯古拉措冰面。原来的河弯薄冰场景留缺。"
+    },
+    {
+      "scope": "use/external/upper-yanjing/place@正文第 3 图",
+      "old": "https://www.chinanews.com.cn/sh/2023/02-15/9954088.shtml",
+      "query": "上盐井村 盐井天主教堂 摄影 2024 纳西乡 / Yerkalo church Xrj2SfJb-UI Commons / 盐井 骑行 214 8264 他念他翁 2023 / 鹽井教堂 四合院 郭曉平 修女 2023",
+      "checked": [
+        "https://www.chinanews.com.cn/sh/2023/02-15/9954088.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.youtube.com/watch?v=Xrj2SfJb-UI",
+        "https://commons.wikimedia.org/wiki/Template:China_News_Service",
+        "https://www.tibet.cn/cn/in/jd/tlcq/202404/t20240401_7600879.html",
+        "https://toutiao.xzdw.gov.cn/ly/202404/t20240403_455514.html",
+        "https://hsstudyc.org.hk/wp-content/uploads/2024/06/%E9%83%AD%E6%9B%89%E5%B9%B3%E4%BF%AE%E5%A5%B3_%E7%B6%BB%E6%94%BE%E5%9C%A8%E8%A5%BF%E8%97%8F20240516.pdf#page=65"
+      ],
+      "selected": [
+        "https://hsstudyc.org.hk/wp-content/uploads/2024/06/%E9%83%AD%E6%9B%89%E5%B9%B3%E4%BF%AE%E5%A5%B3_%E7%B6%BB%E6%94%BE%E5%9C%A8%E8%A5%BF%E8%97%8F20240516.pdf#page=65"
+      ],
+      "note": "圣神研究中心原刊 PDF 第 65 页下图确注 2023。改用院内，未沿用旧照外部山坡。书中未单列摄影者，按书籍来源说明，不将作者署成摄影者。"
+    },
+    {
+      "scope": "use/external/xuecheng/place@第 2 图",
+      "old": "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+      "query": "薛城古镇 较场村 1月12日 坝坝宴 王攀 街道 / Xuecheng Li County 薛城镇 Wikimedia Commons Flickr Unsplash / 筹边楼 理县 薛城古镇 2024 2025 2026 长街宴 羌年 宁江门 研学 拍摄 / \"书写活态传承新篇\" \"理县\" \"图\" 2026年 供图 来源 羌年  薛城 记者 通讯员 王  四川新闻网 -site:sina.com.cn -site:meipian.cn / site:swbd.cn \"西部经济网\" 版权声明 链接 禁止 转载 媒体 授权 网站 条款 “链接” / \"高明山\" \"杨颜铭\" \"理县\" 吉祥羌年 世界桃坪 供图 2026年 薛城古镇 11月6日 宣传部 本网 记者 身份",
+      "checked": [
+        "https://www.chinanews.com.cn/txy/2026/11-06/10727504.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202501/82880745.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://news.scu.edu.cn/info/1920/54721.htm",
+        "https://www.swbd.cn/welv/detail/124663206500326400.html"
+      ],
+      "selected": [
+        "https://www.swbd.cn/welv/detail/124663206500326400.html"
+      ],
+      "note": "四川在线坝坝宴同样限链。另核西部经济网独立署名稿，主办方供图，能见木楼和灯笼。供图单位可能相同，不据文件摘要判断是否另一底片。"
+    },
+    {
+      "scope": "use/external/yala/place@第 7 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+      "query": "雅拉雪山 新华社 摄 2025 2026",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山"
+      ],
+      "selected": [
+        "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山"
+      ],
+      "note": "实看峰顶、山壁和深色山肋间的多条雪槽，主山体横占画幅约45%。前景失焦框牌 4288M 只指站位标牌，不能当峰高。与八郎生都观景记录共享，不作云绕雅拉机位。"
+    },
+    {
+      "scope": "use/external/yunrao-yala/observation@第 7 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+      "query": "云绕雅拉 摄于 观景台 2025 2026 nightchina",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202605/83257943.html#:~:text=5月19日，在云绕雅拉观景台",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://nightchina.net/联系投稿/",
+        "https://nightchina.net/?p=13497"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13497"
+      ],
+      "note": "正文唯一作品 1240×698，银河拱下中央白色峰顶与放射状山肋，两边近脊包围，峰右为低鞍，前景裸地，左侧小灯光。地图标点与作品页文字有出入。用作者标注及山脊轮廓核站位，不按插件坐标指认精确站点。"
+    },
+    {
+      "scope": "use/external/yushu-quake/place@第 1 图",
+      "old": "https://www.chinanews.com.cn/tp/2023/08-04/10055775.shtml",
+      "query": "玉树抗震救灾纪念馆 参观 图为 讲解员 青海日报 / 玉树 大环线 地震纪念馆 8264",
+      "checked": [
+        "https://www.chinanews.com.cn/tp/2023/08-04/10055775.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5704705.html"
+      ],
+      "note": "改为第 88 图的纪念馆外墙与馆名，室内听讲解的场景留缺。"
+    },
+    {
+      "scope": "use/illustration/dulong-portrait/1@第 1 图",
+      "old": "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+      "query": "独龙江公路 盘山公路 独龙江 贡山县 航拍 无人机 照片 \"摄\" 拍摄 2023 2024 2025 2026 -中新社 -中新网",
+      "checked": [
+        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.zgjtb.com/zhitong/2024-11/15/content_440220.html",
+        "https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm",
+        "https://www.yn.xinhuanet.com/20240530/d46667641ed74bc1b9089c1b14c8b228/c.html",
+        "https://www.pexels.com/photo/road-in-a-mountain-valley-26380607/",
+        "https://unsplash.com/photos/winding-road-and-gas-station-64UyPL5jFck",
+        "https://www.flickr.com/photos/67119306%40N06/14434642997/",
+        "https://commons.wikimedia.org/wiki/Category:Aerial_photographs_of_Nujiang_Prefecture",
+        "https://stock.xinpianchang.com/footage/details/E7YZHS6BWlpM4q.html",
+        "https://city.sina.com.cn/yunnan/news/2024-10-25/detail-incttsyf1841878.shtml?from=jx_cnxh",
+        "https://you.ctrip.com/travels/Yunnan100007/3991162.html"
+      ],
+      "selected": [],
+      "note": "中国交通报第 3 图可见公路穿过原始森林，无单图拍摄日期及航拍依据。撤下该节图像入口，保留独立文字依据。"
+    },
+    {
+      "scope": "use/illustration/jikayi-stones/1@第 3 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+      "query": "\"罕额依\" 碉楼 独木梯 门 拥初 丹巴 张立峰 古碉 摄影 攀爬 图片",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://cbgc.scol.com.cn/news/8215033",
+        "https://4g.scdaily.cn/wap/scrb/20261211/1096781.html",
+        "https://travelwithtk.com/zh/guides/chengdu-to-yushu-2026-10-day-1",
+        "https://www.dili360.com/article/p64241544005c071.htm",
+        "https://sc.news.cn/20251203/4d00a6ee314146cc9b36ce1fdbc7e4cd/c.html"
+      ],
+      "selected": [],
+      "note": "独木梯及开窗。同组供稿的其他页面没有可用的逐图复核。原报道已核图序和署名，改为书目文字，撤下图像入口。"
+    },
+    {
+      "scope": "use/illustration/jikayi-stones/2@第 2 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+      "query": "\"罕额依\" 碉楼 独木梯 门 拥初 丹巴 张立峰 古碉 摄影 攀爬 图片",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202612/83372455.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://cbgc.scol.com.cn/news/8215033",
+        "https://4g.scdaily.cn/wap/scrb/20261211/1096781.html",
+        "https://travelwithtk.com/zh/guides/chengdu-to-yushu-2026-10-day-1",
+        "https://www.dili360.com/article/p64241544005c071.htm",
+        "https://sc.news.cn/20251203/4d00a6ee314146cc9b36ce1fdbc7e4cd/c.html"
+      ],
+      "selected": [],
+      "note": "门框两侧石缝。同组供稿的其他页面没有可用的逐图复核。原报道已核图序和署名，改为书目文字，撤下图像入口。"
+    },
+    {
+      "scope": "use/illustration/lugu-shores/3@第 2 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
+      "query": "\"熊勤犁\" 女神湾 泸沽湖 潜水 韦维 2024 摄影 原创 site:cas.cn OR site:ac.cn OR site:ynu.edu.cn",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202407/82577011.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://cbgc.scol.com.cn/news/5239075",
+        "https://epaper.scdaily.cn/shtml/scrb/20240730/314055.shtml",
+        "https://cib.cas.cn/dangjian/quntuan/202607/t20260724_8255086.html",
+        "https://commons.wikimedia.org/wiki/File:泸沽湖《我在泸沽湖女神湾等你看日落》.jpg",
+        "https://sichuan.scol.com.cn/ggxw/202408/82579469.html"
+      ],
+      "selected": [],
+      "note": "熊勤犁在女神湾取样。同组供稿的其他页面没有可用的逐图复核。原报道已核图序和署名，改为书目文字，撤下图像入口。当事人自述可核取水过程，缺单图日期。"
+    },
+    {
+      "scope": "use/illustration/salt-and-caravan-valleys/3@第 2 图",
+      "old": "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml",
+      "query": "加达村 盐田 盐柱 盐钟乳 芒康 棚架 盐花 拍摄 摄影 日期 2023年 2024年 2025年 实拍 -中新社 -中新网",
+      "checked": [
+        "https://www.chinanews.com.cn/txy/2026/09-21/10700555.shtml",
+        "https://www.chinanews.com.cn/common/footer/law.shtml",
+        "https://www.5tp.cn/tp/maps-r.php?id=350087",
+        "https://www.news.cn/politics/20240922/3902a2b3089642fc83f3bbb78428ce1b/c.html",
+        "https://www.xinhuanet.com/photo/2022-06/03/c_1128711092.htm",
+        "https://www.xinhuanet.com/2023-01/31/c_1129326191.htm",
+        "https://wlt.xizang.gov.cn/xwzx_69/wlyw/dsdt/202302/t20230215_341754.html",
+        "https://ae.trip.com/moments/detail/markam-2452-139192978?locale=en-AE",
+        "https://journals.sagepub.com/doi/full/10.1177/25148486261458352"
+      ],
+      "selected": [],
+      "note": "新华社盐柱照片只定位到乡、没有单图拍摄日。熊波第 3 图有村名，只有发稿日。撤下该节图像入口，保留独立文字依据。"
+    },
+    {
+      "scope": "use/illustration/zoige-oxbow/1@视频下第 2 图",
+      "old": "https://sichuan.scol.com.cn/ggxw/202610/83344499.html",
+      "query": "\"班佑河\" \"张汶高速\" 班佑村 航拍 李强 黄潇 熊晓雨 摄影 原创",
+      "checked": [
+        "https://sichuan.scol.com.cn/ggxw/202610/83344499.html",
+        "https://www.scol.com.cn/wlwhzb/202505/83055757.html",
+        "https://h5.chuanbaoguancha.cn/privacy/user.html",
+        "https://cbgc.scol.com.cn/news/8082302",
+        "https://aerial.scol.com.cn/xy/202610/83344498.html",
+        "https://www.news.cn/photo/20261008/20f920bb89044fa6b60b4950c2bc8311/c.html",
+        "https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html",
+        "https://m.tv.gxnews.com.cn/article.php?id=22006560"
+      ],
+      "selected": [],
+      "note": "班佑村、国道与两侧道路的位置。同组供稿的其他页面没有可用的逐图复核。原报道已核图序和署名，改为书目文字，撤下图像入口。"
+    }
+  ]
+}

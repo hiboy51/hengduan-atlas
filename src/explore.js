@@ -398,7 +398,7 @@ for(const [dimension,label,options] of [['role','照片',photoRoles],['media','�
     button.textContent=name;
     button.addEventListener('click',()=>{
       if(button.getAttribute('aria-pressed')==='true')return;
-      explorePhoto={role:'any',media:'has',...explorePhoto,[dimension]:key};
+      explorePhoto={role:'any',media:'inline',...explorePhoto,[dimension]:key};
       shortTrail=null;
       renderExplore();
       saveNavigationSnapshot();
@@ -511,12 +511,14 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     image.src=photo.src;
     button.append(image);
     const credit=document.createElement('div');
-    for(const [caption,url] of [[label+' · '+(photo.satellite?'卫星图 · ':'')+photo.author,photo.url],[photo.license,photo.licenseUrl]]){
+    const attribution=photo.satellite?'卫星图 · '+photo.author:
+      photo.author+' · '+photoSourceLabel(photo)+' · '+photo.takenOn+photoCopyNote(photo);
+    for(const [caption,url] of [[label+' · '+attribution,photo.url],[photo.license,photo.licenseUrl]]){
       const link=document.createElement('a');
       link.textContent=caption;
       link.href=url;
       link.target='_blank';
-      link.rel='noopener';
+      link.rel='noopener noreferrer';
       credit.append(link,' ');
     }
     exploreDialog.querySelector('details').append(credit);

@@ -1,0 +1,47 @@
+{
+  "reviewed": "2026-12-28",
+  "items": [
+    {
+      "scope": "external/yulong/place",
+      "old": "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+      "query": "核上轮 public-recheck-20261227 的玉龙雪山原作，Commons 玉龙雪山分类、Flickr，扇子陡、Shanzidou、Main Peak of Jade Dragon Snow Mountain、Shan-Tzu-tou。",
+      "checked": [
+        "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+        "https://commons.wikimedia.org/wiki/Category:Jade_Dragon_Snow_Mountain",
+        "https://commons.wikimedia.org/wiki/File:Lijiang_Snow_Mountain_Summit.JPG",
+        "https://americanalpineclub.org/publications/aaj/yulong-xueshan-overview-and-snow-lotus-peak-north-ridge/",
+        "https://creativecommons.org/licenses/by-sa/4.0/",
+        "https://upload.wikimedia.org/wikipedia/commons/5/53/Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"
+      ],
+      "selected": ["https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"],
+      "note": "同一照片由外链转为图集内的山景补图。作者 ShuQizhe 自摄，Commons 修订 1242893034，原片 EXIF 2026-02-21 18:53:46，4096×3072，CC BY-SA 4.0。图集版全幅缩放转 WebP，未裁切，保留作者、原作链接、时间、改动和同一许可。原片 SHA-256 baf2a0a3663eb2039722a4655d7cfa26b0daf3698eb6e9e87ef013356b44c5d4。作者注明蓝月谷，画面能辨林坡和多座山峰，未确认具体哪个尖顶是扇子陡。保留在说明后，不充当单峰主图。其他明确标峰的两处分别为 2009、2020 年照片，仍缺近五年单峰近照。"
+    }
+  ],
+  "retained": [
+    {
+      "scope": "external/daerpu/place",
+      "query": "接续 settlement-sources、photo-revisit-20261227 及 public-recheck-20261227。Commons、Flickr、Openverse、C视觉，检索大二普、Daerpu、Da'erpu、小金、理小路、木屋、草甸、廖辉、江澜、12月21日、知识共享、CC BY、允许转载。",
+      "checked": [
+        "https://cbgc.scol.com.cn/news/8255481",
+        "https://sichuan.scol.com.cn/ggxw/202612/83381598.html",
+        "https://www.scph.cn/media/3883981",
+        "https://cbgc.scol.com.cn/news/6788423",
+        "https://www.cddewh.com/News_read_id_7936.shtml"
+      ],
+      "note": "廖辉、江澜 2026-12-21 第 8 图，原文声明未经授权严禁转载。第 3、8 图同注。用第 7、8 图相邻图注作文字片段，缓存后命中，首次加载桌面与手机都偏移。四川在线移动端未命中。C视觉为航拍视频，另外两处未核到原片日期。只列原始报道及图号，地面照嵌入权留缺。"
+    },
+    {
+      "query": "C视觉 单图 购买方许可使用协议，Flickr Using images shared by other members，按 54346058800、54352558899、53294711017 查官方 oEmbed。",
+      "checked": [
+        "https://www.scph.cn/media/3639813",
+        "https://www.scph.cn/media/3874102",
+        "https://www.scph.cn/media/3576880",
+        "https://www.flickr.com/photos/152918949@N03/54346058800/",
+        "https://www.flickr.com/photos/152918949@N03/54352558899/",
+        "https://www.flickr.com/photos/bohong796/53294711017/",
+        "https://www.flickrhelp.com/hc/en-us/articles/10710266545556-Using-Flickr-images-shared-by-other-members"
+      ],
+      "note": "三张 C视觉作品列购买用途，手机内嵌原页实测猫鼻梁山峰被裁。Flickr 三张均为 All Rights Reserved。未取得这些照片的转载授权，仅保留出处。其他只登记了原帖的条目沿用出处，不据网址形式推断嵌入许可。"
+    }
+  ]
+}

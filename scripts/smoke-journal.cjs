@@ -9,6 +9,9 @@ const references=data('external-landmark-photos','landmarkExternalPhotos');
 const illustrations=data('column-photo-links','columnPhotoLinks');
 const satellitePlates=data('satellite-plates','satellitePlates');
 const observations=vm.runInNewContext(fs.readFileSync('src/connections.js','utf8')+'\narticleObservations');
+const publications=require('../data/text-sources.json');
+const readerPages=require('../content/source-reader.json');
+const inPrint=url=>/^(sichuan|ganzi|ent|liangshan)\.scol\.com\.cn$/.test(new URL(url).hostname);
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
   articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
@@ -164,9 +167,21 @@ async function check(browser,width){
       }
     }
     const listed=view.locator('#ha-column-source a');
-    assert.deepEqual(await listed.evaluateAll(items=>items.map(a=>[a.textContent,a.getAttribute('href')])),
-      Array.from(sources,pair=>[...pair]),id);
-    assert.equal(await view.locator('#ha-column-source a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(),sources.length);
+    const entries=await listed.evaluateAll(items=>items.map(a=>[a.querySelector('span')?.textContent||a.textContent,a.getAttribute('href')]));
+    const urls=entries.map(([,url])=>url);
+    assert.equal(new Set(urls).size,urls.length,id+' repeated source');
+    const printable=[],expectedUrls=new Set();
+    for(const [label,url] of sources){
+      if(inPrint(url)){
+        const publisher=label.includes('四川在线')?'':'四川在线 · ';
+        printable.push(label+' · '+publisher+publications[url].published);
+      }else{
+        expectedUrls.add(url);
+        assert.deepEqual(entries.find(entry=>entry[1]===url),[label,url],id);
+      }
+    }
+    assert.deepEqual(await view.locator('#ha-column-source cite:not([href])').allTextContents(),printable,id+' printed credits');
+    assert.equal(await view.locator('#ha-column-source a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(),entries.length);
     const more=view.locator('#ha-column-related-articles a');
     assert.deepEqual(await more.evaluateAll(els=>els.map(a=>a.hash)),Array.from(related,next=>routes.get(next)),id);
     assert.equal(await view.locator('.column-related').isVisible(),Boolean(related.length),id);
@@ -175,6 +190,11 @@ async function check(browser,width){
       for(const n of Object.keys(fields||{}))assert.ok(/^[1-9]\d*$/.test(n)&&Number(n)<=sections.length,id+' section '+n);
     }
     assert.doesNotMatch(await view.locator('#ha-column-body').textContent(),/。。/,id);
+    assert.equal(await view.locator('.column-section .external-photo-list, .column-section [data-reference-role]').count(),0,id);
+    const photoSources=view.locator('#ha-column-source .external-photo-list');
+    let expectedPhotoSources=0;
+    const dialogLinks=await photoSources.locator('a[aria-haspopup=dialog]').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+    assert.deepEqual(dialogLinks,urls.filter(url=>readerPages[url]),id+' originals in reader');
     for(let n=1;n<=sections.length;n++){
       const block=view.locator('#ha-column-section-'+n);
       const expected=observations[id]?.[n];
@@ -190,17 +210,18 @@ async function check(browser,width){
         photos.push(illustration);
         figures++;
       }
-      const photoLinks=block.locator('.external-photo-list a');
-      assert.deepEqual(await photoLinks.evaluateAll(items=>items.map(a=>a.getAttribute('href'))),photos.map(p=>p.url));
-      for(const [index,photo] of photos.entries()){
-        const link=photoLinks.nth(index);
-        assert.equal(await link.getAttribute('target'),'_blank');
-        assert.match(await link.getAttribute('rel'),/noopener/);
-        assert.equal(await link.getAttribute('data-reference-role'),photo.role);
-        assert.equal(await link.locator('span').first().textContent(),photo.title);
-        assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
+      expectedPhotoSources+=photos.length;
+      const notes=photoSources.locator('small[data-section="'+n+'"]');
+      assert.equal(await notes.count(),photos.length,id+' section '+n);
+      for(const photo of photos){
+        expectedUrls.add(photo.url);
+        const note=notes.filter({hasText:photo.source+' · '+photo.takenOn.replace('/',' 至 ')});
+        const matching=await note.evaluateAll(items=>items.map(n=>[n.dataset.referenceRole,n.parentElement.getAttribute('href'),n.parentElement.textContent]));
+        assert.ok(matching.some(([role,url,text])=>role===photo.role&&url===photo.url&&text.includes(photo.title)),id+' '+photo.title);
       }
     }
+    assert.deepEqual(new Set(urls),expectedUrls,id+' all sources');
+    assert.equal(await photoSources.locator('small').count(),expectedPhotoSources,id+' photo sources');
     const hasChart=id==='forest-line-observations'||series[id]||id==='mountain-stations'||id==='angqu-detour';
     assert.equal(await view.locator('.field-chart').count(),hasChart?1:0,id);
     if(id==='angqu-detour'){

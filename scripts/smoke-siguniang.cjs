@@ -1,4 +1,5 @@
-const {chromium}=require('playwright');
+const {checkImageDecode}=require('./check-interaction.cjs');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 async function check(browser,width){
@@ -17,14 +18,19 @@ async function check(browser,width){
   const checkPhoto=async (label,kind)=>{
     const facts=page.locator('#ha-place-facts');
     await facts.waitFor();
-    assert.equal(await facts.locator('figure.photo').count(),kind==='embedded'?1:0,label);
-    if(kind==='embedded'){
+    assert.equal(await facts.locator('[data-reference-role]').count(),0,label);
+    if(kind==='embedded'||label==='siguniang'||label==='maobiliang'){
+      assert.equal(await facts.locator('figure.photo').count(),1,label);
       const image=facts.locator('figure.photo img');
       await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img=>img.decode());
-      assert.ok((await image.getAttribute('alt')).includes('双桥沟'));
+      await checkImageDecode(image,30000);
+      assert.ok((await image.getAttribute('alt')).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'双桥沟'));
+      if(label==='maobiliang')assert.equal(await facts.locator('[data-photo-kind=observation] img').count(),1);
     }else{
-      const links=facts.locator('.external-photo-list a[data-reference-role="'+kind+'"]');
+      assert.equal(await facts.locator('figure.photo').count(),0,label);
+    }
+    if(kind!=='embedded'){
+      const links=page.locator('#ha-knowledge .article-references .external-photo-list li > a[data-reference-role="'+kind+'"]');
       assert.ok(await links.count(),label);
       assert.ok((await links.first().textContent()).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'长坪沟'));
     }
@@ -80,7 +86,8 @@ async function check(browser,width){
     await route('article=siguniang-ridge');
     await page.locator('#ha-column-body').waitFor();
     assert.match(await page.locator('#ha-column-title').textContent(),/幺妹峰/);
-    const ridge=page.locator('#ha-column-section-1 .external-photo-list a[data-reference-role=observation]');
+    assert.equal(await page.locator('#ha-column-section-1 [data-reference-role]').count(),0);
+    const ridge=page.locator('#ha-column-source .external-photo-list a:has(small[data-section="1"][data-reference-role=observation])');
     assert.match(await ridge.first().textContent(),/猫鼻梁.*幺妹峰/);
     assert.equal(await page.locator('#ha-column-body [data-trip-target=maobiliang]').count(),1);
     await page.goBack();
@@ -95,7 +102,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const width of [360,1378])await check(browser,width)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

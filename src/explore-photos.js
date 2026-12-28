@@ -2,15 +2,17 @@
 // photos, supplemental links and the river photograph at Tiger Leaping Gorge.
 function stationPhotos(id){
   const place=landmarkPhotographs[id]||(id==='tiger'?photographs.river:null);
-  const view=landmarkPhotographs[id+'-view'];
+  // e.g. jinsha-bend-view names a separate station overlooking jinsha-bend.
+  const view=Object.hasOwn(viewpointRelations,id+'-view')?null:landmarkPhotographs[id+'-view'];
   const both=Boolean(place&&(place.alsoObservation||place.url===view?.url));
-  const references=!both&&Object.hasOwn(landmarkExternalPhotos,id)
-    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(item.role==='both'?!view||!place:item.role==='observation'?!view:!place))
+  const references=Object.hasOwn(landmarkExternalPhotos,id)
+    ?landmarkExternalPhotos[id].filter(item=>item.supplement||(!both&&
+      (item.role==='both'?!view||!place:item.role==='observation'?!view:!place)))
     :[];
   return {place,view,both,references};
 }
 const photoRoles={any:'不限',place:'地点照',observation:'观景照'};
-const photoMedia={has:'有实拍',inline:'图集内',links:'仅外链',none:'无实拍'};
+const photoMedia={inline:'图集内',has:'全部来源',links:'仅外链',none:'无实拍'};
 function photoSelection(role,media){
   if(!Object.hasOwn(photoRoles,role)||!Object.hasOwn(photoMedia,media))return null;
   return {role,media};

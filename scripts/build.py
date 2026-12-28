@@ -10,6 +10,8 @@ import re
 from pathlib import Path
 
 from overview_pack import asset, overview_pack, story_photographs
+from photo_sources import validate_attribution
+from source_readers import prepare_links, printed_sources, reviewed_pages
 from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -32,6 +34,9 @@ def expand(path, stack=(), overrides=None):
 
     if overrides and path in overrides:
         return overrides[path]
+    if path == PROJECT / "data/text-sources.json":
+        credits = printed_sources(path)
+        return "const printedSources=" + json.dumps(credits, ensure_ascii=False, separators=(",", ":")) + ";"
     if path == PROJECT / "data/imagery/satellite-rims.json":
         review = json.loads(path.read_text())["tiles"]
         credits = {key: {k: item[k] for k in ("source", "sources", "step", "acquired") if k in item}
@@ -42,12 +47,18 @@ def expand(path, stack=(), overrides=None):
         # need the caption, author, capture date, role and direct link.
         links = read_literal(path)
         illustrations = path.name == "column-photo-links.js"
+        modes = reviewed_pages(PROJECT / "content/source-reader.json")
         for entries in links.values():
-            for entry in (entries.values() if illustrations else entries):
-                del entry["dateEvidence"]
+            prepare_links(entries.values() if illustrations else entries, modes)
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
-    text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    # Preserve line numbers and all literals. Only trim leading indentation
+    # in our own scripts without templates or continued strings. Do it before
+    # resolving includes so vendor code and embedded assets are not rewritten.
+    if path.suffix == ".js" and path.is_relative_to(PROJECT / "src") and "`" not in text and "\\\n" not in text:
+        text = re.sub(r"^[ \t]+", "", text, flags=re.M)
+    text = INCLUDE.sub(insert, text)
     if path.suffix == ".css":
         # Keep the web shell small without an extra stylesheet request. Remove
         # only standalone comments and indentation. Preserve /*! ... */ notices,
@@ -84,6 +95,10 @@ PHOTO_SCRIPT = PROJECT / "data/imagery/landmark-photo-runtime.js"
 def landmark_photo_runtime(destination):
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     for key, info in photos.items():
+        validate_attribution(info)
+        # As with external links, retain the capture evidence in the checked
+        # source manifest. The reader needs the date and the complete credit.
+        del info["dateEvidence"]
         payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
         info["src"] = asset(destination, "photo-" + key, "webp", payload)
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
