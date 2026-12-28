@@ -198,3 +198,58 @@ function findTrail(query){
   return regionalTrails.find(region=>atlasTermRank(region.title,query)===0)||
     travelTrails.find(trail=>trail.terms.some(term=>atlasTermRank(term,query)===0));
 }
+
+// These are existing map targets and itinerary stops. The full itinerary is
+// authoritative for order, side trips, search, links and offline bundles.
+const journeyGuide={
+  destinations:[
+    ['group:jiuzhai','九寨沟'],['group:siguniang','四姑娘山'],['group:yading','稻城亚丁'],
+    ['group:yulong','玉龙雪山'],['group:meili','梅里雪山'],['ranwu-lake','然乌湖']
+  ],
+  routes:['small','large','lixiao','diqing','lugu-ring','palung'],
+  // Short observations drawn from each stop's existing place or view card.
+  // Keep turns off the road explicit even when intervening stops are folded.
+  cues:{
+    wenchuan:'渔子溪在镇边汇入岷江',shuangqiao:'宽谷两旁，山壁高出林梢',
+    danba:'大金川和小金川在城边汇合',jiaju:'大金川西岸，白房子散在坡田间',
+    tagong:'力丘河拐弯处，东岸是草地', 'zheduo-pass':'公路绕上山脊的低处',
+    kangding:'沿折多河找雅拉河的汇口',hailuo:'贡嘎山东坡的冰舌',
+    xinduqiao:'村屋和田块沿谷底铺开',letong:'从理塘的屋顶望向城外草地',
+    'shangrila-town':'去亚丁，先到河边的日瓦','garze-town':'雅砻江北岸，滩地挨着街区',
+    'seda-town':'往东南，山坡收拢，街区变窄',
+    'group:lixiao':'看隧道两头的山谷','bipeng-gate':'往南进毕棚沟，往西去凉台沟',
+    liangtaigou:'公路在石滩边转向南','lixiao-west':'出隧道，山谷向西南敞开',
+    daerpu:'溪流在草甸里分开又汇合','siguniang-town':'三条沟的水都流进沃日河',
+    'old-lijiang':'街巷间穿过水渠，北面是玉龙雪山',dukzong:'香格里拉，建塘盆地里的老城',
+    songzanlin:'拉姆央措湖里能看见寺院倒影',napa:'水涨时成湖，水退后露出草甸',
+    benzilan:'金沙江西岸，房屋从河边铺到坡上',deqin:'隔着飞来寺一带的山脊是澜沧江',
+    feilai:'从观景台向西望卡瓦格博',yubeng:'支线进山，到梅里雪山东坡',
+    'lugu-south-view':'从半山腰看东边的湖湾',daluoshui:'绕过村口的三角地，湖岸拐了弯',
+    'lugu-walking-bridge':'水道贴着木桥转弯','lugu-dacaohai':'往东，水草把湖面分成小块',
+    'lugu-goddess-bay':'山脊伸进湖中，湾口朝西',luyuan:'沿岸往东，山嘴旁有两道小湾',
+    'lige-lookout':'从北岸俯看里格半岛','lige-village':'沿湖往东看通往半岛的窄地',
+    ranwu:'湖湾北侧，国道向西出镇','rawok-outlet':'湖水分成几股，再汇成帕隆藏布',
+    'midui-gate':'在两河汇口离开国道，向南进沟','midui-lake':'米堆冰川从西南伸向湖边',
+    songzong:'回到国道，镇子铺在谷口的扇面上',bomi:'帕隆藏布转弯处，两岸街区隔桥相望'
+  },
+  stops:{
+    small:'wenchuan shuangqiao danba jiaju tagong zheduo-pass kangding hailuo',
+    large:'kangding xinduqiao letong shangrila-town garze-town seda-town danba shuangqiao',
+    lixiao:'group:lixiao bipeng-gate liangtaigou lixiao-west daerpu shuangqiao siguniang-town',
+    diqing:'old-lijiang dukzong songzanlin napa benzilan deqin feilai yubeng',
+    'lugu-ring':'lugu-south-view daluoshui lugu-walking-bridge lugu-dacaohai lugu-goddess-bay luyuan lige-lookout lige-village',
+    palung:'ranwu rawok-outlet midui-gate midui-lake songzong bomi',
+    north:'daofu garze-town manigango yulongcuo group:chola-crossing dege-town dege-press',
+    'litang-west':'letong maoya-grassland group:cuopu cuopu-lake batang',
+    headwaters:'group:sanjiangyuan eling zhaling zhimenda sanjiang-zaduo nangqen',
+    gangtuo:'jiangda gangtuo group:gangtuo-crossing dege-town dege-press',
+    songzoige:'songpan chuanzhusi group:zoige zoige-flower-lake tangke zoige-yellow-river-bend',
+    'danba-road':'danba danba-mouth jiaju suopo-view zhonglu xiaojin wori chenmazi',
+    'batang-mangkang':'batang group:zhubalong zhubalong-bridge zongla-pass mangkang',
+    'nangqen-qamdo':'nangqen jiasangka riwoche sangduo eluozhen qamdo-town',
+    'diexi-songping':'songpan diexi-upper diexi-town diexi group:baila-valley songping-long songping-white',
+    yushu:'zhimenda-bridge giana jiegu-temple yushu wencheng nangqen chenduo',
+    changdu:'mangkang zhuka-village zuogong yela-pass nujiang-bends basu ranwu-lake laigu',
+    nujiang:'liuku laomudeng zhiziluo fugong ugong bing wuli qiunatong'
+  }
+};

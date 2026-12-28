@@ -5,6 +5,7 @@ const {resolve}=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {openFullTrail}=require('./check-interaction.cjs');
 
 const args=process.argv.slice(2);
 const fullRoad=args.includes('--lixiao');
@@ -244,7 +245,7 @@ async function check(browser,width,height){
     }
     for(const {title,ids,groups} of routes){
       await press(dialog.locator('[data-reset]'));
-      await press(dialog.locator('[data-trail="'+title+'"]'));
+      await openFullTrail(dialog,title,press);
       assert.deepEqual(await destinations(),ids,title+' stop order');
       await press(dialog.locator('[data-kind=cluster]'));
       assert.deepEqual(await destinations(),groups,title+' groups');

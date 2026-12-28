@@ -124,7 +124,7 @@ class DateRules(unittest.TestCase):
                 patch.object(dates, 'photo_records', return_value=[]):
             for part in ('data', 'src', 'content', 'design/v012', 'docs/audit-west'):
                 (dates.ROOT / part).mkdir(parents=True)
-            for name in ('routes', 'seasons', 'snow'):
+            for name in dates.SELECTION_TABLES:
                 (dates.ROOT / f'docs/audit-west/{name}.json').write_text('[]')
             link = 'https://example.org/lake'
             manifest = dates.ROOT / 'data/text-sources.json'
