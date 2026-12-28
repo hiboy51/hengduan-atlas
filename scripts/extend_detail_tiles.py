@@ -1,4 +1,4 @@
-"""Build additional offline 10 m / 30 m landmark crops while keeping the three pilot scenes."""
+"""Build additional 10 m / 30 m landmark crops while keeping the three pilot scenes."""
 
 import argparse
 from base64 import b64encode

@@ -1,7 +1,8 @@
 // Exercise a real wheel and a single, unbroken two-finger pinch in each direction.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
-const base=process.argv[2]||'http://127.0.0.1:8890/';
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 const home='#story=overview',scene='#ha-scene',map=scene+'>canvas';
 const replay=home+'&intro=1',introKey='hengduan.nationalIntro.v1';
 const introMark=page=>page.evaluate(key=>localStorage.getItem(key),introKey);
@@ -11,7 +12,7 @@ const phase=(page,name)=>page.waitForFunction(expected=>
 const log=page=>page.evaluate(()=>window.scaleLog);
 
 // Observe before the first script runs. An intro that ends before page.goto
-// resolves should still count, including when opening the offline file.
+// resolves should still count.
 async function session(browser,touch=false,reduce=false){
   const context=await browser.newContext({
     viewport:touch?{width:390,height:844}:{width:1280,height:890},
@@ -340,17 +341,15 @@ async function lateShade(browser){
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     await check(browser,false,false);
     await check(browser,true,false);
     await check(browser,false,true);
     await recovery(browser,true);
     await blockedStorage(browser);
-    if(base.startsWith('http')){
-      await recovery(browser,false);
-      await lateShade(browser);
-    }
+    await recovery(browser,false);
+    await lateShade(browser);
     await deepLink(browser,home+'&range=shaluli',scene+'[data-range=shaluli] [data-geography-label]');
     await deepLink(browser,'#topic=ranges&article=feilai-morning','#ha-column-body');
     await deepLink(browser,'#topic=ranges&article=what-is-hengduan','#ha-column-section-3',

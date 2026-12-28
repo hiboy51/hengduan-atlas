@@ -1,4 +1,4 @@
-"""Build the offline atlas from the HTML, data, CSS, and JavaScript sources."""
+"""Build the atlas website and its on-demand layers."""
 
 import argparse
 from material_replacements import check_replacements
@@ -14,7 +14,7 @@ from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
 ENTRY = PROJECT / "src/index.html"
-OUTPUT = PROJECT / "dist/index.html"
+OUTPUT = PROJECT / "dist/web/index.html"
 INCLUDE = re.compile(r"/\* @include(-line)? ([^*\s]+) \*/")
 
 
@@ -47,10 +47,6 @@ def expand(path, stack=(), overrides=None):
                 del entry["dateEvidence"]
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
-    if path == SATELLITE_PLATES:
-        return satellite_plate_runtime()
-    if path == PHOTO_SCRIPT:
-        return landmark_photo_runtime()
     text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
     if path.suffix == ".css":
         # Keep the web shell small without an extra stylesheet request. Remove
@@ -65,7 +61,7 @@ def expand(path, stack=(), overrides=None):
 SATELLITE_PLATES = PROJECT / "content/satellite-plates.js"
 
 
-def satellite_plate_runtime(destination=None, bundles=None):
+def satellite_plate_runtime(destination, bundles):
     entries = read_literal(SATELLITE_PLATES)
     for key, plate in entries.items():
         if "file" in plate:
@@ -75,12 +71,9 @@ def satellite_plate_runtime(destination=None, bundles=None):
             entries[key] = plate = dict(caption=plate["caption"], scene={
                 name: plate["scene"][name] for name in ("w", "h", "acquired", "source", "step")
             })
-        elif destination:
-            payload = b64decode(bundles[plate["tile"]]["image"].split(",")[1])
         else:
-            continue  # The offline map already holds this tile's full WebP.
-        plate["src"] = (asset(destination, "scene-" + key, "webp", payload) if destination else
-                        "data:image/webp;base64," + b64encode(payload).decode("ascii"))
+            payload = b64decode(bundles[plate["tile"]]["image"].split(",")[1])
+        plate["src"] = asset(destination, "scene-" + key, "webp", payload)
     return "const satellitePlates=" + json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
@@ -88,19 +81,11 @@ PHOTO_MANIFEST = PROJECT / "data/imagery/landmark-photos.json"
 PHOTO_SCRIPT = PROJECT / "data/imagery/landmark-photo-runtime.js"
 
 
-def landmark_photo_runtime(destination=None):
+def landmark_photo_runtime(destination):
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
-    if destination is not None:
-        (destination / "tiles").mkdir(parents=True, exist_ok=True)
     for key, info in photos.items():
         payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
-        if destination is None:
-            info["src"] = "data:image/webp;base64," + b64encode(payload).decode("ascii")
-        else:
-            digest = hashlib.sha256(payload).hexdigest()[:12]
-            filename = f"tiles/photo-{key}-{digest}.webp"
-            (destination / filename).write_bytes(payload)
-            info["src"] = filename
+        info["src"] = asset(destination, "photo-" + key, "webp", payload)
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
@@ -183,22 +168,19 @@ def streaming_assets(destination):
     return overrides, locations
 
 
-def include_preview(page, destination=None):
+def include_preview(page, destination):
     # The checked-in PNG fallback keeps builds independent of an SVG rasterizer.
-    for ext, mime in (("png", "image/png"), ("svg", "image/svg+xml")):
+    for ext in ("png", "svg"):
         icon = (PROJECT / f"src/illustrations/favicon.{ext}").read_bytes()
-        href = (asset(destination, "favicon", ext, icon) if destination else
-                f"data:{mime};base64," + b64encode(icon).decode("ascii"))
+        href = asset(destination, "favicon", ext, icon)
         page = page.replace(f"__ATLAS_ICON_{ext.upper()}__", href)
 
     shade = (PROJECT / "data/terrain/atlas-shade.webp").read_bytes()
-    url = (asset(destination, "atlas-shade", "webp", shade) if destination else
-           "data:image/webp;base64," + b64encode(shade).decode("ascii"))
+    url = asset(destination, "atlas-shade", "webp", shade)
     page = page.replace("__ATLAS_SHADE__", url)
 
     national = (PROJECT / "data/terrain/national-view.bin").read_bytes()
-    source = (asset(destination, "national-view", "bin", national) if destination else
-              "data:application/octet-stream;base64," + b64encode(national).decode("ascii"))
+    source = asset(destination, "national-view", "bin", national)
     page = page.replace("__ATLAS_NATIONAL__", source)
     page = page.replace("__ATLAS_NATIONAL_BYTES__", str(len(national)))
     page = page.replace("__ATLAS_SHADE_BYTES__", str(len(shade)))
@@ -216,12 +198,12 @@ def streaming_page(destination):
     overrides[PHOTO_SCRIPT] = landmark_photo_runtime(destination)
     vendor = PROJECT / "vendor/three-runtime.js"
     app = PROJECT / "src/atlas.js"
-    page = expand(ENTRY, overrides={vendor: "__ATLAS_WEB_VENDOR__", app: "__ATLAS_WEB_APP__"})
+    page = expand(ENTRY)
     # The first style is the interactive atlas. The cover styles stay inline.
     before, css = page.split("<style>", 1)
     css, after = css.split("</style>", 1)
     page = before + '<style id="ha-atlas-style"></style>' + after
-    # Use the same reader-facing credits as in the offline page.
+    # Keep the credits in the atlas and the full audit records in the sources.
     for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js", "content/column-photo-links.js"):
         overrides[PROJECT / source] = expand(PROJECT / source)
     files = {PROJECT / "data/terrain" / name: ("bundle", "bytes") for name in DETAIL_ELEVATION}
@@ -265,10 +247,10 @@ def streaming_page(destination):
                .replace("ATLAS_CLOSEUP_LINKS", links(targets))
                .replace("ATLAS_GROUP_LINKS", links(group_tiles)))
     startup = "<script>" + startup + "</script>"
-    pair = r"<script>__ATLAS_WEB_VENDOR__</script>\s*<script>__ATLAS_WEB_APP__</script>"
-    page, substitutions = re.subn(pair, f'<script defer src="tiles/{filename}"></script>', page)
-    if substitutions != 1:
-        raise ValueError("Cannot locate the atlas entry scripts")
+    marker = "<!-- @atlas-runtime -->"
+    if page.count(marker) != 1:
+        raise ValueError("Cannot locate the atlas runtime")
+    page = page.replace(marker, f'<script defer src="tiles/{filename}"></script>')
     # The HTML shell and interactive runtime start downloading in parallel.
     preload = f'<link rel="preload" as="script" href="tiles/{filename}">'
     page = page.replace("</title></head>", "</title>" + preload + startup + "</head>", 1)
@@ -277,24 +259,12 @@ def streaming_page(destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--streaming", action="store_true", help="Build a web version with load-on-demand local layers.")
-    args = parser.parse_args()
+    parser.add_argument("--output", type=Path, default=OUTPUT, help="Web entry point (default: dist/web/index.html)")
+    output = parser.parse_args().output
     check_materials()
     check_replacements()
-    output = args.output or (PROJECT / "dist/web/index.html" if args.streaming else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
-    result = streaming_page(output.parent) if args.streaming else include_preview(expand(ENTRY, overrides={PHOTO_SCRIPT: landmark_photo_runtime()}))
-    output.write_bytes(result.encode("utf-8"))
-    # Keep the art review separate. The production atlas never requests these files.
-    if args.streaming:
-        review = output.parent / "v012"
-        review.mkdir(exist_ok=True)
-        for name in ("index.html", "review.js", "edition.js", "themes.css"):
-            source = PROJECT / "design" / "v012" / name
-            target = review / name
-            if source.resolve() != target.resolve():
-                target.write_bytes(source.read_bytes())
+    output.write_bytes(streaming_page(output.parent).encode("utf-8"))
     print(output)
 
 

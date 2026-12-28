@@ -2,14 +2,15 @@
 // If the original dist/v019 is missing, run build.py and design/v019/capture.cjs
 // in a separate 0.18 checkout (b7ea9f1) and pass its dist/v019 path here.
 // The original capture writes to dist/v019, so never run it on the newer build.
-const {chromium}=require('playwright');
+const {launchAtlasBrowser}=require('../../scripts/atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const {copyFileSync,mkdirSync,readFileSync,writeFileSync}=require('node:fs');
 const {resolve,join}=require('node:path');
 const {pathToFileURL}=require('node:url');
 const photos=require('../../data/imagery/landmark-photos.json');
 
-const origin=pathToFileURL(resolve('dist/index.html'));
+const {webURL}=require('../../scripts/atlas-web.cjs');
+const origin=webURL(process.env.ATLAS_URL);
 const original=resolve(process.argv[2]||'dist/v019');
 const out=resolve('dist/compare019');
 const credits=new Set(['yangtze-first-bend','tiger','gongga','five-flower-lake','hailuo','zheduo-pass','zimei-pass-view','baishui','feilai-view']);
@@ -38,7 +39,7 @@ async function capture(browser,width){
     await page.screenshot({path:join(out,'019',file),quality:91});
   };
   try{
-    await page.goto(origin.href+'#story=overview');
+    await page.goto(origin+'#story=overview');
     await shot('home','#hengduan-atlas:not([data-atlas-loading]) #ha-scene > canvas[data-mode=webgl]');
     if(mobile){
       await read();
@@ -62,7 +63,7 @@ async function capture(browser,width){
     await click('#ha-place-facts [data-trip-target=zimei-pass]');
     await page.waitForSelector('#ha-scene[data-scenic=true] .sight-distance');
     await shot('pass',satellite);
-    await page.goto(origin.href+'#place=five-flower-lake');
+    await page.goto(origin+'#place=five-flower-lake');
     await shot('lake',satellite+'[data-core=core-five-flower-lake]');
     if(mobile){
       await read();
@@ -124,7 +125,7 @@ async function check(browser,width){
 }
 
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     if(process.argv[2]!=='--check'){
       for(const version of ['018','019'])mkdirSync(join(out,version),{recursive:true});

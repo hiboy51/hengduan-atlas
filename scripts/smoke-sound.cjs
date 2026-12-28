@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
-const {pathToFileURL}=require('node:url');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const fs=require('node:fs');
-const base=process.argv[2]||'http://127.0.0.1:8890/';
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 async function check(browser,width,url){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?780:880},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -306,9 +306,9 @@ async function check(browser,width,url){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{
     await check(browser,320,base);
-    await check(browser,1378,pathToFileURL(require('node:path').resolve('dist/index.html')).href);
+    await check(browser,1378,base);
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

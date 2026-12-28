@@ -1,7 +1,8 @@
-// Offline walkthrough of the actual built atlas. Reload for a new inventory after changing content.
-const fs=require('node:fs'),path=require('node:path');
-const {pathToFileURL}=require('node:url');
-const {chromium}=require('playwright');
+// Web walkthrough of the actual built atlas. Reload for a new inventory after changing content.
+const fs=require('node:fs');
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv.slice(2).find(arg=>!arg.startsWith('--')));
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const out='dist/audit23';
 const read=f=>fs.readFileSync(f,'utf8');
@@ -75,12 +76,12 @@ async function checkLinks(page,width){
 async function scan(browser,width){
   const mobile=width===390,dir=out+'/'+width;
   fs.mkdirSync(dir,{recursive:true});
-  const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',offline:true});
+  const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
   const errors=[],results=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(10500);
   try{
-    await page.goto(pathToFileURL(path.resolve('dist/index.html')).href,{waitUntil:'domcontentloaded',timeout:60000});
+    await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
     const canvas=await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode=webgl]',{timeout:45000});
     if(process.argv.includes('--links')){
       await checkLinks(page,width);
@@ -124,11 +125,11 @@ async function scan(browser,width){
     }
     assert.deepEqual(errors,[]);
     fs.writeFileSync(dir+'/frames.json',JSON.stringify(results));
-    console.log(width,results.length,'offline frames');
+    console.log(width,results.length,'web frames');
   }finally{await page.close()}
 }
 (async()=>{
-  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const b=await launchAtlasBrowser();
   try{for(const width of [390,1378])await scan(b,width)}
   finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

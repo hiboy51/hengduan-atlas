@@ -1,9 +1,8 @@
 // Verify direct map access to both lakes even where the name list would fit only after scrolling.
 const assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
-const {resolve}=require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 const group='#group=jiuzhai';
 const lakes=[['five-flower','five-flower-lake'],['jiuzhai-panda','jiuzhai-panda']];
 

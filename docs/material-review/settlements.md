@@ -6,15 +6,15 @@
 
 ## 游线与支路
 
-在本地运行 `python3 scripts/build.py` 后，表内的群景链接可直达离线地图。按[路线表](../audit-west/routes.json)的记录顺序与[探索列表](../../content/exploration-trails.js)互校。五条新增路线共 113 个列表位置，含群景、旧地标与岔路。新增 61 个独立地点，其中聚居地 47 个、景点 13 个、湖泊 1 个。19 组新群景合计 75 个成员，含 56 个新点与 19 个原有点。八宿县城、香达镇、龙蟠乡、茨中村和双奎地村作为沿线独立地点。区域名用于检索行程，图集原有地理界线保持不变。
+在本地运行 `python3 scripts/debug.py` 后，表内链接可直达对应的群景。按[路线表](../audit-west/routes.json)的记录顺序与[探索列表](../../content/exploration-trails.js)互校。五条新增路线共 113 个列表位置，含群景、旧地标与岔路。新增 61 个独立地点，其中聚居地 47 个、景点 13 个、湖泊 1 个。19 组新群景合计 75 个成员，含 56 个新点与 19 个原有点。八宿县城、香达镇、龙蟠乡、茨中村和双奎地村作为沿线独立地点。区域名用于检索行程，图集原有地理界线保持不变。
 
 | 检索词 | 列表位置 | 游览顺序与分支 |
 | --- | ---: | --- |
-| 玉树河谷 | 14 | [从歇武过通天河到结古](../../dist/index.html#group=yushu-valley)，另进贝纳沟和巴塘乡。回国道 214 往囊谦。[称多、郭吾、拉布](../../dist/index.html#group=chenduo-valley)单列北段支路。 |
-| 藏东 | 24 | [芒康、竹卡](../../dist/index.html#group=mangkang-valley)、[左贡、田妥](../../dist/index.html#group=yuqu)依次往西。[邦达到怒江大桥](../../dist/index.html#group=banda-valley)一段按翻业拉山的旧路排列。过八宿到[然乌，离开干线沿湖去来古村](../../dist/index.html#group=rawok)。另列两条支线，分别从[芒康南下盐井](../../dist/index.html#group=yanjing)、从[昌都经卡若、吉塘](../../dist/index.html#group=karuo-valley)去邦达。 |
-| 丽江至德钦 | 37 | [丽江坝](../../dist/index.html#group=lijiang-basin)北上，经桥头、[小中甸、建塘](../../dist/index.html#group=jiantang)、[尼西](../../dist/index.html#group=nixi-valley)、奔子栏到[德钦](../../dist/index.html#group=deqin-valley)。标出白马雪山旧路、澜沧江两岸村落，以及从桥头分出的[虎跳峡高路](../../dist/index.html#group=hutiao-villages)和[白地](../../dist/index.html#group=sanba)支线。 |
-| 怒江峡谷 | 20 | 六库沿江北上。[匹河往老姆登、知子罗](../../dist/index.html#group=pihe-valley)为上山支路。[福贡](../../dist/index.html#group=fugong-valley)往北，过[石月亮乡](../../dist/index.html#group=shiyueliang-valley)、贡山到[丙中洛](../../dist/index.html#group=bing-villages)，去雾里要过桥，去秋那桶另入支谷。 |
-| 理小路 | 18 | 1 个全线群景和 [13 个主路地点](../../dist/index.html#group=lixiao)，毕棚沟内另有龙王海、磐羊湖，陈麻子桥接国道 350 后另看双桥沟、四姑娘山镇。 |
+| 玉树河谷 | 14 | [从歇武过通天河到结古](http://127.0.0.1:8890/#group=yushu-valley)，另进贝纳沟和巴塘乡。回国道 214 往囊谦。[称多、郭吾、拉布](http://127.0.0.1:8890/#group=chenduo-valley)单列北段支路。 |
+| 藏东 | 24 | [芒康、竹卡](http://127.0.0.1:8890/#group=mangkang-valley)、[左贡、田妥](http://127.0.0.1:8890/#group=yuqu)依次往西。[邦达到怒江大桥](http://127.0.0.1:8890/#group=banda-valley)一段按翻业拉山的旧路排列。过八宿到[然乌，离开干线沿湖去来古村](http://127.0.0.1:8890/#group=rawok)。另列两条支线，分别从[芒康南下盐井](http://127.0.0.1:8890/#group=yanjing)、从[昌都经卡若、吉塘](http://127.0.0.1:8890/#group=karuo-valley)去邦达。 |
+| 丽江至德钦 | 37 | [丽江坝](http://127.0.0.1:8890/#group=lijiang-basin)北上，经桥头、[小中甸、建塘](http://127.0.0.1:8890/#group=jiantang)、[尼西](http://127.0.0.1:8890/#group=nixi-valley)、奔子栏到[德钦](http://127.0.0.1:8890/#group=deqin-valley)。标出白马雪山旧路、澜沧江两岸村落，以及从桥头分出的[虎跳峡高路](http://127.0.0.1:8890/#group=hutiao-villages)和[白地](http://127.0.0.1:8890/#group=sanba)支线。 |
+| 怒江峡谷 | 20 | 六库沿江北上。[匹河往老姆登、知子罗](http://127.0.0.1:8890/#group=pihe-valley)为上山支路。[福贡](http://127.0.0.1:8890/#group=fugong-valley)往北，过[石月亮乡](http://127.0.0.1:8890/#group=shiyueliang-valley)、贡山到[丙中洛](http://127.0.0.1:8890/#group=bing-villages)，去雾里要过桥，去秋那桶另入支谷。 |
+| 理小路 | 18 | 1 个全线群景和 [13 个主路地点](http://127.0.0.1:8890/#group=lixiao)，毕棚沟内另有龙王海、磐羊湖，陈麻子桥接国道 350 后另看双桥沟、四姑娘山镇。 |
 
 “青藏高原东缘”合并玉树河谷和藏东的 38 个入口。“滇西北”合并丽江至德钦和怒江峡谷的 57 个入口。汉字、全拼、首字母都能检索。分类不因同名山系或组内同名地标混入单点。游线说明的是地理顺序，不承诺路况、车程、景区开放或徒步许可。
 
@@ -47,7 +47,7 @@
 - [产品表](../../data/imagery/scene-review.json)记录 Sentinel-2 L2A 场景和校验值。检索先限定地点、时间和可见光覆盖，再按实际积雪、云影、拼接及邻幅重叠逐幅检查。新增核心 59 幅，原始可见光像元 10 米。庄房村共用毕棚沟口，石门关共用丙中洛镇。另增 16 幅中景及同次过境的外圈。新增 75 幅主体图的采集时间为 2023-05-30 至 2026-10-26，地形网格与光学像元按各图实际记录分列。
 - 核对[外圈产品的 offsetChecks](../../data/imagery/satellite-rims.json)。理小路东北侧 2026-05-05 的两块源数据若照目录再次扣除 1,000 DN，会出现黑块。对照同次过境、已校正邻幅的重叠区域，排除云、阴影、雪及无值像元。`48RUV_1` 对 `48RUV_2` 的 45,117 个有效像元，红绿蓝差值中位数依次为 2、3、3。`48SUA_1` 对 `48STA_1` 的 5,593 个有效像元依次为 −5、−4、0。只对这两个完整产品编号复验后采用原值。时次、标定、有效重叠或差值异常都会停止重建。另见[目录偏移字段的已知问题](https://github.com/Element84/earth-search/issues/71)。
 - 道路来自 [OpenStreetMap G662 关系 18181200](https://www.openstreetmap.org/relation/18181200)，© OpenStreetMap 贡献者，[ODbL 1.0](https://www.openstreetmap.org/copyright)。2026-12-26 17:45:01 UTC 的快照含 30 段。按节点衔接重排方向，隧道 way 1206301159 只连接两端，地表采样控制在约 260 米内。简化后的两条实线共 641 个顶点。13 个主线图钉按投影顺序检查，最远约 134 米，未将路旁村落移到中线上。
-- 复算用 `scripts/build_settlement_tiles.py --cache <缓存目录> --output <检查目录>` 并比对地形、影像两个 settlements.js。道路用 `[out:json];relation(18181200);out geom;` 的原始响应运行 `python3 scripts/build_lixiao_road.py --check <响应文件>`。日常构建使用库中数据，离线打开无需访问上游服务。
+- 复算用 `scripts/build_settlement_tiles.py --cache <缓存目录> --output <检查目录>` 并比对地形、影像两个 settlements.js。道路用 `[out:json];relation(18181200);out geom;` 的原始响应运行 `python3 scripts/build_lixiao_road.py --check <响应文件>`。日常构建使用库中数据，网站无需访问上游服务。
 
 ## 本机验收记录
 

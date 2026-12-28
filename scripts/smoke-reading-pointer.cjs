@@ -1,16 +1,18 @@
-// node scripts/smoke-reading-pointer.cjs [offline.html]
+// node scripts/smoke-reading-pointer.cjs [web URL] [--2d]
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {webURL,watchExternalRequests,documentHash}=require('./atlas-web.cjs');
 const {launchAtlasBrowser}=require(path.resolve('scripts/atlas-browser.cjs'));
 const {checkImageDecode}=require(path.resolve('scripts/check-interaction.cjs'));
-const input=path.resolve(process.argv[2]||'dist/index.html');
-const sha=require('node:crypto').createHash('sha256').update(fs.readFileSync(input)).digest('hex');
-const output=path.resolve('dist/field-access',sha.slice(0,16));
-fs.mkdirSync(output,{recursive:true});
+const args=process.argv.slice(2),base=webURL(args.find(a=>!a.startsWith('--')));
+const root=path.resolve('dist/field-access');
+fs.mkdirSync(root,{recursive:true});
 async function run(browser,width,height,mobile,flat,colorScheme){
+ flat=flat||args.includes('--2d');
+ let output=root;
  const tag='pointer-'+width+'-'+height+'-'+(flat?'2d':'3d')+'-'+colorScheme;
- const p=await browser.newPage({viewport:{width,height},offline:true,isMobile:mobile,hasTouch:mobile,colorScheme,reducedMotion:'reduce'});
+ const p=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,colorScheme,reducedMotion:'reduce'});
  p.setDefaultTimeout(24000);
- const report={tag,sha,browser:browser.version(),events:[],errors:[],requests:[]};
+ const report={tag,base,browser:browser.version(),events:[],errors:[],requests:[]};
  const get=s=>p.locator(s),shot=k=>p.screenshot({path:path.join(output,tag+'-'+k+'.png')});
  const at=async hash=>{await p.waitForFunction(hash=>location.hash===hash&&history.state.atlas.route===hash,hash);await p.waitForTimeout(200)};
  const snap=()=>p.evaluate(()=>({panel:document.querySelector('#ha-reading-panel').scrollTop,article:document.querySelector('#ha-column-view').scrollTop,list:document.querySelector('.explore-scroll').scrollTop,camera:history.state.atlas.camera,hash:location.hash,focus:document.activeElement.innerText?.slice(0,22),sheet:document.querySelector('#hengduan-atlas').dataset.sheet}));
@@ -38,13 +40,16 @@ async function run(browser,width,height,mobile,flat,colorScheme){
  };
  const read=async()=>{if(mobile)await press('button[data-mobile-view=reading]')};
  const core=async id=>{if(!flat)await get('#ha-scene>canvas[data-core=core-'+id+']').waitFor({state:'attached'})};
- p.on('pageerror',e=>report.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))report.requests.push(r.url())});
+ p.on('pageerror',e=>report.errors.push(e.message));
+ watchExternalRequests(p,base,report.requests);
  await p.addInitScript(flat=>{
     if(flat){const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...args){return t.includes('webgl')?null:orig.call(this,t,...args)}}
     for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('Denied','SecurityError')}});
  },flat);
  try{
-   await p.goto(require('node:url').pathToFileURL(input).href,{waitUntil:'domcontentloaded',timeout:60000});
+   const response=await p.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
+   report.sha=await documentHash(response);
+   output=path.join(root,report.sha.slice(0,16));fs.mkdirSync(output,{recursive:true});
    await get('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode='+(flat?'relief':'webgl')+']').waitFor({state:'attached'});
    if(mobile)await p.addStyleTag({content:'html{font-size:160%!important}'});
    const trigger='.head [data-mode=places]',journey='#trail=lixiao&filter=village';

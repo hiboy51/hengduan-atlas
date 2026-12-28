@@ -1,4 +1,4 @@
-"""Assemble the side-by-side art proof without changing the offline product."""
+"""Assemble the side-by-side art proof using the archived candidate."""
 from pathlib import Path
 import hashlib
 import shutil
@@ -11,11 +11,9 @@ DEST.mkdir(parents=True, exist_ok=True)
 # This archived proof patches the 0.25 shaders. A current build has a
 # different texture encoding and cannot serve as the 0.24 colour baseline.
 source = ROOT/'dist/candidates/0.25.0-rc1/index.html'
-if not source.exists():
-    source = ROOT/'dist/index.html'
-payload = source.read_bytes()
+payload = source.read_bytes() if source.is_file() else b''
 if hashlib.sha256(payload).hexdigest() != 'f4c4edcc65aeac19fc0866baf7db1fd370c7dd02990ce81c0dc6f59cdc29dda1':
-    raise SystemExit('试印需要原始 0.25.0-rc1 离线页，见 docs/relief-art-025.md。')
+    raise SystemExit('试印需要封存的 0.25.0-rc1 原件，见 docs/relief-art-025.md。')
 entry = payload.decode('utf-8')
 del payload
 def insert(key, value):

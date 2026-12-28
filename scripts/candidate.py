@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -73,10 +72,6 @@ def plan(branch, version, requested, extra, full=False):
     return lanes, list(dict.fromkeys(['release-smoke', *checks, *extra]))
 
 
-def offline_plan(suites):
-    return ['trails'] + [s for s in ('chapters', 'national-view') if s in suites]
-
-
 def require_unreleased(version):
     stable = 'v' + version.split('-rc')[0]
     if git('tag', '--list', stable):
@@ -91,9 +86,12 @@ def tag_checksums(version, sha):
             git('rev-parse', ref + '^{commit}') != sha):
         raise SystemExit('候选标签缺失、没有注释或对应提交不一致')
     message = git('cat-file', 'tag', ref)
-    checksums = dict(re.findall(r'^(Manifest|Offline)-SHA256: ([a-f0-9]{64})$', message, re.M))
-    if len(checksums) != 2:
-        raise SystemExit('候选标签缺少清单或离线页校验值')
+    # Older tags also bind the standalone page. Keep that digest for verify only.
+    fields = re.findall(r'^(Manifest|Offline)-SHA256: (.*)$', message, re.M)
+    checksums = dict(fields)
+    if ('Manifest' not in checksums or len(fields) != len(checksums) or
+            any(not re.fullmatch(r'[a-f0-9]{64}', value) for value in checksums.values())):
+        raise SystemExit('候选标签校验值缺失、重复或格式错误')
     receipts = re.findall(r'^RC-Plan: (.+)$', message, re.M)
     if len(receipts) == 1:
         checksums['Plan'] = json.loads(receipts[0])
@@ -102,11 +100,14 @@ def tag_checksums(version, sha):
 
 def verify_release(version, sha, checksums, web):
     evidence = checksums.get('Plan')
+    if 'Offline' in checksums or (isinstance(evidence, dict) and 'offlineChecks' in evidence):
+        raise SystemExit('旧版候选仅供核对文件，正式放行前请重新出网页版候选')
     if not isinstance(evidence, dict) or evidence.get('sha') != sha or evidence.get('version') != version:
         raise SystemExit('缺少匹配当前提交的 RC 浏览器验收记录，请重新出候选')
-    if (not isinstance(evidence.get('branch'), str) or not evidence.get('lanes') or
+    if (set(evidence) != {'version', 'sha', 'branch', 'lanes', 'webChecks', 'gzip'} or
+            not isinstance(evidence['branch'], str) or not evidence['lanes'] or
             not all(isinstance(evidence.get(k), list) and all(isinstance(v, str) for v in evidence[k])
-                    for k in ('lanes', 'webChecks', 'offlineChecks')) or
+                    for k in ('lanes', 'webChecks')) or
             any(lane not in SUITES for lane in evidence['lanes'])):
         raise SystemExit('候选检查记录不完整')
     lanes, required = plan(evidence['branch'], version, evidence['lanes'], [])
@@ -115,7 +116,7 @@ def verify_release(version, sha, checksums, web):
     suites = evidence['webChecks']
     if 'content-photos' in suites and 'content-atlas' in suites:
         suites = [*suites, 'content']
-    if not set(required).issubset(suites) or evidence['offlineChecks'] != offline_plan(suites):
+    if not set(required).issubset(suites):
         raise SystemExit('缺少候选所需的浏览器检查')
     rc_evidence.verify(evidence, web, checksums)
 
@@ -131,7 +132,8 @@ def verify(version, target, preflight):
             raise SystemExit('旧版只有文件校验记录，正式放行前请重新出候选')
     else:
         expected = tag_checksums(version, sha)
-        if expected['Manifest'] != digest(manifest) or expected['Offline'] != record['files']['index.html']:
+        if (expected['Manifest'] != digest(manifest) or
+                expected.get('Offline') != record['files'].get('index.html')):
             raise SystemExit('候选清单与 Git 标签不一致')
     if record['version'] != version or record['files'] != digests(target):
         raise SystemExit('候选文件已改变，不能沿用验收结果')
@@ -157,22 +159,20 @@ def freeze(version, target, branch, sha, lanes, suites):
         stage = Path(tmp) / 'candidate'
         web = stage / 'web'
         run(sys.executable, 'scripts/debug.py', '--destination', str(web), '--check', *suites)
-        shutil.copyfile(ROOT / 'dist' / 'index.html', stage / 'index.html')
-        offline_checks = offline_plan(suites)
-        for check in offline_checks:
-            run('node', f'scripts/smoke-{check}.cjs', (stage / 'index.html').as_uri())
+        if set(stage.iterdir()) != {web}:
+            raise SystemExit('候选目录中包含网页版以外的文件')
         record = {'version': version, 'sha': sha, 'branch': branch, 'lanes': lanes,
-                  'webChecks': suites, 'offlineChecks': offline_checks, 'files': digests(stage)}
+                  'webChecks': suites}
+        content, receipt = rc_evidence.prepare(record, web)
         manifest = stage / 'manifest.json'
-        manifest.write_bytes(rc_evidence.manifest_bytes(record))
+        manifest.write_bytes(content)
         if source() != (branch, sha):
             raise SystemExit('检查期间分支或版本变更，请重新构建')
         message = (f"Atlas {tag} ({', '.join(lanes)})\n\nManifest-SHA256: {digest(manifest)}\n"
-                   f"Offline-SHA256: {record['files']['index.html']}\n"
-                   f"RC-Plan: {rc_evidence.receipt(record, web)}")
+                   f"RC-Plan: {receipt}")
         git('tag', '-a', tag, sha, '-m', message)
         stage.rename(target)
-    print(target / 'index.html', tag, sha, '待人工验收')
+    print(target / 'web/index.html', tag, sha, '待人工验收')
 
 
 def main():

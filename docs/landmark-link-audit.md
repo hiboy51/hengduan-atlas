@@ -2,7 +2,7 @@
 
 > 以下是增补前的基线。已接入的地标、专题和地图回看见[本次收录记录](landmark-lancang-cuopu.md)。
 
-2026-12-21 · [双线增补拟案](landmark-proposals.md) · [候选及下一步](landmark-proposals.tsv) · [本机图集](../dist/index.html#story=overview)
+2026-12-21 · [双线增补拟案](landmark-proposals.md) · [候选及下一步](landmark-proposals.tsv) · [本机图集](http://127.0.0.1:8890/#story=overview)
 
 **已有链接能到达。优先处理缺少去向的地方。** 石鼓和虎跳峡各自有专题，读完却没有文字推荐把两段金沙江连起来。盐源盆地和梅龙沟口则是文章已经写到、地图仍未收录的实例。前者只需补关系，后者先补地点。以下“拟接”均为编辑建议，表格只为已经存在的目标提供可点链接。
 
@@ -12,10 +12,10 @@
 
 | 优先级 | 出发 → 拟接 | 地图上的下一步与依据 |
 | --- | --- | --- |
-| 先接 | [石鼓 · 长江第一湾](../dist/index.html#place=yangtze-first-bend) → [虎跳峡](../dist/index.html#place=tiger) | 顺金沙江向下游看，找宽河弯在哪里收进两山之间。[文旅部线路](https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail_g7yU_728/4432.html)列出这一顺序。两处各自保留河流转弯与峡谷剖面的专题。 |
-| 先接 | [卡瓦格博](../dist/index.html#place=kawagebo) → [明永冰川](../dist/index.html#place=mingyong) | 从主峰东坡沿冰体下看，辨认冰舌进入哪条山谷。[现有地理说明](../content/catalog.js)点明坡面。[飞来寺](../dist/index.html#place=feilai)和雾浓顶已有指向主峰的视线，沿用原入口。 |
-| 再接 | [丙中洛 · 怒江第一湾](../dist/index.html#place=bing) → [贡山县城](../dist/index.html#place=ugong) | 从河弯内侧的平地，顺江看县城落在山脚与江岸之间的哪一侧。两处均有[怒江河谷定位](../content/landmark-geography.js)。 |
-| 再接 | [贡山县城](../dist/index.html#place=ugong) → [普拉底](../dist/index.html#place=naba) → [福贡县城](../dist/index.html#place=fugong) | [对照谷底聚落](../content/extra-landmarks.js)，先找普拉底河谷里的屋舍，再比较福贡街区沿岸延伸的长度。中间一站若无法从近景辨认聚落与江岸的关系，省去这一停。 |
+| 先接 | [石鼓 · 长江第一湾](http://127.0.0.1:8890/#place=yangtze-first-bend) → [虎跳峡](http://127.0.0.1:8890/#place=tiger) | 顺金沙江向下游看，找宽河弯在哪里收进两山之间。[文旅部线路](https://zhuanti.mct.gov.cn/csxz2022/yunnan/detail_g7yU_728/4432.html)列出这一顺序。两处各自保留河流转弯与峡谷剖面的专题。 |
+| 先接 | [卡瓦格博](http://127.0.0.1:8890/#place=kawagebo) → [明永冰川](http://127.0.0.1:8890/#place=mingyong) | 从主峰东坡沿冰体下看，辨认冰舌进入哪条山谷。[现有地理说明](../content/catalog.js)点明坡面。[飞来寺](http://127.0.0.1:8890/#place=feilai)和雾浓顶已有指向主峰的视线，沿用原入口。 |
+| 再接 | [丙中洛 · 怒江第一湾](http://127.0.0.1:8890/#place=bing) → [贡山县城](http://127.0.0.1:8890/#place=ugong) | 从河弯内侧的平地，顺江看县城落在山脚与江岸之间的哪一侧。两处均有[怒江河谷定位](../content/landmark-geography.js)。 |
+| 再接 | [贡山县城](http://127.0.0.1:8890/#place=ugong) → [普拉底](http://127.0.0.1:8890/#place=naba) → [福贡县城](http://127.0.0.1:8890/#place=fugong) | [对照谷底聚落](../content/extra-landmarks.js)，先找普拉底河谷里的屋舍，再比较福贡街区沿岸延伸的长度。中间一站若无法从近景辨认聚落与江岸的关系，省去这一停。 |
 
 不把所有双向链接都视为重复。五花海与熊猫海之间，上行辨认山崖，下行看湖盆展开，两个方向各有问题。另有两处文字推荐与观景目标指向同一地点，分别为八郎生都 → 雅拉、诺日朗观景台 → 诺日朗瀑布。文字入口还能从阅读面板进入目标，暂保留，新增观景点先试[现有目标交互](../src/map/viewpoints.js)。
 
@@ -25,17 +25,17 @@
 
 | 已有出发点 | 拟进入 | 保留的原去向或限制 |
 | --- | --- | --- |
-| [芒康盐井](../dist/index.html#place=salt) | 竹卡村 → 昌都城区 → 昂赛乡 | 后两步第二轮才接。沿澜沧江与扎曲读图，跨长距离先回到流域尺度。盐井不接怒江七十二拐。 |
-| [剪子弯山垭口](../dist/index.html#place=jianziwan-pass) | 换到业拉山口 → 怒江七十二拐 | 保留雅江县城。两段是翻岭方式的比较。连续路段从邦达镇开始，不暗示两座山口相邻。 |
-| [措普湖](../dist/index.html#place=cuopu-lake) | 志玛拥措 → 康珠拉措 → 措普寺 | 仍可直达措普寺。若第二片水面被定位环盖住，在图注中指出。 |
-| [雨崩村](../dist/index.html#place=yubeng) | 上村一侧看冰湖，下村一侧看神瀑 | 两条分支分别进入。没有证据表明湖水直接流向瀑布。 |
-| [新路海](../dist/index.html#place=yulongcuo) | 雀儿山旧垭口 | 保留雀儿山主峰。马尼干戈从聚居地入口顺国道 317 到新路海。 |
-| [明永冰川](../dist/index.html#place=mingyong) | 换到斯农冰川，比较冰体所在的山谷 | 先核编目。明永村从聚居地进入，再向上看明永冰川。斯农沿原路返回明永，使用返回键。 |
-| [福贡县城](../dist/index.html#place=fugong) | 沿怒江向南到六库，看河两岸的桥头 | 沿江串接，不按与知子罗的直线距离跳转。 |
-| [稻城县城](../dist/index.html#place=daocheng) | 沿理亚路往北，到桑堆看草滩与河谷 | 保留香格里拉镇。兴伊措 → 桑堆 → 稻城沿理亚路展开，秋景另核同处实拍。 |
-| [泸沽湖](../dist/index.html#place=lugu) | 北岸里格半岛，东侧大草海 | 半岛再换机位，草海再看走婚桥。格姆女神山从山峰或组内进入，保留全湖视角。 |
+| [芒康盐井](http://127.0.0.1:8890/#place=salt) | 竹卡村 → 昌都城区 → 昂赛乡 | 后两步第二轮才接。沿澜沧江与扎曲读图，跨长距离先回到流域尺度。盐井不接怒江七十二拐。 |
+| [剪子弯山垭口](http://127.0.0.1:8890/#place=jianziwan-pass) | 换到业拉山口 → 怒江七十二拐 | 保留雅江县城。两段是翻岭方式的比较。连续路段从邦达镇开始，不暗示两座山口相邻。 |
+| [措普湖](http://127.0.0.1:8890/#place=cuopu-lake) | 志玛拥措 → 康珠拉措 → 措普寺 | 仍可直达措普寺。若第二片水面被定位环盖住，在图注中指出。 |
+| [雨崩村](http://127.0.0.1:8890/#place=yubeng) | 上村一侧看冰湖，下村一侧看神瀑 | 两条分支分别进入。没有证据表明湖水直接流向瀑布。 |
+| [新路海](http://127.0.0.1:8890/#place=yulongcuo) | 雀儿山旧垭口 | 保留雀儿山主峰。马尼干戈从聚居地入口顺国道 317 到新路海。 |
+| [明永冰川](http://127.0.0.1:8890/#place=mingyong) | 换到斯农冰川，比较冰体所在的山谷 | 先核编目。明永村从聚居地进入，再向上看明永冰川。斯农沿原路返回明永，使用返回键。 |
+| [福贡县城](http://127.0.0.1:8890/#place=fugong) | 沿怒江向南到六库，看河两岸的桥头 | 沿江串接，不按与知子罗的直线距离跳转。 |
+| [稻城县城](http://127.0.0.1:8890/#place=daocheng) | 沿理亚路往北，到桑堆看草滩与河谷 | 保留香格里拉镇。兴伊措 → 桑堆 → 稻城沿理亚路展开，秋景另核同处实拍。 |
+| [泸沽湖](http://127.0.0.1:8890/#place=lugu) | 北岸里格半岛，东侧大草海 | 半岛再换机位，草海再看走婚桥。格姆女神山从山峰或组内进入，保留全湖视角。 |
 
-[丹巴县城](../dist/index.html#place=danba)已接甲居与中路，梅龙沟口从文章进入，沿河到县城即可。[勒通古镇](../dist/index.html#place=letong)和措普湖也不加第三条文字推荐，草坝从高原草甸主题或景点分类进入。盐源盆地与泸沽湖虽是空间近邻，目前没有足够依据从一处跳到另一处。
+[丹巴县城](http://127.0.0.1:8890/#place=danba)已接甲居与中路，梅龙沟口从文章进入，沿河到县城即可。[勒通古镇](http://127.0.0.1:8890/#place=letong)和措普湖也不加第三条文字推荐，草坝从高原草甸主题或景点分类进入。盐源盆地与泸沽湖虽是空间近邻，目前没有足够依据从一处跳到另一处。
 
 ## 三、专题与地图，先补旧文再写新篇
 
@@ -43,17 +43,17 @@
 
 | 拟关联的专题与段落 | 正文回到地图的动作 | 图幅通过条件 |
 | --- | --- | --- |
-| 盐源盆地 → [邻谷越切越深](../dist/index.html#topic=ranges&article=mountains-rise-rivers-cut&section=2) | 第 2 节 → 盐源盆地。沿盆缘找缓坡过渡到窄谷的地方。 | 盆地边缘和切入的谷地同框。不能只见镇中心或把水系演变当作目测事实。 |
-| 梅龙沟口 → [支沟口筑起一道坝](../dist/index.html#topic=conservation&article=mountain-flood-chain&section=1) | 第 1 节 → 梅龙沟口。隔着小金川河找阿娘寨一侧的坡脚。 | 沟口、主河与对岸同时可见。第 2 节沿用这一画面，不重复加按钮，不据现在的图断言当时的坝仍在。 |
+| 盐源盆地 → [邻谷越切越深](http://127.0.0.1:8890/#topic=ranges&article=mountains-rise-rivers-cut&section=2) | 第 2 节 → 盐源盆地。沿盆缘找缓坡过渡到窄谷的地方。 | 盆地边缘和切入的谷地同框。不能只见镇中心或把水系演变当作目测事实。 |
+| 梅龙沟口 → [支沟口筑起一道坝](http://127.0.0.1:8890/#topic=conservation&article=mountain-flood-chain&section=1) | 第 1 节 → 梅龙沟口。隔着小金川河找阿娘寨一侧的坡脚。 | 沟口、主河与对岸同时可见。第 2 节沿用这一画面，不重复加按钮，不据现在的图断言当时的坝仍在。 |
 
 **四篇能回图、没有地标首推的文章。** 这是入口取舍，链接本身可用。保留一处一个首推专题，按下列问题串联阅读，避免把同类文章列表再抄一遍。
 
 | 从哪里读起 | 继续追问 | 对应地图 |
 | --- | --- | --- |
-| 虎跳峡 → [峡谷剖面第 2 节](../dist/index.html#topic=rivers&article=tiger-leaping-gorge&section=2) | 山脊怎样影响山腰和谷底的水分？可引向[季风与坡面第 2 节](../dist/index.html#topic=climate&article=mountain-slope-climate&section=2)。 | 虎跳峡两岸 |
-| 海螺沟 → [冰川退缩](../dist/index.html#topic=ice&article=hailuogou-monitoring) | 冰退后，谷坡露出多少？[谷坡变化第 1 节](../dist/index.html#topic=ice&article=glacial-landforms&section=1)已有同专题目录入口，保留。 | 海螺沟冰体边缘 |
-| [冰川边缘露出的裸地](../dist/index.html#topic=ice&article=glacial-landforms&section=1) | 碎石坡何时长出树林？可引向[林缘第 1 节](../dist/index.html#topic=life&article=forest-line-observations&section=1)。 | 海螺沟下游林缘 |
-| 幺妹峰 → [从猫鼻梁辨认四峰](../dist/index.html#topic=ranges&article=siguniang-ridge&section=1) | 山脊相连，深谷如何隔开植物？可引向[高山植物第 2 节](../dist/index.html#topic=life&article=mountain-biodiversity&section=2)。 | 幺妹峰一带山脊与沟谷 |
+| 虎跳峡 → [峡谷剖面第 2 节](http://127.0.0.1:8890/#topic=rivers&article=tiger-leaping-gorge&section=2) | 山脊怎样影响山腰和谷底的水分？可引向[季风与坡面第 2 节](http://127.0.0.1:8890/#topic=climate&article=mountain-slope-climate&section=2)。 | 虎跳峡两岸 |
+| 海螺沟 → [冰川退缩](http://127.0.0.1:8890/#topic=ice&article=hailuogou-monitoring) | 冰退后，谷坡露出多少？[谷坡变化第 1 节](http://127.0.0.1:8890/#topic=ice&article=glacial-landforms&section=1)已有同专题目录入口，保留。 | 海螺沟冰体边缘 |
+| [冰川边缘露出的裸地](http://127.0.0.1:8890/#topic=ice&article=glacial-landforms&section=1) | 碎石坡何时长出树林？可引向[林缘第 1 节](http://127.0.0.1:8890/#topic=life&article=forest-line-observations&section=1)。 | 海螺沟下游林缘 |
+| 幺妹峰 → [从猫鼻梁辨认四峰](http://127.0.0.1:8890/#topic=ranges&article=siguniang-ridge&section=1) | 山脊相连，深谷如何隔开植物？可引向[高山植物第 2 节](http://127.0.0.1:8890/#topic=life&article=mountain-biodiversity&section=2)。 | 幺妹峰一带山脊与沟谷 |
 
 贡嘎主峰的雪线文章可回看海螺沟，海螺沟的退缩文章可回望贡嘎。两篇都已有地标入口，保留交叉阅读。
 
@@ -70,26 +70,26 @@
 
 | 现有文章 | 地标直达 | 节号 → 地图 | 有条件的文末地图 |
 | --- | --- | --- | --- |
-| [横断范围](../dist/index.html#topic=ranges&article=what-is-hengduan) | [九寨沟](../dist/index.html#place=jiuzhai) | 2 → [九寨沟](../dist/index.html#place=jiuzhai) | [黄龙沟](../dist/index.html#place=huanglong) |
-| [缓坡与河网](../dist/index.html#topic=ranges&article=mountains-rise-rivers-cut) | 无 | 无 | — |
-| [辨认幺妹峰](../dist/index.html#topic=ranges&article=siguniang-ridge) | [四姑娘山 · 幺妹峰](../dist/index.html#place=siguniang)、[猫鼻梁观景台](../dist/index.html#place=maobiliang)、[大峰](../dist/index.html#group=siguniang&member=siguniang-da&detail=1)、[二峰](../dist/index.html#group=siguniang&member=siguniang-er&detail=1)、[三峰](../dist/index.html#group=siguniang&member=siguniang-san&detail=1)、[长坪沟](../dist/index.html#group=siguniang&member=siguniang-changping&detail=1) | 1 → [猫鼻梁观景台](../dist/index.html#place=maobiliang)，2 → [长坪沟](../dist/index.html#group=siguniang&member=siguniang-changping&detail=1) | [四姑娘山 · 幺妹峰](../dist/index.html#place=siguniang) |
-| [虎跳峡剖面](../dist/index.html#topic=rivers&article=tiger-leaping-gorge) | [虎跳峡](../dist/index.html#place=tiger) | 2 → [虎跳峡](../dist/index.html#place=tiger) | — |
-| [金沙江转弯](../dist/index.html#topic=rivers&article=river-capture-evidence) | [石鼓 · 长江第一湾](../dist/index.html#place=yangtze-first-bend) | 1 → [石鼓 · 长江第一湾](../dist/index.html#place=yangtze-first-bend) | — |
-| [季风与干热谷底](../dist/index.html#topic=climate&article=mountain-slope-climate) | 无 | 2 → [虎跳峡](../dist/index.html#place=tiger) | — |
-| [雪线与冰舌](../dist/index.html#topic=climate&article=how-to-read-snowline) | [贡嘎山](../dist/index.html#place=gongga)、[子梅垭口](../dist/index.html#place=zimei-pass)、[雅哈垭口](../dist/index.html#place=yaha-pass) | 2 → [海螺沟冰川](../dist/index.html#place=hailuo) | [贡嘎山](../dist/index.html#place=gongga) |
-| [冰川退缩](../dist/index.html#topic=ice&article=hailuogou-monitoring) | [海螺沟冰川](../dist/index.html#place=hailuo) | 2 → [贡嘎山](../dist/index.html#place=gongga) | [海螺沟冰川](../dist/index.html#place=hailuo) |
-| [退冰后的谷坡](../dist/index.html#topic=ice&article=glacial-landforms) | 无 | 1 → [海螺沟冰川](../dist/index.html#place=hailuo) | — |
-| [五花海水色](../dist/index.html#topic=wetlands&article=five-flower-water) | [九寨沟 · 五花海](../dist/index.html#place=five-flower-lake)、[熊猫海](../dist/index.html#group=jiuzhai&member=jiuzhai-panda&detail=1) | 1 → [熊猫海](../dist/index.html#group=jiuzhai&member=jiuzhai-panda&detail=1)，2 → [九寨沟 · 五花海](../dist/index.html#place=five-flower-lake) | — |
-| [黄龙与九寨沟](../dist/index.html#topic=wetlands&article=lakes-and-pools) | [黄龙沟](../dist/index.html#place=huanglong)、[黄龙 · 五彩池](../dist/index.html#place=huanglong-five-color)、[黄龙 · 争艳池](../dist/index.html#place=zhengyan-pools)、[树正群海](../dist/index.html#group=jiuzhai&member=jiuzhai-shuzheng&detail=1)、[五彩池](../dist/index.html#group=jiuzhai&member=jiuzhai-five-color&detail=1) | 1 → [黄龙 · 五彩池](../dist/index.html#place=huanglong-five-color)，2 → [树正群海](../dist/index.html#group=jiuzhai&member=jiuzhai-shuzheng&detail=1) | [黄龙沟](../dist/index.html#place=huanglong) |
-| [纳帕海消长](../dist/index.html#topic=wetlands&article=seasonal-wetlands) | [纳帕海](../dist/index.html#place=napa) | 2 → [纳帕海](../dist/index.html#place=napa) | — |
-| [木格措水深](../dist/index.html#topic=wetlands&article=muge-lakes) | [木格措](../dist/index.html#place=muge)、[木格措 · 七色海](../dist/index.html#place=qisehai) | 1 → [木格措 · 七色海](../dist/index.html#place=qisehai)，2 → [木格措](../dist/index.html#place=muge) | — |
-| [高山植物](../dist/index.html#topic=life&article=mountain-biodiversity) | 无 | 2 → [四姑娘山 · 幺妹峰](../dist/index.html#place=siguniang) | — |
-| [碎石坡与林地](../dist/index.html#topic=life&article=forest-line-observations) | 无 | 1 → [海螺沟冰川](../dist/index.html#place=hailuo) | — |
-| [亚丁草甸](../dist/index.html#topic=life&article=yading-meadows) | [亚丁 · 冲古草甸](../dist/index.html#place=chonggu)、[洛绒牛场](../dist/index.html#group=yading&member=luorong&detail=1) | 1 → [洛绒牛场](../dist/index.html#group=yading&member=luorong&detail=1)，2 → [亚丁 · 冲古草甸](../dist/index.html#place=chonggu) | — |
-| [剪子弯山](../dist/index.html#topic=people&article=anatomy-of-a-pass) | [剪子弯山垭口](../dist/index.html#place=jianziwan-pass)、[雅江县城](../dist/index.html#place=yajiang) | 1 → [剪子弯山垭口](../dist/index.html#place=jianziwan-pass) | — |
-| [芒康盐田](../dist/index.html#topic=people&article=salt-and-caravan-valleys) | [芒康盐井](../dist/index.html#place=salt) | 2 → [芒康盐井](../dist/index.html#place=salt) | — |
-| [三江并流保护区](../dist/index.html#topic=conservation&article=parallel-rivers-protection) | [丙中洛 · 怒江第一湾](../dist/index.html#place=bing) | 2 → [丙中洛 · 怒江第一湾](../dist/index.html#place=bing) | — |
-| [梅龙沟泥石流](../dist/index.html#topic=conservation&article=mountain-flood-chain) | 无 | 无 | — |
+| [横断范围](http://127.0.0.1:8890/#topic=ranges&article=what-is-hengduan) | [九寨沟](http://127.0.0.1:8890/#place=jiuzhai) | 2 → [九寨沟](http://127.0.0.1:8890/#place=jiuzhai) | [黄龙沟](http://127.0.0.1:8890/#place=huanglong) |
+| [缓坡与河网](http://127.0.0.1:8890/#topic=ranges&article=mountains-rise-rivers-cut) | 无 | 无 | — |
+| [辨认幺妹峰](http://127.0.0.1:8890/#topic=ranges&article=siguniang-ridge) | [四姑娘山 · 幺妹峰](http://127.0.0.1:8890/#place=siguniang)、[猫鼻梁观景台](http://127.0.0.1:8890/#place=maobiliang)、[大峰](http://127.0.0.1:8890/#group=siguniang&member=siguniang-da&detail=1)、[二峰](http://127.0.0.1:8890/#group=siguniang&member=siguniang-er&detail=1)、[三峰](http://127.0.0.1:8890/#group=siguniang&member=siguniang-san&detail=1)、[长坪沟](http://127.0.0.1:8890/#group=siguniang&member=siguniang-changping&detail=1) | 1 → [猫鼻梁观景台](http://127.0.0.1:8890/#place=maobiliang)，2 → [长坪沟](http://127.0.0.1:8890/#group=siguniang&member=siguniang-changping&detail=1) | [四姑娘山 · 幺妹峰](http://127.0.0.1:8890/#place=siguniang) |
+| [虎跳峡剖面](http://127.0.0.1:8890/#topic=rivers&article=tiger-leaping-gorge) | [虎跳峡](http://127.0.0.1:8890/#place=tiger) | 2 → [虎跳峡](http://127.0.0.1:8890/#place=tiger) | — |
+| [金沙江转弯](http://127.0.0.1:8890/#topic=rivers&article=river-capture-evidence) | [石鼓 · 长江第一湾](http://127.0.0.1:8890/#place=yangtze-first-bend) | 1 → [石鼓 · 长江第一湾](http://127.0.0.1:8890/#place=yangtze-first-bend) | — |
+| [季风与干热谷底](http://127.0.0.1:8890/#topic=climate&article=mountain-slope-climate) | 无 | 2 → [虎跳峡](http://127.0.0.1:8890/#place=tiger) | — |
+| [雪线与冰舌](http://127.0.0.1:8890/#topic=climate&article=how-to-read-snowline) | [贡嘎山](http://127.0.0.1:8890/#place=gongga)、[子梅垭口](http://127.0.0.1:8890/#place=zimei-pass)、[雅哈垭口](http://127.0.0.1:8890/#place=yaha-pass) | 2 → [海螺沟冰川](http://127.0.0.1:8890/#place=hailuo) | [贡嘎山](http://127.0.0.1:8890/#place=gongga) |
+| [冰川退缩](http://127.0.0.1:8890/#topic=ice&article=hailuogou-monitoring) | [海螺沟冰川](http://127.0.0.1:8890/#place=hailuo) | 2 → [贡嘎山](http://127.0.0.1:8890/#place=gongga) | [海螺沟冰川](http://127.0.0.1:8890/#place=hailuo) |
+| [退冰后的谷坡](http://127.0.0.1:8890/#topic=ice&article=glacial-landforms) | 无 | 1 → [海螺沟冰川](http://127.0.0.1:8890/#place=hailuo) | — |
+| [五花海水色](http://127.0.0.1:8890/#topic=wetlands&article=five-flower-water) | [九寨沟 · 五花海](http://127.0.0.1:8890/#place=five-flower-lake)、[熊猫海](http://127.0.0.1:8890/#group=jiuzhai&member=jiuzhai-panda&detail=1) | 1 → [熊猫海](http://127.0.0.1:8890/#group=jiuzhai&member=jiuzhai-panda&detail=1)，2 → [九寨沟 · 五花海](http://127.0.0.1:8890/#place=five-flower-lake) | — |
+| [黄龙与九寨沟](http://127.0.0.1:8890/#topic=wetlands&article=lakes-and-pools) | [黄龙沟](http://127.0.0.1:8890/#place=huanglong)、[黄龙 · 五彩池](http://127.0.0.1:8890/#place=huanglong-five-color)、[黄龙 · 争艳池](http://127.0.0.1:8890/#place=zhengyan-pools)、[树正群海](http://127.0.0.1:8890/#group=jiuzhai&member=jiuzhai-shuzheng&detail=1)、[五彩池](http://127.0.0.1:8890/#group=jiuzhai&member=jiuzhai-five-color&detail=1) | 1 → [黄龙 · 五彩池](http://127.0.0.1:8890/#place=huanglong-five-color)，2 → [树正群海](http://127.0.0.1:8890/#group=jiuzhai&member=jiuzhai-shuzheng&detail=1) | [黄龙沟](http://127.0.0.1:8890/#place=huanglong) |
+| [纳帕海消长](http://127.0.0.1:8890/#topic=wetlands&article=seasonal-wetlands) | [纳帕海](http://127.0.0.1:8890/#place=napa) | 2 → [纳帕海](http://127.0.0.1:8890/#place=napa) | — |
+| [木格措水深](http://127.0.0.1:8890/#topic=wetlands&article=muge-lakes) | [木格措](http://127.0.0.1:8890/#place=muge)、[木格措 · 七色海](http://127.0.0.1:8890/#place=qisehai) | 1 → [木格措 · 七色海](http://127.0.0.1:8890/#place=qisehai)，2 → [木格措](http://127.0.0.1:8890/#place=muge) | — |
+| [高山植物](http://127.0.0.1:8890/#topic=life&article=mountain-biodiversity) | 无 | 2 → [四姑娘山 · 幺妹峰](http://127.0.0.1:8890/#place=siguniang) | — |
+| [碎石坡与林地](http://127.0.0.1:8890/#topic=life&article=forest-line-observations) | 无 | 1 → [海螺沟冰川](http://127.0.0.1:8890/#place=hailuo) | — |
+| [亚丁草甸](http://127.0.0.1:8890/#topic=life&article=yading-meadows) | [亚丁 · 冲古草甸](http://127.0.0.1:8890/#place=chonggu)、[洛绒牛场](http://127.0.0.1:8890/#group=yading&member=luorong&detail=1) | 1 → [洛绒牛场](http://127.0.0.1:8890/#group=yading&member=luorong&detail=1)，2 → [亚丁 · 冲古草甸](http://127.0.0.1:8890/#place=chonggu) | — |
+| [剪子弯山](http://127.0.0.1:8890/#topic=people&article=anatomy-of-a-pass) | [剪子弯山垭口](http://127.0.0.1:8890/#place=jianziwan-pass)、[雅江县城](http://127.0.0.1:8890/#place=yajiang) | 1 → [剪子弯山垭口](http://127.0.0.1:8890/#place=jianziwan-pass) | — |
+| [芒康盐田](http://127.0.0.1:8890/#topic=people&article=salt-and-caravan-valleys) | [芒康盐井](http://127.0.0.1:8890/#place=salt) | 2 → [芒康盐井](http://127.0.0.1:8890/#place=salt) | — |
+| [三江并流保护区](http://127.0.0.1:8890/#topic=conservation&article=parallel-rivers-protection) | [丙中洛 · 怒江第一湾](http://127.0.0.1:8890/#place=bing) | 2 → [丙中洛 · 怒江第一湾](http://127.0.0.1:8890/#place=bing) | — |
+| [梅龙沟泥石流](http://127.0.0.1:8890/#topic=conservation&article=mountain-flood-chain) | 无 | 无 | — |
 
 ## 五、核查范围
 

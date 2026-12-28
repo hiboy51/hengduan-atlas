@@ -16,7 +16,7 @@ N = 256*(1 << Z)
 HOST = 's3.amazonaws.com'
 PREFIX = f'/elevation-tiles-prod/terrarium/{Z}'
 LOCAL = threading.local()
-HEADERS = {'User-Agent': 'HengduanAtlas/1.0 (regional DEM, offline geographic atlas)'}
+HEADERS = {'User-Agent': 'HengduanAtlas/1.0 (regional DEM, geographic atlas)'}
 
 def fetch(key):
     x,y=key

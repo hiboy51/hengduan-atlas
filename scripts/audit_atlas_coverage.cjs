@@ -1,4 +1,4 @@
-// Inventory the same coordinates, routes and layer precedence as the offline atlas.
+// Inventory the same coordinates, routes and layer precedence as the web atlas.
 const assert = require('node:assert/strict');
 const {spawnSync} = require('node:child_process');
 const {createHash} = require('node:crypto');

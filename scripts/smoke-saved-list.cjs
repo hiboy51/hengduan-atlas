@@ -1,16 +1,15 @@
-// node scripts/smoke-saved-list.cjs [URL or HTML] [--2d] [--shots] [--sizes=390,1378,320,1280]
+// node scripts/smoke-saved-list.cjs [web URL] [--2d] [--shots] [--sizes=390,1378,320,1280]
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkImageDecode}=require('./check-interaction.cjs');
 const fs=require('node:fs');
 const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const args=process.argv.slice(2);
-const target=args.find(a=>!a.startsWith('--'))||'dist/index.html';
-const base=/^https?:/.test(target)?target:pathToFileURL(resolve(target)).href;
-const web=base.startsWith('http'),flat=args.includes('--2d'),pack=args.includes('--pack');
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(a=>!a.startsWith('--')));
+const flat=args.includes('--2d');
 const sizes=(args.find(a=>a.startsWith('--sizes='))?.split('=')[1]||'390,1378,320,1280').split(',').map(Number);
-const output=resolve('dist/saved-list',web?'web':pack?'pack':'offline',flat?'2d':'webgl');
+const output=resolve('dist/saved-list','web',flat?'2d':'webgl');
 fs.mkdirSync(output,{recursive:true});
 const dbKey='hengduan.saved-places.v1',json=keys=>JSON.stringify({version:1,keys});
 const partial=['place:zhuangfang','place:lixiao-east','place:lixiao-west','place:xianghua'];
@@ -19,7 +18,7 @@ const layout=async(browser,width)=>{
   const mobile=width<768,large=width===320||width===667,theme=[390,1280].includes(width)?'light':'dark';
   const height=width===667?320:large?633:mobile?844:900;
   const context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,
-    colorScheme:theme,reducedMotion:'reduce',offline:!web,acceptDownloads:true});
+    colorScheme:theme,reducedMotion:'reduce',acceptDownloads:true});
   if(flat)await context.addInitScript(()=>{
     const get=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...a){return type.includes('webgl')?null:get.call(this,type,...a)};
@@ -81,11 +80,9 @@ const layout=async(browser,width)=>{
     await click(start);
     await click('[data-trail="理小路"]');
     const trail='#trail=lixiao';
-    if(!pack){
-      await at(trail+'&stops=main');
-      assert.equal(await q('[data-destination="zhuangfang"]').count(),0);
-      await click('[data-stops-toggle]');
-    }
+    await at(trail+'&stops=main');
+    assert.equal(await q('[data-destination="zhuangfang"]').count(),0);
+    await click('[data-stops-toggle]');
     await at(trail);
     assert.equal(await q('#atlas-explore [data-destination]').count(),18);
     assert.equal(await q('[data-destination="zhuangfang"]').count(),1);
@@ -172,7 +169,7 @@ const layout=async(browser,width)=>{
     await waitList(page,7);
     await fits();
     assert.equal(await download(page),json([...partial,'group:lixiao','member:zoige/zoige-yellow-river-bend','place:unknown-key']));
-    assert.equal(await q(sheet+' ol .saved-title:not(button)').count(),pack?2:1);
+    assert.equal(await q(sheet+' ol .saved-title:not(button)').count(),1);
     await shot('mixed');
     await press(q('[data-saved-visit]').nth(4));
     await at('#group=lixiao');await read(page);
@@ -181,7 +178,7 @@ const layout=async(browser,width)=>{
     await read(page);
     await q('[data-save-current][aria-pressed=true]').waitFor();
     assert.equal((await readKeys(page)).length,7);
-    if(web&&width===1378){
+    if(width===1378){
       const peer=await init('#place=liangtaigou');
       await press(peer.locator('[data-save-current]'));
       await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).keys.length===8,dbKey);

@@ -7,7 +7,7 @@ if [[ ${1:-} == --list ]]; then
   node() { printf '%s\n' "$*"; }
 fi
 suite=${1:?Expected browser suite name}
-base=${2:-http://127.0.0.1:8765/web/}
+base=${2:-http://127.0.0.1:8890/}
 cd "$(dirname "$0")/.."
 
 run() {

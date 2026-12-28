@@ -1,20 +1,22 @@
-// node scripts/smoke-keyboard.cjs [offline.html]
-const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
-const assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+// node scripts/smoke-keyboard.cjs [web URL] [--fast] [--2d]
+const fs=require('node:fs'),path=require('node:path');
+const assert=require('node:assert/strict');
+const {webURL,watchExternalRequests,documentHash}=require('./atlas-web.cjs');
 const {launchAtlasBrowser}=require(path.resolve('scripts/atlas-browser.cjs'));
 const {checkImageDecode}=require(path.resolve('scripts/check-interaction.cjs'));
-const input=path.resolve(process.argv.slice(2).find(a=>!a.startsWith('--'))||'dist/index.html');
-const sha=createHash('sha256').update(fs.readFileSync(input)).digest('hex');
-const out=path.resolve('dist/field-access',sha.slice(0,16));fs.mkdirSync(out,{recursive:true});
+const args=process.argv.slice(2),base=webURL(args.find(a=>!a.startsWith('--')));
+const root=path.resolve('dist/field-access');
+fs.mkdirSync(root,{recursive:true});
 const cases=[[1280,800,false,true,100,'light'],[667,320,true,true,160,'dark'],[320,568,true,true,160,'light'],
   [844,390,true,true,160,'dark'],[1250,810,false,false,100,'dark'],[375,720,true,false,160,'light']];
-const hashURL=pathToFileURL(input).href;
 const selectors={dialog:'#atlas-explore',trigger:'.head [data-mode=places]',read:'button[data-mobile-view=reading]',article:'#ha-place-facts .trip-article',bend:'#ha-place-facts [data-trip-target=liangtaigou]',link:'#ha-column-section-2 [data-trip-target=lixiao-west]',input:'#atlas-explore input',current:'#atlas-explore [data-destination=zhuangfang]'};
 async function inspect(browser,[width,height,mobile,flat,scale,colorScheme]){
+ flat=flat||args.includes('--2d');
+ let out=root;
  const tag=[width,height,scale,flat?'2d':'3d',colorScheme].join('-');
- const p=await browser.newPage({viewport:{width,height},offline:true,reducedMotion:'reduce',isMobile:mobile,hasTouch:mobile,colorScheme});
+ const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:mobile,hasTouch:mobile,colorScheme});
  p.setDefaultTimeout(18000);
- const results={tag,sha,browser:browser.version(),errors:[],requests:[],log:[],start:new Date().toISOString(),issues:[]};
+ const results={tag,base,browser:browser.version(),errors:[],requests:[],log:[],start:new Date().toISOString(),issues:[]};
  const l=s=>p.locator(s),save=()=>fs.writeFileSync(path.join(out,tag+'.json'),JSON.stringify(results,null,2));
  const check=(ok,msg)=>{if(!ok){console.error(tag,msg);results.issues.push(msg)}};
  const shot=key=>p.screenshot({path:path.join(out,tag+'-'+key+'.png')});
@@ -67,13 +69,16 @@ async function inspect(browser,[width,height,mobile,flat,scale,colorScheme]){
    await p.goBack();await at(hash);const r=await focusIs(stage,expected);
    check(Math.abs(r[field]-origin[field])<2,stage+' expected scroll '+origin[field]+', saw '+r[field]);return r;
  };
- p.on('pageerror',e=>results.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))results.requests.push(r.url())});
+ p.on('pageerror',e=>results.errors.push(e.message));
+ watchExternalRequests(p,base,results.requests);
  await p.addInitScript(flat=>{
     if(flat){const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...args){return t.includes('webgl')?null:orig.call(this,t,...args)}}
     for(const k of ['localStorage','sessionStorage']) Object.defineProperty(window,k,{get(){throw new DOMException('Denied','SecurityError')}});
  },flat);
  try{
-   await p.goto(hashURL,{waitUntil:'domcontentloaded',timeout:60000});
+   const response=await p.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
+   results.sha=await documentHash(response);
+   out=path.join(root,results.sha.slice(0,16));fs.mkdirSync(out,{recursive:true});
    await l('#hengduan-atlas:not([data-atlas-loading]) #ha-scene > canvas[data-mode]').waitFor({state:'attached'});
    if(scale!==100)await p.addStyleTag({content:'html{font-size:'+scale+'% !important}'});
    await at('#story=overview');const home=await log('start',true);
@@ -138,7 +143,7 @@ async function inspect(browser,[width,height,mobile,flat,scale,colorScheme]){
    const groupOrigin=await enter('[data-group-select=lijiang-black-dragon]','#place=lijiang-black-dragon');
    await focusIs('point',mobile?'#ha-mobile-place-type':'#ha-title');
    await back('#group=lijiang-basin','group-back','[data-group-select=lijiang-black-dragon]','panel',groupOrigin);
-   check(!results.errors.length&&!results.requests.length,'errors or web requests');
+   check(!results.errors.length&&!results.requests.length,'errors or external requests');
    results.completed=true;
  }catch(e){results.failure=e.stack;console.error(tag,e.message.slice(0,220));await log('failed',true).catch(()=>{})}
  finally{save();await p.close()}
@@ -149,5 +154,5 @@ async function inspect(browser,[width,height,mobile,flat,scale,colorScheme]){
  const b=await launchAtlasBrowser();let ok=true;
  try{for(const setup of cases.filter(c=>!process.argv.includes('--fast')||[1280,667].includes(c[0]))){if(!await inspect(b,setup))ok=false}}
  finally{await b.close()}
- console.log(out);if(!ok)process.exitCode=1;
+ console.log(root);if(!ok)process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1});

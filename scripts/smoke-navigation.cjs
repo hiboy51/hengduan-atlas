@@ -1,9 +1,9 @@
 // Exercise the on-screen return control. Browser Back would miss hidden or inert buttons.
 const assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
-const base=new URL(process.argv[2]||pathToFileURL('dist/index.html'));
+const {webURL}=require('./atlas-web.cjs');
+const base=new URL(webURL(process.argv[2]));
 const home='#story=overview',group='#group=yala',place='#place=balang-shengdu';
 const article='#topic=wetlands&article=five-flower-water';
 
@@ -31,7 +31,7 @@ async function turnGroup(page,mobile){
 async function check(browser,width,height){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,
-    reducedMotion:'reduce',offline:base.protocol==='file:'});
+    reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   const press=locator=>mobile?locator.tap():locator.click();

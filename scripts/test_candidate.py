@@ -100,13 +100,13 @@ class CandidateTests(unittest.TestCase):
         self.folder = candidate.OUTPUT / VERSION
 
     def build(self, *args):
-        if '--destination' in args:
-            self.checks = args[args.index('--check') + 1:]
-            web = Path(args[args.index('--destination') + 1])
-            web.mkdir(parents=True, exist_ok=True)
-            tiny_web(web)
-            tiny_web(candidate.ROOT / 'dist/web', level=1)
-            (candidate.ROOT / 'dist/index.html').write_text('offline')
+        if args == ('node', 'scripts/check-pinyin.cjs'):
+            return
+        self.assertEqual(args[:3], (sys.executable, 'scripts/debug.py', '--destination'))
+        self.assertEqual(args[4], '--check')
+        self.checks = args[5:]
+        tiny_web(Path(args[3]))
+        tiny_web(candidate.ROOT / 'dist/web', level=1)
 
     def cli(self, *args, version=VERSION):
         with patch.object(sys, 'argv', ['candidate.py', version, *args]), \
@@ -139,6 +139,13 @@ class CandidateTests(unittest.TestCase):
         self.assertCountEqual(self.checks, ['release-smoke', 'exploration', 'trails', 'chapters',
                                            'basin-framing', 'content', 'map-labels'])
         self.assertEqual(record['webChecks'], list(self.checks))
+        self.assertEqual(set(record), {'version', 'sha', 'branch', 'lanes', 'webChecks', 'files'})
+        self.assertEqual(set(self.folder.iterdir()), {self.folder / 'manifest.json', self.folder / 'web'})
+        self.assertEqual(record['files'], candidate.digests(self.folder))
+        self.assertIn('web/index.html', record['files'])
+        checks = candidate.tag_checksums(VERSION, record['sha'])
+        self.assertEqual(set(checks), {'Manifest', 'Plan'})
+        self.assertEqual(set(checks['Plan']), (set(record) - {'files'}) | {'gzip'})
         self.assertEqual(candidate.git('cat-file', '-t', 'v' + VERSION), 'tag')
         self.assertEqual(candidate.git('rev-parse', 'v' + VERSION + '^{commit}'), record['sha'])
         self.folder.rename(self.folder.with_name('archived'))
@@ -186,6 +193,33 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(candidate.git('tag', '--list'), '')
         self.assertFalse(self.folder.exists())
 
+    def test_matching_manifest_cannot_waive_required_web_checks(self):
+        sha = candidate.git('rev-parse', 'HEAD')
+        web = candidate.ROOT / 'dist/web'
+        tiny_web(web)
+        for missing in ('release-smoke', 'content', 'chapters'):
+            with self.subTest(missing=missing):
+                lanes, suites = candidate.plan(BRANCH, VERSION, ['data', 'feature'], [])
+                suites.remove(missing)
+                plan = dict(version=VERSION, sha=sha, branch=BRANCH, lanes=lanes, webChecks=suites)
+                manifest, receipt = candidate.rc_evidence.prepare(plan, web)
+                evidence = dict(Manifest=sha256(manifest).hexdigest(), Plan=json.loads(receipt))
+                with self.assertRaisesRegex(SystemExit, '缺少候选所需的浏览器检查'):
+                    candidate.verify_release(VERSION, sha, evidence, web)
+
+    def test_unexpected_page_cannot_enter_candidate(self):
+        for location in ('../index.html', 'other.html'):
+            def extra_page(*args):
+                self.build(*args)
+                if '--destination' in args:
+                    web = Path(args[args.index('--destination') + 1])
+                    (web / location).write_text('extra')
+            with self.subTest(location=location), patch.object(candidate, 'run', side_effect=extra_page):
+                with self.assertRaises(SystemExit):
+                    self.freeze()
+                self.assertEqual(candidate.git('tag', '--list'), '')
+                self.assertFalse(self.folder.exists())
+
     def test_evidence_requires_real_plan_and_exact_web_even_across_gzip_variants(self):
         self.freeze()
         sha = candidate.git('rev-parse', 'HEAD')
@@ -197,7 +231,7 @@ class CandidateTests(unittest.TestCase):
         verify(checks)
         with self.assertRaises(SystemExit):
             verify({**checks, 'Plan': None})
-        for edits in [dict(webChecks=['release-smoke']), dict(offlineChecks=[]),
+        for edits in [dict(webChecks=['release-smoke']), dict(offlineChecks=[]), dict(gzip=None),
                       dict(sha='0' * 40), dict(webChecks=checks['Plan']['webChecks'] + ['added'])]:
             with self.subTest(edits=edits), self.assertRaises(SystemExit):
                 verify({**checks, 'Plan': {**checks['Plan'], **edits}})
@@ -229,7 +263,36 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.cli('preflight', version=version)
 
-    def test_dispatch_requires_exact_manual_main_release_and_offline_page(self):
+    def test_old_annotated_candidate_can_only_be_verified(self):
+        candidate.git('switch', '-q', 'main')
+        sha = candidate.git('rev-parse', 'HEAD')
+        for version in ('0.34.0-rc1', '0.34.0-rc2'):
+            with self.subTest(version=version):
+                folder = candidate.OUTPUT / version
+                tiny_web(folder / 'web')
+                (folder / 'index.html').write_text('archived')
+                plan = dict(version=version, sha=sha, branch='codex/release/0.34.0',
+                            lanes=['feature'], webChecks=['release-smoke', *candidate.SUITES['feature']],
+                            offlineChecks=['trails', 'chapters'])
+                files = candidate.digests(folder)
+                manifest = folder / 'manifest.json'
+                manifest.write_bytes(candidate.rc_evidence.manifest_bytes({**plan, 'files': files}))
+                pack, = (folder / 'web/tiles').glob('overview-????????????.bin')
+                plan['gzip'] = [candidate.digest(pack), pack.stat().st_size]
+                message = (f"Atlas v{version}\n\nManifest-SHA256: {candidate.digest(manifest)}\n"
+                           f"Offline-SHA256: {files['index.html']}\nRC-Plan: {json.dumps(plan)}")
+                candidate.git('tag', '-a', 'v' + version, sha, '-m', message)
+                self.cli('verify', version=version)
+                with self.assertRaisesRegex(SystemExit, '旧版候选'):
+                    self.cli('preflight', version=version)
+                with self.assertRaisesRegex(SystemExit, '旧版候选'):
+                    check_dispatch.check(dict(GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_REF='refs/heads/main',
+                                              GITHUB_SHA=sha, ACCEPTED_SHA=sha, RC_VERSION=version))
+                (folder / 'index.html').write_text('modified')
+                with self.assertRaises(SystemExit):
+                    self.cli('verify', version=version)
+
+    def test_dispatch_requires_exact_manual_main_release_and_web_build(self):
         self.freeze()
         sha = candidate.git('rev-parse', 'HEAD')
         env = dict(GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_REF='refs/heads/main',
@@ -242,7 +305,7 @@ class CandidateTests(unittest.TestCase):
                        dict(ACCEPTED_SHA='a' * 40), dict(RC_VERSION=''), dict(RC_VERSION='0.25.0-rc2')]:
             with self.subTest(change=change), self.assertRaises(SystemExit):
                 check_dispatch.check({**env, **change})
-        (candidate.ROOT / 'dist/index.html').write_text('different build')
+        (candidate.ROOT / 'dist/web/tiles/app.js').write_text('different build')
         with self.assertRaises(SystemExit):
             check_dispatch.check(env)
 

@@ -71,5 +71,5 @@ assert.equal(other.exportJSON(),first);
 console.log(JSON.stringify({
   entries:keys.length,places:keys.filter(k=>k.startsWith('place:')).length,groups:Object.keys(groups).length,
   members,linked,differentIds,bytes:Buffer.byteLength(first),longest:keys.reduce((a,b)=>a.length>b.length?a:b),
-  retainedByOnePlaceEdition:keys.length-1,roundTrip:true
+  retainedUnknownKeys:keys.length-1,roundTrip:true
 },null,2));

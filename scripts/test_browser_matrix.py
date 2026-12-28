@@ -100,7 +100,7 @@ class BrowserMatrix(unittest.TestCase):
                 else:
                     checks.append(job)
                     if job == 'landmark-photos':
-                        self.assertEqual(suite, 'content-photos', 'Needs the offline HTML artifact')
+                        self.assertEqual(suite, 'content-photos', 'Keep photo coverage in its own suite')
         self.assertEqual(Counter(checks), Counter(REQUIRED))
         for device, parts in shards.items():
             self.assertTrue(parts, device)

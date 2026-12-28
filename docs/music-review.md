@@ -40,7 +40,7 @@ RC5 将同一提示各层的起音时刻和到达峰值的时间对齐，保留�
 
 ### 本机复现
 
-在仓库根目录运行 `python3 scripts/debug.py --check sound` 测试地图动作。安装本机 Playwright、Chromium、FFmpeg 并保留 RC3 提交后，运行 `node scripts/render-music.cjs` 重新生成 `dist/debug/listen/`。用 `python3 scripts/debug.py` 启动本机网页后，运行 `node scripts/smoke-music-review.cjs` 测试试听室。地图构建不需要 FFmpeg，也不会加载试听对照。
+在仓库根目录运行 `python3 scripts/debug.py --check sound` 测试地图动作。安装本机 Playwright、Chromium、FFmpeg 并保留 RC3 提交后，运行 `node scripts/render-music.cjs` 重新生成 `dist/web/listen/`。用 `python3 scripts/debug.py` 启动本机网页后，运行 `node scripts/smoke-music-review.cjs` 测试试听室。地图构建不需要 FFmpeg，也不会加载试听对照。
 
 ## RC3 及更早版本的评审记录
 

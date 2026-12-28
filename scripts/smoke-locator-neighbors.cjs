@@ -1,13 +1,11 @@
 // node scripts/smoke-locator-neighbors.cjs URL [desktop|mobile|both]
-// URL can be the web build or a file:// URL for the offline page.
 // Set ATLAS_SCREENSHOTS=1 to save the rendered states.
 const assert=require('node:assert/strict');
-const {resolve}=require('node:path');
-const {pathToFileURL}=require('node:url');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 
-const [url=pathToFileURL(resolve('dist/index.html')).href,device='both']=process.argv.slice(2);
-const base=new URL(url);
+const {webURL}=require('./atlas-web.cjs');
+const [url,device='both']=process.argv.slice(2);
+const base=new URL(webURL(url));
 const widths={desktop:[1378],mobile:[390],both:[1378,390]};
 assert.ok(Object.hasOwn(widths,device),'Unknown device '+device);
 
@@ -330,7 +328,7 @@ function assertMarkerPositions(actual,expected,label){
 async function check(browser,width,theme){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,
-    reducedMotion:'reduce',colorScheme:theme,offline:base.protocol==='file:'});
+    reducedMotion:'reduce',colorScheme:theme});
   page.setDefaultTimeout(20000);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -654,7 +652,7 @@ async function check(browser,width,theme){
 // Without WebGL, keep the focus, scale controls and return path at large type.
 async function checkRelief(browser){
   const page=await browser.newPage({viewport:{width:320,height:700},isMobile:true,hasTouch:true,
-    colorScheme:'dark',reducedMotion:'reduce',offline:base.protocol==='file:'});
+    colorScheme:'dark',reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   try{

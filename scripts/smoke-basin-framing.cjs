@@ -2,9 +2,8 @@
 const assert=require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkViewport}=require('./check-interaction.cjs');
-const {pathToFileURL}=require('node:url');
-const {resolve}=require('node:path');
-const base=process.argv[2]||pathToFileURL(resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 
 async function check(browser,width){
   const mobile=width<=760;
@@ -13,7 +12,7 @@ async function check(browser,width){
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   // A late high-resolution layer must still settle on the documented camera.
-  if(base.startsWith('http'))await page.route('**/tiles/core-jiuzhai-five-color-*.json',async request=>{
+  await page.route('**/tiles/core-jiuzhai-five-color-*.json',async request=>{
     await new Promise(resolve=>setTimeout(resolve,850));
     await request.continue();
   });

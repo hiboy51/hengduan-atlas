@@ -39,7 +39,7 @@
   // Byte progress within each download. Reserve its final step for decoding.
   async function bytes(name){
     const url=root.dataset[name],size=Number(root.dataset[name+'Bytes']);
-    const response=state?await state.download(url,n=>stage(name,.9*Math.min(1,n/size))):await fetch(url);
+    const response=await state.download(url,n=>stage(name,.9*Math.min(1,n/size)));
     const data=await response.arrayBuffer();
     if(!response.ok||data.byteLength!==size)throw Error('Incomplete '+name);
     return data;
@@ -53,21 +53,21 @@
     return image;
   }
   function paint(){
-    const active=state&&!state.failed&&!state.ready;
+    const active=!state.failed&&!state.ready;
     let label=active?'正在载入地形':goal;
     let progress=active?state.percent:null;
     if(first){
-      // Weighted work completed, including offline decoding and both rendered views.
-      const terrain=state?(state.ready?1:(state.percent||0)/100):stages.app;
+      // Weight the transfer, decoding and both rendered views.
+      const terrain=state.ready?1:(state.percent||0)/100;
       progress=Math.floor(30*terrain+10*stages.app+20*stages.national+
         20*stages.shade+10*stages.region+10*stages.frame);
       if(!active)label=stages.national<1?'正在载入全国地势':stages.shade<1?
         '正在载入横断山影':stages.region<1?'正在绘制横断山脉':'正在展开地图';
     }
-    if(state?.failed){label='地图载入失败';progress=null;skip.hidden=true}
+    if(state.failed){label='地图载入失败';progress=null;skip.hidden=true}
     if(status.textContent!==label)status.textContent=label;
-    retry.hidden=!state?.failed;
-    meter.hidden=!!state?.failed;
+    retry.hidden=!state.failed;
+    meter.hidden=!!state.failed;
     if(progress!=null){
       if(meter.value!==progress||!meter.hasAttribute('value')){
         meter.value=progress;
@@ -83,7 +83,7 @@
     national.shade=hillshade().catch(()=>null);
   }
   retry.addEventListener('click',()=>location.reload());
-  if(state)state.paint=paint;
+  state.paint=paint;
   paint();
   preview.decode().then(()=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>{

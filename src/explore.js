@@ -415,8 +415,7 @@ function renderExplore(){
     stopToggle.setAttribute('aria-expanded',String(!compact));
     stopToggle.textContent=compact?'查看全部 '+hits.length+' 处':'只看主要站点';
   }
-  status.textContent=hits.length?(routePack?'离线图集 · ':'')+'找到 '+hits.length+' 条结果':
-    routePack?'这份离线图集里没找到地标':'没有匹配的地标';
+  status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
   if(keep)status.textContent='主要站点 · '+keep.size+' 处';
   if(!hits.length){
     if(explorePhoto&&(exploreKind==='cluster'||search.tests.some(test=>test.kind==='cluster'))){
@@ -454,14 +453,6 @@ function renderExplore(){
   }
 }
 /* @include src/guide.js */
-if(routePack){
-  const available=kind=>kind==='all'||exploreEntries.some(entry=>entry.kinds.includes(kind));
-  for(const option of [...category.options])if(!available(option.value))option.remove();
-  for(const button of root.querySelectorAll('[data-place-directory]')){
-    if(button.dataset.placeDirectory&&!available(button.dataset.placeDirectory))button.hidden=true;
-  }
-  for(const kind of Object.keys(exploreLabels))if(!available(kind))delete exploreLabels[kind];
-}
 for(const [kind,label] of Object.entries(exploreLabels)){
   const button=document.createElement('button');
   button.type='button';

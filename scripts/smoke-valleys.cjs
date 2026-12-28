@@ -3,7 +3,8 @@ const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const base=process.argv[2]||require('node:url').pathToFileURL(path.resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 
 // Keep expectations independent of the generated catalog and search index.
 const excluded=new Set(['zhuka-village','qamdo-town','cuopu-zhima','cuopu-kangzhu']);

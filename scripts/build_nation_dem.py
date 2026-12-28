@@ -42,7 +42,7 @@ def tile(task):
         blob = subprocess.run([
             "curl", "--silent", "--show-error", "--fail", "--max-time", "30",
             "--retry", "3", "--dump-header", str(headers),
-            "--user-agent", "HengduanAtlas/1.0 (DEM for offline atlas)", f"{BASE}/{key}",
+            "--user-agent", "HengduanAtlas/1.0 (DEM for geographic atlas)", f"{BASE}/{key}",
         ], check=True, stdout=subprocess.PIPE).stdout
         credit = next(line.split(":", 1)[1].strip() for line in headers.read_text().splitlines()
                       if line.lower().startswith("x-amz-meta-x-imagery-sources:"))

@@ -4,13 +4,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--web', type=Path, help='Root of an already built streaming site')
+parser.add_argument('--web', type=Path, default=Path('dist/web'), help='Root of the built website')
 args = parser.parse_args()
-root = args.web or Path('dist')
+root = args.web
 out = root / 'labels'
 out.mkdir(exist_ok=True)
 # The web copy lives alongside its original so relative tile URLs keep working.
-atlas = root / 'labels-atlas.html' if args.web else out / 'atlas.html'
+atlas = root / 'labels-atlas.html'
 entry = (root / 'index.html').read_text()
 assert entry.count('id="hengduan-atlas"') == 1
 assert entry.count('</style>') >= 1
@@ -20,5 +20,5 @@ entry = entry.replace('id="hengduan-atlas"', 'id="hengduan-atlas" data-label-sty
 entry = entry.replace('</style>', css + '\n</style>\n<script>' + bridge + '</script>', 1)
 atlas.write_text(entry)
 template = (HERE / 'labels.html').read_text()
-(out / 'index.html').write_text(template.replace('ATLAS_FILE', '../labels-atlas.html' if args.web else 'atlas.html'))
+(out / 'index.html').write_text(template.replace('ATLAS_FILE', '../labels-atlas.html'))
 print(out / 'index.html')

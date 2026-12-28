@@ -1,6 +1,7 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
-const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 async function test(browser,width,flat=false){
   const mobile=width<=760;
   const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -11,7 +12,7 @@ async function test(browser,width,flat=false){
     const original=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:original.call(this,type,...args)};
   });
-  const blockShade=width===390&&base.startsWith('http');
+  const blockShade=width===390;
   if(blockShade)await page.route('**/tiles/atlas-shade-*.webp',route=>route.abort());
   try{
     await page.goto(base,{waitUntil:'domcontentloaded'});

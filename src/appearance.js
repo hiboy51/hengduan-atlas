@@ -19,7 +19,7 @@
     root.dispatchEvent(new Event('atlas-themechange'));
   }
   let saved;
-  try{saved=localStorage.getItem(key)}catch{} // file: and private windows may disable storage.
+  try{saved=localStorage.getItem(key)}catch{} // Storage may be disabled in private windows.
   apply(saved);
   media.addEventListener('change',()=>{
     if(root.dataset.appearance==='system')apply('system');

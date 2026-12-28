@@ -4,7 +4,8 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const {runInNewContext}=require('node:vm');
-const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve('dist/index.html')).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(process.argv[2]);
 const read=file=>readFileSync(resolve(__dirname,'..',file),'utf8');
 const {travelTrails,regionalTrails,places,catalogAdditions,landmarkExtraCategories,travelGroups}=runInNewContext([
   ...['exploration-trails','catalog','extra-landmarks','landmark-categories','travel-groups'].map(name=>read('content/'+name+'.js')),

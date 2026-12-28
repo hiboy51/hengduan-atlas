@@ -26,7 +26,7 @@ Contains modified Copernicus Sentinel data 2025.
 
 ## 重建与核验
 
-在项目根目录使用装有 NumPy、Pillow 和 Rasterio 的 Python 运行 `python3 scripts/build_sanjiangyuan_context.py`。默认缓存位于 `dist/sanjiang-context/`，初次取数需要联网。常规构建和离线打开使用仓库内的两个 `sanjiangyuan-context.js` 文件。
+在项目根目录使用装有 NumPy、Pillow 和 Rasterio 的 Python 运行 `python3 scripts/build_sanjiangyuan_context.py`。默认缓存位于 `dist/sanjiang-context/`，初次取数需要联网。常规构建使用仓库内的两个 `sanjiangyuan-context.js` 文件。
 
 - 逐幅核对产品采集标识和日期。20 米场景分类（SCL）检查覆盖裁片的完整源像素外接矩形，七幅均无类别 0 或 1。表中比例统计类别 3、8、9、10。分类存在误差，不能据此保证所有像素都没有云。
 - 在相同经纬度范围内，将近景缩至中景的像素尺寸，比较解码后的 RGB。七处相关系数为 0.9759 至 0.9978，单通道平均偏差的绝对值最大约为 1.4 个灰阶。重叠区内，逐处对比 GLO-30 与 GLO-90 同坐标节点，高差绝对值的第 95 百分位为 0 至 6 米。该差异用于检查图层衔接，不能作为实测高程精度。

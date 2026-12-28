@@ -1,21 +1,20 @@
-// Check rendered pixels as well as the image box. Run against a web URL or single file.
+// Check rendered pixels as well as the image box. Run against the web build.
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkImageDecode,pressFrom}=require('./check-interaction.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {pathToFileURL}=require('node:url');
 const args=process.argv.slice(2);
-const arg=args.find(a=>!a.startsWith('--'))||'dist/index.html';
-const web=/^https?:/.test(arg),base=web?arg:pathToFileURL(path.resolve(arg)).href;
+const {webURL}=require('./atlas-web.cjs');
+const base=webURL(args.find(a=>!a.startsWith('--')));
 const flat=args.includes('--2d');
 const sizes=(args.find(a=>a.startsWith('--sizes='))?.split('=')[1]||'390,1378,339,1280,320,667,844').split(',').map(Number);
-const out=path.resolve(args.find(a=>a.startsWith('--out='))?.slice(6)||'dist/viewer',web?'web':'file',flat?'relief':'webgl');
+const out=path.resolve(args.find(a=>a.startsWith('--out='))?.slice(6)||'dist/viewer','web',flat?'relief':'webgl');
 fs.mkdirSync(out,{recursive:true});
 
 async function inspect(browser,width){
   const mobile=width<950,large=[339,320,667,844].includes(width);
   const height=({320:633,339:735,390:844,667:320,844:390})[width]||900;
   const theme=[320,390,667,1280].includes(width)?'light':'dark';
-  const page=await browser.newPage({isMobile:mobile,hasTouch:mobile,viewport:{width,height},offline:!web,
+  const page=await browser.newPage({isMobile:mobile,hasTouch:mobile,viewport:{width,height},
     colorScheme:theme,reducedMotion:'reduce'});
   const cdp=mobile?await page.context().newCDPSession(page):null;
   const result={width,height,theme,large,frames:[],errors:[],external:[]};
