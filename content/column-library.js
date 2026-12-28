@@ -57,13 +57,13 @@ const columnSources = {
   banyouDawn: ["四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213","https://sichuan.scol.com.cn/ggxw/202610/83344499.html"],
   zoigeBanks: ["Shuo Wang 等 · 若尔盖盆地黄河旧河道怎样变成湖和草地","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full"],
   zoigeLayers: ["《地理学报》赵嘉雯等 · 从蚯蚓洞到古河床，若尔盖的一处河岸剖面","https://www.geog.com.cn/CN/abstract/article/0375-5444/70269"],
-  baizhaLens: ["中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦，第 4 图","https://www.cpanet.org.cn/detail_news_135711.html"],
-  baizhaAerial: ["中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田，第 1 图","https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
+  baizhaLens: ["中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦","https://www.cpanet.org.cn/detail_news_135711.html"],
+  baizhaAerial: ["中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田","https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
   baizhaFields: ["《青海日报》余晖 · 盐畦里的三种颜色与猴子喝泉水的传说","https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml"],
   baizhaHands: ["中国西藏网毕然、龙真多吉 · 江羊巴桑手里的白盐","https://wlt.xizang.gov.cn/ztzl_69/wenlv/202508/t20250828_497524.html"],
   baizhaSalt: ["青海新闻网孔令磊 · 猴子舔红土的传说与盐泉取卤","https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"],
   baizhaForest: ["《青海日报》 · 跟随巴麦村的久安到白扎林场看藏猕猴","https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml"],
-  baizhaMacaques: ["《青海日报》张多钧、程宦宁、刘程锦 · 白扎林场的藏猕猴，第 2 图","https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml"],
+  baizhaMacaques: ["《青海日报》张多钧、程宦宁、刘程锦 · 白扎林场的藏猕猴","https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml"],
   gangtuoBank: ["四川在线吴聃、何海洋 · 从德格隔江看岗托村的红屋顶","https://sichuan.scol.com.cn/spsc/202409/82601150.html"],
   gangtuoSpans: ["中新网任思雨 · 岗托的吊桥和两座公路桥","https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"],
   gangtuoShop: ["新华社边巴次仁、党黎、格桑朗杰 · 纪念馆里的牛皮筏木架，魏泽潘店里的编织袋","https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"],
@@ -577,7 +577,7 @@ const columnLibrary = {
         "倒是近处的景物变了。飞来寺的照片里，红色栏杆横在群山下面。到雾浓顶，沿着白塔旁的步道挪几步，看看塔尖和远处的山脊怎样错开。"
       ]],
       ["雅拉，先看草丘，还是先看雪壁？", [
-        "在八郎生都，草地铺到一重重山梁上，雅拉立在它们后面。到了云绕雅拉，可以把目光放到一面雪壁上。顺着蒋涛照片里那条明暗交界线，找找哪些地方是白雪，哪些地方露出了深色的岩石。",
+        "在八郎生都，草地铺到一重重山梁上，雅拉立在它们后面。蒋涛在云绕雅拉拍下了山壁上的一道明暗分界。阳光照到山腰，山脚还在阴影里。",
         "按图上的标记量，八郎生都距雅拉主峰约 24 公里，云绕雅拉约 4 公里。看照片时，倒很难凭山峰占了多大一块画面猜出哪儿更近。用长焦镜头，远处的一座峰也能填满画面。要比两处站位的差别，试着用同一部手机、同一档焦距横着拍，各留一张不裁边的照片。"
       ]]
     ],
@@ -1503,8 +1503,8 @@ const columnLibrary = {
     entry: ["baizha-village","baizha-salt","bamai"],
     sections: [
       ["深红的卤水，雪白的盐", [
-        "看摄影师朱天羽在白扎村拍的照片。木栏边，一个人举着相机，另一个蹲在石头上，把手机横了过来。两人面前，是一口近乎正圆的橘红色水池。",
-        "再看薛蒂从空中拍的白扎村。这样的圆池挨在一起，一直排到坡脚。紧靠公路的另一片盐田却是方格，红褐色里夹着几格亮白。",
+        "朱天羽在白扎村拍下了两位游客。木栏边，一个人举着相机，另一个蹲在石头上，把手机横了过来。两人面前，是一口近乎正圆的橘红色水池。",
+        "在薛蒂拍的白扎村航片里，这样的圆池挨在一起，一直排到坡脚。紧靠公路的另一片盐田却是方格，红褐色里夹着几格亮白。",
         "2024 年 6 月 26 日，《青海日报》记者余晖沿小路往坡上走。有的盐畦还空着，露出棕红的泥。有的刚注进卤水，在太阳底下闪着光。还有的已经晒干，亮白的盐粒结成了片。",
         "光看水色，猜不准收上来的是红盐还是白盐。第二年，中国西藏网记者拍下了盐工江羊巴桑做白盐的过程。他面前的卤水是深红褐色，刚制出来的盐却是雪白的。"
       ]],

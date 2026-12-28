@@ -67,7 +67,8 @@ async function check(browser,width){
     await pick('role','any');
     assert.equal(await clear.isVisible(),false);
     assert.deepEqual(await order(),unfiltered);
-    await pick('role','observation');await pick('media','inline');await at(filtered);
+    await pick('role','observation');await at(filtered);
+    assert.equal(await inside('[data-media=inline]').getAttribute('aria-pressed'),'true');
     assert.deepEqual(await order(),['lijiang-black-dragon','feilai']);
     await fits();await shot('diqing');
     await press(toggle);await at(filtered);

@@ -5,6 +5,8 @@ Input: {id: {"file": "Commons filename.ext", "caption": "...", "alt": "...",
              "takenOn": "YYYY-MM-DD", "dateEvidence": "Commons EXIF DateTimeOriginal",
              "credit": "optional exact author credit from file page",
              "crop": [x, y, width, height]}}  # optional, in oriented original pixels
+For a supplementary landscape, set context to true. Only include original
+{url, integrity} after checking the full Commons file and its permission.
 Use a -view key for a verified observation photograph; the base key depicts the
 landmark itself. Editorial verification is required before adding each file.
 Use a verified capture date (year or month allowed if wholly within the window),
@@ -15,6 +17,8 @@ Confirm the license covers the photo itself, not just the surrounding text.
 This imports assets but does not discover, select, or publish them.
 """
 import argparse
+from base64 import b64encode
+import hashlib
 from concurrent.futures import ThreadPoolExecutor
 import html
 import json
@@ -121,14 +125,26 @@ def process(id, item, info):
     if crop is not None and (not isinstance(crop, list) or len(crop) != 4
                              or any(type(n) is not int or n < 0 for n in crop)):
         raise ValueError("crop must be [x, y, width, height] in oriented original pixels")
+    original = item.get("original")
+    if "original" in item and (not isinstance(original, dict) or crop or info.get("sourceType")
+                               or not info["url"].startswith("https://upload.wikimedia.org/wikipedia/commons/")
+                               or original.get("url") != info["url"]):
+        raise ValueError("online original must match the reviewed uncropped Commons file")
+    if item.get("context") and (id.endswith("-view") or item.get("alsoObservation")):
+        raise ValueError("supplementary landscape cannot replace a viewpoint photograph")
     with tempfile.TemporaryDirectory() as directory:
         source, image = Path(directory)/"source", Path(directory)/"photo.webp"
-        media_url = info["url"] if crop else (info.get("thumburl") or info["url"])
+        media_url = info["url"] if crop or original else (info.get("thumburl") or info["url"])
         allowed_hosts = ({"mdpi-res.com"} if info.get("sourceType") == "publication"
                          else {"upload.wikimedia.org", "thumb.wikimedia.org"})
         if urlparse(media_url).hostname not in allowed_hosts:
             raise ValueError("unrecognized photo asset host")
-        source.write_bytes(get(media_url))
+        payload = get(media_url)
+        if original:
+            digest = "sha256-" + b64encode(hashlib.sha256(payload).digest()).decode()
+            if digest != original.get("integrity"):
+                raise ValueError("online original differs from the reviewed version")
+        source.write_bytes(payload)
         command = ["magick", str(source)+"[0]", "-auto-orient"]
         if crop:
             x, y, w, h = crop
@@ -143,7 +159,10 @@ def process(id, item, info):
         if min(width,height)<100:
             raise ValueError("preview too small")
         (DIR/(id+".webp")).write_bytes(image.read_bytes())
-    return ({"alsoObservation": True} if item.get("alsoObservation") else {}) | {
+    extra = {key: True for key in ("alsoObservation", "context") if item.get(key)}
+    if original:
+        extra["original"] = original
+    return extra | {
             "url":info["descriptionurl"],"title":info["title"],"author":author,
             "license":license_name,"licenseUrl":deed,"caption":item["caption"],"alt":item["alt"],
             "takenOn":item["takenOn"],"dateEvidence":item["dateEvidence"].strip(),

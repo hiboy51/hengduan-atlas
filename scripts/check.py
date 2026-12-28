@@ -8,7 +8,7 @@ import gzip
 import hashlib
 from itertools import accumulate
 import json
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 import re
 import shutil
 import struct
@@ -384,6 +384,17 @@ def check_data():
             assert origin.hostname == "commons.wikimedia.org" and "/wiki/File:" in origin.path, id
         assert photo["licenseUrl"].startswith("https://creativecommons.org/"), id
         assert photo["license"] in {"公有领域", "CC0 1.0"} or re.fullmatch(r"CC BY(?:-SA)? [1-4]\.\d(?: [^\n]+)?", photo["license"]), id
+        if photo.get("context"):
+            assert photo["context"] is True and not photo.get("alsoObservation") and not id.endswith("-view"), id
+        if "original" in photo:
+            original = photo["original"]
+            # Follow only the reviewed Commons file, never a citation URL or a redirect.
+            assert origin.hostname == "commons.wikimedia.org" and not photo.get("crop"), id
+            assert re.fullmatch(r"https://upload\.wikimedia\.org/wikipedia/commons/[a-f0-9]/[a-f0-9]{2}/[^/?#]+",
+                                original["url"]), id
+            name = unquote(original["url"].rsplit("/", 1)[1]).replace("_", " ")
+            assert name == unquote(origin.path.split("/wiki/File:")[1]).replace("_", " ") == photo["title"], id
+            assert re.fullmatch(r"sha256-[A-Za-z0-9+/]{43}=", original["integrity"]), id
         if id.endswith("-view") or photo.get("alsoObservation"):
             point = id.removesuffix("-view")
             assert point in relations or any(m["id"] == point and m.get("target")

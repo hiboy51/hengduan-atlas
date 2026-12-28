@@ -10,7 +10,7 @@ function stationPhotos(id){
   return {place,view,both,references};
 }
 const photoRoles={any:'不限',place:'地点照',observation:'观景照'};
-const photoMedia={has:'有实拍',inline:'图集内',links:'仅外链',none:'无实拍'};
+const photoMedia={inline:'图集内',has:'全部来源',links:'仅外链',none:'无实拍'};
 function photoSelection(role,media){
   if(!Object.hasOwn(photoRoles,role)||!Object.hasOwn(photoMedia,media))return null;
   return {role,media};

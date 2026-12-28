@@ -52,7 +52,7 @@
   display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px;
   border-bottom:1px solid var(--rule)
 }
-#ha-media .media-byline{font-size:.92em;color:var(--muted);font-weight:400}
+#ha-media .media-byline{font-size:.92em;color:var(--muted);font-weight:400;text-wrap:balance}
 #hengduan-atlas.folio #ha-media .media-links{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px;padding:3px 0
 }
@@ -64,6 +64,8 @@
 #ha-media .media-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
 @media(max-height:440px){
   #hengduan-atlas.folio #ha-media .dialog-head{padding-block:0}
-  #hengduan-atlas.folio #ha-media .media-caption{padding-block:4px}
+  #hengduan-atlas.folio #ha-media .media-caption{
+    padding-block:4px;column-gap:12px;font-size:min(.96rem,18px)
+  }
   #hengduan-atlas.folio #ha-media .media-links{padding-block:0}
 }

@@ -149,6 +149,7 @@ function navigationSnapshot(){
     ...atlasPhotoViewer.snapshot(),
     route:trail||background,background:trail?background:null,depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
+    groupSourcesOpen:Boolean(state.group&&readingPanel.querySelector('.group-references[open]')),
     journalScroll:columnView.scrollTop,longRead:root.hasAttribute('data-long-read'),readingLink:readingLinkKey(document.activeElement),
     map:flight?.locatorReset?{...state,locatorLayout:null}:{...state},...currentMapPose(),
     sketch:overviewScene()&&!sectionPanel.hidden,mobileView:mapView.dataset.mobileView,
@@ -377,6 +378,10 @@ function restoreAtlasLocation(snapshot,initial=false){
       nextPose=true;
       if(columnView.hidden){
         renderDetails();
+        if(snapshot.groupSourcesOpen&&state.group){
+          const sources=readingPanel.querySelector('.group-references');
+          if(sources)sources.open=true;
+        }
         if(snapshot.mobileView==='map'||snapshot.mobileView==='reading') setMobileView(snapshot.mobileView);
         if(snapshot.sheet)root.dataset.sheet=snapshot.sheet;
         if(overviewScene()) setRidgeSection(Boolean(snapshot.sketch));
