@@ -34,6 +34,7 @@ web reference-views
 web reference-directory
 landmark-elevations
 landmark-photos
+source-reader
 added-atlas-landmarks
 genie-south
 mobile-canvas
@@ -99,7 +100,7 @@ class BrowserMatrix(unittest.TestCase):
                     shards[device].append((int(n), int(total)))
                 else:
                     checks.append(job)
-                    if job == 'landmark-photos':
+                    if job in ('landmark-photos', 'source-reader'):
                         self.assertEqual(suite, 'content-photos', 'Keep photo coverage in its own suite')
         self.assertEqual(Counter(checks), Counter(REQUIRED))
         for device, parts in shards.items():

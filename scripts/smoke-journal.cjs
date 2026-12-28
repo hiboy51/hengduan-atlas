@@ -9,6 +9,9 @@ const references=data('external-landmark-photos','landmarkExternalPhotos');
 const illustrations=data('column-photo-links','columnPhotoLinks');
 const satellitePlates=data('satellite-plates','satellitePlates');
 const observations=vm.runInNewContext(fs.readFileSync('src/connections.js','utf8')+'\narticleObservations');
+const publications=require('../data/text-sources.json');
+const readerPages=require('../content/source-reader.json');
+const inPrint=url=>/^(sichuan|ganzi|ent|liangshan)\.scol\.com\.cn$/.test(new URL(url).hostname);
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
   articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
@@ -167,7 +170,17 @@ async function check(browser,width){
     const entries=await listed.evaluateAll(items=>items.map(a=>[a.querySelector('span')?.textContent||a.textContent,a.getAttribute('href')]));
     const urls=entries.map(([,url])=>url);
     assert.equal(new Set(urls).size,urls.length,id+' repeated source');
-    for(const [label,url] of sources)assert.deepEqual(entries.find(entry=>entry[1]===url),[label,url],id);
+    const printable=[],expectedUrls=new Set();
+    for(const [label,url] of sources){
+      if(inPrint(url)){
+        const publisher=label.includes('四川在线')?'':'四川在线 · ';
+        printable.push(label+' · '+publisher+publications[url].published);
+      }else{
+        expectedUrls.add(url);
+        assert.deepEqual(entries.find(entry=>entry[1]===url),[label,url],id);
+      }
+    }
+    assert.deepEqual(await view.locator('#ha-column-source cite:not([href])').allTextContents(),printable,id+' printed credits');
     assert.equal(await view.locator('#ha-column-source a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(),entries.length);
     const more=view.locator('#ha-column-related-articles a');
     assert.deepEqual(await more.evaluateAll(els=>els.map(a=>a.hash)),Array.from(related,next=>routes.get(next)),id);
@@ -180,7 +193,8 @@ async function check(browser,width){
     assert.equal(await view.locator('.column-section .external-photo-list, .column-section [data-reference-role]').count(),0,id);
     const photoSources=view.locator('#ha-column-source .external-photo-list');
     let expectedPhotoSources=0;
-    const expectedUrls=new Set(Array.from(sources,pair=>pair[1]));
+    const dialogLinks=await photoSources.locator('a[aria-haspopup=dialog]').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+    assert.deepEqual(dialogLinks,urls.filter(url=>readerPages[url]),id+' originals in reader');
     for(let n=1;n<=sections.length;n++){
       const block=view.locator('#ha-column-section-'+n);
       const expected=observations[id]?.[n];

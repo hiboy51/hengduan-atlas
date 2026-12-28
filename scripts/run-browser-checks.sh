@@ -91,7 +91,7 @@ case "$suite" in
   layout-mobile) run mobile-canvas; run mobile-viewport ;;
   layout-typography) run typography ;;
   layout-geography) run geography-index ;;
-  content-photos) run landmark-photos ;;
+  content-photos) run landmark-photos; run source-reader ;;
   content-atlas) run landmark-elevations; run added-atlas-landmarks; run genie-south ;;
   layout)
     run mobile-canvas
@@ -102,6 +102,7 @@ case "$suite" in
   content)
     run landmark-elevations
     run landmark-photos
+    run source-reader
     run added-atlas-landmarks
     run genie-south
     ;;

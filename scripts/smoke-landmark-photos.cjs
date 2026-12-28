@@ -195,6 +195,11 @@ async function checkCards(page,id,coverage){
     assert.equal(await details.evaluate(el=>el.open),false,id+' group sources must start collapsed');
     await details.locator(':scope > summary').click({timeout});
     assert.equal(await details.evaluate(el=>el.open),true,id);
+    if(id==='baizha-village'||id==='baizha-salt'){
+      const report=details.locator('a[href="'+refs[0].url+'"]');
+      const figures=await report.evaluateAll(links=>links.map(a=>a.textContent.match(/第 (\d+) 图/)?.[1]));
+      assert.deepEqual(figures,id==='baizha-village'?['4']:['4','5'],id+' report figures');
+    }
   }
   await box.scrollIntoViewIfNeeded({timeout});
   assert.ok(await box.evaluate(el=>el.clientWidth>0&&el.scrollWidth<=el.clientWidth+1),id+' external link overflows');
@@ -202,9 +207,10 @@ async function checkCards(page,id,coverage){
   assert.equal(await box.locator('a').count(),refs.length,id);
   assert.deepEqual(await box.locator(':scope > li > a[data-reference-role]').evaluateAll(links=>links.map(link=>[
     link.getAttribute('href'),link.target,link.rel,link.dataset.referenceRole,
-    link.querySelector('span')?.textContent,link.querySelector('small')?.textContent
+    link.querySelector('span')?.textContent,link.querySelector('small')?.textContent,link.getAttribute('aria-haspopup')
   ])),refs.map(ref=>[ref.url,'_blank','noopener noreferrer',ref.role,ref.title,
-    (ref.role==='both'?'地点与观景照':ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn.replace('/',' 至 ')]),id);
+    (ref.role==='both'?'地点与观景照':ref.role==='observation'?'观景照':'地点照')+' · '+ref.source+' · '+ref.takenOn.replace('/',' 至 '),
+    require('../content/source-reader.json')[ref.url]?'dialog':null]),id);
   refs.forEach((ref,i)=>coverage?.links.add(id+'/'+i));
 }
 async function checkOverview(page,mobile){

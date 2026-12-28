@@ -391,10 +391,11 @@ function groupReferences(entries,photos){
   footer.append(label);
   const links=document.createElement('div');
   for(const [name,href] of entries){
-    const link=document.createElement('a');
-    link.href=href;
-    link.textContent=name;
-    links.append(link);
+    // A report may cover several members. Only a matching, numbered
+    // photograph supersedes its short citation in the group bibliography.
+    const number=name.match(/（第 \d+ 图）$/)?.[0];
+    if(number&&photos.some(photo=>photo.url===href&&photo.title.endsWith(number)))continue;
+    links.append(sourceReference(href,name));
   }
   appendPhotoSources(links,photos);
   footer.append(links);

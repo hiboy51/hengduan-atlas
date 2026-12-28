@@ -20,6 +20,7 @@
 /* @include src/styles/ui-motion.css */
 /* @include src/styles/appearance.css */
 /* @include src/styles/photo-viewer.css */
+/* @include src/styles/source-reader.css */
 </style>
 <style>/* @include src/styles/cover.css */</style>
 <header class="head">
@@ -313,6 +314,15 @@
     <p class="media-caption"><span class="media-subject"></span><span hidden> · </span><span class="media-byline"></span></p>
     <p class="media-links"><a class="media-link" target="_blank" rel="noopener noreferrer">查看原图与出处</a><a class="media-license" target="_blank" rel="noopener noreferrer">图片许可</a></p>
   </div>
+</dialog>
+<dialog id="ha-source" aria-label="阅读原文" aria-describedby="ha-source-caption">
+  <header>
+    <span></span>
+    <a target="_blank" rel="noopener noreferrer">在原站打开 ↗</a>
+    <button type="button" autofocus>关闭</button>
+  </header>
+  <div id="ha-source-caption"></div>
+  <p role="status"></p>
 </dialog>
 <!-- @atlas-runtime --></div>
 </body></html>

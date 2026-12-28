@@ -147,6 +147,7 @@ function navigationSnapshot(){
   const background=atlasRoute(),trail=exploreRoute();
   return {
     ...atlasPhotoViewer.snapshot(),
+    ...sourceReader.snapshot(),
     route:trail||background,background:trail?background:null,depth:navigationDepth,overviewDepth,backTarget,lastGroupMember,
     sheet:root.dataset.sheet,explore:exploreSnapshot(),lastExplore,
     groupSourcesOpen:Boolean(state.group&&readingPanel.querySelector('.group-references[open]')),
@@ -299,6 +300,11 @@ function restoreAtlasLocation(snapshot,initial=false){
   }
   const validSnapshot=route===requested&&snapshot?.route===location.hash;
   const samePage=!initial&&validSnapshot&&!snapshot.explore&&snapshot.route===atlasRoute()&&snapshot.depth===navigationDepth;
+  if(!initial&&sourceReader.open){
+    sourceReader.dismiss(samePage);
+    if(samePage&&!snapshot.sourcePage)return;
+  }
+  if(samePage&&snapshot.sourcePage&&!exploreDialog.open&&sourceReader.reopen(snapshot.sourcePage))return;
   if(!initial&&mediaDialog.open){
     atlasPhotoViewer.dismiss(samePage);
     if(samePage&&!snapshot.media)return;
@@ -411,6 +417,7 @@ function restoreAtlasLocation(snapshot,initial=false){
   labelReturnButtons();
   restoreExplore(validSnapshot?snapshot.explore:shared);
   if(validSnapshot&&snapshot.media&&!snapshot.explore)atlasPhotoViewer.reopen(snapshot.media);
+  if(!initial&&validSnapshot&&snapshot.sourcePage&&!snapshot.explore)sourceReader.reopen(snapshot.sourcePage);
   if(!validSnapshot) saveNavigationSnapshot();
   if(!initial) uiMotion.changed(previousPage,back);
 }

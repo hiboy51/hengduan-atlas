@@ -26,6 +26,7 @@ from build_angqu_figure import check_angqu
 from build_pass_roads import check_pass_roads
 from seasonal import crop_bytes
 from photo_sources import validate_attribution
+from source_readers import reviewed_pages
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -407,6 +408,10 @@ def check_data():
         payload = (photo_dir / (id + ".webp")).read_bytes()
         assert payload[:4] == b"RIFF" and payload[8:12] == b"WEBP" and len(payload) <= 320 * 1024, id
     external_photos = read_literal("content/external-landmark-photos.js")
+    pages = reviewed_pages(PROJECT / "content/source-reader.json")
+    cited = {x['url'] for entries in external_photos.values() for x in entries}
+    cited.update(x['url'] for entries in illustrations.values() for x in entries.values())
+    assert not pages.keys() - cited, f'Unused original pages: {pages.keys() - cited}'
     assert external_photos.keys() <= places | group_points.keys()
     sightings = set(relations) | {m.get("place", m["id"]) for group in group_entries.values()
                                  for m in group["members"] if m.get("target") or m.get("kind") == "viewpoint"}

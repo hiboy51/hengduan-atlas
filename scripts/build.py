@@ -11,6 +11,7 @@ from pathlib import Path
 
 from overview_pack import asset, overview_pack, story_photographs
 from photo_sources import validate_attribution
+from source_readers import prepare_links, printed_sources, reviewed_pages
 from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ def expand(path, stack=(), overrides=None):
 
     if overrides and path in overrides:
         return overrides[path]
+    if path == PROJECT / "data/text-sources.json":
+        credits = printed_sources(path)
+        return "const printedSources=" + json.dumps(credits, ensure_ascii=False, separators=(",", ":")) + ";"
     if path == PROJECT / "data/imagery/satellite-rims.json":
         review = json.loads(path.read_text())["tiles"]
         credits = {key: {k: item[k] for k in ("source", "sources", "step", "acquired") if k in item}
@@ -43,9 +47,9 @@ def expand(path, stack=(), overrides=None):
         # need the caption, author, capture date, role and direct link.
         links = read_literal(path)
         illustrations = path.name == "column-photo-links.js"
+        modes = reviewed_pages(PROJECT / "content/source-reader.json")
         for entries in links.values():
-            for entry in (entries.values() if illustrations else entries):
-                del entry["dateEvidence"]
+            prepare_links(entries.values() if illustrations else entries, modes)
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
     text = path.read_text(encoding="utf-8")

@@ -41,10 +41,8 @@ function elevationFigure(elevation){
   value.textContent=formatLandmarkElevation(elevation);
   info.append(caption,value);
   if(url){
-    const citation=document.createElement('a');
-    citation.href=url;
     const year=source.match(/20[0-9]{2}/)?.[0];
-    citation.textContent=official&&year?year+' 年公告':source;
+    const citation=sourceReference(url,official&&year?year+' 年公告':source);
     citation.title=source;
     info.append(citation);
   }

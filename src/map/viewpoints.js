@@ -146,8 +146,7 @@ const viewpointReadingDistance=document.createElement('p');
 viewpointReadingDistance.className='sight-distance-reading';
 const viewpointReadingNote=document.createElement('small');
 viewpointReadingNote.textContent='近景和远景的影像分辨率不同。';
-const viewpointSource=document.createElement('a');
-viewpointSource.textContent='观景资料';
+let viewpointSource=document.createElement('span');
 const viewpointTarget=document.createElement('a');
 viewpointTarget.addEventListener('click',event=>handleAtlasLink(event,()=>{
   const relation=currentViewpoint();
@@ -186,7 +185,9 @@ function updateViewpointUI(){
     viewpointTarget.href='#'+new URLSearchParams({place:relation.target});
     viewpointTarget.textContent='在地图上看'+places[relation.target][0];
   }
-  viewpointSource.href=relation.source;
+  const citation=sourceReference(relation.source,'观景资料');
+  viewpointSource.replaceWith(citation);
+  viewpointSource=citation;
 }
 
 function observationTarget(relation){return relation.point||geographicPlaces[relation.target];}
