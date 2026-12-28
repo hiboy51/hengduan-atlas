@@ -487,8 +487,8 @@ function terrainSourceText(area,real=false){
       }
     }
     button.addEventListener('click',()=>{
-      const linked=kind==='pin'&&overviewScene()&&groupLinksForPlace(id);
-      if(linked&&['gongga','siguniang','yala'].includes(id)) openLandmarkGroup(linked[0]);
+      const linked=kind==='pin'&&overviewScene()&&groupLinksForPlace(id)[0];
+      if(linked&&['gongga','siguniang','yala'].includes(id)) openLandmarkGroup(linked.id);
       else {
         const fromDirectory=kind==='directory'||kind==='pin'&&state.mode==='places'&&!state.place;
         const requested=fromDirectory?category.value==='pass'?'saddle':category.value==='viewpoint'?'viewpoint':null:null;
@@ -1980,11 +1980,12 @@ function renderReferencePreview(){
     scheduleNavigationSnapshot();
   }
 
-  function showPlace(id,continuation=null,requestedView=null){
+  function showPlace(id,continuation=null,requestedView=null,origin=null){
     if(id!=null&&!Object.hasOwn(places,id)) return;
-    if(!navigationInProgress) return navigateAtlas(()=>showPlace(id,continuation,requestedView));
+    if(!navigationInProgress) return navigateAtlas(()=>showPlace(id,continuation,requestedView,origin));
     openMap();
     clearLandmarkGroup();
+    state.groupReturn=origin;
     state.preview=null;
     const previous=state.place;
     const view=rendererCache.get(canvas);

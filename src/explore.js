@@ -96,9 +96,9 @@ const exploreEntries=Object.entries(places).map(([id,[name]])=>{
   const [area,region]=landmarkGeography[id]||[];
   const target=viewpointRelations[id]?.target;
   const subject=target&&places[target]?.[0];
-  const member=groupLinksForPlace(id)?.[1].members.find(item=>item.place===id);
+  const sections=groupLinksForPlace(id).map(({member})=>atlasSearchText(member.section));
   const role=catalogAdditions[id]?.travelRole;
-  const terms=[...localPlaceTerms[id],atlasSearchText(role),atlasSearchText(region),atlasSearchText(subject),atlasSearchText(member?.section)];
+  const terms=[...new Set([...localPlaceTerms[id],atlasSearchText(role),atlasSearchText(region),atlasSearchText(subject),...sections])];
   return {id,name,terms,kinds:landmarkCategories[id],note:subject?'可望'+subject:role||region||area};
 });
 for(const {id,member,group,terms} of groupDirectoryMembers){
@@ -157,10 +157,16 @@ function routeTerms(parts,left,right){
   }
   return null;
 }
+// A road number can also be an established alias of a longer journey.
+// Keep its original stops and put the matching road map above them.
+const roadAliases=new Map();
+for(const {id,group,terms} of groupDirectoryEntries){
+  if(group.road)for(const term of terms)for(const spelling of atlasSpellings(term))roadAliases.set(spelling,id);
+}
 function exploreSearch(value){
   const query=atlasSearchText(value);
   const whole=findTrail(query);
-  if(whole||!query)return {query,trail:whole,tests:[],filtered:false};
+  if(whole||!query)return {query,trail:whole,road:roadAliases.get(query),tests:[],filtered:false};
   const named=exploreNames.has(query);
   const words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
   let fallback;
@@ -205,11 +211,11 @@ function matchesExploreTerm(entry,stop,{word,kind,section}){
   return Number.isFinite(atlasSearchRank(entry.name,entry.terms,word))||
     Boolean(stop?.caption&&Number.isFinite(atlasTermRank(atlasSearchText(stop.caption),word)));
 }
-function exploreMatches({query,trail,tests,filtered},kind='all',photo=null){
+function exploreMatches({query,trail,road,tests,filtered},kind='all',photo=null){
   const hits=[];
   let otherHits=0;
   for(const entry of exploreEntries){
-    const stop=trail?.stops.get(exploreStopId(entry));
+    const stop=entry.group&&entry.id===road?{index:-1,caption:entry.group.road}:trail?.stops.get(exploreStopId(entry));
     if(trail&&!stop)continue;
     let rank;
     if(trail||filtered){
@@ -217,7 +223,7 @@ function exploreMatches({query,trail,tests,filtered},kind='all',photo=null){
       rank=stop?.index??0;
     }else{
       rank=atlasSearchRank(entry.name,entry.terms,query);
-      if(entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
+      if(entry.id===roadAliases.get(query)||entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
       if(!Number.isFinite(rank)&&tests.length>1&&tests.every(test=>matchesExploreTerm(entry,null,test)))rank=6;
       if(!Number.isFinite(rank))continue;
     }
@@ -232,7 +238,7 @@ function exploreMatches({query,trail,tests,filtered},kind='all',photo=null){
 // A direct lookup or a filter always searches the whole journey. Old shared
 // addresses keep their original list. Only an explicit short view opts in.
 function mainStops(search,kind,photo){
-  return kind==='all'&&!photo&&!search.tests.length&&search.trail&&journeyGuide.stops[search.trail.key];
+  return kind==='all'&&!photo&&!search.road&&!search.tests.length&&search.trail&&journeyGuide.stops[search.trail.key];
 }
 // Links carry only known route keys, category names and section headings.
 // Free-form input and the map behind the dialog stay in this tab's history.
@@ -241,6 +247,7 @@ function exploreRoute(){
   const search=exploreSearch(exploreInput.value),{trail,tests}=search;
   if(!trail&&(!explorePhoto||exploreInput.value.trim()))return null;
   const route=new URLSearchParams(trail?{trail:trail.key}:{});
+  if(search.road)route.set('road',search.query);
   if(trail&&shortTrail===trail.key&&mainStops(search,exploreKind,explorePhoto))route.set('stops','main');
   for(const {kind,section} of tests){
     if(kind&&!route.has('filter'))route.set('filter',kind);
@@ -260,7 +267,8 @@ function sharedExplore(route){
   const photo=photoSelection(route.get('photo'),route.get('media'));
   if(!trail&&(route.has('trail')||!photo))return null;
   const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
-  const terms=trail?[trail.title]:[];
+  const road=route.get('road');
+  const terms=trail?[roadAliases.has(road)&&findTrail(road)===trail?road:trail.title]:[];
   if(trail&&part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
   if(trail&&Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
   const shortTrail=route.get('stops')==='main'&&trail&&journeyGuide.stops[trail.key]&&

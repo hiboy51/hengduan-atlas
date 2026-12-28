@@ -30,7 +30,7 @@ function prepareLocatorGroups(group){
       const path=document.createElementNS(svgNS,'path');
       path.setAttribute('d','M1 11.5 6.2 2.5 11.4 11.5 Z M8.4 6.3 10.4 4.2 14.3 11.5 11 11.5');
       icon.append(path);
-      label.append(icon,groupNames[id]);
+      label.append(icon,groupNames[id]||landmarkGroups[id].shortName);
     }
     node.append(label);
     layer.append(node);

@@ -234,7 +234,7 @@ def streaming_page(destination):
             if not area and not member.get("target"):
                 area = place_index.get(member.get("place"))
             if area and area != group["area"]:
-                group_areas[key + "/" + member["id"]] = area
+                group_areas[key + "/" + (member.get("id") or member["place"])] = area
     group_tiles = {key: locations[area] for key, area in group_areas.items()}
     # Share long hashed URLs across places and groups in the same valley.
     urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))

@@ -22,7 +22,7 @@ PACKED_SOURCES = (
     "content/travel-groups", "content/gongga-group", "content/other-peak-groups",
     "content/mountain-ranges", "content/viewpoint-relations", "content/landmark-categories",
     "content/published-landmark-elevations", "content/peak-elevations", "content/saddle-data",
-    "data/vectors/pass-roads", "data/vectors/provincial-boundaries", "data/vectors/glaciers",
+    "data/vectors/pass-roads", "data/vectors/scenic-roads", "data/vectors/provincial-boundaries", "data/vectors/glaciers",
     "content/external-landmark-photos", "content/column-photo-links", "content/sight-profiles",
 )
 

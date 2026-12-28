@@ -276,6 +276,12 @@ def check_data():
         assert terrain["bounds"] == photo["bounds"], f"Mismatched group extent: {key}"
         west, south, east, north = terrain["bounds"]
         members = group["members"]
+        for member in members:
+            if place := member.get("place"):
+                assert place in places, (key, place)
+                member.setdefault("id", place)
+                kind = base_types.get(place) or extra[place]["type"]
+                member.setdefault("kind", "viewpoint" if place in relations else kind)
         ids = {member["id"] for member in members}
         assert len(ids) == len(members) >= 2, f"Duplicate or missing group members: {key}"
         if "overviewCore" in group:

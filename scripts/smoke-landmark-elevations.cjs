@@ -30,7 +30,7 @@ const literal = name => {
   const checks=places.map(id=>['#place='+id,expected(id)]);
   for(const [id,group] of Object.entries(groups)){
     for(const member of group.members){
-      checks.push(['#group='+id+'&member='+member.id,expected(member.place||member.id,member.elevation,member.elevationApproximate)]);
+      checks.push(['#group='+id+'&member='+(member.id||member.place),expected(member.place||member.id,member.elevation,member.elevationApproximate)]);
     }
   }
 
