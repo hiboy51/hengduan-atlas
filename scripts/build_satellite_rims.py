@@ -29,6 +29,7 @@ SPACING_KM = 0.31
 # Limit the 5 May cloud coverage and stay within the edge of
 # the 4 May swath at Yushu. The DEM and the optical rim use one extent.
 RIM_LIMIT_KM = {"close-lixiao": 25, "close-yushu-valley": 14, "close-palung": 14,
+                "close-kasa-lake": 6, "close-wolong-town": 6,  # Scene edge and cloud, respectively.
                 "close-zagunao": 7,  # Avoid cloud on the 30 October eastern edge.
                 "close-riwoche": 12}  # Stay inside the valid footprint of 47RKQ.
 GLO_RIMS = {"close-context-eling", "close-context-zhaling", "close-context-sanjiang-maduo"}

@@ -1,6 +1,6 @@
 // node scripts/smoke-scenic-roads.cjs [web URL] [--2d] [--shots]
 const assert=require('node:assert/strict');
-const {mkdirSync}=require('node:fs');
+const {mkdirSync,readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {webURL,documentHash}=require('./atlas-web.cjs');
@@ -11,6 +11,11 @@ const out=resolve('dist/scenic-qa',flat?'relief':'webgl');
 mkdirSync(out,{recursive:true});
 const roads=require('../docs/audit-west/routes.json').filter(r=>r.categories.includes('scenic-roads'));
 const ids=roads.map(r=>r.id.slice(6));
+function content(name){
+  const source=readFileSync(resolve(__dirname,'../content/'+name+'.js'),'utf8');
+  return JSON.parse(source.slice(source.indexOf('=')+1).trim().replace(/;$/,''));
+}
+const places=content('extra-landmarks'),views=content('viewpoint-relations'),saddles=content('saddle-data');
 
 async function check(browser,width){
   const mobile=width<761;
@@ -36,7 +41,7 @@ async function check(browser,width){
   const enter=async id=>{
     await press(marker(id));
     // Entering a pass from the map preserves its satellite view.
-    await at('#place='+id+(id==='zheduo-pass'?'&view=photo':''));
+    await at('#place='+id+(saddles[id]?'&view=photo':''));
   };
   const order=()=>q('[data-destination]').evaluateAll(rows=>rows.map(r=>r.dataset.destination));
   const snap=async name=>{if(args.includes('--shots')||name==='failure')await page.screenshot({path:resolve(out,width+'-'+name+'.jpg'),quality:90})};
@@ -131,8 +136,12 @@ async function check(browser,width){
         await enter(member);
         const state=await page.evaluate(()=>history.state.atlas.map);
         assert.equal(state.groupReturn.id,id);
-        if(['maobiliang','jianziwan-bends-view','jinsha-bend-view','feilai','bing'].includes(member)){
-          assert.ok(state.placeRelation,member+' should open the viewpoint');
+        const view=views[member];
+        if(view)assert.ok(state.placeRelation,member+' should open the viewpoint');
+        if(!flat&&!view?.regional){
+          const core=view?view.core:'core-'+(places[member]?.sharedCore||member);
+          const layer=core?'data-core="'+core+'"':'data-imagery="'+view.area+'"';
+          await get('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas['+layer+']').waitFor();
         }
         await goBack('#group='+id);
         await marker(member).and(get('[data-last-visited]')).waitFor();
@@ -145,7 +154,7 @@ async function check(browser,width){
     }
     // An established alias must still yield the original journey when shared.
     await press(q('[data-kind=all]'));
-    for(const [number,key] of [['318','changdu'],['214','nangqen-qamdo'],['219','nujiang']]){
+    for(const [number,key] of [['317','north'],['318','changdu'],['214','nangqen-qamdo'],['219','nujiang']]){
       await q('input[type=search]').fill('G'+number);
       const address='#trail='+key+'&road=g'+number;
       await at(address);

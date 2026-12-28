@@ -157,6 +157,7 @@ const travelTrails=[
     ['过桥进村','wuli'],
     ['回公路再上山','qiunatong']]],
   ['scenic-roads','景观公路','观景大道 景观大道 风景道 观景公路 自驾公路',[
+    ['康定至塔公','group:road-s434'],['川藏北线','group:road-g317'],
     ['G350','group:road-g350'],['川藏南线','group:road-g318'],['经墨石公园和塔公','group:road-g248'],
     ['G214','group:road-g214'],['G219','group:road-g219'],['穿过邛崃山','group:lixiao']]],
   ['autumn','赏秋','赏秋名胜 秋景 彩林 红叶',[

@@ -22,5 +22,11 @@ const publishedLandmarkElevations={
   "banyou":{"metres":3500,"label":"村庄海拔","source":"新华每日电讯 · 班佑村","url":"https://www.news.cn/20261023/b4a5d753597d402dbea41c6f9aebe948/c.html","approximate":false},
   "baima-pass":{"metres":4292,"label":"垭口海拔","source":"香格里拉网 · 白马雪山垭口","url":"https://www.xgll.com.cn/cityMini/site/content/1566620260430102820.html","approximate":true},
   "yela-pass":{"metres":4600,"label":"垭口海拔","source":"西藏日报 · 业拉山垭口","url":"https://e.xzxw.com/xzrb/202602/27/content_347785.html","approximate":true},
-  "zongla-pass":{"metres":4150,"label":"垭口海拔","source":"四川在线 · 宗拉山垭口","url":"https://sichuan.scol.com.cn/ggxw/202408/82598272.html","approximate":true}
+  "zongla-pass":{"metres":4150,"label":"垭口海拔","source":"四川在线 · 宗拉山垭口","url":"https://sichuan.scol.com.cn/ggxw/202408/82598272.html","approximate":true},
+  "yala-pass":{"metres":4401,"label":"山口海拔","source":"《旅游》· 雅拉山口","url":"https://lyzz.visitbeijing.com.cn/news/detail?id=24699","approximate":false},
+  "kangding-airport":{"metres":4238,"label":"机场标高","source":"中国民航局 · 甘孜康定机场","url":"https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/BZGF/HYBZ/202604/P020260508493483220077.pdf#page=38","approximate":false},
+  "sidingcuo":{"metres":4260,"label":"湖面海拔","source":"甘孜州传媒中心 · 斯丁措","url":"https://www.ganzitv.com/cms/a/167794006/content","approximate":false},
+  "panda-wolong":{"metres":1700,"label":"基地海拔","source":"汶川县 · 神树坪基地","url":"https://wenchuan.gov.cn/wcxrmzf/jrwc/202607/e66a8ebf7f5a468ba631331ad6922a36.shtml","approximate":true},
+  "wolong-town":{"metres":1900,"label":"镇区海拔","source":"人民网四川频道 · 卧龙镇","url":"https://sc.people.com.cn/n2/2022/0414/c345509-35222628.html","approximate":true},
+  "haizi-mountain":{"metres":4685,"label":"公路牌标示","source":"美骑网 · 海子山路牌照片","url":"https://www.biketo.com/news/50145.html","approximate":false}
 };

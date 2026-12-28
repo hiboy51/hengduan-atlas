@@ -172,7 +172,7 @@ for(const {id,members} of roads){
     }
   }
 }
-for(const [alias,original] of [['G318','藏东'],['国道214','囊谦至昌都'],['G214','囊谦至昌都'],['怒江美丽公路','怒江峡谷']]){
+for(const [alias,original] of [['G317','道孚至德格'],['川藏北线','道孚至德格'],['G318','藏东'],['国道214','囊谦至昌都'],['G214','囊谦至昌都'],['怒江美丽公路','怒江峡谷']]){
   assert.deepEqual(results(alias).slice(1),results(original),alias+' keeps its existing itinerary');
 }
 assert.equal(exploreEntries.filter(e=>e.id==='xinduqiao').length,1);
@@ -222,7 +222,13 @@ for(const [key,list] of Object.entries(journeyGuide.stops)){
 }
 assert.deepEqual(results('道孚至德格 聚落'),['daofu','luhuo','garze-town','manigango','dege-town']);
 assert.deepEqual(results('g317 另看旧垭口'),['chola-old-pass']);
-assert.deepEqual(results('川藏北线 群景'),['group:chola-crossing','group:dege-valley']);
+assert.deepEqual(results('川藏北线 群景'),['group:road-g317','group:chola-crossing','group:dege-valley']);
+assert.deepEqual(results('川藏北线 卡萨湖'),['kasa-lake','kasa-view']);
+assert.deepEqual(results('G317观景台'),['shouling','kasa-view']);
+assert.deepEqual(results('川藏北线 湖泊'),['kasa-lake','yulongcuo']);
+assert.deepEqual(results('S434','lake'),['honghaizi','sidingcuo']);
+assert.deepEqual(results('S434 中谷'),['zhonggu']);
+assert.deepEqual(results('S434 观景台'),['qingrao']);
 assert.deepEqual(results('理塘至巴塘 聚落'),['letong','batang']);
 assert.deepEqual(results('理塘往西 群景'),['group:litang-basin','group:cuopu']);
 assert.deepEqual(results('转进措普沟 理塘至巴塘 湖泊'),['cuopu-lake','cuopu-sisters']);

@@ -156,12 +156,15 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/valleys.js */
 /* @include-line data/terrain/settlements.js */
 /* @include-line data/imagery/settlements.js */
+/* @include-line data/terrain/scenic-road-sites.js */
+/* @include-line data/imagery/scenic-road-sites.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
 /* @include-line data/imagery/travel-group-satellite.js */
 for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[danglingSedaElevation,danglingSedaSatellite],[westernSichuanElevation,westernSichuanSatellite],[lancangRcElevation,lancangRcSatellite],
-  [bandaElevation,bandaSatellite],[valleysElevation,valleysSatellite],[settlementElevation,settlementSatellite]]){
+  [bandaElevation,bandaSatellite],[valleysElevation,valleysSatellite],[settlementElevation,settlementSatellite],
+  [scenicSiteElevation,scenicSiteSatellite]]){
   for(const id of Object.keys(elevation)){
     if(id.startsWith('core-')){
       detailElevation[id]=elevation[id];
@@ -172,8 +175,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation,scenicSiteElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite,scenicSiteSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */

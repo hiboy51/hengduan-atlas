@@ -4562,7 +4562,7 @@ const travelGroups ={
       "desktopZoom": 1.6,
       "mobileZoom": 1.96
     },
-    "lead": "熊猫大道是阿坝“童话公路”中的一条。从映秀沿渔子溪上山，穿过巴朗山隧道，在猫鼻梁能隔谷望见四姑娘山。再往西，公路沿沃日河下行，经过沃日镇的官寨。",
+    "lead": "熊猫大道是阿坝“童话公路”中的一条。从映秀沿渔子溪上山，到耿达可以拐进北面的沟里看神树坪基地。过卧龙，穿过巴朗山隧道，在猫鼻梁能隔谷望见四姑娘山。",
     "aliases": [
       "G350",
       "350",
@@ -4579,7 +4579,18 @@ const travelGroups ={
     "members": [
       {
         "place": "wenchuan",
-        "section": "穿过巴朗山隧道",
+        "section": "沿渔子溪经耿达到卧龙",
+        "overviewPriority": true
+      },
+      {
+        "place": "panda-wolong",
+        "section": "沿渔子溪经耿达到卧龙",
+        "overviewPriority": true,
+        "mapLabel": "神树坪基地"
+      },
+      {
+        "place": "wolong-town",
+        "section": "沿渔子溪经耿达到卧龙",
         "overviewPriority": true
       },
       {
@@ -4627,6 +4638,10 @@ const travelGroups ={
         "https://www.bjnews.com.cn/detail/169461212919935.html"
       ],
       [
+        "中国大熊猫保护研究中心 · 耿达的支沟",
+        "https://www.forestry.gov.cn/u/cms/dxm/202502/27102708cr12.pdf#page=33"
+      ],
+      [
         "OpenStreetMap · G350 线路",
         "https://www.openstreetmap.org/relation/20295532"
       ]
@@ -4644,7 +4659,7 @@ const travelGroups ={
       "desktopZoom": 1.61,
       "mobileZoom": 1.95
     },
-    "lead": "从康定沿折多河上山，公路在折多山垭口翻过山脊。往西到雅江，县城挤在雅砻江和陡坡之间。过江再爬天路十八弯。理塘以西，毛垭大草原上的无量河也拐出一连串弯。",
+    "lead": "从康定沿折多河上山，公路在折多山垭口翻过山脊。往西到雅江，县城挤在雅砻江和陡坡之间。过江再爬天路十八弯。过理塘，穿过毛垭草原，翻上海子山垭口，下山的路弯旁就是姊妹湖。",
     "aliases": [
       "G318",
       "318",
@@ -4704,8 +4719,18 @@ const travelGroups ={
         "mapLabel": "毛垭大草原"
       },
       {
+        "place": "haizi-mountain",
+        "section": "翻过海子山到巴塘"
+      },
+      {
+        "place": "haizi-sisters",
+        "section": "翻过海子山到巴塘",
+        "overviewPriority": true,
+        "mapLabel": "姊妹湖"
+      },
+      {
         "place": "batang",
-        "section": "从理塘往西",
+        "section": "翻过海子山到巴塘",
         "overviewPriority": true,
         "mapLabel": "巴塘"
       }
@@ -4726,6 +4751,10 @@ const travelGroups ={
       [
         "中国自驾地理 · 理塘以西",
         "https://www.bjnews.com.cn/detail/169461212919935.html"
+      ],
+      [
+        "巴塘县 · 海子山和姊妹湖",
+        "https://www.batang.gov.cn/batang/c102921/202207/52c609bc92294ffc98d6b37f4145efa6.shtml"
       ],
       [
         "OpenStreetMap · G318 线路",
@@ -4845,9 +4874,18 @@ const travelGroups ={
         "labelSide": "left"
       },
       {
+        "place": "botanic",
+        "section": "从建塘盆地到尼西",
+        "mapLabel": "高山植物园"
+      },
+      {
         "place": "tangdui",
         "section": "从建塘盆地到尼西",
         "labelSide": "left"
+      },
+      {
+        "place": "helong-bridge",
+        "section": "沿金沙江西岸上山"
       },
       {
         "place": "benzilan",
@@ -4898,6 +4936,10 @@ const travelGroups ={
       [
         "新华社 · 金沙江大湾",
         "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"
+      ],
+      [
+        "开屏新闻 · 纳帕海和高山植物园",
+        "https://www.ccwb.cn/content/202610/23/c930465.html"
       ],
       [
         "OpenStreetMap · G214 线路",
@@ -4961,6 +5003,11 @@ const travelGroups ={
         "labelSide": "right"
       },
       {
+        "place": "naba",
+        "section": "从福贡到贡山",
+        "mapLabel": "普拉底"
+      },
+      {
         "place": "ugong",
         "section": "从福贡到贡山",
         "overviewPriority": true,
@@ -4992,6 +5039,205 @@ const travelGroups ={
       [
         "OpenStreetMap · G219 线路",
         "https://www.openstreetmap.org/relation/208078"
+      ]
+    ]
+  },
+  "road-s434": {
+    "title": "省道 434 · 康定至塔公",
+    "shortName": "省道 434",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "S434",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.6,
+      "mobileZoom": 1.96
+    },
+    "lead": "从康定老城溯雅拉河往北，过中谷村，公路折回西南，爬到红海子旁。翻过雅拉山口，从省道转出去能到康定机场和跑道边的斯丁措。往塔公走，路旁的草坡一直铺到青绕神山脚下。",
+    "aliases": [
+      "S434",
+      "434",
+      "省道434",
+      "434省道",
+      "塔北路",
+      "康定至塔公",
+      "康定到塔公",
+      "塔公至康定",
+      "康定机场路口"
+    ],
+    "members": [
+      {
+        "place": "kangding",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true,
+        "mapLabel": "康定老城"
+      },
+      {
+        "place": "erdao-spring",
+        "section": "沿雅拉河上山"
+      },
+      {
+        "place": "muge-junction",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true,
+        "mapLabel": "木格措岔口"
+      },
+      {
+        "place": "zhonggu",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true
+      },
+      {
+        "place": "honghaizi",
+        "section": "从红海子翻过雅拉山口",
+        "overviewPriority": true,
+        "mapLabel": "红海子"
+      },
+      {
+        "place": "yala-pass",
+        "section": "从红海子翻过雅拉山口"
+      },
+      {
+        "place": "kangding-airport",
+        "section": "从省道转往机场和湖边",
+        "mapLabel": "康定机场"
+      },
+      {
+        "place": "sidingcuo",
+        "section": "从省道转往机场和湖边",
+        "overviewPriority": true
+      },
+      {
+        "place": "qingrao",
+        "section": "沿草坡往塔公",
+        "overviewPriority": true,
+        "mapLabel": "青绕观景台"
+      },
+      {
+        "place": "tagong",
+        "section": "沿草坡往塔公",
+        "overviewPriority": true,
+        "mapLabel": "塔公草原"
+      }
+    ],
+    "sources": [
+      [
+        "甘孜州 · 塔北路沿线",
+        "https://www.ganzitv.com/cms/a/132349000/content"
+      ],
+      [
+        "雅拉乡 · 中谷村",
+        "https://www.kangding.gov.cn/xzdt/article/610557"
+      ],
+      [
+        "《旅游》· 雅拉山口到塔公",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24699"
+      ],
+      [
+        "甘孜州传媒中心 · 机场旁的斯丁措",
+        "https://www.ganzitv.com/cms/a/167794006/content"
+      ],
+      [
+        "OpenStreetMap · S434 线路",
+        "https://www.openstreetmap.org/relation/14953102"
+      ]
+    ]
+  },
+  "road-g317": {
+    "title": "川藏北线 · 炉霍至德格",
+    "shortName": "川藏北线",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G317",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.6,
+      "mobileZoom": 1.96
+    },
+    "lead": "从炉霍城北的寿灵寺俯看，达曲绕着山脚流过县城。沿国道 317 往西，在卡萨湖南面的山坡上又能俯看整片湖水。过甘孜、马尼干戈，公路从新路海北面进入雀儿山隧道，出了隧道再下到德格。",
+    "aliases": [
+      "G317",
+      "317",
+      "国道317",
+      "317国道",
+      "川藏北线",
+      "317川藏北线",
+      "川藏公路北线",
+      "炉霍至德格",
+      "炉霍到德格"
+    ],
+    "members": [
+      {
+        "place": "shouling",
+        "section": "从炉霍城北到卡萨湖"
+      },
+      {
+        "place": "luhuo",
+        "section": "从炉霍城北到卡萨湖",
+        "overviewPriority": true,
+        "mapLabel": "炉霍"
+      },
+      {
+        "place": "kasa-lake",
+        "section": "从炉霍城北到卡萨湖",
+        "overviewPriority": true
+      },
+      {
+        "place": "kasa-view",
+        "section": "从炉霍城北到卡萨湖",
+        "mapLabel": "卡萨湖观景台"
+      },
+      {
+        "place": "gesar-city",
+        "section": "穿过甘孜县的雅砻江河谷"
+      },
+      {
+        "place": "garze-town",
+        "section": "穿过甘孜县的雅砻江河谷",
+        "overviewPriority": true
+      },
+      {
+        "place": "manigango",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "马尼干戈"
+      },
+      {
+        "place": "yulongcuo",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "新路海"
+      },
+      {
+        "place": "chola-east",
+        "section": "从马尼干戈到德格",
+        "mapLabel": "雀儿山隧道东端"
+      },
+      {
+        "place": "dege-town",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "德格"
+      }
+    ],
+    "sources": [
+      [
+        "国家公路网规划 · 国道 317",
+        "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/202207/P020220712348051707026.pdf#page=40"
+      ],
+      [
+        "中国自驾地理 · 川藏北线",
+        "https://www.bjnews.com.cn/detail/1761312888019541.html"
+      ],
+      [
+        "四川在线 · 充古乡卡萨湖",
+        "https://sichuan.scol.com.cn/ggxw/202408/82593006.html"
+      ],
+      [
+        "OpenStreetMap · G317 线路",
+        "https://www.openstreetmap.org/relation/215491"
       ]
     ]
   }

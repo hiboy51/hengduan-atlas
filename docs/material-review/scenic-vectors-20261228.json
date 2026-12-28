@@ -24,6 +24,26 @@
       "sha256": "201f5f4439dafe62d0d86e0f172a1ca324c4e6c29cde6ce34b41014c2031e4e5",
       "osmBase": "2026-12-28T07:44:20Z",
       "query": "[out:json][timeout:35];way[\"highway\"~\"^(trunk|primary|secondary)(_link)?$\"](27.839,99.689,27.856,99.703);out geom;rel(bw)[\"route\"=\"road\"][\"ref\"=\"G214\"];out body;"
+    },
+    "s434.json": {
+      "sha256": "1985479eeb50b4353e889d3840ac58df85c1624dfb9c14fbb75b34a7ae420518",
+      "osmBase": "2026-12-28T08:20:57Z",
+      "query": "[out:json][timeout:20];way[\"highway\"][\"ref\"~\"434\"](30.00,101.46,30.63,102.0);out geom;rel(bw)[\"route\"=\"road\"];out body;"
+    },
+    "s434-access.json": {
+      "sha256": "00d614c792b38711d423f664edc981889599ced905c2b0befc3d253b067fb495",
+      "osmBase": "2026-12-28T08:21:59Z",
+      "query": "[out:json][timeout:35];way[\"highway\"][\"ref\"=\"S434\"](30.05,101.48,30.39,101.99)->.r;node(w.r)->.n;way(bn.n)[\"highway\"];out geom;(nwr[\"name\"~\"木格|木格措|红海子|斯丁措|康定机场|雅拉乡|北门关|中谷|塔公|科色|折多山|色木|雅拉山|垭口|康定情歌\"](30.06,101.49,30.355,101.98);node[\"mountain_pass\"](30.06,101.49,30.36,101.98););out meta center;"
+    },
+    "north.json": {
+      "sha256": "731d3bf2f5f71afefa592ec93569ccfb218d23883f8c8387f9f2d86468ac10fe",
+      "osmBase": "2026-12-28T08:21:59Z",
+      "query": "[out:json][timeout:45];(way[\"highway\"][\"ref\"~\"317\"](31.30,98.46,32.10,100.79);way[\"highway\"][\"ref\"~\"350\"](30.44,100.59,31.46,101.56););out geom;rel(bw)[\"route\"=\"road\"][\"ref\"~\"317|350\"];out body;"
+    },
+    "junctions.json": {
+      "sha256": "dd2a2e430e75745723431c87846a8f19952df8297599cf624b7a17c4a80e94ac",
+      "osmBase": "2026-12-28T08:23:01Z",
+      "query": "[out:json][timeout:45];(way[\"highway\"](30.130,101.723,30.158,101.750);way[\"highway\"](30.181,101.895,30.196,101.916);way[\"highway\"](30.182,101.760,30.194,101.778);way[\"highway\"](30.365,100.635,31.00,100.70););out geom;(nwr[\"name\"](30.130,101.723,30.158,101.750);nwr[\"name\"](30.181,101.895,30.196,101.916);nwr[\"name\"](30.182,101.760,30.194,101.778);node(id:11257276562,11257276566,9662098870,9662098865,456757672,13092229117);way(id:1215023055););out meta center;"
     }
   },
   "coordinates": "WGS84, [longitude, latitude], 5 decimals",
@@ -247,7 +267,9 @@
         "wori-tower": 105,
         "menggu-mouth": 44,
         "xiaojin": 927,
-        "chenmazi": 0
+        "chenmazi": 0,
+        "panda-wolong": 1374,
+        "wolong-town": 50
       },
       "geometrySHA256": "82f74bd3bc7f9dd97de5b129535821ce44aadab93e23e7c4929cd948799e4510"
     },
@@ -620,7 +642,9 @@
         "cuopu-sisters": 22480,
         "cuopu-lake": 21686,
         "batang": 571,
-        "letong": 2141
+        "letong": 2141,
+        "haizi-mountain": 0,
+        "haizi-sisters": 398
       },
       "geometrySHA256": "160fc216c36db0d5febb98a92ecdcfc8010c3de3da8cc3f6ce631a7e6db74f79"
     },
@@ -914,7 +938,9 @@
         "wunongding-village": 2047,
         "deqin": 232,
         "feilai": 67,
-        "tangdui": 1138
+        "tangdui": 1138,
+        "botanic": 304,
+        "helong-bridge": 98
       },
       "geometrySHA256": "da3e14f9bb57d9d7f207ea4084561cc79db25028d19e1d56f2f342af77378eff"
     },
@@ -1256,6 +1282,364 @@
         "xinduqiao": 277
       },
       "geometrySHA256": "11aa909ed54a642c086d9577ff6f08b289c9499354482892fdf235a81f1a4940"
+    },
+    "S434": {
+      "name": "四川434省道",
+      "relation": 14953102,
+      "url": "https://www.openstreetmap.org/relation/14953102",
+      "endpoints": [
+        {
+          "atlasId": "kangding",
+          "atlasPin": [
+            101.9630748,
+            30.0547858
+          ],
+          "osmNode": 456795897,
+          "osmPoint": [
+            101.9638091,
+            30.055653
+          ],
+          "pinOffsetM": 120
+        },
+        {
+          "atlasId": "tagong",
+          "atlasPin": [
+            101.522,
+            30.3273
+          ],
+          "osmNode": 456757672,
+          "osmPoint": [
+            101.526686,
+            30.3265206
+          ],
+          "pinOffsetM": 458
+        }
+      ],
+      "parts": [
+        {
+          "startNode": 456795897,
+          "endNode": 11257276619,
+          "vertexCount": 29,
+          "polylineKm": 1.85,
+          "ways": [
+            222289921,
+            326195167,
+            1215023053
+          ],
+          "byRef": {
+            "S434": 3
+          },
+          "relationOnly": [],
+          "tagOnly": [],
+          "tunnels": [],
+          "simplified": {
+            "vertexCount": 6,
+            "maxOriginalVertexOffsetM": 21.35
+          }
+        },
+        {
+          "startNode": 456795716,
+          "endNode": 456757672,
+          "vertexCount": 2021,
+          "polylineKm": 103.598,
+          "ways": [
+            326195186,
+            326195168,
+            326195202,
+            326195176,
+            326195196,
+            1215023051,
+            1215023050,
+            1254941757,
+            1254941758,
+            326195171,
+            326195188,
+            326195172,
+            326195187,
+            542377727,
+            542377726,
+            1254941747,
+            1254941748,
+            80520427,
+            1254941741,
+            1254941742,
+            1254941728,
+            1254941729,
+            1002976570,
+            1254941739,
+            1254941738,
+            80520393,
+            1215023047,
+            1215023046,
+            1002976589,
+            80520483,
+            1010491959,
+            702266630,
+            1002950594,
+            80520421,
+            326037454,
+            434845037,
+            1553581333,
+            1553581332,
+            434845031,
+            434845034,
+            434845030,
+            38702985
+          ],
+          "byRef": {
+            "S434": 42
+          },
+          "relationOnly": [],
+          "tagOnly": [],
+          "tunnels": [],
+          "simplified": {
+            "vertexCount": 362,
+            "maxOriginalVertexOffsetM": 24.927
+          }
+        }
+      ],
+      "omitted": {
+        "way": 1215023055,
+        "tags": {
+          "highway": "primary",
+          "oneway": "yes"
+        },
+        "reason": "Northbound one-way 1215023055 has neither ref nor route membership. Only southbound one-way 1215023054 has S434 evidence.",
+        "nodes": [
+          11257276619,
+          456795716
+        ],
+        "endpoints": [
+          [
+            101.957792,
+            30.0712204
+          ],
+          [
+            101.9573733,
+            30.0718346
+          ]
+        ],
+        "gapM": 79.3
+      },
+      "atlasPinToRoadM": {
+        "kangding": 120,
+        "muge": 6315,
+        "qisehai": 3355,
+        "honghaizi": 684,
+        "tagong": 458,
+        "tagong-monastery": 810,
+        "muya-stupa": 331,
+        "ge-di-la-mu": 1499,
+        "yuzixi": 5241,
+        "yala-town": 66,
+        "muge-junction": 0,
+        "muge-attraction": 700,
+        "zhonggu": 47,
+        "honghaizi-center": 463,
+        "yala-pass": 20,
+        "kangding-airport-junction": 0,
+        "kangding-airport": 1345,
+        "tagong-town": 875,
+        "tagong-junction": 0,
+        "erdao-spring": 83,
+        "sidingcuo": 1289,
+        "qingrao": 40,
+        "siding-junction": 0
+      },
+      "geometrySHA256": "d4d556e23cf758ae27f1e351f9d3693e155c1230ebc69dbc70950849ae051147"
+    },
+    "G317": {
+      "name": "317国道 成噶线",
+      "relation": 215491,
+      "url": "https://www.openstreetmap.org/relation/215491",
+      "endpoints": [
+        {
+          "atlasId": "luhuo",
+          "atlasPin": [
+            100.6747598,
+            31.3995412
+          ],
+          "osmNode": 9238590896,
+          "osmPoint": [
+            100.68458,
+            31.4073061
+          ],
+          "pinOffsetM": 1270
+        },
+        {
+          "atlasId": "dege-town",
+          "atlasPin": [
+            98.5810914,
+            31.8175808
+          ],
+          "osmNode": 5909913651,
+          "osmPoint": [
+            98.5803813,
+            31.8208261
+          ],
+          "pinOffsetM": 367
+        }
+      ],
+      "parts": [
+        {
+          "startNode": 9238590896,
+          "endNode": 5909913651,
+          "vertexCount": 3111,
+          "polylineKm": 276.336,
+          "ways": [
+            531504652,
+            531504684,
+            560492761,
+            560492754,
+            227669512,
+            52032303,
+            531343853,
+            531343857,
+            531343856,
+            531343858,
+            477179387,
+            477179388,
+            477179389,
+            477179390,
+            1226561046,
+            1226561010,
+            52032290,
+            1226561045,
+            1226574836,
+            1226574837,
+            1226581011,
+            1226581012,
+            1083932757,
+            922327245,
+            1003921446,
+            1003921447,
+            1003921448,
+            1003921449,
+            922327244,
+            413006762,
+            246005989,
+            227684826,
+            1383005464,
+            326261350,
+            326261349,
+            1227129326,
+            1227129327,
+            226854365,
+            986441138,
+            986441137,
+            226854366,
+            307620968,
+            413006763,
+            226854339,
+            1226671179,
+            1226671178,
+            27188651,
+            1003988700,
+            688298107,
+            1226671212,
+            1226671213,
+            688298106,
+            761751707,
+            761751704,
+            761751700,
+            761751701,
+            27187842,
+            761751703,
+            761751698,
+            761751705,
+            761751708,
+            761751706,
+            761751699,
+            761751702,
+            411434168,
+            411434167,
+            411434169,
+            761800993,
+            52032293,
+            853105325,
+            853105327,
+            1003988734,
+            411434170,
+            1229856949,
+            1229856948,
+            27179032,
+            530918075,
+            497399438,
+            530918227,
+            530918226,
+            497399439,
+            27179057,
+            1230596687,
+            27179029,
+            1230596724,
+            1230596725,
+            27179051,
+            411434166,
+            594258364,
+            761455763,
+            761455759,
+            1099848063,
+            594258361,
+            326390604,
+            761455757,
+            761455761,
+            761455758,
+            761455756,
+            761455760,
+            761455762,
+            1230596680,
+            1230596679,
+            27179050,
+            1099848066,
+            512411623,
+            512411624,
+            625975603
+          ],
+          "byRef": {
+            "G227;G317": 17,
+            "G227;G317;S455": 3,
+            "G317;S455": 13,
+            "G317": 60,
+            "G317;G215": 14
+          },
+          "relationOnly": [],
+          "tagOnly": [],
+          "tunnels": [
+            [
+              477179387,
+              ""
+            ],
+            [
+              497399439,
+              "雀儿山隧道"
+            ]
+          ],
+          "simplified": {
+            "vertexCount": 757,
+            "maxOriginalVertexOffsetM": 24.903
+          }
+        }
+      ],
+      "atlasPinToRoadM": {
+        "luhuo": 163,
+        "garze-town": 1934,
+        "garze-monastery": 2459,
+        "manigango": 270,
+        "yulongcuo": 1914,
+        "chola": 9151,
+        "chola-east": 0,
+        "chola-west": 0,
+        "chola-old-pass": 1052,
+        "dege-town": 367,
+        "dege-press": 1585,
+        "gengqing-temple": 1699,
+        "shouling": 422,
+        "kasa-lake": 1158,
+        "gesar-city": 495,
+        "lajia": 1245,
+        "kasa-view": 0
+      },
+      "geometrySHA256": "12557ae67a7a77eab6f2ae7e06c3b4a706f284d511cf1a5cebe69806bf0a1e73"
     }
   }
 }
