@@ -8,6 +8,7 @@ import gzip
 import hashlib
 from itertools import accumulate
 import json
+import math
 from urllib.parse import urlsplit
 import re
 import shutil
@@ -32,6 +33,21 @@ from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, r
 def read_literal(relative_path):
     source = (PROJECT / relative_path).read_text(encoding="utf-8").strip()
     return json.loads(source.split("=", maxsplit=1)[1].removesuffix(";"))
+
+
+def road_position(pin, paths):
+    """Nearest position along a map trace. Never join separate parts across a gap."""
+    def positions():
+        for index, path in enumerate(paths):
+            line = path["line"]
+            for i, (a, b) in enumerate(zip(line, line[1:])):
+                dx = 111195 * math.cos(math.radians((a[1] + b[1]) / 2))
+                x, y = (pin[0] - a[0]) * dx, (pin[1] - a[1]) * 111195
+                u, v = (b[0] - a[0]) * dx, (b[1] - a[1]) * 111195
+                length2 = u*u + v*v
+                t = max(0, min(1, (x*u + y*v) / length2)) if length2 else 0
+                yield math.hypot(x-u*t, y-v*t), (index, i+t)
+    return min(positions())
 
 
 def check_data():
@@ -270,10 +286,38 @@ def check_data():
     coordinates = {key: [float(lon), float(lat)] for key, lon, lat
                    in re.findall(r"(\w+):\[([\d.]+),([\d.]+)\]", base_coords)}
     coordinates.update({key: entry["point"] for key, entry in extra.items()})
+    scenic_roads = read_literal("data/vectors/scenic-roads.js")
+    evidence = json.loads((PROJECT / "docs/material-review/scenic-vectors-20261228.json").read_text())
+    assert set(scenic_roads) == {key for key, group in group_entries.items() if group.get("road")}
     for key, group in group_entries.items():
         terrain = elevations[group["area"]]
         photo = imagery[group["area"]]
-        assert terrain["bounds"] == photo["bounds"], f"Mismatched group extent: {key}"
+        if key in scenic_roads:
+            # The regional MODIS mosaic is wider than the base DEM. Both must
+            # contain every trace, portal and landmark, even at the ends.
+            assert group["area"] == "regional" and group["regionalScale"]
+            record = evidence["routes"][group["road"]]
+            lines = scenic_roads[key]
+            assert lines and len(lines) == len(record["parts"])
+            assert hashlib.sha256(json.dumps(lines, separators=(",", ":")).encode()).hexdigest() == record["geometrySHA256"], key
+            for path, part in zip(lines, record["parts"]):
+                line, tunnels = path["line"], path["tunnels"]
+                assert len(line) == part["simplified"]["vertexCount"] >= 2
+                assert len(tunnels) == 2 * len(part["tunnels"]) and tunnels == sorted(tunnels)
+                assert all(0 <= a < b < len(line) for a, b in zip(tunnels[::2], tunnels[1::2]))
+                assert all(contains(layer["bounds"], point) for point in line for layer in (terrain, photo)), key
+            previous = (-1, 0)
+            for member in group["members"]:
+                assert member.keys() <= {"place", "section", "overviewPriority", "mapLabel", "label", "labelSide"}, key
+                place = member["place"]
+                assert contains(photo["bounds"], coordinates[place]), key
+                offset, position = road_position(coordinates[place], lines)
+                assert position > previous, f"Out of order along {key}: {place}"
+                previous = position
+                # Original OSM trace vs. simplified display trace, with rounding.
+                assert abs(offset - record["atlasPinToRoadM"][place]) <= 26, (key, place)
+        else:
+            assert terrain["bounds"] == photo["bounds"], f"Mismatched group extent: {key}"
         west, south, east, north = terrain["bounds"]
         members = group["members"]
         for member in members:

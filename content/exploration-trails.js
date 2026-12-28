@@ -105,7 +105,7 @@ const travelTrails=[
     ['西岸往北看乡驻地','zhubalong-west'],
     ['回到国道，经海通沟上山','group:zongla jiasuding zongla-pass'],
     ['翻山下到县城','mangkang']]],
-  ['nangqen-qamdo','囊谦至昌都','香达至昌都 香达到昌都 类乌齐沿线 囊谦到昌都 国道214 G214',[
+  ['nangqen-qamdo','囊谦至昌都','香达至昌都 香达到昌都 类乌齐沿线 囊谦到昌都 国道214 g214',[
     ['从香达到甲桑卡','nangqen group:jiaduo jiasangka jiduo'],
     ['越过吉拉山','group:riwoche-town riwoche chajema'],
     ['经达日通到县城','group:sangduo-valley daritong sangduo zhaxigong'],
@@ -156,6 +156,9 @@ const travelTrails=[
     ['丙中洛沿线','group:bing-villages bing bing-town nu-shimen'],
     ['过桥进村','wuli'],
     ['回公路再上山','qiunatong']]],
+  ['scenic-roads','景观公路','观景大道 景观大道 风景道 观景公路 自驾公路',[
+    ['G350','group:road-g350'],['川藏南线','group:road-g318'],['经墨石公园和塔公','group:road-g248'],
+    ['G214','group:road-g214'],['G219','group:road-g219'],['穿过邛崃山','group:lixiao']]],
   ['autumn','赏秋','赏秋名胜 秋景 彩林 红叶',[
     ['','jiuzhai-shuzheng jiuzhai-rhinoceros jiuzhai-mirror arrow-bamboo jiuzhai-panda five-flower-lake long-lake jiuzhai-five-color zoige-flower-lake longwang-hai panyang-lake qisehai muge hulu-hai pearl luorong shuangqiao huanglong-five-color jiaju zhonglu xinduqiao jiagenba hailuo sangdui-wetland']]],
   ['snow','雪山名胜','川西雪山',[

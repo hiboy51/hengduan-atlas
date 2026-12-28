@@ -166,7 +166,12 @@ for(const {id,group,terms} of groupDirectoryEntries){
 function exploreSearch(value){
   const query=atlasSearchText(value);
   const whole=findTrail(query);
-  if(whole||!query)return {query,trail:whole,road:roadAliases.get(query),tests:[],filtered:false};
+  let road=roadAliases.get(query);
+  if(!whole&&!road)for(const word of atlasSpellings(groupKindLabel)){
+    const name=query.endsWith(word)?query.slice(0,-word.length):query.startsWith(word)?query.slice(word.length):'';
+    if(roadAliases.has(name)){road=roadAliases.get(name);break;}
+  }
+  if(whole||road||!query)return {query,trail:whole,road,tests:[],filtered:false};
   const named=exploreNames.has(query);
   const words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
   let fallback;
@@ -223,7 +228,7 @@ function exploreMatches({query,trail,road,tests,filtered},kind='all',photo=null)
       rank=stop?.index??0;
     }else{
       rank=atlasSearchRank(entry.name,entry.terms,query);
-      if(entry.id===roadAliases.get(query)||entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
+      if(entry.id===road||entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
       if(!Number.isFinite(rank)&&tests.length>1&&tests.every(test=>matchesExploreTerm(entry,null,test)))rank=6;
       if(!Number.isFinite(rank))continue;
     }

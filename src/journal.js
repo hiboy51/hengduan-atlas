@@ -97,7 +97,8 @@ function addConnections(id){
     next.append(read);
   }
   for(const {id:groupId,group} of others){
-    const button=modeButton(group.title+'\u00a0→',()=>openLandmarkGroup(groupId));
+    const name=group.title===places[id]?.[0]?groupDestination(groupId):group.title;
+    const button=modeButton(name+'\u00a0→',()=>openLandmarkGroup(groupId));
     button.dataset.relatedGroup=groupId;
     next.append(button);
   }

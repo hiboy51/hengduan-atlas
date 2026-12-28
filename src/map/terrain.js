@@ -1265,7 +1265,8 @@ function drawTerrain(canvas,camera,options={}){
   const parent=needsPhoto&&options.area?.startsWith('close-')?demSource[options.area]:null;
   const waitForParent=parent?.bundle&&!parent.height&&!pendingSceneLayers.get(parent.bundle)?.failed;
   const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
-  const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
+  const regionalPhoto=needsPhoto&&(zoom>=8||options.group&&options.area===region.id)&&
+    (!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
   const detail=options.departureArea?getArea(options.departureArea):
     options.reachArea&&(!view||zoom>=18)?getArea(options.reachArea):

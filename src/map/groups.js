@@ -354,6 +354,15 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
     placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:detail?groupDetailArea(member,group):group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
+  if(group.road&&!member){
+    // A landscape phone can have less than 240 px of map height. Fit the
+    // detours as well as both endpoints, with room for the marker labels.
+    const points=group.members.map(groupMemberPoint).concat(scenicRoads[id].flatMap(part=>part.line));
+    const {center}=geographyOfGroup(group);
+    const wide=canvas.clientWidth>canvas.clientHeight*1.6;
+    values[2]=fitMapPoints(points,center,values[3],angle,wide?108:values[2],
+      {padX:Math.min(74,canvas.clientWidth*.1),padY:Math.min(84,canvas.clientHeight*.145)});
+  }
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
   else fly(values,!root.hasAttribute('data-atlas-loading'),angle,850,true);
   scrollToMapOnMobile();

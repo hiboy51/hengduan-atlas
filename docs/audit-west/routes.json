@@ -3009,5 +3009,98 @@
     ],
     "basis": "水磨沟入口旁的白石海，按下行次序列在末尾。",
     "source": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+  },
+  {
+    "id": "group:road-g350",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "G350 映秀至小金。穿隧道到猫鼻梁和四姑娘山镇，西行经理小路交会处、官寨，再到小金。巴朗山旧垭口和双桥沟内景点分开。",
+    "source": "https://www.sgns.cn/info/news/6383-2025-10-06-05-50-39",
+    "members": [
+      "wenchuan",
+      "maobiliang",
+      "siguniang-town",
+      "chenmazi",
+      "wori-tower",
+      "xiaojin"
+    ]
+  },
+  {
+    "id": "group:road-g318",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "川藏南线康定至巴塘段，经折多山、新都桥、雅江、理塘。天路十八弯选观景台，草原选无量河河曲。剪子弯旧垭口、进措普沟的支路不列入。",
+    "source": "https://www.shudaojt.com/xmjs/202610/54264.html",
+    "members": [
+      "kangding",
+      "zheduotang",
+      "zheduo-pass",
+      "xinduqiao",
+      "yajiang",
+      "jianziwan-bends-view",
+      "letong",
+      "maoya-grassland",
+      "batang"
+    ]
+  },
+  {
+    "id": "group:road-g248",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "川西小环线常见的八美至新都桥段。八美镇东南看墨石公园，再往南经塔公草原，到新都桥与 G318 共线。塔公寺和木雅金塔留在局部群景。",
+    "source": "https://www.ganzitv.com/cms/a/169217097/content",
+    "members": [
+      "bamei",
+      "moshi",
+      "tagong",
+      "xinduqiao"
+    ]
+  },
+  {
+    "id": "group:road-g214",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "取 G214 迪庆段，建塘和尼西经奔子栏上山，转到白马雪山隧道与德钦一侧。大湾和飞来寺都选观景处，旧垭口不列为穿山站点。",
+    "source": "https://www.news.cn/photo/20260706/09591475866e43aeab09713fb333539d/c.html",
+    "members": [
+      "dukzong",
+      "napa",
+      "tangdui",
+      "benzilan",
+      "jinsha-bend-view",
+      "baima1-se",
+      "deqin",
+      "feilai"
+    ]
+  },
+  {
+    "id": "group:road-g219",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "从六库城区沿江北上，经过福贡、贡山，在第一湾北面到丙中洛镇。六库仅为城区参照，匹河上山和过桥进雾里另看。",
+    "source": "https://nujiang.yunnan.cn/system/2026/03/26/033934660.shtml",
+    "members": [
+      "liuku",
+      "engansiluo",
+      "pihe",
+      "fugong",
+      "shiyueliang",
+      "ugong",
+      "bing",
+      "bing-town"
+    ]
+  },
+  {
+    "id": "group:lixiao",
+    "categories": [
+      "scenic-roads"
+    ],
+    "basis": "理小路沿用原群景，入口连接二道桥、毕棚沟口、凉台沟、隧道两端和陈麻子桥。与 G350 在路口交会。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202604/83232110.html"
   }
 ]

@@ -129,7 +129,7 @@ function renderLandmarkDirectory(){
   // The compact directory and the exploration sheet share route membership
   // and order, but have different browsing and duplicate-group rules.
   const search=exploreSearch(placeQuery.value);
-  const order=search.trail||search.filtered?new Map(exploreMatches(search).hits.map(({entry,rank})=>[exploreStopId(entry),rank])):null;
+  const order=search.trail||search.filtered||search.road?new Map(exploreMatches(search).hits.map(({entry,rank})=>[exploreStopId(entry),rank])):null;
   const items=[];
   const entries=[];
   const showGroups=category.value==='all'||category.value==='site';

@@ -17,7 +17,7 @@ IMAGERY = ROOT / "data/imagery"
 # runtime so the release inventory can verify them before the first request.
 PACKED_SOURCES = (
     "data/vectors/three-rivers", "data/vectors/principal-rivers", "data/vectors/range-water",
-    "data/vectors/local-water", "data/vectors/lixiao", "data/terrain/closeup-index",
+    "data/vectors/angqu", "data/vectors/local-water", "data/vectors/lixiao", "data/terrain/closeup-index",
     "data/terrain/landmark-elevations", "content/extra-landmarks", "content/landmark-geography",
     "content/travel-groups", "content/gongga-group", "content/other-peak-groups",
     "content/mountain-ranges", "content/viewpoint-relations", "content/landmark-categories",

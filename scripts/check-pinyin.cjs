@@ -119,6 +119,7 @@ const targets=new Set(exploreEntries.filter(entry=>!entry.group).map(entry=>entr
 const memberships=['routes','snow','seasons'].flatMap(name=>JSON.parse(read('docs/audit-west/'+name+'.json')));
 const destinations=new Set([...targets,...exploreEntries.filter(e=>e.group).map(e=>'group:'+e.id)]);
 const codes={'川西大环线':'large','川西小环线':'small','赏秋':'autumn','雪山名胜':'snow','观雪山':'view','高原草甸':'meadow','海子':'lake',
+  '景观公路':'scenic-roads',
   '理小路':'lixiao-route','叠溪与松坪沟':'diexi-songping','囊谦至昌都':'nangqen-qamdo','巴塘至芒康':'batang-mangkang','茨中至康普':'yezhi-road','汶川至理县':'zagunaoriver','泸沽湖环湖':'lugu-ring','丹巴至小金':'danba-road','松潘至若尔盖':'songzoige','香达至尕尔寺':'baizha','江达至德格':'gangtuo','然乌至波密':'palung','贡山至独龙江':'dulong','鹤庆坝':'heqing','喜洲至周城':'xizhou','剑川至沙溪':'shaxi','三江源水系':'headwaters','理塘至亚丁':'litang-south','理塘至巴塘':'litang-west','道孚至德格':'north','玉树河谷':'yushu','藏东':'changdu','丽江至德钦':'diqing','怒江峡谷':'nujiang'};
 assert.deepEqual(new Set(travelTrails.map(t=>t.title)),new Set(Object.keys(codes)));
 assert.equal(new Set(travelTrails.map(t=>t.key)).size,travelTrails.length,'Repeated trail key');
@@ -157,6 +158,40 @@ for(const trail of travelTrails){
 }
 function results(query,kind){
   return Array.from(exploreMatches(exploreSearch(query),kind).hits,hit=>exploreStopId(hit.entry));
+}
+const roads=memberships.filter(row=>row.categories.includes('scenic-roads'));
+assert.deepEqual(results('观景大道'),roads.map(row=>row.id));
+for(const {id,members} of roads){
+  const entry=exploreEntries.find(e=>exploreStopId(e)===id);
+  if(!entry.group.road)continue;
+  assert.deepEqual(Array.from(entry.group.members,m=>m.place),members,id+' road stops');
+  for(const name of [entry.name,entry.group.shortName,entry.group.road, ...entry.group.aliases]){
+    for(const label of [name,name+'群景','群景'+name]){
+      const parts=Array.from(label,c=>atlasPinyin[c]||c);
+      for(const q of [label,parts.join(''),parts.map(p=>p[0]).join('')])assert.equal(results(q)[0],id,q);
+    }
+  }
+}
+for(const [alias,original] of [['G318','藏东'],['国道214','囊谦至昌都'],['G214','囊谦至昌都'],['怒江美丽公路','怒江峡谷']]){
+  assert.deepEqual(results(alias).slice(1),results(original),alias+' keeps its existing itinerary');
+}
+assert.equal(exploreEntries.filter(e=>e.id==='xinduqiao').length,1);
+// A local member key may differ from its catalogue ID. Compare the places,
+// independent of display order, names and the entry used to reach them.
+const groupSets=new Map();
+for(const {id,group} of exploreEntries.filter(e=>e.group)){
+  const keys=new Set(group.members.map(m=>m.place||m.id));
+  assert.equal(keys.size,group.members.length,'Repeated landmark in '+id);
+  for(const [other,prior] of groupSets){
+    const shared=[...keys].filter(key=>prior.has(key));
+    assert.ok(shared.length!==keys.size||shared.length!==prior.size,'Review identical groups '+other+' and '+id);
+    // Flag majority containment for editorial review. The count cannot
+    // decide which name is established or whether a local view is useful.
+    if(shared.length*2>Math.min(keys.size,prior.size)){
+      console.warn('Review shared landmarks:',other,id,shared.length+'/'+prior.size,shared.length+'/'+keys.size,shared);
+    }
+  }
+  groupSets.set(id,keys);
 }
 // The guide can only select existing destinations and ordered subsets of
 // reviewed routes. Its short names must work in the normal search as well.
