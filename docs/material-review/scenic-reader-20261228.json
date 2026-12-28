@@ -1,0 +1,75 @@
+{
+  "reviewed": "2026-12-28",
+  "items": [
+    {
+      "scope": "use/external/kasa-view/observation@「卡萨湖远眺」下，第 30 图",
+      "old": "https://www.8264.com/youji/5724556.html",
+      "query": "8264 老头南山翁 骑行国道216 第 4 天 卡萨湖远眺",
+      "checked": [
+        "https://www.8264.com/youji/5724556.html",
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+        "https://www.8264.com/about-contact.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺"
+      ],
+      "note": "沿用同篇同图。原文第 30 图为路弯、湖面和村屋。用两图之间的图说定位。禁脚本只保证可读原文，不把占位图算作实拍。"
+    },
+    {
+      "scope": "use/external/kasa-view/place@第 4 天，正文第 29 图",
+      "old": "https://www.8264.com/youji/5724556.html",
+      "query": "8264 老头南山翁 骑行国道216 第 4 天 卡萨湖远眺",
+      "checked": [
+        "https://www.8264.com/youji/5724556.html",
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+        "https://www.8264.com/about-contact.html"
+      ],
+      "selected": [
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺"
+      ],
+      "note": "沿用同篇同图。原文第 29 图是护栏和摩托车。用两图之间的图说定位。禁脚本只保证可读原文，不把占位图算作实拍。"
+    },
+    {
+      "scope": "use/external/sidingcuo/place@第 14 天第 9 图",
+      "old": "https://you.ctrip.com/travels/100009/4115559.html",
+      "query": "携程 斯丁措回434 第14天 catalog_node_14",
+      "checked": [
+        "https://you.ctrip.com/travels/100009/4115559.html",
+        "https://you.ctrip.com/travels/100009/4115559.html#catalog_node_14",
+        "https://you.ctrip.com/htmlpages/eula.html/"
+      ],
+      "selected": [
+        "https://you.ctrip.com/travels/100009/4115559.html#catalog_node_14"
+      ],
+      "note": "双端核到第 14 天标题。该段第 9 张即全文第 291 张，原文件名以 1mf1912000cv5mrxf8C95 开头。原标题和日期不变。 仅在原站新标签页阅读。"
+    },
+    {
+      "scope": "use/external/qingrao/place@正文第 13 图",
+      "old": "https://you.ctrip.com/travels/754/4071780.html",
+      "query": "携程 自驾川西小环线 青绕神山 img723424199",
+      "checked": [
+        "https://you.ctrip.com/travels/754/4071780.html",
+        "https://you.ctrip.com/travels/754/4071780.html#img723424199",
+        "https://you.ctrip.com/htmlpages/eula.html/"
+      ],
+      "selected": [
+        "https://you.ctrip.com/travels/754/4071780.html#img723424199"
+      ],
+      "note": "正文第 13 图为平台刻石，桌面和手机直接打开都解码到 0105i120009s8iphiB774。 仅在原站新标签页阅读。"
+    },
+    {
+      "scope": "use/external/qingrao/observation@正文第 14 图",
+      "old": "https://you.ctrip.com/travels/754/4071780.html",
+      "query": "携程 自驾川西小环线 青绕神山 img723424405",
+      "checked": [
+        "https://you.ctrip.com/travels/754/4071780.html",
+        "https://you.ctrip.com/travels/754/4071780.html#img723424405",
+        "https://you.ctrip.com/htmlpages/eula.html/"
+      ],
+      "selected": [
+        "https://you.ctrip.com/travels/754/4071780.html#img723424405"
+      ],
+      "note": "正文第 14 图见草坡上方岩脊，桌面和手机直接打开都解码到 0102t120009s8kxaqB985。 仅在原站新标签页阅读。"
+    }
+  ]
+}
