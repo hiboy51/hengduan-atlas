@@ -11,6 +11,8 @@ const geographicPhrases={
 };
 function geographicParts(value){
   if(Object.hasOwn(geographicPhrases,value)) return geographicPhrases[value];
+  const endpoints=/^(从.+?)(到.+)$/.exec(value);
+  if(endpoints) return endpoints.slice(1);
   const boundary=/^(.{3,}?)(营地观景区|观景台|观景点|观雪台|空中花园|垭口|冰川|峡谷|山口|草甸|古城)$/.exec(value);
   return boundary?boundary.slice(1):[value];
 }

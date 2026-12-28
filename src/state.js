@@ -30,7 +30,7 @@ function currentDestination(){
   if(state.preview) return {name:state.preview.name};
   if(state.mode==='places') return {name:'地标目录'};
   if(state.ridge) return {name:rangeSegment()?.name||mountainRanges[state.ridge].name.split('—').at(-1)};
-  if(state.indexRiver) return {name:principalRivers.find(([id])=>id===state.indexRiver)[1]};
+  if(state.indexRiver) return {name:overviewRiver(state.indexRiver,state.reach)[1]};
   return {name:{overview:'总览',relief:'地势',rivers:'三江并流'}[state.story]};
 }
 function primaryLabel(){
@@ -363,6 +363,7 @@ function restoreAtlasLocation(snapshot,initial=false){
     const requestedCategory=validSnapshot?snapshot.category:route.get('category');
     category.value=Array.from(category.options).some(option=>option.value===requestedCategory)?requestedCategory:'all';
     const topic=route.get('topic'),place=route.get('place'),mountain=route.get('range'),river=route.get('river');
+    const channel=overviewRiver(river,route.get('reach'));
     const group=route.get('group');
     const preview=route.get('preview');
     const previewCandidate=preview&&(validSnapshot?snapshot.map.preview:referencePreviewById(preview));
@@ -388,10 +389,10 @@ function restoreAtlasLocation(snapshot,initial=false){
       showPlace(null);
     }else if(mountain&&Object.hasOwn(mountainRanges,mountain)){
       showMountainRange(mountain,route.get('segment'));
-    }else if(river&&principalRivers.some(item=>item[0]===river)){
+    }else if(channel){
       // River focus reuses the overview. A fresh shared link has no rendered overview yet.
       if(initial&&!validSnapshot) renderDetails();
-      highlightNamedRiver(river,principalRivers.find(item=>item[0]===river)[3],route.get('reach'));
+      highlightNamedRiver(river,channel[3],route.get('reach'));
     }else{
       const story=route.get('story');
       showStory(['overview','relief','rivers'].includes(story)?story:'overview');

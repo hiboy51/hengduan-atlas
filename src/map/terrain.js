@@ -236,7 +236,7 @@ function mapFallback(canvas,area,model,range,bottomInset){
       if(model||night){
         const north=area.sample[row?i-area.w:i],south=area.sample[row+1<area.h?i+area.w:i];
         const x=area.x0+col*dx/2000,y=area.z0+row*dy/2000;
-        const inside=model?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
+        const inside=model&&!area.id.startsWith('close-')?flatMaskSample(mask.bytes,0,mask.bounds,x,y):1;
         const selected=model&&range?flatMaskSample(mask.bytes,1,mask.ridgeBounds,x,y):0;
         const shade=.18+.82*Math.max(inside,selected);
         flatAtlasPixel(img.data,i*4,z,shade*(b-a)/dx,shade*(south-north)/dy,tints);
@@ -271,7 +271,7 @@ function mapFallback(canvas,area,model,range,bottomInset){
     const ratio=canvas.height/canvas.clientHeight;
     const top=(compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
     const bottom=(compactSection.matches?32:102)*ratio;
-    scale=Math.min(Math.max(1,canvas.width-144*ratio)/dx,Math.max(1,height-top-bottom)/dy);
+    scale=Math.min(Math.max(1,canvas.width-(reach.paths?80:144)*ratio)/dx,Math.max(1,height-top-bottom)/dy);
     cx=(gx-area.x0)/(area.x1-area.x0);
     cy=(gz-area.z0)/(area.z1-area.z0);
     targetY=(top+height-bottom)/2;
@@ -331,7 +331,7 @@ function terrainMaterial(config={}){
   const values={
     night:false,
     rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
-    detailShade:null,shadeBlend:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
+    detailShade:null,shadeBlend:0,localRelief:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
     wideOptical:null,baseOptical:null,closeOptical:null,closeOpticalBounds:noClip,hasCloseOptical:0,coreOptical:null,coreOpticalBounds:noClip,coreMix:0,geometryMix:0,wideOpticalBounds:noClip,baseOpticalBounds:noClip,photoMode:0,surfaceBounds:areaBounds(region),paperEdge:0,modelScene:0,contextSurface:0,ridgeBounds:noClip,focusTone:noClip
   };
@@ -907,6 +907,7 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
     setUniforms(tile.material,{
       night:nightTerrain(),
       detailShade:view.shadeTexture||rootTile.overviewRelief,shadeBlend,travelLod,
+      localRelief:Number(options.reachArea===area.id),
       chapterWash:Number(options.overlay==='cut'||options.overlay==='rivers'),
       exaggeration,clipArea,distanceHint:distance,scanMode:Number(options.scan),softLight:Number(options.soft),
       activeHeight:options.overlay==='bands'?1.8+(options.amount??.5)*3.7:0,
@@ -1267,6 +1268,7 @@ function drawTerrain(canvas,camera,options={}){
   const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
   const detail=options.departureArea?getArea(options.departureArea):
+    options.reachArea&&(!view||zoom>=18)?getArea(options.reachArea):
     options.model&&!options.focusRange?region:activeArea(options,zoom,camera,options.moveCamera?null:view?.detail);
   if(view) view.detail=detail;
   if(!view){
@@ -1329,7 +1331,7 @@ function drawTerrain(canvas,camera,options={}){
     const x=region.x0+(region.x1-region.x0)*u,z=region.z0+(region.z1-region.z0)*v;
     const groundHeight=options.model&&detail===region&&inArea(region,x,z)?modelSurfaceHeight(x,z):sceneElevation(detail,core,coreWeight,x,z);
     // Lifting a label by 34 m can take a small lake marker beyond its bank.
-    const lift=options.satellite?(onSurface?0:.034):.18;
+    const lift=options.satellite?(onSurface?0:.034):options.reachArea&&onSurface?0:.18;
     const y=(groundHeight*.001+lift)*exaggeration;
     point.set(x,y,z);
     if(cameraSpace.copy(point).applyMatrix4(view.drawCamera.matrixWorldInverse).z>=0){

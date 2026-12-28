@@ -23,6 +23,7 @@ const terrainFragment=`
     uniform float exaggeration;
     uniform highp sampler2D detailShade;
     uniform float shadeBlend;
+    uniform float localRelief;
     uniform float chapterWash;
     uniform float travelLod;
     uniform float contour;
@@ -169,6 +170,11 @@ const terrainFragment=`
         // The study area sets the visible edge. Texture bounds only guard
         // against sampling stretched edge texels on the neighbouring mesh.
         float zone=texture(atlasMask,(model.xz-maskBounds.xy)/(maskBounds.zw-maskBounds.xy)).r;
+        // A local reach uses the fine DEM's own slopes, fading back to the
+        // regional tint at the edge of the inset.
+        vec2 inset=min(uv,1.-uv);
+        float detail=localRelief*smoothstep(0.,.12,min(inset.x,inset.y));
+        zone=max(zone,detail);
         float spine=0.,selected=0.;
         if(focusTone.a>0.0){
           vec3 hue=focusTone.rgb/max(focusTone.r,max(focusTone.g,focusTone.b));
@@ -191,12 +197,12 @@ const terrainFragment=`
           vec3 field=texture(detailShade,(clamp(local,0.0,1.0)*(size-1.0)+.5)/size).rgb;
           // Only the colour ramp uses the low-frequency height tint. Profile
           // readings and the surface itself always come from the original DEM.
-          float amount=shadeBlend*interior;
+          float amount=shadeBlend*interior*(1.-detail);
           exposure=mix(exposure,(field.g-.17)/.66,amount);
           crest=mix(crest,clamp((field.r-field.g)/.14,-1.,1.),amount);
           h=mix(h,7.2*clamp(.5+(field.b-field.g)/.36,0.,1.),.76*amount);
         }
-        float gain=mix(1.13,1.35,interior*shadeBlend);
+        float gain=mix(mix(1.13,1.35,interior*shadeBlend),.74,detail);
         float light=clamp(.50+gain*(exposure-.47)*strength,0.,1.);
         float high=smoothstep(3.18,4.78,h);
         float rock=smoothstep(4.18,5.58,h);
