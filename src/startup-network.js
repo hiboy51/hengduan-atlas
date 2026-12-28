@@ -157,12 +157,12 @@
   const route=new URLSearchParams(location.hash.slice(1));
   if(route.has('topic')) return;
   const place=route.get('place'),group=route.get('group');
-  const layers=ATLAS_LAYER_URLS;
+  const layers=ATLAS_LAYER_STEMS;
   const detail=route.get('detail')==='1'?group+'/'+route.get('member'):null;
   const index=Object.hasOwn(groupLinks,detail)?groupLinks[detail]:Object.hasOwn(groupLinks,group)?groupLinks[group]:
     (Object.hasOwn(closeupLinks,place)?closeupLinks[place]:null);
   if(index===null) return;
-  const early=window.atlasInitialLayer={bundle:layers[index],loaded:0,controller:new AbortController()};
+  const early=window.atlasInitialLayer={bundle:'tiles/'+layers[index]+'.json',loaded:0,controller:new AbortController()};
   early.response=window.atlasDownloadTile(early.bundle,bytes=>{
     early.loaded=bytes;
     early.report?.(bytes);

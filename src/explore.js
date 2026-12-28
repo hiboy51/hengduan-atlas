@@ -167,13 +167,31 @@ function exploreSearch(value){
   const query=atlasSearchText(value);
   const whole=findTrail(query);
   let road=roadAliases.get(query);
-  if(!whole&&!road)for(const word of atlasSpellings(groupKindLabel)){
+  if(!whole)for(const word of atlasSpellings(groupKindLabel)){
     const name=query.endsWith(word)?query.slice(0,-word.length):query.startsWith(word)?query.slice(word.length):'';
-    if(roadAliases.has(name)){road=roadAliases.get(name);break;}
+    if(!roadAliases.has(name))continue;
+    road=roadAliases.get(name);
+    const trail=findTrail(name);
+    if(trail)return {query:name,trail,road,tests:[{kind:'cluster'}],filtered:true};
+    break;
   }
   if(whole||road||!query)return {query,trail:whole,road,tests:[],filtered:false};
   const named=exploreNames.has(query);
   const words=value.split(/\s+/).map(atlasSearchText).filter(Boolean);
+  // A qualified road search uses its actual stops, not every place whose
+  // section heading happens to mention the requested landmark.
+  if(!named)for(const [name,id] of roadAliases){
+    const rest=query.startsWith(name)?query.slice(name.length):query.endsWith(name)?query.slice(0,-name.length):'';
+    if(!rest)continue;
+    const kind=exploreFilters.get(rest);
+    if(!kind){
+      if(words[0]!==name&&words.at(-1)!==name)continue;
+      // Keep existing route sections such as G317 另看旧垭口.
+      if(!landmarkGroups[id].members.some(({place})=>
+        Number.isFinite(atlasSearchRank(places[place][0],localPlaceTerms[place],rest))))continue;
+    }
+    return {query:name,road:id,trail:findTrail(name),tests:[{word:rest,kind}],filtered:true};
+  }
   let fallback;
   for(const {text,trail,parts} of exploreRoutes){
     const i=query.indexOf(text);
@@ -219,11 +237,18 @@ function matchesExploreTerm(entry,stop,{word,kind,section}){
 function exploreMatches({query,trail,road,tests,filtered},kind='all',photo=null){
   const hits=[];
   let otherHits=0;
+  const along=road&&!tests.some(t=>t.kind==='cluster')&&
+    (filtered||photo||!['all','cluster'].includes(kind));
+  const members=along&&landmarkGroups[road].members;
   for(const entry of exploreEntries){
-    const stop=entry.group&&entry.id===road?{index:-1,caption:entry.group.road}:trail?.stops.get(exploreStopId(entry));
-    if(trail&&!stop)continue;
-    let rank;
-    if(trail||filtered){
+    let rank,stop;
+    if(members){
+      rank=members.findIndex(m=>m.place===exploreStopId(entry));
+      if(rank<0||!tests.every(t=>matchesExploreTerm({...entry,terms:localPlaceTerms[entry.id]},null,t)))continue;
+      stop={index:rank,caption:members[rank].section};
+    }else if(trail||filtered){
+      stop=entry.group&&entry.id===road?{index:-1,caption:entry.group.road}:trail?.stops.get(exploreStopId(entry));
+      if(trail&&!stop)continue;
       if(!tests.every(test=>matchesExploreTerm(entry,stop,test)))continue;
       rank=stop?.index??0;
     }else{

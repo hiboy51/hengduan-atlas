@@ -24,7 +24,7 @@ const literal = name => {
   };
   function expected(id,groupValue,groupApproximate){
     const item=peaks[id]?{metres:peaks[id][0]}:published[id]||(Number.isFinite(groupValue)?{metres:groupValue,approximate:groupApproximate}:null);
-    return item?{method:'published',text:(item.approximate?'约 ':'')+item.metres+' 米'}
+    return item?{method:'published',label:item.label,text:(item.approximate?'约 ':'')+item.metres+' 米'}
       :{method:'grid',text:'约 '+sampled[id][0]+' 米'};
   }
   const checks=places.map(id=>['#place='+id,expected(id)]);
@@ -63,7 +63,8 @@ const literal = name => {
       assert.ok(result.shown,route+' did not open with an elevation');
       assert.equal(result.text,expected.text,route);
       assert.equal(result.method,expected.method,route);
-      assert.match(result.label,/海拔/,route);
+      if(expected.label)assert.equal(result.label,expected.label,route);
+      else assert.match(result.label,/海拔/,route);
       assert.match(result.url,/^https:\/\//,route);
       if(expected.method==='grid'&&route==='#place=hailuo') assert.match(result.label,/冰川图钉处/,route);
     });

@@ -224,6 +224,11 @@ function geographyOfGroup(group){
   const [lx,lz]=world(Math.min(...lon),Math.min(...lat)),[rx,rz]=world(Math.max(...lon),Math.max(...lat));
   return {center,span:Math.hypot(rx-lx,rz-lz)};
 }
+function scenicRoadExtent(id){
+  const group=landmarkGroups[id];
+  const points=group.members.map(groupMemberPoint).concat(scenicRoads[id].flatMap(part=>part.line));
+  return {points,center:geographyOfGroup(group).center};
+}
 // Eye side (degrees clockwise from north) and down-angle of each establishing shot.
 const groupComposition={
   lixiao:{side:180,angle:63,desktopZoom:1.18,mobileZoom:1.08},
@@ -357,8 +362,7 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   if(group.road&&!member){
     // A landscape phone can have less than 240 px of map height. Fit the
     // detours as well as both endpoints, with room for the marker labels.
-    const points=group.members.map(groupMemberPoint).concat(scenicRoads[id].flatMap(part=>part.line));
-    const {center}=geographyOfGroup(group);
+    const {points,center}=scenicRoadExtent(id);
     const wide=canvas.clientWidth>canvas.clientHeight*1.6;
     values[2]=fitMapPoints(points,center,values[3],angle,wide?108:values[2],
       {padX:Math.min(74,canvas.clientWidth*.1),padY:Math.min(84,canvas.clientHeight*.145)});

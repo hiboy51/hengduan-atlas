@@ -146,7 +146,7 @@ function saddlePose(id,annotated){
   const yaw=Math.atan2(eye[0]-x,eye[1]-z)+.27;
   const angle=40;
   const zoom=fitMapPoints([...data.ridge,...data.cross,geographicPlaces[id]],center,yaw,angle,annotated?307:248,
-    {vertical:1.35,area:'core-'+id,padY:compactSection.matches?42:67,padX:61});
+    {vertical:1.35,area:placeCoreKey(id),padY:compactSection.matches?42:67,padX:61});
   return {values:[...uv(...center),zoom,yaw],angle};
 }
 
@@ -155,7 +155,7 @@ function saddleSamples([start,end],center){
   return [...segment(start,center),...segment(center,end),end];
 }
 function updateSaddleProfile(data){
-  const id='core-'+state.place;
+  const id=placeCoreKey(state.place);
   if(!saddleProfile.hidden||!terrainLayerReady(id)) return;
   const dem=getArea(id);
   if(dem.id!==id) return;

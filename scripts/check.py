@@ -6,9 +6,9 @@ from material_dates import check_materials, require_recent
 from base64 import b64decode
 import gzip
 import hashlib
+import math
 from itertools import accumulate
 import json
-import math
 from urllib.parse import urlsplit
 import re
 import shutil

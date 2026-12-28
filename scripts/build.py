@@ -239,11 +239,15 @@ def streaming_page(destination):
     # Share long hashed URLs across places and groups in the same valley.
     urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))
     indices = {url: number for number, url in enumerate(urls)}
+    # The startup shell needs only the stem of each on-demand JSON tile.
+    stems = [Path(url).stem for url in urls]
+    if any(url != f"tiles/{stem}.json" for url, stem in zip(urls, stems)):
+        raise ValueError("Unexpected startup tile path")
     def links(routes):
         return json.dumps({key: indices[url] for key, url in routes.items()}, separators=(",", ":"))
     startup = ((PROJECT / "src/startup-network.js").read_text()
                .replace("ATLAS_OVERVIEW_PACK", json.dumps(pack, separators=(",", ":")))
-               .replace("ATLAS_LAYER_URLS", json.dumps(urls, separators=(",", ":")))
+               .replace("ATLAS_LAYER_STEMS", json.dumps(stems, separators=(",", ":")))
                .replace("ATLAS_CLOSEUP_LINKS", links(targets))
                .replace("ATLAS_GROUP_LINKS", links(group_tiles)))
     startup = "<script>" + startup + "</script>"
