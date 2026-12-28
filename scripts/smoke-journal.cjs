@@ -201,7 +201,15 @@ async function check(browser,width){
         assert.ok((await link.textContent()).includes(photo.source+' · '+photo.takenOn.replace('/',' 至 ')));
       }
     }
-    assert.equal(await view.locator('.field-chart').count(),id==='forest-line-observations'||series[id]||id==='mountain-stations'?1:0);
+    const hasChart=id==='forest-line-observations'||series[id]||id==='mountain-stations'||id==='angqu-detour';
+    assert.equal(await view.locator('.field-chart').count(),hasChart?1:0,id);
+    if(id==='angqu-detour'){
+      const route=view.locator('#ha-column-section-2 .field-chart.field-route');
+      assert.equal(await route.locator('svg circle').count(),5,id);
+      assert.deepEqual(await route.locator('polyline').evaluateAll(lines=>
+        lines.map(line=>[line.getAttribute('class'),line.points.length])),[['river',146],['road',135]],id);
+      assert.deepEqual(await route.locator('text.station').allTextContents(),['甲桑卡乡','吉多乡','类乌齐镇','桑多镇','俄洛镇'],id);
+    }
     if(id==='mountain-stations')await checkProfiles(view);
     if(series[id])await checkSeries(view,id);
     else if(fieldChart)await checkChart(view);
