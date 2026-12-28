@@ -387,13 +387,16 @@ function renderExplore(){
   syncPhotoOptions();
   exploreClear.hidden=!exploreInput.value;
   exploreDialog.classList.toggle('explore-browsing',browsing);
+  trailNav.hidden=browsing;
+  exploreDialog.querySelector('.explore-scroll > details').hidden=browsing;
   for(const button of exploreTypes.children){
+    if(button.dataset.kind==='all')button.hidden=!browsing;
     button.setAttribute('aria-pressed',String(browsing&&button.dataset.kind===exploreKind));
   }
   exploreList.replaceChildren();
   exploreScroll.scrollTop=0;
   const status=exploreDialog.querySelector('[role=status]');
-  exploreReset.textContent=browsing?'返回分类':'全部地标 ↗';
+  exploreReset.textContent=browsing?'返回分类':'全部地标';
   stopToggle.hidden=true;
   for(const [entry,button] of classicButtons){
     if(!browsing&&resultKey(entry)===selectedResult)button.setAttribute('aria-current','true');
