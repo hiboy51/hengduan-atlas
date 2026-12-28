@@ -67,7 +67,15 @@ const invalid=[
   [column('people','salt-and-caravan-valleys','99'),column('crafts','salt-and-caravan-valleys')],
   [column('climate','missing'),column('ranges')],
 ];
-const names={tiger:'虎跳峡',qisehai:'七色海',muge:'木格措',chonggu:'冲古草甸',luorong:'洛绒牛场',cizhong:'茨中村'};
+const names={tiger:'虎跳峡',qisehai:'七色海',muge:'木格措',chonggu:'冲古草甸',luorong:'洛绒牛场',cizhong:'茨中村','baizha-village':'白扎村'};
+
+// The current salt article links to Baizha. Keep Cizhong as a separate
+// article-to-map round trip so the new recommendation cannot hide a regression.
+const readings=[
+  {cold:column('rivers','lancang-confluence',2),path:[column('rivers','jiegu-valleys',3),
+    column('crafts','salt-and-caravan-valleys'),column('crafts','baizha-monkeys')],place:'baizha-village',area:'close-baizha'},
+  {cold:column('crafts','cizhong-wine-labels'),path:[column('crafts','cizhong-wine-labels')],place:'cizhong',area:'close-cizhong'}
+];
 
 async function verify(page,hash,depth=0,restoring=false){
   await page.waitForFunction(expected=>location.hash===expected&&history.state?.atlas?.route===expected,hash);
@@ -123,9 +131,10 @@ async function verify(page,hash,depth=0,restoring=false){
   return {hash,heading:actual.heading,depth,scroll:actual.scroll};
 }
 
-async function check(browser,width,flat,out){
+async function check(browser,width,out,reading=null){
+  const flat=!reading;
   const mobile=width<760,viewport={width,height:mobile?740:900};
-  const mode=flat?'relief':'webgl',prefix=out+'/'+width+'-'+mode;
+  const mode=flat?'relief':'webgl',prefix=out+'/'+width+'-'+mode+(flat?'':'-'+reading.place);
   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
   const log=row=>fs.appendFileSync(prefix+'.jsonl',JSON.stringify(row)+'\n');
   const errors=[];
@@ -171,7 +180,7 @@ async function check(browser,width,flat,out){
       const get=HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:get.call(this,type,...args)};
     });
-    const cold=flat?routes[0][0]:column('rivers','lancang-confluence',2);
+    const cold=flat?routes[0][0]:reading.cold;
     const response=await page.goto(base+cold,{waitUntil:'domcontentloaded',timeout:30000});
     const canvas=await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading]) #ha-scene>canvas[data-mode='+mode+']',{timeout:30000});
     const sha256=await documentHash(response);
@@ -191,18 +200,19 @@ async function check(browser,width,flat,out){
       console.log(width,'8 directories, 27 articles, 57 sections, 4 invalid URLs and recovery passed');
       return;
     }
-    const path=[column('rivers','jiegu-valleys',3),column('crafts','salt-and-caravan-valleys'),
-      column('crafts','cizhong-wine-labels'),'#place=cizhong'];
+    const {place,area}=reading;
+    const path=[...reading.path,'#place='+place];
     const history=[];
     for(const [depth,hash] of path.entries()){
       begin('open '+hash);
       const record=await verify(page,hash,depth);
-      if(hash==='#place=cizhong'){
-        await page.waitForFunction(()=>{
+      if(hash==='#place='+place){
+        await page.waitForFunction(({place,area})=>{
           const {camera}=history.state.atlas;
           const view=document.querySelector('#ha-scene>canvas').dataset;
-          return view.core==='core-cizhong'&&view.cameraZoom===camera.zoom.toFixed(3)&&view.cameraPitch===camera.angle.toFixed(3);
-        });
+          return view.core==='core-'+place&&view.imagery===area&&view.terrain===area&&
+            view.cameraZoom===camera.zoom.toFixed(3)&&view.cameraPitch===camera.angle.toFixed(3);
+        },{place,area});
         await page.locator('.closeup-anchor:not([hidden])').waitFor();
         done(record);
         await page.screenshot({path:prefix+'-map.png'});
@@ -215,7 +225,7 @@ async function check(browser,width,flat,out){
       const cover=page.locator('#ha-column-cover img');
       if(await cover.count())await checkImageDecode(cover,12000);
       const next=path[depth+1];
-      const link=page.locator(next.startsWith('#place')?'#ha-column-section-1 [data-trip-target=cizhong]':
+      const link=page.locator(next.startsWith('#place')?'#ha-column-section-1 [data-trip-target="'+place+'"]':
         '#ha-column-related-articles a[href="'+next+'"]');
       await link.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
       await page.screenshot({path:prefix+'-'+depth+'.png'});
@@ -238,7 +248,7 @@ async function check(browser,width,flat,out){
       done({...record,restored});
     }
     assert.ok(await canvas.evaluate(node=>node===document.querySelector('#ha-scene>canvas')));
-    console.log(width,'migrated section, related articles, Cizhong close-up and three returns passed');
+    console.log(width,cold,'→',place,'close-up and',reading.path.length,'returns passed');
   }catch(error){
     log({step,url:page.url(),errors,failure:error.stack});
     await page.screenshot({path:prefix+'-failure.png',timeout:4000}).catch(()=>{});
@@ -252,6 +262,6 @@ async function check(browser,width,flat,out){
   const out=fs.mkdtempSync('dist/columns/legacy/run-');
   console.log('Logs:',out);
   const browser=await launchAtlasBrowser();
-  try{for(const flat of [true,false])for(const width of [360,1378])await check(browser,width,flat,out)}
+  try{for(const reading of [null,...readings])for(const width of [360,1378])await check(browser,width,out,reading)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

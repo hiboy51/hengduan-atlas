@@ -70,6 +70,10 @@ python3 scripts/candidate.py 0.25.0-rc1 fix data feature --also terrain west-sic
 - `python3 scripts/test_browser_matrix.py` 只核对分组和完整分片编号。失败时保留第一份日志，用 `python3 scripts/debug.py --check 组名` 在本机复现对应组。不要循环重跑工作流。远程纯测试须获授权，两项发布参数都留空。
 - 目标从已验收版本获准发布开始，到双站回读通过为止，控制在 5 分钟内。预留同步与排队 60 秒、构建校验及制品上传 75 秒、两站并行部署 120 秒、最终复核 45 秒。分段记录实际时间，包含排队和重跑。RC 和等待人工验收单独计时。超预算查耗时最长的阶段，不用 5 分钟强行中止部署。
 
+使用 `scripts/atlas-browser.cjs` 的检查在 macOS 默认用 Metal，包括通过 Rosetta 运行的 Node。打开图集前实读 WebGL2 渲染器与一个像素，检查失败就关闭浏览器并报错。日志应有 `WebGL2 driver:` 和 Metal 型号。用 `node --test scripts/test-atlas-browser.cjs` 可以模拟驱动选择和失败清理，无需启动浏览器。Linux 的 Mesa 探测与回退沿用原设置。
+
+单机上把完整群景飞行和随行包断网实走错开。先以必测组和变更路径决定范围，按文件摘要复用已有通过项。有其他工作占用机器时，macOS 可用 `taskpolicy -b nice -n 15 python3 scripts/candidate.py 0.25.0-rc1 fix data feature` 低优先级运行。后台优先级不限制核心数，仍须核实实际渲染器和负载。
+
 ## 3　测试版和人工验收
 
 候选脚本要求干净的源码和已跟踪文件。它检查拼音，构建和检查离线与按需加载两版，运行选定的网页检查及离线主题回归。浏览器依赖本地 Node、Playwright 和 Chromium。临时服务在测试结束时关闭。
