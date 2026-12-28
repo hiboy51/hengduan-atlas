@@ -88,10 +88,25 @@
     });
     let offset=4+size;
     for(const [key,length,channels] of data.planes){
-      const source=new Uint8Array(bytes,offset,length);
+      const count=length/channels;
+      const stored=key==='context'?count+data.heightHighBytes:length;
+      const source=new Uint8Array(bytes,offset,stored);
       const result=new Uint8Array(length);
       for(let i=0,j=0;i<channels;i++){
+        if(key==='context'&&i===1){
+          // Two-bit changes in the high byte, followed by the larger steps.
+          let at=j+Math.ceil(count/4),value=0;
+          for(let k=0;k<count;k++){
+            let code=source[j+(k>>2)]>>((k&3)*2)&3;
+            if(code===3)code=source[at++];
+            value+=(code>>1)^-(code&1);
+            result[2*k+1]=value;
+          }
+          if(at!==stored)throw new Error('Invalid height data');
+          continue;
+        }
         for(let k=i;k<length;k+=channels) result[k]=source[j++];
+        if(key==='light'&&i===1) for(let k=i;k<length;k+=channels) result[k]+=result[k-1];
         if(key==='ridge'){
           // Reverse the per-channel and adjacent-colour differences, modulo 256.
           for(let pass=i===3?2:1;pass>0;pass--){
@@ -101,7 +116,7 @@
         }
       }
       data[key]=result;
-      offset+=length;
+      offset+=stored;
     }
     // Numeric object keys may be visited in a different order than on disk.
     let expected=data.pathStart;

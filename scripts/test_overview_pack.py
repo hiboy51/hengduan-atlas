@@ -5,12 +5,16 @@ import struct
 import unittest
 
 if __package__:
-    from .overview_pack import pack_header, pack_lines
+    from .overview_pack import pack_header, pack_lines, pack_height_high
 else:
-    from overview_pack import pack_header, pack_lines
+    from overview_pack import pack_header, pack_lines, pack_height_high
 
 
 class HeaderPackTest(unittest.TestCase):
+    def test_height_changes_wrap_and_partial_byte(self):
+        self.assertEqual(pack_height_high(bytes([0, 255, 0, 128, 130])), bytes([0xe4, 3, 255, 4]))
+        self.assertEqual(pack_height_high(bytes(5)), bytes(2))
+
     def check_header(self, source):
         encoded = pack_header(source)
         *dictionary, payload = encoded.decode().split('\n')

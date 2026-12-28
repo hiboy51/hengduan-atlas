@@ -84,6 +84,22 @@ def pack_header(header):
     return "\n".join([*codes, body]).encode()
 
 
+def pack_height_high(data):
+    """Two bits for adjacent high-byte changes 0, -1, +1. Store other deltas whole."""
+    flags = bytearray((len(data) + 3) // 4)
+    jumps = bytearray()
+    previous = 0
+    for i, value in enumerate(data):
+        delta = (value - previous + 128) % 256 - 128
+        previous = value
+        code = 2 * delta if delta >= 0 else -2 * delta - 1
+        if code >= 3:
+            jumps.append(code)
+            code = 3
+        flags[i // 4] |= code << (2 * (i % 4))
+    return flags + jumps
+
+
 def overview_pack(destination, overrides, css, imagery_metadata, linked_files):
     """Group related bytes for compression and take the regional DEM from the context grid."""
     header = {"css": css, "planes": []}
@@ -95,6 +111,11 @@ def overview_pack(destination, overrides, css, imagery_metadata, linked_files):
         header["planes"].append([key, len(raw), channels])
         for i in range(channels):
             plane = raw[i::channels]
+            if key == "context" and i == 1:
+                plane = pack_height_high(plane)
+                header["heightHighBytes"] = len(plane)
+            if key == "light" and i == 1:
+                plane = bytes((n - p) & 255 for n, p in zip(plane, raw[::channels]))
             if key == "ridge":
                 # Adjacent colours change slowly. Keep differences modulo 256,
                 # never quantize the source. Two passes help the shading channel.
@@ -164,7 +185,7 @@ def overview_pack(destination, overrides, css, imagery_metadata, linked_files):
 
     meta = pack_header(header)
     data = struct.pack("<I", len(meta)) + meta + pixels
-    zipped = gzip.compress(data, compresslevel=6, mtime=0)
+    zipped = gzip.compress(data, compresslevel=9, mtime=0)
     return {"gzip": [asset(destination, "overview", "bin", zipped), len(zipped)],
             "raw": [asset(destination, "overview-raw", "bin", data), len(data)],
             "rawCrc32": int.from_bytes(zipped[-8:-4], "little")}

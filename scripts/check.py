@@ -574,7 +574,23 @@ def check_overview(index, page, runtime):
     for key, length, n in info['planes']:
         restored = bytearray(length)
         for i in range(n):
+            if key == 'context' and i == 1:
+                count = length//n
+                cursor = offset + (count+3)//4
+                previous = 0
+                for k in range(count):
+                    code = (raw[offset+k//4] >> (2*(k%4))) & 3
+                    if code == 3:
+                        code = raw[cursor]
+                        cursor += 1
+                    previous = (previous + (code//2 if code%2 == 0 else -(code+1)//2)) % 256
+                    restored[2*k+1] = previous
+                assert cursor == offset + info['heightHighBytes']
+                offset = cursor
+                continue
             channel = raw[offset:offset + length//n]
+            if key == 'light' and i == 1:
+                channel = bytes((a+b) % 256 for a, b in zip(channel, restored[::n]))
             if key == "ridge":
                 values = accumulate(channel)
                 if i == 3:
