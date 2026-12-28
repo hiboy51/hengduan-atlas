@@ -1,0 +1,92 @@
+{
+  "reviewed": "2026-12-28",
+  "sourceReview": "docs/material-review/confluences-20261227.json",
+  "credit": "© OpenStreetMap contributors，ODbL，https://www.openstreetmap.org/copyright 。技术几何按要素实际版本及时间留存。历史OSM数据不能替代五年内文字、影像或探索选点依据。WGS84 经度在先。",
+  "use": "chapter/overview/reach/yushu，结古至新寨的两股来水及会合后的河弯。沿用结古、新寨两处地标。",
+  "search": [
+    "玉树市 巴塘河 扎曲河 交汇 结古 2025 2026 市区 流向 青海省",
+    "扎曲河 当代山 丁字 陈郁 2024",
+    "玉树 巴塘河 汇入通天河 下游 结古 after:2025-01-01"
+  ],
+  "checked": [
+    "沿用 sourceReview 中的 recorded.jiegu、ding、gan、nangqen。重读 2023-07-27 新华社第 2 段，确认两条河穿城，最后汇入通天河。青海新闻网与青海日报直开失败，从此前存档按 GB18030 复看题下时间、当代山所见与甘达村水源段。",
+    "2025-04-17 新华社 https://www.news.cn/local/20250417/d49a57ce8caf47c690630f846fb0c197/c.html 写到两河穿城，没有逐支确定来向。仅作复核。",
+    "河道从原节点截取，与卫星图中城西和城南两谷、城内汇口及新寨南侧河弯交叉比对。保留两条河的合称。西支矢量无名称，未找到同一篇适用的原文同时指认两支来向，不分别冠名。囊谦的同名扎曲属于另一水系。",
+    "只画城区到新寨，图外下游的去向见文字。直门达桥不代替汇入通天河的河口。两地入口的点位不是河道节点。地形网格仅显示山谷。"
+  ],
+  "source": {
+    "url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=96.925,32.95,97.13,33.085",
+    "sha256": "dfbbaaa6869b7878fae0dc12a34f0b8a777bcbb70112c2dadd072f03464d3e51"
+  },
+  "ways": [
+    {
+      "id": 323454041,
+      "version": 9,
+      "modified": "2026-01-20T19:41:27Z",
+      "nodes": 285
+    },
+    {
+      "id": 324811414,
+      "version": 5,
+      "modified": "2026-01-27T20:04:52Z",
+      "nodes": 108
+    },
+    {
+      "id": 55417653,
+      "version": 10,
+      "modified": "2023-11-12T13:51:52Z",
+      "nodes": 80
+    }
+  ],
+  "join": {
+    "696390345": [
+      97.0134978,
+      33.0035248
+    ]
+  },
+  "extract": [
+    "第一条取 324811414 末尾 15 点，再接 55417653 首段 54 点，共用的 696390345 只取一次。西支为 323454041 末尾 20 点。逐点核对，未抽稀和插值。",
+    "city.indices 从 0 起算。距离为按图集 29.1° 标准纬线估计的地标到最近河线节点的距离。city.sha256 取 JSON.stringify(paths) 后加换行。"
+  ],
+  "city": {
+    "WGS84": [
+      96.9810522,
+      32.97454,
+      97.0707552,
+      33.0205181
+    ],
+    "vertices": [
+      68,
+      20
+    ],
+    "indices": {
+      "cityJoin": 14,
+      "yushu": 8,
+      "giana": 56
+    },
+    "edges": [
+      [
+        696390383,
+        2075286062
+      ],
+      [
+        696422355,
+        696390345
+      ]
+    ],
+    "yushuSceneNearestVertexM": 402,
+    "gianaSceneNearestVertexM": 364,
+    "sha256": "00c2edcc33e12faca284d36c868b5c5f24d3954c92af33297fc95d18c36a6573"
+  },
+  "plates": {
+    "id": "S2B_47SLS_20260504_0_L2A",
+    "acquired": "2026-05-04",
+    "resolutionM": 10,
+    "tiles": [
+      "core-yushu",
+      "core-giana"
+    ],
+    "use": "复查两端地物与 88 个河道顶点。新寨图幅另作本河段插图，日期与署名沿用原产品。",
+    "credit": "Contains modified Copernicus Sentinel data 2026."
+  }
+}
