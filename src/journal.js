@@ -68,11 +68,14 @@ function tripButton([target,label,view]){
 }
 function addConnections(id){
   const links=placeConnections[id];
-  if(!links)return;
+  const groups=groupLinksForPlace(id);
+  const primary=state.group||state.groupReturn?.id||groups[0]?.id;
+  const others=groups.filter(entry=>entry.id!==primary);
+  if(!links&&!others.length)return;
   const next=document.createElement('nav');
   next.className='continue-trip';
   next.setAttribute('aria-label','沿地图继续探索');
-  next.append(...links.map(tripButton));
+  if(links)next.append(...links.map(tripButton));
   const reach=riverReachFor(id);
   if(reach){
     const [key,name,,point]=overviewRiver(reach.river,id);
@@ -92,6 +95,12 @@ function addConnections(id){
     read.textContent='专题 · '+columnLibrary[topic].articles.find(a=>a.id===key).title;
     read.addEventListener('click',()=>openColumn(topic,key));
     next.append(read);
+  }
+  for(const {id:groupId,group} of others){
+    const name=group.title===places[id]?.[0]?groupDestination(groupId):group.title;
+    const button=modeButton(name+'\u00a0→',()=>openLandmarkGroup(groupId));
+    button.dataset.relatedGroup=groupId;
+    next.append(button);
   }
   placeFacts.hidden=false;
   placeFacts.append(next);

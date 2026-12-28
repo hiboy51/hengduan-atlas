@@ -89,7 +89,7 @@ def landmark_photo_runtime(destination):
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
 
 
-EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js", "settlements.js")
+EXTRA_SPATIAL_LAYERS = ("xindu-group.js", "zoige-group.js", "sanjiangyuan-group.js", "sanjiangyuan-context.js", "dangling-seda.js", "western-sichuan.js", "lancang-rc.js", "banda.js", "valleys.js", "settlements.js", "scenic-road-sites.js")
 
 
 DETAIL_ELEVATION = ("expanded-elevation.js", "detail-elevation.js", "gongga-group-elevation.js",
@@ -234,16 +234,20 @@ def streaming_page(destination):
             if not area and not member.get("target"):
                 area = place_index.get(member.get("place"))
             if area and area != group["area"]:
-                group_areas[key + "/" + member["id"]] = area
+                group_areas[key + "/" + (member.get("id") or member["place"])] = area
     group_tiles = {key: locations[area] for key, area in group_areas.items()}
     # Share long hashed URLs across places and groups in the same valley.
     urls = list(dict.fromkeys([*targets.values(), *group_tiles.values()]))
     indices = {url: number for number, url in enumerate(urls)}
+    # The startup shell needs only the stem of each on-demand JSON tile.
+    stems = [Path(url).stem for url in urls]
+    if any(url != f"tiles/{stem}.json" for url, stem in zip(urls, stems)):
+        raise ValueError("Unexpected startup tile path")
     def links(routes):
         return json.dumps({key: indices[url] for key, url in routes.items()}, separators=(",", ":"))
     startup = ((PROJECT / "src/startup-network.js").read_text()
                .replace("ATLAS_OVERVIEW_PACK", json.dumps(pack, separators=(",", ":")))
-               .replace("ATLAS_LAYER_URLS", json.dumps(urls, separators=(",", ":")))
+               .replace("ATLAS_LAYER_STEMS", json.dumps(stems, separators=(",", ":")))
                .replace("ATLAS_CLOSEUP_LINKS", links(targets))
                .replace("ATLAS_GROUP_LINKS", links(group_tiles)))
     startup = "<script>" + startup + "</script>"

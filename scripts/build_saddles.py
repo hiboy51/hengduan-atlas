@@ -72,7 +72,7 @@ def generate():
     grids = {key: grid for name in GRIDS for key, grid in literal("data/terrain/"+name).items()}
     catalog = literal("content/extra-landmarks.js")
     categories = literal("content/landmark-categories.js")
-    return {id: fit(data["point"], sampler(grids["core-"+id]))
+    return {id: fit(data["point"], sampler(grids["core-"+data.get("sharedCore", id)]))
             for id, data in catalog.items() if data["type"] == "pass" or "pass" in categories.get(id, [])}
 
 

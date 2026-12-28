@@ -64,5 +64,11 @@ const landmarkExtraCategories={
   "jianziwan-bends-view":["site"],
   "jinsha-bend-view":["site"],
   "lige-lookout":["site"],
-  "gemu-peak":["site"]
+  "gemu-peak":["site"],
+  "shouling":["viewpoint"],
+  "kasa-view":["site"],
+  "qingrao":["site"],
+  "kasa-lake":["site"],
+  "haizi-sisters":["site"],
+  "sidingcuo":["site"]
 };

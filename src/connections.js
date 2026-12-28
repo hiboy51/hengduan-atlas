@@ -1,4 +1,21 @@
 const placeConnections = {
+  "erdao-spring":[["muge-junction","溯雅拉河往北，找通往木格措的岔口"]],
+  "muge-junction":[["qisehai","往西进沟，找七色海弯成月牙的湖岸"],["zhonggu","留在省道上，往北看中谷村的河弯"]],
+  "zhonggu":[["honghaizi","随公路折向西南，找林地上方的红海子"]],
+  "yala-pass":[["kangding-airport","从山口往南，找草地上的跑道"]],
+  "kangding-airport":[["sidingcuo","看跑道西侧的斯丁措，找湖岸最窄的一头"]],
+  "sidingcuo":[["yala-pass","向东北回望，找公路翻过山脊的地方"],["qingrao","沿省道往塔公方向，在观景台望青绕神山"]],
+  "qingrao":[["tagong","往西到塔公，看河弯旁铺开的草原"]],
+  "shouling":[["kasa-view","沿国道往西，到山坡上俯看卡萨湖"]],
+  "kasa-lake":[["kasa-view","从南侧公路的回头弯上方俯看湖岸"]],
+  "kasa-view":[["gesar-city","沿国道西行，在雅砻江谷地找格萨尔王城"]],
+  "gesar-city":[["garze-town","沿河谷往西北，找甘孜县城的街区"]],
+  "panda-wolong":[["wolong-town","回到渔子溪，往上游看卧龙镇的河弯"]],
+  "wolong-town":[["maobiliang","穿过巴朗山隧道，在猫鼻梁隔谷望四姑娘山"]],
+  "haizi-mountain":[["haizi-sisters","沿弯道下山，看姊妹湖之间的窄草地"]],
+  "haizi-sisters":[["batang","沿国道 318 下山，到巴塘看河谷里的田地"]],
+  "botanic":[["napa","从北面的山坡往下看，找纳帕海曲折的水边"]],
+
   "diexi-shawan":[["diexi-upper","看大海子入口的几股水在何处汇合"]],
   "diexi-upper":[["diexi-town","顺岷江到小海子东南岸，找叠溪镇的街道"],["songpan","往上游到松潘，找岷江穿城的那一段"]],
   "diexi-town":[["diexi-lookout","从镇北的碉楼旁，望向小海子"],["lianghekou-songping","从镇南过岷江，往松坪沟里找两河口村"]],
@@ -119,7 +136,7 @@ const placeConnections = {
   "eling":[["zhaling","逆着水流，到西边的扎陵湖比较湖面高度"]],
   "tongtian-bridge":[["zhimenda","顺通天河看下游，在直门达找桥下的河弯"]],
   "sanjiang-zaduo":[["sanjiang-angsai","沿扎曲向东南，找山坡夹紧河道的地方"]],
-  "wenchuan":[["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"],["weizhou","沿岷江上行，到威州看杂谷脑河汇入口"]],
+  "wenchuan":[["panda-wolong","溯渔子溪到耿达，找神树坪基地两侧的山沟"],["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"],["weizhou","沿岷江上行，到威州看杂谷脑河汇入口"]],
   "batang":[["zhubalong-east","沿国道 318 到竹巴龙，看金沙江两岸的房屋"]],
   "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
   "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"],["gongya-town","顺色曲到龚垭，隔着山脊找金沙江"]],
@@ -213,7 +230,7 @@ const placeConnections = {
   "mingyong-village":[["xidang","往东南到西当，看通往雨崩的山坡"],["mingyong","溯谷看明永冰川，找两侧林木夹住的冰舌"]],
   "sinong-glacier":[["mingyong","越过南侧山脊，看明永冰川怎样伸进林带"]],
   "zhangde-grassland":[["cuopu-lake","向西北看措普湖边的草坝和林带"]],
-  "maoya-grassland":[["zhangde-grassland","从国道转进措普沟，比较章德草原上的河弯"],["batang","沿国道向西到巴塘，找河边的田地和街区"]],
+  "maoya-grassland":[["haizi-mountain","向西翻上海子山，找国道越过山脊的地方"],["zhangde-grassland","从国道转进措普沟，比较章德草原上的河弯"]],
   "xingyicuo":[["sangdui-wetland","往南看桑堆红草地，比较湖边的石滩和河谷里的草滩"]],
   "sangdui-wetland":[["daocheng","沿河谷向东南看稻城县城，找街区铺开的平地"]],
   "jianziwan-bends-view":[["jianziwan-pass","往西北看旧路怎样翻过剪子弯山垭口"],["nujiang-bends","换到业拉山，找草坡上的怒江七十二拐"]],
@@ -351,10 +368,12 @@ const placeConnections = {
   ],
   daofu:[['luhuo','溯鲜水河到炉霍，找达曲和泥曲的交汇处']],
   luhuo:[
+    ['shouling','到达曲北岸的寿灵寺，俯看炉霍县城'],
     ['daofu','顺鲜水河到道孚，看街巷怎样伸入山沟'],
     ['garze-town','向西北到甘孜县城，比较雅砻江边开阔的滩地']
   ],
   kangding:[
+    ['erdao-spring','沿雅拉河往北，找二道桥温泉旁狭窄的河谷'],
     ['zheduotang','沿折多河往上游，在国道旁找折多塘村'],
     ['muge','转入雅拉河上游，看木格措的湖盆']
   ],
@@ -374,7 +393,7 @@ const placeConnections = {
     ['honghaizi','越过西北侧的山脊，看草地上的红海子']
   ],
   qisehai:[['muge','沿沟向西南，看木格措开阔的湖面']],
-  honghaizi:[['muge','越过东南侧的山脊，比较木格措的湖盆大小']],
+  honghaizi:[['yala-pass','沿公路往西，找通往雅拉山口的急弯'],['muge','越过东南侧的山脊，比较木格措的湖盆大小']],
   danba:[
     ['danba-mouth','沿着城边的河往东，在山脚下找大小金川汇口'],
     ['jiaju-one','往北看甲居一村，找大金川西岸的盘山路']
@@ -482,7 +501,7 @@ const placeConnections = {
   // Compare lake margins using the landscape notes in the atlas catalogue.
   shudu:[['bitahai','向南看碧塔海狭长的湖盆']],
   bitahai:[['shudu','到属都湖比较湖岸与森林的交界']],
-  "napa":[["tangdui","往北到尼西乡，找汤堆村和沿坡折返的路"],["lashihai","比较拉市海低平湖盆中的浅水与湿地"]],
+  "napa":[["botanic","看湖盆北面的山坡，找林间的高山植物园"],["tangdui","往北到尼西乡，找汤堆村和沿坡折返的路"],["lashihai","比较拉市海低平湖盆中的浅水与湿地"]],
   "lashihai":[["longpan","翻过西北侧山岭，到金沙江边看龙蟠乡"],["napa","到纳帕海看季节性湿地的湖盆"]],
   dagu:[['dagu-tear-lake','向东南找冰川旁的泪湖']],
   'dagu-tear-lake':[['dagu','向西北看达古 17 号冰川的冰面']],

@@ -2378,8 +2378,7 @@ const travelGroups ={
       "福贡",
       "上帕镇",
       "腊竹底",
-      "福贡县城",
-      "怒江美丽公路"
+      "福贡县城"
     ],
     "members": [
       {
@@ -3740,7 +3739,6 @@ const travelGroups ={
       "白茫雪山隧道",
       "白马雪山垭口",
       "白马雪山群景",
-      "滇藏公路",
       "德钦",
       "滇西北"
     ],
@@ -4549,6 +4547,697 @@ const travelGroups ={
       [
         "霍小鹏 · 从长海下行到白石海，图 19 至 30",
         "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1"
+      ]
+    ]
+  },
+  "road-g350": {
+    "title": "中国熊猫大道 · 映秀至小金",
+    "shortName": "熊猫大道",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G350",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.6,
+      "mobileZoom": 1.96
+    },
+    "lead": "熊猫大道是阿坝“童话公路”中的一条。从映秀沿渔子溪上山，到耿达可以拐进北面的沟里看神树坪基地。过卧龙，穿过巴朗山隧道，在猫鼻梁能隔谷望见四姑娘山。",
+    "aliases": [
+      "G350",
+      "350",
+      "国道350",
+      "350国道",
+      "熊猫大道",
+      "中国熊猫大道",
+      "童话公路",
+      "阿坝童话公路",
+      "映秀至小金",
+      "巴朗山隧道",
+      "巴郎山隧道"
+    ],
+    "members": [
+      {
+        "place": "wenchuan",
+        "section": "沿渔子溪经耿达到卧龙",
+        "overviewPriority": true
+      },
+      {
+        "place": "panda-wolong",
+        "section": "沿渔子溪经耿达到卧龙",
+        "overviewPriority": true,
+        "mapLabel": "神树坪基地"
+      },
+      {
+        "place": "wolong-town",
+        "section": "沿渔子溪经耿达到卧龙",
+        "overviewPriority": true
+      },
+      {
+        "place": "maobiliang",
+        "section": "穿过巴朗山隧道",
+        "overviewPriority": true,
+        "mapLabel": "猫鼻梁"
+      },
+      {
+        "place": "siguniang-town",
+        "section": "穿过巴朗山隧道"
+      },
+      {
+        "place": "chenmazi",
+        "section": "顺沃日河往小金",
+        "mapLabel": "陈麻子桥"
+      },
+      {
+        "place": "wori-tower",
+        "section": "顺沃日河往小金",
+        "overviewPriority": true,
+        "mapLabel": "沃日官寨"
+      },
+      {
+        "place": "xiaojin",
+        "section": "顺沃日河往小金",
+        "overviewPriority": true
+      }
+    ],
+    "sources": [
+      [
+        "四姑娘山管理局 · 映秀至小金",
+        "https://www.sgns.cn/info/news/6383-2025-10-06-05-50-39"
+      ],
+      [
+        "四姑娘山管理局 · 巴朗山隧道与猫鼻梁",
+        "https://www.sgns.cn/info/weichat/6588-2026-06-29-06-20-26"
+      ],
+      [
+        "阿坝州政府 · 童话公路",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202508/076353a783bb430eb4bf968ba119f225.shtml"
+      ],
+      [
+        "中国自驾地理 · 川西路书",
+        "https://www.bjnews.com.cn/detail/169461212919935.html"
+      ],
+      [
+        "中国大熊猫保护研究中心 · 耿达的支沟",
+        "https://www.forestry.gov.cn/u/cms/dxm/202502/27102708cr12.pdf#page=33"
+      ],
+      [
+        "OpenStreetMap · G350 线路",
+        "https://www.openstreetmap.org/relation/20295532"
+      ]
+    ]
+  },
+  "road-g318": {
+    "title": "国道 318 · 康定至巴塘",
+    "shortName": "318 川西段",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G318",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.61,
+      "mobileZoom": 1.95
+    },
+    "lead": "从康定沿折多河上山，公路在折多山垭口翻过山脊。往西到雅江，县城挤在雅砻江和陡坡之间。过江再爬天路十八弯。过理塘，穿过毛垭草原，翻上海子山垭口，下山的路弯旁就是姊妹湖。",
+    "aliases": [
+      "G318",
+      "318",
+      "国道318",
+      "318国道",
+      "G318川西段",
+      "318川西段",
+      "川藏南线",
+      "川藏南线川西段",
+      "康定至巴塘",
+      "康定到巴塘",
+      "沪聂线"
+    ],
+    "members": [
+      {
+        "place": "kangding",
+        "section": "沿折多河上山",
+        "overviewPriority": true,
+        "mapLabel": "康定"
+      },
+      {
+        "place": "zheduotang",
+        "section": "沿折多河上山"
+      },
+      {
+        "place": "zheduo-pass",
+        "section": "沿折多河上山",
+        "overviewPriority": true,
+        "mapLabel": "折多山垭口"
+      },
+      {
+        "place": "xinduqiao",
+        "section": "沿折多河上山",
+        "overviewPriority": true
+      },
+      {
+        "place": "yajiang",
+        "section": "从雅砻江边爬上高原",
+        "overviewPriority": true,
+        "mapLabel": "雅江"
+      },
+      {
+        "place": "jianziwan-bends-view",
+        "section": "从雅砻江边爬上高原",
+        "mapLabel": "天路十八弯"
+      },
+      {
+        "place": "letong",
+        "section": "从理塘往西",
+        "overviewPriority": true,
+        "mapLabel": "理塘·勒通古镇",
+        "label": "理塘·勒通古镇"
+      },
+      {
+        "place": "maoya-grassland",
+        "section": "从理塘往西",
+        "mapLabel": "毛垭大草原"
+      },
+      {
+        "place": "haizi-mountain",
+        "section": "翻过海子山到巴塘"
+      },
+      {
+        "place": "haizi-sisters",
+        "section": "翻过海子山到巴塘",
+        "overviewPriority": true,
+        "mapLabel": "姊妹湖"
+      },
+      {
+        "place": "batang",
+        "section": "翻过海子山到巴塘",
+        "overviewPriority": true,
+        "mapLabel": "巴塘"
+      }
+    ],
+    "sources": [
+      [
+        "四川省公路院 · 康定至巴塘段",
+        "https://www.shudaojt.com/xmjs/202610/54264.html"
+      ],
+      [
+        "昌都市旅游发展局 · 川藏南线",
+        "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202406/be490cc2e060413fa092aa5ef20d8906.shtml"
+      ],
+      [
+        "四川在线 · 折多山盘山路",
+        "https://sichuan.scol.com.cn/ggxw/202610/83340045.html"
+      ],
+      [
+        "中国自驾地理 · 理塘以西",
+        "https://www.bjnews.com.cn/detail/169461212919935.html"
+      ],
+      [
+        "巴塘县 · 海子山和姊妹湖",
+        "https://www.batang.gov.cn/batang/c102921/202207/52c609bc92294ffc98d6b37f4145efa6.shtml"
+      ],
+      [
+        "OpenStreetMap · G318 线路",
+        "https://www.openstreetmap.org/relation/20295422"
+      ]
+    ]
+  },
+  "road-g248": {
+    "title": "国道 248 · 八美至新都桥",
+    "shortName": "八美至新都桥",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G248",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.15,
+      "mobileZoom": 2.85
+    },
+    "lead": "从八美往东南，墨石公园的灰黑色石林从草地里突起。再往南，力丘河在塔公镇北边拐弯，东岸铺开一片草地。到了新都桥，沿谷底排开的是村屋和田块。",
+    "aliases": [
+      "G248",
+      "248",
+      "国道248",
+      "248国道",
+      "八美至新都桥",
+      "八美到新都桥",
+      "塔公至新都桥",
+      "G248塔公段"
+    ],
+    "members": [
+      {
+        "place": "bamei",
+        "section": "从八美到塔公",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "place": "moshi",
+        "section": "从八美到塔公",
+        "overviewPriority": true,
+        "mapLabel": "墨石公园",
+        "labelSide": "right"
+      },
+      {
+        "place": "tagong",
+        "section": "从八美到塔公",
+        "overviewPriority": true,
+        "labelSide": "left"
+      },
+      {
+        "place": "xinduqiao",
+        "section": "与国道 318 共线",
+        "overviewPriority": true,
+        "labelSide": "right"
+      }
+    ],
+    "sources": [
+      [
+        "甘孜旅游 · 八美经塔公到新都桥",
+        "https://www.ganzitv.com/cms/a/169217097/content"
+      ],
+      [
+        "四川省文旅厅 · 雪山彩林小西环线",
+        "https://ent.scol.com.cn/wh/202508/83097927.html"
+      ],
+      [
+        "中国自驾地理 · 八美、墨石和塔公",
+        "https://www.bjnews.com.cn/detail/169461212919935.html"
+      ],
+      [
+        "甘孜公安交警 · 塔公至八美段编号",
+        "https://www.ganzitv.com/cms/a/181089822/content"
+      ],
+      [
+        "OpenStreetMap · G248 线路",
+        "https://www.openstreetmap.org/relation/13902178"
+      ]
+    ]
+  },
+  "road-g214": {
+    "title": "滇藏公路 · 香格里拉至飞来寺",
+    "shortName": "滇藏公路",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G214",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.25,
+      "mobileZoom": 2.28
+    },
+    "lead": "从独克宗往西北，先在建塘盆地看纳帕海。到了奔子栏，公路沿金沙江西岸爬上山坡，脚下的江水绕着山嘴转了个大弯。穿过白马雪山，到飞来寺向西望，澜沧江对岸是卡瓦格博。",
+    "aliases": [
+      "G214",
+      "214",
+      "国道214",
+      "214国道",
+      "滇藏公路",
+      "香格里拉至德钦",
+      "香格里拉至飞来寺",
+      "香格里拉到德钦",
+      "G214云南段",
+      "滇藏线迪庆段"
+    ],
+    "members": [
+      {
+        "place": "dukzong",
+        "section": "从建塘盆地到尼西",
+        "overviewPriority": true,
+        "mapLabel": "独克宗",
+        "labelSide": "right"
+      },
+      {
+        "place": "napa",
+        "section": "从建塘盆地到尼西",
+        "labelSide": "left"
+      },
+      {
+        "place": "botanic",
+        "section": "从建塘盆地到尼西",
+        "mapLabel": "高山植物园"
+      },
+      {
+        "place": "tangdui",
+        "section": "从建塘盆地到尼西",
+        "labelSide": "left"
+      },
+      {
+        "place": "helong-bridge",
+        "section": "沿金沙江西岸上山"
+      },
+      {
+        "place": "benzilan",
+        "section": "沿金沙江西岸上山",
+        "overviewPriority": true,
+        "labelSide": "right"
+      },
+      {
+        "place": "jinsha-bend-view",
+        "section": "沿金沙江西岸上山",
+        "mapLabel": "大湾观景台",
+        "labelSide": "left"
+      },
+      {
+        "place": "baima1-se",
+        "section": "穿过白马雪山",
+        "mapLabel": "一号隧道东南端",
+        "labelSide": "right"
+      },
+      {
+        "place": "deqin",
+        "section": "穿过白马雪山",
+        "mapLabel": "德钦老县城",
+        "labelSide": "left"
+      },
+      {
+        "place": "feilai",
+        "section": "穿过白马雪山",
+        "overviewPriority": true,
+        "mapLabel": "飞来寺",
+        "label": "飞来寺观景台",
+        "labelSide": "right"
+      }
+    ],
+    "sources": [
+      [
+        "新华社 · 滇藏公路沿线",
+        "https://www.news.cn/photo/20260706/09591475866e43aeab09713fb333539d/c.html"
+      ],
+      [
+        "新华社 · 白马雪山隧道",
+        "https://www.xinhuanet.com/20260706/aab4ef2cb74a4454a584aa28b06e72df/c.html?page=11"
+      ],
+      [
+        "中新社 · 飞来寺观景台",
+        "https://www.chinanews.com.cn/tp/2026/05-14/10621137.shtml"
+      ],
+      [
+        "新华社 · 金沙江大湾",
+        "https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"
+      ],
+      [
+        "开屏新闻 · 纳帕海和高山植物园",
+        "https://www.ccwb.cn/content/202610/23/c930465.html"
+      ],
+      [
+        "OpenStreetMap · G214 线路",
+        "https://www.openstreetmap.org/relation/358995"
+      ]
+    ]
+  },
+  "road-g219": {
+    "title": "怒江美丽公路 · 六库至丙中洛",
+    "shortName": "怒江美丽公路",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G219",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.07,
+      "mobileZoom": 2.89
+    },
+    "lead": "从六库沿怒江往北，两岸的平地时宽时窄。恩感思落的楼房夹在公路和江水之间。过了贡山，怒江绕着山脚兜出第一湾。大弯北面，丙中洛镇的街区靠着西侧山脚，东边的江水又连拐了几道弯。",
+    "aliases": [
+      "G219",
+      "219",
+      "国道219",
+      "219国道",
+      "怒江美丽公路",
+      "G219怒江段",
+      "六库至丙中洛",
+      "六库到丙中洛"
+    ],
+    "members": [
+      {
+        "place": "liuku",
+        "section": "从六库沿江北上",
+        "overviewPriority": true,
+        "mapLabel": "六库",
+        "labelSide": "right"
+      },
+      {
+        "place": "engansiluo",
+        "section": "从六库沿江北上",
+        "mapLabel": "恩感思落",
+        "labelSide": "left"
+      },
+      {
+        "place": "pihe",
+        "section": "从六库沿江北上",
+        "mapLabel": "匹河",
+        "labelSide": "right"
+      },
+      {
+        "place": "fugong",
+        "section": "从六库沿江北上",
+        "overviewPriority": true,
+        "mapLabel": "福贡",
+        "labelSide": "left"
+      },
+      {
+        "place": "shiyueliang",
+        "section": "从福贡到贡山",
+        "labelSide": "right"
+      },
+      {
+        "place": "naba",
+        "section": "从福贡到贡山",
+        "mapLabel": "普拉底"
+      },
+      {
+        "place": "ugong",
+        "section": "从福贡到贡山",
+        "overviewPriority": true,
+        "mapLabel": "贡山",
+        "labelSide": "left"
+      },
+      {
+        "place": "bing",
+        "section": "过第一湾到丙中洛",
+        "overviewPriority": true,
+        "mapLabel": "怒江第一湾",
+        "labelSide": "right"
+      },
+      {
+        "place": "bing-town",
+        "section": "过第一湾到丙中洛",
+        "labelSide": "left"
+      }
+    ],
+    "sources": [
+      [
+        "云南网 · 国道 219 怒江段",
+        "https://nujiang.yunnan.cn/system/2026/03/26/033934660.shtml"
+      ],
+      [
+        "云南省公路局 · 怒江大峡谷",
+        "https://jtyst.yn.gov.cn/xyxw/202601/t20260105_3431033.html"
+      ],
+      [
+        "OpenStreetMap · G219 线路",
+        "https://www.openstreetmap.org/relation/208078"
+      ]
+    ]
+  },
+  "road-s434": {
+    "title": "省道 434 · 康定至塔公",
+    "shortName": "省道 434",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "S434",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.6,
+      "mobileZoom": 1.96
+    },
+    "lead": "从康定老城溯雅拉河往北，过中谷村，公路折回西南，爬到红海子旁。翻过雅拉山口，从省道转出去能到康定机场和跑道边的斯丁措。往塔公走，路旁的草坡一直铺到青绕神山脚下。",
+    "aliases": [
+      "S434",
+      "434",
+      "省道434",
+      "434省道",
+      "塔北路",
+      "康定至塔公",
+      "康定到塔公",
+      "塔公至康定",
+      "康定机场路口"
+    ],
+    "members": [
+      {
+        "place": "kangding",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true,
+        "mapLabel": "康定老城"
+      },
+      {
+        "place": "erdao-spring",
+        "section": "沿雅拉河上山"
+      },
+      {
+        "place": "muge-junction",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true,
+        "mapLabel": "木格措岔口"
+      },
+      {
+        "place": "zhonggu",
+        "section": "沿雅拉河上山",
+        "overviewPriority": true
+      },
+      {
+        "place": "honghaizi",
+        "section": "从红海子翻过雅拉山口",
+        "overviewPriority": true,
+        "mapLabel": "红海子"
+      },
+      {
+        "place": "yala-pass",
+        "section": "从红海子翻过雅拉山口"
+      },
+      {
+        "place": "kangding-airport",
+        "section": "从省道转往机场和湖边",
+        "mapLabel": "康定机场"
+      },
+      {
+        "place": "sidingcuo",
+        "section": "从省道转往机场和湖边",
+        "overviewPriority": true
+      },
+      {
+        "place": "qingrao",
+        "section": "沿草坡往塔公",
+        "overviewPriority": true,
+        "mapLabel": "青绕观景台"
+      },
+      {
+        "place": "tagong",
+        "section": "沿草坡往塔公",
+        "overviewPriority": true,
+        "mapLabel": "塔公草原"
+      }
+    ],
+    "sources": [
+      [
+        "甘孜州 · 塔北路沿线",
+        "https://www.ganzitv.com/cms/a/132349000/content"
+      ],
+      [
+        "雅拉乡 · 中谷村",
+        "https://www.kangding.gov.cn/xzdt/article/610557"
+      ],
+      [
+        "《旅游》· 雅拉山口到塔公",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24699"
+      ],
+      [
+        "甘孜州传媒中心 · 机场旁的斯丁措",
+        "https://www.ganzitv.com/cms/a/167794006/content"
+      ],
+      [
+        "OpenStreetMap · S434 线路",
+        "https://www.openstreetmap.org/relation/14953102"
+      ]
+    ]
+  },
+  "road-g317": {
+    "title": "川藏北线 · 炉霍至德格",
+    "shortName": "川藏北线",
+    "area": "regional",
+    "regionalScale": true,
+    "road": "G317",
+    "composition": {
+      "side": 180,
+      "angle": 65,
+      "desktopZoom": 1.6,
+      "mobileZoom": 1.96
+    },
+    "lead": "从炉霍城北的寿灵寺俯看，达曲绕着山脚流过县城。沿国道 317 往西，在卡萨湖南面的山坡上又能俯看整片湖水。过甘孜、马尼干戈，公路从新路海北面进入雀儿山隧道，出了隧道再下到德格。",
+    "aliases": [
+      "G317",
+      "317",
+      "国道317",
+      "317国道",
+      "川藏北线",
+      "317川藏北线",
+      "川藏公路北线",
+      "炉霍至德格",
+      "炉霍到德格"
+    ],
+    "members": [
+      {
+        "place": "shouling",
+        "section": "从炉霍城北到卡萨湖"
+      },
+      {
+        "place": "luhuo",
+        "section": "从炉霍城北到卡萨湖",
+        "overviewPriority": true,
+        "mapLabel": "炉霍"
+      },
+      {
+        "place": "kasa-lake",
+        "section": "从炉霍城北到卡萨湖",
+        "overviewPriority": true
+      },
+      {
+        "place": "kasa-view",
+        "section": "从炉霍城北到卡萨湖",
+        "mapLabel": "卡萨湖观景台"
+      },
+      {
+        "place": "gesar-city",
+        "section": "穿过甘孜县的雅砻江河谷"
+      },
+      {
+        "place": "garze-town",
+        "section": "穿过甘孜县的雅砻江河谷",
+        "overviewPriority": true
+      },
+      {
+        "place": "manigango",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "马尼干戈"
+      },
+      {
+        "place": "yulongcuo",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "新路海"
+      },
+      {
+        "place": "chola-east",
+        "section": "从马尼干戈到德格",
+        "mapLabel": "雀儿山隧道东端"
+      },
+      {
+        "place": "dege-town",
+        "section": "从马尼干戈到德格",
+        "overviewPriority": true,
+        "mapLabel": "德格"
+      }
+    ],
+    "sources": [
+      [
+        "国家公路网规划 · 国道 317",
+        "https://www.ndrc.gov.cn/xxgk/zcfb/ghwb/202207/P020220712348051707026.pdf#page=40"
+      ],
+      [
+        "中国自驾地理 · 川藏北线",
+        "https://www.bjnews.com.cn/detail/1761312888019541.html"
+      ],
+      [
+        "四川在线 · 充古乡卡萨湖",
+        "https://sichuan.scol.com.cn/ggxw/202408/82593006.html"
+      ],
+      [
+        "OpenStreetMap · G317 线路",
+        "https://www.openstreetmap.org/relation/215491"
       ]
     ]
   }

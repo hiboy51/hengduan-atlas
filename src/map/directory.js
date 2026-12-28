@@ -69,7 +69,11 @@ const localPlaceTerms=Object.fromEntries(Object.entries(places).map(([id,[name]]
 // A member that already has a standalone destination still needs its shorter map name.
 for(const group of Object.values(landmarkGroups)){
   for(const member of group.members){
-    if(member.place) localPlaceTerms[member.place].push(...[member.label,...(member.aliases||[])].map(atlasSearchText));
+    if(!member.place)continue;
+    const [name,kind]=places[member.place];
+    member.label??=name;
+    member.kind??=viewpointRelations[member.place]?'viewpoint':kind;
+    localPlaceTerms[member.place].push(...[member.label,...(member.aliases||[])].map(atlasSearchText));
   }
 }
 
@@ -90,7 +94,8 @@ const groupNames={
   'fugong-valley':'福贡','shiyueliang-valley':'石月亮','bing-villages':'丙中洛'
 };
 function groupDestination(id){
-  return groupNames[id]?groupNames[id]+groupKindLabel:landmarkGroups[id].title;
+  const name=groupNames[id]||landmarkGroups[id].shortName;
+  return name?name+groupKindLabel:landmarkGroups[id].title;
 }
 const groupDirectoryEntries=Object.entries(landmarkGroups).map(([id,group])=>({
   id,group,terms:[group.title,groupDestination(id),...group.aliases].map(atlasSearchText)
@@ -124,7 +129,7 @@ function renderLandmarkDirectory(){
   // The compact directory and the exploration sheet share route membership
   // and order, but have different browsing and duplicate-group rules.
   const search=exploreSearch(placeQuery.value);
-  const order=search.trail||search.filtered?new Map(exploreMatches(search).hits.map(({entry,rank})=>[exploreStopId(entry),rank])):null;
+  const order=search.trail||search.filtered||search.road?new Map(exploreMatches(search).hits.map(({entry,rank})=>[exploreStopId(entry),rank])):null;
   const items=[];
   const entries=[];
   const showGroups=category.value==='all'||category.value==='site';

@@ -334,5 +334,21 @@ const closeupForPlace={
   "baila-upper":"close-songping",
   "songping-white":"close-songping",
   "songping-ink":"close-songping",
-  "songping-long":"close-songping"
+  "songping-long":"close-songping",
+  "erdao-spring":"close-kangding",
+  "muge-junction":"close-muge",
+  "zhonggu":"close-zhonggu",
+  "yala-pass":"close-sidingcuo",
+  "kangding-airport":"close-sidingcuo",
+  "sidingcuo":"close-sidingcuo",
+  "qingrao":"close-yala",
+  "shouling":"close-luhuo",
+  "kasa-lake":"close-kasa-lake",
+  "kasa-view":"close-kasa-lake",
+  "gesar-city":"close-garze",
+  "panda-wolong":"close-panda-wolong",
+  "wolong-town":"close-wolong-town",
+  "haizi-mountain":"close-haizi-sisters",
+  "haizi-sisters":"close-haizi-sisters",
+  "botanic":"close-napa"
 };

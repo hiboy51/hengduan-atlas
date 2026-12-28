@@ -18,13 +18,33 @@ const landmarkGroups={
   yading:{...otherPeakGroups.yading,aliases:['稻城亚丁','亚丁','亚丁三神山','三神山','仙乃日','央迈勇','夏诺多吉','牛奶海','五色海','珍珠海','洛绒牛场','冲古草甸','冲古寺']},
   ...travelGroups
 };
+// The catalogue owns a place. Each group owns only its ordering and framing.
+// Preserve older member IDs because they are part of shared URLs.
+const groupsByPlace=new Map();
+for(const [id,group] of Object.entries(landmarkGroups)){
+  for(const member of group.members){
+    if(!member.place)continue;
+    member.id??=member.place;
+    if(!groupsByPlace.has(member.place))groupsByPlace.set(member.place,[]);
+    groupsByPlace.get(member.place).push({id,group,member});
+  }
+}
 function groupMemberPoint(member){return geographicPlaces[member.place]||member.point;}
 /* @include-line data/vectors/lixiao.js */
 /* @include-line data/vectors/pass-roads.js */
+/* @include-line data/vectors/scenic-roads.js */
 const roadOverlays={lixiao:{approach:lixiaoRoad},...passRoads};
 const projectedRoadSamples=new Map();
 function roadSamples(group){
   if(projectedRoadSamples.has(group)) return projectedRoadSamples.get(group);
+  const segments=scenicRoads[group];
+  if(segments){
+    const samples=segments.map(({line,tunnels})=>({
+      line:line.map(point=>uv(...point)),tunnels
+    }));
+    projectedRoadSamples.set(group,samples);
+    return samples;
+  }
   const {approach,old=[]}=roadOverlays[group];
   const samples=[...approach,old].map(line=>{
     if(group==='lixiao') return line.map(point=>uv(...point));
@@ -123,7 +143,7 @@ const groupMarkers=new Map();
 let renderedGroup=null;
 
 function groupLinksForPlace(place){
-  return Object.entries(landmarkGroups).find(([,group])=>group.members.some(member=>member.place===place));
+  return groupsByPlace.get(place)||[];
 }
 function groupDeparture(){
   const view=rendererCache.get(canvas);
@@ -150,10 +170,10 @@ function returnToLandmarkGroup(){
     });
     return;
   }
-  const linked=groupLinksForPlace(state.place);
+  const [linked]=groupLinksForPlace(state.place);
   if(linked) {
-    const member=linked[1].members.find(item=>item.place===state.place);
-    openLandmarkGroup(linked[0],member?.kind==='viewpoint'?member.id:null);
+    const {id,member}=linked;
+    openLandmarkGroup(id,member.target?member.id:null);
   }
 }
 function opensGroupSightline(member){
@@ -186,7 +206,7 @@ function activateGroupMarker(item){
     if(item.place&&places[item.place]){
       // A pre-existing group sightline already shows the subject. Its
       // "查看观景点" action opens the observation site itself.
-      showPlace(item.place,opensGroupSightline(item)?null:origin.camera);
+      return showPlace(item.place,opensGroupSightline(item)?null:origin.camera,null,origin);
     }else if(opensGroupSightline(item)){
       return openLandmarkGroup(origin.id,item.id,false,true);
     }else{
@@ -203,6 +223,11 @@ function geographyOfGroup(group){
   const center=[(Math.min(...lon)+Math.max(...lon))/2,(Math.min(...lat)+Math.max(...lat))/2];
   const [lx,lz]=world(Math.min(...lon),Math.min(...lat)),[rx,rz]=world(Math.max(...lon),Math.max(...lat));
   return {center,span:Math.hypot(rx-lx,rz-lz)};
+}
+function scenicRoadExtent(id){
+  const group=landmarkGroups[id];
+  const points=group.members.map(groupMemberPoint).concat(scenicRoads[id].flatMap(part=>part.line));
+  return {points,center:geographyOfGroup(group).center};
 }
 // Eye side (degrees clockwise from north) and down-angle of each establishing shot.
 const groupComposition={
@@ -284,7 +309,7 @@ function groupPose(id,member,detail,direction,from=null){
   const group=landmarkGroups[id];
   const {center,span}=geographyOfGroup(group);
   const mobile=compactSection.matches;
-  const composition=groupComposition[id];
+  const composition=groupComposition[id]||group.composition;
   const shrink=group.regionalScale?(mobile?0.82:0.92):1;
   // Closely spaced stops can use one surveyed 10 m tile for the whole group.
   const minimumSpan=group.overviewCore?3:6;
@@ -334,6 +359,14 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
     placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:detail?groupDetailArea(member,group):group.area});
   renderDetails();
   const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
+  if(group.road&&!member){
+    // A landscape phone can have less than 240 px of map height. Fit the
+    // detours as well as both endpoints, with room for the marker labels.
+    const {points,center}=scenicRoadExtent(id);
+    const wide=canvas.clientWidth>canvas.clientHeight*1.6;
+    values[2]=fitMapPoints(points,center,values[3],angle,wide?108:values[2],
+      {padX:Math.min(74,canvas.clientWidth*.1),padY:Math.min(84,canvas.clientHeight*.145)});
+  }
   if(groupCloseup()) flyToCloseup(values,angle,groupDetailCore(member));
   else fly(values,!root.hasAttribute('data-atlas-loading'),angle,850,true);
   scrollToMapOnMobile();
@@ -348,7 +381,7 @@ function syncGroupUI(){
   groupDirection.hidden=!member?.target||state.groupDetail;
   groupDirection.setAttribute('aria-pressed',String(Boolean(state.groupDirection)));
   groupDirection.textContent=state.groupDirection?'看周边地形':'观景视角';
-  const destination=state.groupDetail?state.group:state.place&&(state.groupReturn?.id||groupLinksForPlace(state.place)?.[0]);
+  const destination=state.groupDetail?state.group:state.place&&(state.groupReturn?.id||groupLinksForPlace(state.place)[0]?.id);
   const sameReturn=navigationDepth>0&&backTarget?.group===destination&&!backTarget?.member;
   for(const button of groupLinks){
     button.hidden=!destination||sameReturn;
@@ -431,6 +464,13 @@ function renderGroupReading(){
     placeFacts.append(description);
   }else if(elevations.length){
     placeFacts.append(description);
+    if(group.road){
+      const key=document.createElement('p');
+      key.className='group-map-tip';
+      const tunnels=scenicRoads[state.group].some(segment=>segment.tunnels.length);
+      key.textContent='黄线为 '+group.road+' 走向'+(tunnels?'，虚线为隧道':'')+'。图钉标在景物上。';
+      placeFacts.append(key);
+    }
     let list,sectionName;
     for(const [item,elevation] of elevations){
       if(!list||item.section!==sectionName){
@@ -540,9 +580,29 @@ function groupMarkerSlots(x,y,w,h,spread){
     [x-w/2,y-2*h-12],[x-w/2,y+h+12]
   ];
 }
-// Only the surface roads follow the height field. The dashed chord joins
-// portal markers on screen and does not trace a surveyed tunnel alignment.
+// Each trace starts at a verified node. A gap in the source is never drawn
+// as a tunnel. Use the surveyed portal indices to split solid/dashed paths.
+function drawScenicRoad(projected){
+  const strokes=['',''];
+  for(const {line,tunnels} of roadSamples(state.group)){
+    let previous='',edge=0;
+    for(const [i,coords] of line.entries()){
+      const point=projected(...coords,true);
+      const xy=point&&!point.clip?point[0].toFixed(1)+' '+point[1].toFixed(1):'';
+      if(previous&&xy)strokes[edge%2]+='L'+xy;
+      while(tunnels[edge]===i)edge++;
+      if(xy&&(!previous||tunnels[edge-1]===i))strokes[edge%2]+='M'+xy;
+      previous=xy;
+    }
+  }
+  roadPaths[0].setAttribute('d',strokes[0]);
+  roadPaths[1].removeAttribute('d');
+  roadPaths[2].removeAttribute('d');
+  roadPaths[3].setAttribute('d',strokes[1]);
+}
+// In pass comparisons the dashed chord only joins portal markers on screen.
 function drawGroupRoad(projected){
+  if(Object.hasOwn(scenicRoads,state.group))return drawScenicRoad(projected);
   if(!Object.hasOwn(roadOverlays,state.group)){
     for(const path of roadPaths) if(path.hasAttribute('d')) path.removeAttribute('d');
     return;
@@ -583,7 +643,7 @@ function drawGroupMarkers(projected){
   const roads=drawGroupRoad(projected);
   const width=canvas.clientWidth,height=canvas.clientHeight;
   const occupied=mapLabelObstacles();
-  const onRoad=Object.hasOwn(passRoads,state.group);
+  const onRoad=Object.hasOwn(passRoads,state.group)||Boolean(group.road);
   const positions=new Map(group.members.map(item=>[item.id,projected(...uv(...groupMemberPoint(item)),onRoad)]));
   const anchor=active?.target&&positions.get(active.id);
   const subject=active?.target&&positions.get(active.target);

@@ -2,6 +2,8 @@
 // Add alternative readings to the entry aliases or extraAliases. Keep 雀儿山 as que + er + shan for qes.
 // Spoken contractions such as quershan belong to the matching place, not to the character table.
 const atlasPinyin={
+  充:'chong',卧:'wo',姐:'jie',植:'zhi',歌:'ge',浴:'yu',渔:'yu',灵:'ling',物:'wu',耿:'geng',苑:'yuan',莎:'sha',跑:'pao',
+  共:'gong',沪:'hu',爬:'pa',童:'tong',话:'hua',驾:'jia',
   告:'gao',图:'tu',报:'bao',省:'sheng',节:'jie',
   蜡:'la',较:'jiao',团:'tuan',
   屋:'wu',杰:'jie',板:'ban',殿:'dian',相:'xiang',类:'lei',紫:'zi',角:'jiao',齐:'qi',

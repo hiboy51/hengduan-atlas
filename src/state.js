@@ -130,6 +130,7 @@ function readingLinkKey(node){
   if(node.matches('.trip-article')) return 'article';
   if(node.dataset.tripTarget) return (node.closest('.column-section')?.id||'place')+':'+node.dataset.tripTarget;
   if(node.dataset.groupSelect) return 'group:'+node.dataset.groupSelect;
+  if(node.dataset.relatedGroup) return 'related-group:'+node.dataset.relatedGroup;
   if(node.dataset.nearby) return 'nearby:'+node.dataset.nearby;
   return null;
 }

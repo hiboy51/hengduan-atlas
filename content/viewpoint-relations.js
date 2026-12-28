@@ -259,5 +259,40 @@ const viewpointRelations={
     "core": "core-diexi",
     "angle": 47,
     "zoom": 344
+  },
+  "shouling": {
+    "label": "寿灵寺",
+    "target": "luhuo",
+    "subject": "炉霍县城",
+    "explanation": "向南偏西俯看，河对岸的街道从山脚一直铺到水边。",
+    "source": "https://www.luhuo.gov.cn/lylx/article/304405",
+    "area": "close-luhuo",
+    "core": "core-luhuo",
+    "angle": 47,
+    "zoom": 338
+  },
+  "kasa-view": {
+    "label": "卡萨湖观景台",
+    "target": "kasa-lake",
+    "subject": "卡萨湖",
+    "explanation": "往北偏西看，湖对岸的房屋和田地沿山脚铺开。",
+    "source": "https://www.8264.com/youji/5724556.html",
+    "area": "close-kasa-lake",
+    "core": "core-kasa-lake",
+    "angle": 42,
+    "zoom": 213
+  },
+  "qingrao": {
+    "label": "青绕神山观景台",
+    "point": [
+      101.6939,
+      30.3143
+    ],
+    "subject": "青绕神山一带的岩脊",
+    "explanation": "往东北偏东看，隔着谷地，草坡上方露出一列灰白色的岩脊。",
+    "source": "https://you.ctrip.com/travels/754/4071780.html",
+    "area": "close-yala",
+    "angle": 29,
+    "zoom": 49
   }
 };

@@ -261,17 +261,19 @@ function mapFallback(canvas,area,model,range,bottomInset){
   const reach=model&&overviewScene()&&!state.extent&&state.indexRiver&&riverReachFor(state.reach,state.indexRiver);
   let scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
   let cx=.5,cy=.5,targetY=height/2;
-  if(reach){
-    // Fit the same river bends and anchors as in the perspective view.
-    const {points,center}=riverReachPoints(reach);
+  const road=selectedGroup()?.road&&!state.placeContext&&!groupCloseup();
+  if(reach||road){
+    // Use the same bends, portals and off-road stops as the perspective view.
+    const {points,center}=road?scenicRoadExtent(state.group):riverReachPoints(reach);
     const [gx,gz]=world(...center);
     const px=image.width/(area.x1-area.x0),py=image.height/(area.z1-area.z0);
     const dx=2*Math.max(...points.map(p=>Math.abs(world(...p)[0]-gx)))*px;
     const dy=2*Math.max(...points.map(p=>Math.abs(world(...p)[1]-gz)))*py;
     const ratio=canvas.height/canvas.clientHeight;
-    const top=(compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
-    const bottom=(compactSection.matches?32:102)*ratio;
-    scale=Math.min(Math.max(1,canvas.width-(reach.paths?80:144)*ratio)/dx,Math.max(1,height-top-bottom)/dy);
+    const top=(road?Math.min(96,canvas.clientHeight*.22):compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
+    const bottom=(road?Math.min(90,canvas.clientHeight*.17):compactSection.matches?32:102)*ratio;
+    const gutter=road?Math.min(144,canvas.clientWidth*.25):reach.paths?80:144;
+    scale=Math.min(Math.max(1,canvas.width-gutter*ratio)/dx,Math.max(1,height-top-bottom)/dy);
     cx=(gx-area.x0)/(area.x1-area.x0);
     cy=(gz-area.z0)/(area.z1-area.z0);
     targetY=(top+height-bottom)/2;
@@ -1265,7 +1267,8 @@ function drawTerrain(canvas,camera,options={}){
   const parent=needsPhoto&&options.area?.startsWith('close-')?demSource[options.area]:null;
   const waitForParent=parent?.bundle&&!parent.height&&!pendingSceneLayers.get(parent.bundle)?.failed;
   const widePhoto=needsPhoto&&(!waitForParent||view.images.has('overview-context'))?getOptical(view,getOverviewContext()):null;
-  const regionalPhoto=needsPhoto&&zoom>=8&&(!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
+  const regionalPhoto=needsPhoto&&(zoom>=8||options.group&&options.area===region.id)&&
+    (!waitForParent||view.images.has(region.id))?getOptical(view,region):null;
   if(options.scenic&&options.area!==options.departureArea) terrainLayerReady(options.area);
   const detail=options.departureArea?getArea(options.departureArea):
     options.reachArea&&(!view||zoom>=18)?getArea(options.reachArea):

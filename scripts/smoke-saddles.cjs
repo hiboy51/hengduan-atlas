@@ -4,6 +4,8 @@ const path=require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const input=fs.readFileSync(path.join(__dirname,'../content/saddle-data.js'),'utf8');
 const saddles=JSON.parse(input.slice(input.indexOf('=')+1).trim().replace(/;$/,''));
+const catalogue=fs.readFileSync(path.join(__dirname,'../content/extra-landmarks.js'),'utf8');
+const places=JSON.parse(catalogue.slice(catalogue.indexOf('=')+1).trim().replace(/;$/,''));
 const base=new URL(process.argv[2]||'http://127.0.0.1:8765/web/');
 const timeout=24000;
 const device=process.argv[3]||'all';
@@ -20,9 +22,10 @@ async function testSaddles(browser,viewport){
     for(const [id,data] of Object.entries(saddles)){
       const hash='#place='+id+(dual.includes(id)?'&view=saddle':'');
       await page.goto(new URL(hash,base).href,{waitUntil:'commit',timeout});
-      await page.waitForFunction(({id,hash,canvas})=>location.hash===hash&&
-        document.querySelector(canvas)?.dataset.core==='core-'+id&&
-        document.querySelector('#hengduan-atlas:not([data-atlas-loading])'),{id,hash,canvas},{timeout,polling:100}).catch(async error=>{
+      const core='core-'+(places[id].sharedCore||id);
+      await page.waitForFunction(({core,hash,canvas})=>location.hash===hash&&
+        document.querySelector(canvas)?.dataset.core===core&&
+        document.querySelector('#hengduan-atlas:not([data-atlas-loading])'),{core,hash,canvas},{timeout,polling:100}).catch(async error=>{
         const state=await page.evaluate(canvas=>({hash:location.hash,core:document.querySelector(canvas)?.dataset.core,
           imagery:document.querySelector(canvas)?.dataset.imagery,
           active:document.visibilityState,loading:document.querySelector('#hengduan-atlas')?.hasAttribute('data-atlas-loading')}),canvas).catch(()=>null);
@@ -41,7 +44,7 @@ async function testSaddles(browser,viewport){
           angle:history.state.atlas.camera.angle,hidden:graphic.hidden,
           labels:[...graphic.querySelectorAll('.saddle-marker b')].filter(valid).map(x=>x.textContent),
           profile:document.querySelector('.saddle-profile').hidden?null:document.querySelector('.saddle-profile figcaption').textContent,
-          lines:[...graphic.querySelectorAll('.saddle-ridge,.saddle-cross')].map(line=>line.getAttribute('d')),
+          lines:['.saddle-ridge','.saddle-cross'].map(selector=>graphic.querySelector(selector)?.getAttribute('d')),
           offered:[...document.querySelectorAll('.saddle-controls:not([hidden]) button:not([hidden])')].map(x=>x.textContent),
           guidance:document.querySelector('.saddle-reading h2').textContent,
           overflow:[...document.querySelectorAll('.saddle-controls:not([hidden]),.saddle-controls:not([hidden]) button:not([hidden])')].some(el=>el.scrollWidth>el.clientWidth+1),
@@ -88,7 +91,8 @@ async function testSaddles(browser,viewport){
       }
     }
     assert.deepEqual(errors,[]);
-    console.log(viewport.width+'px: '+Object.entries(saddles).filter(([,value])=>value).length+' saddle views, one honest fallback, and both dual-use category flows');
+    const count=Object.values(saddles).filter(Boolean).length;
+    console.log(viewport.width+'px: '+count+' saddle views, '+(Object.keys(saddles).length-count)+' satellite fallbacks, and both dual-use category flows');
   }finally{await page.close();}
 }
 (async()=>{
