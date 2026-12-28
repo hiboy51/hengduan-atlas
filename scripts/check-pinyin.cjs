@@ -22,7 +22,7 @@ class DistinctStops extends Map{
 runInNewContext(read('content/exploration-trails.js'),{Map:DistinctStops});
 
 // Evaluate the same static indexes used by both directories without a browser or network.
-const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos}=runInNewContext([
+const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,journeyGuide,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos}=runInNewContext([
   section('src/atlas.js','/* @include content/catalog.js','/* @include src/map/elevations.js'),
   read('content/landmark-geography.js'),
   read('content/viewpoint-relations.js'),
@@ -33,10 +33,11 @@ const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,r
   section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
   section('src/map/directory.js','const extraAliases','function groupDirectoryLink'),
   section('src/explore.js','const exploreEntries','function exploreSnapshot'),
-  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos})'
+  '({atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,regionalTrails,journeyGuide,findTrail,exploreFilterTerms,exploreSearch,exploreMatches,exploreStopId,photoSelection,stationPhotos})'
 ].join('\n'),{category:{add(){}},Option:class{}});
 
 const vocabulary=[
+  ...journeyGuide.destinations.map(([,label])=>label),
   ...exploreEntries.flatMap(({name,terms})=>[name,...terms]),
   ...travelTrails.flatMap(t=>[...t.terms,...Array.from(t.stops.values(),s=>s.caption)]),
   ...regionalTrails.map(t=>t.title),...Object.values(exploreFilterTerms).flat()
@@ -156,6 +157,33 @@ for(const trail of travelTrails){
 }
 function results(query,kind){
   return Array.from(exploreMatches(exploreSearch(query),kind).hits,hit=>exploreStopId(hit.entry));
+}
+// The guide can only select existing destinations and ordered subsets of
+// reviewed routes. Its short names must work in the normal search as well.
+assert.deepEqual(JSON.parse(read('docs/audit-west/guide.json')).map(item=>item.id),[
+  ...journeyGuide.destinations.map(([id])=>id),...journeyGuide.routes.map(key=>'trail:'+key)
+],'Guide selection must have review evidence in display order');
+for(const values of [journeyGuide.routes,...[0,1].map(i=>journeyGuide.destinations.map(pair=>pair[i]))]){
+  assert.ok(values.length&&values.every(Boolean));
+  assert.equal(new Set(values).size,values.length,'Duplicate shortcut');
+}
+for(const [id,label] of journeyGuide.destinations){
+  assert.ok(destinations.has(id),'Unknown shortcut '+id);
+  for(const spelling of [label,...[false,true].map(short=>Array.from(label,c=>short?atlasPinyin[c][0]:atlasPinyin[c]).join(''))])
+    assert.ok(results(spelling).includes(id),spelling+' should find '+id);
+}
+const highlights=new Set();
+for(const key of journeyGuide.routes){
+  const route=travelTrails.find(t=>t.key===key);
+  assert.ok(route&&regionalTrails.filter(region=>region.routes.includes(route.title)).length===1,'Unknown route '+key);
+  for(const id of journeyGuide.stops[key].split(' '))highlights.add(id);
+}
+assert.deepEqual(new Set(Object.keys(journeyGuide.cues)),highlights,'Missing or unused observation');
+for(const [key,list] of Object.entries(journeyGuide.stops)){
+  const route=travelTrails.find(t=>t.key===key),ids=list.split(' ');
+  assert.ok(route&&ids.length>1&&ids.length<route.stops.size,'Invalid main stops for '+key);
+  assert.deepEqual(ids,[...route.stops.keys()].filter(id=>ids.includes(id)),key+' main stops must be in travel order');
+  assert.deepEqual(ids,results(route.title).filter(id=>ids.includes(id)),key+' visible stops');
 }
 assert.deepEqual(results('道孚至德格 聚落'),['daofu','luhuo','garze-town','manigango','dege-town']);
 assert.deepEqual(results('g317 另看旧垭口'),['chola-old-pass']);

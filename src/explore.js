@@ -20,10 +20,14 @@ exploreDialog.innerHTML=`
       <button type="button" data-photo-clear aria-label="清空实拍筛选" hidden>清空筛选</button>
     </div>
     <div id="explore-photos" hidden></div>
-    <nav class="explore-trails" aria-label="路线与主题"></nav>
+    <nav class="explore-trails" aria-label="目的地、游线与主题"></nav>
     <div class="explore-types" aria-label="地标分类" role="group"></div>
-    <div class="explore-summary"><span role="status"></span><button type="button" data-reset>返回分类</button></div>
-    <div class="explore-results"></div>
+    <div class="explore-summary">
+      <span role="status"></span>
+      <button type="button" data-stops-toggle aria-expanded="false" aria-controls="atlas-stops" hidden></button>
+      <button type="button" data-reset>返回分类</button>
+    </div>
+    <div class="explore-results" id="atlas-stops"></div>
     <details><summary>图片来源与许可 · 版面裁切</summary></details>
   </div>`;
 root.append(exploreDialog);
@@ -36,11 +40,14 @@ const exploreList=exploreDialog.querySelector('.explore-results');
 const exploreTypes=exploreDialog.querySelector('.explore-types');
 const exploreClear=exploreDialog.querySelector('[data-clear]');
 const exploreReset=exploreDialog.querySelector('[data-reset]');
+const stopToggle=exploreDialog.querySelector('[data-stops-toggle]');
 const exploreLabels={all:'全部',...Object.fromEntries(Object.entries(types).map(([id,[name]])=>[id,id==='lake'?'湖泊':name])),cluster:groupKindLabel};
 const exploreCovers={site:'tiger',peak:'kawagebo',lake:'five-flower-lake',ice:'hailuo',pass:'zheduo-pass',viewpoint:'feilai-view',town:'liuku',cluster:'jiuzhai-shuzheng'};
 let exploreKind='all';
 let exploreBrowse=false;
 let explorePhoto=null;
+let shortTrail=null;
+let trailOrigin=null;
 let lastExplore=null;
 let freshExplore=false;
 
@@ -222,13 +229,19 @@ function exploreMatches({query,trail,tests,filtered},kind='all',photo=null){
   return {hits,otherHits};
 }
 
+// A direct lookup or a filter always searches the whole journey. Old shared
+// addresses keep their original list. Only an explicit short view opts in.
+function mainStops(search,kind,photo){
+  return kind==='all'&&!photo&&!search.tests.length&&search.trail&&journeyGuide.stops[search.trail.key];
+}
 // Links carry only known route keys, category names and section headings.
 // Free-form input and the map behind the dialog stay in this tab's history.
 function exploreRoute(){
   if(!exploreDialog.open)return null;
-  const {trail,tests}=exploreSearch(exploreInput.value);
+  const search=exploreSearch(exploreInput.value),{trail,tests}=search;
   if(!trail&&(!explorePhoto||exploreInput.value.trim()))return null;
   const route=new URLSearchParams(trail?{trail:trail.key}:{});
+  if(trail&&shortTrail===trail.key&&mainStops(search,exploreKind,explorePhoto))route.set('stops','main');
   for(const {kind,section} of tests){
     if(kind&&!route.has('filter'))route.set('filter',kind);
     else if(section&&!route.has('part'))route.set('part',section);
@@ -250,11 +263,14 @@ function sharedExplore(route){
   const terms=trail?[trail.title]:[];
   if(trail&&part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
   if(trail&&Object.hasOwn(exploreFilterTerms,filter))terms.push(exploreFilterTerms[filter][0]);
-  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',photo,browse:true,scroll:0};
+  const shortTrail=route.get('stops')==='main'&&trail&&journeyGuide.stops[trail.key]&&
+    !category&&!photo&&terms.length===1?trail.key:null;
+  return {query:terms.join(' '),kind:Object.hasOwn(exploreLabels,category)?category:'all',photo,browse:true,scroll:0,shortTrail};
 }
 function exploreSnapshot(){
   if(!exploreDialog.open) return null;
   return {fresh:freshExplore,selected:selectedResult,query:exploreInput.value,kind:exploreKind,
+    shortTrail,trailOrigin,moreTrails:!otherTrails.hidden,
     photo:explorePhoto,photoOpen:!photoOptions.hidden,browse:exploreBrowse,...savedList.snapshot()};
 }
 function restoreExplore(saved){
@@ -276,6 +292,9 @@ function restoreExplore(saved){
   exploreInput.value=saved.query;
   exploreKind=saved.kind;
   exploreBrowse=saved.browse;
+  shortTrail=saved.shortTrail||null;
+  trailOrigin=saved.trailOrigin||null;
+  showOtherTrails(Boolean(saved.moreTrails));
   explorePhoto=photoSelection(saved.photo?.role,saved.photo?.media);
   photoOptions.hidden=!saved.photoOpen;
   savedList.prepare(saved);
@@ -286,7 +305,8 @@ function restoreExplore(saved){
   }
   exploreTrigger.setAttribute('aria-expanded','true');
   savedList.restore(saved);
-  const previous=!saved.list&&exploreList.querySelector('[aria-current=true]');
+  const previous=!saved.list&&(exploreList.querySelector('[aria-current=true]')||
+    trailNav.querySelector('[aria-current=true]'));
   if(previous){
     const row=previous.getBoundingClientRect(),list=exploreScroll.getBoundingClientRect();
     if(row.top<list.bottom&&row.bottom>list.top) previous.focus({preventScroll:true});
@@ -341,6 +361,7 @@ for(const [dimension,label,options] of [['role','照片',photoRoles],['media','�
     button.addEventListener('click',()=>{
       if(button.getAttribute('aria-pressed')==='true')return;
       explorePhoto={role:'any',media:'has',...explorePhoto,[dimension]:key};
+      shortTrail=null;
       renderExplore();
       saveNavigationSnapshot();
     });
@@ -373,13 +394,27 @@ function renderExplore(){
   exploreScroll.scrollTop=0;
   const status=exploreDialog.querySelector('[role=status]');
   exploreReset.textContent=browsing?'返回分类':'全部地标 ↗';
+  stopToggle.hidden=true;
+  for(const [entry,button] of classicButtons){
+    if(!browsing&&resultKey(entry)===selectedResult)button.setAttribute('aria-current','true');
+    else button.removeAttribute('aria-current');
+  }
   if(!browsing){
     status.textContent='';
     return;
   }
   const {hits,otherHits}=exploreMatches(search,exploreKind,explorePhoto);
+  const main=mainStops(search,exploreKind,explorePhoto);
+  const compact=main&&shortTrail===search.trail.key;
+  const keep=compact?new Set(main.split(' ')):null;
+  if(main){
+    stopToggle.hidden=false;
+    stopToggle.setAttribute('aria-expanded',String(!compact));
+    stopToggle.textContent=compact?'查看全部 '+hits.length+' 处':'只看主要站点';
+  }
   status.textContent=hits.length?(routePack?'离线图集 · ':'')+'找到 '+hits.length+' 条结果':
     routePack?'这份离线图集里没找到地标':'没有匹配的地标';
+  if(keep)status.textContent='主要站点 · '+keep.size+' 处';
   if(!hits.length){
     if(explorePhoto&&(exploreKind==='cluster'||search.tests.some(test=>test.kind==='cluster'))){
       exploreList.textContent='实拍分在各个地标下。清空实拍筛选可看整组。';
@@ -392,6 +427,7 @@ function renderExplore(){
     }else exploreList.textContent=explorePhoto?'换一种照片，或清空实拍筛选再试。':'试试地名、别名或拼音首字母。';
   }
   for(const {entry,stop} of hits){
+    if(keep&&!keep.has(exploreStopId(entry)))continue;
     const row=document.createElement('button');
     if(resultKey(entry)===selectedResult) row.setAttribute('aria-current','true');
     row.type='button';
@@ -406,28 +442,15 @@ function renderExplore(){
       name.append(region,entry.name.slice(split+3));
     }else name.textContent=entry.name;
     const kind=exploreKind==='all'?entry.kinds[0]:exploreKind;
-    caption.textContent=entry.group&&stop?[stop.caption,groupKindLabel,entry.group.members.length+' 处'].filter(Boolean).join(' · '):
+    caption.textContent=keep&&stop?.caption?(journeyGuide.cues[exploreStopId(entry)]||stop.caption):
+      entry.group&&stop?[stop.caption,groupKindLabel,entry.group.members.length+' 处'].filter(Boolean).join(' · '):
       kind==='cluster'?entry.group.members.length+' 处地标':[stop?.caption||exploreLabels[kind],stop?.caption?.startsWith('望')?exploreLabels[kind]:entry.note].filter(Boolean).join(' · ');
     row.append(name,caption);
     row.addEventListener('click',()=>visitExplore(entry));
     exploreList.append(row);
   }
 }
-for(const {title} of travelTrails){
-  const button=document.createElement('button');
-  button.type='button';
-  button.dataset.trail=title;
-  button.textContent=title;
-  button.addEventListener('click',()=>{
-    exploreInput.value=title;
-    exploreKind='all';
-    renderExplore();
-    uiMotion.category(false);
-    exploreReset.focus({preventScroll:true});
-    scheduleNavigationSnapshot();
-  });
-  exploreDialog.querySelector('.explore-trails').append(button);
-}
+/* @include src/guide.js */
 if(routePack){
   const available=kind=>kind==='all'||exploreEntries.some(entry=>entry.kinds.includes(kind));
   for(const option of [...category.options])if(!available(option.value))option.remove();
@@ -473,6 +496,7 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     const change=exploreKind!==kind||!exploreBrowse;
     exploreKind=kind;
     exploreBrowse=true;
+    shortTrail=null;
     renderExplore();
     if(change) uiMotion.category(false);
     scheduleNavigationSnapshot();
@@ -514,22 +538,31 @@ exploreDialog.addEventListener('keydown',event=>{
 exploreInput.addEventListener('compositionstart',()=>{composing=true;});
 exploreInput.addEventListener('compositionend',()=>{
   composing=false;
+  shortTrail=null;
+  trailOrigin=null;
   renderExplore();
   scheduleNavigationSnapshot();
 });
 exploreInput.addEventListener('input',event=>{
   if(composing||event.isComposing) return;
   uiMotion.stop();
+  shortTrail=null;
+  trailOrigin=null;
   renderExplore();
   scheduleNavigationSnapshot();
 });
 exploreClear.addEventListener('click',()=>{
   exploreInput.value='';
+  shortTrail=null;
+  trailOrigin=null;
   renderExplore();
   exploreInput.focus();
   scheduleNavigationSnapshot();
 });
 exploreReset.addEventListener('click',()=>{
+  const origin=trailOrigin;
+  shortTrail=null;
+  trailOrigin=null;
   exploreBrowse=!exploreDialog.classList.contains('explore-browsing');
   explorePhoto=null;
   photoOptions.hidden=true;
@@ -537,6 +570,12 @@ exploreReset.addEventListener('click',()=>{
   exploreInput.value='';
   renderExplore();
   uiMotion.category(!exploreBrowse);
+  if(origin&&!exploreBrowse){
+    exploreScroll.scrollTop=origin.scroll;
+    const route=[...trailNav.querySelectorAll('[data-trail]')].find(n=>n.dataset.trail===origin.title);
+    route?.focus({preventScroll:true});
+    route?.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
   scheduleNavigationSnapshot();
 });
 exploreDialog.querySelector('form').addEventListener('submit',event=>{

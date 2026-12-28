@@ -297,9 +297,12 @@ def nested_urls(data, key=""):
         yield data, key.lstrip("/")
 
 
+SELECTION_TABLES = ("routes", "seasons", "snow", "guide")
+
+
 def citation_locations(*, detailed=False):
     # The trail labels appear in the atlas. Their selection evidence stays in the audit.
-    for name in ("routes", "seasons", "snow"):
+    for name in SELECTION_TABLES:
         path = ROOT / f"docs/audit-west/{name}.json"
         for item in json.loads(path.read_text(encoding="utf-8")):
             if not item.get("basis", "").strip() or not item.get("source"):

@@ -15,7 +15,7 @@ const landmarkGroups={
   },
   gongga:{...GonggaGroup,title:'贡嘎山与周边',aliases:['贡嘎','贡嘎山','贡嘎群峰','贡嘎主峰','雅哈','雅哈垭口','子梅','子梅垭口','冷嘎措','冷噶措']},
   siguniang:{...otherPeakGroups.siguniang,aliases:['四姑娘','四姑娘山','四姑娘山四峰','双桥沟','长坪沟','海子沟','幺妹峰','大峰','二峰','三峰']},
-  yading:{...otherPeakGroups.yading,aliases:['亚丁','亚丁三神山','三神山','仙乃日','央迈勇','夏诺多吉','牛奶海','五色海','珍珠海','洛绒牛场','冲古草甸','冲古寺']},
+  yading:{...otherPeakGroups.yading,aliases:['稻城亚丁','亚丁','亚丁三神山','三神山','仙乃日','央迈勇','夏诺多吉','牛奶海','五色海','珍珠海','洛绒牛场','冲古草甸','冲古寺']},
   ...travelGroups
 };
 function groupMemberPoint(member){return geographicPlaces[member.place]||member.point;}

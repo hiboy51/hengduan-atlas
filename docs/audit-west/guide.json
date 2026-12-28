@@ -1,0 +1,62 @@
+[
+  {
+    "id": "group:jiuzhai",
+    "basis": "九寨沟假期客流有景区分项。群景能直接比较树正沟、日则沟和则查洼沟。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101955/202510/dd634d8bc59744db813444a62b8c0587.shtml"
+  },
+  {
+    "id": "group:siguniang",
+    "basis": "四姑娘山有单独公布的假期客流。先看山峰与三沟，再选择具体沟谷。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c101955/202510/dd634d8bc59744db813444a62b8c0587.shtml"
+  },
+  {
+    "id": "group:yading",
+    "basis": "稻城亚丁是甘孜文旅报道中的重点景区，群景覆盖三座雪山、草甸和海子。",
+    "source": "https://sichuan.scol.com.cn/ggxw/202610/83337785.html"
+  },
+  {
+    "id": "group:yulong",
+    "basis": "云南省林草局规划列出玉龙雪山景区和蓝月谷。首选群景，便于对照雪山与山脚水体。",
+    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
+  },
+  {
+    "id": "group:meili",
+    "basis": "德钦县文旅局介绍当地重点旅游目的地。可在现有群景辨认卡瓦格博和明永冰川。",
+    "source": "https://www.xgll.com.cn/cityMini/site/content/1428220260107160000.html"
+  },
+  {
+    "id": "ranwu-lake",
+    "basis": "文旅厅将然乌湖列入国道 318 游线的独立停靠点。从湖面开始，往西追到出水口。",
+    "source": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html"
+  },
+  {
+    "id": "trail:small",
+    "basis": "短环线按既有顺序从映秀经双桥沟、丹巴、塔公到康定。其他走法留在完整列表。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "trail:large",
+    "basis": "连接川西南北两段的环线用康定、理塘、甘孜、色达与丹巴等城镇定序。",
+    "source": "https://cbgc.scol.com.cn/news/7970655"
+  },
+  {
+    "id": "trail:lixiao",
+    "basis": "州文旅部门有环四姑娘山自驾活动记录，路段按沟口、隧道和小金侧谷地辨认。",
+    "source": "https://www.abazhou.gov.cn/abazhou/c109757/202502/b71c9c009448407b97dcb0907236e6da.shtml"
+  },
+  {
+    "id": "trail:diqing",
+    "basis": "从丽江北上，先看建塘盆地，再到德钦的梅里雪山观景带。雨崩标作进山支线。",
+    "source": "https://m.yunnan.cn/system/2026/07/15/034083485.shtml"
+  },
+  {
+    "id": "trail:lugu-ring",
+    "basis": "泸沽湖景区有单列的客流和环湖游览设施。选南岸、草海、女神湾和里格等不同岸段。",
+    "source": "https://www.lijiang.cn/article/164840.html"
+  },
+  {
+    "id": "trail:palung",
+    "basis": "国道 318 的然乌至波密段在文旅厅行程中单列。保留米堆沟岔路与回到国道的位置。",
+    "source": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html"
+  }
+]

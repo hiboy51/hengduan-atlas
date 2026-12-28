@@ -94,4 +94,12 @@ async function checkViewport(browser,width,run,limit=240000){
   try{await Promise.race([run(browser,width),deadline])}
   finally{clearTimeout(timer)}
 }
-module.exports={checkMapClick,checkReadingClick,checkImageDecode,pressFrom,checkViewport};
+// The original coverage follows every stop, including the side trips.
+async function openFullTrail(dialog,title,press){
+  const link=dialog.locator('[data-trail="'+title+'"]');
+  if(!await link.isVisible())await press(dialog.locator('[data-more-trails]'));
+  await press(link);
+  const showAll=dialog.locator('[data-stops-toggle][aria-expanded=false]');
+  if(await showAll.isVisible())await press(showAll);
+}
+module.exports={openFullTrail,checkMapClick,checkReadingClick,checkImageDecode,pressFrom,checkViewport};

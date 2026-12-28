@@ -1,4 +1,5 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {openFullTrail}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
@@ -70,7 +71,7 @@ async function check(browser,width){
     if(mobile)await page.addStyleTag({content:'html{font-size:135%!important}'});
     for(const [name,count,id] of [['川西大环线',24,'xinlong'],['川西小环线',small.length,'balang-pass'],['赏秋',24,'qisehai'],
       ['雪山名胜',20,'siguniang-da'],['观雪山',18,'maobiliang'],['高原草甸',8,'luorong'],['海子',lakes.length,'genie-eye']]){
-      await dialog.locator('[data-trail="'+name+'"]').click();
+      await openFullTrail(dialog,name,press);
       assert.equal(await rows.count(),count,name);
       assert.deepEqual(await order(),reviewed(name),name);
       assert.equal(await row(id).count(),1,id);

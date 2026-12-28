@@ -81,7 +81,14 @@ const layout=async(browser,width)=>{
     await click(start);
     await click('[data-trail="理小路"]');
     const trail='#trail=lixiao';
+    if(!pack){
+      await at(trail+'&stops=main');
+      assert.equal(await q('[data-destination="zhuangfang"]').count(),0);
+      await click('[data-stops-toggle]');
+    }
     await at(trail);
+    assert.equal(await q('#atlas-explore [data-destination]').count(),18);
+    assert.equal(await q('[data-destination="zhuangfang"]').count(),1);
     await openList();
     await q('.saved-empty').waitFor();
     await shot('empty');
