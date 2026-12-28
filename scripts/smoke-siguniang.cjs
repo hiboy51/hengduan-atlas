@@ -1,3 +1,4 @@
+const {checkImageDecode}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
@@ -18,13 +19,17 @@ async function check(browser,width){
     const facts=page.locator('#ha-place-facts');
     await facts.waitFor();
     assert.equal(await facts.locator('[data-reference-role]').count(),0,label);
-    assert.equal(await facts.locator('figure.photo').count(),kind==='embedded'?1:0,label);
-    if(kind==='embedded'){
+    if(kind==='embedded'||label==='siguniang'||label==='maobiliang'){
+      assert.equal(await facts.locator('figure.photo').count(),1,label);
       const image=facts.locator('figure.photo img');
       await image.scrollIntoViewIfNeeded();
-      await image.evaluate(img=>img.decode());
-      assert.ok((await image.getAttribute('alt')).includes('双桥沟'));
+      await checkImageDecode(image,30000);
+      assert.ok((await image.getAttribute('alt')).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'双桥沟'));
+      if(label==='maobiliang')assert.equal(await facts.locator('[data-photo-kind=observation] img').count(),1);
     }else{
+      assert.equal(await facts.locator('figure.photo').count(),0,label);
+    }
+    if(kind!=='embedded'){
       const links=page.locator('#ha-knowledge .article-references .external-photo-list li > a[data-reference-role="'+kind+'"]');
       assert.ok(await links.count(),label);
       assert.ok((await links.first().textContent()).includes(label==='maobiliang'?'猫鼻梁':label==='siguniang'?'幺妹峰':'长坪沟'));

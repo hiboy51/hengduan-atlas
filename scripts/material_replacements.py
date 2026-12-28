@@ -57,6 +57,13 @@ def inventory():
 def roles(scope):
     """Compare the subject and view, independently of where a picture is hosted."""
     scope = scope.removeprefix('use/').partition('@')[0]
+    # imageFigure resolves a chapter's cover to a local photograph before
+    # falling back to the same landmark's central satellite tile.
+    if scope.startswith('chapter/'):
+        cover, sep, subject = scope.partition('/cover/satellite/')
+        place, _, tile = subject.partition('/')
+        if sep and place and tile == 'core-' + place:
+            return {(f'{cover}/cover/landmark/{place}', None)}
     if scope.startswith('satellite/') and scope.count('/') == 2:
         # The atlas resolves a central tile by its ID. Its JS bundle can change
         # when a point moves to a new valley. Never equate it with a rim.
@@ -72,8 +79,7 @@ def roles(scope):
         kinds = {'place', 'observation'} if role == 'both' else {role}
         return {(place, kind) for kind in kinds}
     if scope.startswith('landmark/'):
-        place = scope.split('/')[1]
-        return {(place.removesuffix('-view'), 'observation' if place.endswith('-view') else 'place')}
+        return {dates.landmark_photo_role(scope.split('/')[1])}
     return {(scope, None)}
 
 

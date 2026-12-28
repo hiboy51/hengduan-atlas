@@ -1,0 +1,31 @@
+{
+  "reviewed": "2026-12-28",
+  "items": [
+    {
+      "scope": "use/external/balagezong/place@正文第 8 图",
+      "old": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/",
+      "query": "CY Musings Balagezong Grand Canyon Day 07 图注及 WordPress 图片编号",
+      "checked": [
+        "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/",
+        "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537"
+      ],
+      "selected": [
+        "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537"
+      ],
+      "note": "同一篇、同一幅。桌面与窄屏匿名实开 #attachment_37537，均定位到正文第 8 图。原图档名含 20251211_154748，与游记第 7 天对应，拍摄日期由月细化到日。"
+    },
+    {
+      "scope": "use/external/yubeng/place@正文第 2 图",
+      "old": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html",
+      "query": "王傳 雨崩 上村看下村 2024 年 10 月 Blogger 手機版",
+      "checked": [
+        "https://wangchuan0123.blogspot.com/2025/01/blog-post.html",
+        "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1"
+      ],
+      "selected": [
+        "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1"
+      ],
+      "note": "同一篇、同一幅。原站普通版正文固定宽 1200px，改用博客提供的手机版。正文图号、图注、拍摄行程与原文相同，两端重新实看，360px 窗口下图宽 332px。"
+    }
+  ]
+}

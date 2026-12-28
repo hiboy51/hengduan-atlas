@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 from overview_pack import asset, overview_pack, story_photographs
+from photo_sources import validate_attribution
 from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -47,7 +48,13 @@ def expand(path, stack=(), overrides=None):
                 del entry["dateEvidence"]
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
-    text = INCLUDE.sub(insert, path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    # Preserve line numbers and all literals. Only trim leading indentation
+    # in our own scripts without templates or continued strings. Do it before
+    # resolving includes so vendor code and embedded assets are not rewritten.
+    if path.suffix == ".js" and path.is_relative_to(PROJECT / "src") and "`" not in text and "\\\n" not in text:
+        text = re.sub(r"^[ \t]+", "", text, flags=re.M)
+    text = INCLUDE.sub(insert, text)
     if path.suffix == ".css":
         # Keep the web shell small without an extra stylesheet request. Remove
         # only standalone comments and indentation. Preserve /*! ... */ notices,
@@ -84,6 +91,10 @@ PHOTO_SCRIPT = PROJECT / "data/imagery/landmark-photo-runtime.js"
 def landmark_photo_runtime(destination):
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     for key, info in photos.items():
+        validate_attribution(info)
+        # As with external links, retain the capture evidence in the checked
+        # source manifest. The reader needs the date and the complete credit.
+        del info["dateEvidence"]
         payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
         info["src"] = asset(destination, "photo-" + key, "webp", payload)
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"

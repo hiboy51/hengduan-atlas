@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {webURL}=require('./atlas-web.cjs');
-const {pressFrom}=require('./check-interaction.cjs');
+const {checkImageDecode,pressFrom}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const base=webURL(process.argv.slice(2).find(arg=>!arg.startsWith('--')));
 const live=process.argv.includes('--live');
@@ -97,7 +97,7 @@ async function check(browser,width){
       }else{
         await page.waitForFunction(()=>!document.querySelector('.media-original-status').innerText.includes('正在加载')||
           document.querySelector('.media-original-status').hidden);
-        await image.evaluate(el=>el.decode());
+        await checkImageDecode(image,30000);
         await page.screenshot({path:folder+'/'+width+'-'+test+'.jpg'});
         if(test==='live'){
           assert.match(await image.getAttribute('src'),/^blob:/,await q('.media-original-status').innerText());
@@ -139,16 +139,40 @@ async function check(browser,width){
       assert.ok(await q('[data-media-scale]').isEnabled());
       await press(close);await dialog.waitFor({state:'hidden'});
     }
-    // A source-only photograph must stay in the bibliography on both paths.
+    // The old article remains in the bibliography. Only the separately
+    // licensed local image appears in the reading panel and the dialog.
     const group='#group=lixiao&member=daerpu';
     const cited=q('#ha-knowledge .article-references [data-reference-role=place]');
     for(const [route,name,number] of [['#place=seda-town','刘国兴、胥翠、袁军',8],
+      ['#place=leishenwang','听雨-江南',21],['#group=lixiao&member=leishenwang','听雨-江南',21],
       ['#place=daerpu','廖辉、江澜',8],[group,'廖辉、江澜',8]]){
       await page.goto(base+route,{waitUntil:'commit'});
       await page.waitForFunction(route=>history.state?.atlas?.route===route,route);
       await read();
-      assert.equal(await q('#ha-place-facts :is(.landmark-photo,[data-reference-role],[data-original-photo])').count(),0);
-      if(route===group){
+      assert.equal(await q('#ha-place-facts :is([data-reference-role],[data-original-photo])').count(),0);
+      const figure=q('#ha-place-facts .landmark-photo');
+      const embedded=route.endsWith('=daerpu');
+      assert.equal(await figure.count(),embedded?1:0);
+      if(embedded){
+        const credit=await figure.locator('.photo-credit').innerText();
+        for(const part of ['Edge Tung','转载自 Unsplash','2026-02-20','Unsplash License','缩图'])
+          assert.ok(credit.includes(part),credit);
+        const img=figure.locator('img');
+        await img.scrollIntoViewIfNeeded();
+        await checkImageDecode(img,30000);
+        await panel.screenshot({path:folder+'/'+width+'-daerpu'+(route===group?'-group':'')+'.jpg'});
+        await press(figure.locator(':scope > button'));
+        await dialog.waitFor();
+        await checkImageDecode(image,30000);
+        assert.equal(await image.getAttribute('src'),await img.getAttribute('src'));
+        assert.equal(await dialog.locator('.media-link').getAttribute('href'),photos.daerpu.url);
+        assert.equal(await dialog.locator('.media-license').getAttribute('href'),'https://unsplash.com/license');
+        assert.ok((await dialog.locator('.media-byline').innerText()).includes('Edge Tung'));
+        await page.screenshot({path:folder+'/'+width+'-daerpu-dialog.jpg'});
+        await press(close);
+        await dialog.waitFor({state:'hidden'});
+      }
+      if(route.startsWith('#group=')){
         assert.ok(await cited.isHidden());
         await press(q('.group-references summary'));
       }

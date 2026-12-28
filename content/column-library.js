@@ -1,7 +1,7 @@
 const columnSources = {
   daguFieldwork: ["澎湃新闻胥辉、朱轩、吴琪 · 列干多从观景台望见的冰面","https://www.thepaper.cn/newsDetail_forward_34320772"],
   daguFabric: ["谢宜达等 · 达古 17 号冰川的土工布试验，图 1、图 5","https://www.mdpi.com/2072-4292/15/7/1755"],
-  daguUncover: ["封面新闻刘彦君等 · 庄立超和当地人怎样铺膜、收膜","https://cbgc.scol.com.cn/news/6801636"],
+  daguUncover: ["《华西都市报》、封面新闻刘彦君等 · 庄立超和当地人怎样铺膜、收膜","https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川"],
   daguShore: ["澎湃新闻胥辉 · 在泪湖边试造雪机","https://www.thepaper.cn/newsDetail_forward_28640885"],
   daguSnow: ["中国探险协会《牛人》 · 王飞腾谈冬奥会储雪和泪湖的融水","https://caa1993.org.cn/content/20/3057.shtml"],
   daguSnowModel: ["谢宜达等 · 假如给整条 17 号冰川造雪，表 1、图 6","https://pmc.ncbi.nlm.nih.gov/articles/PMC11842560/"],
@@ -50,29 +50,30 @@ const columnSources = {
   gonggaLongshan: ["四川在线 · 海螺沟一带的贡嘎主峰、龙山与中山峰","https://sichuan.scol.com.cn/ggxw/202409/82618049.html"],
   gonggaSides: ["在成都遥望雪山 · 子梅和雅哈两处垭口的贡嘎群峰","https://cbgc.scol.com.cn/news/5431645"],
   yalaSides: ["四川在线 · 八郎生都和云绕雅拉的远近两望","https://sichuan.scol.com.cn/ggxw/202507/83086779.html"],
-  jikayiVisit: ["四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉","https://sichuan.scol.com.cn/ggxw/202612/83372455.html"],
+  jikayiVisit: ["四川在线张立峰、吴聃 · 拥初示范爬独木梯，李宥进了古碉（第 2、3 图）","https://sichuan.scol.com.cn/ggxw/202612/83372455.html"],
   jikayiTools: ["《人民日报》游仪 · 其米巴丹的铁锤和撮泥板","https://paper.people.com.cn/rmrb/pc/content/202602/19/content_30141290.html"],
-  jikayiCorner: ["中新社王鹏 · 丹巴碉楼的石缝和转角处的「过江石」","https://www.chinanews.com/sh/2025/04-09/10396642.shtml"],
+  jikayiCorner: ["《四川日报》吴忧等 · 碉楼转角处的「过江石」","https://epaper.scdaily.cn/shtml/scrb/20251019/1055075.html"],
+  jikayiMason: ["《四川经济日报》杜静等 · 其米巴丹补碉楼、建碉房","https://www.ganzitv.com/cms/a/149971509/content"],
   jikayiHammer: ["《四川日报》邵明亮、张立峰等 · 民居改造，石匠敲了敲新墙","https://epaper.scdaily.cn/shtml/scrb/20261016/1092105.html"],
-  banyouDawn: ["四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213","https://sichuan.scol.com.cn/ggxw/202610/83344499.html"],
+  banyouDawn: ["四川在线李强、黄潇、熊晓雨 · 日出时的班佑河与国道 213（视频下第 2 图）","https://sichuan.scol.com.cn/ggxw/202610/83344499.html"],
   zoigeBanks: ["Shuo Wang 等 · 若尔盖盆地黄河旧河道怎样变成湖和草地","https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2023.1144283/full"],
   zoigeLayers: ["《地理学报》赵嘉雯等 · 从蚯蚓洞到古河床，若尔盖的一处河岸剖面","https://www.geog.com.cn/CN/abstract/article/0375-5444/70269"],
-  baizhaLens: ["中国摄影家协会网朱天羽 · 游客在白扎村拍盐畦","https://www.cpanet.org.cn/detail_news_135711.html"],
-  baizhaAerial: ["中新社薛蒂 · 从空中看白扎村与路边两种形状的盐田","https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"],
+  baizhaLens: ["新华社 Tang Rufeng · 白扎村的房屋、盐畦和木栈道，第 4、5 图","https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"],
   baizhaFields: ["《青海日报》余晖 · 盐畦里的三种颜色与猴子喝泉水的传说","https://www.qhnews.com/newscenter/system/2024/07/08/030236922.shtml"],
   baizhaHands: ["中国西藏网毕然、龙真多吉 · 江羊巴桑手里的白盐","https://wlt.xizang.gov.cn/ztzl_69/wenlv/202508/t20250828_497524.html"],
   baizhaSalt: ["青海新闻网孔令磊 · 猴子舔红土的传说与盐泉取卤","https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"],
   baizhaForest: ["《青海日报》 · 跟随巴麦村的久安到白扎林场看藏猕猴","https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml"],
   baizhaMacaques: ["《青海日报》张多钧、程宦宁、刘程锦 · 白扎林场的藏猕猴","https://www.qhnews.com/newscenter/system/2023/06/05/030029899.shtml"],
   gangtuoBank: ["四川在线吴聃、何海洋 · 从德格隔江看岗托村的红屋顶","https://sichuan.scol.com.cn/spsc/202409/82601150.html"],
-  gangtuoSpans: ["中新网任思雨 · 岗托的吊桥和两座公路桥","https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"],
+  gangtuoSpans: ["《农民日报》李鹏 · 岗托的吊桥和两座公路桥","https://szb.farmer.com.cn/nmrb/html/2026/20260715/20260715_4/nmrb_20260715_13351_4_2077106758006968366.html"],
   gangtuoShop: ["新华社边巴次仁、党黎、格桑朗杰 · 纪念馆里的牛皮筏木架，魏泽潘店里的编织袋","https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html"],
   miduiJourney: ["计毅彪 · 第三次到米堆，过村子看见冰川前的湖","https://k.sina.cn/article_2478804404_93bf8db400101iwne.html"],
   miduiName: ["西藏自治区科技厅 · 米堆冰川与光谢错冰湖的名称","https://sti.xizang.gov.cn/xwdt/gzdt/202309/t20230918_377107.html"],
   miduiSounding: ["Yanjun Che 等 · 光谢错湖底剖面见图 4b、4d，蓄水量估算见图 5 旁的正文","https://www.sciencedirect.com/science/article/pii/S2214581826010025"],
   jinshaBay: ["新华网 · 得荣与德钦交界的金沙江大湾","https://www.news.cn/foto/20240529/ad82d00f94184588944db882173060e0/c.html"],
   baigeMud: ["赵磊、史正涛、叶蕾、喜文飞、苏怀 · 白格洪水过后，奔子栏水文站剖面和沿江采样表","https://www.cjxb.ac.cn/cn/article/doi/10.14027/j.issn.1000-0550.2022.145?viewType=HTML"],
-  duRoad: ["中新网陆希成、刘冉阳 · 从怒江翻高黎贡山到独龙江，驿道、公路与隧道","https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"],
+  duTrail: ["光明日报斯雄 · 从贡山翻过高黎贡山到巴坡","https://news.gmw.cn/2025-04/11/content_37958647.htm"],
+  duRoad: ["中国交通报 · 独龙江公路和高黎贡山隧道","https://jtj.xuancheng.gov.cn/News/show/1581735.html"],
   duValley: ["《人民日报》杨文明 · 五次进独龙江，迪政当村到乡里的路","https://paper.people.com.cn/rmrb/html/2024-01/06/nw.D110000renmrb_20240106_6-04.htm"],
   duPost: ["云南网李寿华 · 子光荣在孔当集市分拣快件，往南北两头送","https://yn.yunnan.cn/system/2026/11/25/034202244.shtml"],
   duPackages: ["《人民日报》李茂颖 · 送进独龙江的牙刷、冰箱和寄出去的蜂蜜","https://paper.people.com.cn/rmrb/pc/attachement/202412/19/0155dd14-2fd8-46ad-a7a5-66a2b5bf6344.pdf#page=1"],
@@ -147,7 +148,6 @@ const columnSources = {
   nangqenBraids: ["青海日报 · 香达镇的扎曲河道","https://www.qhnews.com/newscenter/system/2026/08/10/030595736.shtml"],
   angPaper: ["《青海日报》祁国彪、石成砚 · 扎曲流过的昂赛峡谷","https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html"],
   qamdoBanks: ["新华社 · 昌都两河汇流处的鸟瞰和方位","https://www.news.cn/politics/20250723/56dbf645fd2a44a2be1f9184c53ce8e4/c.html"],
-  qamdo: ["中国新闻网贡确 · 昌都两河汇流与江名","https://www.chinanews.com.cn/tp/2025/09-15/10482465.shtml"],
   zhuka: ["《西藏日报》· 澜沧江河谷里的竹卡村","https://wlt.xizang.gov.cn/xwzx_69/jdxw/202308/t20230816_371114.html"],
   zhukaRoad: ["温凯、平措朗加 · 从江边的如美到觉巴山（第 1 版）","https://e.xzxw.com/xzrb/202603/22/a6de03bd-0905-4a5c-bcaa-43bf87917aee.pdf#page=1"],
   shiguPlace: ["周津 · 石鼓湾与金沙江的走向","https://www.lijiang.cn/news/depth/article/154628.html"],
@@ -166,7 +166,8 @@ const columnSources = {
   cuopuMud: ["刘梦佳等 · 措普湖湖底近两百年的沉积记录","https://cjournal.hep.com.cn/1000-2383/CN/10.3799/dqkx.2022.107"],
   cuopuPair: ["甘孜旅游 · 措普湖边的志玛拥措和康珠拉措","https://www.sohu.com/a/1045471267_121106884"],
   cuopu: ["《中国自驾地理》· 海子山与措普沟的两对姊妹湖","https://m.bjnews.com.cn/detail/172831165219996.html"],
-  luguDiver: ["四川在线文露敏、韦维 · 女神湾取水，走婚桥听鸟","https://sichuan.scol.com.cn/ggxw/202407/82577011.html"],
+  luguSamples: ["中国科学院成都生物研究所熊勤犁 · 在女神湾取泉水","https://cib.cas.cn/dangjian/quntuan/202607/t20260724_8255086.html"],
+  luguDiver: ["四川在线文露敏、韦维 · 女神湾取水，走婚桥听鸟（第 2 图）","https://sichuan.scol.com.cn/ggxw/202407/82577011.html"],
   lige: ["新华社 · 长江第一湾与泸沽湖里格半岛","https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html"],
   caohai: ["四川人大网 · 走婚桥下的水草与水面","https://www.scspc.gov.cn/xfjj/202412/157821.html"],
   luguWinter: ["四川在线石小宏 · 在走婚桥边采访湿地保护人员","https://sichuan.scol.com.cn/ggxw/202412/82861490.html"],
@@ -358,7 +359,7 @@ const columnLibrary = {
     sections: [
       ["从一条江到另一条江", [
         "从贡山县城出发，沿怒江往北，去的是丙中洛。到独龙江要往西。两条江各走各的山谷，中间隔着高黎贡山。",
-        "早年沿驿道赶马翻山，得走上好几天。1999 年，简易公路通了，冬春遇上大雪，路还是会断。2014 年，独龙江公路隧道贯通。",
+        "早年从贡山县城走到独龙江畔的巴坡，通常要走三天。1999 年，简易公路通了，冬春遇上大雪，路还是会断。2014 年，独龙江公路隧道贯通。",
         "《人民日报》记者杨文明十年里五次进独龙江。他记得，隧道打通后，山路上两辆车迎面碰到，还得找留出来的空地错车。等到公路拓宽，有些拐得最急的弯也裁直了。"
       ]],
       ["孔当集市的两辆车", [
@@ -375,7 +376,7 @@ const columnLibrary = {
     fieldReferences: {
       2: ["dugong","place"]
     },
-    sources: [columnSources.duRoad, columnSources.duValley, columnSources.duPost, columnSources.duPackages, columnSources.duPortrait],
+    sources: [columnSources.duTrail, columnSources.duRoad, columnSources.duValley, columnSources.duPost, columnSources.duPackages, columnSources.duPortrait],
     related: ["laomudeng-names"]
   }, {
     id: "gangtuo-bags",
@@ -386,7 +387,7 @@ const columnLibrary = {
     sections: [
       ["两座桥，三次架桥", [
         "金沙江绕过岗托村，拐向东南。顺着村边的红屋顶往下游看，两座桥一前一后跨过江面。打开两座桥同框的航拍照。上游那座有两道桥拱，下游那座，江心的桥墩托着平直的桥面。",
-        "靠村子近的老桥在 1974 年通车，下游的新桥在 2008 年通车。再往前数，1956 年，岗托的江面上还架过一座吊桥。",
+        "靠村子近的老桥建成于 1974 年，下游的新桥在 2008 年通车。再往前数，1956 年，岗托的江面上还架过一座吊桥。",
         "架桥以前，货物怎么过江？村里的十八军渡江战役纪念馆留着一副牛皮筏的木架。当地船夫曾经用这样的筏子帮十八军把物资运过金沙江。"
       ]],
       ["村里超市常备的袋子", [
@@ -577,7 +578,7 @@ const columnLibrary = {
         "倒是近处的景物变了。飞来寺的照片里，红色栏杆横在群山下面。到雾浓顶，沿着白塔旁的步道挪几步，看看塔尖和远处的山脊怎样错开。"
       ]],
       ["雅拉，先看草丘，还是先看雪壁？", [
-        "在八郎生都，草地铺到一重重山梁上，雅拉立在它们后面。蒋涛在云绕雅拉拍下了山壁上的一道明暗分界。阳光照到山腰，山脚还在阴影里。",
+        "在八郎生都，草地铺到一重重山梁上，雅拉立在它们后面。到了云绕雅拉，近处的两道山脊一左一右，夹着中间的雪峰。钟锐恒在这里拍的夜景里，一道道山肋从峰顶向下散开。",
         "按图上的标记量，八郎生都距雅拉主峰约 24 公里，云绕雅拉约 4 公里。看照片时，倒很难凭山峰占了多大一块画面猜出哪儿更近。用长焦镜头，远处的一座峰也能填满画面。要比两处站位的差别，试着用同一部手机、同一档焦距横着拍，各留一张不裁边的照片。"
       ]]
     ],
@@ -619,7 +620,7 @@ const columnLibrary = {
     fieldReferences: {
       3: ["qamdo-town","place"]
     },
-    sources: [columnSources.jieguRivers, columnSources.jieguCity, columnSources.jieguHead, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.angPaper, columnSources.qamdoBanks, columnSources.qamdo, columnSources.zhuka, columnSources.zhukaRoad],
+    sources: [columnSources.jieguRivers, columnSources.jieguCity, columnSources.jieguHead, columnSources.yushuRoute, columnSources.nangqenBraids, columnSources.angPaper, columnSources.qamdoBanks, columnSources.zhuka, columnSources.zhukaRoad],
     related: ["angqu-detour","salt-and-caravan-valleys"]
   }, {
     id: "river-capture-evidence",
@@ -952,7 +953,7 @@ const columnLibrary = {
       1: {key:"lige-lookout-view", caption:"从里格观景台望去，半岛尽头的小山丘下聚着一排屋舍"},
       2: {key:"lugu-walking-bridge", caption:"二月的走婚桥，左边的水道转到枯草背后，桥面还在往前延伸"}
     },
-    sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant, columnSources.luguDiver],
+    sources: [columnSources.lige, columnSources.caohai, columnSources.luguWinter, columnSources.luguFlower, columnSources.luguPlant, columnSources.luguSamples, columnSources.luguDiver],
     related: ["wetland-seasons","seasonal-wetlands"]
   }, {
     id: "ranwu-silt",
@@ -1217,7 +1218,7 @@ const columnLibrary = {
       ]],
       ["赶在下雪前，把膜卷起来", [
         "2022 年 8 月，南京大学的研究人员也来到 17 号冰川。这一回铺的是辐射制冷薄膜，可冰雪从 6 月就开始化了。第二年，他们赶在 6 月底上山，雪已经又湿又软，一脚踩下去，能陷到大腿。",
-        "再后来，铺膜的日子提前到了 5 月。看达古冰川管理局提供的 2025 年 5 月现场照，顺着中间那道木条望过去，一根根白绳斜着绷在膜上。",
+        "再后来，铺膜的日子提前到了 5 月。达古冰川管理局提供的 2025 年 5 月照片里，几个人正俯下身，沿着细长的杆子铺开白色薄膜。",
         "2025 年 9 月 23 日，南京大学的庄立超又上了冰川。他用对讲机招呼大家，从石头压坏的地方开始卷。到中午，大半的薄膜已经卷好，捆在了一起。",
         "新雪要是落在膜上，就很难留在冰川上。先收起膜，让雪直接落在冰面上。等到来年，再把膜盖到雪上。"
       ]],
@@ -1503,8 +1504,8 @@ const columnLibrary = {
     entry: ["baizha-village","baizha-salt","bamai"],
     sections: [
       ["深红的卤水，雪白的盐", [
-        "朱天羽在白扎村拍下了两位游客。木栏边，一个人举着相机，另一个蹲在石头上，把手机横了过来。两人面前，是一口近乎正圆的橘红色水池。",
-        "在薛蒂拍的白扎村航片里，这样的圆池挨在一起，一直排到坡脚。紧靠公路的另一片盐田却是方格，红褐色里夹着几格亮白。",
+        "沿着白扎盐场的木栈道往前看，右手边的盐畦排成几行，一道道弧形的池沿泛着白。",
+        "从空中看，白扎村的房屋和公路在画面左边。中间的盐畦分成方格，右边是一片挨得紧紧的圆池。",
         "2024 年 6 月 26 日，《青海日报》记者余晖沿小路往坡上走。有的盐畦还空着，露出棕红的泥。有的刚注进卤水，在太阳底下闪着光。还有的已经晒干，亮白的盐粒结成了片。",
         "光看水色，猜不准收上来的是红盐还是白盐。第二年，中国西藏网记者拍下了盐工江羊巴桑做白盐的过程。他面前的卤水是深红褐色，刚制出来的盐却是雪白的。"
       ]],
@@ -1517,7 +1518,7 @@ const columnLibrary = {
     fieldReferences: {
       1: ["baizha-village","place"]
     },
-    sources: [columnSources.baizhaLens, columnSources.baizhaAerial, columnSources.baizhaFields, columnSources.baizhaHands, columnSources.baizhaSalt, columnSources.baizhaForest, columnSources.baizhaMacaques],
+    sources: [columnSources.baizhaLens, columnSources.baizhaFields, columnSources.baizhaHands, columnSources.baizhaSalt, columnSources.baizhaForest, columnSources.baizhaMacaques],
     related: ["salt-and-caravan-valleys"]
   }, {
     id: "jikayi-stones",
@@ -1534,11 +1535,11 @@ const columnLibrary = {
       ["追着一条石缝往上看", [
         "换到门外看。门框两旁，大块的石头扁扁地压在一起，中间夹着小石片。挑一条竖缝往上找，没走多远，就碰到了横在上面的一块石头。",
         "这是丹巴石匠砌墙的手法。先挑石头，把不平的地方劈掉，磨平。往上垒的时候，上下两层的石缝要错开，空隙里填上黏土。到了两面墙相接的转角，还要嵌进一块厚重的石头加固，叫「过江石」。",
-        "基卡依村的石匠其米巴丹十九岁起学这门手艺。他的铁锤一头圆，另一头扁，收成楔形。还有一对撮泥板，可以用木板做，也可以用牛扇骨做。",
+        "基卡依村的石匠其米巴丹从十九岁起就补碉楼、建碉房。他的铁锤一头圆，另一头扁，收成楔形。还有一对撮泥板，可以用木板做，也可以用牛扇骨做。",
         "村里改建民居，也请其米巴丹来看新墙。就在李宥来访前近两个月，《四川日报》记者看见他蹲在一堵新砌的石墙前。年轻工匠在旁边看着。他提起铁锤，轻轻一敲，石墙发出一声闷响。"
       ]]
     ],
-    sources: [columnSources.jikayiVisit, columnSources.jikayiTools, columnSources.jikayiCorner, columnSources.jikayiHammer],
+    sources: [columnSources.jikayiVisit, columnSources.jikayiTools, columnSources.jikayiCorner, columnSources.jikayiMason, columnSources.jikayiHammer],
     related: ["shaxi-paving","tongle-roofs"]
   }, {
     id: "heqing-silver",

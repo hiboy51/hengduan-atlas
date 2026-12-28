@@ -1,4 +1,5 @@
-const {chromium}=require('playwright');
+const {checkImageDecode}=require('./check-interaction.cjs');
+const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||'http://127.0.0.1:8890/';
 async function check(browser,width){
@@ -19,7 +20,16 @@ async function check(browser,width){
     const station=id==='yuzixi'?'鱼子西':'格底拉姆';
     const next=id==='yuzixi'?'ge-di-la-mu':'yuzixi';
     assert.ok((await page.locator('#ha-title').textContent()).includes(station),id);
-    assert.equal(await panel.locator('figure.landmark-photo').count(),0,id);
+    const photos=panel.locator('figure.landmark-photo');
+    assert.equal(await photos.count(),id==='yuzixi'?2:0,id);
+    if(id==='yuzixi'){
+      for(const [kind,feature] of [['place',/秋千/],['observation',/雅拉/]]){
+        const image=panel.locator('figure[data-photo-kind="'+kind+'"] img');
+        await image.scrollIntoViewIfNeeded();
+        await checkImageDecode(image,30000);
+        assert.match(await image.getAttribute('alt'),feature);
+      }
+    }
     for(const role of ['place','observation']){
       const link=panel.locator('.external-photo-list a[data-reference-role="'+role+'"]');
       assert.equal(await link.count(),1,id);
@@ -51,7 +61,7 @@ async function check(browser,width){
   }finally{await page.close()}
 }
 (async()=>{
-  const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await launchAtlasBrowser();
   try{for(const width of [320,1378])await check(browser,width)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

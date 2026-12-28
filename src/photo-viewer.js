@@ -1,9 +1,14 @@
 function photoSourceLabel(data){
   if(data.satellite)return '原图与出处';
+  if(data.sourceType==='unsplash')return '转载自 Unsplash';
+  if(data.sourceType==='flickr')return '转载自 Flickr';
+  if(data.sourceType==='peopo')return '转载自 PeoPo《'+data.title+'》';
   return data.sourceType==='publication'?'转载自论文原图':'转载自维基共享资源';
 }
 function photoCopyNote(data){
-  return data.crop?' · 裁切缩图':' · 缩图';
+  const frame=data.frameAt?' · 视频截帧 '+data.frameAt:'';
+  const note=data.reportDisclosesAI?' · 原报道注明使用 AI 辅助，未说明具体环节':'';
+  return frame+(data.crop?' · 裁切缩图':' · 缩图')+note;
 }
 // One photograph, two scales. Pan the enlarged copy without changing the map.
 const atlasPhotoViewer=(()=>{

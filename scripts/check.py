@@ -2,7 +2,7 @@
 
 import argparse
 from material_replacements import check_replacements
-from material_dates import check_materials, require_recent
+from material_dates import check_materials, landmark_photo_role, require_recent
 from base64 import b64decode
 import gzip
 import hashlib
@@ -25,6 +25,7 @@ from build_lixiao_road import check_route
 from build_angqu_figure import check_angqu
 from build_pass_roads import check_pass_roads
 from seasonal import crop_bytes
+from photo_sources import validate_attribution
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -370,22 +371,20 @@ def check_data():
                 article_photos.add(article_id)
     assert used_crops == crops.keys(), f"Unused seasonal plate: {crops.keys() - used_crops}"
     assert illustrations.keys() <= article_ids, "Illustrations without an article"
-    unknown = {key.removesuffix("-view") for key in photos.keys() - article_photos} - places - group_points.keys()
+    unknown = {landmark_photo_role(key)[0] for key in photos.keys() - article_photos} - places - group_points.keys()
     assert not unknown, f"Unknown photograph IDs: {unknown}"
     assert photos.keys() == {file.stem for file in photo_dir.glob("*.webp")}
     for id, photo in photos.items():
         assert all(photo[key] for key in ("author", "title", "caption", "alt", "license", "licenseUrl", "url")), id
         origin = urlsplit(photo["url"])
         assert origin.scheme == "https", id
-        if photo.get("sourceType") == "publication":
-            assert origin.hostname == "www.mdpi.com" and origin.fragment.startswith("fig_body_display_"), id
-            assert photo["license"] == "CC BY 4.0", id
-        else:
-            assert origin.hostname == "commons.wikimedia.org" and "/wiki/File:" in origin.path, id
-        assert photo["licenseUrl"].startswith("https://creativecommons.org/"), id
-        assert photo["license"] in {"公有领域", "CC0 1.0"} or re.fullmatch(r"CC BY(?:-SA)? [1-4]\.\d(?: [^\n]+)?", photo["license"]), id
+        try:
+            validate_attribution(photo)
+        except ValueError as error:
+            raise ValueError(f"{id}: {error}") from error
+        point, role = landmark_photo_role(id)
         if photo.get("context"):
-            assert photo["context"] is True and not photo.get("alsoObservation") and not id.endswith("-view"), id
+            assert photo["context"] is True and not photo.get("alsoObservation") and role == "place", id
         if "original" in photo:
             original = photo["original"]
             # Follow only the reviewed Commons file, never a citation URL or a redirect.
@@ -395,8 +394,9 @@ def check_data():
             name = unquote(original["url"].rsplit("/", 1)[1]).replace("_", " ")
             assert name == unquote(origin.path.split("/wiki/File:")[1]).replace("_", " ") == photo["title"], id
             assert re.fullmatch(r"sha256-[A-Za-z0-9+/]{43}=", original["integrity"]), id
-        if id.endswith("-view") or photo.get("alsoObservation"):
-            point = id.removesuffix("-view")
+        if photo.get("alsoObservation"):
+            assert role == "place" and id + "-view" not in photos, id
+        if role == "observation" or photo.get("alsoObservation"):
             assert point in relations or any(m["id"] == point and m.get("target")
                                           for group in group_entries.values() for m in group["members"]), id
         if "crop" in photo:
@@ -577,7 +577,13 @@ def check_overview(index, page, runtime):
         del metadata['height']
         assert info[declaration.split()[-1]] == metadata
     # Match each detached URL to its original record by ID, never by order.
-    linked = {'landmarkPhotographs': json.loads(PHOTO_MANIFEST.read_text())}
+    # The evidence behind takenOn belongs to the source audit. Every other
+    # field, including the full photo credit, must survive both transports.
+    credits = json.loads(PHOTO_MANIFEST.read_text())
+    for record in credits.values():
+        assert record['dateEvidence'] and record['takenOn']
+        del record['dateEvidence']
+    linked = {'landmarkPhotographs': credits}
     for name in DETAIL_ELEVATION:
         declaration, body = (PROJECT / 'data/terrain' / name).read_text().split('=', 1)
         records = json.loads(body.strip().removesuffix(';'))

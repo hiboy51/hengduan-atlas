@@ -1352,8 +1352,8 @@ const travelGroups ={
         "https://www.songpan.gov.cn/spxrmzf/c100053/202408/399b7863e2904dbf95397db360fdcbf8.shtml"
       ],
       [
-        "中国新闻网 · 川青铁路沿线车站",
-        "https://www.chinanews.com.cn/cj/2024/07-10/10248864.shtml"
+        "阿坝州政府 · 黄龙九寨站与黄胜关站",
+        "https://www.abazhou.gov.cn/abazhou/c101955/202407/e13092b093f24b009f989bd418ffa142.shtml"
       ],
       [
         "新华社 · 元宝山的红军塑像",
@@ -1880,8 +1880,8 @@ const travelGroups ={
         "https://www.changdu.gov.cn/cdrmzf/c100359/202409/cb1f3d6699c841699494c7c3beb4412a.shtml"
       ],
       [
-        "中新社 · 怒江上的两座桥",
-        "https://www.chinanews.com.cn/gn/2022/08-04/9820035.shtml"
+        "人民日报海外版 · 八宿怒江大桥的三代桥址",
+        "https://paper.people.com.cn/rmrbhwb/pc/content/202605/28/content_30159497.html"
       ],
       [
         "昌都市政府 · 七十二拐旧路",
@@ -1979,8 +1979,8 @@ const travelGroups ={
         "https://lyfz.changdu.gov.cn/cdslyj4/c101252/202505/05c2491a4a9b461596ff73ec5a97e14d.shtml"
       ],
       [
-        "中新社 · 上盐井村和教堂",
-        "https://www.chinanews.com.cn/sh/2024/02-20/10166671.shtml"
+        "中国西藏网 · 上盐井村和教堂",
+        "https://toutiao.xzdw.gov.cn/ly/202404/t20240403_455514.html"
       ]
     ]
   },
@@ -2882,8 +2882,8 @@ const travelGroups ={
     ],
     "sources": [
       [
-        "中国新闻网 · 独龙江公路和高黎贡山隧道",
-        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+        "中国交通报 · 从茨开镇到独龙江乡",
+        "https://www.zgjtb.com/zhitong/2024-11/15/content_440220.html"
       ],
       [
         "云南网 · 孔当集市与南北两村",
@@ -3188,8 +3188,8 @@ const travelGroups ={
     ],
     "sources": [
       [
-        "中新网 · 岗托的三次架桥",
-        "https://www.chinanews.com.cn/txy/2026/09-15/10696649.shtml"
+        "农民日报 · 岗托的三次架桥",
+        "https://szb.farmer.com.cn/nmrb/html/2026/20260715/20260715_4/nmrb_20260715_13351_4_2077106758006968366.html"
       ],
       [
         "昌波水电站环评征求意见稿 · 色曲入江一侧（第 38 页）",
@@ -3258,12 +3258,12 @@ const travelGroups ={
         "https://www.qhnews.com/newscenter/system/2024/08/23/030262571.shtml"
       ],
       [
-        "中国摄影家协会网 · 巴麦村和白扎村",
-        "https://www.cpanet.org.cn/detail_news_135711.html"
+        "青海日报 · 巴麦村与白扎林场",
+        "https://www.qhnews.com/newscenter/system/2024/08/12/030256158.shtml"
       ],
       [
-        "中新网 · 白扎村的屋顶与盐田",
-        "https://www.chinanews.com.cn/tp/hd2011/2025/08-23/1162489.shtml"
+        "新华社 Tang Rufeng · 白扎村的房屋、公路和盐田（第 4 图）",
+        "https://english.news.cn/20240821/cdf645dbc28440b7b521347ba266319a/c.html"
       ]
     ]
   },
@@ -3822,8 +3822,8 @@ const travelGroups ={
     ],
     "sources": [
       [
-        "中国新闻网 · 从贡山进独龙江峡谷",
-        "https://www.chinanews.com.cn/txy/2026/10-14/10714194.shtml"
+        "中国交通报 · 从贡山进独龙江峡谷",
+        "https://www.zgjtb.com/zhitong/2024-11/15/content_440220.html"
       ],
       [
         "云南省交通运输厅 · 国道 353 独龙江隧道",

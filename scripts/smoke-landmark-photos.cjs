@@ -12,6 +12,7 @@ function content(name){
   return JSON.parse(source.slice(source.indexOf('=')+1).trim().replace(/;$/,''));
 }
 const referenceData=content('external-landmark-photos');
+const viewpoints=content('viewpoint-relations');
 const plates=content('satellite-plates');
 // Include the inline groups as well as the three catalogues. Otherwise
 // standalone photos can mask missing checks for their group entrances.
@@ -62,7 +63,8 @@ for(const [topic,{articles}] of Object.entries(library)){
     }
   }
 }
-const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(key=>key.replace(/-view$/,'')),...Object.keys(referenceData)]);
+const photoStation=key=>Object.hasOwn(viewpoints,key)?key:key.replace(/-view$/,'');
+const destinations=new Set([...Object.keys(photos).filter(key=>!articlePhotos.has(key)).map(photoStation),...Object.keys(referenceData)]);
 const groupOnly=new Set();
 for(const [group,{members}] of Object.entries(groups)){
   assert.equal(new Set(members.map(member=>member.id)).size,members.length,'Duplicate group member: '+group);
@@ -126,7 +128,9 @@ async function checkPhoto(page,key,kind){
   const caption=figure.locator('figcaption');
   const text=await caption.textContent();
   assert.ok(text.includes(data.caption)&&!text.includes('。。'),key+' caption');
-  const thumbnail=data.crop?' · 裁切缩图':' · 缩图';
+  const frame=data.sourceType==='peopo'?' · 视频截帧 '+data.frameAt:'';
+  const disclosure=data.reportDisclosesAI?' · 原报道注明使用 AI 辅助，未说明具体环节':'';
+  const thumbnail=frame+(data.crop?' · 裁切缩图':' · 缩图')+disclosure;
   assert.ok((await caption.locator('.photo-credit').textContent()).includes(' · '+data.takenOn+thumbnail),key+' credit');
   if(article)assert.equal(await caption.locator('.photo-role').count(),0,key);
   else{
@@ -134,7 +138,9 @@ async function checkPhoto(page,key,kind){
     assert.match(await caption.locator('.photo-role').textContent(),data.context?/^山景实拍$/:
       kind==='observation'?/^观景实拍$/:kind==='both'?/^景点与观景实拍$/:/^(景点|地标)实拍$/,key);
   }
-  const sourceLabel=data.sourceType==='publication'?'转载自论文原图':'转载自维基共享资源';
+  const sourceLabel={publication:'转载自论文原图',unsplash:'转载自 Unsplash',flickr:'转载自 Flickr',
+    peopo:'转载自 PeoPo《'+data.title+'》',commons:'转载自维基共享资源'}[data.sourceType||'commons'];
+  assert.ok(sourceLabel,key+' unknown source');
   assert.deepEqual(await caption.locator('a').evaluateAll(links=>links.map(link=>[link.getAttribute('href'),link.textContent])),
     [[data.url,data.author+' · '+sourceLabel],[data.licenseUrl,data.license]],key);
   const hash=new URL(page.url()).hash;
@@ -167,7 +173,7 @@ async function checkArticlePhoto(page,key){
   await checkPhoto(page,key,'article');
 }
 async function checkCards(page,id,coverage){
-  const place=photos[id],view=photos[id+'-view'];
+  const place=photos[id],view=Object.hasOwn(viewpoints,id+'-view')?null:photos[id+'-view'];
   const both=place&&(place.alsoObservation||place.url===view?.url);
   const expected=both?[[id,'both']]:[[id,'place'],[id+'-view','observation']].filter(([key])=>photos[key]);
   const kinds=expected.map(([,kind])=>kind);

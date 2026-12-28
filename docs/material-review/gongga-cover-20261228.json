@@ -1,0 +1,21 @@
+{
+  "reviewed": "2026-12-28",
+  "items": [
+    {
+      "scope": "use/chapter/relief/cover/satellite/gongga/core-gongga",
+      "old": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+      "query": "\"格聂\" OR \"冷嘎措\" OR \"子梅垭口\" OR \"雅哈\" OR \"贡嘎山\" / \"Mount Genyen\" OR \"Mount Gongga\" OR \"Minya Konka\" OR \"Mount Edgar\" OR \"Lenggacuo\" Sichuan / \"Gonggar Mountain\" lake Jimmy Liu mountain peak waterside / site:pexels.com/photo/ \"Siguniang\" OR \"Mount Gongga\" OR \"Haba\" OR \"Genyen\" Sichuan Yunnan snow mountain / Gonggar Mountain Jimmy Liu · 28 mm · 贡嘎山主峰峰形与邻峰角距",
+      "checked": [
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
+        "https://unsplash.com/photos/tents-set-up-on-a-rocky-mountain-landscape-at-sunset-ljmgY1ncXao",
+        "https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-calm-lake-at-sunset-tkMtKIuyEoc",
+        "https://images.unsplash.com/photo-1760451747526-9e93d94a9843?fm=json",
+        "https://unsplash.com/license"
+      ],
+      "selected": [
+        "https://unsplash.com/photos/tents-set-up-on-a-rocky-mountain-landscape-at-sunset-ljmgY1ncXao"
+      ],
+      "note": "地形章节封面优先显示贡嘎山实拍，旧影像仍作地图近景。按主峰与相邻雪峰的角距和峰形复核，2025-10-06 摄，取原幅 8187 × 5463 中的 1660 × 1106 局部。作者 Jimmy Liu，按 Unsplash License 转载，图注保留裁切、署名、日期和原作。原页英文标题含日落，原始记录时间为 06:53:50，未据此断言光照时段。前一日同作者照片中的主峰被云遮住，未选作封面。"
+    }
+  ]
+}

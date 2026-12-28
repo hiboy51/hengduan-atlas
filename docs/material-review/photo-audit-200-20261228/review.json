@@ -1,0 +1,2130 @@
+{
+  "scope": "来源与机位复核中的独立判断。保留备选不等于采纳。时间码、裁区、图注和最终用途以 evidence 与 approved 为准。第一轮独立核验含后来暂缓的折多山，在其余 33 图复检后单独核入康定老城。",
+  "rights": {
+    "dateBeijing": "2026-12-28",
+    "inclusiveCaptureWindow": [
+      "2021-12-28",
+      "2026-12-28"
+    ],
+    "recheckResult": "剩余 33 项的原作、署名、日期、许可、用途、裁区及 WebP 摘要均与最初独立核验对象一致。第二次读回时 approved 与 batch 逐项一致，13 份报道的 AI 字段已在产品和复核表同步，源代码按 7 项标记分场景显示。未发现其余须撤的明确版权问题。",
+    "mustRetain": [
+      "PeoPo 单篇作者与作品许可均只适用于权利人可授权内容。原题、作者、单篇链接、CC BY 3.0 TW 许可及变动须与画面同在。只用现场视觉轨，不使用背景音乐、第三方地图或片头。4 篇另有摄影剪辑署名，9 篇只有视频作者栏。不能据此断言全部由本人掌机。",
+      "7 篇 PeoPo 报道声明 AI 辅助，未说明针对哪一环节。地物、行程及抽样支持现场影像判断，不能证明没有 AI 处理。其余 6 篇只是未见声明。13 项日期均依所述现场行程，非相机级时间戳。洛绒牛场有被其他证据排除的日期冲突。",
+      "Commons 同一方式共享的缩图和裁图沿用 CC BY-SA 4.0，链接、作者和改动信息与图同在。未把图像授权扩展到全部图集。Flickr 两图仅用作者各自许可的 1024 公开版本，采用 RSS 所列拍摄日，不换算后改写作者日期。",
+      "Unsplash 按逐件原作核验登记采用免费许可，不扩及 Plus、可识别人物肖像、商标、画中艺术品等第三方权利。录用范围是图集编辑使用和标明裁切的缩图，未发现以出售原图、素材库分发或训练为目的的产品使用。只检查既有材料，未独立核实下载行为。"
+    ],
+    "verified": [
+      "最初 34 份输入与输出哈希吻合，按 scripts/import_landmark_photos.py 参数重新编码，34 张 WebP 逐字节相同。实看 34 张成品及 PeoPo 每处前、中、后共 39 个缓存样本，邻近样本按现有抽帧取前后最近值，并非连续三帧。",
+      "PeoPo 13/13 篇均核到该篇版权栏、视频作者、作品标题、行程、公开视觉轨索引、采样时分秒和摘要。从现成的 AVC 配置与各段 H.264 关键帧重新解出 13 张 JPEG，逐字节吻合。无音频处理。",
+      "Commons 8 图 7 原作，逐件核对固定版本、自摄、作者、日期、对应许可以及原文件 SHA-1、SHA-256 与相机日期。Flickr 对照两个官方 oEmbed 响应及 RSS 记录，均为 CC BY 4.0，许可编号 11。",
+      "原料与产品区分。核对 src/atlas.js、src/photo-viewer.js 与 src/explore.js 的署名、许可、原作链接、截帧、裁切和报道披露逻辑。章节封面另核贡嘎所选作品，玉树专题及封面使用的是独立全幅版本。"
+    ],
+    "notVerified": "不重新访问受限作品页，不重验完整视频母版，不就 AI 实际采用环节、账号实名、所有设备使用者或授权人以外的潜在权利作保证。未独立复测地形投影、地理相机位置、旧外链、浏览器实机或 Git 差异。",
+    "protocols": [
+      [
+        "https://www.peopo.org/about/regulation/P1-1.htm",
+        "2.3 仅给予公视基金会的授权不等于公众许可。2.4 可选择创用 CC。按各篇明确许可使用。2.6.3、2.12、4.1 分别涉及权利、AI 披露及授权范围。"
+      ],
+      [
+        "https://www.peopo.org/news/689750",
+        "2.12 适用文字、图片和视频，笼统披露不识别作用环节。"
+      ],
+      [
+        "https://creativecommons.org/licenses/by/3.0/tw/legalcode",
+        "第 3、4 条支持截帧、裁切、转码和公开使用，须标示变动、原始作者、原题及来源和许可，不暗示背书。"
+      ],
+      [
+        "https://unsplash.com/license",
+        "允许复制、修改、分发和编辑使用，禁止直接出售未作有意义改动的图片或建立竞争图库。"
+      ],
+      [
+        "https://unsplash.com/terms",
+        "第 5 条分开可用影像和其他权利。禁止行为另有限制，不因获图像许可而扩张自动化访问权。"
+      ],
+      [
+        "https://www.flickrhelp.com/hc/en-us/articles/40048459562388-Copyright-Licenses-on-Flickr",
+        "支持多种授权形式，以具体作品的许可为准。"
+      ],
+      [
+        "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+        "核对每一原作的署名和许可。"
+      ],
+      [
+        "https://creativecommons.org/licenses/by/4.0/legalcode",
+        "第 2、3 条允许再利用和修改，需保留署名、来源、许可及改动信息。"
+      ],
+      [
+        "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+        "第 3 条规定改编版本须使用相同要素的许可或允许的兼容许可。"
+      ],
+      [
+        "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
+        "结古寺所取玉树原作按 CC0，项目仍保留原作、署名和变动。"
+      ]
+    ],
+    "blockingFindings": [
+      {
+        "key": "zheduo-pass",
+        "status": "候选已撤",
+        "finding": "作品页署名 Pic Kaca 与版权及作者元数据 CO 关系未证。不据免费授权推定同一权利人。",
+        "crosscheck": "在平台以外按 Pic Kaca、CO、gHHzcU3Tio0 交叉查找，未找到两种署名的直接关联。"
+      }
+    ],
+    "photos": [
+      {
+        "n": 1,
+        "key": "daerpu",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "TIFF.Artist": "Edge Tung",
+          "XMP.creator": "Edge Tung",
+          "XMP.rights": "lang=\"x-default\" ",
+          "XMP.CreateDate": "2026-02-20T11:24:14",
+          "Exif.OffsetTimeOriginal": "+08:00"
+        },
+        "scopeAndLimits": "地点。大二普图注、地名及 TIFF.Artist 相符，未据此确定精确机位。",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 11,
+        "key": "zoige-yellow-river-bend",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "地点。原页标明第一湾景区，自摄日期、设备日期一致。在线原片只适用未裁版本。"
+      },
+      {
+        "n": 19,
+        "key": "jiegu-temple",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "独立地标裁图。CC0 的玉树市区原幅另用于玉树地标、文章 yushu-otters 与封面 jiegu-valleys，后两处保留全景，没有把寺院裁图作为该专题或封面。"
+      },
+      {
+        "n": 50,
+        "key": "taoping",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": false,
+        "scopeAndLimits": "高处俯看寨貌。原作标题含 aerial，不能据此确定无人机或还原旧照中地面机位。作品署名、许可和拍摄时刻取逐件登记。",
+        "artistInSearchIndex": "Leongsan (@leongsan)",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 66,
+        "key": "siguniang",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "原题指明幺妹峰，峰顶和山壁均可辨。采用 Flickr 官方 RSS 记录拍摄日，保留原时区，不将上传日或时区换算日当拍摄日。"
+      },
+      {
+        "n": 69,
+        "key": "siguniang-er",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "二峰山脊及登山者，产品 context=true。限作情境补充，不作为峰顶或完整单峰主图。拍摄日期按 RSS 登记日。"
+      },
+      {
+        "n": 75,
+        "key": "xiaojin",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          4951,
+          5058,
+          5308
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "沿街镜头，同段可见车、路灯及临街楼房，不能据此指认门牌。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 76,
+        "key": "siguniang-town",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          988,
+          1730,
+          2255
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "镇内街景及驮马，邻近取样见风情街指示，未把街名指定到截帧位置。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 77,
+        "key": "maobiliang-view",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "observation",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          10022,
+          10272,
+          10465
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": true,
+        "scopeAndLimits": "猫鼻梁站点观景。相邻取样有人物同景，坡脊与山体一致，所选帧无前景自拍人物，局部山顶受云遮挡，不能作单峰图。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 80,
+        "key": "jiaju",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          4608,
+          5357,
+          5607
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "俯看山谷藏房，邻帧见前景步道及建筑，范围仅甲居藏寨。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 83,
+        "key": "danba",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          2445,
+          2867,
+          3117
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "步行过桥的连续画面，桥缆、栏杆、楼群相符。只用于县城，不借桥形推定河名。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 84,
+        "key": "jiajin-pass",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": false,
+        "scopeAndLimits": "作品页署名与账号按本轮核验记录。初筛索引没有作者栏，后续记录提供 darmau 的 TIFF.Artist、作者名及机位。未二次回读 JSON。",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 90,
+        "key": "moshi",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          2862,
+          3491,
+          3741
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "现场石林与游客步道在周边样本同现。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 93,
+        "key": "yala",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": false,
+        "scopeAndLimits": "与鱼子西观景同一作品。独立裁出雅拉雪山，原人物及标牌不在图内。不据此声称有作者 GPS。",
+        "artistInSearchIndex": "leoon liang (@leoonliang)",
+        "exifTranscriptMatches": true,
+        "sameWork": [
+          "yuzixi-view"
+        ]
+      },
+      {
+        "n": 97,
+        "key": "yuzixi",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          1694,
+          1944,
+          2187
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "营地木秋千、草地和白帐篷，原片画中画已去除。观景另用另一作者的图。",
+        "reportDisclosesAI": false
+      },
+      {
+        "n": 97,
+        "key": "yuzixi-view",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "observation",
+        "rawExifRechecked": false,
+        "scopeAndLimits": "与雅拉雪山同一原幅，裁去人物后保留草坡和山体。机位依原片地名和地貌核验记录，未独立重算视线。",
+        "artistInSearchIndex": "leoon liang (@leoonliang)",
+        "exifTranscriptMatches": true,
+        "sameWork": [
+          "yala"
+        ]
+      },
+      {
+        "n": 105,
+        "key": "zheduo-pass",
+        "verdict": "blocked_then_excluded",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": false,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "TIFF.Artist": "CO",
+          "TIFF.Copyright": "CO",
+          "XMP.creator": "CO",
+          "XMP.rights": "lang=\"x-default\" CO",
+          "IPTC.Copyright": "CO"
+        },
+        "scopeAndLimits": "剔除。原作页 Pic Kaca。源图 TIFF.Artist、TIFF.Copyright、XMP.creator、XMP.rights、IPTC.Copyright 均记 CO。没有资料能把两个署名联系起来。单图免费许可无法独立消除权利人疑点。未认定侵权。"
+      },
+      {
+        "n": 111,
+        "key": "yajiang",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          6332,
+          6365,
+          6553
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "车行镜头的临河楼群和桥栏在相邻样本连续变化。只作雅江县城照。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 114,
+        "key": "jianziwan-bends-view",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "both",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          7355,
+          7581,
+          7743
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "一个画面同时含木平台、树与下方弯道，前后样本分别有景点刻石和同机位山脊。允许兼作地点、观景，不升级为精确测绘机位。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 122,
+        "key": "genie",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "XMP.CreateDate": "2026-07-05T07:00:19+08:00"
+        },
+        "scopeAndLimits": "DJI FC9113，航拍格聂峰地点补图。原有地面拍摄用途独立。EXIF 原拍字段无时区，XMP.CreateDate 为 2026-07-05T07:00:19+08:00，二验已区分。",
+        "artistInSearchIndex": "leoon liang (@leoonliang)",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 132,
+        "key": "lenggacuo",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "XMP.CreateDate": "2025-10-05T18:49:09+08:00",
+          "Exif.OffsetTimeOriginal": "+08:00",
+          "IPTC.TimeCreated": "18:49:09+08:00"
+        },
+        "scopeAndLimits": "湖岸与倒影，原作只标贡嘎山。湖名系地貌推定，未作作者 GPS。与冷嘎措观景分裁。",
+        "artistInSearchIndex": "Jimmy Liu",
+        "exifTranscriptMatches": true,
+        "sameWork": [
+          "lengga-view"
+        ]
+      },
+      {
+        "n": 133,
+        "key": "lengga-view",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "observation",
+        "rawExifRechecked": true,
+        "metadata": {
+          "XMP.CreateDate": "2025-10-05T18:49:09+08:00",
+          "Exif.OffsetTimeOriginal": "+08:00",
+          "IPTC.TimeCreated": "18:49:09+08:00"
+        },
+        "scopeAndLimits": "只标贡嘎山方向的观景，主峰有云遮挡。不能用作单峰主图或地形章节封面。",
+        "artistInSearchIndex": "Jimmy Liu",
+        "exifTranscriptMatches": true,
+        "sameWork": [
+          "lenggacuo"
+        ]
+      },
+      {
+        "n": 137,
+        "key": "gongga",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "XMP.CreateDate": "2025-10-06T06:53:50+08:00",
+          "Exif.OffsetTimeOriginal": "+08:00",
+          "IPTC.TimeCreated": "06:53:50+08:00"
+        },
+        "scopeAndLimits": "峰顶、山壁及山脊裁图。地形章节封面另有 docs/material-review/gongga-cover-20261228.json。原题 sunset 与相机 06:53:50 +08:00 冲突，不推断时段或具体营地。",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 148,
+        "key": "shangrila-town",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          1214,
+          1251,
+          1379
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": false,
+        "scopeAndLimits": "夜间广场、灯具和街景取样，与旁帧路灯、建筑相容。未核到连续未剪辑原始拍摄。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 149,
+        "key": "sinong-glacier",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "同一梅里雪山原幅的右下裁切。仅冰流可见部分，未认定冰舌末端。EXIF Artist 和 Creator 为 xiliuheshui，版权栏 CC BY-SA 4.0。采用自摄文件页的瑞丽江的河水，保留两个字段的差异。"
+      },
+      {
+        "n": 151,
+        "key": "mingyong",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "同一梅里雪山原幅的中右裁切。只据可辨冰流。EXIF Artist 和 Creator 为 xiliuheshui，版权栏 CC BY-SA 4.0。采用自摄文件页的瑞丽江的河水，保留两个字段的差异。"
+      },
+      {
+        "n": 152,
+        "key": "yading-village",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          7445,
+          7695,
+          7945
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": true,
+        "scopeAndLimits": "接驳车运动镜头，车窗与路旁相近楼房有对应，所用局部去窗框文字。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 161,
+        "key": "luorong",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          1,
+          251,
+          501
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": true,
+        "scopeAndLimits": "前后同段取样可辨木栈道、河谷与岩脊。2026-04-07 刊发，文首 115年5月29日（四）晚于刊发并与星期不合，文末 114年5月29日（四）与前后同程报道一致，取后者。无原始相机 EXIF。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 163,
+        "key": "yading-five-color",
+        "verdict": "retained_with_report_AI_disclosure",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "authorField": "peopo-video-author",
+        "checkedVisualSamples": [
+          14091,
+          14332,
+          14582
+        ],
+        "sourceJpegRecreatedIdentically": true,
+        "explicitCinematographyAndEditingCredit": true,
+        "scopeAndLimits": "高湖水面、岩壁与近坡。邻近抽样为山脊与岸边，不能把每张邻帧都作湖名证明。按原报道路线和已有岸线核对留用。",
+        "reportDisclosesAI": true
+      },
+      {
+        "n": 167,
+        "key": "yang",
+        "verdict": "retained_using_per_work_review",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "rawExifRechecked": true,
+        "metadata": {
+          "XMP.CreateDate": "2026-10-28T14:03:51",
+          "IPTC.TimeCreated": "14:03:51+00:00"
+        },
+        "scopeAndLimits": "只取央迈勇峰顶、鞍部与岩壁。EXIF 未列时区，IPTC.TimeCreated 标 +00:00，同日。二验仅取相同日期，不据此推断当地时刻。",
+        "exifTranscriptMatches": true,
+        "sameWork": []
+      },
+      {
+        "n": 174,
+        "key": "bing-town",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "作者登记观景台所见，裁为可见镇区。限地点图，不扩张为未核的特定观景方向。"
+      },
+      {
+        "n": 182,
+        "key": "lugu-goddess-bay",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "作者原题已指明湖湾和船，原页与 EXIF 日期相符。"
+      },
+      {
+        "n": 183,
+        "key": "daluoshui",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "南岸全景局部，未将摄影点当作村内站位。自摄作者栏与上传用户名祝鱼贵相同。作品页另有 Taken by Ngguls 分类，分类未指定另一个署名要求。"
+      },
+      {
+        "n": 192,
+        "key": "baishui",
+        "verdict": "retained",
+        "initialWebpReencodedIdentically": true,
+        "retainedInRecheck": true,
+        "role": "place",
+        "scopeAndLimits": "取近 4680 石碑位置的冰体和岩壁局部，原作者并未直接题名白水一号。地物判断依已有对照，未另测地理坐标。"
+      }
+    ],
+    "kangdingSupplement": {
+      "n": 108,
+      "key": "kangding",
+      "verdict": "retained",
+      "author": "N509FZ",
+      "captureDate": "2026-02-05",
+      "license": "CC BY-SA 4.0",
+      "revisionUrl": "https://commons.wikimedia.org/w/index.php?oldid=1222083402",
+      "fileVersionUtc": "2026-02-05T13:41:07Z",
+      "fileSha1": "3f447c1cee7669eed9aef26d9c1e611284eefff3",
+      "fileSha256": "76feeb8fc914f1a995509496b86ca3a00f408532b619a677304a975cfef854a0",
+      "integrity": "sha256-dv7rj8kU8amVUJSWuGyjoA9AhTK2GaZ3MEqXXP74VKA=",
+      "dimensions": [
+        7272,
+        4853
+      ],
+      "webpDimensions": [
+        900,
+        601
+      ],
+      "webpSha256": "2b638cca5d2196400f6e945564005ff313fae3d180458225e1c01a00082c78df",
+      "originalIntegrityVerified": true,
+      "uncroppedWebpRecreatedIdentically": true,
+      "captureFields": {
+        "DateTimeOriginal": "2026:02:05 09:42:43",
+        "CreateDate": "2026:02:05 09:42:43.50",
+        "DateCreated": "2026:02:05",
+        "Description": "康定情歌大酒店（2508m）"
+      },
+      "cameraLocationFromCommonsLonLat": [
+        101.96272,
+        30.052802
+      ],
+      "landmarkLonLat": [
+        101.9630748,
+        30.0547858
+      ],
+      "horizontalDistanceMetres": 223.22,
+      "rights": "逐件文件页自摄、N509FZ 署名、上传账号和授权一致，未见与作品相冲突的 EXIF 权利人或另指署名。原作和缩图沿用 CC BY-SA 4.0，保留作者、链接、许可及缩图说明。街头人物与店铺招牌是场景一部分，未独立取得肖像或商标使用许可，不能引申背书。",
+      "dates": "作者登记、EXIF 原拍、IPTC 和 XMP 日期相符。原拍字段未指定时区，文件修改时间的 +08:00 未移用。采用作者原始记录日。",
+      "roleAndLimit": "核作康定老城街口地点照。实看红绿灯、情歌大酒店招牌、临街楼房和山坡。XMP 指定酒店名，康定市政府 2023 年活动报道也列出该酒店到水井子的路段。摄影坐标来自共享资源 Location，JPEG 未见设备 GPS。视角与李向雨的原俯瞰不同，原俯瞰仍是独立外链出处。无观景、专题、封面用途扩张。",
+      "access": "本次未能联网直开单图页及固定版本。以已保留的 Commons API 版本全文、图像信息、原片及产品为准。另查作者页面和康定市政府地段资料。按 batch11 和产品先行核验，不依赖中途再生成的 approved 或 evidence。",
+      "cumulativeAfterAddition": {
+        "photos": 34,
+        "works": 31,
+        "locations": 33,
+        "commonsPhotos": 9,
+        "commonsWorks": 8,
+        "zheduoPassReinstated": false
+      }
+    }
+  },
+  "glaciers": {
+    "meili": {
+      "method": "平面视线假设，非照片 GPS。以飞来寺附近 [98.87618,28.4412]、图集网格高程加 10 m 约 3441 m 作拟合参照，原图 5328×2144，EOS R8 EXIF 37 mm，按画幅和原片估计 6170 px 焦距，以正西往北为正，中心方向 -2.25°，仰角 7.04°。以 data/terrain/elevation.js close-meili 67 m 地形建立轮廓，按每 35 m 采样至目标前 120 m 检查遮挡，起点略去 250 m。目标从 10 m Sentinel-2 片沿主体手工选取。精度仅支持辨认冰流所在谷地，不可用于确定拍摄地址、末端位置或断言局部形态在两年间未变。",
+      "fit": "作者描述自左至右巴乌八蒙、卡瓦格博、乃日顶卡。三处轮廓投影 [747,858]、[2839,803]、[4375,929] 对比实图近似 [750,876]、[2844,796]、[4386,937]。调参用的锚点残差不等于独立精度。若改取雾浓顶组点 [98.916976,28.44575]，相邻两峰角距由约19°、14°缩为约15°、12°，且右下构图受近山遮挡，不符原图。",
+      "uncertainty": "经纬各偏 ±0.001°、高程偏 ±30 m，含中值共 27 组，每组以中央主峰重设朝向，三锚点最大单轴误差约 23 px。明永 5 点相对基准偏移最大约 28 px、斯农可见 4 点约 21 px，视线遮挡正负未翻转。含山顶判读和地形误差时按数十像素看整段，非统计置信区间。资料页无具体机位，不能写成在飞来寺某平台拍摄。",
+      "queries": [
+        "斯农冰川 梅里雪山 东坡 飞来寺 冰瀑 乃日顶卡峰",
+        "Sinong Glacier Mingyong Glacier 2025 2026 photograph open access",
+        "Mingyong glacier Yunnan 2024 2025 glacier photos CC BY"
+      ],
+      "alternatives": "179934251 原图实看全景缩放及两段原分辨率局部，位置相同，06:42 光照偏蓝且冰流像素少于 06:51 的 179941503。120357517、120357514、120357510、120357508、120357512、120357509 仅核元信息，均摄于 2009-02-02，过期。https://essd.copernicus.org/preprints/essd-2025-551/essd-2025-551.pdf#page=19 检索命中观测表，未据此认定有可用实拍。其余游记未找到更合适的明示转载许可，未复核原外链。"
+    },
+    "baishui": {
+      "queries": [
+        "白水河1号冰川 拍摄于 2024 2025 论文 实拍",
+        "Baishui River Glacier No.1 photographs 2024 2025 camera data timelapse open access",
+        "白水河1号冰川 4680 观景台 冰川公园 步道",
+        "白水河1号冰川 物候相机 数据集",
+        "无雪的玉龙雪山 接近4680"
+      ],
+      "sceneSource": "https://www.xinhuanet.com/20240115/7c3061aeb06642e4ae9ba49d49a4bc7f/c.html",
+      "visualMatch": "实看 compare-7.png 与 compare-784.jpg。以论文图 7b 左起第二格 [557,766,484,362] 为参照。右侧凸入冰面的岩壁从左至右有小尖顶、圆顶、缺口、较高三角峰，底部两道纵向深沟，冰流沿左侧下伸。原图 141077784 的四个轮廓点约 (1702,1876)、(1853,1858)、(2058,1920)、(2298,1711)，对应单帧 (390,152)、(402,150)、(417,156)、(435,136)。用 u=.0765x+259，v=.081y−1 粗略缩放平移，拟合轮廓单轴残差约 2 px，岩脚独立点 (1253,3027) 对 (361,244) 水平偏差约 6 px。系不同机位的视觉比对，非同机位证明。2025-03-27 图集 core-baishui 卫星片积雪多，不能单独区分冰雪。",
+      "park": "141077540 站房、141077541 栈道、141077542 裸岩、141077544 云中山脊、141077782/783/787 山脊或云海，只看缩图。141077545 另查原片右下，只有较小的贴壁冰雪，缺少确认具体冰川的地物组合。141077784 取自同作者另一组，原片缩放及裁区实看。",
+      "paper": {
+        "source": "https://doi.org/10.1017/aog.2023.48",
+        "title": "Seasonal glacier change revealed from the real-time monitoring platform on Baishui River Glacier No.1 in Yulong Snow Mountain, Southeastern Qinghai–Tibet plateau",
+        "authors": "Chuya Wang, Yuande Yang, Shijin Wang, Songtao Ai, Yanjun Che, Junhao Wang, Leiyu Li and Fei Li",
+        "publication": "Annals of Glaciology 64(92), 309–319. 2023-09-15 online. © The Author(s), 2023.",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "permitted": "原刊 Information 许可全篇，第 4.3 节及图注明确为作者布设的现场相机记录，图 7 无另列第三方。可按 CC BY 4.0 单格截取。保留作者、版权、图号、原论文链接、许可链接、修改说明。无单独摄影人署名，不可把任一作者说成手持摄影人。",
+        "date": "2022-01-05 07:46:32，图 7b 第二格图上及相机印记相符。可用至 2027-01-05 当日。",
+        "decision": "限研究对景。不建议替代 2023 实拍。7a 的 1 月 12 日 08:50 帧较新但顶部云蔽，7b 的 1 月 22/23 日均有雾雪，单格只有约 484×362。"
+      },
+      "otherStudies": [
+        "https://www.mdpi.com/2073-4433/15/2/231 2024 论文对照 2018-10-20 及 2021-07-22 无人机资料，超窗且用途不同。",
+        "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2022.883673/full 图示观测网航拍，未作地面图使用。",
+        "https://www.geores.com.cn/bcdt/CN/abstract/article/1000-0240/66563 冰裂隙提取使用无人机正射图，非地面近景。",
+        "https://wuj.whu.edu.cn/zh/onlineFirst/ 检索摘要为 2022–2023 气温与测距，未据数据期推定实拍拍摄日。除 Cambridge 外未实看这些文章的原分辨率图。"
+      ]
+    },
+    "results": [
+      {
+        "n": 149,
+        "id": "sinong-glacier",
+        "pid": 179941503,
+        "crop": [
+          4340,
+          1170,
+          800,
+          490
+        ],
+        "basis": "右下局部，横向深浅条带左下紧接前景山脊，冰流朝画面下方折去。2026-10-25 斯农 10 m 片的 (245,310)、(252,293)、(279,290)、(294,291) 连续投至原片 (4650,1365)、(4725,1385)、(4771,1454)、(4786,1501)。中段可辨，光照偏暗。",
+        "counter": "更北邻谷 5 个样点均被前山挡住，偏差试验仍至少低于前景 0.75°。斯农上游 (222,338) 及下游 (340,278)、(399,280) 也被挡，应限称冰川局部。不能把上方雪坡或最下方暗影说成冰舌末端。"
+      },
+      {
+        "n": 151,
+        "id": "mingyong",
+        "pid": 179941503,
+        "crop": [
+          2600,
+          700,
+          1360,
+          1220
+        ],
+        "basis": "卡瓦格博东坡下方开阔冰面由左上向右下收窄，连续穿过两侧岩壁。2026-10-28 明永 10 m 片的 (165,325)、(216,269)、(293,242)、(369,211)、(450,188) 连续投至 (3006,1228)、(3238,1382)、(3373,1589)、(3541,1693)、(3694,1766)。实图冰瀑、转折、下方窄谷的顺序一致。",
+        "counter": "图集地标点只是代表位置，此次沿实际卫星片冰流选点。不能从远照断言末端边界或保留该地的现场近景用途。"
+      },
+      {
+        "n": 192,
+        "id": "baishui",
+        "pid": 141077784,
+        "crop": [
+          0,
+          2420,
+          1950,
+          1300
+        ],
+        "basis": "原图 6000×4000，左下可见连续冰体、横向裂纹和岩壁边弯折的冰面。下沿游客头顶约 y=3740 起，裁到 y=3719。作者写明接近 4680 石碑，非精确 GPS。新华社 2024-01-15 陈欣波现场记录从 4680 处离步道到白水河1号冰川观测区。另有论文图 7b 岩壁对景，见 baishui 节。",
+        "counter": "作者只标明玉龙雪山及相对石碑位置。岩壁几何是识别冰流的重要补证。不能说在碑前拍摄、也不能将此图说成冰舌末端或科学家涉冰照片。"
+      }
+    ]
+  },
+  "stationChecks": {
+    "yuzixi_yala": {
+      "author": "leoon liang (@leoonliang)",
+      "source": "https://unsplash.com/photos/man-in-white-pants-gazes-at-mountains-and-yaks-HIiXWx5ayX8",
+      "metadata": "https://images.unsplash.com/photo-1783589478667-ef39192a6fdb?fm=json",
+      "license": "Unsplash License",
+      "sha256": "2ad270a52eeeff31495a849bd3cc529b1326ac31fdb86a962a78239796b18830",
+      "size": [
+        4024,
+        6048
+      ],
+      "takenOn": "2026-07-06T13:18:34+08:00",
+      "dateEvidence": "公开 Exif DateTimeOriginal 2026:07:06 13:18:34，时区取整合者提供字段，焦距和等效焦距均为 96 mm，NIKKOR Z 24-200mm f/4-6.3 VR。公开 GPS 为空。",
+      "evidence": "作者地点鱼子西，实看原画下缘有“鱼子西”牌。以 content/extra-landmarks.js 站点 [101.586091,30.212715] 及雅拉地标 [101.6998,30.3808] 核对。用 data/terrain/detail-elevation.js 中 core-yuzixi 和 core-yala 30 m 网格、elevation.js 的 close-yala 和 expanded-elevation.js 的 close-xindu。以站点网格加 2 m 模拟，向北偏东约 30.4° 至雅拉约 21.6 km，峰顶仰角约 4.03°，主峰正前近脊约 2.75°。接近照片上主峰露出近脊约 365 像素的差值。网格高程未当作公布峰高。",
+      "projection": "按等效焦距和长边估算 16128 px，主峰居原图约 (1200,2580)，拟合中心方位 33.33°、仰角 2.46°。图左双起伏预测约 (156,3091)、(427,3060)，实照约 (130,3108)、(407,3080)。主峰右下近脊 (1804,2942) 与实照约 (1810,2945) 吻合。再右方独立雪峰约 (2218,2868)，实照约 (2190,2857)。主峰投影是拟合依据，邻峰和暗脊为额外核对。粗略匹配有数十像素误差，非精确机位解。暗色前脊遮住下半坡；峰尖、右侧锯齿状山脊与雪槽仍清楚，峰尖略亮。",
+      "results": [
+        {
+          "n": 97,
+          "id": "yuzixi",
+          "role": "observation",
+          "target": "yala",
+          "decision": "recommend",
+          "crop": [
+            180,
+            2250,
+            2080,
+            3120
+          ],
+          "reason": "竖图保留四头牦牛、草坡、前脊和主峰。边缘避开了人、牌和左侧半头牦牛。",
+          "alternativeCrop": [
+            0,
+            2090,
+            2700,
+            1800
+          ],
+          "alternativeInspect": "yu-wide.jpg"
+        },
+        {
+          "n": 97,
+          "id": "yuzixi",
+          "role": "place",
+          "decision": "exclude",
+          "reason": "原图和建议裁区没有能识别的营地帐篷和栈道，不能代替营地地点图。"
+        },
+        {
+          "n": 93,
+          "id": "yala",
+          "role": "place",
+          "decision": "recommend",
+          "crop": [
+            395,
+            2300,
+            1620,
+            960
+          ],
+          "reason": "雪峰为画面主体，峰顶、雪槽和锯齿状右脊均可辨，裁去牦牛、人、标牌及近处设施。原图细节见 yala-detail.jpg。"
+        }
+      ]
+    },
+    "dangling": {
+      "n": 70,
+      "id": "hulu-hai",
+      "role": "place",
+      "decision": "exclude",
+      "source": "https://unsplash.com/photos/turquoise-lake-surrounded-by-pine-forest-and-rocky-hills-lgG2vgsGxGQ",
+      "author": "Jimmy Liu",
+      "license": "Unsplash License",
+      "metadata": "https://images.unsplash.com/photo-1760454826778-92f3a68ba519?fm=json",
+      "sha256": "b3ec2e1f98d6565a9b982f940b8e006f44af6d91d83d58dc3d71978b2eaa79a7",
+      "size": [
+        8368,
+        5584
+      ],
+      "takenOn": "2025-10-03T10:04:20+08:00",
+      "dateEvidence": "由整合者提供 LEICA Q2 28 mm EXIF，无 GPS，地点仅为 Dang Ling Cun。",
+      "queries": [
+        "党岭 葫芦海 卓雍措 甲依拉措 俯瞰 落叶松",
+        "甲依拉措 坐标 101 31 党岭",
+        "党岭三湖 湖岸 森林 甲依拉措 牛奶海"
+      ],
+      "basis": "hu.jpg 实见落叶松林、中央砾滩小岬角、邻近溪沟、右岸凸出的林舌。图集 core-hulu-hai 南部和西岸有大致吻合的岸段，close-dangling 里西南相邻的大湖只覆盖东端。未取得卓雍措整片的同精度轮廓。不能以水色或树种区分。另一候选甲依拉措与葫芦海仅隔一道山脊，岸形足以造成歧义。",
+      "geometry": "从 1360×908 缩图取 25 个可见水边点。按 28 mm 估算焦距 1058 px，将各点逆投至水平湖面，计算距最近岸线的均方根，单位按 10 m 网格折算。候选机位高程用 Copernicus GLO-30 网格加 2 m，俯角与方位在湖心附近试算，滚转 -3°/0°/3°。葫芦海西北坡最小误差约 16.5 m，无滚转约 18.7 m；甲依拉措约 12.2 m，无滚转约 13.6 m。图中 (790,371) 砾滩岸缘在葫芦海两个解分别离岸约 38 m、42 m，在甲依拉措约 4 m、2 m。资料精度、湖面涨落、视场和取点均可能改变结果。它只证明存在另一种可行解释，不能反向标注甲依拉措。",
+      "technicalSources": [
+        "data/imagery/western-sichuan.js core-hulu-hai 2026-10-28 Sentinel-2 10 m",
+        "data/terrain/western-sichuan.js core-hulu-hai Copernicus GLO-30",
+        "https://mapcarta.com/W856902843",
+        "https://api.openstreetmap.org/api/0.6/way/856902843/full.json",
+        "https://www.openstreetmap.org/way/856902843",
+        "https://www.openstreetmap.org/copyright",
+        "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E101_00_DEM/Copernicus_DSM_COG_10_N31_00_E101_00_DEM.tif"
+      ],
+      "technicalNotes": "甲依拉措中心约 [101.3381,31.0648]，岸线 © OpenStreetMap contributors, ODbL，way 更新时间 2025-10-25。DEM 仅技术核对。两岸线分别来自卫星图阈值及 OSM，精度不同。未查到能将该原照直接归入葫芦海的署名图注或作者定位。"
+    },
+    "pudacuo": {
+      "n": 176,
+      "id": "shudu",
+      "alsoChecked": 178,
+      "otherId": "bitahai",
+      "decision": "exclude-both",
+      "role": "place",
+      "pid": 162692700,
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%9B%B2%E5%8D%97%E6%99%AE%E9%81%94%E6%8E%AA%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E5%86%AC%E5%AD%A3%E6%99%AF%E8%89%B2.jpg",
+      "author": "Jtgor",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "size": [
+        6000,
+        4000
+      ],
+      "sha256": "4ef768beb402fa49270ccca425ad4b821f352f07247cd9be3d74dfed02bc1727",
+      "takenOn": "2024-12-25 14:28:47",
+      "dateEvidence": "作者 Jtgor 原页面日期与 Nikon D3500 EXIF 一致，18 mm 等效 27 mm，无 GPS。",
+      "queries": [
+        "Jtgor 普達措 雲南 2024-12-25 属都湖 碧塔海",
+        "普达措 碧塔海 2024年12月 开放 木栈道 属都湖 码头",
+        "属都湖南岸 木栈道 草甸 码头 碧塔海西岸 栈道"
+      ],
+      "checked": [
+        "https://www.pdcuo.cn/Introduction.html",
+        "https://www.yndaily.com/html/2026/yunxinwen_0827/144784.html",
+        "data/imagery/detail-satellite.js core-shudu 2026-10-23 / core-bitahai 2023-04-07",
+        "data/terrain/detail-elevation.js core-shudu / core-bitahai",
+        "data/terrain/elevation.js close-pudacuo"
+      ],
+      "basis": "分别比对构图、对岸小屋和栈道左侧告示。水在画面最左，两段林地伸入水边，右侧栈道向左折。按 27 mm 视场试算，属都湖西南岸图幅像素 (230,385) 至假设码头 (380,290) 的方向，能给出约 5° 的左侧远山和约 8° 的右侧林脊，接近实照。碧塔海西岸同方向试点的远山轮廓弱一些，但没有精确航向和可核的码头对应。",
+      "counter": "作者只写普达措国家公园冬季景色。对岸小屋轮廓甚小、路牌模糊，均无法确认湖名。官网同时列明两湖有林地、草甸、木栈道。照片没有可识别的特色岛屿或带名字的设施。未穷尽两湖所有可拍机位，不能把较优拟合当作唯一解。"
+    }
+  },
+  "landforms": [
+    {
+      "n": 19,
+      "id": "jiegu-temple",
+      "decision": "recommend",
+      "role": "place",
+      "pid": 197230921,
+      "crop": [
+        1510,
+        1480,
+        1200,
+        720
+      ],
+      "date": "2026-07-25 17:42:46",
+      "credit": "Wikiwakhan · Wikimedia Commons · CC0 1.0",
+      "evidence": "全景可见城北山头的红墙金顶殿堂、前方白塔、左侧阶梯式房舍、后方圆形建筑。山脚的房舍沿河延伸，河道在建筑群右侧向山间折入。2025-11-19 中新网明确结古寺位于玉树市北麓日吾切山，建筑包括白塔、经堂、僧舍。与 197230801 所见圆形楼、前方三塔、分层金顶、成排房舍及铁塔相互印证。",
+      "projection": "图集 data/imagery/settlements.js core-jiegu-temple，2026-05-04 Sentinel-2，599×600，地标 (97.0174019,33.0096514) 对应约 (300,301)。以左下桥位、右侧弯道、广场和河弯四处估计位置作粗拟合，按 28 mm 等效镜头，1680 px 宽检查图中地标投影约 (694,507)，在寺院建筑群右段。将地标与其余锚点一同拟合得到 (633,531)，与可见红墙中心 (590,505) 相差数十像素。桥位有手工判读偏差，寺址是代表位置，不能推定准确摄影点或殿名。",
+      "alternative": {
+        "pid": 197230801,
+        "date": "2026-07-23 08:30:15",
+        "crop": [
+          2110,
+          1350,
+          2530,
+          1200
+        ],
+        "decision": "reserve",
+        "limit": "街面仰视同一建筑，逆光略糊，前方楼顶遮住下坡房舍。保留全景为优先，避免同一建筑重复。"
+      },
+      "sources": [
+        "https://www.chinanews.com.cn/gn/2025/11-19/10518449.shtml",
+        "https://www.openstreetmap.org/node/3304157698"
+      ],
+      "queries": [
+        "结古寺 玉树市 山上 红墙 金顶 白塔 2025",
+        "玉树市 结古寺 城北山头 转经筒 两河交汇"
+      ]
+    },
+    {
+      "n": 21,
+      "id": "yushu-quake",
+      "decision": "exclude",
+      "pids": [
+        197230801,
+        197230921
+      ],
+      "evidence": "纪念馆定位 [97.00934575,32.98202237]，在寺院以南约 3.16 km。按上述地形拟合位于全景观察方向背后。2022 年有方建筑地图对纪念馆的介绍明确其地处结古镇南入口、主体在地下，地表有遗址和长墙。图中锥顶建筑在河边近桥处，不能据建筑形状或城市名称当作纪念馆。两张均无馆内证据。",
+      "sources": [
+        "https://www.archiposition.com/items/2fb2a723fd",
+        "https://www.openstreetmap.org/way/1213892155"
+      ],
+      "queries": [
+        "玉树抗震救灾纪念馆 南入口 建筑地图",
+        "玉树市 三个锥形建筑 结古镇 河边 游客中心"
+      ]
+    },
+    {
+      "n": 174,
+      "id": "bing-town",
+      "pid": 178774209,
+      "role": "place",
+      "decision": "recommend-context",
+      "date": "2025-11-03",
+      "crop": [
+        663,
+        0,
+        900,
+        300
+      ],
+      "credit": "归零者 · Wikimedia Commons · CC BY-SA 4.0",
+      "evidence": "原作 Bingzhongluo banner，作者明确为雨雾天的丙中洛观景台风景，EXIF 与原页拍摄日期一致。实看中央整段密集连续的多层楼房、坡地聚落及通信塔，低处局部被雾遮挡。与 core-bing-town 2026-10-25 影像中 [98.6214535,28.0181258] 附近西岸坡地聚集的镇区一致，区别于江湾零散屋舍。可作镇区远景。",
+      "limit": "源图只有 2100×300，保留原图或裁去两侧浓雾，不能裁成可辨单幢建筑的街景。作者未标精确坐标，镇中心以外的具体村名、街道和观景台坐标均未证实。没有可确认的怒江江面。建议保留商业街外链。",
+      "queries": [
+        "丙中洛观景台 丙中洛镇 坝子 楼房 云雾 2025",
+        "丙中洛镇 丙中洛观景台 俯瞰村镇 G219"
+      ],
+      "sources": [
+        "https://www.openstreetmap.org/node/1425152562"
+      ],
+      "unverified": "云南省交通运输厅、云南网检索页未能完整打开，未将新闻图片作为对景证据。"
+    },
+    {
+      "n": 137,
+      "id": "gongga",
+      "pid": 194653111,
+      "decision": "exclude-single-peak",
+      "date": "2025-01-19",
+      "evidence": "Commons 文件文字标注 ImageNote 1 为 Minya Konka (Gongga Shan)，框 [2258,1200,146,131]。GPS [101.974722,29.557311]，EXIF 真北方向约 279.61°，图集主峰 [101.87906,29.59585] 约 294.76°、10.2 km，预计位于画面中部偏右。close-gongga 与 core-gongga 高程网格同方向出现高点。",
+      "limit": "方位只证明大致相符。实看原图 690×410 检查裁片，山顶与浅色云层相接，雪壁高光发白，山脊细节不足。标注框仅宽 146 px，不宜放大。日期来自作者 own 的原页面拍摄日，未发现标准 EXIF DateTimeOriginal，未以文件编辑时间或上传日期补齐。此图可表现海螺沟冰川整体环境，不能用来替代独立贡嘎主峰原图。"
+    },
+    {
+      "n": 194,
+      "id": "lashihai",
+      "pid": 195221586,
+      "decision": "exclude-as-lake-photo",
+      "date": "2026-06-22",
+      "credit": "鸿慈永祜 · Wikimedia Commons · CC BY-SA 4.0，上传者 Kcx36，原页未使用 own 模板，不把上传者记作摄影者。",
+      "inspectOnlyCrop": [
+        2250,
+        518,
+        1510,
+        495
+      ],
+      "evidence": "原页指云寺航拍，GPS [100.101853,26.861324]。拉市海代表点 [100.13333333,26.87916667] 约北偏东 57.7°，约 3.70 km。原文件 XMP 机身 FlightYawDegree +54.20°，不可直接等同镜头朝向。图集 close-lijiang 2026-10-23 与 core-lashihai 2026-10-18 显示指云寺所在的西南林地、田块及东北向的宽湖面，邻近没有相同尺度的另一湖泊。足以判断背景为拉市海。",
+      "limit": "原图湖面仅约 30 px 高，亮白，右侧湿地和远岸细节不足，裁片仍多为田块和天空。若需指云寺与湖盆的关系图才考虑航拍补景。不得取代原地面浅滩、候鸟实拍。",
+      "queries": [
+        "指云寺 拉市海 西南岸 丽江 2025 2026",
+        "丽江 指云寺 眺望 拉市海 湖面"
+      ]
+    }
+  ],
+  "visualChecks": {
+    "observations": [
+      {
+        "n": 111,
+        "id": "yajiang",
+        "role": "place",
+        "verdict": "建议采用雅江县城临江楼群，机位为当时沿江行车段。无俯看全城及完整江湾，须撤下原俯瞰图的描述。",
+        "evidence": [
+          "835543 中 6111 的红顶塔楼、临崖旧楼及外露支架，6332 中正对镜头的黄褐色圆筒外墙和邻侧横幅，6365 在同画幅内重现。6332 横幅下排疑读中国松茸之乡，模糊，不作唯一定位依据，该帧有红卡车遮挡。",
+          "6553 可回认同排高楼和裸露楼基，沿江高架在画面左岸，楼群在右，远处横桥，近处黄杆遮挡。6728 看到左侧高架连山洞、江水、对面贴崖的房屋和沿岸路，近路杆遮挡。与 6111、6365 楼群连续，限定为雅江县城临江建成区。",
+          "图集河口镇标点 101.0139231 E、30.0351362 N。Sentinel-2 2026-09-28 S2B_47RPP_20260928_0_L2A 的西岸密集城镇、北侧过江通道、东岸贴崖公路和下游折向西南的江湾相符。结合从新都桥到雅江再上剪子弯山的影像顺序和现场标识，排除只凭雅江县域地名代替县城。"
+        ],
+        "limits": "黄杆是沿途路侧构件，不判成拱桥。沿江、跨江具体桩号和楼名无可核坐标。2025-05-19 四川在线报道新过境线大桥于 5 月 17 日合龙，尚在收尾，不能套用今天的绕城线路。卫星图较拍摄晚且每像素 10 米，不能给出具体桥名、隧道名或断定哪楼现仍在。",
+        "map": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPP_20260928_0_L2A"
+      },
+      {
+        "n": 114,
+        "id": "jianziwan-bends-view",
+        "role": [
+          "place",
+          "observation"
+        ],
+        "verdict": "建议同一帧用于地点及观景。可以确认上层木栏旁朝下层木台和东侧连续公路弯道的视线。无法逐米还原站位，不给观景台编序号。",
+        "evidence": [
+          "7355 可见日照金山题石和木栏，单看石头不能确认观景台。7581 下层平台左角红旗、中央高松、折回的公路、谷底浅色工地与 7743 一致，7743 下缘同时出现贴近镜头的上层木栏、游客自拍和下层平台，支持从上层栏边拍摄。8762 上栏近景下仍见同一处红旗和下层栏杆，松树和远山切口相同。7743 有人物、8762 有近景阻挡，只取作证。",
+          "图集机位 100.8712435 E、29.9984679 N，观景关系代表弯 100.8800053 E、29.9984133 N。按东向每度约 96.5 千米、北向每度约 110.9 千米，水平约 846 米，真北顺时针约 90.4 度。图集 2026-10-25 10 米卫星图可分辨从西侧靠山路段向东、再向东南延伸的多重折返。代表弯及邻近两道远端回头弯与 7581 的观看方向、连续折返和谷地相容。",
+          "图集 close-jianziwan 48 米高程网格，依图幅边界双线性取样。机位、代表目标分别约 4176、3932 米，仅作视线检验。假定视点离网格 3 米，沿两端之间每 10 米取样并跳过两端约一格，最小净空约 10 米，未发现明显山脊拦截。相邻弯道试点约 100.87906 E、29.99951 N 至 100.88293 E、29.99734 N，对应约 81–96 度。"
+        ],
+        "limits": "路边停靠点与上层木栏不能混用。网格无法区分相邻栏杆、近树、平台轮廓或精确判断每一个弯道的遮挡。卫星图仅辅助判断，不能据网格向读者提供实测高度。无精确 GPS，不推定某一弯正是关系点，不给 501 题石和 7581 木台设同址或沿用碑刻海拔。",
+        "map": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_47RPP_20261025_1_L2A"
+      }
+    ],
+    "verification": {
+      "independentChecks": [
+        [
+          "https://ganzi.scol.com.cn/tjxw/202505/82969121.html",
+          "已读，2025-05-19，雅江过境线大桥合龙与河口镇范围。"
+        ],
+        [
+          "https://www.chinapeace.gov.cn/chinapeace/c100059/2026-05/14/content_12837890.shtml",
+          "已读，2026-05-14，剪子弯山天路十八弯观景平台和停车场。"
+        ],
+        [
+          "https://www.tmtpost.com/6235779.html#edit_6235787",
+          "读到原文的观景台与下张局部图注，图像链接经 web 未成功显示，未据旧照做逐像素识别。"
+        ],
+        [
+          "https://www.scph.cn/media/3390616",
+          "经 web 未成功打开原图，未将原图认作已比对。"
+        ],
+        [
+          "https://www.yajiang.gov.cn/zgsrzx1",
+          "检索摘要命中雅江中国松茸之乡，正文经 web 未返回，单列弱旁证。"
+        ],
+        [
+          "https://www.youtube.com/watch?v=Zgq9tFBbWpk",
+          "中国新闻社 2024-12-25 检索页文字说明临江悬崖房屋。未取其视频。"
+        ]
+      ],
+      "queries": [
+        "雅江县城 雅砻江 河口镇 临江 高楼 中国松茸之乡",
+        "雅江县城 国道318 沿江 高架桥 隧道 过雅砻江大桥 雅江 河口镇 西岸",
+        "天路十八弯 日照金山 木栈道 雅江 两个观景台",
+        "剪子弯 天路十八弯 第一个 第二个 观景台"
+      ]
+    }
+  },
+  "viewpoints": [
+    {
+      "n": 137,
+      "url": "https://unsplash.com/photos/tents-set-up-on-a-rocky-mountain-landscape-at-sunset-ljmgY1ncXao",
+      "author": "Jimmy Liu",
+      "metadata": "https://images.unsplash.com/photo-1760451747526-9e93d94a9843?fm=json",
+      "dateTimeOriginal": "2025:10:06T06:53:50+08:00",
+      "sha256": "1ae1e5a3f7c7186eca8e89b7e383b2a1872bbfd37560a7211e9101b0aa535d26",
+      "size": [
+        8187,
+        5463
+      ],
+      "cropXYWH": [
+        2950,
+        1900,
+        1660,
+        1106
+      ],
+      "role": "贡嘎山主峰地点照，地面营地视角。支持采用。",
+      "camera": "LEICA Q2，等效 28 mm，作者标贡嘎山，未见 GPS。页面名称 sunset 与原始时间 06:53:50 +08:00 冲突，不标日落。前一晚同摄影者的 tkMtKIuyEoc 湖边照仅作山形对照，不能替本图定位。",
+      "detail": "中间金字塔形主峰顶约 (3770,2218)，沿左刃脊到顶、右侧肩峰、迎面带斜纹的山壁均无遮挡。云团只掩到山壁下部，前方黑色小尖峰不等于主峰。裁掉营帐，保留主峰的两肩、云带和前方暗脊。另有较大颗粒，避免放大。",
+      "projection": "按图集冷嘎措西侧垭口附近 [101.679583,29.650913] 网格 4670 米加 2 米试站。close-gongga-group 的 90 米网格分 0.1 度方位取最高仰角，贡嘎邻近最高格点 [101.87917,29.59500] 与图集主峰 [101.87906,29.59585] 相邻，约 20.2 千米、107.9 度。预览宽 1140 高 761，焦距 28×1140/36，固定主峰至 (525,309) 后独立比对。实测左远、左近和右侧三峰约 (71,321)、(230,329)、(853,365)，预测 (65,324)、(223,331)、(845,364)。三峰分别对应网格 [101.84333,29.67333]、[101.83750,29.65250]、[101.83167,29.54750]。误差在 9 个缩览像素内，角距与高差同时吻合。",
+      "limit": "足以认主峰及西侧视角。冷嘎措一带相邻机位可能得到相似轮廓，不能直接把它登记为某座垭口的精确观景照。"
+    },
+    {
+      "n": 122,
+      "url": "https://unsplash.com/photos/majestic-snow-capped-mountain-towering-over-a-valley-village-3PtMhYxdG0g",
+      "author": "leoon liang",
+      "metadata": "https://images.unsplash.com/photo-1784530706775-666c34b4a48a?fm=json",
+      "dateTimeOriginal": "2026:07:05T07:00:19",
+      "sha256": "14104ab3fcbdba5dc06de4ae9d04b89ad8a538917bae414e3514ee1a8e18ea54",
+      "size": [
+        4096,
+        3072
+      ],
+      "cropXYWH": [
+        1380,
+        400,
+        1344,
+        896
+      ],
+      "role": "格聂峰空中补景。不得撤掉对应地面实拍。",
+      "camera": "DJI FC9113，等效 24 mm，原图 GPS 约 [99.6808,29.7488]。高度字段约 4088 米仅用于视线试算，图集地面取样约 3968 米，两者高程基准及误差未核，不能给出无人机实飞高度。",
+      "detail": "居中是有多个相连雪顶的格聂峰。原幅最高轮廓分布于 (1970,642)、(2028,641)、(2070,645)，更右一座较低的雪肩约 (2190,665)。裁区保留整段顶脊、积雪山壁、裸岩侧脊和少量草坡，去掉河谷村房与右侧另一条锯齿脊。顶面个别亮部细节已淡，别在相邻顶点间硬分海拔。",
+      "projection": "close-genie 48 米和 core-genie 30 米网格按 0.1 度分箱。近图集格聂峰点 [99.60583,29.8075] 的主体最高格点 [99.60657,29.80685] 距机位约 9.61 千米，方位 312.03 度。1140×855 预览用 4:3 等效焦距约 805 像素，把相连近侧雪顶 [99.61417,29.80444] 对准 (574,179) 后，主峰最高格点落在 (547,180)，格聂峰东南侧次级高点及雪肩落在 (565,179) 和 (614,189)。实看约 (548,179)、(565,179)、(610,186)。更右锯齿脊落在 x 1003–1068，实图相符，模型该处偏低约 15 像素。",
+      "limit": "相邻几处峰的投影仰角只差约 0.1 度，地形采样、相机姿态、局部亮斑均能改变最高像素。以整段雪顶为对象，不指定最高像素，不用航拍顶替地面机位。"
+    },
+    {
+      "n": 105,
+      "url": "https://unsplash.com/photos/cars-and-trucks-on-a-snowy-mountain-road-gHHzcU3Tio0",
+      "author": "Pic Kaca",
+      "metadata": "https://images.unsplash.com/photo-1767627650446-0326937f2ac5?fm=json",
+      "dateTimeOriginal": "2026:01:01T12:10:43+08:00",
+      "sha256": "74cc999e16c91f80eb14931a553922ee81d3ab5ce6c692f681c9c9ee03ba668a",
+      "size": [
+        3407,
+        5111
+      ],
+      "cropXYWH": [
+        0,
+        30,
+        2630,
+        1360
+      ],
+      "role": "折多山垭口康定侧上坡末段的地点近景，非观雪台本身及其观景视线。",
+      "camera": "NIKON Z 50，87 mm 等效 130 mm。作者标 Zheduo Mountain，无 GPS。可见前景近坡，符合从高处长焦俯视的视角，具体站位未测。",
+      "detail": "原幅龙门标牌自左向右依次为对向车道、行车道、爬坡车道。弯前黄色并道牌、最右爬坡车道终止、左弯内侧停车、右侧客车、砌石挡墙和上方被挖开的坡面、电杆同时入镜。原片下半左侧有大幅人物广告，建议保留上方弯道与黄牌并排除该广告，缩图展示，避免展示可识别车辆号码。裁后看不到下方三面白色车道牌，勿将它们写成裁图可见内容。",
+      "projection": "图集垭口 [101.804066,30.074341]。10 米卫星 S2C_47RQP_20250717_0_L2A 在其东侧可辨两条相邻南北向路段，北端连在开挖坡面前，并有大片停车空地。按 core-zheduo-pass 30 米网格，自 [101.80488,30.07236] 南侧高坡附近试看 [101.80514,30.07517]、[101.80511,30.07612] 与 [101.80504,30.07675]，约 310–490 米，向北微偏东，俯角约 8–4 度。130 mm 竖幅横向视野约 10.5 度，与直路、弯道投影大小相容。试站仅示意，无确证。公路和标点仅在同一垭口区域，不能据照片判定山脊最低点、确切桩号或拍摄设备站在观雪台。",
+      "limit": "三车道和停车区在折多山其他上行路段也有，以弯前收窄、上行方向、两侧停车和坡面共同判断，证据低于有坐标的照片。仅支持垭口附近公路近景。如果要求画面正含山脊鞍部或标志石，保留该缺口。",
+      "checks": [
+        [
+          "https://www.zgjtb.com/2023-11/09/content_384104.html",
+          "原文已读，康定往垭口右侧增设爬坡车道。"
+        ],
+        [
+          "https://sichuan.scol.com.cn/ggxw/202408/82592546.html",
+          "原文已读，垭口及坡下有多处停车场。"
+        ],
+        [
+          "https://www.openstreetmap.org/node/634139253",
+          "图集收录的节点。web 直接打开失败，未据 OSM 现时车道属性认定位置。"
+        ]
+      ]
+    },
+    {
+      "n": 163,
+      "url": "https://unsplash.com/photos/turquoise-glacial-lake-below-rocky-mountain-R2-dHOm2nTc",
+      "author": "lastmayday",
+      "metadata": "https://images.unsplash.com/photo-1794531873397-27a5f2d070b0?fm=json",
+      "dateTimeOriginal": "2026:10:28T11:44:11",
+      "sha256": "49e7a90128995993cb858acfbd0c3ff750dcd76c08f29c10f729d6fb197c3785",
+      "size": [
+        8478,
+        11304
+      ],
+      "cropXYWH": null,
+      "role": "五色海不采。更支持牛奶海北至东北岸朝南偏西。仅作排异，未另行认定牛奶海。",
+      "camera": "Hasselblad X2D 100C，等效 43 mm。作者地点只有稻城，无 GPS。现场贴近水面，前景浅水卵石，对岸是亮色平滩，左壁陡黑，后方有残雪槽谷和向右降低的山脊。",
+      "shore": "图集卫星图 S2B_47RPM_20261028_0_L2A 与拍摄日期同日。北侧为五色海 [100.351088,28.380564]，狭长多瓣形。西南另一个较圆的湖约 [100.3467,28.3747]，南边有大片浅色滩，滩东角贴深色岩壁。原幅对岸几位行人站立高度约 105–120 像素，以 1.5–1.9 米粗估，4:3 画幅焦距约 14043 像素，对岸在约 170–255 米量级。不能只凭湖水颜色或地名稻城认湖。",
+      "projection": "从两湖手描岸线的 16 和 23 个采样位置向对岸投影，close-yading 48 米和 core-yading-five-color 30 米网格，750×1000 预览，21 个可见轮廓点，试焦 1170、1242、1310 像素。按对岸人物所在方向允许 155–260 米，右侧湖面至少 90 米。牛奶海北岸至东北岸朝约 192–196 度时，山脊高度像素均方根误差约 19–21。五色海试点最好约 38，且左侧山壁线不合。五色海另一组向东北的试站虽可得较近轮廓，却不能横跨足够宽的水面。",
+      "limit": "网格近岩壁误差、影像拼接、实际视角及人物身高未知，离散试站未穷尽；该结果支持排除五色海，不把拟合当作另一湖的确定 GPS 证据。"
+    }
+  ],
+  "sightlines": [
+    {
+      "n": 10,
+      "id": "zoige-observation",
+      "role": "observation",
+      "pid": 156832965,
+      "decision": "保留具名法螺观景台的原外链。03 可继续用于 #11 第一湾本身。没有充分依据将 03 加作 #10 法螺观景台观景，也没有可对应地点照的塔体。",
+      "evidence": [
+        "Canon EOS 800D、18 mm，原图 6000×4000，2023-08-11 10:51:42。文件描述只到景区，原始 GPSVersionID 不是经纬度。原幅看见三角状河口、近弯外缘与沙洲、远弯、双峰、坡下停车及木栈道。拍摄者所在地的塔身、楼层、栏杆、地名标识均不入镜。",
+        "同作者 02 和 01 各于 10:45:06、10:45:19 朝山脊和另一段河面拍摄，01 近景有施工构件和折线状台阶。相距约 6 分半的 03 朝西南。04 在 10:52:21 用 55 mm 回看山脊木栈道、较低的多边形观景台和河道。04 表明坡上还存在其他看台，未显示拍摄者所处平台。相差 39 秒的两幅不能视为全程连续记录。05 拍于 13:00:36，已至低处。01、02、04、05 均只查预览和 EXIF。",
+        "若尔盖县政府 2024-12-26 答复提到法螺观景台 2 号平台。2023 年同一景区游记说明塔下端接电梯和栈道，具名观景台由多层构成。不能从平台编号推断本照片的拍摄层或将近旁栈道与塔体合并。",
+        "本次查询图集引用的 OpenStreetMap way 1092139509，标签为法螺观景塔，十个节点经纬范围 [102.4753847,33.4831274] 至 [102.4754920,33.4832128]，约 10×9 米。图集点 [102.4754223,33.4832128] 落在北缘。OSM 只作平面尺度参照；建筑轮廓非游客站位实测。"
+      ],
+      "checks": [
+        "https://www.ruoergai.gov.cn/regxrmzf/c102317/202412/6b3c5c6b18a74efa9bf2d225c0a954a4.shtml",
+        "https://you.ctrip.com/travels/ruoergai3165/4109937.html#:~:text=此刻，你站在观景台上再看九曲黄河",
+        "https://api.openstreetmap.org/api/0.6/way/1092139509/full.json",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      "query": "黄河九曲第一湾 法螺观景台 2号 1号 3号 平台 木栈道 观景台 第一 最高 层 2023 位置",
+      "method": "投影到宽 1800 高 1200 的全图缩览。使用 2026-08-13 的 Sentinel-2 图集 core-zoige-observation 与 core-zoige-yellow-river-bend（10 米）、close-zoige-group（75 米）及同名地形网格（30 米、150 米）。近景平面单位在图集 core-zoige-observation 内约为东西 9.997 米、南北 9.95 米。中心投影，旋转顺序为水平朝向、下俯、图面顺时针倾斜。像距先验 1450±30 像素用于约束，同组 12 个地物试匹配及 8 个道路形状点。地面双线性取样加 3 米仅为统一假设，另放开高度检验。表中误差均为缩览像素，非置信区间。",
+      "imagery": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_48STC_20260813_0_L2A",
+      "limits": "塔点朝约 218.5 度可与前后景同时相容。该试点与向西约 20 米的假设站位，道路纵向均方根误差分别 5.91 与 5.97 像素，河弯及双峰横向约 20 与 17 像素。向南约 34 米的试站也有相近的道路残差。往南约 120 米、往北约 160 米的低坡样点与公路投影明显不合。以上试点只代表地形，未主张均有游客平台。放开高度和水平位置、改变较弱的栈道对应点时，解与塔点相隔约 6 至 26 米，已大于塔身半径。卫星图与照片相隔三年，水位及停车布局可变，远景有粗格和镜头畸变影响。只能约束至山脊顶部附近，不能排除塔旁出入口、接驳栈道或毗连不同高度的拍摄点。不给具体平台归属。"
+    },
+    {
+      "n": 25,
+      "id": "songpan-monument",
+      "role": "place",
+      "pid": 138142210,
+      "decision": "不作纪念碑照片，保持对应缺口。没有可用裁区。",
+      "evidence": [
+        "4000×3000 全幅核对，原图 x=1830–3549、y=1020–1529 区间放大检查树后最高点。顶部约 (2825,1255)，只见灌草及尖细树冠，未发现连续直立碑身、基座或顶部人物。左缘和右坡复看均未辨认到相应轮廓。画面中的竖向金色构件在近处，是广场灯具等设施。",
+        "前景题石写川主寺镇，作者说明也只指川主寺镇，EXIF 无 GPS。图集镇标点 [103.6251421,32.7834562] 与元宝山纪念碑 [103.6260762,32.7744161] 相隔约 1 千米。镇标点不能充当相机位置，无法仅凭山形断言该山就是元宝山，也不推断纪念碑必定未进入画幅。",
+        "新华社 2024-08-30 的图文可核主碑的红军塑像、步枪与鲜花。即使碑体被林木遮住或只剩细小像素，原图没有足以说明对象的可见细节，局部放大不解决问题。"
+      ]
+    }
+  ],
+  "linkedAlternatives": {
+    "checks": [
+      {
+        "n": 92,
+        "id": "yunrao-yala",
+        "role": "place",
+        "decision": "gap",
+        "reason": "星耀雅拉仅有前景地表、山脊和星空，不见明确观景台标识或设施。另查游记未能核准设施照。"
+      },
+      {
+        "n": 92,
+        "id": "yunrao-yala",
+        "role": "observation",
+        "decision": "external-with-marker-caveat",
+        "title": "星耀雅拉",
+        "by": "钟锐恒 · 夜空中国",
+        "url": "https://nightchina.net/?p=13497",
+        "checked": "https://nightchina.net/2025/08/17/%E6%98%9F%E8%80%80%E9%9B%85%E6%8B%89/",
+        "published": "2025-08-17",
+        "takenOn": "2025-07-28",
+        "figure": 1,
+        "visual": true,
+        "marker": "https://nightchina.net/wp-content/plugins/leaflet-maps-marker/leaflet-fullscreen.php?marker=1604",
+        "markerLonLat": [
+          101.634528,
+          30.371298
+        ],
+        "dateEvidence": "作者明确记录拍摄年月日、四川甘孜云绕雅拉观景台。尼康 Z6 改机，20 mm，单帧60秒，42张拼接裁剪。",
+        "seen": "正文唯一作品 1240×698，银河拱下中央白色峰顶与放射状山肋，两边近脊包围，峰右为低鞍，前景裸地，左侧小灯光。",
+        "conflict": "作者图注指明观景台，所链站点地图的同名坐标向西南偏约3.1 km。插件标点无相机定位依据，不能用作拍摄坐标。原文、图像和山脊轮廓支持云绕雅拉观景台机位，不能精确到哪块站牌。要求独立 GPS 时应留缺。",
+        "terrain": {
+          "layers": [
+            "close-yala",
+            "core-yunrao-yala",
+            "core-yala"
+          ],
+          "method": "以1050×591缩览峰顶 (515,371) 对正峰顶网格点 [101.69944,30.38056,5763]。取30个轮廓点，网格分0.1°方位，排除60m内，圆柱近似2.65至4.75像素/度，垂直修正±5px，水平斜率±0.06。高度仅用于视线假设，拼接投影未知，残差只作相对比较。",
+          "observed": [
+            [
+              57,
+              443
+            ],
+            [
+              101,
+              406
+            ],
+            [
+              165,
+              387
+            ],
+            [
+              197,
+              369
+            ],
+            [
+              240,
+              367
+            ],
+            [
+              265,
+              381
+            ],
+            [
+              311,
+              399
+            ],
+            [
+              355,
+              419
+            ],
+            [
+              398,
+              413
+            ],
+            [
+              437,
+              405
+            ],
+            [
+              458,
+              397
+            ],
+            [
+              490,
+              381
+            ],
+            [
+              515,
+              371
+            ],
+            [
+              547,
+              389
+            ],
+            [
+              565,
+              397
+            ],
+            [
+              586,
+              404
+            ],
+            [
+              611,
+              420
+            ],
+            [
+              640,
+              406
+            ],
+            [
+              660,
+              413
+            ],
+            [
+              686,
+              409
+            ],
+            [
+              715,
+              418
+            ],
+            [
+              755,
+              406
+            ],
+            [
+              781,
+              411
+            ],
+            [
+              830,
+              385
+            ],
+            [
+              859,
+              366
+            ],
+            [
+              894,
+              377
+            ],
+            [
+              925,
+              357
+            ],
+            [
+              957,
+              335
+            ],
+            [
+              1002,
+              334
+            ],
+            [
+              1047,
+              340
+            ]
+          ],
+          "station": [
+            101.6626657,
+            30.3853887
+          ],
+          "atlas": "网格视点高4672至4682m，向峰约98.6°，仰角约16.8°。左侧大圆脊近峰顶高度，右侧约130°方向降至0.8°后再升，吻合开口。拟合均方根约9至11px。",
+          "siteMap": "插件点视点高4494m，向峰约80.7°，仰角11.3°。右方97°至113°近脊仍约11°，缺少照片中的深鞍。拟合均方根约24px。"
+        }
+      },
+      {
+        "n": 137,
+        "id": "gongga",
+        "role": "place",
+        "decision": "external-supplement-only",
+        "title": "山火映贡嘎",
+        "by": "Lucas Li · 夜空中国",
+        "url": "https://nightchina.net/?p=12060",
+        "checked": "https://nightchina.net/2024/03/20/%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E/",
+        "published": "2024-03-20",
+        "takenOn": "2024-03-16",
+        "figure": 1,
+        "visual": true,
+        "marker": "https://nightchina.net/wp-content/plugins/leaflet-maps-marker/leaflet-fullscreen.php?marker=207",
+        "markerLonLat": [
+          101.724344,
+          29.739614
+        ],
+        "dateEvidence": "原作明确拍摄年月日、雅哈垭口。尼康 Z5，50mm，天空跟踪单帧60秒，地景关闭跟踪单帧120秒，天地多张拼接。",
+        "seen": "正文唯一作品 1240×677，左侧雪峰呈红色，画面约66%处的三角雪峰对应贡嘎主峰。画面以星空和山群为主，单峰细节有限，保留内嵌主图。",
+        "terrain": "雅哈垭口图集点 [101.723027,29.7426593] 距站点插件标记约360m。试用视点高4580m，close-gongga-group 90m 网格分0.1°取最高视线，略去1km内，六峰方位95.8/105.2/114.5/123.1/132.2/137.5°。末峰格点 [101.8792,29.5950] 与图集贡嘎主峰吻合。1020×557缩览锚定主峰(670,313)，10.38像素/度近似预测六峰x=238/335/431/520/615/670，实看约237/330/421/522/610/670。可核山体和方向，拼接投影不作精密定位。"
+      },
+      {
+        "n": 132,
+        "id": "lenggacuo",
+        "role": "place",
+        "sharedWith": {
+          "n": 133,
+          "id": "lengga",
+          "role": "observation"
+        },
+        "decision": "external-supplement-with-marker-caveat",
+        "title": "贡嘎与黄道光",
+        "by": "林蝙蝠 · 夜空中国",
+        "url": "https://nightchina.net/?p=10944",
+        "checked": "https://nightchina.net/2022/12/12/%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89/",
+        "published": "2022-12-12",
+        "takenOn": "2022-10-28",
+        "figure": 1,
+        "visual": true,
+        "marker": "https://nightchina.net/wp-content/plugins/leaflet-maps-marker/leaflet-fullscreen.php?marker=821",
+        "markerLonLat": [
+          101.854593,
+          30.152777
+        ],
+        "dateEvidence": "原作明确拍摄年月日、康定冷嘎措。索尼 A7R2，20mm，单帧15秒，天空30张堆栈。",
+        "seen": "正文唯一作品1240×827，左下有薄冰，右侧近岸石块，湖面见群峰和主峰倒影。可同时证实湖面及由湖边望贡嘎的方向。只找到这一幅同时适用的独立原作，不计作两幅；两处现有内嵌优先。",
+        "conflict": "网站附图坐标偏约58 km，无相机 GPS 依据。按作者说明、岸线前景、倒影与对应山脊判断。不能由此确认湖岸站位的精确米数。",
+        "terrain": "试用湖边 [101.6836,29.6511] 视点高4532 m，约108.3°见主峰。1020×680 缩览主峰约(557,405)，20mm全幅焦距约567px，另两侧峰约89.4°和128.9°，估计x约365和778，照片云间约380和770。"
+      },
+      {
+        "n": 93,
+        "id": "yala",
+        "role": "place",
+        "decision": "external-supplement",
+        "by": "沈伯韩 · 新华社",
+        "title": "川藏线日记丨远行的年轻人回到了雪山牧场",
+        "url": "https://www.news.cn/politics/20241102/9b369a6dbb254e888fde65810b939ec3/c.html#:~:text=图为在八郎生都观景平台拍摄的雅拉雪山",
+        "figure": 2,
+        "visual": true,
+        "filename": "202411029b369a6dbb254e888fde65810b939ec3_46205b21061a41c98493f4f2d1b1b371.jpg",
+        "published": "2024-11-02",
+        "takenOn": "2024-10-28",
+        "dateEvidence": "同年报道的该图图注明确10月28日摄、八郎生都观景平台、雅拉雪山及摄影记者。",
+        "seen": "实看峰顶、山壁和深色山肋间的多条雪槽，主山体横占画幅约45%。前景失焦框牌 4288M 只指站位标牌，不能当峰高。与八郎生都观景记录共享，不作云绕雅拉机位。"
+      },
+      {
+        "n": 27,
+        "id": "dagu",
+        "role": "place",
+        "decision": "external-conditional",
+        "title": "达古冰川“揭被”记",
+        "by": "达古冰川管理局供图 · 华西都市报",
+        "url": "https://www.wccdaily.com.cn/wapepaper/html/20251014/237046.html#:~:text=今年5月，南京大学科研团队在给冰川",
+        "figure": 2,
+        "page": "A12",
+        "visual": true,
+        "filename": "e80835abdc6dfdc9322088e07ac5206a.jpg",
+        "published": "2025-10-14",
+        "takenOn": "2025-05",
+        "dateEvidence": "报纸第2幅图注注明当年5月、南京大学团队给冰川盖被、达古冰川管理局供图。原文叙述自2022年起南京大学团队在17号冰川开展的试验，未给本图具体日，无个人摄影者署名。",
+        "seen": "565×424，人员在雪地上俯身铺设白色条带，旁有细杆。仅证明铺膜过程，无法据此描述整片膜铺完后的全景。",
+        "conflict": "独立报纸版面，与封面新闻同一题材同一供图单位，不能保证底片不同。wccdaily.com.cn 并非 scol.com.cn 子域，但 https://www.scol.com.cn/wj/wj.htm 将华西都市报列入相关媒体。若排除整个关联报系或要求完整覆盖后全图则留缺。"
+      }
+    ],
+    "queries": [
+      "云绕雅拉 摄于 观景台 2025 2026 nightchina",
+      "云绕雅拉 雅拉雪山 2026 site:unsplash.com OR site:commons.wikimedia.org OR site:flickr.com OR site:peopo.org",
+      "\"云绕雅拉\" \"观景台\" 标牌 牌子 停车场 拍摄 2025 -site:meipian.cn -site:scph.cn -site:scol.com.cn",
+      "\"云绕雅拉\" “打卡” 时间 观景台 位于 2026 2024 川西 图片 -site:meipian.cn -site:scol.com.cn",
+      "雅拉雪山 新华社 摄 2025 2026",
+      "雅哈垭口 贡嘎 摄于 夜空中国",
+      "康定冷嘎措 贡嘎 倒影 摄于 夜空中国",
+      "达古17号冰川 铺设 被子 2025 2026 试验",
+      "Dagu Glacier geotextile cover field photographs",
+      "达古冰川 今年5月 揭被 盖好 被子 封面新闻",
+      "Nanjing University \"Dagu glacier\" 2024 melting cover radiative cooling 2025 field experiment 17",
+      "site:nju.edu.cn \"达古\" 冰川 2025 2026 铺设 防护 被子 17 号",
+      "site:abazhou.gov.cn 达古冰川 盖被子 17号 2026 2025 现场",
+      "\"Dagu\" \"glacier\" \"photo\" 2024 researcher reflective blanket \"Dying\" 2025 China sixth tone Dagu image",
+      "\"17号冰川\" \"拍摄\" 达古 冰川 \"被子\" 2026 2025  摄 日期 影像",
+      "site:people.com.cn 达古冰川保护 6月30日 2023 试验 王明平 冰川 被子 供图",
+      "site:people.com.cn \"达古17号冰川\" 摄 2025 2026 铺设 达古冰川",
+      "site:news.cn \"达古17号冰川\" 摄 纳米材料 图片"
+    ],
+    "otherChecks": [
+      {
+        "n": 92,
+        "source": "docs/material-review/mountain-stations-20261227.json；本批既有开放图库及授权复核结果",
+        "result": "既有2.9km Commons地理检索候选过期；https://www.scph.cn/media/4983723 实指江油观雾山；汽车之家缺拍摄日期。未发现适合该站位的新增可嵌作品。"
+      },
+      {
+        "n": 92,
+        "url": "https://sc.weather.com.cn/gqtj/3678029_list.shtml",
+        "result": "中国天气网8幅，秦家捷，2023-12-31。图注仅确认甘孜州，未落实每幅图的观景台。只核文字，不采用。权利说明 https://www.weather.com.cn/wzfw/banquan.shtml 。"
+      },
+      {
+        "n": 92,
+        "url": "https://bbs.youxiake.com/y/1044090.html",
+        "result": "实读游侠客2022行摄川西第5节。驾车未能登顶，实际下车取景为各日马村观景台，标题命中但机位不同，不再取图。"
+      },
+      {
+        "n": 92,
+        "url": "https://www.xcar.com.cn/bbs/viewthread.php?f=touch&tid=99309982",
+        "result": "爱卡汽车网意料之外的云绕雅拉，检索摘要有8月1日行程及停车场说明，原帖公开页面未能打开，未见具体图片；依据 https://www.xcar.com.cn/register/terms.htm 不做自动收集。"
+      },
+      {
+        "n": 137,
+        "url": "https://nightchina.net/?p=13104",
+        "result": "子夜，2025-03-25 雅哈垭口《贡嘎之眼》，首图已实看，月亮、雪脊和道路，群峰小，现有雅哈垭口观景已用，不重复作为单峰。阿衡2018年《星耀贡嘎》超期。"
+      },
+      {
+        "n": 27,
+        "url": "https://doi.org/10.3390/rs15071755",
+        "result": "开放论文，达古17号冰川试验照片所涉观测季2020–2021，早于本轮时限。"
+      },
+      {
+        "n": 27,
+        "url": "https://doi.org/10.1038/s41598-025-89722-6",
+        "result": "核摘要，主题为17号冰川人工造雪，不能直接替代防护膜。"
+      },
+      {
+        "n": 27,
+        "url": "https://www.unesco.org/en/articles/technology-combat-glacier-melting-china",
+        "result": "UNESCO 图注指乌鲁木齐1号冰川，排除。"
+      },
+      {
+        "n": 27,
+        "url": "https://www.sixthtone.com/news/1017126",
+        "also": "https://english.cas.cn/newsroom/cas_media/202505/t20250528_1044617.shtml",
+        "result": "Sixth Tone 2025年5月报道及中科院转载。覆盖物测量照和展开视频仅标王飞腾团队供图，无相应拍摄日期。另有日期者为造雪机等其他对象。只核文字。"
+      },
+      {
+        "n": 27,
+        "url": "https://www.nju.edu.cn/info/1056/334881.htm",
+        "also": "https://sc.people.com.cn/n2/2023/0703/c379469-40479611.html",
+        "result": "南京大学转载与人民网同题报道记录2023-06-30试验。后者首图说明为准备铺设，未明确图像拍摄日，人民网四川频道 HTTPS 主机证书不匹配，未继续取图。"
+      },
+      {
+        "n": 27,
+        "url": "https://www.nju.edu.cn/info/3191/238001.htm",
+        "also": "https://www.abazhou.gov.cn/abazhou/c101960/202412/e34fea66f6834de2921869a35dd75cb8.shtml",
+        "result": "南京大学2022年转载和阿坝州政府2024年报道确认试验背景，未发现符合条件的带拍摄时间署名现场照片。"
+      }
+    ]
+  },
+  "valley": {
+    "checks": [
+      {
+        "n": 115,
+        "id": "letong",
+        "role": "place",
+        "pids": [
+          153662304,
+          153662302,
+          153662303
+        ],
+        "eligible": false,
+        "reason": "朝向不合。三张 Flickr 原帖同题仅指理塘，未点名古镇。153662303 在 12:24:29 拍到成排白塔和宽长白楼后部中央高殿，可疑为新法相院。153662304 在 12:25:12 为平顶民居沿直巷下坡，153662302 在 12:25:28 为山坡发夹弯。均无原片坐标。三张邻近时间有助核验相邻位置，不可据此断定不曾移动。",
+        "geometry": "以长青春科尔寺东南东山顶附近作站位假设，OSM 958668324 的约 92 m 宽前缘及后凸平面与东北方 303 的建筑轮廓相容，1208291868 多处折返在东侧，与 302 路弯方向相容。另对 304 预览谷口、左右山脊 24 点以 50 mm 全幅试算，500 px 宽取焦长 695 px，水平视场约 39.6°。在 [100.27547,30.00217] 试点，正向约 169.1°，去除俯仰偏移后残差标准差 0.19°，古镇图钉约 229.7°，在右边界外约 40°。额外三个试点拟合中心方向约 169°，图钉方向约 227°至 233°。48 m 局地和外围粗网格只能约束方向，但差距大。",
+        "mapIds": [
+          1265441508,
+          958668324,
+          1208291868,
+          6052136786,
+          13573937473
+        ]
+      },
+      {
+        "n": 115,
+        "id": "letong",
+        "role": "place",
+        "pids": [
+          178616666
+        ],
+        "eligible": false,
+        "reason": "原题即理塘县城全景。右下可见多座金顶寺殿，近坡有锥形经幡，远处有白塔和连片街区。可把勒通古镇定位到画面内的概略区域，无法无歧义地把仁康古街、入口或古镇范围从周围街区辨开。只宜考虑作理塘盆地群景另审，不足以替换古镇实拍。",
+        "geometry": "按原图缩放至 3669×2752 的参照坐标，用白塔公园、东山顶、新法相院、中心大殿试拟合，再以法相院代替白塔作敏感性检查。两试点约 [100.28637,30.00856]、[100.28699,30.00937]，朝向约 235°、232°，角度合成残差约 0.73°、0.53°。图钉估计在 x≈1710–1836 y≈2000，仁康古街 x≈1924–2041 y≈2000。该范围提示取景覆盖，不能将相邻城镇楼群定名为古镇。尝试使用的是建筑高程与锚点近似值，未将不确定位置用作标识。",
+        "dateCaution": "作者页和 DateTimeOriginal 为 2025-09-20 21:30:53，与日照观感不合。DateTimeDigitized 为 2025-09-21 04:30:53。时区未知，不据此调整拍摄日。",
+        "mapIds": [
+          449482842,
+          1265441508,
+          958668324,
+          528105037,
+          958668325,
+          6052136786,
+          13573937473
+        ]
+      },
+      {
+        "n": [
+          32,
+          33
+        ],
+        "ids": [
+          "diexi",
+          "diexi-lookout"
+        ],
+        "role": [
+          "place",
+          "observation"
+        ],
+        "pids": [
+          142183901,
+          142183902
+        ],
+        "eligible": false,
+        "reason": "两张同日相隔 7 秒，左下亭子树丛与白牦牛栏杆分别入画。远谷口与右侧斜脊上的尖峰和鞍部相同。地形与叠溪大海子东侧沙湾村附近公路更相符，不能代小海子或碉楼旁的镇北平台。不能假设两张是同一点或据图指定精确机位。",
+        "geometry": "按 500 宽预览分别取 22、24 个轮廓点。近似透视、允许俯仰偏差、投影焦长 345–385 像素。G213 路边试点 [103.713065,32.06680] 向西约 267.0°、266.4°，仰角残差标准差 0.52°、0.58°。碉楼旁平台 OSM 1306318340 在候选方向内最小约 7.65°、7.66°。左岸亭子约 x=82，同一试点向上湖东岸遮蔽设施 1306323129 约 243°、137 m，预计 x≈85。设施记录没有写明红亭，作辅助印证。下湖平台与小海子水面高差在图集网格约 150 m，亦不合近岸低视点。",
+        "oldPhoto": "142183903 拍于 2023-09-11。旧复核以东岸偏南另一站位 4577272890 附近、朝向约 251° 和三座塔间距及左岸山肩推定为大海子。9 月 13 日这一对不能直接借用该机位。",
+        "mapIds": [
+          261926600,
+          261926601,
+          1306318340,
+          1306318338,
+          1306323129,
+          12098498113,
+          541386824,
+          4577272890
+        ]
+      },
+      {
+        "n": 137,
+        "id": "gongga",
+        "role": "place",
+        "pids": [
+          122488464
+        ],
+        "eligible": false,
+        "reason": "主要画面为冰瀑、冰舌与两侧岩壁。左上云隙仅露雪顶及部分雪脊，其方位与贡嘎主峰顶部相容，有地形支持，缺少作者精确机位、指认和裁切信息，不能据此确证单峰。云雾和前坡遮蔽主要山壁，即使峰尖可辨仍不符单峰主图要求。仅可作海螺沟冰川环境候选，不补 #137 主峰缺口。",
+        "geometry": "仅用前景冰瀑和岩壁 20 个点拟合，再以图集峰点和公布 7508.9 m 投影，峰点未参与拟合。在四号营地和周边四点作对照，主峰方位约 298°至 299°，仰角约 21.5°至 22.0°。对应 500 宽预览 x≈146–169、y≈53–70，接近所见 x≈160 y≈57。前景拟合残差约 6 px。30 m 网格在主峰方向的前景仰角约 17.8°至 18.5°，不支持仅凭一般报道断言看不到任何峰尖。方形原片与 EXIF 等效 25 mm 未能唯一确定视场，拟合需要约 810–900 px 的有效焦长，具体变焦或裁切不明。OSM 仅作试点，不能据当前平台名称倒推 2022 年摄影位置。",
+        "mapIds": [
+          710005654,
+          13567139457,
+          13567139458,
+          13567139435,
+          1478880465,
+          1455696591
+        ]
+      }
+    ],
+    "web": [
+      {
+        "url": "https://www.gzlt.gov.cn/ltyw/article/592205",
+        "date": "2024-06-11",
+        "use": "理塘县政府刊甘孜融媒采访，格聂西路与仁康古街限定景区核心。"
+      },
+      {
+        "url": "https://wap.sciencenet.cn/blog-58626-1545146.html?mobile=1",
+        "date": "2026-07-25",
+        "use": "霍小鹏《叠溪-松坪沟周末行记》，对照既有图 10/11 的下湖镇北平台记录。"
+      },
+      {
+        "url": "https://cbgc.scol.com.cn/news/5431645",
+        "date": "2024-09-20",
+        "use": "在成都遥望雪山《千面贡嘎》，四号营地段指出冰瀑遮挡，不能据此判定本图所有雪顶均非主峰。"
+      },
+      {
+        "url": "https://www.ctnews.com.cn/dongtai/m/content/2024-11/28/content_167579.html",
+        "date": "2024-11-28",
+        "use": "《贡嘎山下海螺沟》提及四号营地雪峰和冰瀑，不能证明单幅机位。"
+      }
+    ],
+    "queries": [
+      "勒通古镇 仁康古街 范围 千户藏寨 理塘寺 下方 格聂西路 2024",
+      "海螺沟 冰瀑布 左侧 雪峰 贡嘎山 主峰 金银山 观景台 2025",
+      "site:cbgc.scol.com.cn 海螺沟 四号营地 大冰瀑布 主峰 遮挡 贡嘎山",
+      "叠溪直接复核旧材料及上湖东岸、镇北平台投影"
+    ]
+  },
+  "gongga": {
+    "result": "高把握认作冷嘎措湖边向东偏南望贡嘎群峰，精确机位及原作者对单峰的命名未核实。原幅保留月亮、水面、倒影、湖对岸游客和峰列。左侧受光高峰不能标成贡嘎主峰。",
+    "roles": [
+      {
+        "n": 132,
+        "role": "place",
+        "accept": true,
+        "scope": "湖面与岸线，原幅可用。"
+      },
+      {
+        "n": 133,
+        "role": "observation",
+        "accept": true,
+        "scope": "同一湖岸与所望群峰同框，贡嘎主峰方向有云遮顶。必须保留遮云限制，不能声称看到完整峰顶，也不再以此替换 #137。"
+      },
+      {
+        "n": 137,
+        "role": "place",
+        "accept": false,
+        "scope": "主峰被云遮挡。"
+      },
+      {
+        "n": [
+          124,
+          128,
+          135
+        ],
+        "role": "place",
+        "accept": false,
+        "scope": "小贡嘎出画，爱德嘉峰靠边或在云里，中山峰与近脊叠置，均不足以裁单峰。"
+      }
+    ],
+    "moon": "JPL Horizons DE441 站心 [101.6836,29.6511,4.53 km]，2025-10-05 10:49 UTC 至 10:50 UTC 插值至 9 秒，月球方位约 103.036°，无折射仰角 12.705°，照明约 96.1%，视直径约 0.54°。1280×720 图的月亮约 (688,201)，反光斑约 (701,638)。XMP 仅自上方裁 15.7056%，据此将原光轴中心估至 (640,293)，28 mm 全幅按 36 mm 宽估 f≈996 px。考虑镜头已校正畸变、月盘与水面反光斑，采用等效投影焦长试值 952 px（比名义数低约 4.4%，不是声称镜头参数改变），镜头朝向约 99.98°，仰角约 7.31°，横滚 −1.1°，折射试值 +0.045°。月亮给定方向，倒影算得 (699,640)。月亮用来约束方向，区分邻湖主要依靠地形。",
+    "skyline": "41 个可见轮廓点避开主峰云带，按 close-gongga-group 90 m 网格在距机位 1.2 km 外求相应方向的最高仰角。西北岸附近试点 [101.68299,29.651478] 纵向 RMS 6.06 px，湖中心 5.4，三恩措 17.1，谢额热 23.2，坐若湖 53.4，希热协 100.6，雅哈垭口 29.0，子梅垭口 32.4，玉龙西垭口 52.8，冷嘎措垭口 14.6。各站共用月球定向参数，湖中心仅作方向比较。垭口与湖边山脊相似，但垭口本身没有贴镜头的水体。OSM 531486942 的湖岸与百米量级水面、近岸石头、对岸游客相容。支持湖边，不能确定具体哪块石头。",
+    "leftToRight1280": [
+      {
+        "id": "xiaogongga",
+        "az": 49.4,
+        "x": -515,
+        "assessment": "已出画。嘉子、日乌且、勒多曼因此组亦在左框外。"
+      },
+      {
+        "id": "edgar",
+        "az": 67.7,
+        "x": 43,
+        "assessment": "预测在极左边缘云带内，无法划出完整边界。x≈95 是近处雪脊，不能当作爱德嘉峰。"
+      },
+      {
+        "id": "daddomain",
+        "az": 80.9,
+        "x": 313,
+        "assessment": "位于左侧的突出亮峰，达多曼因身份有较强支持。见 daddomainCheck 与 [1560,1900,960,640] 试裁。"
+      },
+      {
+        "id": null,
+        "x": 464,
+        "assessment": "较近雪脊，视线约 89.6°，地形约在 [101.8373,29.6524]，不以中山峰或贡嘎主峰名义使用。"
+      },
+      {
+        "id": "zhongshan",
+        "az": 93.7,
+        "x": 537,
+        "assessment": "23 km 左右的远峰只可能在亮脊之后、云层下沿，重叠严重，"
+      },
+      {
+        "id": "gongga",
+        "az": 108.0,
+        "x": 773,
+        "y": 271,
+        "assessment": "对应厚云，云下仅部分雪壁和前景。"
+      },
+      {
+        "id": "longshan",
+        "az": 114.6,
+        "x": 887,
+        "assessment": "云雾与前脊叠合，不作单峰。"
+      }
+    ],
+    "daddomainCheck": "有较强证据认作达多曼因。图集 [101.84441,29.67409]、6380 m 对应方位 80.88°，预览投影 (313,305)。独立使用 core-daddomain 30 m 地形沿 78–84° 求峰脊极大，约 [101.8430,29.67309]，方位 81.2°，高程网格约 6325 m，投影约 (319,307)。真峰尖见原像素 (约 2055,1988)，即 (314,304)。焦长试值从 946 到 996 px，图集峰点 x≈295–315，30 m 峰脊 x≈302–321，附近没有相似的第二个高峰。图集公开高程、网格极大值和试算方位分开保留。只确认山体身份；峰尖贴云、受光雪面部分过曝，原像素裁区仅 960×640，清晰度须另审。"
+  },
+  "yading": {
+    "result": "有充分地形依据识别右侧尖顶为央迈勇。前景水面最吻合圣水湖，未核到相机准确位置，图注如需湖名应体现地形推定，稳妥用法只标央迈勇。不得将水面标作珍珠海，也不能将机位写作洛绒牛场。",
+    "roles": [
+      {
+        "n": 167,
+        "role": "place",
+        "accept": true,
+        "scope": "峰顶、冰壁与鞍部清晰，优先单峰裁区。"
+      },
+      {
+        "n": [
+          157,
+          159,
+          161
+        ],
+        "role": "place",
+        "accept": false,
+        "scope": "不是珍珠海、仙乃日或洛绒牛场的地点照。"
+      }
+    ],
+    "projection": "按 960×1280 图实见尖顶 (642,258)。Exif 55 mm、2659.57 px/cm，XMP 横纵裁幅均为原幅 85.7544%，裁后像素 7497×9996。不考虑透视校正，推得等效投影焦长 55×265.957×960/7497≈1873 px。非居中裁切估光轴中心 (527,711)。UprightTransform_1 有约 1.017 倍缩放，取 f≈1905 px。以圣水湖北岸 [100.38662,28.41327] 向 201.6°、仰角 1.5° 试算，图集央迈勇 [100.35583,28.355] 及公开高程 6033.0 m 对应 205.01°，约 7.13 km，投影为 (639,258)。忽略 Upright 缩放仍为 (638,266)。OSM 2959964825 偏约 240 m，投影 (644,241)，不据此改图集位置。按 core-luorong 及 core-yang 30 m 试算，右壁在约 0.8–2.1 km，远雪脊约 6 km 以上。28 个远脊点纵向 RMS 16.4 px，加入近崖 10 点为 33.8 px。最大误差在右侧近崖的陡变处，30 m 地形不解析竖直岩壁。湖岸水平位置与方向吻合，水面线在 y≈810–828，对应视平线下方约 50–68 px。按岸线约 71–149 m 的距离折算举机高出水面约 2–5 m 即可相容。不能据此定位具体木栈道。",
+    "alternatives": "用 close-yading 48 m，分别从 7 个 OSM 面的边界点对三座雪山试投影。用 38 个轮廓点比较，单点差值限制在 140 px 后取最小均方根。圣水湖到央迈勇 20.3 px，贡嘎措到央迈勇 66.8，洛绒牛场到央迈勇 70.5，牛奶海到央迈勇 63.8，五色海到央迈勇 83.9。洛绒牛场到仙乃日 33.1 但没有相符湖岸。珍珠海到仙乃日 77.4，峰形低宽而右侧前崖不合；到央迈勇 140，受仙乃日方向近脊遮挡。用于排序的边界点包括不临水或可能背水的站位，不能当作最终机位。湖岸与朝向另按上段复核。四川在线 2024-07-12 线路资料及 8264 刘兵兵 2026-11-20 原帖亦支持圣水湖、洛绒牛场和贡嘎措是不同地点，圣水门一带可以望见央迈勇。路线描述本身不足以证明照片站位。",
+    "cropsOriginalLeftTopWidthHeight": [
+      {
+        "box": [
+          2620,
+          1210,
+          3780,
+          2520
+        ],
+        "priority": 1,
+        "reason": "尖顶在约 63% 宽处。保留两侧雪脊、左下冰壁与右侧林坡。"
+      },
+      {
+        "box": [
+          980,
+          1200,
+          5100,
+          3400
+        ],
+        "priority": 2,
+        "reason": "保留完整山前冰川与左侧岩峰。目标峰偏右。"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://sichuan.scol.com.cn/ggxw/202407/82565715.html",
+        "date": "2024-07-12",
+        "part": "文殊智慧线"
+      },
+      {
+        "url": "https://www.8264.com/youji/5773100.html",
+        "date": "2026-11-20",
+        "part": "徒步第一天，圣水门和央迈勇"
+      },
+      {
+        "url": "https://www.forestry.gov.cn/c/www/lcdt/529413.jhtml",
+        "date": "2023",
+        "part": "content/peak-elevations.js 的央迈勇数据"
+      },
+      {
+        "url": "https://cdn.hasselblad.com/f/77891/x/d330675a0c/x2d_100c_datasheet_en.pdf",
+        "part": "X2D 100C 原厂技术规格，11656×8742，3.76 μm；与作品 EXIF 的焦平面分辨率交叉核对。只作技术性验算。"
+      }
+    ]
+  },
+  "yadingVerification": {
+    "inventory": {
+      "search": "Lugu Lake|Caohai|Lige Peninsula|Yongzhonglin|泸沽湖|里格|蒗放|大洛水|大落水，另补湖区经纬和 20260226 同作者。",
+      "titleMatches": 243,
+      "extra": 12,
+      "titleDate20260226WithGps": 200,
+      "inspectedThumbnails": 38,
+      "previewPids": [
+        138311448,
+        138311070,
+        191934278,
+        191934285,
+        191934288,
+        195664560,
+        195665997,
+        195657310,
+        136049722,
+        138311071,
+        195665989,
+        195665990,
+        195665991,
+        195665992,
+        191934279,
+        191934280,
+        191934281,
+        191934282,
+        191934283,
+        191934284,
+        191934286,
+        195657295,
+        195657282,
+        195657306,
+        195657291,
+        195657283,
+        195657305,
+        195657298,
+        195664523,
+        195664530,
+        141131189,
+        141131190,
+        141131191,
+        195658094,
+        195667990,
+        195668830,
+        195663843,
+        195667998
+      ],
+      "inspectedOriginals": [
+        195657305,
+        195657295
+      ],
+      "limits": "逐项查看题名、时间与有坐标时的方位或遮挡，实看针对性抽样。地面图仅按村落主体核定。走婚桥、寺院、博物馆、游船、食物、半岛单独出现不作为目标聚落。无日期记载不以发布或上传替代。"
+    },
+    "recommendations": [
+      {
+        "n": 183,
+        "role": "place",
+        "accept": true,
+        "pid": 195657305,
+        "corroboration": 195657295,
+        "cropOriginalLeftTopWidthHeight": [
+          2580,
+          1460,
+          3072,
+          2048
+        ],
+        "licenseAction": "署名祝鱼贵，链接 Commons 作品、CC BY-SA 4.0，明确标裁切并对该图按同许可提供。",
+        "finding": "全景左段能看清大洛水村的临水建筑群、沿岸路、靠山平地、三角形岸尖及其后方回折的水湾。实看原片选区，无显著人物。没有拿相邻村屋或单独一座房子顶替村庄。",
+        "geometry": "全景原片 GPS [100.806825,27.659314]，离图集南岸观景点 OSM 6678218896 约 11 m。全景 EXIF heading 22.6° 与左段不对应，不用该数为全图定向。同点 100 秒前 07.jpg [100.806831,27.659325]，非全景真北方向 310.5°，水平视场约 40°。对照相同山坡缺口、道路、岸尖及远端伸出的山嘴，两张是同一岸段。图集村点 8414016726 方位 304.6°、约 4.56 km，码头 265330761 约 307.3°、4.17 km，更近的三家 265576018 在 284.6°，位于该村更左方。原图裁切框保留目标三角岸主体；观景点到大洛水 30 m 网格未见前坡遮挡。",
+        "boundary": "仅用于大洛水村地点。原作题名和说明只标泸沽湖，地物依据来自坐标、邻帧与岸线。原片拍摄距离较远，无单栋建筑名称确认。原幅为全景，不将 EXIF 朝向用作相机精确光轴。"
+      },
+      {
+        "n": 180,
+        "role": "place",
+        "accept": false,
+        "finding": "19 张距村点约 320 m 内的标题匹配项均已实看，含 2026-02-26 14:03–14:06 的 15 张。能看清的连片木楼聚在里格半岛端部，狭长的连接部在旁，与原地点指向的谷口村屋分开。191934278 [100.748803,27.733750] 的 120 mm 方向 153.4°，对着半岛 OSM 265568821 的 159.4° 一带，而里格自然村点 265568803 在 239°。191934288 虽标在村点约 34 m 处，所见仍是同一半岛屋群，且相邻 10 秒记录跳变数百米，不用此坐标声称村内拍摄。191934283 和 191934279 已分别用于里格半岛及泸沽湖，视角不足以证明村口。",
+        "limits": "未查到可确认半岛该组建筑当期用途与在村落主体范围内的资料。省级规划把里格村与半岛分列，不能将半岛上房屋直接称为里格村谷口建筑或仍经营的客栈。对其余有坐标标题匹配项，距村点 1.4–5.4 km、2022 年以来共 133 张，逐一向村点加高 12 m 的视线均有地形遮挡，最小约 76 m。"
+      },
+      {
+        "n": 181,
+        "role": "place",
+        "accept": false,
+        "finding": "不能将镇域内的寺院、草海走婚桥或博树村博物馆当作镇中心。195668830 实见寺院正殿；195658094、195667990、195663843、195667998 以桥、芦苇、草滩和山坡为主。OSM 905871642 摩梭博物馆在镇政府 1525976084 南约 1.9 km。标题匹配中有坐标且 2022 年以后、镇点 5.4 km 内共 33 张，对镇点加高 12 m 均有近坡阻挡，最小约 122 m。"
+      },
+      {
+        "n": 184,
+        "role": "place",
+        "accept": false,
+        "finding": "21 张位于南岸观景点一带的有坐标标题匹配照片，从相机到蒗放村约 2.02 km，方位约 38°。观景点与村落之间约 1.31 km 处近坡高于村点加高 6 m 的视线约 26 m；改成加高 12 m 时仍至少高于视线约 22 m。195657283、195657298 东段所见松林坡、湖面和对岸不能指认村落。无 GPS 的 141131189–191 仅见南岸船、湖面与山坡，未能确认蒗放村房屋。",
+        "limit": "视线检查只覆盖图钉及其上方试值，未断言所有边缘房屋不可见。"
+      }
+    ],
+    "sources": [
+      {
+        "pid": 195657305,
+        "commons": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_PANO_2.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/20260226_Lugu_Lake_PANO_2.jpg",
+        "credit": "祝鱼贵",
+        "authorURL": "https://commons.wikimedia.org/wiki/User:祝鱼贵",
+        "license": "CC BY-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+        "basis": "Commons 自摄声明、作者栏、授权模板及 imageinfo 完全一致，Restrictions 为空。Taken by Ngguls 分类不替换原页明确署名。原片 SHA-1 与 Commons 匹配。",
+        "commonsRevision": 1249644735,
+        "takenExif": "2026:02:26 10:00:59",
+        "takenPage": "2026-02-26 10:00:59",
+        "fileTimestamp": "2026-07-14T07:06:10Z",
+        "gps": [
+          "100.806825",
+          "27.659314"
+        ],
+        "focal35": 120,
+        "heading": 22.6,
+        "sha256": "beb8aca5f5c43d4c0eb5e37828a7916931b056f41b402b9275428c9b55f8c944",
+        "sha1": "091f257b3031e2a5864e66ee8a196153263c79b9",
+        "size": [
+          15574,
+          3884
+        ]
+      },
+      {
+        "pid": 195657295,
+        "commons": "https://commons.wikimedia.org/wiki/File:20260226_Lugu_Lake_07.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/b8/20260226_Lugu_Lake_07.jpg",
+        "credit": "祝鱼贵",
+        "authorURL": "https://commons.wikimedia.org/wiki/User:祝鱼贵",
+        "license": "CC BY-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+        "basis": "Commons 自摄声明、作者栏、授权模板及 imageinfo 完全一致，Restrictions 为空。Taken by Ngguls 分类不替换原页明确署名。原片 SHA-1 与 Commons 匹配。",
+        "commonsRevision": 1249643765,
+        "takenExif": "2026:02:26 09:59:19",
+        "takenPage": "2026-02-26 09:59:19",
+        "fileTimestamp": "2026-07-14T07:06:04Z",
+        "gps": [
+          "100.806831",
+          "27.659325"
+        ],
+        "focal35": 48,
+        "heading": 310.5,
+        "sha256": "cc89888260cefe172bc1dbd950b307add3d79f9e025b7a604015155a3ef3598c",
+        "sha1": "3e2d3b1220f5abe12253fbd5645eb5cc9d873050",
+        "size": [
+          4032,
+          3024
+        ]
+      }
+    ],
+    "support": {
+      "project": [
+        "docs/material-review/lugu-villages-20261227.json selected.north 与 geometry",
+        "content/travel-groups.js 大洛水与南岸村落",
+        "content/extra-landmarks.js daluoshui、lugu-south-view、langfang",
+        "data/imagery/landmark-photos.json lige-peninsula 与 lugu"
+      ],
+      "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=100.732,27.652,100.887,27.757",
+      "mapSha256": "362b7cb0cdbab7fb5232cb9855f01bc9b48c29468516b914026997764eb9f1d5",
+      "mapCredit": "© OpenStreetMap contributors，ODbL 1.0，https://www.openstreetmap.org/copyright",
+      "planning": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
+      "planningDate": "2026-09",
+      "planningEvidence": "项目旧审的文本第 28–31 页及第 99 页。此次网络工具不能直接打开 PDF，沿用已有核验记录，不独立宣称规划中的行政边界。",
+      "queries": [
+        "泸沽湖 里格村 里格半岛 客栈 里格村半岛 临湖 2025 2024 宁蒗县 里格村民小组",
+        "site:gov.cn 里格半岛 里格村 宁蒗 里格半岛 保护区 民居 客栈 2026",
+        "盐源县 泸沽湖 摩梭博物馆 地理位置 镇 博物馆 落水村 2024"
+      ],
+      "limits": "未采纳酒店广告、游记中有关客栈数量或存废的无证据叙述。"
+    },
+    "method": "地形 30 m core-lige-peninsula / core-lugu-walking-bridge / core-daluoshui / core-langfang，范围外以 close-lugu 48 m 补足。相机位置取地面网格 +2 m，目标网格加 6 或 12 m 为遮挡敏感性试验，内部每 10 m 插值，不改变原网格精度，剔除头尾 50 m。正值表示途中有坡面高于该线。EXIF 方向作初筛，可能有罗盘误差，不用作唯一地理证据。"
+  },
+  "movingImages": [
+    {
+      "checks": {
+        "queries": [
+          "阿Ben 從 牛奶海 到 五色海",
+          "阿Ben 洛絨牛場 自助補給站 朗舍驛站",
+          "亚丁 景区 朗舍驿站 洛绒牛场 栈道 贡嘎措 冲古草甸",
+          "稻城亚丁 洛绒牛场 白塔 电瓶车 央迈勇 木栈道 朗舍"
+        ],
+        "captureCaveats": [
+          "836843 上段「報導時間」115年5月29日(四) 在 2026-04-07 发布之后，2026-05-29 实为周五。取同篇文末署名后独立现场记录，2025-05-29 是周四，且同日进出景区及山上各段分别记在 836826、836829、836891、836901、836905、836910。不要照录早期缓存 JSON 中的 2026-05-29。",
+          "836905 的 115年4月12日对应竹北修改。现场另记在文末，日期与相邻片相同。段落有 AI 辅助标识，取现场登记与相互印证的画面，未把概述、文中海拔及泛叙当成地形证据。",
+          "各篇原页版權栏均指向台湾版许可。采用时保留阿Ben、片名、PeoPo 原页、对应许可链接、取帧时间及实际裁切说明。不要以剪辑日期或转码日替代拍摄日。"
+        ],
+        "supportingSources": [
+          {
+            "url": "https://cbgc.scol.com.cn/news/6232313",
+            "published": "2025-04-25",
+            "use": "甘孜文旅，冲古寺上方草甸、电瓶车至牛场、再至贡嘎措及两海的顺序。"
+          },
+          {
+            "url": "https://sc.cri.cn/2024-07-12/458ab555-7c8e-a0c5-314d-3280ab08e8e4.html",
+            "published": "2024-07-12",
+            "use": "当期景区说明可区分冲古草甸、圣水湖、洛绒牛场、贡嘎措。仅校验地名和相对顺序。"
+          },
+          {
+            "source": "© OpenStreetMap contributors, ODbL 1.0",
+            "url": "https://www.openstreetmap.org/copyright",
+            "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=100.322,28.345,100.408,28.435",
+            "cached": "yading-osm.json",
+            "sha256": "3b3dde939d6c5a5bfe03cf9aa9baca241863bec47a3c311c860a085cdcd16e48",
+            "use": "技术矢量，湖形随水位变化。对象编号可在 https://www.openstreetmap.org/way/ 或 /node/ 后追加。"
+          },
+          {
+            "source": "data/terrain/detail-elevation.js core-milk、core-chonggu，travel-group-elevation.js core-luorong，Copernicus GLO-30 30 m；elevation.js close-yading 48 m",
+            "use": "仅核查地形轮廓和视线，不能解出栈道宽度或公布海拔。"
+          },
+          {
+            "source": "data/imagery/detail-satellite.js core-milk、travel-group-satellite.js core-luorong，Sentinel-2 S2C_47RPM_20261013_0_L2A，2026-10-13；core-chonggu 为 S2B_47RPM_20250327_0_L2A，2025-03-27；均为 10 m。",
+            "use": "查看湖形、谷向、草地及林地，不替代实拍。"
+          },
+          {
+            "source": "content/extra-landmarks.js、content/other-peak-groups.js、content/external-landmark-photos.js、docs/material-review/public-recheck-20261227.json",
+            "use": "确认工作对象、图钉和原使用角色。既有 C视觉图 3759267 和 3631373 均属 place。"
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "id": 163,
+          "key": "yading-five-color",
+          "role": "place",
+          "accept": true,
+          "article": 836901,
+          "evidence": [
+            "无明显肖像、字幕或遮挡。近左岸黑褐岸角内凹，后坡左侧有低鞍，右侧岩壁显著升高，斜岩层被竖向雪沟切开，远岸近水平，水面右缘内收。裸露湖滩大，颜色和水线不能单独定名。",
+            "836901 的 8952 为上行栅格步道，12462 出现碎石步道，13281 自拍已见相同水色、远岸和雪沟。14091 左侧山脊向右连接 14332 的左鞍，14582 向右再见同壁及栏杆。836905 从五色海返回，251 开头湖岸、积雪沟、左鞍和斜岩层重现，2825 身后仍是同壁，1501、3874、5374 可辨回程岭线。这些帧只作核验。",
+            "五色海 way 292437519 沿西北至东南延伸，长约 430 m，牛奶海 292441041 较圆，宽约 205 m。连接台阶 1262478165 至东南步道 1111021560。沿步道抽样并变更视角、焦距和相对水位。东南侧试算点 (100.35449,28.37833) 对五色海中心约 307°、415 m。视轴 309° 时左侧低鞍约在 286°，右侧 310° 至 340° 仰角约由 21° 升至 33°，相对关系与画面一致。",
+            "若在上行台阶中间 (100.35045,28.37732) 回望牛奶海，湖心约 230°，两岸张角约 24°，左中右三向 205°、230°、255° 山脊仰角约 16°、5°、15°，最低点居中，主体两侧抬升。另在牛奶海西北偏远小路上试算，部分方向也能看到右高山壁，左缘和斜岸线偏差大，且不符合两篇衔接顺序。"
+          ],
+          "limitations": "从网格直接取眼高时，上述东南侧假设点至湖心被近坡高出视线约 5 m。试算允许相对高度增加 8 m 或移近坡缘，湖面可见。不能反推具体站位、站台高度、水位、瀑布或主峰名。地名确认主要依据两片前后相同湖盆及地形方位。"
+        },
+        {
+          "id": 161,
+          "key": "luorong",
+          "role": "place",
+          "accept": true,
+          "article": 836843,
+          "evidence": [
+            "实见下缘为「讓我們 來沿途欣賞風景」叙事字幕，无署名。可仅裁下沿，保留左侧栈道和平台、中间草甸、右侧弯溪与岩壁。人物在远处。未写入裁图。",
+            "836829 前段记载由冲古寺服务区乘电瓶车到洛绒牛场。836843 以牛场为步行起点。251 可见低黑屋顶、白塔形建筑及斜岩尖脊。4788 从急流一侧再见相同建筑组合、雪沟与尖脊，7728 有相应岭形和两岸木道。751 与 1267 同见左侧草地、右侧林边木道、谷底上方雪带和竖沟。1539、2185 紧接着拍到林间马队，2683 为冰川地貌牌。分别核对，不假设剪辑逐秒连续。",
+            "牛场 533086209 的木道 1111021551 与西北侧马道 169644356 并行，东南侧是溪槽 528100977 和草地。木道第 6、8、10 个零基节点离马道最近记录点约 19、8、7 m。冲古草甸 533116961 和步道 414150467 周边未见同样的栈道、马道及开阔草地组合。马道有无标绘只作辅证。",
+            "按栈道节点抽样，分近坡与远岭比较，以 1.4 km 为近坡试算界限，远岭至 7.4 km，左右共 25 个像点。牛场西北缘 (100.3791,28.38992) 假设朝 78°、等效像素焦距 600，可投出近右侧尖脊。图中 x=792/848/928/1148 时 y=287/231/150/202，试算 286/233/165/215，冲古较优样点 215/182/186/204，缺前段急升。另算电车终点节点 11707717485 方位约 88°，投在画面 x≈745 的低屋顶附近，方向匹配。"
+          ],
+          "alternatives": [
+            {
+              "sample": 751,
+              "at": 25.025,
+              "decision": "可作无字幕备选。近处木道、左草地、右侧林地清楚，远岭受云遮。地点依据需连同前后帧使用。"
+            },
+            {
+              "sample": 1267,
+              "decision": "可核牛场段步道，右侧有明显迎面游客，优先弃用。"
+            },
+            {
+              "sample": 4788,
+              "decision": "仅作对照。草地被灌丛遮挡，不能据远处白塔定位镜头。"
+            },
+            {
+              "sample": 7728,
+              "decision": "仅作对照。近处栏柱大，溪流和栈道重于牛场。"
+            }
+          ],
+          "limitations": "云遮远岭，近远分界和焦距可改变试算站位。仅确认地点，不将白塔、屋顶认作某座驿站，不具名远峰，不指定为官方观景点。"
+        }
+      ]
+    },
+    {
+      "checks": {
+        "queries": [
+          "PeoPo 阿Ben 從 登頂前小屋 到 景區大門 836910",
+          "PeoPo 稻城亞丁景區接駁車 欣賞風景 導覽解說 836820",
+          "稻城 亚丁村 扎西 空墅 酒店 2025",
+          "贡嘎措 央迈勇 2025 瀑布 石坝 栈道 稻城亚丁"
+        ],
+        "support": [
+          {
+            "url": "https://cbgc.scol.com.cn/news/6232313",
+            "published": "2025-04-25",
+            "use": "甘孜文旅发布的长线顺序与珍珠海另线。另用同日现场导览图 836799/5476 对照长线、短线与村落。"
+          },
+          {
+            "url": "https://m.ctrip.com/html5/hotel/hoteldetail/12044897.html",
+            "use": "页面标题和地址将扎西空墅与稻城亚丁村一号站对应。无明确原文发布日期，作为核实招牌的排查线索，未用作图集文字或日期依据。"
+          },
+          {
+            "url": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75962833&type=",
+            "use": "搜索摘要提示贡嘎措附近可见雪壁瀑布与坝状出口。原页未能直接打开，不据以定名或推断人工成湖。"
+          },
+          {
+            "url": "https://www.openstreetmap.org/copyright",
+            "source": "© OpenStreetMap contributors, ODbL 1.0",
+            "map": "https://api.openstreetmap.org/api/0.6/map.json?bbox=100.322,28.345,100.408,28.435",
+            "cached": "yading-osm.json",
+            "sha256": "3b3dde939d6c5a5bfe03cf9aa9baca241863bec47a3c311c860a085cdcd16e48",
+            "use": "地形对照用的技术矢量。湖泊 1231843237、292582075、1480245080、1231843234，草甸 533086209、533116961。"
+          },
+          {
+            "source": "data/terrain/detail-elevation.js core-chonggu、core-xian、core-yang，travel-group-elevation.js core-luorong，Copernicus GLO-30 30 m。圣水湖远处用 elevation.js close-yading 48 m。",
+            "use": "用于山体轮廓相对位置，非照片替代。"
+          },
+          {
+            "source": "content/extra-landmarks.js、content/external-landmark-photos.js",
+            "use": "原核对象 #152 亚丁村 (100.3385372,28.4576223)、#156 冲古草甸 (100.361,28.43061)、#157 珍珠海 (100.3515,28.4252)，均为地点图。"
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "id": 152,
+          "key": "yading-village",
+          "role": "place",
+          "accept": true,
+          "article": 836820,
+          "evidence": [
+            "首选 6945 原幅，地面接驳车沿村路拍摄，连片房屋及缓坡、背后林沟完整，无显著肖像。隔车窗拍摄，前景护栏，细节较软。",
+            "6896 仍为路边树木和石堆，随后 6945、7195、7445、7695、7945、8195 按约 8.34 秒间隔见房群、院落、店招、弯路、施工和导览设施。6945 与 7195 可对照后坡亮白水迹形状和位置移动，7195 后的 7445 墙上「扎西」「空墅」合招及藏式窗檐，8195 的红底地图左上可辨「亚丁村」，9191 可辨观光车站。玻璃边框及印字相对固定，近处墙体、车辆和远坡依次变化。",
+            "同日 836799/5476 导览图有游客中心至扎灌崩间的村站，后篇 836826 明记由亚丁村赴冲古寺。村内导览图与店名支持归属。836799 标题含亚丁村，片头广场、剧院和停车场却属游览入口，不以题名概括所有地点。"
+          ],
+          "alternatives": [
+            {
+              "sample": 7695,
+              "at": 256.723133,
+              "crop": [
+                0,
+                0,
+                1150,
+                720
+              ],
+              "decision": "若优先看石墙、黑白窗檐和弯道，此帧较清楚。建议避开右侧车窗印字和边框，左上起宽 1150 高 720。无明显人像或署名。"
+            },
+            {
+              "sample": 7195,
+              "at": 240.0398,
+              "decision": "同路段可信，但主体只有单栋房及车辆，代表性低于前两帧。"
+            }
+          ],
+          "limitations": "不指定哪一户、哪个观景站，不将单一建筑定作旅馆或传统民居。"
+        },
+        {
+          "id": 157,
+          "key": "pearl",
+          "role": "place",
+          "accept": false,
+          "article": 836910,
+          "evidence": [
+            "5258 木屋牌写综合补给点，5508 门窗可见水，6008、6258、6302 转到平台和出水口。6552 与 6802 能对上木栏拐角、浸水灌木和蓝牌。牌上可读「我在稻城亚丁等你」，下部疑有驿站名但字迹不清，不作直接命名证据。",
+            "6302 水越过斜贯岸边的低石坎，6942 从低处拍到石坎落水，背景雪沟与中间数束高瀑可对到 6552。随后 7125、7330、7580 沿木道过岩壁，7699 回到洛绒牛场。现场 836799/5476 地图及甘孜文旅路线均把贡嘎措放在高湖和牛场之间，圣水湖在牛场以北，珍珠海在另一条支线。",
+            "贡嘎措 OSM 东北侧有临水步道与桥 1284260126，北岸点 12785064701。用 6552 的左右近坡和远方雪脊 19 点，对四湖偏北岸节点试投影。贡嘎措约 (100.36967,28.38149)，朝向约 214°、等效像素焦距 700、俯角 1° 时，综合误差约 14 像素。珍珠海约 36，心宝湖约 38，圣水湖约 27。右侧山脊 x=810/897/985/1014，实见 y=68/95/146/163，贡嘎措约 57/105/169/181，珍珠海约 105/104/88/87，缺向右下倾走势。",
+            "9398 虽有珍珠海题签，画面显示展板、相框和反光，属于第三方照片翻拍。"
+          ],
+          "limitations": "试算误差是截断至 100 像素的均方根结合水面约束，受云、近远分界及镜头参数影响。只作排查，不确定精确站位、主峰、瀑布名或成湖机制。两帧均不补 #157。"
+        },
+        {
+          "id": 156,
+          "key": "chonggu",
+          "role": "place",
+          "accept": false,
+          "article": 836910,
+          "evidence": [
+            "8183 在 273.006 秒，实为保护区植物简介，下接 8244 保护区概况牌。动物在 7625 的 254.387 秒，见浅滩、木道与灌丛。没有冲古草甸铭牌或可独立识别的峰形。",
+            "约 2.47 秒后的 7699 有牧群、溪流，白塔形构筑物和双黑色低屋顶相对位置、岩壁下分叉三角雪槽与 836843/251 及 4788 对得上，明确是洛绒牛场。7625 更支持牛场段，但两抽帧之间可能切镜，不据以确定动物所在站位或物种。",
+            "836826/7632、8132、8605、8855 可见冲古服务区道路、山谷和登车设施，草甸主体与曲流不清。836829/3897 在电瓶车行程中仅见树后水面和栏杆，5557 仅局部溪岸，均不满足 #156。"
+          ],
+          "limitations": "原外链对应曲流草甸，服务区和邻近山谷不能替代。"
+        }
+      ]
+    }
+  ]
+}

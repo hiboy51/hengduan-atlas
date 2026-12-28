@@ -34,6 +34,26 @@ class ReplacementTests(unittest.TestCase):
             review.reviewed_changes({both}, {self.new}, [partial])
         review.reviewed_changes({both}, {self.new}, [partial | dict(unfilled=['place'])])
 
+    def test_viewpoint_id_keeps_its_own_suffix(self):
+        for place in ('jianziwan-bends-view', 'jinsha-bend-view', 'lugu-south-view'):
+            self.assertEqual(review.roles('landmark/' + place), {(place, 'place')})
+            self.assertEqual(review.roles('landmark/' + place + '-view'), {(place, 'observation')})
+            self.assertEqual(review.roles('external/' + place + '/both'),
+                             {(place, 'place'), (place, 'observation')})
+
+    def test_chapter_cover_can_use_the_same_places_photo(self):
+        old = ('use/chapter/relief/cover/satellite/peak/core-peak', self.old[1])
+        item = self.item | dict(scope=old[0])
+        cover = 'use/chapter/relief/cover/landmark/peak'
+        review.reviewed_changes({old}, {(cover, self.new[1])}, [item])
+        for wrong in ('landmark/peak', cover + '-view', cover + '-other',
+                      cover.replace('relief', 'ice'), cover.replace('cover', '2')):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                review.reviewed_changes({old}, {(wrong, self.new[1])}, [item])
+        other = (old[0].replace('core-peak', 'core-other'), old[1])
+        with self.assertRaises(ValueError):
+            review.reviewed_changes({other}, {(cover, self.new[1])}, [item | dict(scope=other[0])])
+
     def test_moving_a_tile_keeps_its_identity_and_still_needs_review(self):
         old = ('satellite/detail-satellite.js/core-dugong', self.old[1])
         scene = ('satellite/settlements.js/core-dugong', self.new[1])

@@ -4,6 +4,7 @@ import ast
 from calendar import monthrange
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -78,6 +79,18 @@ def image_period(record, label, today):
 
 def read_literal(path):
     return json.loads(path.read_text(encoding="utf-8").split("=", 1)[1].strip().removesuffix(";"))
+
+
+@lru_cache(maxsize=1)
+def viewpoint_ids():
+    return frozenset(read_literal(ROOT / "content/viewpoint-relations.js"))
+
+
+def landmark_photo_role(key):
+    """An actual viewpoint ID takes precedence over the observation suffix."""
+    if key.endswith("-view") and key not in viewpoint_ids():
+        return key.removesuffix("-view"), "observation"
+    return key, "place"
 
 
 def photo_date(photo, label, today):
