@@ -667,7 +667,7 @@ function sourceReference(url,label,newTab=false){
   }
   return link;
 }
-function appendPhotoSources(host,references,articleLabels=null){
+function appendPhotoSources(host,references,articleLabels=null,before=null){
   if(!references?.length)return;
   const list=document.createElement('ul');
   list.className='external-photo-list';
@@ -702,7 +702,7 @@ function appendPhotoSources(host,references,articleLabels=null){
     link.setAttribute('aria-label',Array.from(link.children,n=>n.textContent).join('，')+
       (reader?'（弹窗阅读'+sourceReader.kind(reader)+'）':'（新标签页打开）'));
   }
-  host.append(list);
+  host.insertBefore(list,before);
 }
 function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
@@ -1394,7 +1394,12 @@ function renderAtlasArticle(story,place){
       link.textContent='Sentinel-2 · 地标所在图幅 · '+image.acquired;
       references.append(link);
     }
-    appendPhotoSources(references,stationPhotos(place).references);
+    const photos=stationPhotos(place).references;
+    if(photos.length){
+      const heading=references.querySelector('h2');
+      heading.textContent='照片与资料来源';
+      appendPhotoSources(references,photos,null,heading.nextSibling);
+    }
     host.append(references);
     return;
   }

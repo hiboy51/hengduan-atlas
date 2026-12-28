@@ -420,7 +420,7 @@ function groupReferences(entries,photos){
   footer.className='article-references group-references';
   footer.addEventListener('toggle',scheduleNavigationSnapshot);
   const label=document.createElement('summary');
-  label.textContent='资料来源';
+  label.textContent=photos.length?'照片与资料来源':'资料来源';
   footer.append(label);
   const links=document.createElement('div');
   for(const [name,href] of entries){
@@ -430,7 +430,7 @@ function groupReferences(entries,photos){
     if(number&&photos.some(photo=>photo.url===href&&photo.title.endsWith(number)))continue;
     links.append(sourceReference(href,name));
   }
-  appendPhotoSources(links,photos);
+  appendPhotoSources(links,photos,null,selectedGroup()?.road?links.firstChild:null);
   footer.append(links);
   return footer;
 }
