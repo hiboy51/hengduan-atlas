@@ -1039,6 +1039,24 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E6%B2%99%E6%BA%AA%E7%8E%89%E6%B4%A5%E6%A1%A5_2025-09-27.jpg",
     "width": 900
   },
+  "yulong": {
+    "alt": "蓝月谷的林坡后方，阳光从两道山脊间的云边透出",
+    "author": "ShuQizhe",
+    "caption": "从蓝月谷望玉龙雪山，林坡背后露出一排山脊",
+    "context": true,
+    "dateEvidence": "Commons 原作页与原片 EXIF DateTimeOriginal 一致，2026-02-21 18:53:46。作者注明拍摄地为蓝月谷。",
+    "height": 675,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "original": {
+      "integrity": "sha256-uvKgo2Y+sgOXIqRlXXz6JrDa82mOtunofvATNWtExdQ=",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg"
+    },
+    "takenOn": "2026-02-21",
+    "title": "Main Peak of Jade Dragon Snow Mountain 20260221 185346.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Main_Peak_of_Jade_Dragon_Snow_Mountain_20260221_185346.jpg",
+    "width": 900
+  },
   "yushu": {
     "alt": "玉树城区两岸的街区和远山",
     "author": "Wikiwakhan",
