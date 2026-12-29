@@ -24,6 +24,35 @@ SUITES = {
 VERSION = re.compile(r'[0-9]+\.[0-9]+\.[0-9]+-rc[1-9][0-9]*')
 LEGACY = {'0.23-rc1', '0.24-rc1'}
 
+# Only interchangeable jobs go here. The split content checks now include
+# the real terrain edges on both devices and saddle profiles in 3D and 2D.
+SPLIT = {
+    'content': ('content-photos', 'content-atlas', 'satellite-seams-desktop',
+                'satellite-seams-mobile', 'saddles'),
+    'satellite-seams': ('satellite-seams-desktop', 'satellite-seams-mobile'),
+    'groups-desktop-details': ('groups-desktop-marker', 'groups-desktop-controls'),
+    'layout': ('layout-mobile', 'layout-typography', 'layout-geography'),
+    'scenic-desktop': ('sightlines', 'scenic-views-desktop'),
+    'extents': ('extent-desktop', 'extent-mobile', 'extent-short', 'extent-flat'),
+}
+# These shortcuts cover only a subset. In particular, the two device
+# shortcuts together still lack the 2D run in the full saddles suite.
+INCLUDES = {
+    'saddles': ('saddles-desktop', 'saddles-mobile'),
+    'content-atlas': ('satellite-footprint',),
+    'layout-mobile': ('mobile-viewport',),
+    'map-labels': ('paper-labels',),
+}
+
+
+def coverage(suites):
+    covered = set()
+    for name in suites:
+        for part in SPLIT.get(name, (name,)):
+            covered.add(part)
+            covered.update(INCLUDES.get(part, ()))
+    return covered
+
 
 def run(*args):
     subprocess.run(args, cwd=ROOT, check=True)
@@ -65,17 +94,17 @@ def plan(branch, version, requested, extra, full=False):
                          '或在对应的 codex/release/版本号 分支列出本版类型')
     lanes = list(dict.fromkeys(lanes))
     checks = [suite for lane in lanes for suite in SUITES[lane]]
-    # Full splits the legacy content command into its photo and atlas jobs.
     if full:
         checks = browser_matrix.SUITES
-    # The default data lane covers the same terrain paths as the split
-    # full plan. Existing --also shortcuts should not run them twice.
-    covered = {'content'} if full else set()
-    if full or 'content' in checks or 'content' in extra:
-        covered.update({'satellite-footprint', 'satellite-seams', 'satellite-seams-desktop',
-                        'satellite-seams-mobile', 'saddles', 'saddles-mobile', 'saddles-desktop'})
-    extra = [name for name in extra if name not in covered]
-    return lanes, list(dict.fromkeys(['release-smoke', *checks, *extra]))
+    required = list(dict.fromkeys(['release-smoke', *checks]))
+    optional = list(dict.fromkeys(name for name in extra if name not in required))
+    # Keep the mandatory jobs as named. Remove an extra only when every
+    # part of it is still covered by jobs that will actually run.
+    for name in optional[::-1]:
+        remaining = [other for other in optional if other != name]
+        if coverage([name]) <= coverage(required + remaining):
+            optional = remaining
+    return lanes, required + optional
 
 
 def require_unreleased(version):
@@ -119,10 +148,7 @@ def verify_release(version, sha, checksums, web):
     lanes, required = plan(evidence['branch'], version, evidence['lanes'], [])
     if lanes != evidence['lanes']:
         raise SystemExit('候选类型不一致')
-    suites = evidence['webChecks']
-    if 'content-photos' in suites and 'content-atlas' in suites:
-        suites = [*suites, 'content']
-    if not set(required).issubset(suites):
+    if not coverage(required) <= coverage(evidence['webChecks']):
         raise SystemExit('缺少候选所需的浏览器检查')
     rc_evidence.verify(evidence, web, checksums)
 
@@ -185,7 +211,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('version', help='e.g. 0.25.0-rc1')
     parser.add_argument('actions', nargs='*', metavar='fix|data|feature|verify|preflight')
-    parser.add_argument('--also', nargs='+', default=[], help='Additional browser suites')
+    parser.add_argument('--also', nargs='+', action='extend', default=[], help='Additional browser suites')
     parser.add_argument('--full', action='store_true', help='Run all browser groups locally before freezing')
     parser.add_argument('--plan', action='store_true', help='Preview branch and checks without building')
     args = parser.parse_args()

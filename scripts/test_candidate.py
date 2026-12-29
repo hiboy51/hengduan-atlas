@@ -193,6 +193,44 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(candidate.plan(BRANCH, VERSION, ['fix'], extra[:2])[1],
                          ['release-smoke', 'exploration', *extra[:2]])
 
+    def test_repeated_also_keeps_every_requested_path(self):
+        self.cli('fix', '--also', 'destinations', 'satellite-footprint',
+                 '--also', 'satellite-seams-desktop', 'satellite-seams-mobile',
+                 '--also', 'saddles', 'destinations')
+        self.assertEqual(self.checks, ('release-smoke', 'exploration', 'destinations',
+                                       'satellite-footprint', 'satellite-seams-desktop',
+                                       'satellite-seams-mobile', 'saddles'))
+
+    def test_aliases_only_skip_suites_already_covered(self):
+        for full, extra in [
+                (False, ['content-photos', 'content-atlas', 'saddles', 'satellite-seams']),
+                (True, ['groups-desktop-details', 'scenic-desktop', 'mobile-viewport', 'paper-labels',
+                        'layout', 'extent-flat', 'extent-desktop', 'extent-mobile', 'extent-short'])]:
+            with self.subTest(full=full):
+                self.assertEqual(candidate.plan(BRANCH, VERSION, ['data'], extra, full),
+                                 candidate.plan(BRANCH, VERSION, ['data'], [], full))
+        for extra in (['saddles-desktop', 'saddles-mobile'], ['saddles-mobile', 'saddles-desktop']):
+            self.assertEqual(candidate.plan(BRANCH, VERSION, ['fix'], extra)[1][-2:], extra)
+            self.assertEqual(candidate.plan(BRANCH, VERSION, ['fix'], extra + ['saddles'])[1],
+                             ['release-smoke', 'exploration', 'saddles'])
+
+    def test_split_data_receipt_needs_both_seams_and_full_saddles(self):
+        sha = candidate.git('rev-parse', 'HEAD')
+        web = candidate.ROOT / 'dist/web'
+        tiny_web(web)
+        lanes, full = candidate.plan(BRANCH, VERSION, ['data'], [], True)
+        for missing in ('satellite-seams-desktop', 'satellite-seams-mobile', 'saddles',
+                        'content-photos', 'content-atlas'):
+            with self.subTest(missing=missing):
+                suites = [suite for suite in full if suite != missing]
+                if missing == 'saddles':
+                    suites.extend(['saddles-mobile', 'saddles-desktop'])
+                plan = dict(version=VERSION, sha=sha, branch=BRANCH, lanes=lanes, webChecks=suites)
+                manifest, receipt = candidate.rc_evidence.prepare(plan, web)
+                evidence = dict(Manifest=sha256(manifest).hexdigest(), Plan=json.loads(receipt))
+                with self.assertRaisesRegex(SystemExit, '缺少候选所需的浏览器检查'):
+                    candidate.verify_release(VERSION, sha, evidence, web)
+
     def test_failed_browser_check_cannot_create_receipt(self):
         def abort_browser(*args):
             if '--check' in args:
