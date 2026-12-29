@@ -1,8 +1,9 @@
 const assert = require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
+const {webURL}=require('./atlas-web.cjs');
 const {checkMapClick,checkReadingClick,checkViewport} = require('./check-interaction.cjs');
 
-const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
+const base = new URL(webURL(process.argv[2] ?? 'http://127.0.0.1:8765/web/'));
 const timeout = 20000;
 
 async function checkLargeMobileText(browser) {
@@ -211,24 +212,43 @@ async function checkFullscreenNavigation(page, mobile) {
   await page.waitForFunction(() => document.querySelector('#ha-scene > canvas').dataset.imagery === 'close-yala');
   await page.locator('.place-locator').click();
   await assertActive('Regional view');
-  await page.locator(mobile ? '.mobile-place-rail [data-mode=columns]' : '.modes [data-mode=columns]').click();
-  await assertActive('Column directory', true);
-  await page.locator('#ha-column-articles .column-entry').first().click();
-  await assertActive('Column article', true);
-  await page.locator('#ha-column-outline a').first().click();
-  await page.waitForFunction(() => location.hash.includes('section=1') &&
-    document.querySelector('#ha-column-view').scrollTop > 0);
-  await assertActive('Article table of contents', true);
+  // Yala now opens its observation article directly. Use the visible
+  // directory button to exercise the full list and section history too.
+  const openTopic = page.locator(mobile ? '.mobile-place-rail [data-mode=columns]' : '.modes [data-mode=columns]');
+  await checkMapClick(openTopic, 'Yala observation article', async () => {
+    await assertActive('Yala observation article', true);
+    assert.equal(new URL(page.url()).hash, '#topic=ranges&article=mountain-stations');
+  });
+  const directory = page.locator('.journal-tools').getByRole('button', {name: '专题目录', exact: true});
+  await checkMapClick(directory, 'Column directory', async () => {
+    await assertActive('Column directory', true);
+    assert.equal(new URL(page.url()).hash, '#topic=ranges');
+  });
+  const firstEntry = page.locator('#ha-column-articles .column-entry').first();
+  const article = await firstEntry.getAttribute('href');
+  assert.match(article, /^#topic=ranges&article=[a-z0-9-]+$/);
+  const openFirstSection = async () => {
+    await checkMapClick(firstEntry, 'Column article', async () => {
+      await assertActive('Column article', true);
+      assert.equal(new URL(page.url()).hash, article);
+    });
+    await checkMapClick(page.locator('#ha-column-outline a').first(), 'Article table of contents', async budget => {
+      await page.waitForFunction(hash => location.hash === hash && document.querySelector('#ha-column-view').scrollTop > 0,
+        article + '&section=1', {timeout: budget});
+      await assertActive('Article table of contents', true);
+    });
+  };
+  await openFirstSection();
   await page.goBack();
-  await page.waitForFunction(() => !location.hash.includes('section='));
+  await page.waitForFunction(hash => location.hash === hash, article, {timeout});
   await assertActive('Same-document history', true);
-  await page.locator('.journal-tools button').first().click();
-  await page.locator('#ha-column-articles .column-entry').first().waitFor();
-  await assertActive('Return to column directory', true);
+  await checkMapClick(page.locator('.journal-tools button').first(), 'Return to column directory', async budget => {
+    await firstEntry.waitFor({timeout: budget});
+    assert.equal(new URL(page.url()).hash, '#topic=ranges');
+    await assertActive('Return to column directory', true);
+  });
   await canvas.waitFor({state: 'visible', timeout});
-  await page.locator('#ha-column-articles .column-entry').first().click();
-  await page.locator('#ha-column-outline a').first().click();
-  await page.waitForFunction(()=>location.hash.includes('section=1'));
+  await openFirstSection();
   const sectionUrl = page.url();
   await fs.click();
   await page.waitForFunction(() => !document.fullscreenElement && document.querySelector('#ha-column-view').scrollTop > 0);
@@ -546,13 +566,17 @@ async function checkFullGeographyGuide(browser) {
 }
 
 async function smoke() {
-  const suite=process.argv[3]||'all';
+  assert.ok(process.argv.length<=4,'Expected one web URL and one navigation suite');
+  const suite=process.argv[3]??'all';
   assert.ok(['all','mobile','desktop','reference','reference-startup','reference-views','reference-directory'].includes(suite));
   const browser = await launchAtlasBrowser();
   try {
     for (const viewport of [{width: 390, height: 844}, {width: 1378, height: 950}]) {
       const mobile = viewport.width < 760;
       if(suite!=='all'&&suite!==(mobile?'mobile':'desktop'))continue;
+      await checkViewport(browser,viewport.width,()=>checkNavigation(viewport,mobile));
+    }
+    async function checkNavigation(viewport,mobile){
       const page = await browser.newPage({viewport, hasTouch: mobile, reducedMotion: 'reduce'});
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
