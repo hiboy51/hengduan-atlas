@@ -1,0 +1,1609 @@
+{
+  "reviewed": "2026-12-29",
+  "basis": "RC5 的 97 页复核见 reader-live-20261229.json。先对照 photo-audit-200-20261228/places.json 同编号的图库原片、授权及前轮留缺，卡萨湖见 scenic-reader-20261228.json 和 road-media-20261228.md。补采使用原用途、实拍和拍摄时间等分组检索，checked 首项为匿名实测旧页，后列新一轮搜索比对的候选网址及仍在用的同用途原出处。初筛按检索结果的日期、图注、主题及来源，未把每个命中都算成实看。Commons 本轮接口限流，未将失败请求计作新核图。selected 只列本次撤下时仍在原用途使用的出处，不以其他用途的影像销账。新补证和补入另记。",
+  "items": [
+    {
+      "scope": "external/barkam/place",
+      "old": "https://www.scph.cn/media/3772067",
+      "query": "马尔康城区 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；四川 阿坝 马尔康市 市区 2025 2026 摄 图 鸟瞰 摄于 -site:scph.cn；“马尔康市区” \"日摄\" 2025 2024 新华社",
+      "checked": [
+        "https://www.scph.cn/media/3772067",
+        "https://app.xinhuanet.com/news/article.html?articleId=20260826f9188f37cf4c472594d992bc86d1dd57",
+        "https://www.sohu.com/a/1067739114_121119256",
+        "https://www.abalvyou.com/aba/4923.html",
+        "https://www.sohu.com/a/1067498738_267106",
+        "https://www.globalpeople.com.cn/n4/2026/0904/c306710-21654063.html",
+        "https://www.huitu.com/photo/show/20250824/122849922203.html",
+        "https://news.ifeng.com/c/8vujrYd37Pn",
+        "https://www.tibet3.com/news/zangqu/sch/2026-08/26/content_500524720.html",
+        "https://news.ifeng.com/c/8vswwpt6WbX",
+        "https://news.ifeng.com/c/8vswcRkWkOm",
+        "https://www.xinhuanet.com/20250305/57e3c50cfb5d4de49a1d37ae21f9ab60/c.html",
+        "https://www.xinhuanet.com/photo/2021-08/16/c_1127765375_3.htm",
+        "https://news.rednet.cn/content/646947/55/14770230.html",
+        "https://www.xinhuanet.com/photo/20250309/0bf306dd9a8b46bd9dc4812501344a46/c.html",
+        "https://www.xinhuanet.com/photo/20260814/6217e07709ed422bb45f623ba8b7de12/c.html?page=6",
+        "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9"
+      ],
+      "selected": [
+        "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。松岗镇和俄尔雅村不代城区中心。",
+      "priorIndex": 39
+    },
+    {
+      "scope": "external/batang/place",
+      "old": "https://www.scph.cn/media/3553330",
+      "query": "巴塘县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"巴塘县城\" 2024 2025 2026 \"日摄\" 摄 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3553330",
+        "https://sichuan.scol.com.cn/ggxw/202512/83175340.html",
+        "https://sichuan.scol.com.cn/spsc/202408/82596164.html",
+        "https://aerial.scol.com.cn/xy/202408/82596101.html",
+        "https://gallery.darmau.co/albums/batang-aerial-view",
+        "https://ganzi.scol.com.cn/xsztc/202602/83217573.html",
+        "https://www.douyin.com/video/7714740525824739471",
+        "https://sc.news.cn/20241224/299916fdc65d44389b7cf25ef0a207dc/c.html",
+        "https://www.xinhuanet.com/20241224/b7457fbcf2a8483f9e000307587ec9d9/c.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。旧照片日期在窗口以前，弦子舞人物特写不作县城图。",
+      "priorIndex": 112
+    },
+    {
+      "scope": "external/chonggu-temple/place",
+      "old": "https://www.scph.cn/media/3601089",
+      "query": "冲古寺 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3601089",
+        "https://unusualexpedition.com/articles/cn/yading-nature-reserve-photos",
+        "https://www.ipscc.org.cn/pic/Upload/file/202410/V6386414592692223046940.pdf#page=2",
+        "https://bbs.zol.com.cn/dcbbs/d33986_18509.html",
+        "https://gs.ctrip.com/html5/you/sight/daochengcounty342/18688.html",
+        "https://ipscc.org.cn/pic/Upload/file/202410/V6386414592692223046940.pdf#page=2",
+        "https://dp.pconline.com.cn/photo/list_5053864.html",
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "selected": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。有标拍摄月份的原作，须另核匿名阅读和目标图。",
+      "priorIndex": 155
+    },
+    {
+      "scope": "external/chonggu/place",
+      "old": "https://www.scph.cn/media/3631365",
+      "query": "亚丁 冲古草甸 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"冲古草甸\" \"日摄\" 2024 2025 新华社 摄 稻城亚丁",
+      "checked": [
+        "https://www.scph.cn/media/3631365",
+        "https://cbgc.scol.com.cn/news/8257226",
+        "https://china.nmgnews.com.cn/system/2025/11/06/030257048.shtml",
+        "https://www.ctdsb.net/c1741_202511/2586191.html",
+        "https://www.xinhuanet.com/photo/20251106/4468c001fec841cf8f7972d3e0a70490/c.html",
+        "https://www.youxiake.com/gonglue/view?id=3271",
+        "https://sj.scpo.cn/detail/501209",
+        "https://www.voc.com.cn/mobile/news/202511/30842459.html",
+        "https://www1.xinhuanet.com/politics/20251106/8ab30e1c37704756b32acf7f2a6b3b5e/c.html",
+        "https://www.voc.com.cn/news/202511/30842459.html",
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "selected": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。另见跳锅庄的组图，草甸里的溪流与背后雪山要能认出。",
+      "priorIndex": 156
+    },
+    {
+      "scope": "external/cuopu-sisters/place",
+      "old": "https://www.scph.cn/media/3544427",
+      "query": "措普沟 姊妹湖 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3544427",
+        "https://tw.trip.com/moments/detail/batang-3102-151056039/",
+        "https://ganzitv.com/cms/a/180968549/content",
+        "https://sg.trip.com/moments/detail/batang-3102-151056039/",
+        "https://sg.trip.com/moments/detail/batang-3102-151056039",
+        "https://www.sina.cn/news/detail/5330708816200928.html",
+        "https://sichuan.scol.com.cn/spsc/202503/82920061.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。分清措普沟两湖和巴塘海子山的姊妹湖。",
+      "priorIndex": 87
+    },
+    {
+      "scope": "external/dangling/place",
+      "old": "https://www.scph.cn/media/3778732",
+      "query": "党岭村 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；四川 丹巴县党岭村 党岭 葫芦海 村口 摄于 2026 2025 游记 -site:8264.com -site:scph.cn -旅行社；\"葫芦海\" \"党岭村\" 2023年10月27日 摄 新华社 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3778732",
+        "https://www.lu17996.com/home/product/info.html?combo_id=24715&id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=27648",
+        "https://www.lu17996.com/home/product/info.html?active=2&id=196&plate=1&trips_id=28232",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=1933",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=28041",
+        "https://focus.scol.com.cn/zgsz/202310/59000092.html",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_5.htm",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_3.htm",
+        "https://sc.news.cn/20231029/d389256038d747cfb7f08abd24160c11/c.html",
+        "https://www.xinhuanet.com/politics/kzsl70/kzqjslg/lsz.htm",
+        "https://www.xinhuanet.com/2021-02/25/c_1127140020.htm",
+        "https://app.xinhuanet.com/news/article.html?articleId=20260512dd0eb5bd8f254ab9acbabdb325c4e18f"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。团期与照片日期分不清，山上湖边不等于村址。",
+      "priorIndex": 68
+    },
+    {
+      "scope": "external/dege-press/place",
+      "old": "https://www.scph.cn/media/3697733",
+      "query": "德格印经院 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；德格印经院 洗版 老工人 清洗印版 摄于 2024 2025 2026 -2021 -site:scph.cn；新华社 德格印经院 工人 清洗印版 \"日摄\" 2024 2025 2026 -2021 -2020 -2019",
+      "checked": [
+        "https://www.scph.cn/media/3697733",
+        "https://www.tibet3.com/news/zangqu/sch/2024-04/11/content_500030867.html",
+        "https://app.bjtitle.com/8816/newshow.php?did=867950049830928&mood=&newsid=6599671&typeid=97&uid=0",
+        "https://imgs.xinhuanet.com/culture/20241104/cc2e43f9c6164de8aba5366215f3dabe/c.html",
+        "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=2",
+        "https://ganzi.scol.com.cn/xsztc/202603/83228078.html",
+        "https://wz.china.com.cn/2020-07/07/content_41210371.html",
+        "https://static.nfnews.com/content/202409/21/c9904317.html",
+        "https://www.tibetology.ac.cn/2026-09/07/content_43487502.htm",
+        "https://www.dragonnewsru.com/static/content/news/visions/2024-05-31/1246112578855282259.html",
+        "https://ent.scol.com.cn/wh/202405/82923526.html",
+        "https://www.xinhuanet.com/ci/20241104/f5bb256177624e7cad7b0eb685e37057/c.html?page=5",
+        "https://www.xinhuanet.com/culture/20240510/b2fdafadc3424001b683b54eb9961911/c.html?page=6",
+        "https://app.bjtitle.com/8816/newshow.php?did=867950049830928&mood=&newsid=6521314&typeid=97&uid=0",
+        "https://overseas.fjsen.com/2024-05/10/content_31639593.htm",
+        "https://www.sohu.com/a/777620499_267106",
+        "https://www.oushinet.com/static/content/china/chinanews/2024-05-09/1238245809230745641.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。印版、工人和空中俯瞰不能替代院内回廊。",
+      "priorIndex": 43
+    },
+    {
+      "scope": "external/edgar/place",
+      "old": "https://www.scph.cn/media/3635307",
+      "query": "贡嘎山 爱德嘉峰 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3635307",
+        "https://sichuan.scol.com.cn/ggxw/202512/83181527.html",
+        "https://www.mepai.me/works/w_6a992924c2e98?f=recommend&i=MA%3D%3D",
+        "https://cbgc.scol.com.cn/news/7126088",
+        "https://www.douyin.com/video/7714289129714915034",
+        "https://nordwand.app/zh/mountains/edgar-peak/",
+        "https://hk.trip.com/moments/detail/ganzi-prefecture-754-139200419/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。群峰合集与单峰难对应，尤其要分清爱德嘉和贡嘎主峰。",
+      "priorIndex": 128
+    },
+    {
+      "scope": "external/garze-town/place",
+      "old": "https://www.scph.cn/media/3866197",
+      "query": "甘孜县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3866197",
+        "https://www.sina.cn/news/detail/5312331757394404.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191286_back.html",
+        "https://weibo.com/2/detail/5344126067015862",
+        "https://sichuan.scol.com.cn/ggxw/202611/83361616.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191204_0.html",
+        "https://cbgc.scol.com.cn/news/8014602",
+        "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4"
+      ],
+      "selected": [
+        "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。县域自驾游需要精确到甘孜镇。",
+      "priorIndex": 47
+    },
+    {
+      "scope": "external/ge-di-la-mu/observation",
+      "old": "https://www.scph.cn/media/3414227",
+      "query": "格底拉姆观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3414227",
+        "https://www.cicphoto.com/cn/view14338502",
+        "https://bbs.zol.com.cn/dcbbs/d33992_17776.html",
+        "https://gs.ctrip.com/html5/you/travels/754/4169407.html",
+        "https://www.meipian.cn/5nexmtae",
+        "https://www.bilibili.com/video/BV1N1kBBsES7/",
+        "https://www.sohu.com/a/615965082_99964370"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。天空之城的装饰和单独的对面雪山不能互代。",
+      "priorIndex": 96
+    },
+    {
+      "scope": "external/genie/place",
+      "old": "https://www.scph.cn/media/3769844",
+      "query": "格聂峰 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"格聂\" \"主峰\" 摄于 新华社 \"日摄\" 雪山 摄于 2024 2025 2026",
+      "checked": [
+        "https://www.scph.cn/media/3769844",
+        "https://sichuan.scol.com.cn/ggxw/202508/83100755.html",
+        "https://finance.sina.com.cn/jjxw/2025-08-13/doc-infkvrax7890462.shtml",
+        "https://www.sina.cn/news/detail/5338000141582503.html",
+        "https://www.douyin.com/video/7693028051084528906",
+        "https://www.mepai.me/works/w_6a992924c2e98?f=recommend&i=MA%3D%3D",
+        "https://www.sohu.com/a/1069701797_121106884",
+        "https://www.sohu.com/a/1056829745_121106884",
+        "https://detail.youzan.com/show/shopnote/detail?alias=5JO7gzFtNW&from_source=gbox_seo",
+        "https://www.sina.cn/media/6041591571",
+        "https://www.tasklist.top/?articleId=art_hpgn8kbri1oul6rl",
+        "https://www.mingzhijiejiaju.com/zstj/8250/",
+        "https://unsplash.com/photos/majestic-snow-capped-mountain-towering-over-a-valley-village-3PtMhYxdG0g"
+      ],
+      "selected": [
+        "https://unsplash.com/photos/majestic-snow-capped-mountain-towering-over-a-valley-village-3PtMhYxdG0g"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。应核单峰主壁，格聂环线远景不作峰照。",
+      "priorIndex": 122
+    },
+    {
+      "scope": "external/honghaizi/place",
+      "old": "https://www.scph.cn/media/3423945",
+      "query": "康定 红海子 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3423945",
+        "https://bbs.zol.com.cn/dcbbs/d34039_9448_back.html",
+        "https://www.weather.com.cn/sichuan/gqtj/3650454_list.shtml",
+        "https://www.douyin.com/video/7722450173859013786",
+        "https://touch.travel.qunar.com/youji/6594290",
+        "https://dp.pconline.com.cn/dphoto/3455468.html",
+        "https://sc.weather.com.cn/gqtj/3650454_list.shtml",
+        "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥"
+      ],
+      "selected": [
+        "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。另有在岸边能辨出湖水和山坡的相册。",
+      "priorIndex": 98
+    },
+    {
+      "scope": "external/hulu-hai/place",
+      "old": "https://www.scph.cn/media/3439666",
+      "query": "党岭 葫芦海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；四川 党岭 葫芦海 拍摄于 摄影师 游记 2026 2025 -site:8264.com -site:scph.cn -旅行社；\"葫芦海\" \"党岭村\" 2023年10月27日 摄 新华社 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3439666",
+        "https://www.lu17996.com/home/product/info.html?id=196",
+        "https://www.lu17996.com/home/product/info.html?combo_id=24243&id=196&trips_id=20043",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=1933",
+        "https://www.lu17996.com/home/product/info.html?combo_id=24715&id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?active=3&id=196&plate=2&trips_id=28041",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=28041",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=27648",
+        "https://www.lu17996.com/home/product/info.html?active=2&id=196&plate=1&trips_id=28232",
+        "https://www.lu17996.com/home/product/info.html?active=1&id=196&plate=4&trips_id=27647",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_5.htm",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_3.htm",
+        "https://sc.news.cn/20231029/d389256038d747cfb7f08abd24160c11/c.html",
+        "https://www.xinhuanet.com/politics/kzsl70/kzqjslg/lsz.htm",
+        "https://www.xinhuanet.com/2021-02/25/c_1127140020.htm",
+        "https://app.xinhuanet.com/news/article.html?articleId=20260512dd0eb5bd8f254ab9acbabdb325c4e18f"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。区分党岭葫芦海与甲依拉措，另见新华社带具体日期的组图，须复核地面照片。",
+      "priorIndex": 70
+    },
+    {
+      "scope": "external/jiagenba/place",
+      "old": "https://www.scph.cn/media/3422725",
+      "query": "甲根坝镇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3422725",
+        "https://cbgc.scol.com.cn/news/6281491",
+        "https://www.sohu.com/a/1023035513_121106884",
+        "https://www.youtube.com/watch?v=KCpMBvFcC_c",
+        "https://www.52hrtt.com/jp/n/w/info/F1778750731607",
+        "https://www.sohu.com/a/1028997989_122745311",
+        "https://www.52hrtt.com/kh/n/w/info/F1778750731607"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。沿沟多处村景不能一概作镇中心。",
+      "priorIndex": 118
+    },
+    {
+      "scope": "external/jiajin-pass/place",
+      "old": "https://www.scph.cn/media/3880096",
+      "query": "夹金山垭口 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3880096",
+        "https://sichuan.scol.com.cn/ggxw/202509/83127568.html",
+        "https://aerial.scol.com.cn/xy/202509/83127569.html",
+        "https://cbgc.scol.com.cn/news/6784491",
+        "https://www.bilibili.com/video/BV12tCfBnENX/",
+        "https://sichuan.scol.com.cn/ggxw/202412/82857126.html",
+        "https://cbgc.scol.com.cn/news/5723737",
+        "https://unsplash.com/photos/a-large-green-mountain-DOareNKaK9E"
+      ],
+      "selected": [
+        "https://unsplash.com/photos/a-large-green-mountain-DOareNKaK9E"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。在夹金山拍到的远山不能代表垭口。",
+      "priorIndex": 84
+    },
+    {
+      "scope": "external/jiaju/place",
+      "old": "https://www.scph.cn/media/3887878",
+      "query": "甲居藏寨 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"甲居藏寨\" 2024 2025 2026 \"日摄\" 摄 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3887878",
+        "https://3g.sina.com.cn/news/detail/5360516658892256.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_192003_0.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191737.html",
+        "https://www.chinanews.com/tp/2024/12-04/10330254.shtml",
+        "https://www.weishoot.com/story/4A67C0CF-5636-47F1-A961-839693160C6D.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191737_0.html",
+        "https://sc.news.cn/20240324/a329f2d1d23b4c13b1bc62dbc5c43c08/c.html",
+        "https://www.peopo.org/news/834278"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/834278"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。另见 2024 年 3 月梨花掩映的甲居民居，须核原页可达性。",
+      "priorIndex": 80
+    },
+    {
+      "scope": "external/juli-platform/observation",
+      "old": "https://www.scph.cn/media/3538861",
+      "query": "居里寺垭口观景平台 远望贡嘎 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3538861",
+        "https://www.likehide.com/photograph/2025_01_01/",
+        "https://cbgc.scol.com.cn/news/5660851",
+        "https://news.sohu.com/a/927644635_411957",
+        "https://sichuan.scol.com.cn/ggxw/202411/82849188.html",
+        "https://www.sina.cn/news/detail/5237620766410695.html",
+        "https://cbgc.scol.com.cn/news/5678020"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。同在居里寺垭口还需核对平台和实际朝向。",
+      "priorIndex": 113
+    },
+    {
+      "scope": "external/juli-platform/observation",
+      "old": "https://www.scph.cn/media/3673856",
+      "query": "居里寺垭口观景平台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3673856",
+        "https://www.likehide.com/photograph/2025_01_01/",
+        "https://www.sina.cn/news/detail/5237620766410695.html",
+        "https://sichuan.scol.com.cn/ggxw/202411/82842512.html",
+        "https://www.bilibili.com/video/BV1KGJRzaEjy/",
+        "https://www.douyin.com/video/7679286259009305699",
+        "https://www.youtube.com/watch?v=-gprW9fWGVM"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。贡嘎远景缺平台本体。",
+      "priorIndex": 113
+    },
+    {
+      "scope": "external/kangding/place",
+      "old": "https://www.scph.cn/media/3733680",
+      "query": "康定老城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；四川 康定老城 城区 康定市 折多河 2025 2026 摄 拍摄于 组图 原创 -site:scph.cn",
+      "checked": [
+        "https://www.scph.cn/media/3733680",
+        "https://www.sohu.com/a/776855325_121124407",
+        "https://blog.vonng.com/trip/20250906-west-sichuan/",
+        "https://hellodk.cn/post/1185",
+        "https://alliance-travel.com.tw/wp-content/uploads/2026/01/2026%E7%A8%BB%E5%9F%8E%E4%BA%9E%E4%B8%81_%E7%89%9B%E5%A5%B6%E6%B5%B7%EF%BC%BF%E4%BA%94%E8%89%B2%E6%B5%B7%E5%85%A8%E8%A6%BD3.pdf#page=17",
+        "https://1900.live/duan-wu-zai-you-kang-ding-kan-gao-shan-hai-zi/",
+        "https://www.vjshi.com/so/5660483.html?categoryIdForSoftware=209",
+        "https://sichuan.scol.com.cn/tfrm/202606/83264734.html",
+        "https://www.vjshi.com/watch/38594778.html",
+        "https://ganzi.scol.com.cn/xsztc/202609/83332533.html",
+        "https://www.vjshi.com/watch/41244705.html?adPlanId=&from=search&fwd=%E5%BA%B7%E5%AE%9A%E6%8A%98%E5%A4%9A%E6%B2%B3&index=46&isAd=0&searchTime=1790719605774",
+        "https://sichuan.scol.com.cn/ggxw/202608/83302742.html",
+        "https://sichuan.scol.com.cn/ggxw/202609/83326172.html",
+        "https://commons.wikimedia.org/wiki/File:Kangding_Love_Song_Hotel_(20260205094243).jpg"
+      ],
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:Kangding_Love_Song_Hotel_(20260205094243).jpg"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。情歌广场或其他街巷不顶替原来的整城俯视。",
+      "priorIndex": 108
+    },
+    {
+      "scope": "external/longwang-hai/place",
+      "old": "https://www.scph.cn/media/3446858",
+      "query": "毕棚沟 龙王海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"毕棚沟\" \"龙王海\" 2024 2025 摄 \"日摄\" 新华社",
+      "checked": [
+        "https://www.scph.cn/media/3446858",
+        "https://www.youtube.com/watch?v=ElhpsSSvK6Y",
+        "https://cbgc.scol.com.cn/news/8243636",
+        "https://you.ctrip.com/travels/Chengdu104/4178222.html",
+        "https://www.douyin.com/video/7723916399093900146",
+        "https://you.ctrip.com/travels/chengdu104/4178222.html",
+        "https://gs.ctrip.com/html5/you/travels/100009/4026255.html",
+        "https://www.lu17996.com/home/product/info.html?id=1383&trips_id=31441",
+        "https://www.lu17996.com/home/product/info.html?combo_id=38880&id=1383&trips_id=31441",
+        "https://www.lu17996.com/home/product/info.html?id=1383&trips_id=24222",
+        "https://cn.govopendata.com/renminribao/1951/08/20/5/",
+        "https://www.gzzlky.com/html/cmsstaticresources1c9banner9.html",
+        "https://taiyi.me/book/index?id=7073677329223038101",
+        "https://www.88156789.com/bgdianying/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。毕棚沟多处水面，不能把全沟雪景归到龙王海。",
+      "priorIndex": 58
+    },
+    {
+      "scope": "external/longzhucuo/place",
+      "old": "https://www.scph.cn/media/3886645",
+      "query": "双桥沟 隆珠措 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3886645",
+        "https://www.douyin.com/video/7563452255366974778?source=Googlebot-sdc",
+        "https://www.huitu.com/photo/show/20240802/170908144200.html",
+        "https://www.sgns.cn/info/weichat/6660-2026-08-12-04-03-34",
+        "https://sj.scpo.cn/detail/478488",
+        "https://sg.trip.com/moments/detail/xiaojin-3110-152746574/",
+        "https://suan1219.blogspot.com/2026/06/d6-202663.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。双桥沟图集须定位到隆珠措。",
+      "priorIndex": 63
+    },
+    {
+      "scope": "external/luorong/place",
+      "old": "https://www.scph.cn/media/3759267",
+      "query": "洛绒牛场 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3759267",
+        "https://www.douyin.com/video/7681904076120860047",
+        "https://blog.sina.com.cn/s/blog_4190531c010305fn.html",
+        "https://sj.scpo.cn/detail/572467",
+        "https://you.ctrip.com/sight/daochengcounty342/18745.html",
+        "https://dp.pconline.com.cn/dphoto/3459313.html",
+        "https://commons.wikimedia.org/wiki/Category%3ALuorong_Grassfield",
+        "https://www.peopo.org/news/836843"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/836843"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。另查亚丁草甸与栈道，避免用仙乃日、央迈勇近照。",
+      "priorIndex": 161
+    },
+    {
+      "scope": "external/maobiliang/observation",
+      "old": "https://www.scph.cn/media/3576879",
+      "query": "猫鼻梁观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3576879",
+        "https://www.sina.cn/news/detail/5311838482334300.html",
+        "https://m.weibo.cn/2/detail/5362561382089873",
+        "https://www.douyin.com/video/7706478560270165695",
+        "https://www.douyin.com/video/7709864019158613075",
+        "https://www.sina.cn/news/detail/5266564783804968.html",
+        "https://kjdf.cn/a/aba-mbl/",
+        "https://www.peopo.org/news/833619"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/833619"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。猫鼻梁观景台的四峰要能辨明站位，不能借长坪沟的近照。",
+      "priorIndex": 77
+    },
+    {
+      "scope": "external/maobiliang/observation",
+      "old": "https://www.scph.cn/media/3576880",
+      "query": "猫鼻梁观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3576880",
+        "https://www.sina.cn/news/detail/5311838482334300.html",
+        "https://m.weibo.cn/2/detail/5362561382089873",
+        "https://www.douyin.com/video/7706478560270165695",
+        "https://www.douyin.com/video/7709864019158613075",
+        "https://www.sina.cn/news/detail/5266564783804968.html",
+        "https://kjdf.cn/a/aba-mbl/",
+        "https://www.peopo.org/news/833619"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/833619"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。猫鼻梁观景台的四峰要能辨明站位，不能借长坪沟的近照。",
+      "priorIndex": 77
+    },
+    {
+      "scope": "external/moxi/place",
+      "old": "https://www.scph.cn/media/3777539",
+      "query": "磨西古镇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"磨西古镇\" 新华社 摄 \"日摄\" 2024 2025 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3777539",
+        "https://www.sina.cn/news/detail/5308927606522445.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_192241.html",
+        "https://news.chengdu.cn/2022/0907/2287862.shtml",
+        "https://bbs.zol.com.cn/dcbbs/d1061_184747.html",
+        "https://sc.cri.cn/n/20220908/f1a64d2b-54ff-1ea4-e456-1342e113657c.html",
+        "https://www.ganzilvyou.com/ganzi/9328.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。古镇震前航拍不能代表现在的街景。",
+      "priorIndex": 134
+    },
+    {
+      "scope": "external/muge/place",
+      "old": "https://www.scph.cn/media/3426342",
+      "query": "木格措 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3426342",
+        "https://www.nipic.com/show/54274262.html",
+        "https://www.china.com.cn/txt/2025-11/10/content_118169055.shtml",
+        "https://bbs.zol.com.cn/dcbbs/d32_317542.html",
+        "https://cbgc.scol.com.cn/news/7486265",
+        "https://f.china.com.cn/2025-11/10/content_118168788.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202604/83237588.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。要对应木格措主湖。",
+      "priorIndex": 102
+    },
+    {
+      "scope": "external/panyang-lake/place",
+      "old": "https://www.scph.cn/media/3366608",
+      "query": "毕棚沟 磐羊湖 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"毕棚沟\" \"磐羊湖\" 2024 2025 摄 \"日摄\" 新华社",
+      "checked": [
+        "https://www.scph.cn/media/3366608",
+        "https://www.youtube.com/watch?v=ElhpsSSvK6Y",
+        "https://sichuan.scol.com.cn/ggxw/202612/83378701.html",
+        "https://www.douyin.com/video/7714136178466941032",
+        "https://www.sina.cn/news/detail/5364569716556743.html",
+        "https://www.douyin.com/video/7714238194585188682",
+        "https://www.bipenggou.com/blog/270e43d841a00868.html",
+        "https://cd.bendibao.com/tour/202019/107111.shtm",
+        "https://www.lu17996.com/home/product/info.html?id=1383&trips_id=31441",
+        "https://www.lu17996.com/home/product/info.html?combo_id=38880&id=1383&trips_id=31441",
+        "https://www.lu17996.com/home/product/info.html?id=1383&trips_id=24222"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。同沟内只有能确指磐羊湖的湖岸才适用。",
+      "priorIndex": 61
+    },
+    {
+      "scope": "external/pearl/place",
+      "old": "https://www.scph.cn/media/3631371",
+      "query": "亚丁 珍珠海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3631371",
+        "https://jingxuan.douyin.com/m/video/7627856652532847346",
+        "https://dp.pconline.com.cn/dphoto/list_3586388.html",
+        "https://www.wikiloc.com/hiking-trails/dao-cheng-ya-ding-zhen-zhu-hai-274374287",
+        "https://news.yjrb.com.cn/articles/cytx/20250110/540129.html",
+        "https://www.513337.com/tourism/photography/10332.html",
+        "https://zhongce.sina.com.cn/article/view/13482%3Fvt%3D4",
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "selected": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。只拍雪峰或沿线其他海子不合。",
+      "priorIndex": 157
+    },
+    {
+      "scope": "external/sangdui-wetland/place",
+      "old": "https://www.scph.cn/media/3421977",
+      "query": "稻城 桑堆红草地 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"红草地\" \"桑堆\" 拍摄 2025 2024 \"日摄\" site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3421977",
+        "https://hk.trip.com/moments/detail/daocheng-county-342-137033065/",
+        "https://sj.scpo.cn/detail/619120",
+        "https://sj.scpo.cn/detail/619125",
+        "https://www.wenxuecity.com/blog/202512/49737/12636.html",
+        "https://hk.trip.com/moments/theme/poi-daocheng-24649366-grassland-900105/",
+        "https://www.seeyunnan.net/daochen/around/daochen_116.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。季节相似不代表同一片桑堆红草滩。",
+      "priorIndex": 144
+    },
+    {
+      "scope": "external/siguniang-town/place",
+      "old": "https://www.scph.cn/media/3617025",
+      "query": "四姑娘山镇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3617025",
+        "https://www.youtube.com/watch?v=TQvqlmHS4UA",
+        "https://www.bilibili.com/video/BV1ihe86AEGX/",
+        "https://www.sgns.cn/info/news/6640-2026-07-26-09-23-43",
+        "https://www.bilibili.com/video/BV1pQq8BSEHB/",
+        "https://aerial.scol.com.cn/xy/202509/83127569.html",
+        "https://sichuan.scol.com.cn/ggxw/202509/83127568.html",
+        "https://www.peopo.org/news/834210"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/834210"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。需看到镇区，其他机位拍到峰群不够。",
+      "priorIndex": 76
+    },
+    {
+      "scope": "external/siguniang/place",
+      "old": "https://www.scph.cn/media/3623710",
+      "query": "四姑娘山 幺妹峰 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3623710",
+        "https://www.sina.cn/news/detail/5357937729733283.html",
+        "https://www.sina.cn/news/detail/5358210266956107.html",
+        "https://www.cicphoto.com/cn/view14421726",
+        "https://weibo.com/2/detail/5358215305106776",
+        "https://cbgc.scol.com.cn/news/7060582",
+        "https://sichuan.scol.com.cn/ggxw/202509/83127568.html",
+        "https://www.flickr.com/photos/snikologiannis/54609529942/"
+      ],
+      "selected": [
+        "https://www.flickr.com/photos/snikologiannis/54609529942/"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。四姑娘山合影须可辨幺妹峰主体山壁。",
+      "priorIndex": 66
+    },
+    {
+      "scope": "external/tagong/place",
+      "old": "https://www.scph.cn/media/3423765",
+      "query": "川西 塔公草原 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"塔公草原\" 2024 2025 2026 \"日摄\" 摄 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3423765",
+        "https://www.sina.cn/news/detail/5330027715495472.html",
+        "https://hk.trip.com/moments/detail/kangding-344-125332208/",
+        "https://hk.trip.com/moments/detail/kangding-344-148019460",
+        "https://k.sina.com.cn/article_1784473157_6a5ce645020039amy.html",
+        "https://www.youtube.com/watch?v=VF7kq0AUKUs",
+        "https://www.scwmw.cn/jj/202607/t20260707_1403464.htm",
+        "https://app.xinhuanet.com/news/article.html?articleId=c5a3b7a59a47e1d5d19bf4ac453011d1",
+        "https://app.xinhuanet.com/news/article.html?articleId=7e4533d28199efe9e594de2c781f3088"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。八郎生都观景平台与塔公草原分开。",
+      "priorIndex": 95
+    },
+    {
+      "scope": "external/wenchuan/place",
+      "old": "https://www.scph.cn/media/3732244",
+      "query": "映秀镇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"映秀镇\" 新华社 摄 \"日摄\" 2024 2025 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.scph.cn/media/3732244",
+        "https://www.cpanet.cn/detail_news_137280.html",
+        "https://k.sina.com.cn/article_1496814565_593793e502001utjw.html",
+        "https://msys.cdu.edu.cn/info/1183/20653.htm",
+        "https://cbgc.scol.com.cn/news/6984838",
+        "https://bbs.zol.com.cn/dcbbs/d232_885193.html",
+        "https://dp.pconline.com.cn/dphoto/list_2526399.html",
+        "https://www2.xinhuanet.com/photo/20250512/5b687317dade448cb95c909f9fab1201/c.html",
+        "https://www.news.cn/photo/20250512/5b687317dade448cb95c909f9fab1201/c.html?page=15",
+        "https://www.xinhuanet.com/gongyi/20250512/a9ff83e9728e4bc2be142b3ce4667db7/c.html",
+        "https://www.xinhuanet.com/sikepro/20230512/26744b400a604ded8e6d54a59afa146f/c.html",
+        "https://www.xinhuanet.com/politics/2019-07/28/c_1210218437.htm",
+        "https://www.xinhuanet.com/2021-07/31/c_1127716511.htm",
+        "https://www.xinhuanet.com/politics/2021-07/31/c_1127716511.htm"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。卧龙植物园等汶川其他地点不代映秀镇。",
+      "priorIndex": 71
+    },
+    {
+      "scope": "external/xian/place",
+      "old": "https://www.scph.cn/media/3884348",
+      "query": "亚丁 仙乃日 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3884348",
+        "https://www.douyin.com/video/7717068875439896723",
+        "https://sichuan.scol.com.cn/ggxw/202510/83146842.html",
+        "https://sichuan.scol.com.cn/ggxw/202606/83274164.html",
+        "https://sichuan.scol.com.cn/ggxw/202511/83162124.html",
+        "https://sichuan.scol.com.cn/ggxw/202509/83112948.html",
+        "https://cbgc.scol.com.cn/news/7002171",
+        "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/"
+      ],
+      "selected": [
+        "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。单峰要辨清仙乃日雪壁。",
+      "priorIndex": 159
+    },
+    {
+      "scope": "external/xianuo/place",
+      "old": "https://www.scph.cn/media/3351235",
+      "query": "亚丁 夏诺多吉 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3351235",
+        "https://tuchong.com/1027179/127600834/",
+        "https://sichuan.scol.com.cn/ggxw/202510/83146842.html",
+        "https://www1.xinhuanet.com/politics/20251106/8ab30e1c37704756b32acf7f2a6b3b5e/c.html",
+        "https://www.ctdsb.net/c1741_202511/2586191.html",
+        "https://china.nmgnews.com.cn/system/2025/11/06/030257048.shtml",
+        "https://sichuan.scol.com.cn/ggxw/202511/83162124.html",
+        "https://nightchina.net/?p=11891"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=11891"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。原来有能确认夏诺多吉和拍摄位置的原帖。",
+      "priorIndex": 162
+    },
+    {
+      "scope": "external/xinduqiao/place",
+      "old": "https://www.scph.cn/media/3222216",
+      "query": "新都桥 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3222216",
+        "https://www.lu17996.com/home/product/info.html?id=1124&trips_id=28037",
+        "https://www.lu17996.com/home/product/info.html?active=2&id=1124&plate=3&trips_id=27664",
+        "https://bbs.zol.com.cn/dcbbs/d34039_19650.html",
+        "https://www.lu17996.com/home/product/info.html?id=1124&trips_id=20041",
+        "https://www.cicphoto.com/cn/view14411547",
+        "https://www.sina.cn/news/detail/5309468019785945.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。新都桥周边村落和旅行团期不能证明镇区机位或拍摄日。",
+      "priorIndex": 109
+    },
+    {
+      "scope": "external/yading-five-color/place",
+      "old": "https://www.scph.cn/media/3631373",
+      "query": "亚丁 五色海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3631373",
+        "https://aerial.scol.com.cn/xy/202510/83146843.html",
+        "https://www.wikiloc.com/hiking-trails/dao-cheng-ya-ding-niu-nai-hai-wu-se-hai-274486861",
+        "https://dp.pconline.com.cn/dphoto/list_3578654.html",
+        "https://dp.pconline.com.cn/dphoto/list_3578629.html",
+        "https://dp.pconline.com.cn/dphoto/list_3180706.html",
+        "https://sj.scpo.cn/detail/555363",
+        "https://www.peopo.org/news/836901"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/836901"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。俯瞰两海不代五色海岸边。",
+      "priorIndex": 163
+    },
+    {
+      "scope": "external/yajiageng/place",
+      "old": "https://www.scph.cn/media/3842000",
+      "query": "雅家埂红石滩 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3842000",
+        "https://dp.pconline.com.cn/dphoto/3258051.html",
+        "https://club.autohome.com.cn/bbs/thread/643a999cab630280/111797100-1.html",
+        "https://bbs.zol.com.cn/dcbbs/d34007_9322.html",
+        "https://club.autohome.com.cn/bbs/threadowner/969728363a4f1fb5/115386552-1.html",
+        "https://travelnews.qunar.com/ugc/luding-moxi-yajiageng-red-rock",
+        "https://www.youtube.com/watch?v=rxZNFFlgBfg"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。甘白路及其他红石滩不代雅家埂该段。",
+      "priorIndex": 119
+    },
+    {
+      "scope": "external/yajiang/place",
+      "old": "https://www.scph.cn/media/3390616",
+      "query": "雅江县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；\"雅江县城\" \"摄\" \"日摄\" site:news.cn OR site:xinhuanet.com 2024 2025 2026",
+      "checked": [
+        "https://www.scph.cn/media/3390616",
+        "https://www.wangssgh.com/news/LF7PLO6P0544KFAS",
+        "https://www.douyin.com/video/7682399865234291146",
+        "https://www.youtube.com/watch?v=Zgq9tFBbWpk",
+        "https://zjnews.zjol.com.cn/gdxw2021/202610/t20261028_31994223.shtml?mode=m2pc",
+        "https://news.sina.com.cn/zx/gj/2026-08-17/doc-ininreaq9036262.shtml",
+        "https://www.huitu.com/photo/show/20230828/203624303200.html",
+        "https://sc.news.cn/20261015/d1385b0fc5f4459baea0129fd17fdda8/c.html",
+        "https://www.news.cn/politics/20250731/989e9c25429748b38211cb0f6367e70c/c.html",
+        "https://www.peopo.org/news/835543"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/835543"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。天路十八弯不在雅江县城。",
+      "priorIndex": 111
+    },
+    {
+      "scope": "external/yala-youcuo/place",
+      "old": "https://www.scph.cn/media/3563071",
+      "query": "雅拉友措 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3563071",
+        "https://sichuan.scol.com.cn/m/ggxw/202507/83086779.html",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=b2XT8LyLV87pLc%2FK%2FACOdQ%3D%3D",
+        "https://sichuan.scol.com.cn/ggxw/202507/83086779.html",
+        "https://hk.trip.com/travel-guide/attraction/daofu/yala-snow-mountain-69342100?tagId=254015",
+        "https://www.lu17996.com/home/product/info.html?combo_id=8875&id=830&trips_id=9604"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。雪山特写无法指明雅拉友措。",
+      "priorIndex": 91
+    },
+    {
+      "scope": "external/yang/place",
+      "old": "https://www.scph.cn/media/3351310",
+      "query": "亚丁 央迈勇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3351310",
+        "https://web.csp.chinamcloud.com/cms/cdgxqrmt_html/0/0rmhlm/zjgr/zcd/4895341642.shtml",
+        "https://www.ctdsb.net/c1741_202511/2586191.html",
+        "https://sichuan.scol.com.cn/ggxw/202510/83146842.html",
+        "https://dp.pconline.com.cn/photo/5236740.html",
+        "https://stock.xinpianchang.com/footage/details/u0tyPgJS3CLU2.html",
+        "https://china.nmgnews.com.cn/system/2025/11/06/030257048.shtml",
+        "https://unsplash.com/photos/lake-below-snow-capped-mountains-in-autumn-zOMpwdCzZUo"
+      ],
+      "selected": [
+        "https://unsplash.com/photos/lake-below-snow-capped-mountains-in-autumn-zOMpwdCzZUo"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。亚丁公路及栈道组照不能代央迈勇单峰。",
+      "priorIndex": 167
+    },
+    {
+      "scope": "external/yulongcuo/place",
+      "old": "https://www.scph.cn/media/3741741",
+      "query": "玉隆拉措 新路海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3741741",
+        "https://www.vjshi.com/watch/45126755.html?from=aiextra&fwd=%E6%83%85%E4%BA%BA%E6%B5%B7",
+        "https://hk.trip.com/moments/detail/dege-3140-155658763/",
+        "https://www.zcool.com.cn/work/ZMTc4MjIyOTI%3D.html",
+        "https://dp.pconline.com.cn/dphoto/5059304.html",
+        "https://bbs.zol.com.cn/dcbbs/gallery_d14_174673.html",
+        "https://travelnews.qunar.com/ugc/dege-yulong-lacuo-may-june",
+        "https://nightchina.net/2023/06/22/11476/"
+      ],
+      "selected": [
+        "https://nightchina.net/2023/06/22/11476/"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。带新路海地名的航拍套餐不能替代湖边机位。",
+      "priorIndex": 40
+    },
+    {
+      "scope": "external/zhangde-grassland/place",
+      "old": "https://www.scph.cn/media/3760092",
+      "query": "措普沟 章德草原 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3760092",
+        "https://cbgc.scol.com.cn/news/5675259",
+        "https://sichuan.scol.com.cn/ggxw/202503/82920060.html",
+        "https://ny.scol.com.cn/news/202503/82928660.html",
+        "https://weibo.com/2/detail/5334107882006728",
+        "https://cbgc.scol.com.cn/news/6079854",
+        "https://www.sohu.com/a/1069701797_121106884"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。草原冬景不能靠新闻日期推定拍摄日。",
+      "priorIndex": 89
+    },
+    {
+      "scope": "external/zheduo-lookout/observation",
+      "old": "https://www.scph.cn/media/3423561",
+      "query": "折多山观雪台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3423561",
+        "https://fanshouji.com/xin-qing-zhou-mo-chuan-xi-xing-zhi-liu-kua-yue-zhe-duo-shan",
+        "https://www.douyin.com/video/7496560807544655158?source=OAI-SearchBot-sdc",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=Cin7y7ieEeKRArD4j%2FaREg%3D%3D",
+        "https://www.wingontravel.com/discovery/scenic-zheduoshan-snow-visiting-platform-69286051",
+        "https://hk.trip.com/moments/theme/poi-zheduo-mountain-10520932-snow-viewing-990788/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。折多山隧道、垭口和观雪台分开看。",
+      "priorIndex": 106
+    },
+    {
+      "scope": "external/zheduo-pass/place",
+      "old": "https://www.scph.cn/media/3389602",
+      "query": "折多山垭口 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3389602",
+        "https://hk.trip.com/moments/detail/kangding-344-140304256/",
+        "https://weibo.com/2/detail/5350714453003441",
+        "https://dp.pconline.com.cn/dphoto/5100620.html",
+        "https://www.fanshouji.com/xin-qing-zhou-mo-chuan-xi-xing-zhi-liu-kua-yue-zhe-duo-shan",
+        "https://sichuan.scol.com.cn/ggxw/202408/82592546.html",
+        "https://sj.scpo.cn/detail/617330"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。观雪台与公路垭口并非同一位置。",
+      "priorIndex": 105
+    },
+    {
+      "scope": "external/zhongshan/place",
+      "old": "https://www.scph.cn/media/3635231",
+      "query": "四姑娘山 中山峰 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3635231",
+        "https://www.youtube.com/watch?v=TQvqlmHS4UA",
+        "https://bbs.zol.com.cn/dcbbs/d17_83590.html",
+        "https://aerial.scol.com.cn/xy/202509/83127569.html",
+        "https://sichuan.scol.com.cn/ggxw/202509/83127568.html",
+        "https://cbgc.scol.com.cn/news/6784491",
+        "https://www.qiantuhuwai.com/language/en/hiking-5000-meters-of-snow-capped-mountains-in-may-2021-four-girls-mountain-main-peak-images/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。不能用整个四姑娘山的远景代中山峰。",
+      "priorIndex": 135
+    },
+    {
+      "scope": "external/zimei-pass/observation",
+      "old": "https://www.scph.cn/media/3874102",
+      "query": "子梅垭口 远望贡嘎 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3874102",
+        "https://www.hailuogou.com/zh/appreciate/835364605543890944",
+        "https://www.zgtour.com.cn/home/forum/content.html?id=3271",
+        "https://dp.pconline.com.cn/dphoto/3527984.html",
+        "https://www.mepai.me/works/w_65750156d44e0?f=recommend&i=MA%3D%3D",
+        "https://www.youtube.com/watch?v=xjQhtOtft0o",
+        "https://post.smzdm.com/p/a6zop53g/",
+        "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/"
+      ],
+      "selected": [
+        "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/"
+      ],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。保留同用途的其他出处。远望贡嘎须确定就在子梅垭口。",
+      "priorIndex": 138
+    },
+    {
+      "scope": "external/zimei-pass/place",
+      "old": "https://www.scph.cn/media/3639813",
+      "query": "子梅垭口 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3639813",
+        "https://www.sccygs.com/newsinfo.aspx?cid=6&id=25321&pid=21",
+        "https://jingxuan.douyin.com/m/video/7553713398274624827",
+        "https://www.zcool.com.cn/work/ZMzMwNzAzNDA%3D.html",
+        "https://www.youtube.com/watch?v=WivRt02wUe4",
+        "https://www.zgtour.com.cn/home/forum/content.html?id=3271",
+        "https://post.smzdm.com/p/a6zop53g/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。同一山脊的雪景须能辨出垭口本体。钟梦影作品只给发表日。",
+      "priorIndex": 138
+    },
+    {
+      "scope": "use/article/cuopu-sisters/1/external/cuopu-sisters/place",
+      "old": "https://www.scph.cn/media/3544427",
+      "query": "措普沟 姊妹湖 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3544427",
+        "https://tw.trip.com/moments/detail/batang-3102-151056039/",
+        "https://ganzitv.com/cms/a/180968549/content",
+        "https://sg.trip.com/moments/detail/batang-3102-151056039/",
+        "https://sg.trip.com/moments/detail/batang-3102-151056039",
+        "https://www.sina.cn/news/detail/5330708816200928.html",
+        "https://sichuan.scol.com.cn/spsc/202503/82920061.html"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。分清措普沟两湖和巴塘海子山的姊妹湖。专题该节独立核图。",
+      "priorIndex": 87
+    },
+    {
+      "scope": "use/article/heqing-birdwatcher/2/external/heqing-dongcaohai/place@2025 年秋，从恩来湖起第 9 图",
+      "old": "https://www.worldjournal.com/wj/story/124749/9303902",
+      "query": "鹤庆 东草海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；云南 鹤庆东草海 夏日 拍摄于 摄 生态湿地 2025 2026 白鹭；\"鹤庆\" \"东草海\" \"日摄\" 荷花 2025 OR 2024 OR 2023 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.worldjournal.com/wj/story/124749/9303902",
+        "https://society.yunnan.cn/system/2026/06/25/034056758.shtml",
+        "https://yn.people.com.cn/n2/2026/0610/c378439-41606061.html",
+        "https://dali.yunnan.cn/system/2026/06/22/034052839.shtml",
+        "https://www.yn.xinhuanet.com/20251208/c93e54b99c2746eeb243899ea0ab2a47/c.html",
+        "https://my.trip.com/moments/detail/heqing-2204-127273154?locale=zh-MY",
+        "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html",
+        "https://yn.people.com.cn/n2/2026/0803/c372456-41657726.html",
+        "https://yn.yunnan.cn/system/2026/03/30/033941862.shtml",
+        "https://dalidaily.dlzrm.cn/202511/29/content_76049.html"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。鹤庆草海范围大，仅笼统署草海的鸟群照片不能判成东草海。专题该节独立核图。",
+      "priorIndex": 197
+    },
+    {
+      "scope": "use/article/shaxi-paving/1/external/sideng-square/place@正文第 21 图",
+      "old": "https://lionhill2000.blogspot.com/2026/05/70p.html",
+      "query": "沙溪 四方街 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://lionhill2000.blogspot.com/2026/05/70p.html",
+        "https://www.youtube.com/watch?v=vfxuTDjFwNk",
+        "https://www.paine0602.com/shaxi-old-town/",
+        "https://www.youtube.com/watch?v=EK2XU3JEnSA",
+        "https://hk.trip.com/moments/detail/lijiang-32-137075688/",
+        "https://sg.trip.com/moments/detail/lijiang-32-137075688?locale=zh-SG",
+        "https://hk.trip.com/moments/detail/lijiang-32-139296914",
+        "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12"
+      ],
+      "selected": [
+        "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12"
+      ],
+      "note": "匿名重开时反复重定向。保留同用途的其他出处。同镇其他街巷不顶替四方街。专题该节独立核图。",
+      "priorIndex": 199
+    },
+    {
+      "scope": "use/article/siguniang-ridge/1/external/maobiliang/observation",
+      "old": "https://www.scph.cn/media/3576879",
+      "query": "猫鼻梁观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3576879",
+        "https://www.sina.cn/news/detail/5311838482334300.html",
+        "https://m.weibo.cn/2/detail/5362561382089873",
+        "https://www.douyin.com/video/7706478560270165695",
+        "https://www.douyin.com/video/7709864019158613075",
+        "https://www.sina.cn/news/detail/5266564783804968.html",
+        "https://kjdf.cn/a/aba-mbl/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。猫鼻梁观景台的四峰要能辨明站位，不能借长坪沟的近照。专题该节独立核图。",
+      "priorIndex": 77
+    },
+    {
+      "scope": "use/article/siguniang-ridge/1/external/maobiliang/observation",
+      "old": "https://www.scph.cn/media/3576880",
+      "query": "猫鼻梁观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.scph.cn/media/3576880",
+        "https://www.sina.cn/news/detail/5311838482334300.html",
+        "https://m.weibo.cn/2/detail/5362561382089873",
+        "https://www.douyin.com/video/7706478560270165695",
+        "https://www.douyin.com/video/7709864019158613075",
+        "https://www.sina.cn/news/detail/5266564783804968.html",
+        "https://kjdf.cn/a/aba-mbl/"
+      ],
+      "selected": [],
+      "note": "C视觉主图无地址，隔离脚本模式也未出图。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。猫鼻梁观景台的四峰要能辨明站位，不能借长坪沟的近照。专题该节独立核图。",
+      "priorIndex": 77
+    },
+    {
+      "scope": "use/article/tiger-leaping-gorge/1/external/bendiwan/place@「到达第一晚的住宿地」一段第 13 图",
+      "old": "https://www.8264.com/youji/5700388.html",
+      "query": "本地湾 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；虎跳峡高路 本地湾 中途客栈 2024 2025 照片 摄于 雨季 游记",
+      "checked": [
+        "https://www.8264.com/youji/5700388.html",
+        "https://www.xiaoyuziwei.com/?p=109391",
+        "https://www.douyin.com/video/7714880244972889334",
+        "https://dp.pconline.com.cn/photo/5240105.html",
+        "https://www.klook.com/zh-CN/activity/247278-nanao-xingmeika-meet-south-island-travel-photography/",
+        "https://static.nfnews.com/content/202608/07/c12700708.html",
+        "https://www.klook.cn/zh-CN/activity/247278-nanao-xingmeika-meet-south-island-travel-photography/",
+        "https://bbs.8264.com/thread-5720882-1-1.html",
+        "https://bbs.8264.com/thread-5719449-1-1.html",
+        "https://hk.trip.com/moments/detail/shangri-la-106-127221977/",
+        "https://www.8264.com/youji/5741237.html",
+        "https://hotels.ctrip.com/hotels/1230756.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。同名海湾排除，另查虎跳峡高路的本地湾。专题该节独立核图。",
+      "priorIndex": 190
+    },
+    {
+      "scope": "use/external/bendiwan/place@「到达第一晚的住宿地」一段第 13 图",
+      "old": "https://www.8264.com/youji/5700388.html",
+      "query": "本地湾 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；虎跳峡高路 本地湾 中途客栈 2024 2025 照片 摄于 雨季 游记",
+      "checked": [
+        "https://www.8264.com/youji/5700388.html",
+        "https://www.xiaoyuziwei.com/?p=109391",
+        "https://www.douyin.com/video/7714880244972889334",
+        "https://dp.pconline.com.cn/photo/5240105.html",
+        "https://www.klook.com/zh-CN/activity/247278-nanao-xingmeika-meet-south-island-travel-photography/",
+        "https://static.nfnews.com/content/202608/07/c12700708.html",
+        "https://www.klook.cn/zh-CN/activity/247278-nanao-xingmeika-meet-south-island-travel-photography/",
+        "https://bbs.8264.com/thread-5720882-1-1.html",
+        "https://bbs.8264.com/thread-5719449-1-1.html",
+        "https://hk.trip.com/moments/detail/shangri-la-106-127221977/",
+        "https://www.8264.com/youji/5741237.html",
+        "https://hotels.ctrip.com/hotels/1230756.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。同名海湾排除，另查虎跳峡高路的本地湾。",
+      "priorIndex": 190
+    },
+    {
+      "scope": "use/external/bomi/place@正文第 71 图",
+      "old": "https://www.8264.com/youji/5722090.html",
+      "query": "波密县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；2025 2026 西藏 波密县城 组图 摄影 摄于 秋天 新华社；\"波密县城\" 摄于 \"日摄\" 2025 2026 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.8264.com/youji/5722090.html",
+        "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260910_558002.html",
+        "https://www.cthks.com/20261211/161330",
+        "https://bbs.zol.com.cn/dcbbs/d657_687503.html",
+        "https://wlj.linzhi.gov.cn/lzslyfzwyh/c103820/202412/4e9e97dd641945bc98f5d0c17878f940.shtml",
+        "https://club.autohome.com.cn/bbs/thread/1cd6fc68c255cc59/115246307-1.html",
+        "https://www.youtube.com/watch?v=O28gLtqKbig",
+        "https://www.xinhuanet.com/photo/20260322/0465018efb3743c5b18a674a697e2b1e/c.html",
+        "https://thirdpage.thepaper.cn/h5/jrtt/29656235",
+        "https://www.thepaper.cn/newsDetail_forward_29656235",
+        "https://www.chinanews.com/m/tp/hd/2026/0521/180096.shtml",
+        "https://www.chinanews.com/m/tp/hd/2024/1215/171086.shtml",
+        "https://www.xinhuanet.com/local/2021-07/29/c_1127709265.htm",
+        "https://fms.news.cn/swf/2019_qmtt/11_21_2019_qm_z/index.html",
+        "https://www.xinhuanet.com/politics/2020-03/31/c_1125795401.htm"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。波密易贡乡、鲁朗与县城不在一地。",
+      "priorIndex": 117
+    },
+    {
+      "scope": "use/external/erdaoqiao/place@正文第 20 图",
+      "old": "https://www.8264.com/youji/5738257.html",
+      "query": "理县 二道桥路口 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5738257.html",
+        "https://club.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://www.52hrtt.com/sd/n/w/info/G1793091684641",
+        "https://www.52hrtt.com/ys/n/w/info/G1793091684641",
+        "https://club.m.autohome.com.cn/bbs/thread/b155ede968334b36/116421287-1.html",
+        "https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfivmi7120626.shtml",
+        "https://www.bilibili.com/video/BV1Z1DNY5EPz/"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。全线路的拍摄月份不能代替二道桥路口的图号。",
+      "priorIndex": 55
+    },
+    {
+      "scope": "use/external/giana/place@5 月 24 日第 8 图，正文第 75 图",
+      "old": "https://www.8264.com/youji/5704705.html",
+      "query": "新寨 嘉那嘛呢石经城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；新寨嘉那嘛呢石经城 组图 \"日摄\" 2024 2025 新华社",
+      "checked": [
+        "https://www.8264.com/youji/5704705.html",
+        "https://www.dragonnewsru.com/static/content/news/visions/2025-08-21/1408132050854634536.html",
+        "https://www.sohu.com/a/926023278_123753",
+        "https://m.sohu.com/a/926796677_121955537/",
+        "https://bbs.zol.com.cn/dcbbs/d34039_9857.html",
+        "https://www.tibetol.cn/2025/04/15/4a438b5fff72437fa1d5a19f0be622a9.html",
+        "https://syiptv.com/photo/show/19777",
+        "https://www.xinhuanet.com/photo/20240622/98a7d5ab3f1c4c49a52c6b0f12343f75/c.html",
+        "https://www.xinhuanet.com/photo/20250424/981384bc05bb4b8386f5e2bfd2ee728d/c.html",
+        "https://www.xinhuanet.com/photo/20250712/d8bccbfcf1d145d5992132ea6bb08382/c.html?page=6",
+        "https://home.xinhua-news.com/v2/rss/newsdetaillink/2b2fc3a80ec80b15fa5a663c7b16ced165a3b6c9ddaa413b/1771981705000?u=YpOftgq5BTjVstsXAPCsog",
+        "https://www.xinhuanet.com/photo/20250712/d8bccbfcf1d145d5992132ea6bb08382/c.html?page=5",
+        "https://www.xinhuanet.com/photo/20260429/874846a9734645479b1170d830f5c442/c.html",
+        "https://www.xinhuanet.com/photo/20250712/d8bccbfcf1d145d5992132ea6bb08382/c.html?page=8"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。中新社图非可用链接，不能拿石经城航拍抵窄巷刻字。",
+      "priorIndex": 16
+    },
+    {
+      "scope": "use/external/haba-village/place@正文第 5 图",
+      "old": "https://www.8264.com/youji/5742037.html",
+      "query": "哈巴村 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；云南 香格里拉哈巴村 哈巴雪山 村庄 游记 照片 摄于 2024 2025",
+      "checked": [
+        "https://www.8264.com/youji/5742037.html",
+        "https://m.meet99.com/trips/view/74233.html",
+        "https://weibo.com/2/detail/5341327350040367",
+        "https://guokenewlife.blogspot.com/2026/",
+        "https://www.flickr.com/photos/fengwei888/albums/72157627682865287/",
+        "https://tw.trip.com/moments/detail/habahe-2480-151525613/",
+        "https://www.meipian.cn/5qgwsfbs",
+        "https://www.edehong.com/xinwen/znlgc/2025/1218/239323.html",
+        "https://yn.yunnan.cn/system/2024/01/18/032913867.shtml",
+        "https://www.thepaper.cn/newsDetail_forward_31123800",
+        "https://www.8264.com/youji/5742731.html",
+        "https://www.ccwb.cn/content/202401/12/c658363.html",
+        "https://m.yunnan.cn/system/2025/07/07/033537424.shtml"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。排除新疆同名村、哈巴雪山单峰。",
+      "priorIndex": 187
+    },
+    {
+      "scope": "use/external/heqing-dongcaohai/place@2025 年秋，从恩来湖起第 9 图",
+      "old": "https://www.worldjournal.com/wj/story/124749/9303902",
+      "query": "鹤庆 东草海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；云南 鹤庆东草海 夏日 拍摄于 摄 生态湿地 2025 2026 白鹭；\"鹤庆\" \"东草海\" \"日摄\" 荷花 2025 OR 2024 OR 2023 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.worldjournal.com/wj/story/124749/9303902",
+        "https://society.yunnan.cn/system/2026/06/25/034056758.shtml",
+        "https://yn.people.com.cn/n2/2026/0610/c378439-41606061.html",
+        "https://dali.yunnan.cn/system/2026/06/22/034052839.shtml",
+        "https://www.yn.xinhuanet.com/20251208/c93e54b99c2746eeb243899ea0ab2a47/c.html",
+        "https://my.trip.com/moments/detail/heqing-2204-127273154?locale=zh-MY",
+        "https://www.dalidaily.com/wl/xcdl/2026/0512/70956.html",
+        "https://yn.people.com.cn/n2/2026/0803/c372456-41657726.html",
+        "https://yn.yunnan.cn/system/2026/03/30/033941862.shtml",
+        "https://dalidaily.dlzrm.cn/202511/29/content_76049.html"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。鹤庆草海范围大，仅笼统署草海的鸟群照片不能判成东草海。",
+      "priorIndex": 197
+    },
+    {
+      "scope": "use/external/hulu-hai/place@正文第 1 图",
+      "old": "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731",
+      "query": "党岭 葫芦海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；四川 党岭 葫芦海 拍摄于 摄影师 游记 2026 2025 -site:8264.com -site:scph.cn -旅行社；\"葫芦海\" \"党岭村\" 2023年10月27日 摄 新华社 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731",
+        "https://www.lu17996.com/home/product/info.html?id=196",
+        "https://www.lu17996.com/home/product/info.html?combo_id=24243&id=196&trips_id=20043",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=1933",
+        "https://www.lu17996.com/home/product/info.html?combo_id=24715&id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=20466",
+        "https://www.lu17996.com/home/product/info.html?active=3&id=196&plate=2&trips_id=28041",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=28041",
+        "https://www.lu17996.com/home/product/info.html?id=196&trips_id=27648",
+        "https://www.lu17996.com/home/product/info.html?active=2&id=196&plate=1&trips_id=28232",
+        "https://www.lu17996.com/home/product/info.html?active=1&id=196&plate=4&trips_id=27647",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_5.htm",
+        "https://www.news.cn/photo/2023-10/28/c_1129945686_3.htm",
+        "https://sc.news.cn/20231029/d389256038d747cfb7f08abd24160c11/c.html",
+        "https://www.xinhuanet.com/politics/kzsl70/kzqjslg/lsz.htm",
+        "https://www.xinhuanet.com/2021-02/25/c_1127140020.htm",
+        "https://app.xinhuanet.com/news/article.html?articleId=20260512dd0eb5bd8f254ab9acbabdb325c4e18f"
+      ],
+      "selected": [],
+      "note": "匿名重开时反复重定向。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。区分党岭葫芦海与甲依拉措，另见新华社带具体日期的组图，须复核地面照片。",
+      "priorIndex": 70
+    },
+    {
+      "scope": "use/external/kasa-view/observation@「卡萨湖远眺」下，第 30 图",
+      "old": "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+      "query": "卡萨湖观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；甘孜 炉霍 G317 卡萨湖观景台 拍摄于 眺望 组图 游记 2025 2026 -site:scph.cn",
+      "checked": [
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+        "https://sichuan.scol.com.cn/ggxw/202606/83272888.html",
+        "https://www.sohu.com/a/1098726527_121106884",
+        "https://id.trip.com/moments/detail/luhuo-1446223-126159581?locale=en-ID",
+        "https://www.sina.cn/news/detail/5305404294434377.html",
+        "https://www.vjshi.com/photos/detail/13999150",
+        "https://in.trip.com/moments/detail/luhuo-1446223-147362671",
+        "https://cbgc.scol.com.cn/news/7682531",
+        "https://you.m.autohome.com.cn/details/bigimage?from=1&img_index=55&pageIndex=1&seriesId=&tripId=231018",
+        "https://club.autohome.com.cn/bbs/threadowner/925c4e15b9eb3602/104638403-1.html",
+        "https://you.m.autohome.com.cn/details/bigimage?from=1&img_index=160&pageIndex=1&seriesId=&tripId=77096",
+        "https://www.8264.com/youji/5734633.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。湖畔其他公路弯道不能证明拍摄于卡萨湖观景台。"
+    },
+    {
+      "scope": "use/external/kasa-view/place@第 4 天，正文第 29 图",
+      "old": "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+      "query": "卡萨湖观景台 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；甘孜 炉霍 G317 卡萨湖观景台 拍摄于 眺望 组图 游记 2025 2026 -site:scph.cn",
+      "checked": [
+        "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+        "https://sichuan.scol.com.cn/ggxw/202606/83272888.html",
+        "https://www.sohu.com/a/1098726527_121106884",
+        "https://id.trip.com/moments/detail/luhuo-1446223-126159581?locale=en-ID",
+        "https://www.sina.cn/news/detail/5305404294434377.html",
+        "https://www.vjshi.com/photos/detail/13999150",
+        "https://in.trip.com/moments/detail/luhuo-1446223-147362671",
+        "https://cbgc.scol.com.cn/news/7682531",
+        "https://you.m.autohome.com.cn/details/bigimage?from=1&img_index=55&pageIndex=1&seriesId=&tripId=231018",
+        "https://club.autohome.com.cn/bbs/threadowner/925c4e15b9eb3602/104638403-1.html",
+        "https://you.m.autohome.com.cn/details/bigimage?from=1&img_index=160&pageIndex=1&seriesId=&tripId=77096",
+        "https://www.8264.com/youji/5734633.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。湖畔其他公路弯道不能证明拍摄于卡萨湖观景台。"
+    },
+    {
+      "scope": "use/external/lashihai/place@正文第 48 图",
+      "old": "https://www.8264.com/youji/5715824.html",
+      "query": "拉市海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；2025 2026 丽江 拉市海 湿地 摄 拍摄 照片 组图 侯鸟 新华社；\"拉市海\" 湿地 \"日摄\" 丽江 新华社 2024 2025 候鸟 site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.8264.com/youji/5715824.html",
+        "https://www.yn.xinhuanet.com/20260116/dbdeb5054c9b4d00b93d99d12a6f9d40/c.html",
+        "https://www.lijiang.cn/article/164065.html",
+        "https://culture.yunnan.cn/system/2025/08/01/033568386.shtml",
+        "https://www.sohu.com/a/979840349_121123706",
+        "https://www.lijiang.cn/news/travel/article/155656.html",
+        "https://www.lijiang.cn/news/travel/article/157126.html",
+        "https://yn.yunnan.cn/system/2025/12/25/033800071.shtml",
+        "https://lijiang.yunnan.cn/system/2025/12/16/033781305.shtml",
+        "https://www.lijiang.cn/article/166915.html",
+        "https://www.kunming.cn/news/c/2025-12-16/14002781.shtml",
+        "https://www.yn.xinhuanet.com/original/2023-04/21/c_1310712825.htm",
+        "https://www.yn.news.cn/20260116/dbdeb5054c9b4d00b93d99d12a6f9d40/c.html",
+        "https://www.yn.xinhuanet.com/20230703/c84f7934641a4a3291b2bec651d38345/c.html",
+        "https://lw.news.cn/2024-01/22/c_1310761373.htm",
+        "https://www.xinhuanet.com/politics/2018-12/10/c_1123833547.htm"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。越冬鸟类近照无法说明湖岸和浅水滩的形状。",
+      "priorIndex": 194
+    },
+    {
+      "scope": "use/external/leishenwang/place@正文第 21 图",
+      "old": "https://www.8264.com/youji/5738257.html",
+      "query": "雷神王瀑布 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5738257.html",
+        "https://www.douyin.com/video/7710018385527063370",
+        "https://tw.trip.com/moments/theme/poi-lixiao-road-148487120-attraction-993137/?page=19",
+        "https://www.lu17996.com/home/product/info.html?active=2&id=1383&plate=18&trips_id=34533",
+        "https://hk.trip.com/moments/poi-lixiao-road-leishenwang-waterfall-150443711/",
+        "https://hk.trip.com/moments/detail/li-county-1445566-141824369/",
+        "https://www.lu17996.com/home/product/info.html?active=3&id=1383&plate=4&trips_id=34532"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。旅行社环线宣传页不能代瀑布本体。",
+      "priorIndex": 59
+    },
+    {
+      "scope": "use/external/luhuo/place@第 1 图",
+      "old": "https://www.sina.cn/news/detail/5313071343994950.html",
+      "query": "炉霍县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.sina.cn/news/detail/5313071343994950.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191492.html",
+        "https://www.sohu.com/a/989429458_121161354",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191476_0.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191476.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191447.html",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191463.html"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。西行游记时段不等同于炉霍县城该张照片的拍摄时间。",
+      "priorIndex": 56
+    },
+    {
+      "scope": "use/external/mingyong/place@明永冰川第 1 图",
+      "old": "https://www.8264.com/youji/5739736.html#:~:text=明永冰川",
+      "query": "明永冰川 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5739736.html#:~:text=明永冰川",
+        "https://gallery.darmau.co/albums/mingyong-glacier",
+        "https://society.people.com.cn/n1/2021/1104/c1008-32273229-5.html",
+        "https://www.wingontravel.com/discovery/scenic-gonjo-21948/list/scenic-mingyong-glacier-89659",
+        "https://kjdf.cn/a/xianggelila-mybc/",
+        "https://gallery.darmau.co/albums/mingyong-glacier/1889",
+        "https://www.sohu.com/a/498998999_267106",
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E6%A0%B8%E5%BF%83%E5%B1%B1%E5%B3%B0%E5%85%A8%E6%99%AF_-_2025-05-10_IMG_3415.jpg"
+      ],
+      "selected": [
+        "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E9%87%8C%E9%9B%AA%E5%B1%B1_-_%E6%A0%B8%E5%BF%83%E5%B1%B1%E5%B3%B0%E5%85%A8%E6%99%AF_-_2025-05-10_IMG_3415.jpg"
+      ],
+      "note": "8264 正文图位为占位图或未到达原文。保留同用途的其他出处。早期带拍摄时间的冰川原片早于五年窗口，另见航拍。",
+      "priorIndex": 151
+    },
+    {
+      "scope": "use/external/ninong/place@「从尼农大峡谷出雨崩」一段第 33 图",
+      "old": "https://www.8264.com/youji/5700388.html",
+      "query": "尼农村 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；云南德钦 尼农村 尼农桥 澜沧江 摄于 拍摄 2024 2025 2026 徒步 西当村 -尼汝",
+      "checked": [
+        "https://www.8264.com/youji/5700388.html",
+        "https://www.xinhuanet.com/20260929/59738484201743638b83ac520493318e/c.html",
+        "https://tw.trip.com/moments/poi-niru-village-10520884/",
+        "https://www.xinhuanet.com/local/20260929/e3130c5df31348919b5f0e8ac832353b/c.html",
+        "https://www.hunantoday.cn/news/xhn/202601/31306864.html",
+        "https://www.sohu.com/a/1016266038_120347736",
+        "https://society.yunnan.cn/system/2024/07/17/033147190.shtml",
+        "https://www.youtube.com/watch?v=-RIFD4PCM-U",
+        "https://www.ctdsb.net/c1716_202505/2453620.html",
+        "https://www.cqcb.com/news/16/2026-08-30/6209576.html",
+        "https://www.10100.com/article/25108274",
+        "https://you.ctrip.com/sight/deqin2178/1834410.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。排除尼汝村、尼农峡谷与桥头，村址另核。",
+      "priorIndex": 164
+    },
+    {
+      "scope": "use/external/qiaotou/place@第 6 天第 28 图",
+      "old": "https://www.8264.com/youji/5700388.html",
+      "query": "虎跳峡镇 桥头 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5700388.html",
+        "https://m.yunnan.cn/system/2025/12/25/033800061.shtml",
+        "https://yn.yunnan.cn/system/2025/12/25/033800061.shtml",
+        "https://panosoft.cn/picture_directory/1647/",
+        "https://www.yndaily.com/html/2025/yunxinwen_0703/136061.html",
+        "https://bkso.baidu.com/item/%E8%99%8E%E8%B7%B3%E5%B3%A1%E6%99%AF%E5%8C%BA/6900936?fromModule=lemma_inlink",
+        "https://www.ynxc.gov.cn/uploadfile/s61/2024/0418/20240418055503630.pdf#page=8"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。虎跳石及景区图片不能代桥头镇区。",
+      "priorIndex": 191
+    },
+    {
+      "scope": "use/external/qisehai/place@第 7 图",
+      "old": "https://www.sina.cn/news/detail/5293886269561084.html",
+      "query": "木格措 七色海 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.sina.cn/news/detail/5293886269561084.html",
+        "https://sj.scpo.cn/detail/400845",
+        "https://bbs.zol.com.cn/dcbbs/d32_317542.html",
+        "https://dp.pconline.com.cn/dphoto/2276231.html",
+        "https://you.ctrip.com/sight/kangding344/77461.html",
+        "https://www.cddee.cn/News_read_id_7742.shtml",
+        "https://dp.pconline.com.cn/dphoto/list_3227408.html"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。需要分清木格措主湖和七色海。",
+      "priorIndex": 99
+    },
+    {
+      "scope": "use/external/sideng-square/place@正文第 21 图",
+      "old": "https://lionhill2000.blogspot.com/2026/05/70p.html",
+      "query": "沙溪 四方街 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://lionhill2000.blogspot.com/2026/05/70p.html",
+        "https://www.youtube.com/watch?v=vfxuTDjFwNk",
+        "https://www.paine0602.com/shaxi-old-town/",
+        "https://www.youtube.com/watch?v=EK2XU3JEnSA",
+        "https://hk.trip.com/moments/detail/lijiang-32-137075688/",
+        "https://sg.trip.com/moments/detail/lijiang-32-137075688?locale=zh-SG",
+        "https://hk.trip.com/moments/detail/lijiang-32-139296914",
+        "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12"
+      ],
+      "selected": [
+        "https://www.news.cn/photo/20250427/d3c9cfa9abb84731bb1024c2600108a2/c.html?page=12"
+      ],
+      "note": "匿名重开时反复重定向。保留同用途的其他出处。同镇其他街巷不顶替四方街。",
+      "priorIndex": 199
+    },
+    {
+      "scope": "use/external/songduo-pass/place@正文第 45 图",
+      "old": "https://www.8264.com/youji/5708956.html",
+      "query": "亚丁 松多垭口 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5708956.html",
+        "https://detail.youzan.com/show/shopnote/detail?alias=p9mJsDesus&from_source=gbox_seo",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=z%2B%2Bvqxd2AsNK7sLIuXNJwQ%3D%3D",
+        "https://bbs.youxiake.com/y/1017523.html",
+        "https://www.rivanoutdoors.cn/news/shownews.php?id=13",
+        "https://m.weibo.cn/2/detail/5363172116791909",
+        "https://www.2bulu.com/community/gotohuatinfo.htm?id=lBvErqMT9XMtLobGo1wZEQ%3D%3D"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。徒步路线图和转山合集缺垭口具体画面。",
+      "priorIndex": 166
+    },
+    {
+      "scope": "use/external/songzong/place@正文第 70 图",
+      "old": "https://www.8264.com/youji/5722090.html",
+      "query": "松宗镇 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5722090.html",
+        "https://www.vjshi.com/watch/29927888.html",
+        "https://bbs.zol.com.cn/dcbbs/d17_78555_back.html",
+        "https://www.vjshi.com/watch/7309329.html",
+        "https://dp.pconline.com.cn/dphoto/2462448.html",
+        "https://www.vjshi.com/watch/7287857.html",
+        "https://bbs.zol.com.cn/dcbbs/d17_78555.html"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。旧游记和航拍素材包不代镇上街景。",
+      "priorIndex": 126
+    },
+    {
+      "scope": "use/external/tongtian-bridge/place@5 月 23 日第 1 图",
+      "old": "https://www.8264.com/youji/5704705.html",
+      "query": "曲麻莱通天河大桥 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；曲麻莱县 通天河大桥 拍摄 桥头 长江 青海 2025 2026 摄于；\"曲麻莱县\" \"通天河大桥\" 摄 新华社 2023 2024 2025 \"日摄\"",
+      "checked": [
+        "https://www.8264.com/youji/5704705.html",
+        "https://www.vjshi.com/watch/34951668.html",
+        "https://www.douyin.com/video/7720111245890698239",
+        "https://www.vjshi.com/watch/29384231.html",
+        "https://www.china-qiao.com/ql23/ysql/ysql012.htm",
+        "https://www.huitu.com/photo/show/20221015/143849205216.html",
+        "https://stock.xinpianchang.com/footage/details/ESZXewV4Pt8oVw.html",
+        "https://www.vjshi.com/watch/36019907.html",
+        "https://www.chexun.com/2026-06-05/114392015.html",
+        "https://www.vjshi.com/so/3647438.html",
+        "https://podcasts.apple.com/tw/podcast/podcast/id1529534299/episodes",
+        "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥"
+      ],
+      "selected": [
+        "https://club.autohome.com.cn/bbs/threadowner/111a4333e217bd6b/103162326-1.html#:~:text=曲麻莱的通天河大桥"
+      ],
+      "note": "8264 正文图位为占位图或未到达原文。保留同用途的其他出处。视频素材页不作桥头照片。",
+      "priorIndex": 5
+    },
+    {
+      "scope": "use/external/waze/place@第 1 图",
+      "old": "https://www.sina.cn/news/detail/5309468019785945.html",
+      "query": "川西 瓦泽村 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.sina.cn/news/detail/5309468019785945.html",
+        "https://www.mepai.me/works/w_6a992924c2e98?f=recommend&i=MA%3D%3D",
+        "https://www.10100.com/article/43507298",
+        "https://tw.trip.com/moments/theme/destination-sichuan-100009-travel-photoshoot-1002535/",
+        "https://www.10100.com/article/43507356",
+        "https://www.sina.cn/gc/article/nisqeue5954487.html",
+        "https://www.xinpianchang.com/a13732615?from=search_post&searchKw=%E5%9B%9B%E5%A7%91%E5%A8%98%E5%B1%B1"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。贡嘎风光合集不能证实瓦泽村这处站位。",
+      "priorIndex": 110
+    },
+    {
+      "scope": "use/external/xiaogongga/place@正文第 19 图",
+      "old": "https://www.8264.com/youji/5728607.html",
+      "query": "小贡嘎 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5728607.html",
+        "https://www.mepai.me/works/w_6a992924c2e98?f=recommend&i=MA%3D%3D",
+        "https://cbgc.scol.com.cn/news/8010775",
+        "https://m.thepaper.cn/newsDetail_forward_31524673",
+        "https://gz.scwmw.cn/gzml/zrfg/202509/t20250901_1368144.htm",
+        "https://www.sohu.com/a/1019074740_121106884"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。群峰组图须逐张辨小贡嘎。",
+      "priorIndex": 124
+    },
+    {
+      "scope": "use/external/xidang/place@第 3 天第 12 图",
+      "old": "https://www.8264.com/youji/5700388.html",
+      "query": "西当村 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5700388.html",
+        "https://tw.trip.com/moments/poi-xidang-village-24653663/",
+        "https://paper.people.com.cn/rmrbhwb/pc/attachement/202611/17/17ce6fa7-ce24-48ea-85a3-a9c8e13f26f0.pdf#page=1",
+        "https://www.thepaper.cn/newsDetail_forward_22667469",
+        "https://you.ctrip.com/sight/deqin2178/1834410.html",
+        "https://m.thepaper.cn/newsDetail_forward_22667469"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。雨崩游记必须能落到西当村。",
+      "priorIndex": 154
+    },
+    {
+      "scope": "use/external/xinlong/place@第 3 天末图",
+      "old": "https://www.8264.com/youji/5736136.html#:~:text=我们在城内上游江边的一家酒店入住",
+      "query": "川西 新龙县城 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com；新龙县城 雅砻江 城区 2025 2024 新华社 \"拍摄\" site:news.cn OR site:xinhuanet.com",
+      "checked": [
+        "https://www.8264.com/youji/5736136.html#:~:text=我们在城内上游江边的一家酒店入住",
+        "https://www.douyin.com/video/7702602206454115215",
+        "https://weibo.com/2/detail/5331475437195246",
+        "https://weibo.com/2/detail/5341986699083851",
+        "https://aerial.scol.com.cn/xy/202609/83320179.html",
+        "https://sichuan.scol.com.cn/ggxw/202609/83320180.html",
+        "https://www.sohu.com/a/920523867_121106884",
+        "https://www.news.cn/local/2021-10/24/c_1127990210.htm",
+        "https://www.news.cn/local/20251219/4e54cf5a202244a1ac3a8fadb89dba0c/c.html",
+        "https://sc.news.cn/20261015/d1385b0fc5f4459baea0129fd17fdda8/c.html",
+        "https://www.xinhuanet.com/20241012/e1fb3cfe733e49cca9bfab4c10e155f5/c.html",
+        "https://www1.xinhuanet.com/politics/20240511/71e9a91d6bfd40d5a6d59710f09a1125/c.html",
+        "https://www.xinhuanet.com/politics/2021-02/07/c_1127077568.htm"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。新龙雅砻江沿岸其他村落和丹霞不在县城。",
+      "priorIndex": 79
+    },
+    {
+      "scope": "use/external/yushu-quake/place@5 月 24 日第 21 图，正文第 88 图",
+      "old": "https://www.8264.com/youji/5704705.html",
+      "query": "玉树抗震救灾纪念馆 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.8264.com/youji/5704705.html",
+        "https://www.peopleapp.com/column/30050461051-500007131549",
+        "https://www.qhnews.com/newscenter/system/2026/04/14/030542216.shtml",
+        "https://www.qhnews.com/newscenter/system/2024/12/31/030328383.shtml",
+        "https://www.br-cn.com/static/content/home/focus/2024-08-31/1279385929228245352.html",
+        "https://paper.people.com.cn/rmrb/pc/content/202510/09/content_30108316.html",
+        "https://m.thepaper.cn/newsDetail_forward_12117293"
+      ],
+      "selected": [],
+      "note": "8264 正文图位为占位图或未到达原文。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。玉树夜景和纪念活动需排除，核馆名与转经筒。",
+      "priorIndex": 21
+    },
+    {
+      "scope": "use/external/zesangla/observation@第 5 图",
+      "old": "https://www.sina.cn/news/detail/5309780285458525.html",
+      "query": "泽桑拉空中花园 远望贡嘎 实拍 摄于 2026 2025 原创 摄影 游记 照片 -site:scph.cn -site:8264.com",
+      "checked": [
+        "https://www.sina.cn/news/detail/5309780285458525.html",
+        "https://www.youtube.com/watch?v=Rk_6zi1_b6Q",
+        "https://club.m.autohome.com.cn/bbs/thread/afe2cad8440591e5/115624719-1.html",
+        "https://cbgc.scol.com.cn/news/6444711",
+        "https://club.autohome.com.cn/bbs/thread/afe2cad8440591e5/115624719-1.html",
+        "https://www.douyin.com/video/7665982184893291112"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。一般甲根坝的贡嘎远眺没有细到泽桑拉。",
+      "priorIndex": 121
+    },
+    {
+      "scope": "use/illustration/dege-printing-blocks/2@第 18 天横向组图第 2 图",
+      "old": "https://www.sina.cn/news/detail/5346785352484784.html",
+      "query": "德格印经院 洗版 工人 清洗印版 2026 2025 摄于 摄 组图 记者",
+      "checked": [
+        "https://www.sina.cn/news/detail/5346785352484784.html",
+        "https://imgs.xinhuanet.com/culture/20241104/cc2e43f9c6164de8aba5366215f3dabe/c.html",
+        "https://www.xinhuanet.com/culture/20241104/cc2e43f9c6164de8aba5366215f3dabe/c.html?page=23",
+        "https://www.xinhuanet.com/photo/20241103/632477c135094652ab9e700cf9244232/c.html?page=2",
+        "https://www.ylrb.com/2/2xw/wh/867813.shtml",
+        "https://www.sohu.com/a/777620499_267106",
+        "https://www.ctdsb.net/c1664_202405/2131785.html"
+      ],
+      "selected": [],
+      "note": "原页目标图片未解码。本次撤下，检索候选尚无同时核实原片、日期、展示方式和机位的替代。新华社 2024 年组图中洗版的那张实际拍于 2021 年 10 月 3 日，超过五年。揭纸是另一道工序。"
+    }
+  ]
+}

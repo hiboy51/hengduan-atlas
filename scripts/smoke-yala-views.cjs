@@ -1,7 +1,8 @@
-const {checkImageDecode}=require('./check-interaction.cjs');
+const {checkImageDecode,checkViewport}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
-const base=process.argv[2]||'http://127.0.0.1:8890/';
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(process.argv.slice(2));
 async function check(browser,width){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:840},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -32,6 +33,14 @@ async function check(browser,width){
     }
     for(const role of ['place','observation']){
       const link=panel.locator('.external-photo-list a[data-reference-role="'+role+'"]');
+      if(id==='ge-di-la-mu'){
+        if(role==='observation'){
+          assert.equal(await link.count(),0,id+' withdrawn view');
+          continue;
+        }
+        assert.equal(await panel.locator('#ha-place-facts .reader-photos a[data-reader=page]').count(),1);
+        assert.match(await link.getAttribute('href'),/^https:\/\/nightchina\.net\//);
+      }
       assert.equal(await link.count(),1,id);
       assert.equal(await link.getAttribute('target'),'_blank');
       assert.match(await link.textContent(),/20[0-9]{2}-/);
@@ -62,6 +71,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [320,1378])await check(browser,width)}
+  try{for(const width of [320,1378])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

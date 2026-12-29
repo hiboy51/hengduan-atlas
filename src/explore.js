@@ -252,7 +252,8 @@ function exploreMatches({query,trail,road,tests,filtered},kind='all',photo=null)
       if(!tests.every(test=>matchesExploreTerm(entry,stop,test)))continue;
       rank=stop?.index??0;
     }else{
-      rank=atlasSearchRank(entry.name,entry.terms,query);
+      rank=entry.group?groupSearchRank(entry.id,entry.group,entry.terms,query)
+        :atlasSearchRank(entry.name,entry.terms,query,catalogAdditions[entry.id]?.formerName);
       if(entry.id===road||entry.id==='seda-town'&&atlasTermRank('色达',query)===0)rank=0;
       if(!Number.isFinite(rank)&&tests.length>1&&tests.every(test=>matchesExploreTerm(entry,null,test)))rank=6;
       if(!Number.isFinite(rank))continue;
@@ -355,7 +356,8 @@ function restoreExplore(saved){
 function openExploreDestination(entry,kind,continuation=null){
   if(entry.member||entry.group){
     const detail=Boolean(entry.member&&!entry.member.target);
-    openLandmarkGroup(entry.id,entry.member?.id,detail,null,detail?continuation:null);
+    const view=detail&&!continuation&&passSaddles[entry.member.id]?'saddle':null;
+    openLandmarkGroup(entry.id,entry.member?.id,detail,null,detail?continuation:null,view);
     return;
   }
   const view=kind==='pass'?'saddle':kind==='viewpoint'?'viewpoint':null;

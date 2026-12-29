@@ -6,8 +6,8 @@ const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkViewport}=require('./check-interaction.cjs');
 const args=process.argv.slice(2),flat=args.includes('--2d'),shots=args.includes('--shots');
-const {webURL}=require('./atlas-web.cjs');
-const base=webURL(args.find(arg=>!arg.startsWith('--')));
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(args,['--2d','--shots']);
 const out=resolve('dist/guide-checks','web',flat?'2d':'webgl');
 mkdirSync(out,{recursive:true});
 const {travelTrails,journeyGuide:guide}=runInNewContext(

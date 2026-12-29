@@ -1,11 +1,11 @@
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {openFullTrail}=require('./check-interaction.cjs');
+const {openFullTrail,checkViewport}=require('./check-interaction.cjs');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const {runInNewContext}=require('node:vm');
-const {webURL}=require('./atlas-web.cjs');
-const base=webURL(process.argv[2]);
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(process.argv.slice(2));
 const read=file=>readFileSync(resolve(__dirname,'..',file),'utf8');
 const {travelTrails,regionalTrails,places,catalogAdditions,landmarkExtraCategories,travelGroups}=runInNewContext([
   ...['exploration-trails','catalog','extra-landmarks','landmark-categories','travel-groups'].map(name=>read('content/'+name+'.js')),
@@ -44,7 +44,7 @@ const lakes=required(reviewed('海子'),
 const groups=required(regionalStops('dianxibei').filter(id=>id.startsWith('group:')).map(id=>id.slice(6)),
   'lijiang-basin jiantang nixi-valley benzilan-valley baima-roads deqin-valley cizhong-valley hutiao-villages sanba '+
   'pihe-valley fugong-valley shiyueliang-valley bing-villages jianchuan shaxi xizhou-shore heqing-basin dulong-tunnel '+
-  'dulong-valley lugu-south lugu-grass lugu-houlong lugu-north lige-bay');
+  'dulong-valley lugu-lake');
 const memberTowns=new Set(Object.values(travelGroups).flatMap(group=>group.members
   .filter(m=>!m.place&&(m.kind==='town'||m.categories?.includes('town'))).map(m=>m.id)));
 const towns=required(regionalStops('plateau').filter(id=>memberTowns.has(id)||landmarkExtraCategories[id]?.includes('town')||
@@ -96,11 +96,12 @@ async function check(browser,width){
     await input.fill('理小路 小金段');
     assert.deepEqual(await order(),['daerpu','xianghua','jiesi','daba','chenmazi']);
     await input.fill('理小路 聚落');
-    assert.deepEqual(await order(),['sinanda','zhuangfang','xianghua','jiesi','daba','siguniang-town']);
+    const settlements=['sinanda','zhuangfang','xianghua','daba','siguniang-town'];
+    assert.deepEqual(await order(),settlements);
     await press(dialog.locator('[data-kind=lake]'));
     assert.deepEqual(await order(),[]);
-    await press(dialog.getByRole('button',{name:/在全部分类中搜索.*6 条/}));
-    assert.equal(await rows.count(),6);
+    await press(dialog.getByRole('button',{name:new RegExp('在全部分类中搜索.*'+settlements.length+' 条')}));
+    assert.deepEqual(await order(),settlements);
     await input.fill('滇西北 群景');
     assert.deepEqual(await order(),groups,'滇西北 群景');
     assert.match(await row('bing-villages').innerText(),/怒江峡谷/);
@@ -138,6 +139,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [390,1378])await check(browser,width)}
+  try{for(const width of [390,1378])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

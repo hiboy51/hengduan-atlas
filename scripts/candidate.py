@@ -68,7 +68,13 @@ def plan(branch, version, requested, extra, full=False):
     # Full splits the legacy content command into its photo and atlas jobs.
     if full:
         checks = browser_matrix.SUITES
-        extra = [name for name in extra if name != 'content']
+    # The default data lane covers the same terrain paths as the split
+    # full plan. Existing --also shortcuts should not run them twice.
+    covered = {'content'} if full else set()
+    if full or 'content' in checks or 'content' in extra:
+        covered.update({'satellite-footprint', 'satellite-seams', 'satellite-seams-desktop',
+                        'satellite-seams-mobile', 'saddles', 'saddles-mobile', 'saddles-desktop'})
+    extra = [name for name in extra if name not in covered]
     return lanes, list(dict.fromkeys(['release-smoke', *checks, *extra]))
 
 

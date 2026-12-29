@@ -223,7 +223,7 @@ const columnLibrary = {
         "小金一侧的大二普沟里，溪流在石滩上分成几股，又绕过草地汇在一起。顺着谷底往西南看，公路也朝那边下山。"
       ]],
       ["溪流各走了一条长路", [
-        "出洞这边，经过向花村和结斯乡的水在陈麻子桥一带入沃日河，经小金川到丹巴，与大金川相会，成了大渡河。进洞那边，水循原路回到二道桥附近，入杂谷脑河，再入岷江。",
+        "出洞这边，溪水沿结斯沟流过向花村，在陈麻子桥附近汇入沃日河，再经小金川到丹巴，与大金川相会，成了大渡河。进洞那边，水循原路回到二道桥附近，入杂谷脑河，再入岷江。",
         "隧道把两条谷地接在了一起。要等这两边的水也碰面，得把地图一直往东南翻到乐山。"
       ]]
     ],
@@ -260,9 +260,6 @@ const columnLibrary = {
         "那面墙背后就是虎跳石。窗外，金沙江在最窄的地方撞上巨石，分作两股。在记者笔下，江上的水雾落到人脸上，游客的惊叹被浪声盖了过去。"
       ]]
     ],
-    fieldReferences: {
-      1: ["bendiwan","place"]
-    },
     sources: [columnSources.tigerVillage, columnSources.tigerInn, columnSources.tigerInk],
     related: ["river-capture-evidence","nujiang-villages"]
   }, {
@@ -503,7 +500,6 @@ const columnLibrary = {
       ]]
     ],
     fieldReferences: {
-      1: ["maobiliang","observation"],
       3: ["siguniang-changping","place"]
     },
     sources: [columnSources.maobiliang, columnSources.sg526_2, columnSources.yaomeiHeight, columnSources.woriValleys, columnSources.sg533_1],
@@ -922,9 +918,6 @@ const columnLibrary = {
     fieldPhotos: {
       2: {satellite:"cuopu-lake"}
     },
-    fieldReferences: {
-      1: ["cuopu-sisters","place"]
-    },
     sources: [columnSources.cuopuMud, columnSources.cuopuPair, columnSources.cuopu],
     related: ["diexi-terraces","mountain-flood-chain"]
   }, {
@@ -1060,9 +1053,6 @@ const columnLibrary = {
     related: ["seasonal-wetlands"],
     fieldPhotos: {
       1: {satellite:"heqing-dongcaohai"}
-    },
-    fieldReferences: {
-      2: ["heqing-dongcaohai","place"]
     }
   }, {
     id: "diexi-terraces",

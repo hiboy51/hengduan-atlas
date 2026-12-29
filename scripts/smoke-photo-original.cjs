@@ -1,10 +1,10 @@
 // Local regression by default. Add --live to verify the licensed original on Commons.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const {webURL}=require('./atlas-web.cjs');
-const {checkImageDecode,pressFrom}=require('./check-interaction.cjs');
+const {checkWebArgs}=require('./atlas-web.cjs');
+const {checkImageDecode,pressFrom,checkViewport}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const base=webURL(process.argv.slice(2).find(arg=>!arg.startsWith('--')));
+const base=checkWebArgs(process.argv.slice(2),['--live']);
 const live=process.argv.includes('--live');
 const photos=require('../data/imagery/landmark-photos.json');
 const photo=photos.yulong;
@@ -144,7 +144,7 @@ async function check(browser,width){
     const group='#group=lixiao&member=daerpu';
     const cited=q('#ha-knowledge .article-references [data-reference-role=place]');
     for(const [route,name,number] of [['#place=seda-town','刘国兴、胥翠、袁军',8],
-      ['#place=leishenwang','听雨-江南',21],['#group=lixiao&member=leishenwang','听雨-江南',21],
+      ['#place=leishenwang'],['#group=lixiao&member=leishenwang'],
       ['#place=daerpu','廖辉、江澜',8],[group,'廖辉、江澜',8]]){
       await page.goto(base+route,{waitUntil:'commit'});
       await page.waitForFunction(route=>history.state?.atlas?.route===route,route);
@@ -171,6 +171,10 @@ async function check(browser,width){
         await page.screenshot({path:folder+'/'+width+'-daerpu-dialog.jpg'});
         await press(close);
         await dialog.waitFor({state:'hidden'});
+      }
+      if(route.endsWith('=leishenwang')){
+        assert.equal(await panel.locator('.external-photo-list,a[href*="8264.com"]').count(),0,route);
+        continue;
       }
       if(route.startsWith('#group=')){
         assert.ok(await cited.isHidden());
@@ -213,6 +217,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [1365,390,320])await check(browser,width)}
+  try{for(const width of [1365,390,320])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

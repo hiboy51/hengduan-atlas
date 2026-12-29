@@ -1,7 +1,8 @@
-const {checkImageDecode}=require('./check-interaction.cjs');
+const {checkImageDecode,checkViewport}=require('./check-interaction.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const assert=require('node:assert/strict');
-const base=process.argv[2]||'http://127.0.0.1:8890/';
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(process.argv.slice(2));
 async function check(browser,width){
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:850},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
@@ -29,6 +30,10 @@ async function check(browser,width){
     }else{
       assert.equal(await facts.locator('figure.photo').count(),0,label);
     }
+    if(label==='siguniang'||label==='maobiliang'){
+      const role=label==='siguniang'?'place':'observation';
+      assert.equal(await page.locator('#ha-knowledge [data-reference-role="'+role+'"]').count(),0,'Retired '+label);
+    }
     if(kind!=='embedded'){
       const links=page.locator('#ha-knowledge .article-references .external-photo-list li > a[data-reference-role="'+kind+'"]');
       assert.ok(await links.count(),label);
@@ -47,7 +52,7 @@ async function check(browser,width){
     const canvas=await page.locator('#ha-scene>canvas').elementHandle();
     await read();
     const panel=page.locator('#ha-reading-panel');
-    await checkPhoto('siguniang','place');
+    await checkPhoto('siguniang','embedded');
     assert.match(await page.locator('#ha-title').textContent(),/幺妹峰/);
     await page.evaluate(()=>document.fonts.ready);
     await panel.locator('[data-trip-target=maobiliang]').evaluate(n=>n.scrollIntoView({block:'start'}));
@@ -56,7 +61,7 @@ async function check(browser,width){
     await trip('maobiliang','place=maobiliang');
     assert.equal(await panel.evaluate(n=>n.scrollTop),0);
     await page.locator('.viewpoint-graphic').waitFor();
-    await checkPhoto('maobiliang','observation');
+    await checkPhoto('maobiliang','place');
     const view=panel.locator('.viewpoint-reading');
     await view.waitFor();
     assert.match(await page.locator('#ha-title').textContent(),/猫鼻梁/);
@@ -88,7 +93,8 @@ async function check(browser,width){
     assert.match(await page.locator('#ha-column-title').textContent(),/幺妹峰/);
     assert.equal(await page.locator('#ha-column-section-1 [data-reference-role]').count(),0);
     const ridge=page.locator('#ha-column-source .external-photo-list a:has(small[data-section="1"][data-reference-role=observation])');
-    assert.match(await ridge.first().textContent(),/猫鼻梁.*幺妹峰/);
+    assert.equal(await ridge.count(),0,'Failed source must also disappear from the article');
+    assert.equal(await page.locator('#ha-column-source small[data-section="3"][data-reference-role=place]').count(),1);
     assert.equal(await page.locator('#ha-column-body [data-trip-target=maobiliang]').count(),1);
     await page.goBack();
     await route('place=siguniang');
@@ -103,6 +109,6 @@ async function check(browser,width){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const width of [360,1378])await check(browser,width)}
+  try{for(const width of [360,1378])await checkViewport(browser,width,check)}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

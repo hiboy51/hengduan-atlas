@@ -9,10 +9,14 @@ function stationPhotos(id){
     ?landmarkExternalPhotos[id].filter(item=>item.supplement||(!both&&
       (item.role==='both'?!view||!place:item.role==='observation'?!view:!place)))
     :[];
-  return {place,view,both,references};
+  return {place,view,both,readerPhotos:references.filter(item=>item.reader),
+    references:references.filter(item=>!item.reader)};
+}
+function matchesPhotoRole(item,role){
+  return role==='any'||item.role===role||item.role==='both';
 }
 const photoRoles={any:'不限',place:'地点照',observation:'观景照'};
-const photoMedia={inline:'图集内',has:'全部来源',links:'仅外链',none:'无实拍'};
+const photoMedia={inline:'页内可看',has:'全部来源',links:'仅外链',none:'无实拍'};
 function photoSelection(role,media){
   if(!Object.hasOwn(photoRoles,role)||!Object.hasOwn(photoMedia,media))return null;
   return {role,media};
@@ -22,9 +26,10 @@ function photoMatches(entry,{role,media}){
   if(entry.group)return false;
   const id=entry.member?.place||entry.member?.id||entry.id;
   if(role==='observation'&&!entry.kinds.includes('viewpoint')&&!viewpointRelations[id]&&!entry.member?.target)return false;
-  const {place,view,both,references}=stationPhotos(id);
-  const inline=Boolean(both||(role!=='observation'&&place)||(role!=='place'&&view));
-  const linked=references.some(item=>role==='any'||item.role===role||item.role==='both');
+  const {place,view,both,readerPhotos,references}=stationPhotos(id);
+  const inline=Boolean(both||(role!=='observation'&&place)||(role!=='place'&&view))||
+    readerPhotos.some(item=>matchesPhotoRole(item,role));
+  const linked=references.some(item=>matchesPhotoRole(item,role));
   switch(media){
     case 'inline':return inline;
     case 'links':return !inline&&linked;

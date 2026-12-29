@@ -1,4 +1,5 @@
 """Keep publisher documents separate from photograph republication rights."""
+from collections import defaultdict
 from datetime import date
 import json
 import re
@@ -10,6 +11,7 @@ SCRIPTED_DOCUMENTS = frozenset((
     "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
     "https://sourcexu.com/yubeng",
     "https://cthks.com/20261214/161690",
+    "https://www.cthks.com/20261211/161330",
     "https://www.cthks.com/20261220/162384",
 ))
 
@@ -48,10 +50,7 @@ def reviewed_pages(path):
         if mode == 'gallery':
             if url not in SCRIPTED_DOCUMENTS or item.get('narrow') is not True:
                 raise ValueError(f'Unreviewed scripted gallery: {url}')
-        elif mode == 'caption':
-            if not re.fullmatch(r'https://www\.scph\.cn/media/[0-9]+', url):
-                raise ValueError(f'Unexpected caption page: {url}')
-        elif mode not in ('text', 'page'):
+        elif mode != 'page':
             raise ValueError(f'Unexpected document mode: {url}')
         date.fromisoformat(item['reviewed'])
         if not (all(isinstance(item.get(k), str) and item[k].strip() for k in ('rights', 'verified'))
@@ -60,6 +59,63 @@ def reviewed_pages(path):
             raise ValueError(f'Missing page review: {url}')
         modes[url] = mode if item['narrow'] else mode + '-wide'
     return modes
+
+
+def reader_uses(register):
+    """Count a numbered picture, its map role and each chapter reference separately."""
+    uses = defaultdict(set)
+    for scope, url in register['uses']:
+        uses[url].add(scope)
+    for scope, url in register['sources']:
+        if not scope.startswith(('external/', 'illustration/')):
+            continue
+        # Single-image originals have no section or number in the caption.
+        if all('use/' + scope != key.partition('@')[0] for key in uses[url]):
+            uses[url].add('use/' + scope)
+    return uses
+
+
+def check_images(directory, modes, cited):
+    """A successful document load cannot vouch for any of its photographs."""
+    # check_replacements has already matched this register to the live catalogue.
+    uses = reader_uses(json.loads((directory / 'current.json').read_text(encoding='utf-8')))
+    latest = {}
+    for path in sorted(directory.glob('reader-live-????????.json')):
+        report = json.loads(path.read_text(encoding='utf-8'))
+        stamp = date.fromisoformat(report['reviewed']).strftime('%Y%m%d')
+        if path.name != f'reader-live-{stamp}.json':
+            raise ValueError(f'Inconsistent publisher test date: {path}')
+        urls = set()
+        for row in report['rows'] + report.get('additions', []):
+            url = row['url']
+            if url in urls:
+                raise ValueError(f'Duplicate publisher result: {url}')
+            urls.add(url)
+            latest[url] = row
+    for url in set(cited) | modes.keys():
+        row = latest.get(url)
+        if not row and url not in modes:
+            continue  # A separate, ordinary citation never offered as a dialog.
+        if not row or row.get('result') != 'visible' or url not in modes:
+            raise ValueError(f'Unverified reader photograph or fallback: {url}')
+        mode = modes[url].removesuffix('-wide')
+        assigned = row.get('assigned', [])
+        if (not uses[url] or not uses[url] <= set(assigned) or len(assigned) != len(set(assigned))):
+            raise ValueError(f'Review each reader use and photo number: {url}')
+        sizes = row.get(mode, [])
+        positions = row.get('positions', [])
+        files = row.get('files', [])
+        # Desktop then touch, first open and reopen on each. Multiple
+        # photos from one article must all be present in each check.
+        if (row.get('mode') != mode or not row.get('note', '').strip()
+                or not positions or any(type(i) is not int or i < 1 for i in positions)
+                or len(set(positions)) != len(positions) or len(files) != len(positions)
+                or len(set(files)) != len(files) or any(not name for name in files)
+                or len(sizes) != 4 or any(
+                    len(batch.split(',')) != len(positions) or
+                    any(not re.fullmatch(r'[1-9]\d*×[1-9]\d*', size)
+                        for size in batch.split(',')) for batch in sizes)):
+            raise ValueError(f'Incomplete reader photograph check: {url}')
 
 
 def prepare_links(entries, modes):

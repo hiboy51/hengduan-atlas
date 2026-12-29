@@ -30,6 +30,21 @@
     "source": "https://wlt.xizang.gov.cn/xccx/lytg/202609/t20260915_559054.html"
   },
   {
+    "id": "group:lijiang-basin",
+    "basis": "丽江融媒记者记录假期古城客流，以及大研、束河、白沙三地的住宿需求。由大研经黑龙潭向北到束河、白沙，另看山脊西侧的拉市海。",
+    "source": "https://www.lijiang.cn/news/travel/article/182089.html"
+  },
+  {
+    "id": "group:jiantang",
+    "basis": "云南网暑期出游报道列香格里拉市和独克宗古城。按建塘坝与纳帕海的共同中景收录，保留稻城香格里拉镇的独立入口。",
+    "source": "https://society.yunnan.cn/system/2026/08/27/034138510.shtml"
+  },
+  {
+    "id": "group:lugu-lake",
+    "basis": "景区单列环湖游览设施、客流和湖岸地物。五个岸段合成一幅图，沿线行进仍走泸沽湖环湖游线。",
+    "source": "https://www.lijiang.cn/article/164840.html"
+  },
+  {
     "id": "trail:small",
     "basis": "短环线按既有顺序从映秀经双桥沟、丹巴、塔公到康定。其他走法留在完整列表。",
     "source": "https://cbgc.scol.com.cn/news/7970655"

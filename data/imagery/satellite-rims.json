@@ -1366,13 +1366,13 @@
     },
     "close-lugu": {
       "bounds": [
-        100.57721116380853,
-        27.520043259001078,
-        100.99320883619147,
-        27.88835074099892
+        100.52279186154013,
+        27.469611111111114,
+        101.09915258290431,
+        27.944277777777778
       ],
-      "w": 466,
-      "h": 466,
+      "w": 645,
+      "h": 600,
       "step": 88,
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_47RPL_20261025_0_L2A",
       "sources": [
@@ -1382,7 +1382,7 @@
       "datatake": "GS2B_20261025T034829_050323_N05.13",
       "rendering": "reflectance",
       "nodata": 0,
-      "sha256": "c6dd327d21e18d3493301942c5bea4604f2815c80b00a9f2f580fff4d64e7043",
+      "sha256": "ae2b278ec68de9ff10330118755e008b433bf0bd7a7449a4b8bcf7fc2fe3a885",
       "cloudAndShadowPct": 0.0
     },
     "close-lugu-walking-bridge": {

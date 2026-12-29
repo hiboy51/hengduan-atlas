@@ -5,6 +5,15 @@ function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStor
   const catalog=new Map(entries.map(entry=>[resultKey(entry),entry]));
   const aliases=new Map();
   for(const {id,group} of entries){
+    // Keep lists exported before neighbouring groups were joined.
+    for(const [former,members] of Object.entries(group?.formerGroups||{})){
+      aliases.set('group:'+former,'group:'+id);
+      for(const member of group.members){
+        if(member.place&&members.includes(member.id)){
+          aliases.set(resultKey({id:former,member}),'place:'+member.place);
+        }
+      }
+    }
     for(const member of group?.members||[]){
       if(member.place)aliases.set(resultKey({id,member}),'place:'+member.place);
     }

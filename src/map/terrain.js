@@ -26,6 +26,7 @@ function regularGrid(id,spec,sample){
   const [x0,z0]=world(west,north),[x1,z1]=world(east,south);
   return {id,w,h,sample,x0,z0,x1,z1,dx:(x1-x0)/(w-1),dz:(z1-z0)/(h-1)};
 }
+/* @include src/map/terrain-footprint.js */
 function getArea(id){
   const rimId=sightlineSurrounds.get(id)||id;
   if(rimId!==id) terrainLayerReady(rimId);
@@ -36,7 +37,9 @@ function getArea(id){
     const sample=new Int16Array(spec.w*spec.h);
     const view=new DataView(bytes.buffer);
     for(let index=0;index<sample.length;index++) sample[index]=view.getInt16(index*2,true);
-    areaCache.set(id,{...spec,...regularGrid(id,spec,sample)});
+    const area={...spec,...regularGrid(id,spec,sample)};
+    area.footprint=imageFootprint(area);
+    areaCache.set(id,area);
   }
   // A sightline shares its outer grid with the original mountain sheet.
   // The station and summit must remain visible while that request is pending.
@@ -82,6 +85,7 @@ function metres(area,x,z){
 }
 function inArea(area,x,z){return x>=area.x0&&x<=area.x1&&z>=area.z0&&z<=area.z1;}
 function terrainEdgeWeight(area,x,z,width){
+  if(area.footprint?.corridor) return surveyWeight(area,x,z);
   const u=clamp(Math.min(x-area.x0,area.x1-x)/width,0,1);
   const v=clamp(Math.min(z-area.z0,area.z1-z)/width,0,1);
   if(area.rim||area.feather) return u*u*(3-2*u)*v*v*(3-2*v);
@@ -140,14 +144,14 @@ function currentElevation(area,x,z){
   if(area.rim&&!inArea(area,x,z)&&inArea(area.rim,x,z)) return triangleHeight(area.rim,x,z);
   return inArea(area,x,z)?meshHeight(area,x,z):backgroundElevation(x,z);
 }
-function triangleHeight(area,x,z){
+function triangleHeight(area,x,z,sample=meshHeight){
   const u=clamp((x-area.x0)/area.dx,0,area.w-1),v=clamp((z-area.z0)/area.dz,0,area.h-1);
   const column=Math.min(area.w-2,Math.floor(u)),row=Math.min(area.h-2,Math.floor(v));
   const x0=area.x0+column*area.dx,z0=area.z0+row*area.dz;
   const fx=u-column,fz=v-row;
-  const upperRight=meshHeight(area,x0+area.dx,z0),lowerLeft=meshHeight(area,x0,z0+area.dz);
-  if(fx+fz<=1) return meshHeight(area,x0,z0)*(1-fx-fz)+upperRight*fx+lowerLeft*fz;
-  return meshHeight(area,x0+area.dx,z0+area.dz)*(fx+fz-1)+upperRight*(1-fz)+lowerLeft*(1-fx);
+  const upperRight=sample(area,x0+area.dx,z0),lowerLeft=sample(area,x0,z0+area.dz);
+  if(fx+fz<=1) return sample(area,x0,z0)*(1-fx-fz)+upperRight*fx+lowerLeft*fz;
+  return sample(area,x0+area.dx,z0+area.dz)*(fx+fz-1)+upperRight*(1-fz)+lowerLeft*(1-fx);
 }
 function coreHeightDelta(area,parent,x,z){
   const weight=terrainEdgeWeight(area,x,z,coreFeather(area));
@@ -267,24 +271,30 @@ function mapFallback(canvas,area,model,range,bottomInset){
   let scale=Math.min(canvas.width/image.width,height/image.height)*(focus?2.3:1);
   let cx=.5,cy=.5,targetY=height/2;
   const road=selectedGroup()?.road&&!state.placeContext&&!groupCloseup();
-  if(reach||road){
+  const saddle=currentSaddle();
+  if(saddle||reach||road){
     // Use the same bends, portals and off-road stops as the perspective view.
-    const {points,center}=road?scenicRoadExtent(state.group):riverReachPoints(reach);
+    const {points,center}=saddle?saddleExtent(passLandmark(),saddle):road?scenicRoadExtent(state.group):riverReachPoints(reach);
     const [gx,gz]=world(...center);
     const px=image.width/(area.x1-area.x0),py=image.height/(area.z1-area.z0);
     const dx=2*Math.max(...points.map(p=>Math.abs(world(...p)[0]-gx)))*px;
     const dy=2*Math.max(...points.map(p=>Math.abs(world(...p)[1]-gz)))*py;
     const ratio=canvas.height/canvas.clientHeight;
-    const top=(road?Math.min(96,canvas.clientHeight*.22):compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
-    const bottom=(road?Math.min(90,canvas.clientHeight*.17):compactSection.matches?32:102)*ratio;
-    const gutter=road?Math.min(144,canvas.clientWidth*.25):reach.paths?80:144;
+    const top=(road||saddle?Math.min(96,canvas.clientHeight*.22):compactSection.matches?mapIntro.offsetHeight+30:104)*ratio;
+    const bottom=(road||saddle?Math.min(90,canvas.clientHeight*.17):compactSection.matches?32:102)*ratio;
+    const gutter=road?Math.min(144,canvas.clientWidth*.25):reach?.paths?80:144;
     scale=Math.min(Math.max(1,canvas.width-gutter*ratio)/dx,Math.max(1,height-top-bottom)/dy);
+    if(saddle)scale=Math.min(scale,Math.min(canvas.width,height)*.66/Math.max(dx,dy));
     cx=(gx-area.x0)/(area.x1-area.x0);
     cy=(gz-area.z0)/(area.z1-area.z0);
     targetY=(top+height-bottom)/2;
   }
   const w=image.width*scale,h=image.height*scale;
   let x=canvas.width/2-w*cx,y=targetY-h*cy;
+  if(saddle){
+    if(w>canvas.width)x=clamp(x,canvas.width-w,0);
+    if(h>height)y=clamp(y,height-h,0);
+  }
   if(focus){
     // Crop the relief, rivers and labels in the same geographic frame.
     const [,lon,lat]=range.anchors.find(([name])=>name===focus.anchor);
@@ -337,6 +347,7 @@ const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 function terrainMaterial(config={}){
   const values={
     night:false,
+    surveyMask:null,surveyMode:0,coreMask:null,hasCoreMask:0,stationMask:null,hasStationMask:0,
     rimOptical:null,rimBounds:noClip,rimMix:0,rimFeather:0,
     detailShade:null,shadeBlend:0,localRelief:0,chapterWash:0,travelLod:0,exaggeration:1,clipArea:noClip,tint:noClip,contour:0,distanceHint:1,activeHeight:0,scanMode:0,softLight:0,
     stationOptical:null,stationOpticalBounds:noClip,hasStationOptical:0,lighting:null,baseLighting:null,overviewRelief:null,atlasMask:null,maskBounds:noClip,ridgeColorBounds:noClip,regionalBounds:areaBounds(region),localBlend:0,
@@ -547,6 +558,11 @@ function disposeTerrainMesh(view,key){
   view.ground.remove(old.mesh);
   old.mesh.geometry.dispose();
   old.material.dispose();
+  const footprint=areaCache.get(key)?.footprint;
+  if(footprint?.texture){
+    footprint.texture.dispose();
+    footprint.texture=null;
+  }
   view.terrain.delete(key);
 }
 function getMesh(view,area){
@@ -904,6 +920,10 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
   const amount=updateTerrainMix(view,'ridgeMix',range?1:0);
   const focusTone=amount&&mask.range?[...mask.range.rgb,amount]:noClip;
   const corePhoto=core?getOptical(view,core):null;
+  const footprint=closePhoto&&detail.footprint;
+  const coreFootprint=corePhoto&&core.footprint;
+  const stationFootprint=stationPhoto&&currentViewpoint()?.stationArea===options.stationArea?
+    getArea(options.stationArea).footprint:null;
   const rim=detail.rim;
   const rimPhoto=showPhoto&&rim?.image?getOptical(view,rim):null;
   if(view.rim!==rim){
@@ -936,6 +956,9 @@ function renderTerrainSurfaces(view,detail,core,coreWeight,widePhoto,regionalPho
       baseOptical:regionalPhoto,wideOptical:widePhoto,wideOpticalBounds:widePhoto?wideOpticalBounds:noClip,baseOpticalBounds,
       rimOptical:rimPhoto,rimBounds:rimPhoto?areaBounds(rim):noClip,rimFeather:rim?.feather||0,rimMix:rimPhoto?rimMix:0,
       // Fade outside the surveyed corridor, including both ends of a sightline.
+      surveyMask:footprintTexture(footprint),surveyMode:footprint?.corridor?-1:Number(!!footprint),
+      coreMask:footprintTexture(coreFootprint),hasCoreMask:Number(!!coreFootprint),
+      stationMask:footprintTexture(stationFootprint),hasStationMask:Number(!!stationFootprint),
       closeLimit:[closeAsset?.featherKm??22,closeAsset?.eastFeatherKm??22],
       closeOptical:closePhoto,closeOpticalBounds:closePhoto?opticalBounds(closeAsset):noClip,hasCloseOptical:Number(Boolean(closePhoto)),
       stationOptical:stationPhoto,stationOpticalBounds:stationPhoto?opticalBounds(stationAsset):noClip,hasStationOptical:Number(Boolean(stationPhoto)),
@@ -1297,7 +1320,16 @@ function drawTerrain(canvas,camera,options={}){
     // The flat renderer has a single backdrop. A narrow corridor would
     // leave the sides of the canvas empty on long routes.
     const longRoad=options.group&&selectedGroup()?.road&&!groupCloseup();
-    const relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():longRoad?region:detail;
+    let relief=locator?researchExtentRelief(true):options.extent?researchExtentRelief():longRoad?region:detail;
+    const saddle=currentSaddle();
+    if(saddle&&options.coreId&&terrainLayerReady(options.coreId)){
+      const core=getArea(options.coreId);
+      // Keep the wider hillshade if an endpoint is near a shared tile edge.
+      if(saddleExtent(passLandmark(),saddle).points.every(p=>{
+        const [x,z]=world(...p);
+        return Math.min(x-core.x0,core.x1-x,z-core.z0,core.z1-z)>.6;
+      }))relief=core;
+    }
     canvas.dataset.terrain=relief.id;
     canvas.dataset.imagery=canvas.dataset.core=canvas.dataset.stationImagery=canvas.dataset.rimImagery='';
     const project=mapFallback(canvas,relief,options.model,mountainRanges[options.focusRange],options.bottomInset);

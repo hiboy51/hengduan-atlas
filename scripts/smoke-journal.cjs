@@ -12,7 +12,8 @@ const observations=vm.runInNewContext(fs.readFileSync('src/connections.js','utf8
 const publications=require('../data/text-sources.json');
 const readerPages=require('../content/source-reader.json');
 const inPrint=url=>/^(sichuan|ganzi|ent|liangshan)\.scol\.com\.cn$/.test(new URL(url).hostname);
-const base=process.argv[2]||'http://127.0.0.1:8890/';
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(process.argv.slice(2));
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
   articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
 
@@ -166,7 +167,7 @@ async function check(browser,width){
           (await item.textContent()).includes(scene.acquired+' · '+scene.step+' 米'),name);
       }
     }
-    const listed=view.locator('#ha-column-source a');
+    const listed=view.locator('#ha-column-source a, .column-section .reader-photos a');
     const entries=await listed.evaluateAll(items=>items.map(a=>[a.querySelector('span')?.textContent||a.textContent,a.getAttribute('href')]));
     const urls=entries.map(([,url])=>url);
     assert.equal(new Set(urls).size,urls.length,id+' repeated source');
@@ -181,7 +182,7 @@ async function check(browser,width){
       }
     }
     assert.deepEqual(await view.locator('#ha-column-source cite:not([href])').allTextContents(),printable,id+' printed credits');
-    assert.equal(await view.locator('#ha-column-source a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').count(),entries.length);
+    assert.ok(await listed.evaluateAll(items=>items.every(a=>a.target==='_blank'&&a.relList.contains('noopener')&&a.relList.contains('noreferrer'))));
     const more=view.locator('#ha-column-related-articles a');
     assert.deepEqual(await more.evaluateAll(els=>els.map(a=>a.hash)),Array.from(related,next=>routes.get(next)),id);
     assert.equal(await view.locator('.column-related').isVisible(),Boolean(related.length),id);
@@ -190,8 +191,8 @@ async function check(browser,width){
       for(const n of Object.keys(fields||{}))assert.ok(/^[1-9]\d*$/.test(n)&&Number(n)<=sections.length,id+' section '+n);
     }
     assert.doesNotMatch(await view.locator('#ha-column-body').textContent(),/。。/,id);
-    assert.equal(await view.locator('.column-section .external-photo-list, .column-section [data-reference-role]').count(),0,id);
-    const photoSources=view.locator('#ha-column-source .external-photo-list');
+    assert.equal(await view.locator('.column-section .external-photo-list:not(.reader-photos), #ha-column-source [data-reader]').count(),0,id);
+    const photoSources=view.locator('#ha-column-source .external-photo-list, .column-section .reader-photos');
     let expectedPhotoSources=0;
     const dialogLinks=await photoSources.locator('a[aria-haspopup=dialog]').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
     assert.deepEqual(dialogLinks,urls.filter(url=>readerPages[url]),id+' originals in reader');
@@ -210,6 +211,8 @@ async function check(browser,width){
         photos.push(illustration);
         figures++;
       }
+      assert.deepEqual(await block.locator('.reader-photos a[aria-haspopup=dialog]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+        photos.filter(photo=>readerPages[photo.url]).map(photo=>photo.url),id+' direct photo in section '+n);
       expectedPhotoSources+=photos.length;
       const notes=photoSources.locator('small[data-section="'+n+'"]');
       assert.equal(await notes.count(),photos.length,id+' section '+n);

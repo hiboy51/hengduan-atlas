@@ -1,0 +1,1675 @@
+{
+  "reviewed": "2026-12-29",
+  "base": "ac027bf",
+  "summary": "RC5 原站阅读器 97 个完整地址。可见 30，目标图未通过 65，间歇性重定向 2。只复核原站窗口的可用性，未改变授权或重新认定拍摄日期。",
+  "method": [
+    "匿名 Playwright 1.65.1 Chromium，本机 127.0.0.1:8938 点击原站整页，复用 RC5 的 sandbox、credentialless、no-referrer 和设备权限。桌面 1040×740，触控模拟 360×670。未测真机。没有下载、热链或转存原站图片。",
+    "每个网址和视口新建上下文，关闭框后在同一页面重开，允许缓存但不假定命中。caption、text 另试隔离 gallery，只加 allow-scripts。首次指每种方式第一次打开，同一上下文可能已有上一种方式的缓存。",
+    "按原站正文图序滚动。section 从锚点后的正文第 1 图起数。相册等待临时排版结束。正文或头像出现、图片有宽度、重复占位均不单独作通过依据。通过项另在原页目视，失败项不以新标签补足。Blogger 的初次异常单列。",
+    "逐网址重放用 node scripts/audit-reader-images.cjs --live \"原文完整网址\"。文字和图说可加 --trial-gallery 单独重放候选权限。沙溪原址加 --blogger-mobile 复查同文手机版。默认不联网。脚本给出浏览器状态，图序、构图和许可仍需人工复核。原始地址、图号和既有权利判断见 ac027bf 的 content/source-reader.json、docs/material-review/current.json、docs/material-review/photo-audit-200-20261228/reader-audit.json。首次访问和重开记录只适用于当次网络。",
+    "位置按 selector 匹配后的序号，从 1 开始。note 中的原文图号优先。红海子用文件名核第 2 天第 3 组第 1 张，东草海用图注核正文第 9 张。8264 统一由分段图序换为正文图序。原页宽版需横向滚动。",
+    "结果的四项依次为桌面首次、桌面重开、手机首次、手机重开。可见页为 naturalWidth×naturalHeight，按图号依序列出。文件名仅记桌面首访末段（最长 95 字符），不含查询签名。anchorY 为原站标题或图锚初始上沿像素，负值时标题下缘仍可见。"
+  ],
+  "findings": {
+    "caption": "48 页两端两种权限共 384 次主文 200 且作品编号吻合，img.arco-image-img 无地址，0×0。gallery 共 192 次出现来源 null 的原站脚本跨域错误，响应缺少 Access-Control-Allow-Origin。以 3733680 为例，新标签实见山坡、河谷楼房、远处雪山和水印，预览文件 dji202605240416370030d_nDNgeAj0.JPG 为 600×432。原页购买方许可协议限制媒资使用，未获图片转载授权。禁用脚本的模式不能填入主图，单加脚本也未解决。参见 https://www.scph.cn/media/3733680 与 https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe 。",
+    "placeholder": "8264 滚到指定正文图号，重复的 loadding.jpg 750×350，隔离脚本下还出现 cookie 访问受限。https://www.8264.com/about-contact.html 没有给出图片转载许可。",
+    "unavailable": "原址 302 转向标题 503 Service Temporarily Unavailable 的页面，找不到正文图位。列为服务不可用，不能据此判永久失链。未规避限制。",
+    "blocked": "新浪 image-grid 图片地址存在但没有解码，图床请求有 net::ERR_BLOCKED_BY_ORB。https://corp.sina.com.cn/chn/copyright.html 限制其享有权利的内容使用及镜像，未另取图片。",
+    "noSource": "世界新闻网正文第 9 图原站 alt 对应鶴慶東草海濕地公園，未填入图片地址。仅允许脚本时出现 cookie 和 localStorage 访问错误，正文为空或不可见。https://www.worldjournal.com/page/topic/17652%3Fzh-cn 为投稿说明，不能作为转载许可。",
+    "intermittent": "匿名原站整页有过成功，但也遇到重定向循环，不能稳定打开。未绕过原站限制。 记录的尺寸取完整显示的一轮，异常轮次见各自 note。",
+    "noBody": "世界新闻网启用隔离脚本后，原页正文为空或不可见，未命中图位。"
+  },
+  "rows": [
+    {
+      "url": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+      "mode": "page",
+      "result": "visible",
+      "note": "Day 4 第 6 图，栏杆上的彩旗后方是云下冰川。",
+      "section": true,
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        6
+      ],
+      "assigned": [
+        "use/external/wunongding/observation@Day 4 第 6 图"
+      ],
+      "page": [
+        "716×477",
+        "716×476",
+        "328×218",
+        "328×218"
+      ],
+      "files": [
+        "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg"
+      ],
+      "anchorY": [
+        134,
+        134,
+        134,
+        134
+      ]
+    },
+    {
+      "url": "https://cthks.com/20261214/161690",
+      "mode": "gallery",
+      "result": "visible",
+      "note": "第 18 图江弯与公路，第 20 图左下角露出红栏杆。",
+      "selector": ".td-post-content img",
+      "positions": [
+        18,
+        20
+      ],
+      "assigned": [
+        "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 18 图",
+        "use/external/jinsha-bend-view/observation@正文第 20 图",
+        "use/external/jinsha-bend/place@正文第 18 图"
+      ],
+      "gallery": [
+        "1200×900,1200×900",
+        "1200×900,1200×900",
+        "1200×900,1200×900",
+        "1200×900,1200×900"
+      ],
+      "files": [
+        "4cfe636011d24d5db6fb9fc389e39e03~tplv-obj.image",
+        "fadb3e4d66c2442c8a69b7b83125acb2~tplv-obj.image"
+      ]
+    },
+    {
+      "url": "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
+      "mode": "gallery",
+      "result": "visible",
+      "note": "第 2 天第 3 组首图。湖岸黑色立石可见。相册先在屏外排版，等相册就位，再滚到目标。",
+      "selector": ".gallery-container.loaded img[src*=\"202406231023187\"]",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/honghaizi/place@第 2 天第 3 组第 1 图"
+      ],
+      "gallery": [
+        "1920×823",
+        "1920×823",
+        "1920×823",
+        "1920×823"
+      ],
+      "files": [
+        "202406231023187.jpg"
+      ],
+      "anchorY": [
+        0,
+        -21,
+        0,
+        -19
+      ]
+    },
+    {
+      "url": "https://lionhill2000.blogspot.com/2026/05/70p.html",
+      "mode": "page",
+      "result": "intermittent",
+      "note": "第 21 图看见戏台。原址首次双端均 302 循环，下一轮双端均成功。同文 ?m=1 双端首次、再次均循环。",
+      "selector": ".post-body img",
+      "positions": [
+        21
+      ],
+      "assigned": [
+        "use/article/shaxi-paving/1/external/sideng-square/place@正文第 21 图",
+        "use/external/sideng-square/place@正文第 21 图"
+      ],
+      "page": [
+        "400×300",
+        "400×300",
+        "400×300",
+        "400×300"
+      ],
+      "files": [
+        "P1174217.JPG"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/",
+      "mode": "page",
+      "result": "visible",
+      "note": "流星在仙乃日雪壁右上方。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×1560",
+        "1040×1560",
+        "360×540",
+        "360×540"
+      ],
+      "files": [
+        "7%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-1240x1860.jpg"
+      ],
+      "assigned": [
+        "use/external/xian/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+      "mode": "page",
+      "result": "visible",
+      "note": "湖岸石块，上方有流星。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×738",
+        "1040×738",
+        "360×255",
+        "360×255"
+      ],
+      "files": [
+        "AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-1240x881.jpg"
+      ],
+      "assigned": [
+        "use/external/xingyicuo/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2023/06/22/11476/",
+      "mode": "page",
+      "result": "visible",
+      "note": "水面、林边小路、雪山与银河。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×1559",
+        "1040×1559",
+        "360×540",
+        "360×540"
+      ],
+      "files": [
+        "5-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-1240x1859.jpg"
+      ],
+      "assigned": [
+        "use/external/yulongcuo/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/",
+      "mode": "page",
+      "result": "visible",
+      "note": "亮线沿河弯转折。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×1172",
+        "1040×1172",
+        "359×406",
+        "359×406"
+      ],
+      "files": [
+        "E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-1240x1398.jpg"
+      ],
+      "assigned": [
+        "use/external/zoige-yellow-river-bend/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/",
+      "mode": "page",
+      "result": "visible",
+      "note": "雪峰泛红，下方是云海。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×676",
+        "1040×676",
+        "360×233",
+        "360×233"
+      ],
+      "files": [
+        "0-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg"
+      ],
+      "assigned": [
+        "use/external/zimei-pass/observation"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/",
+      "mode": "page",
+      "result": "visible",
+      "note": "暗色草地环着水面。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×585",
+        "1040×585",
+        "360×202",
+        "360×202"
+      ],
+      "files": [
+        "A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-1240x698.jpg"
+      ],
+      "assigned": [
+        "use/external/genie-eye/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/",
+      "mode": "page",
+      "result": "visible",
+      "note": "雪顶右侧连着几座尖峰。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×1560",
+        "1040×1560",
+        "360×540",
+        "360×540"
+      ],
+      "files": [
+        "99995200_watermarked-1240x1860.jpg"
+      ],
+      "assigned": [
+        "use/external/haba/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+      "mode": "page",
+      "result": "visible",
+      "note": "发亮的帐篷左边是灯塔。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×692",
+        "1040×692",
+        "360×239",
+        "360×239"
+      ],
+      "files": [
+        "99995244_watermarked-1240x826.jpg"
+      ],
+      "assigned": [
+        "use/external/ge-di-la-mu/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=10944",
+      "mode": "page",
+      "result": "visible",
+      "note": "水面有山峰倒影，左下有冰。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×693",
+        "1040×693",
+        "360×239",
+        "360×239"
+      ],
+      "files": [
+        "99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg"
+      ],
+      "assigned": [
+        "use/external/lengga/observation",
+        "use/external/lenggacuo/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=11891",
+      "mode": "page",
+      "result": "visible",
+      "note": "两侧山坡之间有村灯。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×663",
+        "1040×663",
+        "360×229",
+        "360×229"
+      ],
+      "files": [
+        "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg"
+      ],
+      "assigned": [
+        "use/external/xianuo/place",
+        "use/external/yading-village/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=12060",
+      "mode": "page",
+      "result": "visible",
+      "note": "银河下的雪脊泛红。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×567",
+        "1040×567",
+        "360×196",
+        "360×196"
+      ],
+      "files": [
+        "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg"
+      ],
+      "assigned": [
+        "use/external/gongga/place"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=13104",
+      "mode": "page",
+      "result": "visible",
+      "note": "雪山上方一轮月亮。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×617",
+        "1040×617",
+        "360×213",
+        "360×213"
+      ],
+      "files": [
+        "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg"
+      ],
+      "assigned": [
+        "use/article/mountain-stations/1/external/yaha-pass/observation",
+        "use/external/yaha-pass/observation"
+      ]
+    },
+    {
+      "url": "https://nightchina.net/?p=13497",
+      "mode": "page",
+      "result": "visible",
+      "note": "银河拱下的雪峰。",
+      "selector": "img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "page": [
+        "1040×585",
+        "1040×585",
+        "360×202",
+        "360×202"
+      ],
+      "files": [
+        "7-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg"
+      ],
+      "assigned": [
+        "use/article/mountain-stations/3/external/yunrao-yala/observation",
+        "use/external/yunrao-yala/observation"
+      ]
+    },
+    {
+      "url": "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6",
+      "mode": "page",
+      "result": "visible",
+      "note": "仁康古街第 1 图。石墙上方是木窗。",
+      "section": true,
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/letong/place@「仁康古街」第 1 图"
+      ],
+      "page": [
+        "1024×577",
+        "1024×577",
+        "360×202",
+        "360×202"
+      ],
+      "files": [
+        "img_1679-1024x577.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "mode": "page",
+      "result": "visible",
+      "note": "甘孜寺第 1 图山坡殿宇，第 4 图城边田地。",
+      "section": true,
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        1,
+        4
+      ],
+      "assigned": [
+        "use/external/garze-monastery/place@「甘孜寺」第 1 图",
+        "use/external/garze-town/place@「甘孜寺」第 4 图"
+      ],
+      "page": [
+        "1024×577,577×1024",
+        "1024×577,577×1024",
+        "360×202,360×638",
+        "360×202,360×638"
+      ],
+      "files": [
+        "img_1920-1024x577.jpg",
+        "img_1859-577x1024.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+      "mode": "page",
+      "result": "visible",
+      "note": "金川至馬爾康第 2 图。临街店铺和高楼。",
+      "section": true,
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        2
+      ],
+      "assigned": [
+        "use/external/barkam/place@「金川→馬爾康」第 2 图"
+      ],
+      "page": [
+        "1024×577",
+        "1024×577",
+        "360×202",
+        "360×202"
+      ],
+      "files": [
+        "img_2171-1024x577.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "mode": "page",
+      "result": "visible",
+      "note": "短線第 5、8、12 图依次为浅绿色湖水和雪壁、白墙金顶、溪水和倒影。",
+      "section": true,
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        5,
+        8,
+        12
+      ],
+      "assigned": [
+        "use/external/chonggu-temple/place@「短線」第 8 图",
+        "use/external/chonggu/place@「短線」第 12 图",
+        "use/external/pearl/place@「短線」第 5 图"
+      ],
+      "page": [
+        "1024×577,1024×577,577×1024",
+        "1024×577,1024×577,577×1024",
+        "360×202,360×202,360×638",
+        "360×202,360×202,360×638"
+      ],
+      "files": [
+        "img_1125-1024x577.jpg",
+        "img_1156-1024x577.jpg",
+        "img_1289-577x1024.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://sourcexu.com/yubeng",
+      "mode": "gallery",
+      "result": "visible",
+      "note": "相册第 14 图「雨崩冰湖全景」。湖后岩壁和瀑布可辨。手机起初只有 12 个图位，继续滚动后出现。",
+      "selector": "img",
+      "positions": [
+        14
+      ],
+      "assigned": [
+        "use/external/yubeng-ice-lake/place@第 14 图《雨崩冰湖全景》"
+      ],
+      "gallery": [
+        "1600×1066",
+        "1600×1066",
+        "1600×1066",
+        "1600×1066"
+      ],
+      "files": [
+        "hxe8hque43hnrmlgzz6svh85.webp"
+      ]
+    },
+    {
+      "url": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+      "mode": "page",
+      "result": "visible",
+      "note": "正文第 2 图。屋顶上方有烟，背景是树林。",
+      "selector": ".post-body img",
+      "positions": [
+        2
+      ],
+      "assigned": [
+        "use/external/yubeng/place@正文第 2 图"
+      ],
+      "page": [
+        "800×550",
+        "800×550",
+        "800×550",
+        "800×550"
+      ],
+      "files": [
+        "_MG_3387-C.jpg"
+      ]
+    },
+    {
+      "url": "https://wangchuan0123.blogspot.com/2025/12/blog-post.html?m=1#post-body-4386654476463896731",
+      "mode": "page",
+      "result": "intermittent",
+      "note": "原生手机版正文第 1 图。桌面成功、手机两次循环。第二轮双端成功，再次目视时跳往 www.google.com/sorry/index 后循环，未可靠复看画面。",
+      "selector": ".post-body img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/hulu-hai/place@正文第 1 图"
+      ],
+      "page": [
+        "800×550",
+        "800×550",
+        "800×550",
+        "800×550"
+      ],
+      "files": [
+        "5TukjDju5Qlkip5IVnBs5xOeRsiNTj_J_NNGqa8ubeLFUQqJ_hyUVBPVxlR2xhwjqCiteTfyNb2Pfpo2eEX9hMsw=s16000"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 1 图。雾里可见瀑布。",
+      "selector": "img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/yubeng-waterfall/place@第 1 图"
+      ],
+      "page": [
+        "1024×768",
+        "1024×768",
+        "359×269",
+        "359×269"
+      ],
+      "files": [
+        "1000127476.jpg"
+      ]
+    },
+    {
+      "url": "https://www.8264.com/youji/5700388.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        64,
+        426,
+        245,
+        312
+      ],
+      "assigned": [
+        "use/article/tiger-leaping-gorge/1/external/bendiwan/place@「到达第一晚的住宿地」一段第 13 图",
+        "use/external/bendiwan/place@「到达第一晚的住宿地」一段第 13 图",
+        "use/external/ninong/place@「从尼农大峡谷出雨崩」一段第 33 图",
+        "use/external/qiaotou/place@第 6 天第 28 图",
+        "use/external/xidang/place@第 3 天第 12 图"
+      ],
+      "text": "placeholder ×4",
+      "gallery": "placeholder ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5704705.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        49,
+        75,
+        88
+      ],
+      "assigned": [
+        "use/external/giana/place@5 月 24 日第 8 图，正文第 75 图",
+        "use/external/tongtian-bridge/place@5 月 23 日第 1 图",
+        "use/external/yushu-quake/place@5 月 24 日第 21 图，正文第 88 图"
+      ],
+      "text": [
+        "placeholder",
+        "placeholder",
+        "placeholder",
+        "unavailable"
+      ],
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5708956.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        45
+      ],
+      "assigned": [
+        "use/external/songduo-pass/place@正文第 45 图"
+      ],
+      "text": [
+        "placeholder",
+        "placeholder",
+        "unavailable",
+        "unavailable"
+      ],
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5715824.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        48
+      ],
+      "assigned": [
+        "use/external/lashihai/place@正文第 48 图"
+      ],
+      "text": "unavailable ×4",
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5722090.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        71
+      ],
+      "assigned": [
+        "use/external/bomi/place@正文第 71 图",
+        "use/external/songzong/place@正文第 70 图"
+      ],
+      "text": "unavailable ×4",
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5724556.html#:~:text=卡萨湖远眺",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        29,
+        30
+      ],
+      "assigned": [
+        "use/external/kasa-view/observation@「卡萨湖远眺」下，第 30 图",
+        "use/external/kasa-view/place@第 4 天，正文第 29 图"
+      ],
+      "text": "placeholder ×4",
+      "gallery": "placeholder ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5728607.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        19
+      ],
+      "assigned": [
+        "use/external/xiaogongga/place@正文第 19 图"
+      ],
+      "text": "unavailable ×4",
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5736136.html#:~:text=我们在城内上游江边的一家酒店入住",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        84
+      ],
+      "assigned": [
+        "use/external/xinlong/place@第 3 天末图"
+      ],
+      "text": "placeholder ×4",
+      "gallery": "placeholder ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5738257.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        20,
+        21
+      ],
+      "assigned": [
+        "use/external/erdaoqiao/place@正文第 20 图",
+        "use/external/leishenwang/place@正文第 21 图"
+      ],
+      "text": "unavailable ×4",
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5739736.html#:~:text=明永冰川",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        33
+      ],
+      "assigned": [
+        "use/external/mingyong/place@明永冰川第 1 图"
+      ],
+      "text": "placeholder ×4",
+      "gallery": "placeholder ×4"
+    },
+    {
+      "url": "https://www.8264.com/youji/5742037.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".art-content img.lazy, .art-content img.preview",
+      "positions": [
+        5
+      ],
+      "assigned": [
+        "use/external/haba-village/place@正文第 5 图"
+      ],
+      "text": "unavailable ×4",
+      "gallery": "unavailable ×4"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 2 图栈道旁有雪。",
+      "selector": ".wp-caption img",
+      "positions": [
+        2
+      ],
+      "assigned": [
+        "use/external/bitahai/place@正文第 2 图"
+      ],
+      "page": [
+        "1000×667",
+        "1000×667",
+        "360×240",
+        "360×240"
+      ],
+      "files": [
+        "blog-2025-yunnan-day-06-20251210_163317.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 1 图栈道通向木屋。",
+      "selector": ".wp-caption img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/shudu/place@正文第 1 图"
+      ],
+      "page": [
+        "1000×667",
+        "1000×667",
+        "360×240",
+        "360×240"
+      ],
+      "files": [
+        "blog-2025-yunnan-day-06-ling-20251210_141524.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 8 图栈道沿右边崖壁转弯。",
+      "selector": ".wp-caption img",
+      "positions": [
+        8
+      ],
+      "assigned": [
+        "use/external/balagezong/place@正文第 8 图"
+      ],
+      "page": [
+        "675×900",
+        "675×900",
+        "302×402",
+        "302×402"
+      ],
+      "files": [
+        "blog-2025-yunnan-day-07-20251211_154748.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 1 图河湾及山体阴影。",
+      "selector": ".wp-caption img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 1 图",
+        "use/external/jinsha-bend/place@正文第 1 图"
+      ],
+      "page": [
+        "1000×667",
+        "1000×667",
+        "360×240",
+        "360×240"
+      ],
+      "files": [
+        "blog-2025-yunnan-day-08-20251212_101000.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560",
+      "mode": "page",
+      "result": "visible",
+      "note": "第 2 图红栏杆和圆台。",
+      "selector": ".wp-caption img",
+      "positions": [
+        2
+      ],
+      "assigned": [
+        "use/external/jinsha-bend-view/place@正文第 2 图"
+      ],
+      "page": [
+        "675×900",
+        "675×900",
+        "360×480",
+        "360×480"
+      ],
+      "files": [
+        "blog-2025-yunnan-day-08-ling-20251212_100128.jpg"
+      ],
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.cthks.com/20261220/162384",
+      "mode": "gallery",
+      "result": "visible",
+      "note": "第 7 图怒江环绕河滩，第 21 图坡路两侧木楼。",
+      "selector": ".td-post-content img",
+      "positions": [
+        7,
+        21
+      ],
+      "assigned": [
+        "use/article/nujiang-villages/3/external/qiunatong/place@正文第 21 图",
+        "use/external/bing/place@正文第 7 图",
+        "use/external/qiunatong/place@正文第 21 图"
+      ],
+      "gallery": [
+        "1200×900,1200×900",
+        "1200×900,1200×900",
+        "1200×900,1200×900",
+        "1200×900,1200×900"
+      ],
+      "files": [
+        "3229e436f54e45aa83de5ec67f6b24dc~tplv-obj.image",
+        "92038b817bd34a72896f0822effbe0c1~tplv-obj.image"
+      ]
+    },
+    {
+      "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+      "mode": "page",
+      "result": "visible",
+      "note": "正文第 4 图，学生衣襟和身后老师袖口的刺绣。原站固定宽版，手机需横向滚动。 选择器含站标，故取页面第 5 个 img。",
+      "selector": "img",
+      "positions": [
+        5
+      ],
+      "assigned": [
+        "use/illustration/xiaojin-stitches/1@正文第 4 图"
+      ],
+      "page": [
+        "600×335",
+        "600×335",
+        "600×335",
+        "600×335"
+      ],
+      "files": [
+        "1742883638815840.jpg"
+      ]
+    },
+    {
+      "url": "https://www.scph.cn/media/3222216",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3351235",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3351310",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3366608",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3389602",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3390616",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3414227",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3421977",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3422725",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3423561",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3423765",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3423945",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3426342",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3439666",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3446858",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3538861",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3544427",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3553330",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3563071",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3576879",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3576880",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3601089",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3617025",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3623710",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3631365",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3631371",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3631373",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3635231",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3635307",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3639813",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3673856",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3697733",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3732244",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3733680",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3741741",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3759267",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3760092",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3769844",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3772067",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3777539",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3778732",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3842000",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3866197",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3874102",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3880096",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3884348",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3886645",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.scph.cn/media/3887878",
+      "mode": "caption",
+      "result": "unverified",
+      "selector": "img.arco-image-img",
+      "positions": [
+        1
+      ],
+      "caption": "caption ×4",
+      "gallery": "caption ×4"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5293886269561084.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".image-grid img",
+      "positions": [
+        7
+      ],
+      "assigned": [
+        "use/external/qisehai/place@第 7 图"
+      ],
+      "text": "blocked ×4",
+      "gallery": "blocked ×4"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309468019785945.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".image-grid img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/waze/place@第 1 图"
+      ],
+      "text": "blocked ×4",
+      "gallery": "blocked ×4"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5309780285458525.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".image-grid img",
+      "positions": [
+        5
+      ],
+      "assigned": [
+        "use/external/zesangla/observation@第 5 图"
+      ],
+      "text": "blocked ×4",
+      "gallery": "blocked ×4"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5313071343994950.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".image-grid img",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/external/luhuo/place@第 1 图"
+      ],
+      "text": "blocked ×4",
+      "gallery": "blocked ×4"
+    },
+    {
+      "url": "https://www.sina.cn/news/detail/5346785352484784.html",
+      "mode": "text",
+      "result": "unverified",
+      "selector": ".image-grid img",
+      "positions": [
+        2
+      ],
+      "assigned": [
+        "use/illustration/dege-printing-blocks/2@第 18 天横向组图第 2 图"
+      ],
+      "text": "blocked ×4",
+      "gallery": "blocked ×4"
+    },
+    {
+      "url": "https://www.worldjournal.com/wj/story/124749/9303902",
+      "mode": "text",
+      "result": "unverified",
+      "selector": "img[alt*=鶴慶東草海]",
+      "positions": [
+        1
+      ],
+      "assigned": [
+        "use/article/heqing-birdwatcher/2/external/heqing-dongcaohai/place@2025 年秋，从恩来湖起第 9 图",
+        "use/external/heqing-dongcaohai/place@2025 年秋，从恩来湖起第 9 图"
+      ],
+      "text": "noSource ×4",
+      "gallery": "noBody ×4"
+    }
+  ],
+  "supplement": "2026-12-29 另查补采。RC5 的 97 页仅计 rows，另两篇见 additions 和 reader-alternatives-20261229.md。",
+  "additions": [
+    {
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc11",
+      "mode": "page",
+      "result": "visible",
+      "note": "洛绒牛场，長線第 1 图。溪水弯过草地，雪峰下有牛群。",
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        1
+      ],
+      "files": [
+        "img_1340.jpg"
+      ],
+      "assigned": [
+        "use/external/luorong/place@「長線」第 1 图"
+      ],
+      "page": [
+        "1040×1847",
+        "1040×1847",
+        "360×638",
+        "360×638"
+      ],
+      "section": true,
+      "anchorY": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "url": "https://www.cthks.com/20261211/161330",
+      "mode": "gallery",
+      "result": "visible",
+      "note": "清晨的波密县城。第 1 图能看到桥、沿江房屋和低云，第 2 图为街边树木，不代作江岸照。",
+      "selector": ".td-post-content img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image"
+      ],
+      "assigned": [
+        "use/external/bomi/place@正文第 1 图"
+      ],
+      "gallery": [
+        "1280×960",
+        "1280×960",
+        "1280×960",
+        "1280×960"
+      ]
+    }
+  ]
+}

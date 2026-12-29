@@ -35,6 +35,22 @@ for(const entry of entries){
 const first=all.exportJSON();
 assert.equal(writes,keys.length);
 assert.deepEqual(JSON.parse(first),{version:1,keys});
+const renamed=new Set();
+for(const [id,group] of Object.entries(groups)){
+  for(const [former,members] of Object.entries(group.formerGroups||{})){
+    assert.ok(!groups[former]&&!renamed.has(former),'Conflicting former group '+former);
+    renamed.add(former);
+    assert.equal(keyOf(all.entry('group:'+former)),'group:'+id);
+    assert.equal(members.length,new Set(members).size);
+    for(const member of members){
+      const target=group.members.find(item=>item.id===member);
+      assert.ok(target?.place,former+'/'+member);
+      assert.equal(keyOf(all.entry('member:'+former+'/'+member)),'place:'+target.place);
+    }
+  }
+}
+assert.equal(renamed.size,5);
+assert.ok(!all.entry('member:lugu-north/lige-village'),'Unknown keys should stay unknown');
 let linked=0,differentIds=0,members=0;
 const alternateKeys=[];
 for(const [id,group] of Object.entries(groups)){

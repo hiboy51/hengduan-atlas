@@ -75,6 +75,11 @@ saddleReading.append(saddleTitle,saddleIntro,saddleLegend,saddleProfile,saddleFo
 root.querySelector('#ha-place-facts').after(saddleReading);
 let renderedSaddle;
 
+function passLandmark(){
+  if(state.mode!=='places') return null;
+  const member=groupCloseup();
+  return state.place||member?.place||member?.id;
+}
 function passViewFor(id,requested=null){
   if(!Object.hasOwn(passSaddles,id)) return null;
   if(!passSaddles[id]) return 'photo';
@@ -85,16 +90,26 @@ function passViewFor(id,requested=null){
   return viewpoint?'viewpoint':'saddle';
 }
 function setPassView(mode){
-  const id=state.place;
+  const id=passLandmark();
   if(!passSaddles[id]||state.passView===mode&&currentPlaceScale()==='local'||passViewFor(id,mode)!==mode) return;
   navigateAtlas(()=>{
     state.passView=mode;
+    if(state.group){
+      state.placeContext=false;
+      state.localPose=null;
+      updateSaddleUI();
+      updatePlaceLocator();
+      const member=groupCloseup();
+      const pose=mode==='saddle'?saddlePose(id,true):groupPose(state.group,member,true,false,camera);
+      flyToCloseup(pose.values,pose.angle,groupDetailCore(member));
+      return;
+    }
     state.placeRelation=mode==='viewpoint';
     setPlaceScope();
   });
 }
 function currentSaddle(){
-  return state.mode==='places'&&state.passView==='saddle'&&currentPlaceScale()==='local'?passSaddles[state.place]:null;
+  return state.passView==='saddle'&&currentPlaceScale()==='local'?passSaddles[passLandmark()]:null;
 }
 function saddleSide(point,center){
   const [x,z]=world(...point),[cx,cz]=world(...center);
@@ -102,7 +117,7 @@ function saddleSide(point,center){
   return direction[(Math.round(Math.atan2(x-cx,cz-z)*4/Math.PI)+8)%8];
 }
 function updateSaddleUI(){
-  const id=state.mode==='places'?state.place:null;
+  const id=passLandmark();
   const isPass=Object.hasOwn(passSaddles,id);
   const data=passSaddles[id];
   const active=Boolean(currentSaddle());
@@ -127,25 +142,35 @@ function updateSaddleUI(){
     return;
   }
   saddleTitle.textContent='垭口的两条地形剖面';
-  saddleIntro.textContent='顺着山脊望去，垭口是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。';
-  saddleFoot.textContent=data.offset?'剖面中心在距图钉约 '+data.offset+' 米的鞍部低处。':'剖面穿过地图标出的垭口位置。';
-  saddleCoordinate.href=catalogAdditions[id].source;
+  const landmark=catalogAdditions[id]||groupCloseup();
+  saddleIntro.textContent=id==='haizi-mountain'?'南北两侧的山坡之间有一道浅鞍部。图钉标在国道 318 上，公路从鞍部北侧经过。':
+    id==='maerke-pass'?'从图钉沿公路往西北看，路在两侧山肩之间转向西，穿过一处宽缓的凹口。':
+    '从山脊上看，鞍部是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。';
+  saddleFoot.textContent=data.offset?'剖面中心在图钉'+saddleSide(data.center,landmark.point)+'约 '+data.offset+' 米处。':
+    '两条剖面都穿过图钉。';
+  saddleCoordinate.href=landmark.source;
+  for(const {text} of saddleMarkers)markerSlots.delete(text);
   const [pass,a,b]=saddleMarkers;
   pass.text.textContent=data.offset?'鞍部低处':'垭口 · 低处';
   a.text.textContent=saddleSide(data.ridge[0],data.center)+'侧山肩';
   b.text.textContent=saddleSide(data.ridge[1],data.center)+'侧山肩';
 }
+function saddleExtent(id,data){
+  const point=geographicPlaces[id]||groupCloseup().point;
+  return {center:data.center,points:[...data.ridge,...data.cross,point]};
+}
 function saddlePose(id,annotated){
   const data=passSaddles[id];
-  if(!data) return {values:[...uv(...geographicPlaces[id]),152,.86],angle:42};
-  const center=annotated?data.center:geographicPlaces[id];
+  const point=geographicPlaces[id]||groupCloseup().point;
+  if(!data) return {values:[...uv(...point),152,.86],angle:42};
+  const center=annotated?data.center:point;
   const [x,z]=world(...center);
   // A fixed eye side from the source grid keeps orientation stable even
   // if the detailed tile has not yet loaded when the scene opens.
   const eye=world(...data.cross[data.eye]);
   const yaw=Math.atan2(eye[0]-x,eye[1]-z)+.27;
   const angle=40;
-  const zoom=fitMapPoints([...data.ridge,...data.cross,geographicPlaces[id]],center,yaw,angle,annotated?307:248,
+  const zoom=fitMapPoints(saddleExtent(id,data).points,center,yaw,angle,annotated?307:248,
     {vertical:1.35,area:placeCoreKey(id),padY:compactSection.matches?42:67,padX:61});
   return {values:[...uv(...center),zoom,yaw],angle};
 }
@@ -155,11 +180,13 @@ function saddleSamples([start,end],center){
   return [...segment(start,center),...segment(center,end),end];
 }
 function updateSaddleProfile(data){
-  const id=placeCoreKey(state.place);
+  const id=placeCoreKey(passLandmark());
   if(!saddleProfile.hidden||!terrainLayerReady(id)) return;
   const dem=getArea(id);
   if(dem.id!==id) return;
-  const traces=[data.ridge,data.cross].map(points=>saddleSamples(points,data.center).map(point=>triangleHeight(dem,...world(...point))));
+  // Use the same unblended GLO-30 triangles as build_saddles.py. The mesh
+  // fades into the regional terrain at tile edges, including shared cores.
+  const traces=[data.ridge,data.cross].map(points=>saddleSamples(points,data.center).map(point=>triangleHeight(dem,...world(...point),metres)));
   const all=traces.flat();
   const min=Math.min(...all)-8,max=Math.max(...all)+8;
   const lineTraces=traces.map(heights=>heights.map((h,i)=>[12+i*296/(heights.length-1),87-(h-min)*65/(max-min)]));
@@ -183,6 +210,10 @@ function updateSaddleProfile(data){
 }
 
 function drawSaddle(projected,model){
+  if(!saddleControls.hidden){
+    const label=canvas.dataset.mode==='relief'?'仅看地形':'仅看卫星';
+    if(saddleButtons.photo.textContent!==label)saddleButtons.photo.textContent=label;
+  }
   const data=currentSaddle();
   if(data) updateSaddleProfile(data);
   const visible=Boolean(data&&projected&&!model&&camera.zoom>=40);
@@ -191,11 +222,23 @@ function drawSaddle(projected,model){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   saddleMapSvg.setAttribute('viewBox','0 0 '+w+' '+h);
   const points={pass:data.center,a:data.ridge[0],b:data.ridge[1]};
+  const occupied=mapLabelObstacles();
+  function reserve(x,y,r){
+    occupied.push({left:x-r,right:x+r,top:y-r,bottom:y+r});
+  }
+  if(data.offset){
+    const point=geographicPlaces[passLandmark()]||groupCloseup().point;
+    const [x,y]=projected(...uv(...point));
+    reserve(x,y,7);
+  }
   function pathFor(path,nodes){
     let pen=false;
     const commands=path.map(point=>{
       const [x,y]=projected(...uv(...point));
       if(x===-10000||!Number.isFinite(x)||!Number.isFinite(y)){pen=false;return '';}
+      // On narrow screens even one short label can cover the entire
+      // cross-slope trace. Keep both profiles clear of all three labels.
+      reserve(x,y,2);
       const command=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
       pen=true;
       return command;
@@ -204,7 +247,6 @@ function drawSaddle(projected,model){
   }
   pathFor(saddleSamples(data.cross,data.center),saddleCross);
   pathFor(saddleSamples(data.ridge,data.center),saddleRidge);
-  const occupied=mapLabelObstacles();
   saddleMarkers.forEach(({pin,text,kind})=>{
     const [x,y]=projected(...uv(...points[kind]));
     pin.hidden=x<5||x>w-5||y<5||y>h-5;
@@ -212,8 +254,11 @@ function drawSaddle(projected,model){
     pin.style.transform='translate('+x+'px,'+y+'px)';
     text.hidden=false;
     const width=text.offsetWidth,height=text.offsetHeight;
-    const offsets=kind==='pass'?[[-width/2,9],[11,4],[-width-11,4],[-width/2,-height-10]]:
-      [[-width/2,-height-9],[10,-height-7],[-width-10,-height-7],[-width-10,9],[10,9],[-width/2,10]];
+    const offsets=kind==='pass'?[12,20,30,42].flatMap(d=>[
+      [-width/2,d],[-width/2,-height-d],[d,-height/2],[-width-d,-height/2],
+      [d,d],[-width-d,-height-d],[-width-d,d],[d,-height-d]]):
+      [9,18,28,40].flatMap(d=>[[-width/2,-height-d],[d,-height-d],[-width-d,-height-d],
+       [-width-d,d],[d,d],[-width/2,d],[d,-height/2],[-width-d,-height/2]]);
     const boxes=offsets.map(([dx,dy])=>{
       const left=clamp(x+dx,4,Math.max(4,w-width-4)),top=clamp(y+dy,4,Math.max(4,h-height-4));
       return {left,top,right:left+width,bottom:top+height};

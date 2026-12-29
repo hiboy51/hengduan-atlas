@@ -81,15 +81,15 @@ const travelTrails=[
     ['回到小金川往上游','meilong-mouth banshanmen group:xiaojin-valley xiaojin menggu-mouth'],
     ['沿沃日河到理小路口','wori wori-tower chenmazi']]],
   ['lugu-ring','泸沽湖环湖','环泸沽湖 泸沽湖环线 环湖看泸沽湖 泸沽湖环湖线 泸沽湖村落',[
-    ['从南岸山上看湖','group:lugu-south lugu-south-view lugu'],
+    ['从南岸山上看湖','group:lugu-lake lugu-south-view lugu'],
     ['沿南岸向东','daluoshui langfang puluo shekua'],
-    ['在草海过木桥','group:lugu-grass miwa lugu-walking-bridge lugu-dacaohai'],
-    ['桥西北端另去五支洛','group:lugu-houlong wuzhiluo luowa'],
+    ['在草海过木桥','miwa lugu-walking-bridge lugu-dacaohai'],
+    ['桥西北端另去五支洛','wuzhiluo luowa'],
     ['隔着后龙山看另一面','lugu-goddess-bay'],
     ['回桥头向北进镇','lugu-town'],
-    ['沿北岸向西','group:lugu-north dazu luyuan xiaoluoshui nisai'],
+    ['沿北岸向西','dazu luyuan xiaoluoshui nisai'],
     ['从尼塞看山','gemu-peak'],
-    ['转入里格湾','group:lige-bay lige-lookout lige-peninsula lige-village']]],
+    ['转入里格湾','lige-lookout lige-peninsula lige-village']]],
   ['zagunaoriver','汶川至理县','汶川到理县 理县到汶川 威州至理县 杂谷脑河谷 汶理线 桃坪到甘堡',[
     ['从威州溯杂谷脑河','group:zagunao weizhou'],
     ['从桃坪经薛城到甘堡','taoping xuecheng ganbao'],
@@ -208,7 +208,8 @@ function findTrail(query){
 const journeyGuide={
   destinations:[
     ['group:jiuzhai','九寨沟'],['group:siguniang','四姑娘山'],['group:yading','稻城亚丁'],
-    ['group:yulong','玉龙雪山'],['group:meili','梅里雪山'],['ranwu-lake','然乌湖']
+    ['group:yulong','玉龙雪山'],['group:meili','梅里雪山'],['ranwu-lake','然乌湖'],
+    ['group:lijiang-basin','丽江'],['group:jiantang','香格里拉'],['group:lugu-lake','泸沽湖']
   ],
   routes:['small','large','lixiao','diqing','lugu-ring','palung'],
   // Short observations drawn from each stop's existing place or view card.

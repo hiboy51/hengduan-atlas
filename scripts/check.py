@@ -27,7 +27,7 @@ from build_angqu_figure import check_angqu
 from build_pass_roads import check_pass_roads
 from seasonal import crop_bytes
 from photo_sources import validate_attribution
-from source_readers import reviewed_pages
+from source_readers import check_images, reviewed_pages
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -227,10 +227,21 @@ def check_data():
     assert SIGHT_DATA.read_text() == render_sight(sight_profiles()), "Run scripts/build_sight_profiles.py to refresh the sightlines."
     saddles = generate_saddles()
     assert SADDLE_DATA.read_text() == render_saddles(saddles), "Run scripts/build_saddles.py to update the pass cross-sections."
-    print(f"Validated {sum(data is not None for data in saddles.values())} saddle profiles across {len(saddles)} pass entries.")
     group_entries = {"gongga": read_literal("content/gongga-group.js"),
                      **read_literal("content/other-peak-groups.js"),
                      **read_literal("content/travel-groups.js")}
+    # Audit independently of the generator, including secondary classifications
+    # and passes reachable only through a group. A null record is not coverage.
+    passes = {key for key in places if primary_types[key] == "pass" or "pass" in extra_categories.get(key, [])}
+    for group in group_entries.values():
+        for member in group["members"]:
+            if member.get("kind") == "pass" or "pass" in member.get("categories", []):
+                passes.add(member.get("place") or member["id"])
+    assert passes == set(saddles), f"Saddle inventory mismatch: {passes ^ set(saddles)}"
+    for key in passes:
+        section = saddles[key]
+        assert section and len(section["ridge"]) == len(section["cross"]) == 2, f"Missing saddle sections: {key}"
+    print(f"Validated both saddle profiles for all {len(passes)} passes, including group members.")
     group_points = {m["id"]: (m["point"], m.get("area", group["area"])) for group in group_entries.values()
                     for m in group["members"] if not m.get("place")}
     jiuzhai_cores = read_literal("data/terrain/jiuzhai-detail.js")
@@ -304,6 +315,12 @@ def check_data():
         place = core.removeprefix("core-")
         parent = terrain["parent"]
         photo = core_imagery[core]
+        entry = extra.get(place, {})
+        if entry.get("formerName"):
+            assert entry["formerName"] in entry.get("aliases", []), f"Missing former name in search: {place}"
+            assert terrain["label"] == entry["name"], f"Stale core caption: {place}"
+            if parent == "close-" + place:
+                assert elevations[parent]["label"] == entry["name"], f"Stale close-up caption: {place}"
         expected_parent = index[place] if place in index else group_points[place][1]
         assert expected_parent == parent, f"Detail tile linked to the wrong parent: {place}"
         assert terrain["bounds"] == photo["bounds"], f"Misaligned detail layers: {place}"
@@ -519,6 +536,7 @@ def check_data():
     pages = reviewed_pages(PROJECT / "content/source-reader.json")
     cited = {x['url'] for entries in external_photos.values() for x in entries}
     cited.update(x['url'] for entries in illustrations.values() for x in entries.values())
+    check_images(PROJECT / 'docs/material-review', pages, cited)
     assert not pages.keys() - cited, f'Unused original pages: {pages.keys() - cited}'
     assert external_photos.keys() <= places | group_points.keys()
     sightings = set(relations) | {m.get("place", m["id"]) for group in group_entries.values()

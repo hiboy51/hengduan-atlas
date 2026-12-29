@@ -420,7 +420,7 @@
     "categories": [
       "lixiao-route"
     ],
-    "basis": "经结斯乡驻地一带，沿主沟往南出山。",
+    "basis": "理小路沿结斯沟下行，图钉在乡驻地旁的谷底，东坡可辨折返路。",
     "source": "https://www.abazhou.gov.cn/abazhou/c101960/202610/347495d319294ffda567207d1067d878.shtml"
   },
   {
@@ -852,7 +852,7 @@
     "categories": [
       "diqing"
     ],
-    "basis": "小中甸的村屋散在草地上。向北到建塘坝，独克宗的街巷挤在山脚，松赞林寺在城北。再往西北，屋舍渐少，纳帕海湖盆铺展开来。",
+    "basis": "小中甸北面是建塘坝，独克宗和松赞林寺分处城南、城北，纳帕海北岸还可见高山植物园。游线原有站次不变。",
     "source": "https://m.thepaper.cn/baijiahao_25559487"
   },
   {
@@ -860,8 +860,8 @@
     "categories": [
       "diqing"
     ],
-    "basis": "虎跳峡方向上到高原草甸，抵小中甸镇。",
-    "source": "https://m.thepaper.cn/baijiahao_25559487"
+    "basis": "从虎跳峡往北上到小中甸坝。镇街、草甸和弯曲的河道同在坝内。",
+    "source": "https://www.xgll.com.cn/cityMini/site/content/1566620260430102820.html"
   },
   {
     "id": "dukzong",
@@ -1639,7 +1639,7 @@
     "categories": [
       "headwaters"
     ],
-    "basis": "从上游县城看向昂赛峡谷。乡域图钉只作地理参照。",
+    "basis": "沿扎曲往下游看昂赛乡境内的河谷。图钉取乡域代表点。",
     "source": "https://epaper.tibet3.com/qhrb/html/202509/19/content_242222.html"
   },
   {
@@ -2347,12 +2347,12 @@
     "basis": "国道 350 经沃日接陈麻子桥理小路入口。"
   },
   {
-    "id": "group:lugu-south",
+    "id": "group:lugu-lake",
     "categories": [
       "lugu-ring"
     ],
     "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
-    "basis": "从南岸入湖，先辨西南的大洛水，再沿岸向东。"
+    "basis": "从南岸看湖，沿岸向东到草海，后龙山两侧可对照女神湾和草海。北岸从达祖经格姆女神山到里格湾，五段共用一幅中景。"
   },
   {
     "id": "lugu-south-view",
@@ -2403,14 +2403,6 @@
     "basis": "从普洛离岸，过舍垮进盐源。"
   },
   {
-    "id": "group:lugu-grass",
-    "categories": [
-      "lugu-ring"
-    ],
-    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
-    "basis": "取草海南岸至木桥和泸沽湖镇。"
-  },
-  {
     "id": "miwa",
     "categories": [
       "lugu-ring"
@@ -2433,14 +2425,6 @@
     ],
     "source": "https://www.scspc.gov.cn/xfjj/202412/157821.html",
     "basis": "看桥旁与西南侧水道的分布。"
-  },
-  {
-    "id": "group:lugu-houlong",
-    "categories": [
-      "lugu-ring"
-    ],
-    "source": "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf",
-    "basis": "草海北岸在后龙山以南，山的另一侧是女神湾。"
   },
   {
     "id": "wuzhiluo",
@@ -2473,14 +2457,6 @@
     ],
     "source": "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431",
     "basis": "从桥头回到环湖行程，经泸沽湖镇北行。"
-  },
-  {
-    "id": "group:lugu-north",
-    "categories": [
-      "lugu-ring"
-    ],
-    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf",
-    "basis": "由川侧回云南，小洛水与尼塞隔着山嘴。"
   },
   {
     "id": "dazu",
@@ -2521,14 +2497,6 @@
     ],
     "source": "https://society.yunnan.cn/system/2024/10/25/033278959.shtml",
     "basis": "格姆女神山为岸上另看山的支线。"
-  },
-  {
-    "id": "group:lige-bay",
-    "categories": [
-      "lugu-ring"
-    ],
-    "basis": "里格村、半岛和环湖公路观景台共用同一幅十米图，分别标记。",
-    "source": "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
   },
   {
     "id": "lige-lookout",

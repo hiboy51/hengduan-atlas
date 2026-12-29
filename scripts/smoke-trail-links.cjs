@@ -6,8 +6,8 @@ const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkViewport,checkImageDecode,pressFrom}=require('./check-interaction.cjs');
 const args=process.argv.slice(2);
-const {webURL}=require('./atlas-web.cjs');
-const base=webURL(args.find(arg=>!arg.startsWith('--')));
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(args,['--2d','--shots']);
 const relief=args.includes('--2d'),shots=args.includes('--shots');
 const routes=runInNewContext(readFileSync(resolve(__dirname,'../content/exploration-trails.js'),'utf8')+
   '\n;[...travelTrails,...regionalTrails]');
@@ -102,7 +102,7 @@ async function check(browser,width){
       'lijiang-basin','jiantang','nixi-valley','benzilan-valley','baima-roads','deqin-valley','cizhong-valley','hutiao-villages','sanba',
       'chenggan','pihe-valley','fugong-valley','shiyueliang-valley','bing-villages',
       'jianchuan','shaxi','xizhou-shore','heqing-basin','dulong-tunnel','dulong-valley',
-      'lugu-south','lugu-grass','lugu-houlong','lugu-north','lige-bay','yezhi-valley'
+      'lugu-lake','yezhi-valley'
     ]);
     assert.equal(await dialog.locator('[data-kind=cluster]').getAttribute('aria-pressed'),'true');
     await shot('region');
