@@ -1,0 +1,10 @@
+#hengduan-atlas.folio a[data-credit]{
+  cursor:pointer;text-decoration:underline dotted;text-underline-offset:.25em;overflow-wrap:anywhere;
+}
+#hengduan-atlas.folio a[data-credit]::after{content:none}
+#hengduan-atlas.folio .offline-address{
+  display:block;flex:1 0 100%;min-width:0;max-width:100%;white-space:normal;
+  overflow-wrap:anywhere;text-align:left;text-transform:none;user-select:text;-webkit-user-select:text;
+  font:400 min(.86rem,18px)/1.55 system-ui;color:var(--muted);padding-block:.3em;
+}
+#hengduan-atlas.folio .article-references:not(:has(a,cite)){display:none}

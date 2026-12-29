@@ -69,7 +69,10 @@ const saddleFoot=saddleElement('p','saddle-foot');
 const saddleLinks=saddleElement('p','saddle-links');
 const saddleCoordinate=saddleElement('a','','地标位置');
 const saddleDEM=saddleElement('a','','Copernicus GLO-30 高程网格');
+/* @web */
 saddleDEM.href='https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM';
+/* @end-web */
+/* @mobile queueMicrotask(()=>offlineCredit(saddleDEM,gridElevationSources.copernicus[1])); */
 saddleLinks.append(saddleCoordinate,saddleDEM);
 saddleReading.append(saddleTitle,saddleIntro,saddleLegend,saddleProfile,saddleFoot,saddleLinks);
 root.querySelector('#ha-place-facts').after(saddleReading);
@@ -148,7 +151,11 @@ function updateSaddleUI(){
     '从山脊上看，鞍部是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。';
   saddleFoot.textContent=data.offset?'剖面中心在图钉'+saddleSide(data.center,landmark.point)+'约 '+data.offset+' 米处。':
     '两条剖面都穿过图钉。';
+  /* @web */
   saddleCoordinate.href=landmark.source;
+  /* @end-web */
+  /* @mobile offlineCredit(saddleCoordinate,landmark.source);
+  saddleCoordinate.hidden=offlineExpired.has(landmark.source); */
   for(const {text} of saddleMarkers)markerSlots.delete(text);
   const [pass,a,b]=saddleMarkers;
   pass.text.textContent=data.offset?'鞍部低处':'垭口 · 低处';

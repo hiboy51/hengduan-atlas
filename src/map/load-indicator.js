@@ -118,6 +118,7 @@ layerRetry.addEventListener('click',()=>{
   canvas.focus({preventScroll:true});
   queueRender();
 });
+/* @web */
 window.addEventListener('online',()=>{
   for(const [bundle,job] of pendingSceneLayers){
     if(job.failed) pendingSceneLayers.delete(bundle);
@@ -125,3 +126,4 @@ window.addEventListener('online',()=>{
   clearLayerNotice();
   queueRender();
 });
+/* @end-web */

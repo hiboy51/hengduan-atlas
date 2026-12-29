@@ -1,6 +1,8 @@
 
 function startAtlas(opening){
   const root = document.getElementById('hengduan-atlas');
+  /* @mobile include offline-expiry.js */
+  /* @mobile include offline.js */
   const canvas = root.querySelector('canvas');
   const scene = root.querySelector('.scene');
   /* @include src/typography.js */
@@ -633,6 +635,7 @@ function diagram(context,kind){
   }
 }
 function imageFigure(key){
+  /* @mobile if(offlineMissingPhoto(key))return null; */
   const data=photographs[key]||landmarkPhotographs[key]||satellitePlate(key);
   return data?photoFigure(data):null;
 }
@@ -680,12 +683,15 @@ function pairPhotos(figure,second){
   first.setAttribute('aria-haspopup','dialog');
   first.setAttribute('aria-controls',mediaDialog.id);
   let action;
+  /* @web */
   if(second.reader){
     const list=appendPhotoSources(figure,[second],null,figure.lastElementChild);
     action=list.querySelector('a');
     for(const detail of action.children)detail.hidden=true;
     action.setAttribute('aria-label','02 '+right+'，'+action.getAttribute('aria-label'));
   }else{
+  /* @end-web */
+  /* @mobile   { */
     action=document.createElement('button');
     action.type='button';
     action.className='second-photo';
@@ -695,10 +701,14 @@ function pairPhotos(figure,second){
     atlasPhotoViewer.bind(second,action);
     first.after(action);
   }
+  /* @web */
   action.append(label('02',right,second.reader?'原站照片':'图集大图'));
+  /* @end-web */
+  /* @mobile action.append(label('02',right,'图集大图')); */
 }
 // A citation alone never grants permission to display the file.
 function sourceReference(url,label,newTab=false){
+  /* @mobile if(offlineExpired.has(url))return document.createDocumentFragment(); */
   const credit=printedSources[url];
   if(credit){
     const [publisher,day]=credit,cite=document.createElement('cite');
@@ -707,6 +717,7 @@ function sourceReference(url,label,newTab=false){
     return cite;
   }
   const link=document.createElement('a');
+  /* @web */
   link.href=url;
   link.textContent=label;
   if(newTab){
@@ -714,7 +725,10 @@ function sourceReference(url,label,newTab=false){
     link.rel='noopener noreferrer';
   }
   return link;
+  /* @end-web */
+  /* @mobile return offlineCredit(link,url,label); */
 }
+/* @web */
 function appendPhotoSources(host,references,articleLabels=null,before=null){
   if(!references?.length)return;
   const list=document.createElement('ul');
@@ -760,6 +774,8 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
   host.insertBefore(list,before);
   return list;
 }
+/* @end-web */
+/* @mobile function appendPhotoSources(){} */
 function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
   figure.className=kind?'photo landmark-photo':'photo';
@@ -785,12 +801,17 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   atlasPhotoViewer.bind(data,action);
   const caption=document.createElement('figcaption');
   const original=document.createElement('a');
+  /* @web */
   original.href=data.url;original.textContent=data.author+' · '+photoSourceLabel(data);
   original.target='_blank';original.rel='noopener noreferrer';
   if(data.title) original.title=data.title;
   const licence=document.createElement('a');
   licence.href=data.licenseUrl;licence.textContent=data.license;
   licence.target='_blank';licence.rel='noopener noreferrer';
+  /* @end-web */
+  /* @mobile offlineCredit(original,data.url,data.author+' · '+photoSourceLabel(data));
+  if(data.title)original.title=data.title;
+  const licence=offlineCredit(document.createElement('a'),data.licenseUrl,data.license); */
   if(role){
     const label=document.createElement('strong');
     label.className='photo-role';
@@ -801,6 +822,7 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
   const credit=document.createElement('span');
   credit.className='photo-credit';
   credit.append(original,' · ',licence,data.satellite?' · 卫星图':' · '+data.takenOn+photoCopyNote(data));
+  /* @web */
   if(data.original){
     const full=document.createElement('button');
     full.type='button';
@@ -811,6 +833,7 @@ function photoFigure(data,kind=null,role=null,loading='eager'){
     atlasPhotoViewer.bind({...data,online:true},full);
     credit.append(full);
   }
+  /* @end-web */
   caption.append(credit);
   figure.append(action,caption);
   return figure;
@@ -923,8 +946,11 @@ function appendResearchExtent(host){
   }
   const link=document.createElement('a');
   link.className='extent-source';
+  /* @web */
   link.textContent='查看论文图 1 的研究区范围';
   link.href=sources.limits[1];
+  /* @end-web */
+  /* @mobile offlineCredit(link,sources.limits[1],'研究区范围 · 论文图 1'); */
   host.append(list,link,extentButton);
 }
 function rangePosition(id){
@@ -1177,7 +1203,10 @@ function positionRegionLabels(projected,w,h,visible,occupied){
 function positionRangeMarkers(projected,w,h,occupied,reduceRiverLabels){
   // The mobile overview also places its toolbar below the map in portrait.
   // Reserve the actual caption and obstacles, not a second toolbar inside it.
+  /* @web */
   const outsideControls=compactSection.matches&&(h<320||overviewScene());
+  /* @end-web */
+  /* @mobile const outsideControls=compactSection.matches&&(h<320||overviewScene()||root.hasAttribute('data-app-landscape')); */
   const caption=outsideControls?mapIntro.offsetHeight:0;
   const tributary=currentTributary();
   for(const node of rangeLabels.children){
@@ -1382,6 +1411,7 @@ function updateOverviewPlate(){
   // The question belongs with its heading, before the photograph and map action.
   plate.before(description);
   const data=landmarkPhotographs[key]||satellitePlate(key);
+  /* @mobile if(!data||offlineMissingPhoto(key))return; */
   const figure=photoFigure(data,null,null,'lazy');
   const caption=figure.querySelector('figcaption');
   const observation=document.createElement('span');
@@ -1422,6 +1452,7 @@ function renderAtlasArticle(story,place){
       observe.className='article-passage observation';
       observe.innerHTML='<h2>一座山，两条冰川谷</h2><p>从主峰往东看，海螺沟与北面的燕子沟之间隔着一道山脊。沿两条谷地往下，能看到高处连片的冰雪逐渐收窄成冰舌。</p>';
       host.append(observe);
+      /* @mobile if(offlineStalePlaces.has(place))observe.remove(); */
     }
     const addition=catalogAdditions[place];
     let references;
@@ -1446,9 +1477,13 @@ function renderAtlasArticle(story,place){
       const keys={gongga:['officialPeak','climate'],tiger:['tiger','dryValley'],siguniang:['officialPeak'],salt:['people'],hailuo:['ice']};
       references=referenceList(keys[place]||[]);
       const link=document.createElement('a');
+      /* @web */
       link.href=image.source;
+      /* @end-web */
+      /* @mobile offlineCredit(link,image.source); */
       link.textContent='Sentinel-2 · 地标所在图幅 · '+image.acquired;
       references.append(link);
+      /* @mobile if(offlineExpired.has(image.source))link.remove(); */
     }
     const photos=stationPhotos(place).references;
     if(photos.length){
@@ -1501,6 +1536,7 @@ function renderAtlasArticle(story,place){
     scope.append(bounds);
     appendResearchExtent(scope);
     host.append(narrative,guide,landmark,scope,referenceList(article.references));
+    /* @mobile filterOfflineOverview(narrative,guide,landmark,scope); */
     return;
   }
   article.sections.forEach(([name,copy],index)=>{
@@ -1524,6 +1560,7 @@ const columnView=root.querySelector('#ha-column-view');
 /* @include-line content/sight-profiles.js */
 /* @include content/column-library.js */
 /* @include content/column-photo-links.js */
+/* @mobile filterOfflineColumns(); */
 const legacyTopics={climate:'ranges',conservation:'rivers'};
 const columnTopics=Object.keys(columnLibrary);
 const columnHeading=root.querySelector('#ha-column-title');
@@ -1696,6 +1733,7 @@ function openColumn(key,articleId,sectionId){
       if(plate.earlier)frames.unshift(landmarkPhotographs[plate.earlier]);
       if(plate.compare) frames.push(satellitePlate(plate.compare));
       for(const data of frames){
+        /* @mobile if(!data?.src)continue; */
         const photo=photoFigure(data,null,null,'lazy');
         photo.classList.add('field-photo');
         section.append(photo);
@@ -2344,10 +2382,13 @@ function renderReferencePreview(){
       node.append(label+' ');
       for(const [i,href] of (image.sources?.length?image.sources:[image.source]).entries()){
         const a=document.createElement('a');
+        /* @web */
         a.href=href;
         a.textContent=i?' · 图幅 '+(i+1):title;
         a.target='_blank';
         a.rel='noopener noreferrer';
+        /* @end-web */
+        /* @mobile offlineCredit(a,href,i?' · 图幅 '+(i+1):title); */
         node.append(a);
       }
       node.append(' · '+date+' · 约 '+image.step+' 米');
@@ -2413,11 +2454,13 @@ function renderReferencePreview(){
     const core=rendered?.core;
     const baseCredit=root.querySelector('#ha-satellite-credit');
     baseCredit.hidden=model||flat;
+    /* @mobile if(offlineExpired.has('tile/regional'))baseCredit.hidden=true; */
     if(!baseCredit.hidden) setReadout('#ha-base-date',satelliteData.regional.acquired.replace('/',' 至 '));
     const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
       :flat?'二维地形':canvas.dataset.imagery==='close-sanjiangyuan-group'?'源区总图'
       :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'群景局部':group.road&&canvas.dataset.imagery!==group.area?'区域卫星图':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
     setReadout('#ha-map-kind',mapKind);
+    /* @mobile if(!flat&&!model&&!canvas.dataset.imagery&&offlineExpired.has('tile/regional'))setReadout('#ha-map-kind','模拟地形'); */
     const glo90=detail.source==='copernicus-glo90';
     root.querySelector('#ha-core-credit').hidden=!(core||detail.source==='copernicus-glo30');
     root.querySelector('#ha-context-credit').hidden=!glo90;
@@ -2441,12 +2484,18 @@ function renderReferencePreview(){
       const tileId=core?.id||canvas.dataset.imagery;
       if(link.dataset.tile!==tileId){
         link.dataset.tile=tileId;
+        /* @web */
         link.href=currentImagery.source;
+        /* @end-web */
+        /* @mobile offlineCredit(link,currentImagery.source); */
         const otherScenes=root.querySelector('#ha-companion-scenes');
         otherScenes.replaceChildren();
         for(const [index,href] of (currentImagery.sources||[]).slice(1).entries()){
           const companion=document.createElement('a');
+          /* @web */
           companion.href=href;
+          /* @end-web */
+          /* @mobile offlineCredit(companion,href); */
           companion.textContent='图幅 '+(index+2);
           otherScenes.append(' · ',companion);
         }
@@ -2715,6 +2764,7 @@ function renderReferencePreview(){
   }
   root.addEventListener('atlas-themechange',queueRender);
   function queueRender(){
+    /* @mobile if(window.atlasPaused)return; */
     if(mapView.hidden||frame!==undefined) return;
     frame=requestAnimationFrame(now=>{
       if(mapView.hidden){
@@ -2769,8 +2819,11 @@ function renderReferencePreview(){
       }
       nextPose=false;
       if(flight||controlsMoved) holdMapLabels();
+      /* @mobile try{ */
       draw(moveCamera,labelSettleTimer!==undefined);
+      /* @mobile }catch(error){frame=undefined;mobileHost.graphicsLost(error);return} */
       finishAtlasStartup();
+      /* @mobile mobileHost.rendered(); */
       if(!scene.inert) markMapStartup();
       frame=undefined;
       const view=rendererCache.get(canvas);
@@ -2790,6 +2843,7 @@ function renderReferencePreview(){
   initializePlaceLocator();
   syncMobileControls();
   /* @include src/connections.js */
+  /* @mobile filterOfflineReading(); */
   /* @include src/journal.js */
   /* @include src/explore.js */
   /* @include src/saved-places.js */
@@ -2797,11 +2851,14 @@ function renderReferencePreview(){
   /* @include src/nearby.js */
   /* @include src/map/locator-neighbors.js */
   /* @include src/map/locator-groups.js */
+  /* @mobile include session.js */
   initializeAtlasNavigation();
   nationalView.init();
   /* @include src/sheet.js */
   if(mapView.hidden) finishAtlasStartup();
   queueRender();
+  /* @mobile include layout.js */
+  /* @mobile include host.js */
 }
 
 window.atlasOpening.then(data=>{

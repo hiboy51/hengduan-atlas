@@ -20,7 +20,21 @@ OUTPUT = PROJECT / "dist/web/index.html"
 INCLUDE = re.compile(r"/\* @include(-line)? ([^*\s]+) \*/")
 
 
-def expand(path, stack=(), overrides=None):
+# A source section is selected before trimming or expanding nested includes.
+# The web branch remains ordinary JS/HTML and also runs in source-level tests.
+WEB_ONLY = re.compile(r"^[ \t]*/\* @web \*/\n(.*?)^[ \t]*/\* @end-web \*/\n", re.M | re.S)
+MOBILE = re.compile(r"^[ \t]*/\* @mobile (.*?) \*/\n", re.M | re.S)
+
+
+def select_sections(text, mobile):
+    text = WEB_ONLY.sub(r"\1" if mobile is None else "", text)
+    result = MOBILE.sub(lambda m: mobile.section(m[1]) if mobile else "", text)
+    if any(marker in result for marker in ("/* @web", "/* @end-web", "/* @mobile")):
+        raise ValueError("Unmatched atlas build marker")
+    return result
+
+
+def expand(path, stack=(), overrides=None, *, mobile=None):
     if path in stack:
         chain = " → ".join(item.relative_to(PROJECT).as_posix() for item in (*stack, path))
         raise ValueError(f"Recursive include: {chain}")
@@ -29,7 +43,7 @@ def expand(path, stack=(), overrides=None):
         included = (PROJECT / match[2]).resolve()
         if not included.is_relative_to(PROJECT):
             raise ValueError(f"Include outside the project: {match[2]}")
-        result = expand(included, (*stack, path), overrides)
+        result = expand(included, (*stack, path), overrides, mobile=mobile)
         return result.removesuffix("\n") if match[1] else result
 
     if overrides and path in overrides:
@@ -56,6 +70,8 @@ def expand(path, stack=(), overrides=None):
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"
         return "const " + name + "=" + json.dumps(links, ensure_ascii=False, separators=(",", ":")) + ";"
     text = path.read_text(encoding="utf-8")
+    if path.is_relative_to(PROJECT / "src"):
+        text = select_sections(text, mobile)
     # Preserve line numbers and all literals. Only trim leading indentation
     # in our own scripts without templates or continued strings. Do it before
     # resolving includes so vendor code and embedded assets are not rewritten.
@@ -95,13 +111,15 @@ PHOTO_MANIFEST = PROJECT / "data/imagery/landmark-photos.json"
 PHOTO_SCRIPT = PROJECT / "data/imagery/landmark-photo-runtime.js"
 
 
-def landmark_photo_runtime(destination):
+def landmark_photo_runtime(destination, *, mobile=None):
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))
     for key, info in photos.items():
         validate_attribution(info)
         # As with external links, retain the capture evidence in the checked
         # source manifest. The reader needs the date and the complete credit.
         del info["dateEvidence"]
+        if mobile:
+            mobile.prepare_photo(info)
         payload = (PHOTO_MANIFEST.parent / "landmark-photos" / (key + ".webp")).read_bytes()
         info["src"] = asset(destination, "photo-" + key, "webp", payload)
     return "const landmarkPhotographs=" + json.dumps(photos, ensure_ascii=False, separators=(",", ":")) + ";"
@@ -211,25 +229,28 @@ def include_preview(page, destination):
                         f'width="440" height="440" src="data:image/webp;base64,{encoded}">')
 
 
-def streaming_page(destination):
+def streaming_page(destination, *, mobile=None):
     overrides, locations = streaming_assets(destination)
-    overrides[PHOTO_SCRIPT] = landmark_photo_runtime(destination)
+    overrides[PHOTO_SCRIPT] = landmark_photo_runtime(destination, mobile=mobile)
     vendor = PROJECT / "vendor/three-runtime.js"
     app = PROJECT / "src/atlas.js"
-    page = expand(ENTRY)
+    if mobile:
+        overrides.update(mobile.overrides())
+    page = expand(ENTRY, overrides=overrides, mobile=mobile)
     # The first style is the interactive atlas. The cover styles stay inline.
     before, css = page.split("<style>", 1)
     css, after = css.split("</style>", 1)
     page = before + '<style id="ha-atlas-style"></style>' + after
     # Keep the credits in the atlas and the full audit records in the sources.
     for source in ("data/imagery/satellite-rims.json", "content/external-landmark-photos.js", "content/column-photo-links.js"):
-        overrides[PROJECT / source] = expand(PROJECT / source)
+        if PROJECT / source not in overrides:
+            overrides[PROJECT / source] = expand(PROJECT / source)
     files = {PROJECT / "data/terrain" / name: ("bundle", "bytes") for name in DETAIL_ELEVATION}
     files[PHOTO_SCRIPT] = ("src",)
     pack = overview_pack(destination, overrides, css,
                          [PROJECT / "data/imagery" / file for file in DETAIL_IMAGERY], files)
     overrides[PROJECT / "data/imagery/photographs.js"] = story_photographs(destination)
-    executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides)).encode("utf-8")
+    executable = (expand(vendor) + ";\n" + expand(app, overrides=overrides, mobile=mobile)).encode("utf-8")
     digest = hashlib.sha256(executable).hexdigest()[:12]
     filename = f"atlas-{digest}.js"
     (destination / "tiles" / filename).write_bytes(executable)
@@ -263,7 +284,8 @@ def streaming_page(destination):
         raise ValueError("Unexpected startup tile path")
     def links(routes):
         return json.dumps({key: indices[url] for key, url in routes.items()}, separators=(",", ":"))
-    startup = ((PROJECT / "src/startup-network.js").read_text()
+    network = PROJECT / "src/startup-network.js"
+    startup = (select_sections(network.read_text(encoding="utf-8"), mobile)
                .replace("ATLAS_OVERVIEW_PACK", json.dumps(pack, separators=(",", ":")))
                .replace("ATLAS_LAYER_STEMS", json.dumps(stems, separators=(",", ":")))
                .replace("ATLAS_CLOSEUP_LINKS", links(targets))
@@ -276,7 +298,8 @@ def streaming_page(destination):
     # The HTML shell and interactive runtime start downloading in parallel.
     preload = f'<link rel="preload" as="script" href="tiles/{filename}">'
     page = page.replace("</title></head>", "</title>" + preload + startup + "</head>", 1)
-    return include_preview(page, destination)
+    page = include_preview(page, destination)
+    return mobile.shell(page) if mobile else page
 
 
 def main():

@@ -100,6 +100,7 @@ const atlasSound=(()=>{
   function activity(){
     if(!context)return;
     clearTimeout(idleTimer);
+    /* @mobile if(window.atlasAudioPaused){context.suspend().catch(()=>{});return} */
     if(document.hidden)context.suspend().catch(()=>{});
     // Let a muted loop finish its release before freezing the audio clock.
     else if(!enabled.music&&!enabled.cue)idleTimer=setTimeout(()=>context.suspend().catch(()=>{}),180);
@@ -134,6 +135,7 @@ const atlasSound=(()=>{
     sync();
     try{
       context??=new AudioContext();
+      /* @mobile toggle.setAttribute('data-audio-started',''); */
       if(!mix){
         mix=createAtlasMix(context);
         updateVolume();
@@ -147,6 +149,7 @@ const atlasSound=(()=>{
       prepare();
     }catch{fail()}
   });
+  /* @mobile include audio.js */
   document.addEventListener('visibilitychange',activity);
   window.addEventListener('pagehide',()=>context?.suspend().catch(()=>{}));
   window.addEventListener('pageshow',activity);

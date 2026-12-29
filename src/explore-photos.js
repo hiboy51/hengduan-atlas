@@ -3,7 +3,11 @@
 function stationPhotos(id){
   const place=landmarkPhotographs[id]||(id==='tiger'?photographs.river:null);
   // e.g. jinsha-bend-view names a separate station overlooking jinsha-bend.
+  /* @web */
   const view=Object.hasOwn(viewpointRelations,id+'-view')?null:landmarkPhotographs[id+'-view'];
+  /* @end-web */
+  /* @mobile const station=id+'-view';
+  const view=Object.hasOwn(viewpointRelations,station)||offlineExpired.has('view/'+station)?null:landmarkPhotographs[station]; */
   const both=Boolean(place&&(place.alsoObservation||place.url===view?.url));
   const references=Object.hasOwn(landmarkExternalPhotos,id)
     ?landmarkExternalPhotos[id].filter(item=>item.supplement||(!both&&
@@ -16,8 +20,12 @@ function matchesPhotoRole(item,role){
   return role==='any'||item.role===role||item.role==='both';
 }
 const photoRoles={any:'不限',place:'地点照',observation:'观景照'};
+/* @web */
 const photoMedia={inline:'页内可看',has:'全部来源',links:'仅外链',none:'无实拍'};
+/* @end-web */
+/* @mobile const photoMedia={inline:'有实拍',none:'无实拍'}; */
 function photoSelection(role,media){
+  /* @mobile if(media==='has')media='inline'; */
   if(!Object.hasOwn(photoRoles,role)||!Object.hasOwn(photoMedia,media))return null;
   return {role,media};
 }

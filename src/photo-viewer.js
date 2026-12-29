@@ -1,5 +1,8 @@
 function photoSourceLabel(data){
+  /* @web */
   if(data.satellite)return '原图与出处';
+  /* @end-web */
+  /* @mobile if(data.satellite)return '影像出处'; */
   if(data.sourceType==='unsplash')return '转载自 Unsplash';
   if(data.sourceType==='flickr')return '转载自 Flickr';
   if(data.sourceType==='peopo')return '转载自 PeoPo《'+data.title+'》';
@@ -17,6 +20,7 @@ const atlasPhotoViewer=(()=>{
   const footer=get('.media-details'),zoom=get('[data-media-scale]');
   const frames=new WeakMap();
   const status=get('.media-original-status'),error=get('.media-error');
+  /* @web */
   let originalRequest=null,originalUrl=null;
   // Only a reviewed file may replace the local preview, and only on request.
   // Keep the same frame and pan position until the original has decoded.
@@ -55,6 +59,7 @@ const atlasPhotoViewer=(()=>{
       if(originalRequest===controller)originalRequest=null;
     }
   }
+  /* @end-web */
   let zoomed=false,pointer=null,opened=null,dimensions=null,entry=null,leaving=false;
   function layout(keepCenter=true){
     if(!mediaDialog.open||!dimensions)return;
@@ -131,14 +136,18 @@ const atlasPhotoViewer=(()=>{
     dimensions=[image.naturalWidth,image.naturalHeight];
     zoom.disabled=false;
     error.hidden=true;
+    /* @web */
     if(entry?.online&&!originalRequest)status.hidden=Boolean(originalUrl);
+    /* @end-web */
     layout();
   }
   image.addEventListener('load',loaded);
   image.addEventListener('error',()=>{
     if(!mediaDialog.open||!image.complete||image.naturalWidth)return;
     zoom.disabled=true;
+    /* @web */
     if(originalRequest)return;
+    /* @end-web */
     status.hidden=true;
     error.hidden=false;
   });
@@ -152,11 +161,15 @@ const atlasPhotoViewer=(()=>{
     if(restoreFocus&&opened?.isConnected)opened.focus({preventScroll:true});
     opened=null;
     dimensions=null;
+    /* @web */
     originalRequest?.abort();
     originalRequest=null;
+    /* @end-web */
     image.removeAttribute('src');
+    /* @web */
     if(originalUrl)URL.revokeObjectURL(originalUrl);
     originalUrl=null;
+    /* @end-web */
   }
   function requestClose(event){
     event.preventDefault();
@@ -188,16 +201,24 @@ const atlasPhotoViewer=(()=>{
     get('.media-subject').textContent=data.caption;
     get('.media-byline').textContent=data.author+' · '+credit;
     const source=get('.media-link');
+    /* @web */
     source.href=data.url;
+    /* @end-web */
+    /* @mobile offlineCredit(source,data.url); */
     source.textContent=photoSourceLabel(data);
     source.title=data.title||'';
+    /* @web */
     get('.media-license').href=data.licenseUrl;
+    /* @end-web */
+    /* @mobile offlineCredit(get('.media-license'),data.licenseUrl); */
     get('.media-license').textContent=data.license;
     mediaDialog.showModal();
     footer.scrollTop=0;
     setScale(Boolean(token.enlarged));
     if(image.complete)loaded();
+    /* @web */
     if(data.online)loadOriginal(data);
+    /* @end-web */
     if(zoomed){
       stage.scrollLeft=token.x*(stage.scrollWidth-stage.clientWidth);
       stage.scrollTop=token.y*(stage.scrollHeight-stage.clientHeight);

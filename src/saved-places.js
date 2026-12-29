@@ -105,6 +105,7 @@ function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStor
     if(result.ok)recent=null;
     return {...result,key};
   }
+  /* @web */
   function combine(text,save){
     const data=decode(text);
     if(!data.ok)return data;
@@ -114,6 +115,7 @@ function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStor
     const result=save?apply(storage,next):{ok:true};
     return {...result,keys:data.keys,added,duplicates:data.count-added,missing:missing(data.keys)};
   }
+  /* @end-web */
   // Serialize user actions across tabs where Web Locks are available.
   async function edit(action){
     let started=false;
@@ -135,8 +137,10 @@ function createSavedPlaces(entries,resultKey,getStorage=()=>globalThis.localStor
     add:key=>change(key,'add'),
     remove:key=>change(key,'remove'),
     move:(key,step)=>step===1||step===-1?change(key,step):fail('invalid'),
+    /* @web */
     preview:text=>combine(text,false),
     merge:text=>combine(text,true),
     exportJSON(){read();return encode(keys)}
+    /* @end-web */
   };
 }

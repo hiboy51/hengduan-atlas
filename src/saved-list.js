@@ -37,6 +37,7 @@ const savedList=(()=>{
     <ol></ol>
     <p class="saved-empty">打开一个地标或一组群景，在介绍下方点「加入清单」。</p>
     <p class="saved-storage"></p>
+    /* @web */
     <p class="saved-update" hidden aria-live="polite"></p>
     <div class="saved-files">
       <button type="button" data-saved-export>导出清单</button>
@@ -50,14 +51,19 @@ const savedList=(()=>{
         <button type="button" data-saved-merge>合并清单</button>
       </div>
     </div>`;
+    /* @end-web */
+    /* @mobile `; */
   dialog.append(sheet);
   const find=selector=>sheet.querySelector(selector);
   const back=find('[data-saved-back]'),edit=find('[data-saved-edit]'),list=find('ol');
   const undo=find('[data-saved-undo]'),message=find('.saved-feedback span');
+  /* @web */
   const fileIn=find('[data-saved-import]'),fileOut=find('[data-saved-export]');
   const update=find('.saved-update');
   const preview=find('.saved-preview'),confirm=find('[data-saved-merge]'),cancel=find('[data-saved-cancel]');
   let editing=false,scroll=0,selection=null,fileText=null,reading=0;
+  /* @end-web */
+  /* @mobile let editing=false,scroll=0,selection=null; */
   const active=()=>!sheet.hidden;
   const describe=key=>model.entry(key)?.name||key;
   const currentKey=()=>{
@@ -65,6 +71,7 @@ const savedList=(()=>{
     if(state.place)return model.keyFor({id:state.place});
     if(state.group)return model.keyFor({id:state.group,group:selectedGroup(),member:selectedGroupMember()});
   };
+  /* @web */
   const warning=({issue,keys,pending})=>{
     if(!issue)return '';
     if(!keys.length){
@@ -77,6 +84,8 @@ const savedList=(()=>{
   };
   const fileError=error=>error==='size'?'文件上限为 128 KiB，清单最多 1024 处。':
     error==='version'?'清单版本不兼容，请选择版本 1 的文件。':'没能读入清单，请选择从图集导出的 JSON 文件。';
+  /* @end-web */
+  /* @mobile include offline-saved.js */
   function sync(){
     const snapshot=model.snapshot(),{keys,pending}=snapshot,key=currentKey(),added=key&&model.has(key);
     open.querySelector('span').textContent='我的清单'+(keys.length?' '+keys.length:'');
@@ -92,6 +101,7 @@ const savedList=(()=>{
     message.textContent=text;
     undo.hidden=!removed;
   }
+  /* @web */
   function closePreview(){
     reading++;
     preview.hidden=true;
@@ -99,12 +109,17 @@ const savedList=(()=>{
     fileIn.hidden=false;
     preview.querySelector('ul').replaceChildren();
   }
+  /* @end-web */
   function clear(){
     editing=false;
     selection=null;
+    /* @web */
     update.hidden=true;
+    /* @end-web */
     inform();
+    /* @web */
     closePreview();
+    /* @end-web */
   }
   function show(on){
     sheet.hidden=!on;
@@ -120,10 +135,15 @@ const savedList=(()=>{
     edit.hidden=!keys.length;
     edit.textContent=editing?'完成':keys.length===1?'整理清单':'调整顺序';
     edit.setAttribute('aria-pressed',String(editing));
+    /* @web */
     fileOut.hidden=!keys.length;
+    /* @end-web */
     find('.saved-empty').hidden=Boolean(keys.length);
+    /* @web */
     const note=warning(snapshot)||'清单保存在这个浏览器里。';
     find('.saved-storage').textContent=note+(missing.length?'其中 '+missing.length+' 处未收录，导出时会保留。':'');
+    /* @end-web */
+    /* @mobile find('.saved-storage').textContent=storageNote(snapshot); */
     for(const [index,key] of keys.entries()){
       const row=document.createElement('li'),entry=model.entry(key);
       row.dataset.savedEntry=key;
@@ -238,6 +258,7 @@ const savedList=(()=>{
     event.preventDefault();
     buttons[to[event.key]]?.focus();
   });
+  /* @web */
   fileOut.addEventListener('click',()=>{
     const blob=new Blob([model.exportJSON()],{type:'application/json'});
     const a=document.createElement('a');
@@ -303,6 +324,7 @@ const savedList=(()=>{
       back.focus({preventScroll:true});
     }finally{confirm.disabled=false}
   });
+  /* @end-web */
   addEventListener('storage',event=>{
     if(event.key!==null&&event.key!==model.storageKey)return;
     model.refresh();
@@ -313,6 +335,7 @@ const savedList=(()=>{
       const i=Array.from(list.children).indexOf(row);
       const control=['up','down','remove'].map(action=>'[data-saved-'+action+']')
         .find(selector=>focused?.matches(selector))||'[data-saved-visit]';
+      /* @web */
       const changed=!preview.hidden;
       // The preview may contain obsolete duplicate counts. Re-check on the next file choice.
       if(changed){
@@ -323,6 +346,9 @@ const savedList=(()=>{
       render();
       if(changed)fileIn.focus();
       else if(i>=0){
+      /* @end-web */
+      /* @mobile render();
+      if(i>=0){ */
         const index=model.snapshot().keys.indexOf(row.dataset.savedEntry);
         // Keep the action on its place, even if another tab inserted a row above.
         if(index>=0)focusRow(index,control);

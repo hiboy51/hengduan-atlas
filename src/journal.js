@@ -136,10 +136,13 @@ function angquFigure({caption,description,stations}){
     map.append(saddleSvgElement('circle',{cx,cy,r:4.2}));
     label(name||catalogAdditions[id].name,x,y,'station');
   }
+  /* @web */
   const credit=saddleElement('a','','© OpenStreetMap contributors · ODbL 1.0\u00a0↗');
   credit.href=root.querySelector('#ha-osm-credit').href;
   credit.target='_blank';
   credit.rel='noopener noreferrer';
+  /* @end-web */
+  /* @mobile const credit=offlineCredit(document.createElement('a'),root.querySelector('#ha-osm-credit').dataset.credit,'© OpenStreetMap contributors · ODbL 1.0'); */
   figure.append(saddleElement('figcaption','',caption),key,map,credit);
   return figure;
 }
@@ -179,9 +182,12 @@ function sightProfileFigure({key,caption,legend}){
     chart.append(row,saddleElement('small','',summary));
   }
   const credit=saddleElement('a','','Copernicus GLO-30 · 剖面取自 90 米网格');
+  /* @web */
   credit.href=saddleDEM.href;
   credit.target='_blank';
   credit.rel='noopener noreferrer';
+  /* @end-web */
+  /* @mobile offlineCredit(credit,gridElevationSources.copernicus[1]); */
   chart.append(credit);
   return chart;
 }
@@ -228,13 +234,19 @@ function fieldChartFigure({observations,source,caption,limit,step,decimals,note,
   explanation.textContent=note;
   const link=document.createElement('a');
   link.textContent=sourceLabel;
+  /* @web */
   link.href=source[1];
   link.target='_blank';
   link.rel='noopener noreferrer';
+  /* @end-web */
+  /* @mobile offlineCredit(link,source[1]); */
   figure.append(axis,explanation,link);
   if(licenseUrl){
     const license=link.cloneNode(false);
+    /* @web */
     license.href=licenseUrl;
+    /* @end-web */
+    /* @mobile offlineCredit(license,licenseUrl); */
     const version=new URL(licenseUrl).pathname.split('/').filter(Boolean).at(-1);
     license.textContent='CC BY '+version;
     figure.append(license);

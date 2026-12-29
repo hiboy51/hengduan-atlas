@@ -504,7 +504,11 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     count.setAttribute('aria-hidden','true');
     button.append(count);
   }
+  /* @web */
   const photo=landmarkPhotographs[exploreCovers[kind]]||satellitePlate(exploreCovers[kind]);
+  /* @end-web */
+  /* @mobile const key=exploreCovers[kind];
+  const photo=offlineMissingPhoto(key)?null:landmarkPhotographs[key]||satellitePlate(key); */
   if(photo){
     const image=document.createElement('img');
     image.alt=photo.alt;
@@ -518,9 +522,12 @@ for(const [kind,label] of Object.entries(exploreLabels)){
     for(const [caption,url] of [[label+' · '+attribution,photo.url],[photo.license,photo.licenseUrl]]){
       const link=document.createElement('a');
       link.textContent=caption;
+      /* @web */
       link.href=url;
       link.target='_blank';
       link.rel='noopener noreferrer';
+      /* @end-web */
+      /* @mobile offlineCredit(link,url); */
       credit.append(link,' ');
     }
     exploreDialog.querySelector('details').append(credit);

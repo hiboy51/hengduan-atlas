@@ -32,7 +32,10 @@ const nationalView=(()=>{
   function load(){
     if(layer)return Promise.resolve(layer);
     if(loading)return loading;
+    /* @web */
     const request=startup.request||fetch(root.dataset.national).then(response=>{
+    /* @end-web */
+    /* @mobile const request=startup.request||offlineDownload(root.dataset.national,()=>{}).then(response=>{ */
       if(!response.ok)throw Error('national relief');
       return response.arrayBuffer();
     });

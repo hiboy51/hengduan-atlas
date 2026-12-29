@@ -628,7 +628,7 @@ def check_page(page, runtime):
         print("Skipped JavaScript syntax validation because Node.js is unavailable.")
 
 
-def check_overview(index, page, runtime):
+def check_overview(index, page, runtime, *, mobile=None):
     # Verify the smaller first transfer against the uncompressed fallback and
     # the original atlas, independently of the JS unpacker.
     manifest = json.loads(re.search(r"const pack=(\{[^;]+\});", page)[1])
@@ -662,7 +662,11 @@ def check_overview(index, page, runtime):
     assert all(isinstance(json.loads(word), str) for word in words)
     header = re.sub(r'\x00(\d+)\x00', lambda m: words[int(m[1])], encoded)
     info = json.loads(header, object_hook=read_path)
-    assert info['css'] == expand(ENTRY).split('<style>', 1)[1].split('</style>', 1)[0]
+    shell = expand(ENTRY, overrides=mobile.overrides() if mobile else None, mobile=mobile)
+    assert info['css'] == shell.split('<style>', 1)[1].split('</style>', 1)[0]
+    if mobile:
+        for selector in ('.photo-pair', '.shot-label', '.print-source'):
+            assert selector in info['css'], f"Missing offline photo style: {selector}"
     layers = {}
     for key, length, n in info['planes']:
         restored = bytearray(length)
@@ -712,6 +716,11 @@ def check_overview(index, page, runtime):
     sources = [PROJECT / (name + '.js') for name in PACKED_SOURCES]
     sources.append(PROJECT / 'data/imagery/satellite-rims.json')
     for path in sources + [PROJECT / 'data/imagery' / name for name in DETAIL_IMAGERY]:
+        if mobile and path.name in ('external-landmark-photos.js', 'column-photo-links.js'):
+            # A credited photograph and a link to a publisher have different rights.
+            key = 'columnPhotoLinks' if path.name == 'column-photo-links.js' else 'landmarkExternalPhotos'
+            assert info[key] == {}, f'Online photo listed in offline overview: {key}'
+            continue
         declaration, body = expand(path).split('=', 1)
         key = declaration.split()[-1]
         expected = json.loads(body.strip().removesuffix(';'))
@@ -731,6 +740,8 @@ def check_overview(index, page, runtime):
     for record in credits.values():
         assert record['dateEvidence'] and record['takenOn']
         del record['dateEvidence']
+        if mobile:
+            record.pop('original', None)
     linked = {'landmarkPhotographs': credits}
     for name in DETAIL_ELEVATION:
         declaration, body = (PROJECT / 'data/terrain' / name).read_text().split('=', 1)
@@ -751,7 +762,7 @@ def check_overview(index, page, runtime):
     return len(packed), len(raw)
 
 
-def check_streaming_build(index):
+def check_streaming_build(index, *, mobile=None):
     page = index.read_text(encoding="utf-8")
     assert index.stat().st_size <= 80 * 1024, "The initial HTML shell exceeds 80 KiB."
     assert 'class="atlas-startup-image"' in page, "Missing inline startup map preview."
@@ -760,10 +771,12 @@ def check_streaming_build(index):
     runtime = (index.parent / entry[1]).read_bytes()
     assert hashlib.sha256(runtime).hexdigest().startswith(entry[2]), "Runtime digest mismatch."
     script = runtime.decode("utf-8")
-    packed, legacy = check_overview(index, page, script)
+    packed, legacy = check_overview(index, page, script, mobile=mobile)
     common = len(runtime) + index.stat().st_size
-    assert runtime and common + packed <= 2700 * 1024, "Compressed overview exceeds 2700 KiB."
-    assert common + legacy <= 4 * 1024 * 1024, "Fallback overview exceeds 4 MiB."
+    if mobile is None:
+        # These limits cover network transfers on the public website.
+        assert runtime and common + packed <= 2700 * 1024, "Compressed overview exceeds 2700 KiB."
+        assert common + legacy <= 4 * 1024 * 1024, "Fallback overview exceeds 4 MiB."
     print(f'Overview verified against source. First transfer {common+packed:,} bytes, fallback {common+legacy:,} bytes.')
     check_page(page, script)
     page += script
@@ -828,7 +841,8 @@ def check_streaming_build(index):
     for name in photo_paths | plates | scenes | {shade, national} | icons:
         payload = (index.parent / name).read_bytes()
         assert hashlib.sha256(payload).hexdigest()[:12] == Path(name).stem.rsplit("-", 1)[1], name
-    print(f"Web HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")
+    kind = "Offline" if mobile else "Web"
+    print(f"{kind} HTML, {len(bundles)} tiles and {len(photo_paths)} photo assets validated.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,11 @@
   // when a host applies transfer compression or omits Content-Length.
   async function download(path,report,signal){
     const backdrop=/^tiles\/(regional|overview-context)-/.test(path);
+    /* @web */
     const response=await fetch(path,{priority:backdrop?'low':'auto',signal});
+    /* @end-web */
+    /* @mobile if(typeof path!=='string'||!/^tiles\/[a-z0-9-]+-[a-f0-9]{12}\.(?:bin|json|webp)$/.test(path))throw Error('Unknown atlas path');
+    const response=await fetch(path,{mode:'same-origin',redirect:'error',credentials:'omit',signal}); */
     if(!response.ok) throw new Error('Map data '+response.status);
     if(!response.body||typeof TransformStream!=='function') return response;
     let loaded=0;

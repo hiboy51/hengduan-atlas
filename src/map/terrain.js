@@ -364,9 +364,13 @@ function setUniforms(material,values){
   for(const [name,value] of Object.entries(values)) material.uniforms[name].value=value;
 }
 function createRenderer(canvas){
+  /* @web */
   const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+  /* @end-web */
+  /* @mobile const context=new URLSearchParams(location.search).get('flat')==='1'?null:canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true}); */
   if(!context) return null;
   const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  /* @mobile if(renderer.debug)renderer.debug.onShaderError=()=>mobileHost.graphicsLost(new Error("WebGL shader failed")); */
   // Three queries this limit lazily. Query it before the first terrain draw
   // so the first satellite image need not wait for already queued GL work.
   const opticalAnisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -707,6 +711,7 @@ function deferBackdrop(view,area){
   return camera.zoom<5||Boolean(destination&&(destination.texture||!destination.settled));
 }
 function getOptical(view,area){
+  /* @mobile if(offlineExpired.has(area.credit?'rim/'+area.credit:'tile/'+area.id))return null; */
   const imagery=area.image?area:satelliteData[area.id];
   if(!imagery?.image){
     if(imagery?.bundle) requestSceneLayer(imagery.bundle,({image})=>{
