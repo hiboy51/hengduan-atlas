@@ -1,19 +1,39 @@
-# 穿行横断 · Android 首版开发计划
+# 穿行横断 · A 方案与 Android 首版开发计划
 
-**2026-12-29 · A 方案已选定，尚未开发。** 本地功能分支 `codex/feature/android-app` 从 `main` 的 `v0.34.0`（`8af2b4e`）起步。本次仅登记计划。开发、候选验收、邀请分发和正式发布分别记录，当前没有 APK、真机成绩或发布授权。
+**2026-12-29 · 已选定共用图集核心和各平台原生容器，首期只做 Android。** 本地功能分支 `codex/feature/android-app` 从 `main` 的 `v0.34.0`（`8af2b4e`）起步。目前只完成规划，没有移动端工程、安装包、真机成绩或发布授权。参见[多端开发与版本管理建议](multi-platform-workflow.md)。
 
 **首版要验证的体验**　第一次打开就能断网读图。从庄房村沿路看到凉台沟，横过手机看山谷，打开专题再回到地图。系统返回能一步步走回来。切出去接电话、升级应用后重新打开，仍能找到刚才的位置。
 
-## 1　范围与分工
+## 1　共用什么，分开做什么
 
-采用 **Kotlin 单 Activity + 系统 WebView + 随 APK 分发的本地图集**。读图、探索、专题和清单共用现有网页逻辑，继续用 Three.js、WebGL 2 和二维坡影。首版仅面向 Android 手机、自用和小范围邀请。全原生重写、iOS、在线读图、单独下载地图包与增量更新均不排期。
+**图集核心只维护一份。** 网页继续直接运行。Android 首版用 Kotlin 单 Activity 和系统 WebView 加载随 APK 分发的本地图集。以后做 iOS 时，以 Swift 和 [WKWebView](https://developer.apple.com/documentation/webkit/wkwebview) 为候选，复用同一套图集逻辑和离线资源格式。首期不创建 iOS 工程、不引入额外跨平台框架，也不安排 iOS 发布。
 
-| 由谁负责 | 首版工作 | 边界 |
+| 范围 | 共用部分 | 平台各自负责 |
 |---|---|---|
-| 图集网页 | 地图、相机、搜索、阅读、返回记录、主题、声音和本机清单 | 保留网页版本的原有入口、数据和链接。Android 不提供清单导入、导出、文件选择和相关提示 |
-| Kotlin 容器 | 本地资源映射、系统栏和手势边缘、系统返回、前后台管理、恢复及更新界面 | 原生层不重建另一套图集导航。读图主路径不增加确认页或常驻工具栏 |
-| 原生更新模块 | 进入检查、手动检查、签名验证、前台下载、系统覆盖安装、重新打开后的版本核对 | 仅此模块能访问指定发布服务。没有每日任务、后台轮询、推送或统计 |
-| 构建与发布 | 从同一份图集源码生成 Android 专用资源，核对许可、完整性和体积，签署独立 APK | 现有网页构建、候选、站点发布只产出网页版。Android 单独制包、验收和分发 |
+| 地图和阅读 | `src/` 中的 Three.js、WebGL 2、二维坡影、相机、探索、搜索、专题、主题和横竖布局 | 系统栏、安全区、屏幕可用尺寸、渲染进程异常和设备兼容性 |
+| 内容和图片 | `content/`、`data/` 的数据、稳定标识、资料时限、署名和按用途筛选规则 | 网页保留原站和在线原片。移动离线包只收录获准离线分发的资源，每个平台制包时核对许可 |
+| 导航和状态 | 一套图集历史、返回顺序、阅读位置、清单数据格式和音频偏好 | 宿主处理系统手势、键盘、原生弹窗、音频焦点或中断、生命周期与本机持久化。设备间不自动同步 |
+| 更新和发布 | 图集只提供进入「关于」的意图和保存现场的能力 | 网页走站点发布。Android 由原生模块检查、下载和安装 APK。未来 iOS 单独走测试与商店渠道，不接入 APK 更新器 |
+
+### 平台接口
+
+核心只依赖页面事件和宿主提供的能力。Android 的接口名、资源域名、安装权限和未来 iOS 的 WebKit 对象都留在各自的适配代码中。构建时明确区分网页和移动离线包。网页无需原生宿主，继续走现有浏览器路径。移动端即使未收到宿主回应或接口不兼容，也保持离线限制和文件入口关闭，不能转成网页模式。平台差异集中处理，地图、专题与清单不按设备名称或 User-Agent 分叉。
+
+| 交互 | 图集核心 | 宿主 |
+|---|---|---|
+| 页面就绪 | 报告接口版本、内容版本及可恢复状态 | 回传支持的能力和可用区域。缺可选能力时隐藏对应入口，必需接口不兼容时给出可重试的提示 |
+| 返回 | 主动报告能否返回。收到已提交的返回动作时只处理一层，并回报结果 | 先处理系统或原生层。手势取消不发送返回，同一请求只处理一次，到根页交还系统 |
+| 可见性与布局 | 根据有效视口重排，按可见性暂停或恢复绘制与声音 | 通知前后台和可用区域变化。安全区只扣一次，旋转不新增导航记录 |
+| 保存与恢复 | 生成带格式版本的状态，校验地点、相机和文章锚点后恢复 | 在本机保存最近有效记录，待页面就绪后交还。忽略旧页面迟到的消息 |
+| 关于与更新 | 只请求显示宿主提供的关于页面 | 版本信息、检查方式、网络、签名和安装均由宿主决定。页面不能指定安装地址、文件或命令 |
+
+**离线资源约定**　共用生成步骤先输出 `index.html`、`tiles/` 和资源清单。清单记录格式版本、内容标识、相对路径、大小、类型、SHA-256 与适用的资料期限。包内引用和恢复记录使用相对路径或稳定标识，不带 Android 域名、设备绝对路径或原生对象。每个平台只在装入应用时决定资源根地址。平台筛选造成的差异随包登记。资源清单与第 6 节用于升级的签名版本清单分别维护。
+
+**未来 iOS 的验证范围**　单独立项后再评估 [WebKit 本地资源处理](https://developer.apple.com/documentation/webkit/wkurlschemehandler)和[脚本消息](https://developer.apple.com/documentation/webkit/wkscriptmessagehandler)。先在 iPhone 实测本地 `fetch`、解压、图片、离线存储和大幅纹理，再测安全区、侧滑取消、音频中断与进程恢复。用同一条理小路路径比对结果。WebKit [支持 WebGL 2](https://webkit.org/blog/11989/new-webkit-features-in-safari-15/)，图集性能和兼容性仍需真机验证。拟用 [TestFlight](https://developer.apple.com/testflight/) 邀请测试，公开前按 [App Store 审核指南](https://developer.apple.com/app-store/review/guidelines/)复核更新方式和应用体验。
+
+### Android 首版边界
+
+首版面向 Android 手机、自用和小范围邀请。适配横竖屏、系统返回和必要的前后台管理。保留本机清单，去掉导入导出、文件选择和相关提示。联网只用于应用内自更新。只在进入应用和手动操作时检查更新，没有每日任务、后台轮询、推送或统计。全原生重写、在线读图、单独下载地图包和增量更新均不排期。
 
 **暂定工程参数**　Android 10（API 29）起测，按实际受邀设备、系统 WebView 能力和 GPU 回归结果确定最低版本。编译和目标 SDK、AndroidX 版本在开工时选定并锁定。开发调试包独立使用测试应用 ID 和证书。首个长期使用的邀请包发出前，确定正式应用 ID、签名密钥保管方式、递增的 `versionCode` 和渠道。计划将来覆盖升级为公开版的邀请包，从第一版就使用相同的应用 ID 和正式签名。网页版本只用于追查内容来源。
 
@@ -29,14 +49,14 @@
 
 ## 3　实施顺序
 
-所有阶段均在同一功能分支完成。下列文件和目录是未来改动范围。按可独立验收和撤回的边界分批提交，每批记录输入提交、设备与 WebView 版本、结果和未过项。
+下表仅安排 Android 首版。共用接口与 Android 实现分批提交，均在现有功能分支完成。下列文件和目录是未来改动范围。按可独立验收和撤回的边界分批提交，每批记录输入提交、设备与 WebView 版本、结果和未过项。
 
 | 阶段 | 计划交付 | 完成条件 |
 |---|---|---|
-| 0　先验证两项风险 | 用本地调试包验证总览、卫星近景和二维降级。用同一测试证书、两个递增版本验证覆盖安装和重开 | 飞行模式首次启动能读图。至少在一台目标真机记录安装授权、确认和重开路径。若三维不可用或系统拦截安装，先定位原因再估后续工作 |
-| 1　离线图集 | 拟在 `android/` 放宿主工程，在 `scripts/` 增加独立的打包与资源核验入口，共用源码按平台启用对应功能 | 全量资源核对通过，实拍与筛选一致，读图零外联，清单可保存，Android 没有文件入口。网页原功能不变 |
-| 2　系统适配 | 横竖布局、手势返回、前后台切换和现场恢复 | 主路径、手势取消、旋转、进程被回收、深浅色和大字号都通过。三维与二维分别记录 |
-| 3　应用内更新 | 关于入口、签名清单、前台下载、完整性校验、安装和跨版恢复 | 用本地受控的 HTTPS 测试源走通两版升级。拒绝、断网、损坏包、存储不足均能回到旧版。合并清单和成品权限符合要求 |
+| 0　先验证两项风险 | 先用最小页面验证本地资源、消息往返与缺少宿主时的网页路径。用调试包验证总览、卫星近景和二维降级。用同一测试证书、两个递增版本验证覆盖安装和重开 | 飞行模式首次启动能读图。至少在一台目标真机记录安装授权、确认和重开路径。若三维不可用或系统拦截安装，先定位原因再估后续工作 |
+| 1　离线图集 | 拟在 `android/` 放宿主工程，在 `scripts/` 生成和核验可复用的离线资源。Android 构建只负责装入资源和接入宿主 | 全量资源核对通过，实拍与筛选一致，读图零外联，清单可保存，Android 没有文件入口。网页原功能不变 |
+| 2　系统适配 | 按第 1 节接口接入横竖布局、手势返回、前后台切换和现场恢复 | 主路径、手势取消、旋转、进程被回收、深浅色和大字号都通过。三维与二维分别记录 |
+| 3　应用内更新 | Android 原生关于页、签名清单、前台下载、完整性校验、安装和跨版恢复 | 用本地受控的 HTTPS 测试源走通两版升级。拒绝、断网、损坏包、存储不足均能回到旧版。合并清单和成品权限符合要求 |
 | 4　邀请候选 | 固定版本和签名，形成设备结果表、资源与包摘要、权限报告、已知限制和回退办法 | 网页回归、Android 真机、使用者验收分别留证。待托管和邀请范围确认并获授权后分发 |
 
 **阶段 0 先测旧版 WebView**　[启动脚本](../src/startup-network.js)在进入三维或二维之前就使用 `Object.hasOwn`。在目标机上验证脚本能解析、总览可解码、受限消息接口可用，并实际收到页面就绪信号。仅缺解压能力时走 raw 数据。必需能力缺失或脚本未启动时，显示可恢复的兼容提示，提供检查系统 WebView 后重试的路径，避免无限加载。记录最低验证通过的 WebView 版本。
@@ -47,12 +67,12 @@
 
 ## 4　打包、加载和联网隔离
 
-1. **在源码生成阶段分流。** 复用 [构建脚本](../scripts/build.py)和[总览打包逻辑](../scripts/overview_pack.py)。Android 资源在单独的空目录生成，再接入 Gradle 生成的 assets。不得从开发用 `dist/web/` 混拷旧文件，不提交构建产物。输出入口、相对路径、大小、摘要和来源版本清单。比对最终 APK 的图集目录与资源清单，缺失、多余或摘要不符都须报告。两种构建分开回归。
-2. **保留现有按需加载。** 用 [WebViewAssetLoader](https://developer.android.com/develop/ui/views/layout/webapps/load-local-content) 映射到固定的 `https://appassets.androidplatform.net/assets/atlas/index.html`。保留 `tiles/` 相对路径、散列文件名、查询与片段导航。随包保留三个二进制文件，分别是全国地势、gzip 总览和 raw 总览。按[启动代码](../src/startup-network.js)原样交付二进制，避免 gzip 被重复解压。分别测支持和不支持 `DecompressionStream` 的路径、资源缺失和校验失败。
+1. **在源码生成阶段分流。** 复用 [构建脚本](../scripts/build.py)和[总览打包逻辑](../scripts/overview_pack.py)。按第 1 节的离线资源约定在空目录生成内容。Android 构建用 Gradle 将核验后的资源放入应用 assets。不得从开发用 `dist/web/` 混拷旧文件，不提交构建产物。输出入口、相对路径、大小、摘要和来源版本清单。比对最终 APK 的图集目录与资源清单，缺失、多余或摘要不符都须报告。两种构建分开回归。
+2. **保留现有按需加载。** 仅在 Android 容器中用 [WebViewAssetLoader](https://developer.android.com/develop/ui/views/layout/webapps/load-local-content) 映射到固定的 `https://appassets.androidplatform.net/assets/atlas/index.html`。保留 `tiles/` 相对路径、散列文件名、查询与片段导航。随包保留三个二进制文件，分别是全国地势、gzip 总览和 raw 总览。按[启动代码](../src/startup-network.js)原样交付二进制，避免 gzip 被重复解压。分别测支持和不支持 `DecompressionStream` 的路径、资源缺失和校验失败。
 3. **关掉图集网络。** 只允许受信的本地页面及其包内资源，资源未命中返回本地错误，避免回落公网。禁止远程脚本、跨站框架、任意跳转、文件访问与网页申请设备权限。验证本地 `fetch` 正常，保留包内预览所需的本地 `blob:` 和 `data:` 图像，分别测试主文档、子资源和重定向。图集的本地 HTTPS 映射与真实外联分开计数。检查 [首页](../src/index.html)、[专题](../src/journal.js)和[地图](../src/atlas.js)生成的署名、资料和许可外链。Android 用可离线阅读的出处和必要的完整地址替换不可用的跳转。普通链接、新窗口和恢复页面均不得外联、外跳或留死按钮，网页链接保持原样。
 4. **先处理主线新增的在线图片。** 在各类文件写入前按用途核查许可，分别覆盖地标照片、总览里的外部记录和总览之后生成的专题照片。最终再查 APK 内没有被排除的图片。检查 [在线原片](../src/photo-viewer.js)、[原站阅读器](../src/source-reader.js)和[探索实拍筛选](../src/explore-photos.js)。同步处理原片替换、原站弹窗、并列入口、图注、筛选计数和旧历史恢复。内嵌图可放大，纯外部图不留空按钮，摄影作者和必要授权说明随适用图片保留。对照[实拍双图样本](../scripts/smoke-photo-pairs.cjs)，冷嘎措保留本地图，洛绒牛场两幅本地图分别验证。
 5. **本机清单保留一个来源。** 使用固定来源的 DOM 存储与 [`hengduan.saved-places.v1`](../src/saved-places.js)，保留增删、排序、撤销和旧标识兼容。在 [清单界面](../src/saved-list.js)移除 Android 端文件选择、下载、合并预览及错误提示中的导出引导。检查 `snapshot().persistent` 和 `pending`，以重开后能读回为准。写入失败要提示未保存，保留内存修改，不覆盖损坏的旧记录。卸载或清除数据可能丢失清单。
-6. **限制原生交互。** [消息接口](https://developer.android.com/reference/androidx/webkit/WebViewCompat)只接收指定本地来源的主框架消息，验证类型和大小。允许报告页面就绪、能否返回、保存状态和请求显示关于界面。原生可通知可见性、返回和恢复。网页不能传入下载地址、任意文件路径或安装命令。能力缺失时不启用宽泛的脚本接口，记录受影响的 WebView 版本。[原生桥接安全说明](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges)
+6. **限制原生交互。** 用 AndroidX 实现第 1 节约定。[消息接口](https://developer.android.com/reference/androidx/webkit/WebViewCompat)只接收指定本地来源的主框架消息，验证类型和大小。能力缺失时不启用宽泛的脚本接口，记录受影响的 WebView 版本。[原生桥接安全说明](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges)
 
 ## 5　横竖屏、返回与恢复
 
@@ -67,7 +87,7 @@
 
 同一进程优先沿用已有历史。冷恢复只重建已验证的来处，不照搬失效的 `navigationDepth` 数值。找不到原条目时按旧标识映射、有效上级、总览的顺序退回。手势返回与页面返回共用同一结果。稳定状态下的原路往返、回收后的恢复深度和跨版后的恢复深度分开记录。
 
-## 6　更新、权限与发布
+## 6　Android 更新、权限与发布
 
 **只计划声明 [`INTERNET`](https://developer.android.com/reference/android/Manifest.permission#INTERNET) 和 [`REQUEST_INSTALL_PACKAGES`](https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES)。** 首次启动、读图、检查更新零授权弹窗。直接请求 HTTPS，不预读网络状态。无需文件、相册、定位、通知、开机、常驻服务、唤醒锁、精确闹钟和悬浮窗权限。用[合并清单](https://developer.android.com/build/manage-manifests)和 [`apkanalyzer manifest permissions`](https://developer.android.com/tools/apkanalyzer) 双查，解释并清理依赖引入的额外系统权限。
 
@@ -77,7 +97,7 @@
 4. **授权与安装。** 校验通过后，在前台检查 [安装来源许可](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())。未获准时保存现场和目标文件，再打开本应用的安装来源设置。返回后复查许可和文件，获准后继续安装，拒绝后不循环请求。优先用 [FileProvider](https://developer.android.com/reference/androidx/core/content/FileProvider) 将单个 APK 临时只读授权给已核实的[系统安装器](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/PackageInstaller/AndroidManifest.xml#60)。使用 `ACTION_VIEW`，保留系统成功页显示[打开入口](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository.kt#L859-L867)的机会。无可确认的系统组件时选用 [PackageInstaller.Session](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)，在前台处理系统确认。一次只选一条路径，不绕过用户拒绝或系统拦截。
 5. **重开与清理。** 安装前再次保存现场和目标版本。[覆盖安装通常会结束旧进程](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setDontKillApp(boolean))，且 [Android 限制后台启动](https://developer.android.com/guide/components/activities/secure-bal)。优先验证自动回到新版。未自动打开时，点安装完成页的「打开」，没有该按钮就点图集图标。新版核对实际版本，再恢复地点、镜头、清单、设置和阅读进度，清理旧安装包与待安装记录。旧版重开不误报安装成功。临时包、凭证和安装状态排除在[备份和设备迁移](https://developer.android.com/identity/data/autobackup)之外。
 
-**分发建议**　GitHub Releases 留存签名原件，国内入口提供同一份 APK 和签名清单。小范围邀请优先私有仓库和受控下载，若需限制下载资格，由服务端签发短时地址。国内节点和下载域名尚未决定，候选包括内地或香港对象存储，按配置条件及移动、联通、电信的实际下载和续传结果选择。先回读每个地址的文件与证书，再发布版本清单。问题版本停发并撤回推荐，已升级用户用更高版本号修复。公开前另核分发、资料授权和地图相关要求。
+**Android 分发建议**　邀请包如需转入正式渠道，按[渠道切换步骤](multi-platform-workflow.md)验证旧版能收到升级且保留本机清单。GitHub Releases 留存签名原件，国内入口提供同一份 APK 和签名清单。小范围邀请优先私有仓库和受控下载，若需限制下载资格，由服务端签发短时地址。国内节点和下载域名尚未决定，候选包括内地或香港对象存储，按配置条件及移动、联通、电信的实际下载和续传结果选择。先回读每个地址的文件与证书，再发布版本清单。问题版本停发并撤回推荐，已升级用户用更高版本号修复。公开前另核分发、资料授权和地图相关要求。
 
 ## 7　验收表
 
@@ -85,6 +105,7 @@
 
 | 项目 | 目标与实测方式 |
 |---|---|
+| 共用边界 | 同一份移动离线资源在两种本地路径下走通第 2 节路径，核对相对资源、旧状态恢复和返回层数。用测试宿主模拟能力缺失、重复返回、旧消息与不兼容状态。断开宿主通信时，移动离线包仍无外联、文件入口或安装能力。关闭原生更新入口后图集仍可用。网页无桥接也可用。此项不能替代 iOS 真机验收 |
 | 离线与权限 | 飞行模式全新安装后首次打开，遍历有效入口与专栏。联网复测并记录真实外联，读图模块为零，仅原生更新模块访问许可地址。核对两项系统权限及拒绝授权后可读 |
 | 体积和速度 | 完整 APK 暂以 ≤160 MiB 为目标，超过 180 MiB 复核构成。记录下载、安装和升级峰值空间。每机至少 30 次进程冷启，到首帧可交互中位数 ≤2.5 秒、P95 ≤4 秒。另记首次启动和更新源超时 |
 | 地图与稳定性 | 搜索 P95 ≤150 毫秒，选地标到目标图幅稳定 P95 ≤2 秒，各测至少 30 次。拖动缩放时 ≥95% 帧间隔 ≤33.3 毫秒。连续 30 分钟跨图幅浏览，无崩溃、无响应或不可恢复黑屏，记录应用、渲染进程和图形内存峰值。[首屏标记](../src/atlas.js)中的 `atlas-map-interactive` 只在三维触发，二维按实际坡影绘出且可操作单测 |
@@ -93,4 +114,4 @@
 | 更新 | 版本清单正文 ≤10 KiB，手动检查总等待 ≤8 秒。测试弱网、损坏包、错证书、空间不足、断点、取消安装、授权页进程回收。用同签名两个版本实测升级。按机型分列自动打开、点「打开」、点桌面图标，后两项不计作自动重启 |
 | 网页保护 | 实施时运行 `python3 scripts/material_dates.py`、`python3 scripts/build.py`、`python3 scripts/check.py`。按[功能候选流程](release-workflow.md)覆盖 `release-smoke`、`exploration`、`trails`、`chapters` 及涉及的移动布局、实拍、清单和阅读返回。桌面与手机实走现有网页，另测 Android 真机 |
 
-**下一次开工先做阶段 0。** 先记录三维首屏、二维退路和两版覆盖安装的真机证据，再确定最终支持范围、工期和邀请测试设备。在[开发计划](exploration-roadmap.md)更新进度。按[仓库流程](release-workflow.md)将候选证据和人工验收关联到冻结的提交，验收与发布授权分开记录。
+**下一次开工先做阶段 0。** 先定资源清单和最小接口，实测三维首屏、二维回退和两个版本间的覆盖安装。根据真机结果确定最终支持范围、工期和邀请测试设备。在[开发计划](exploration-roadmap.md)更新进度。按[仓库流程](release-workflow.md)将候选证据和人工验收关联到冻结的提交，验收与发布授权分开记录。
