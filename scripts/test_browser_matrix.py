@@ -68,7 +68,22 @@ map-labels
 paper-labels
 dense-groups
 satellite-seams --desktop
-satellite-seams --mobile""".splitlines()
+satellite-seams --mobile
+test-satellite-footprint
+saddles all --2d
+source-reader --2d
+photo-filters
+photo-filters --2d
+photo-original
+yala-views
+siguniang
+journal
+journey-guide
+trail-links
+settlement-routes --lixiao
+check-saved-catalog
+destinations
+destinations --2d""".splitlines()
 
 
 def commands(suite):
@@ -80,7 +95,7 @@ def commands(suite):
             script, *args = line.split()
             if not (ROOT / script).is_file():
                 raise ValueError(script)
-            if script.startswith('scripts/smoke-') and args.pop(0) != 'WEB':
+            if (script.startswith('scripts/smoke-') or script == 'scripts/test-satellite-footprint.cjs') and args.pop(0) != 'WEB':
                 raise ValueError(line)
             yield ' '.join([Path(script).stem.removeprefix('smoke-'), *args])
 
@@ -88,6 +103,14 @@ def commands(suite):
 class BrowserMatrix(unittest.TestCase):
     def test_smoke_is_one_script(self):
         self.assertEqual(list(commands('release-smoke')), ['release'])
+
+    def test_data_includes_live_edges_and_profiles(self):
+        self.assertCountEqual(list(commands('content')), [
+            'landmark-elevations', 'landmark-photos', 'source-reader',
+            'added-atlas-landmarks', 'genie-south', 'test-satellite-footprint',
+            'satellite-seams --desktop', 'satellite-seams --mobile',
+            'saddles mobile', 'saddles desktop', 'saddles all --2d',
+        ])
 
     def test_all_paths_once(self):
         self.assertEqual(len(set(SUITES)), len(SUITES))
@@ -107,7 +130,7 @@ class BrowserMatrix(unittest.TestCase):
                         self.assertEqual(suite, 'content-photos', 'Keep photo coverage in its own suite')
         self.assertEqual(Counter(checks), Counter(REQUIRED))
         for device, parts in shards.items():
-            self.assertTrue(parts, device)
+            self.assertEqual(len(parts), {'desktop': 8, 'mobile': 4}[device], device)
             count = len(parts)
             self.assertEqual(sorted(parts), [(i, count) for i in range(1, count + 1)], device)
 

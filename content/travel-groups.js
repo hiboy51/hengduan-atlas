@@ -301,7 +301,8 @@ const travelGroups ={
         "detailAngle": 39,
         "detailZoom": 244,
         "label": "昂赛乡 · 扎曲河谷",
-        "mapLabel": "昂赛乡",
+        "mapLabel": "扎曲河谷",
+        "aliases": ["昂赛乡", "昂赛峡谷", "扎曲河谷"],
         "kind": "site",
         "point": [
           95.614794,
@@ -1501,8 +1502,8 @@ const travelGroups ={
       {
         "id": "jiesi",
         "place": "jiesi",
-        "label": "结斯乡",
-        "kind": "town",
+        "label": "结斯沟",
+        "kind": "site",
         "section": "小金 · 顺沟下行",
         "overviewPriority": true
       },
@@ -1985,7 +1986,7 @@ const travelGroups ={
     ]
   },
   "lijiang-basin": {
-    "title": "丽江坝的三座古镇",
+    "title": "丽江 · 三座古镇与拉市海",
     "area": "close-lijiang",
     "lead": "从大研经黑龙潭向北，束河、白沙先后出现在玉龙雪山南麓。坝子西边还有一道山梁，过了山梁，拉市镇和拉市海才一起露出来。",
     "aliases": [
@@ -1995,7 +1996,9 @@ const travelGroups ={
       "一城两镇",
       "白沙古镇",
       "束河古镇",
-      "拉市海"
+      "拉市海",
+      "丽江坝的三座古镇",
+      "丽江坝群景"
     ],
     "members": [
       {
@@ -2159,9 +2162,9 @@ const travelGroups ={
     ]
   },
   "jiantang": {
-    "title": "小中甸到建塘坝",
+    "title": "香格里拉 · 从小中甸到纳帕海",
     "area": "close-jian-tang",
-    "lead": "小中甸的村屋散在草地上。向北到建塘坝，独克宗的街巷挤在山脚，松赞林寺在城北。再往西北，屋舍渐少，纳帕海湖盆铺展开来。",
+    "lead": "从小中甸坝向北，越过山梁就是建塘坝。独克宗古城在城南，松赞林寺在城北。往西北看，纳帕海的湿地一直铺到高山植物园脚下。",
     "aliases": [
       "建塘",
       "中甸",
@@ -2169,14 +2172,16 @@ const travelGroups ={
       "香格里拉市",
       "独克宗",
       "纳帕海",
-      "建塘镇"
+      "建塘镇",
+      "小中甸到建塘坝",
+      "建塘群景"
     ],
     "members": [
       {
         "id": "xiaozhongdian",
         "place": "xiaozhongdian",
-        "label": "小中甸镇",
-        "kind": "town",
+        "label": "小中甸坝",
+        "kind": "site",
         "overviewPriority": true
       },
       {
@@ -2199,6 +2204,12 @@ const travelGroups ={
         "label": "纳帕海",
         "kind": "lake",
         "overviewPriority": true
+      },
+      {
+        "id": "botanic",
+        "place": "botanic",
+        "label": "高山植物园",
+        "kind": "site"
       }
     ],
     "sources": [
@@ -2209,6 +2220,10 @@ const travelGroups ={
       [
         "从虎跳峡到香格里拉的实走记录",
         "https://club.m.autohome.com.cn/bbs/threadowner/214b6644c5351688/107228459-1.html"
+      ],
+      [
+        "春城晚报 · 香格里拉高山植物园",
+        "https://www.ccwb.cn/content/202610/23/c930465.html"
       ]
     ]
   },
@@ -3331,19 +3346,66 @@ const travelGroups ={
       ]
     ]
   },
-  "lugu-south": {
-    "title": "大洛水与南岸村落",
+  "lugu-lake": {
+    "title": "泸沽湖 · 从南岸到里格湾",
     "area": "close-lugu",
-    "lead": "从南岸山坡俯看，西边的房子围着一块向湖面伸出的平地，那是大洛水。沿岸向东，蒗放和普洛分居湖湾两头。到普洛，去舍垮的路就离开了水边。",
+    "lead": "泸沽湖东岸，后龙山把女神湾和大草海隔开。山脊西北侧是开阔的湖面，东南侧的水道穿过草丛，走婚桥横跨其上。沿北岸向西看，里格村东边有一条窄窄的陆地伸进湖里，连着里格半岛。",
     "aliases": [
+      "泸沽湖",
+      "泸沽湖环湖群景",
+      "泸沽湖沿岸",
+      "泸沽湖草海",
+      "大洛水与南岸村落",
+      "泸沽湖南岸",
+      "泸沽湖南岸群景",
       "大洛水",
       "大落水",
       "蒗放",
       "普洛",
       "舍垮",
       "宁蒗",
-      "泸沽湖村落"
+      "泸沽湖村落",
+      "从密洼村到泸沽湖镇",
+      "走婚桥与草海",
+      "走婚桥与草海群景",
+      "大草海",
+      "走婚桥",
+      "草海南岸",
+      "密洼村",
+      "泸沽湖镇",
+      "盐源",
+      "五支洛、洛洼北与女神湾",
+      "后龙山两侧",
+      "后龙山两侧群景",
+      "后龙山",
+      "五支洛",
+      "洛洼北",
+      "女神湾",
+      "草海北岸",
+      "从达祖到格姆女神山",
+      "泸沽湖北岸",
+      "泸沽湖北岸群景",
+      "达祖",
+      "格姆女神山",
+      "泸源崖",
+      "尼塞",
+      "小落水",
+      "小洛水",
+      "里格村与半岛",
+      "里格湾",
+      "里格湾群景",
+      "里格村",
+      "里格半岛",
+      "里格观景台",
+      "泸沽湖里格湾"
     ],
+    "formerGroups": {
+      "lugu-south": ["lugu-south-view", "lugu", "daluoshui", "langfang", "puluo", "shekua"],
+      "lugu-grass": ["miwa", "lugu-walking-bridge", "lugu-dacaohai", "lugu-town"],
+      "lugu-houlong": ["wuzhiluo", "luowa", "lugu-goddess-bay"],
+      "lugu-north": ["dazu", "luyuan", "xiaoluoshui", "nisai", "gemu-peak"],
+      "lige-bay": ["lige-lookout", "lige-peninsula", "lige-village"]
+    },
     "members": [
       {
         "id": "lugu-south-view",
@@ -3353,7 +3415,8 @@ const travelGroups ={
         "overviewPriority": true,
         "labelSide": "left",
         "target": "lugu",
-        "mapLabel": "南岸观景点"
+        "mapLabel": "南岸观景点",
+        "section": "南岸的村落"
       },
       {
         "id": "lugu",
@@ -3361,7 +3424,8 @@ const travelGroups ={
         "label": "泸沽湖",
         "kind": "lake",
         "overviewPriority": true,
-        "labelSide": "right"
+        "labelSide": "right",
+        "section": "南岸的村落"
       },
       {
         "id": "daluoshui",
@@ -3369,31 +3433,167 @@ const travelGroups ={
         "label": "大洛水村",
         "kind": "town",
         "overviewPriority": true,
-        "labelSide": "left"
+        "labelSide": "left",
+        "section": "南岸的村落"
       },
       {
         "id": "langfang",
         "place": "langfang",
         "label": "蒗放村",
         "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "left"
+        "labelSide": "left",
+        "section": "南岸的村落"
       },
       {
         "id": "puluo",
         "place": "puluo",
         "label": "普洛村",
         "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "right"
+        "labelSide": "right",
+        "section": "南岸的村落"
       },
       {
         "id": "shekua",
         "place": "shekua",
         "label": "舍垮村",
         "kind": "town",
+        "labelSide": "right",
+        "section": "南岸的村落"
+      },
+      {
+        "id": "miwa",
+        "place": "miwa",
+        "label": "密洼村",
+        "kind": "town",
+        "labelSide": "left",
+        "section": "大草海与走婚桥"
+      },
+      {
+        "id": "lugu-walking-bridge",
+        "place": "lugu-walking-bridge",
+        "label": "走婚桥",
+        "kind": "site",
         "overviewPriority": true,
-        "labelSide": "right"
+        "labelSide": "right",
+        "section": "大草海与走婚桥"
+      },
+      {
+        "id": "lugu-dacaohai",
+        "place": "lugu-dacaohai",
+        "label": "大草海",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "section": "大草海与走婚桥"
+      },
+      {
+        "id": "lugu-town",
+        "place": "lugu-town",
+        "label": "泸沽湖镇",
+        "kind": "town",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "section": "大草海与走婚桥"
+      },
+      {
+        "id": "wuzhiluo",
+        "place": "wuzhiluo",
+        "label": "五支洛村",
+        "kind": "town",
+        "labelSide": "right",
+        "section": "后龙山两侧"
+      },
+      {
+        "id": "luowa",
+        "place": "luowa",
+        "label": "洛洼北村",
+        "kind": "town",
+        "labelSide": "left",
+        "section": "后龙山两侧"
+      },
+      {
+        "id": "lugu-goddess-bay",
+        "place": "lugu-goddess-bay",
+        "label": "泸沽湖女神湾",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "mapLabel": "女神湾",
+        "section": "后龙山两侧"
+      },
+      {
+        "id": "dazu",
+        "place": "dazu",
+        "label": "达祖村",
+        "kind": "town",
+        "labelSide": "right",
+        "section": "北岸与格姆女神山"
+      },
+      {
+        "id": "luyuan",
+        "place": "luyuan",
+        "label": "泸源崖",
+        "kind": "viewpoint",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "categories": [
+          "site"
+        ],
+        "target": "gemu-peak",
+        "section": "北岸与格姆女神山"
+      },
+      {
+        "id": "xiaoluoshui",
+        "place": "xiaoluoshui",
+        "label": "小洛水村",
+        "kind": "town",
+        "labelSide": "right",
+        "section": "北岸与格姆女神山"
+      },
+      {
+        "id": "nisai",
+        "place": "nisai",
+        "label": "尼塞村",
+        "kind": "town",
+        "labelSide": "right",
+        "section": "北岸与格姆女神山"
+      },
+      {
+        "id": "gemu-peak",
+        "place": "gemu-peak",
+        "label": "格姆女神山",
+        "kind": "peak",
+        "overviewPriority": true,
+        "labelSide": "left",
+        "section": "北岸与格姆女神山"
+      },
+      {
+        "id": "lige-lookout",
+        "place": "lige-lookout",
+        "label": "里格观景台",
+        "kind": "viewpoint",
+        "labelSide": "right",
+        "target": "lige-peninsula",
+        "mapLabel": "里格观景台",
+        "section": "里格湾"
+      },
+      {
+        "id": "lige-peninsula",
+        "place": "lige-peninsula",
+        "label": "里格半岛",
+        "kind": "site",
+        "overviewPriority": true,
+        "labelSide": "right",
+        "mapLabel": "里格半岛",
+        "section": "里格湾"
+      },
+      {
+        "id": "lige-village",
+        "place": "lige-village",
+        "label": "里格村",
+        "kind": "town",
+        "labelSide": "left",
+        "section": "里格湾"
       }
     ],
     "sources": [
@@ -3408,63 +3608,6 @@ const travelGroups ={
       [
         "盐源县林草局 · 舍垮村与草海南岸",
         "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
-      ]
-    ]
-  },
-  "lugu-grass": {
-    "title": "从密洼村到泸沽湖镇",
-    "area": "close-lugu-walking-bridge",
-    "lead": "南岸的密洼村和北面的镇区之间，是大草海。从密洼向东找一道斜穿草丛的木桥，沿桥走到西北端。这里可以往西去五支洛，也能往北去镇上。",
-    "aliases": [
-      "大草海",
-      "走婚桥",
-      "草海南岸",
-      "密洼村",
-      "泸沽湖镇",
-      "盐源"
-    ],
-    "members": [
-      {
-        "id": "miwa",
-        "place": "miwa",
-        "label": "密洼村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "left"
-      },
-      {
-        "id": "lugu-walking-bridge",
-        "place": "lugu-walking-bridge",
-        "label": "走婚桥",
-        "kind": "site",
-        "overviewPriority": true,
-        "labelSide": "right"
-      },
-      {
-        "id": "lugu-dacaohai",
-        "place": "lugu-dacaohai",
-        "label": "大草海",
-        "kind": "site",
-        "overviewPriority": true,
-        "labelSide": "left"
-      },
-      {
-        "id": "lugu-town",
-        "place": "lugu-town",
-        "label": "泸沽湖镇",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "left"
-      }
-    ],
-    "sources": [
-      [
-        "盐源县林草局 · 草海两岸的村镇",
-        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
-      ],
-      [
-        "两步路 · 从南岸过桥去泸沽湖镇",
-        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
       ],
       [
         "四川人大网 · 走婚桥与身边的湿地",
@@ -3473,52 +3616,6 @@ const travelGroups ={
       [
         "川观新闻 · 九月的草海",
         "https://cbgc.scol.com.cn/news/6753930"
-      ]
-    ],
-    "overviewCore": "core-lugu-walking-bridge"
-  },
-  "lugu-houlong": {
-    "title": "五支洛、洛洼北与女神湾",
-    "area": "close-lugu",
-    "lead": "从五支洛沿草海北岸向西，先到洛洼北。背后的山脊一直伸向西南。把目光移到山的另一侧，在面向大湖的岸线上找女神湾。",
-    "aliases": [
-      "后龙山",
-      "五支洛",
-      "洛洼北",
-      "女神湾",
-      "草海北岸"
-    ],
-    "members": [
-      {
-        "id": "wuzhiluo",
-        "place": "wuzhiluo",
-        "label": "五支洛村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "right"
-      },
-      {
-        "id": "luowa",
-        "place": "luowa",
-        "label": "洛洼北村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "left"
-      },
-      {
-        "id": "lugu-goddess-bay",
-        "place": "lugu-goddess-bay",
-        "label": "泸沽湖女神湾",
-        "kind": "site",
-        "overviewPriority": true,
-        "labelSide": "left",
-        "mapLabel": "女神湾"
-      }
-    ],
-    "sources": [
-      [
-        "盐源县林草局 · 后龙山与草海北岸",
-        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
       ],
       [
         "四川在线 · 洛洼北和达祖",
@@ -3527,143 +3624,14 @@ const travelGroups ={
       [
         "四川在线 · 女神湾的夏季科考",
         "https://sichuan.scol.com.cn/ggxw/202407/82577011.html"
-      ]
-    ]
-  },
-  "lugu-north": {
-    "title": "从达祖到格姆女神山",
-    "area": "close-lugu",
-    "lead": "从达祖沿北岸往西，公路时而贴着水，时而翻过山嘴。到泸源崖朝西偏北看格姆女神山，再找山下两个隔着山嘴的村子，东边是小洛水，西边是尼塞。",
-    "aliases": [
-      "达祖",
-      "格姆女神山",
-      "泸源崖",
-      "尼塞",
-      "小落水",
-      "小洛水"
-    ],
-    "members": [
-      {
-        "id": "dazu",
-        "place": "dazu",
-        "label": "达祖村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "section": "达祖到泸源崖"
-      },
-      {
-        "id": "luyuan",
-        "place": "luyuan",
-        "label": "泸源崖",
-        "kind": "viewpoint",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "categories": [
-          "site"
-        ],
-        "target": "gemu-peak",
-        "section": "达祖到泸源崖"
-      },
-      {
-        "id": "xiaoluoshui",
-        "place": "xiaoluoshui",
-        "label": "小洛水村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "section": "格姆女神山下"
-      },
-      {
-        "id": "nisai",
-        "place": "nisai",
-        "label": "尼塞村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "section": "格姆女神山下"
-      },
-      {
-        "id": "gemu-peak",
-        "place": "gemu-peak",
-        "label": "格姆女神山",
-        "kind": "peak",
-        "overviewPriority": true,
-        "labelSide": "left",
-        "section": "格姆女神山下"
-      }
-    ],
-    "sources": [
-      [
-        "盐源县林草局 · 达祖村和泸源崖",
-        "https://www.sc.gov.cn/10462/10778/10876/2022/6/17/dfef2e0262824ec0a9c6e87179b41336/files/03470786cf904efaafdef18c2892bf74.pdf"
-      ],
-      [
-        "云南省林业和草原局 · 尼塞、小落水和里格湾",
-        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
-      ],
-      [
-        "两步路 · 从达祖翻山到小洛水和里格",
-        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
       ],
       [
         "宁蒗新闻 · 格姆女神山的林坡和岩壁",
         "https://society.yunnan.cn/system/2024/10/25/033278959.shtml"
-      ]
-    ]
-  },
-  "lige-bay": {
-    "title": "里格村与半岛",
-    "area": "close-lugu",
-    "overviewCore": "core-lige-peninsula",
-    "lead": "里格湾里有两片相隔很近的房子。西边那片在谷口，东边那片围着半岛尽头的小丘。到北面的观景台，可以俯看半岛两侧的湖湾。",
-    "aliases": [
-      "里格村",
-      "里格半岛",
-      "里格观景台",
-      "泸沽湖里格湾"
-    ],
-    "members": [
-      {
-        "id": "lige-lookout",
-        "place": "lige-lookout",
-        "label": "里格观景台",
-        "kind": "viewpoint",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "target": "lige-peninsula",
-        "mapLabel": "里格观景台"
-      },
-      {
-        "id": "lige-peninsula",
-        "place": "lige-peninsula",
-        "label": "里格半岛",
-        "kind": "site",
-        "overviewPriority": true,
-        "labelSide": "right",
-        "mapLabel": "里格半岛"
-      },
-      {
-        "id": "lige-village",
-        "place": "lige-village",
-        "label": "里格村",
-        "kind": "town",
-        "overviewPriority": true,
-        "labelSide": "left"
-      }
-    ],
-    "sources": [
-      [
-        "云南省林业和草原局 · 里格村与里格湾",
-        "https://lcj.yn.gov.cn/gsgg/202610/P020261021376719915649.pdf"
       ],
       [
         "新华社 · 里格半岛",
         "https://www.news.cn/20250320/56f557b7492f42b4b664e8d2f9972b8f/c.html"
-      ],
-      [
-        "两步路 · 里格观景台与环湖公路",
-        "https://www.2bulu.com/community/gotohuatinfo.htm?id=75792431"
       ]
     ]
   },

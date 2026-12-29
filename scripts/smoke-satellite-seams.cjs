@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {checkViewport}=require('./check-interaction.cjs');
+const {documentHash}=require('./atlas-web.cjs');
 
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/web/');
 const args = process.argv.slice(3);
@@ -17,6 +18,7 @@ const scenarios = [
   ['songduo','#place=songduo-pass','close-yading','core-songduo-pass'],
   ['dege','#place=dege-press','close-dege','core-dege-press'],
   ['lugu','#place=lugu','close-lugu','core-lugu'],
+  ['lugu-lake','#group=lugu-lake','close-lugu'],
   ['xindu','#group=xindu','close-xindu-group'],
   ['sanjiangyuan','#group=sanjiangyuan','close-sanjiangyuan-group'],
   ['cuopu-sisters','#place=cuopu-sisters','close-cuopu','core-cuopu-lake'],
@@ -32,7 +34,13 @@ const scenarios = [
   ['qingrao','#place=qingrao','close-view-qingrao'],
   ['feilai','#place=feilai','close-view-feilai'],
   ['s434','#group=road-s434','close-road-s434'],
+  ['g248','#group=road-g248','close-road-s434'],
+  ['g350','#group=road-g350','close-road-g350'],
+  ['g214','#group=road-g214','close-road-g214'],
+  ['g317','#group=road-g317','close-road-g317'],
   ['g318','#group=road-g318','close-road-g318'],
+  ['g219','#group=road-g219','close-road-g219'],
+  ['lixiao','#group=lixiao','close-lixiao'],
   ['yuzixi','#place=yuzixi','close-yala',null,'close-xindu'],
   ['ge-di-la-mu','#place=ge-di-la-mu','close-yala',null,'close-xindu'],
   ['minor-rock','#place=minor-rock','close-gongga-group',null,'close-xindu'],
@@ -84,7 +92,8 @@ async function main(){
             blocked.add(route.request().url().match(backgrounds)[1]);
             return route.abort('failed');
           });
-          await page.goto(new URL('?satellite-seam-check=local-only#place=yala',base).href);
+          const response=await page.goto(new URL('?satellite-seam-check=local-only#place=yala',base).href);
+          console.log(viewport.width,await documentHash(response));
           await waitForLayers(page,'close-yala');
           assert.equal(blocked.size,2,'Test must withhold both backgrounds');
           assert.deepEqual(errors,[]);
@@ -110,7 +119,38 @@ async function main(){
             const url=new URL(base);
             url.searchParams.set('satellite-seam-check',name);
             url.hash=hash;
-            await page.goto(url.href,{waitUntil:'commit',timeout});
+            const shot=async suffix=>{
+              if(!captures) return;
+              const prefix=path.join(captures,viewport.width+'-'+name+suffix);
+              await scene.screenshot({path:prefix+'.png'});
+              const pose=await scene.locator(':scope > canvas').evaluate(canvas=>({
+                camera:history.state?.atlas?.camera,rendered:{...canvas.dataset},
+                bounds:canvas.getBoundingClientRect().toJSON(),scale:document.querySelector('#ha-image-scale').textContent
+              }));
+              fs.writeFileSync(prefix+'.json',JSON.stringify(pose,null,2));
+            };
+            if(name==='g350'){
+              const waiting=new Set(),continuations=[];
+              let release;
+              const deferred=new Promise(resolve=>{release=resolve});
+              await page.route(backgrounds,route=>{
+                waiting.add(route.request().url().match(backgrounds)[1]);
+                const continuation=deferred.then(()=>route.continue());
+                continuations.push(continuation);
+                return continuation;
+              });
+              try{
+                await page.goto(url.href,{waitUntil:'commit',timeout});
+                await page.waitForSelector('#ha-scene > canvas[data-imagery="close-road-g350"][data-regional-imagery="false"][data-model-blend="0.000"]',{timeout});
+                assert.equal(waiting.size,2,'Both road basemaps must still be pending');
+                await checkCoverage(scene,'G350 before either basemap');
+                await shot('-local-only');
+              }finally{
+                release();
+                await Promise.all(continuations);
+                await page.unroute(backgrounds);
+              }
+            }else await page.goto(url.href,{waitUntil:'commit',timeout});
             await waitForLayers(page,imagery,core,station);
             assert.deepEqual(errors,[],name+' failed to render all satellite layers');
             if(name==='genie-south'||name==='siguniang'){
@@ -126,7 +166,8 @@ async function main(){
               assert.match(await page.locator('#ha-image-scale').textContent(),/影像约 10 米$/,name);
             }
             if(name==='zoige'||name==='sanjiangyuan') assert.equal(await scene.locator(':scope > canvas').getAttribute('data-rim-imagery'),'');
-            const inspect=['maobiliang','qingrao','feilai','s434','g318','genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name);
+            const corridor=imagery.startsWith('close-road-')||name==='lixiao';
+            const inspect=corridor||['maobiliang','qingrao','feilai','genie-south','siguniang','zoige','gongga','meili','jiuzhai-core','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','lugu-lake','xindu','sanjiangyuan'].includes(name);
             if(inspect) await checkCoverage(scene,name);
             if(station){
               const credit=page.locator('#ha-secondary-credit');
@@ -136,9 +177,8 @@ async function main(){
             }else{
               assert.doesNotMatch(await page.locator('#ha-secondary-credit').textContent(),/站位影像/);
             }
-            const shot=async suffix=>{if(captures) await scene.screenshot({path:path.join(captures,viewport.width+'-'+name+suffix+'.png')});};
             await shot('');
-            if(['maobiliang','qingrao','feilai','s434','g318','siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','xindu','sanjiangyuan'].includes(name)){
+            if(corridor||['maobiliang','qingrao','feilai','siguniang','genie-south','cuopu-sisters','zhuka-village','qamdo-town','songduo','dege','lugu','lugu-lake','xindu','sanjiangyuan'].includes(name)){
               const canvas=scene.locator(':scope > canvas');
               // A cluster label can sit at the old fixed start, especially at 320px.
               const {sx,sy,ex,ey}=await canvas.evaluate(node=>{

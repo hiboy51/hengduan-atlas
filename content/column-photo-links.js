@@ -43,14 +43,6 @@ const columnPhotoLinks={
       "dateEvidence": "2024 年 11 月 3 日组图第 6 页，图注直接给出 11 月 2 日、德格印经院、使用院藏印版印刷和拍摄人。",
       "role": "illustration",
       "title": "印版上方，工人正把纸揭起来（第 6 图）"
-    },
-    "2": {
-      "source": "Wangliren · 新浪",
-      "url": "https://www.sina.cn/news/detail/5346785352484784.html",
-      "takenOn": "2026-09-24",
-      "dateEvidence": "本人记录的当日上午行程明确列出德格印经院洗版。第 2 张可见戴着胶手套的工人在长槽边洗版，前后为进门和院内作业。署名取原帖账号，日期据行程，未见逐图时间戳。",
-      "role": "illustration",
-      "title": "戴胶手套的工人在长槽边洗版（第 18 天横向组图第 2 图）"
     }
   },
   "zhimenda-fish": {

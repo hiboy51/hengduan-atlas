@@ -4,19 +4,19 @@ const {readFileSync}=require('node:fs');
 const {resolve}=require('node:path');
 const {runInNewContext}=require('node:vm');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const {openFullTrail}=require('./check-interaction.cjs');
+const {openFullTrail,checkViewport}=require('./check-interaction.cjs');
 
 const args=process.argv.slice(2);
 const fullRoad=args.includes('--lixiao');
-const {webURL}=require('./atlas-web.cjs');
-const base=webURL(args.find(arg=>!arg.startsWith('--')));
+const {checkWebArgs}=require('./atlas-web.cjs');
+const base=checkWebArgs(args,['--lixiao']);
 const read=file=>readFileSync(resolve(__dirname,'..',file),'utf8');
 const {travelTrails,travelGroups,catalogAdditions,closeupForPlace}=runInNewContext([
   read('content/exploration-trails.js'),read('content/travel-groups.js'),
   read('content/extra-landmarks.js'),read('data/terrain/closeup-index.js'),
   '({travelTrails,travelGroups,catalogAdditions,closeupForPlace})'
 ].join('\n'));
-const expected='lixiao diexi-upper-bank diexi-banks baila-valley shuimo-valley jiaduo riwoche-town sangduo-valley eluozhen-bend chenggan zhubalong zongla yezhi-valley zagunao chola-crossing baima-roads dulong-tunnel lugu-south lugu-grass lugu-houlong lugu-north lige-bay danba-valley xiaojin-valley songpan-valley zoige baizha-valley gangtuo-valley gangtuo-crossing midui-valley palung-valley dulong-valley jianchuan shaxi xizhou-shore heqing-basin dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley benzilan-valley deqin-valley cizhong-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
+const expected='lixiao diexi-upper-bank diexi-banks baila-valley shuimo-valley jiaduo riwoche-town sangduo-valley eluozhen-bend chenggan zhubalong zongla yezhi-valley zagunao chola-crossing baima-roads dulong-tunnel lugu-lake danba-valley xiaojin-valley songpan-valley zoige baizha-valley gangtuo-valley gangtuo-crossing midui-valley palung-valley dulong-valley jianchuan shaxi xizhou-shore heqing-basin dege-valley litang-basin cuopu chenduo-valley yushu-valley karuo-valley mangkang-valley yuqu banda-valley rawok yanjing lijiang-basin hutiao-villages sanba jiantang nixi-valley benzilan-valley deqin-valley cizhong-valley pihe-valley fugong-valley shiyueliang-valley bing-villages'.split(' ');
 const routes=['理小路','叠溪与松坪沟','囊谦至昌都','巴塘至芒康','茨中至康普','汶川至理县','泸沽湖环湖','丹巴至小金','松潘至若尔盖','香达至尕尔寺','江达至德格','然乌至波密','贡山至独龙江','剑川至沙溪','喜洲至周城','鹤庆坝','道孚至德格','理塘至巴塘','理塘至亚丁','三江源水系','玉树河谷','藏东','丽江至德钦','怒江峡谷'].map(title=>{
   const trail=travelTrails.find(t=>t.title===title);
   assert.ok(trail,'Missing trail '+title);
@@ -275,6 +275,6 @@ async function check(browser,width,height){
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const size of [[390,844],[1378,900]])await check(browser,...size)}
+  try{for(const size of [[390,844],[1378,900]])await checkViewport(browser,size[0],()=>check(browser,...size),600000)}
   finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -35,11 +35,14 @@ function atlasTermRank(term,query){
   return forms.some(form=>form.includes(query))?2:Infinity;
 }
 
-function atlasSearchRank(name,terms,query){
+function atlasSearchRank(name,terms,query,formerName){
   if(!query) return 0;
   const title=atlasSearchText(name);
   const primary=atlasTermRank(title,query);
   if(primary===0) return primary;
+  // The name used before a place was reclassified should still take
+  // readers there, ahead of other entries prefixed with its township.
+  if(formerName&&atlasTermRank(formerName,query)===0)return .5;
   // “八宿” prefixes both 八宿县城 and 八宿 · 邦达镇. Prefer the
   // matching short name of the county seat in either spelling.
   const local=name.split(' · ').at(-1);
@@ -87,15 +90,22 @@ const groupNames={
   sanjiangyuan:'三江源',xindu:'新都桥','genie-south':'格聂',meili:'梅里',yulong:'玉龙',
   jiuzhai:'九寨沟','danba-valley':'丹巴','tagong-basin':'塔公','muge-lakes':'木格措',
   'huanglong-pools':'黄龙','songpan-valley':'松潘',bipeng:'毕棚沟',
-  'lixiao':'理小路','dege-valley':'德格','litang-basin':'理塘','cuopu':'措普沟','jianchuan':'剑川','shaxi':'沙溪','xizhou-shore':'喜洲','heqing-basin':'鹤庆','dulong-valley':'独龙江','benzilan-valley':'奔子栏','cizhong-valley':'茨中','midui-valley':'米堆沟','palung-valley':'玉普与松宗','gangtuo-valley':'岗托与龚垭','gangtuo-crossing':'岗托两桥','baizha-valley':'白扎与巴麦','xiaojin-valley':'小金与沃日','lugu-south':'泸沽湖南岸','lugu-grass':'走婚桥与草海','lugu-houlong':'后龙山两侧','lugu-north':'泸沽湖北岸','lige-bay':'里格湾','chola-crossing':'雀儿山公路','baima-roads':'白马雪山公路','dulong-tunnel':'独龙江隧道','zagunao':'杂谷脑河','yezhi-valley':'叶枝','zhubalong':'竹巴龙','zongla':'宗拉山','chenggan':'称杆乡','jiaduo':'甲桑卡与吉多','riwoche-town':'类乌齐镇','sangduo-valley':'达日通至扎西贡','eluozhen-bend':'加林与俄洛','diexi-upper-bank':'沙湾村与大海子','diexi-banks':'叠溪两岸','baila-valley':'上下白腊海','shuimo-valley':'水磨沟口','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
+  'lixiao':'理小路','dege-valley':'德格','litang-basin':'理塘','cuopu':'措普沟','jianchuan':'剑川','shaxi':'沙溪','xizhou-shore':'喜洲','heqing-basin':'鹤庆','dulong-valley':'独龙江','benzilan-valley':'奔子栏','cizhong-valley':'茨中','midui-valley':'米堆沟','palung-valley':'玉普与松宗','gangtuo-valley':'岗托与龚垭','gangtuo-crossing':'岗托两桥','baizha-valley':'白扎与巴麦','xiaojin-valley':'小金与沃日','lugu-lake':'泸沽湖','chola-crossing':'雀儿山公路','baima-roads':'白马雪山公路','dulong-tunnel':'独龙江隧道','zagunao':'杂谷脑河','yezhi-valley':'叶枝','zhubalong':'竹巴龙','zongla':'宗拉山','chenggan':'称杆乡','jiaduo':'甲桑卡与吉多','riwoche-town':'类乌齐镇','sangduo-valley':'达日通至扎西贡','eluozhen-bend':'加林与俄洛','diexi-upper-bank':'沙湾村与大海子','diexi-banks':'叠溪两岸','baila-valley':'上下白腊海','shuimo-valley':'水磨沟口','chenduo-valley':'称多','yushu-valley':'玉树','karuo-valley':'昌都',
   'mangkang-valley':'芒康','yuqu':'左贡','banda-valley':'邦达','rawok':'然乌',
-  'yanjing':'盐井','lijiang-basin':'丽江坝','hutiao-villages':'虎跳峡','sanba':'白地',
-  'jiantang':'建塘','nixi-valley':'尼西','deqin-valley':'德钦','pihe-valley':'匹河',
+  'yanjing':'盐井','lijiang-basin':'丽江','hutiao-villages':'虎跳峡','sanba':'白地',
+  'jiantang':'香格里拉','nixi-valley':'尼西','deqin-valley':'德钦','pihe-valley':'匹河',
   'fugong-valley':'福贡','shiyueliang-valley':'石月亮','bing-villages':'丙中洛'
 };
 function groupDestination(id){
   const name=groupNames[id]||landmarkGroups[id].shortName;
   return name?name+groupKindLabel:landmarkGroups[id].title;
+}
+// A named destination can share its name with one stop (泸沽湖).
+// Keep the whole view ahead of the individual stops on an exact lookup.
+function groupSearchRank(id,group,terms,query){
+  const name=groupNames[id]||group.shortName;
+  if(query&&name&&group.title.startsWith(name+' · ')&&atlasTermRank(name,query)===0)return -.5;
+  return atlasSearchRank(group.title,terms,query);
 }
 const groupDirectoryEntries=Object.entries(landmarkGroups).map(([id,group])=>({
   id,group,terms:[group.title,groupDestination(id),...group.aliases].map(atlasSearchText)
@@ -111,7 +121,8 @@ const groupedDirectoryPlaces=new Set(groupDirectoryEntries.flatMap(({group})=>
 
 function groupDirectoryLink(id,group,member=null){
   const link=document.createElement('a');
-  link.href=groupHash(id,member?.id);
+  const saddle=Boolean(member&&passSaddles[member.id]);
+  link.href=groupHash(id,member?.id,saddle,null,saddle?'saddle':null);
   if(member) link.dataset.directoryMember=member.id;
   else link.dataset.directoryGroup=id;
   const label=document.createElement('span');
@@ -120,7 +131,7 @@ function groupDirectoryLink(id,group,member=null){
   type.className='place-result-type';
   type.textContent=member?types[member.kind][0]+' · '+group.title:'景点 · '+groupKindLabel;
   link.append(label,type);
-  link.addEventListener('click',event=>handleAtlasLink(event,()=>openLandmarkGroup(id,member?.id)));
+  link.addEventListener('click',event=>handleAtlasLink(event,()=>openLandmarkGroup(id,member?.id,saddle,null,null,saddle?'saddle':null)));
   return link;
 }
 
@@ -137,7 +148,7 @@ function renderLandmarkDirectory(){
   let groupCount=0;
   if(showGroups){
     for(const {id,group,terms} of groupDirectoryEntries){
-      const rank=order?order.get('group:'+id):atlasSearchRank(group.title,terms,query);
+      const rank=order?order.get('group:'+id):groupSearchRank(id,group,terms,query);
       if(!Number.isFinite(rank)) continue;
       if(query&&group.entryPlace&&terms.some(term=>atlasTermRank(term,query)===0)) represented.add(group.entryPlace);
       entries.push({node:groupDirectoryLink(id,group),rank});
@@ -152,7 +163,7 @@ function renderLandmarkDirectory(){
   }
   for(const [id,[name]] of Object.entries(places)){
     if(category.value!=='all'&&!landmarkCategories[id].includes(category.value)) continue;
-    const rank=order?order.get(id):atlasSearchRank(name,localPlaceTerms[id],query);
+    const rank=order?order.get(id):atlasSearchRank(name,localPlaceTerms[id],query,catalogAdditions[id]?.formerName);
     if(!Number.isFinite(rank)) continue;
     items.push({id,rank});
     // In browsing mode a group represents its members. In a search only hide duplicate entry points.

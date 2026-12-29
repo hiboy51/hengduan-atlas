@@ -28,6 +28,8 @@ const {atlasPinyin,atlasSearchText,atlasSearchRank,exploreEntries,travelTrails,r
   read('content/viewpoint-relations.js'),
   'const landmarkPhotographs='+read('data/imagery/landmark-photos.json')+', photographs={river:{url:"tiger"}};',
   read('content/external-landmark-photos.js'),
+  'const approvedReaders='+read('content/source-reader.json')+';',
+  'for(const group of Object.values(landmarkExternalPhotos))for(const entry of group)if(approvedReaders[entry.url])entry.reader=approvedReaders[entry.url].mode;',
   read('src/explore-photos.js'),
   section('src/map/groups.js','/* @include content/gongga-group.js','function groupMemberPoint'),
   section('src/map/groups.js','function groupLinksForPlace','function groupDeparture'),
@@ -207,6 +209,30 @@ for(const [id,label] of journeyGuide.destinations){
   for(const spelling of [label,...[false,true].map(short=>Array.from(label,c=>short?atlasPinyin[c][0]:atlasPinyin[c]).join(''))])
     assert.ok(results(spelling).includes(id),spelling+' should find '+id);
 }
+for(const [name,pinyin,short,id] of [
+  ['泸沽湖','luguhu','lgh','lugu-lake'],['丽江','lijiang','lj','lijiang-basin'],
+  ['香格里拉','xianggelila','xgll','jiantang']
+]){
+  const target='group:'+id;
+  for(const spelling of [name,pinyin,short,name+'群景',pinyin+'qunjing',short+'qj']){
+    assert.equal(results(spelling)[0],target,spelling);
+    assert.equal(results(spelling,'cluster')[0],target,spelling+' cluster');
+  }
+}
+assert.deepEqual(results('泸沽湖','cluster'),['group:lugu-lake']);
+assert.ok(results('泸沽湖','lake').includes('lugu'));
+for(const [id,words] of [
+  ['jiesi',['结斯沟','结斯乡','jiesigou','jiesixiang','jsg','jsx']],
+  ['xiaozhongdian',['小中甸坝','小中甸镇','小中甸草原','xiaozhongdianba','xzdb']],
+  ['zhonggu',['中谷村温泉','中谷温泉','中谷村','zhonggucunwenquan','zgcwq']],
+  ['sanjiang-angsai',['昂赛乡','扎曲河谷','zhaquhegu','zqhg']]
+])for(const word of words){
+  assert.equal(results(word)[0],id,word);
+  assert.ok(results(word,'site').includes(id),word);
+  assert.ok(!results(word,'town').includes(id),word);
+}
+assert.equal(results('八美镇')[0],'bamei');
+assert.equal(results('八美镇墨石公园')[0],'moshi');
 const highlights=new Set();
 for(const key of journeyGuide.routes){
   const route=travelTrails.find(t=>t.key===key);
@@ -266,8 +292,8 @@ assert.deepEqual(results('丹巴至小金 村庄'),['jiaju-one','jiaju','moluo',
 assert.deepEqual(results('丹巴到小金 群景'),['group:danba-valley','group:xiaojin-valley']);
 assert.deepEqual(results('丹巴到陈麻子桥 沿沃日河到理小路口'),['wori','wori-tower','chenmazi']);
 assert.deepEqual(results('泸沽湖环湖 村庄'),['daluoshui','langfang','puluo','shekua','miwa','wuzhiluo','luowa','dazu','xiaoluoshui','nisai','lige-village']);
-assert.deepEqual(results('泸沽湖环线 群景'),['group:lugu-south','group:lugu-grass','group:lugu-houlong','group:lugu-north','group:lige-bay']);
-assert.deepEqual(results('环泸沽湖 转入里格湾'),['group:lige-bay','lige-lookout','lige-peninsula','lige-village']);
+assert.deepEqual(results('泸沽湖环线 群景'),['group:lugu-lake']);
+assert.deepEqual(results('环泸沽湖 转入里格湾'),['lige-lookout','lige-peninsula','lige-village']);
 assert.deepEqual(results('汶川至理县 聚落'),['weizhou','taoping','xuecheng','ganbao','lixian']);
 assert.deepEqual(results('杂谷脑河谷 过县城接理小路'),['lixian','erdaoqiao']);
 assert.deepEqual(results('茨中至康普 群景'),['group:cizhong-valley','group:yezhi-valley']);
@@ -286,7 +312,7 @@ assert.deepEqual(results('叠溪与松坪沟 湖泊'),['diexi-upper','diexi','ba
 const villages=['sinanda','zhuangfang','xianghua','daba'];
 for(const q of ['理小路 村庄','村子 理小路','理县至小金村寨','g662 cz','lǐ xiǎo lù cūn zhuāng','lxlcz'])
   assert.deepEqual(results(q),villages,q);
-assert.deepEqual(results('理小路 聚落'),['sinanda','zhuangfang','xianghua','jiesi','daba','siguniang-town']);
+assert.deepEqual(results('理小路 聚落'),['sinanda','zhuangfang','xianghua','daba','siguniang-town']);
 for(const q of ['理小路 小金段 村庄','理小路 小金段 cun zhuang','村庄 理小路 小金段',
   'lǐ xiǎo lù xiǎo jīn duàn cūn zhuāng','小金段 村庄 理小路','lxl cz xjd'])
   assert.deepEqual(results(q),['xianghua','daba'],q);
@@ -452,6 +478,7 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
 // actual rendered roles with the index, keeping the original stop order.
 {
   const photos=JSON.parse(read('data/imagery/landmark-photos.json'));
+  const readers=JSON.parse(read('content/source-reader.json'));
   const external=runInNewContext(read('content/external-landmark-photos.js')+'\n;landmarkExternalPhotos');
   assert.equal(photoSelection('__proto__','none'),null);
   assert.equal(photoSelection('place','constructor'),null);
@@ -469,8 +496,9 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
       const observation=entry.kinds.includes('viewpoint')||viewpointRelations[id]||entry.member?.target;
       if(view||links.some(link=>link.role!=='place'))assert.ok(observation,'Not a viewpoint: '+id);
       if(role==='observation'&&!observation)continue;
-      const local=role==='any'?place||view:role==='place'?place:view;
-      const linked=links.some(link=>role==='any'||link.role===role||link.role==='both');
+      const matching=links.filter(link=>role==='any'||link.role===role||link.role==='both');
+      const local=(role==='any'?place||view:role==='place'?place:view)||matching.some(x=>readers[x.url]);
+      const linked=matching.some(x=>!readers[x.url]);
       byType[local?'inline':linked?'links':'none'].push(id);
       if(local||linked)byType.has.push(id);
       const panel=stationPhotos(id);
@@ -488,11 +516,12 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
     sets[role]=byType;
     console.log(role+': '+byType.inline.length+' inline, '+byType.links.length+' link only, '+byType.none.length+' without this photo role.');
   }
-  for(const id of ['bing','minor-rock'])for(const role of ['place','observation'])assert.ok(sets[role].links.includes(id));
-  assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','feilai','lugu-south-view','luyuan','lige-lookout']);
-  assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','feilai']);
+  assert.ok(sets.place.inline.includes('bing')&&sets.observation.links.includes('bing'));
+  for(const role of ['place','observation'])assert.ok(sets[role].links.includes('minor-rock'));
+  assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai','lugu-south-view','luyuan','lige-lookout']);
+  assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai']);
   assert.deepEqual(ids('汤堆','any','has'),[]);
-  assert.deepEqual(ids('鹤庆坝','place','links'),['heqing-xinhua','heqing-dongcaohai']);
+  assert.deepEqual(ids('鹤庆坝','place','links'),['heqing-xinhua']);
   assert.deepEqual(ids('鹤庆坝','observation','has'),[]);
   assert.deepEqual(ids('虎跳峡','any','inline').filter(id=>id==='tiger'),['tiger']);
   assert.equal(ids('','any','none','cluster').length,0);

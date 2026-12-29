@@ -20,6 +20,17 @@ run() {
   printf 'Completed %s in %ss\n' "$label" "$((SECONDS-started))"
 }
 
+# Keep these calls in the data lane even when the full matrix is not used.
+profiles() {
+  run saddles mobile
+  run saddles desktop
+  run saddles all --2d
+}
+
+footprints() {
+  node scripts/test-satellite-footprint.cjs "$base"
+}
+
 case "$suite" in
   release-smoke) run release ;;
   navigation)
@@ -87,14 +98,20 @@ case "$suite" in
   startup) node scripts/measure-startup.cjs "$base" ;;
   returns) node scripts/measure-return.cjs "$base" ;;
   mobile-viewport) run mobile-viewport ;;
-  saddles) run saddles mobile; run saddles desktop ;;
+  saddles) profiles ;;
   saddles-mobile) run saddles mobile ;;
   saddles-desktop) run saddles desktop ;;
   layout-mobile) run mobile-canvas; run mobile-viewport ;;
   layout-typography) run typography ;;
   layout-geography) run geography-index ;;
   content-photos) run landmark-photos; run source-reader ;;
-  content-atlas) run landmark-elevations; run added-atlas-landmarks; run genie-south ;;
+  content-atlas) run landmark-elevations; run added-atlas-landmarks; run genie-south; footprints ;;
+  satellite-footprint) footprints ;;
+  reader-paths) run source-reader --2d; run photo-filters; run photo-filters --2d; run photo-original; run yala-views; run siguniang ;;
+  journal) run journal ;;
+  journey-links) run journey-guide; run trail-links ;;
+  settlements) run settlement-routes --lixiao ;;
+  destinations) node scripts/check-saved-catalog.cjs; run destinations; run destinations --2d ;;
   layout)
     run mobile-canvas
     run mobile-viewport
@@ -107,6 +124,10 @@ case "$suite" in
     run source-reader
     run added-atlas-landmarks
     run genie-south
+    footprints
+    run satellite-seams --desktop
+    run satellite-seams --mobile
+    profiles
     ;;
   *) printf 'Unknown browser suite: %s\n' "$suite" >&2; exit 2 ;;
 esac

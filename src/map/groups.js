@@ -85,10 +85,11 @@ function groupCloseup(){
 }
 function selectedGroup(){return state.mode==='places'&&landmarkGroups[state.group]||null;}
 function selectedGroupMember(){return selectedGroup()?.members.find(member=>member.id===state.groupMember)||null;}
-function groupHash(id,member,detail=false,direction=null){
+function groupHash(id,member,detail=false,direction=null,passView=null){
   const route=new URLSearchParams({group:id});
   if(member) route.set('member',member);
   if(member&&detail) route.set('detail','1');
+  if(member&&detail&&passView==='saddle') route.set('view','saddle');
   if(!detail&&direction===false&&landmarkGroups[id]?.members.some(item=>item.id===member&&item.target)) route.set('view','terrain');
   return '#'+route;
 }
@@ -248,11 +249,7 @@ const groupComposition={
   'gangtuo-crossing':{side:180,angle:63,maxZoom:282,desktopZoom:1.28,mobileZoom:1.43},
   'baizha-valley':{side:180,angle:59,maxZoom:108,desktopZoom:1.18,mobileZoom:1.18},
   'xiaojin-valley':{side:180,angle:61,maxZoom:108,desktopZoom:1.05,mobileZoom:0.84},
-  'lugu-south':{side:180,angle:60,maxZoom:92,desktopZoom:1.22,mobileZoom:1.0},
-  'lugu-grass':{side:180,angle:62,maxZoom:194,desktopZoom:1.26,mobileZoom:1.32},
-  'lugu-houlong':{side:180,angle:62,maxZoom:104,desktopZoom:1.44,mobileZoom:1.08},
-  'lugu-north':{side:180,angle:58,maxZoom:107,desktopZoom:1.22,mobileZoom:1.03},
-  'lige-bay':{side:180,angle:63,maxZoom:310,desktopZoom:1.65,mobileZoom:1.86},
+  'lugu-lake':{side:180,angle:63,desktopZoom:1.38,mobileZoom:1.59},
   'chola-crossing':{side:180,angle:62,maxZoom:110,desktopZoom:1.28,mobileZoom:1.28},
   'baima-roads':{side:180,angle:62,maxZoom:148,desktopZoom:1.28,mobileZoom:1.28},
   'dulong-tunnel':{side:180,angle:62,maxZoom:128,desktopZoom:1.28,mobileZoom:1.28},
@@ -277,10 +274,10 @@ const groupComposition={
   'banda-valley':{side:180,angle:57,desktopZoom:1.26,mobileZoom:1.12},
   rawok:{side:188,angle:59,desktopZoom:1.2,mobileZoom:1.3},
   yanjing:{side:185,angle:55,maxZoom:102,mobileZoom:1.3},
-  'lijiang-basin':{side:180,angle:58,desktopZoom:1.3,mobileZoom:1.24},
+  'lijiang-basin':{side:180,angle:58,desktopZoom:1.3,mobileZoom:1.68},
   'hutiao-villages':{side:180,angle:57,desktopZoom:1.16,mobileZoom:1.22},
   sanba:{side:180,angle:50,maxZoom:108,desktopZoom:1.3,mobileZoom:1.4},
-  jiantang:{side:180,angle:60,desktopZoom:1.18,mobileZoom:1.34},
+  jiantang:{side:180,angle:60,desktopZoom:1.18,mobileZoom:1.92},
   'nixi-valley':{side:180,angle:52,maxZoom:102,desktopZoom:1.25,mobileZoom:1.35},
   'deqin-valley':{side:180,angle:60,desktopZoom:1.34,mobileZoom:1.26},
   'pihe-valley':{side:180,angle:52,maxZoom:108,desktopZoom:1.35,mobileZoom:1.45},
@@ -346,9 +343,9 @@ function groupPose(id,member,detail,direction,from=null){
   const target=[center[0]*.12+point[0]*.88,center[1]*.12+point[1]*.88];
   return {values:[...uv(...target),group.overviewCore?zoom:Math.min(95,zoom*1.45),yaw],angle};
 }
-function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continuation=null){
+function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continuation=null,requestedView=null){
   if(!Object.hasOwn(landmarkGroups,id)) return;
-  if(!navigationInProgress) return navigateAtlas(()=>openLandmarkGroup(id,memberId,detail,direction,continuation));
+  if(!navigationInProgress) return navigateAtlas(()=>openLandmarkGroup(id,memberId,detail,direction,continuation,requestedView));
   const group=landmarkGroups[id];
   const member=group.members.find(item=>item.id===memberId);
   // Carry the user's current orientation through ordinary selections within this scene.
@@ -357,8 +354,12 @@ function openLandmarkGroup(id,memberId=null,detail=false,direction=null,continua
   openMap();
   Object.assign(state,{mode:'places',place:null,preview:null,ridge:null,indexRiver:null,reach:null,extent:false,placeRelation:false,passView:null,nearbySameKind:false,
     placeContext:false,localPose:null,locatorLayout:null,group:id,groupMember:member?.id||null,groupDetail:Boolean(member&&detail),groupDirection:Boolean(member?.target&&direction!==false&&!detail),groupReturn:null,area:detail?groupDetailArea(member,group):group.area});
+  // Preserve the satellite framing of existing group links and marker taps.
+  const pass=groupCloseup()&&(member.place||member.id);
+  if(passSaddles[pass]) state.passView=requestedView==='saddle'?'saddle':'photo';
   renderDetails();
-  const {values,angle}=groupPose(id,member,state.groupDetail,state.groupDirection,from);
+  const {values,angle}=state.passView==='saddle'?saddlePose(pass,true):
+    groupPose(id,member,state.groupDetail,state.groupDirection,from);
   if(group.road&&!member){
     // A landscape phone can have less than 240 px of map height. Fit the
     // detours as well as both endpoints, with room for the marker labels.

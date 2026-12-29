@@ -11,7 +11,7 @@ from pathlib import Path
 
 from overview_pack import asset, overview_pack, story_photographs
 from photo_sources import validate_attribution
-from source_readers import prepare_links, printed_sources, reviewed_pages
+from source_readers import check_images, prepare_links, printed_sources, reviewed_pages
 from seasonal import crop_bytes
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -48,6 +48,9 @@ def expand(path, stack=(), overrides=None):
         links = read_literal(path)
         illustrations = path.name == "column-photo-links.js"
         modes = reviewed_pages(PROJECT / "content/source-reader.json")
+        cited = {entry['url'] for group in links.values()
+                 for entry in (group.values() if illustrations else group)}
+        check_images(PROJECT / 'docs/material-review', modes, cited)
         for entries in links.values():
             prepare_links(entries.values() if illustrations else entries, modes)
         name = "columnPhotoLinks" if illustrations else "landmarkExternalPhotos"

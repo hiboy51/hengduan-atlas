@@ -2,14 +2,14 @@
 const assert=require('node:assert/strict');
 const {EventEmitter,once}=require('node:events');
 const fs=require('node:fs');
-const {webURL}=require('./atlas-web.cjs');
+const {checkWebArgs}=require('./atlas-web.cjs');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
 const {pressFrom,checkViewport}=require('./check-interaction.cjs');
-const base=webURL(process.argv[2]);
+const base=checkWebArgs(process.argv.slice(2),['--2d']);
 const origin=new URL(base).origin;
-const dir=process.env.ATLAS_READER_OUTPUT||'dist/source-reader';
-const pages=require('../content/source-reader.json');
 const flat=process.argv.includes('--2d');
+const dir=process.env.ATLAS_READER_OUTPUT||'dist/source-reader/'+(flat?'2d':'webgl');
+const pages=require('../content/source-reader.json');
 fs.mkdirSync(dir,{recursive:true});
 const scenarios=[
   [390,844,'light'],[1378,900,'dark'],[320,633,'dark'],[1280,900,'light'],[667,320,'light']
@@ -87,7 +87,7 @@ async function test(browser,[width,height,theme]){
     else{
       if(mobile&&!await get('#ha-map-view[data-mobile-view=reading]').count())await press(get('button[data-mobile-view=reading]'));
       await get('#ha-reading-panel').waitFor();
-      if(hash.startsWith('#group='))await press(get('details.group-references summary'));
+      if(hash.startsWith('#group='))assert.equal(await get('details.group-references').evaluate(el=>el.open),false);
     }
     assert.equal(await get('iframe').count(),0);
     assert.equal(await dialog.isVisible(),false);
@@ -111,13 +111,13 @@ async function test(browser,[width,height,theme]){
     return state;
   };
   const outside=async link=>{
-    const href=await link.getAttribute('href'),count=requests.length;
+    const href=new URL(await link.getAttribute('href')).href,count=requests.length;
     const [tab,from]=await Promise.all([ctx.waitForEvent('page'),depart(link)]);
     await tab.waitForLoadState('domcontentloaded');
     assert.equal(tab.url(),href);
     assert.equal(await tab.evaluate(()=>window.opener===null),true);
     await tab.close();
-    assert.deepEqual(requests.slice(count),[[href,undefined,undefined,'document']]);
+    assert.deepEqual(requests.slice(count),[[href.split('#')[0],undefined,undefined,'document']]);
     assert.equal(await dialog.isVisible(),false);
     assert.equal(await frame.count(),0);
     assert.equal(await page.evaluate(()=>history.state.atlas.sourcePage),undefined);
@@ -134,8 +134,10 @@ async function test(browser,[width,height,theme]){
     // The whitelist uses source spelling. The browser encodes CJK fragments
     // when assigning the URL to an iframe, the original link and history.
     url=new URL(raw).href;
-    const kind=documentInfo.mode==='caption'?'图说':'原文';
-    assert.ok((await el.getAttribute('aria-label')).endsWith('（弹窗阅读'+kind+'）'));
+    const kind='原文照片';
+    assert.ok(await el.evaluate(n=>n.closest('.reader-photos')&&!n.closest('details,#ha-column-source')&&
+      !!n.closest('#ha-place-facts,.column-section')));
+    assert.ok((await el.getAttribute('aria-label')).endsWith('（弹窗看原文照片）'));
     copy=await el.textContent();
     const count=requests.length;
     mode=expect;
@@ -194,7 +196,7 @@ async function test(browser,[width,height,theme]){
   };
   const checkCredit=async()=>{
     const credit=caption.locator('small');
-    assert.match(await credit.innerText(),/听雨-江南 · 8264/);
+    assert.match(await credit.innerText(),/Solan · 甘孜州五日游记/);
     const clipped=await credit.evaluate(n=>{
       const box=n.parentElement;
       return n.getBoundingClientRect().bottom>box.getBoundingClientRect().top+box.clientHeight+1;
@@ -227,13 +229,14 @@ async function test(browser,[width,height,theme]){
   try{
     await enter('#place=ge-di-la-mu','close-yala','','close-xindu');
     assert.equal(requests.length,0);
-    await start('scph.cn');
-    assert.equal(url,'https://www.scph.cn/media/3414227');
-    assert.equal(pages[url].mode,'caption');
-    assert.equal(await el.getAttribute('data-reader'),'caption');
-    assert.match(await el.locator('span').evaluate(n=>getComputedStyle(n,'::after').content),/读图说/);
-    assert.match(copy,/格底拉姆远望.*观景照 · 陈子卓 · C视觉 · 2023-10-31/);
-    assert.match(await original.textContent(),/在原站看图/);
+    assert.equal(await get('a[href*="scph.cn/media/"]').count(),0);
+    await start('nightchina.net');
+    assert.ok(url.startsWith('https://nightchina.net/2026/06/20/'));
+    assert.equal(pages[url].mode,'page');
+    assert.equal(await el.getAttribute('data-reader'),'page');
+    assert.match(await el.evaluate(n=>getComputedStyle(n,'::before').content),/看原文照片/);
+    assert.match(copy,/格底拉姆草地上的灯塔与帐篷.*地点照 · 锦鲤 · 夜空中国 · 2023-06-20/);
+    assert.match(await original.textContent(),/在原站打开/);
     assert.equal(await dialog.locator('img').count(),0);
     await press(close);await restored();
     await start('nightchina.net');
@@ -265,10 +268,13 @@ async function test(browser,[width,height,theme]){
     await press(close);await restored();
     if(extended){
       await enter('#group=xindu&member=ge-di-la-mu','close-xindu-group');
-      await start('nightchina.net');assert.equal(before.groupOpen,true);
+      await start('nightchina.net');assert.equal(before.groupOpen,false);
       await page.goBack();await restored();
+      await press(get('details.group-references summary'));
+      await start('nightchina.net');assert.equal(before.groupOpen,true);
+      await press(close);await restored();
       await enter('#topic=crafts&article=xiaojin-stitches','close-xiaojin','core-xiaojin');
-      await start('scjyxw.com');assert.match(copy,/正文第 4 图.*第 1 节 · 插图/);
+      await start('scjyxw.com');assert.match(copy,/正文第 4 图.*插图/);
       await press(close);await restored();
       await enter('#place=yubeng-ice-lake','close-meili','core-yubeng-ice-lake');
       await start('sourcexu.com');assert.match(copy,/第 14 图/);
@@ -302,19 +308,20 @@ async function test(browser,[width,height,theme]){
         const refs=get('#ha-reading-panel .external-photo-list');
         const links=refs.locator('a');
         assert.equal(await links.first().getAttribute('data-reader'),'gallery');
-        assert.equal(await links.last().getAttribute('data-reader'),'caption');
-        assert.match(await links.first().locator('span').evaluate(n=>getComputedStyle(n,'::after').content),/看图文/);
-        assert.match(await links.last().locator('span').evaluate(n=>getComputedStyle(n,'::after').content),/读图说/);
+        assert.equal(await links.count(),1);
+        assert.match(await links.first().evaluate(n=>getComputedStyle(n,'::before').content),/看原文照片/);
         await start('decision01.com');
         assert.match(copy,/湖岸的黑色立石.*第 2 天第 3 组第 1 图.*Solan.*2024-05-30/);
         await page.frameLocator('#ha-source iframe').locator('h2:target').waitFor();
-        if(group)assert.equal(before.groupOpen,true);
+        if(group)assert.equal(before.groupOpen,false);
         await press(close);await restored();
       }
     }
     await enter('#place=erdaoqiao','close-lixiao','core-erdaoqiao');
-    await start('8264.com');assert.match(copy,/第 20 图/);
-    assert.match(await original.textContent(),/原站看图/);
+    assert.equal(await get('#ha-reading-panel .external-photo-list').count(),0);
+    await enter('#place=honghaizi','close-muge','core-honghaizi');
+    await start('decision01.com');assert.match(copy,/第 2 天第 3 组第 1 图/);
+    assert.match(await original.textContent(),/在原站打开/);
     if(large)await checkCredit();
     await press(close);await restored();
     if(!mobile){
@@ -330,11 +337,11 @@ async function test(browser,[width,height,theme]){
     assert.match(await restricted.getAttribute('aria-label'),/新标签页打开/);
     assert.match(await restricted.textContent(),/大二普.*正文第 8 图.*廖辉、江澜 · C视觉 · 2026-12-21/);
     await outside(restricted);
-    assert.deepEqual(visited,['#place=ge-di-la-mu',...(expectedExtra?extraRoutes:[]),'#place=erdaoqiao','#place=daerpu']);
-    const more=['nightchina.net','www.scjyxw.com','sourcexu.com','cthks.com','saihate-travel.com','decision01.com','decision01.com'];
-    assert.deepEqual(clicked,['www.scph.cn',...Array(7).fill('nightchina.net'),...(expectedExtra?more:[]),
-      'www.8264.com',...(mobile?[]:['www.8264.com']),'cbgc.scol.com.cn']);
-    assert.equal(requests.length,12+(expectedExtra?8:0)+(mobile?0:1),'Missing or repeated fixture navigation');
+    assert.deepEqual(visited,['#place=ge-di-la-mu',...(expectedExtra?extraRoutes:[]),'#place=erdaoqiao','#place=honghaizi','#place=daerpu']);
+    const more=['nightchina.net','nightchina.net','www.scjyxw.com','sourcexu.com','cthks.com','saihate-travel.com','decision01.com','decision01.com'];
+    assert.deepEqual(clicked,[...Array(8).fill('nightchina.net'),...(expectedExtra?more:[]),
+      'decision01.com',...(mobile?[]:['decision01.com']),'cbgc.scol.com.cn']);
+    assert.equal(requests.length,12+(expectedExtra?9:0)+(mobile?0:1),'Missing or repeated fixture navigation');
     assert.deepEqual(errors,[]);
     console.log('PASS',width,height,theme,requests.length,'fixture requests',visited.length,'routes',clicked.length,'source link clicks');
   }catch(e){

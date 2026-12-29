@@ -194,6 +194,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--fetch", action="store_true")
     cli.add_argument("--check", action="store_true")
+    cli.add_argument("--check-tile", action="append", help="Check only named rims without rewriting the catalogue")
     cli.add_argument("--sample", action="store_true", help="Only cache and inspect Genyen")
     cli.add_argument("--plan", type=Path)
     cli.add_argument("--cache", type=Path, default=CACHE)
@@ -203,6 +204,11 @@ def main():
     else:
         plan = {k: [s.rsplit("/", 1)[1] for s in r["sources"]]
                 for k, r in json.loads(REVIEW.read_text())["tiles"].items()}
+    if args.check_tile:
+        if (not args.check or args.sample or args.plan or len(set(args.check_tile)) != len(args.check_tile)
+                or set(args.check_tile) - plan.keys()):
+            cli.error("--check-tile requires --check and unique IDs in the checked-in plan")
+        plan = {key: plan[key] for key in args.check_tile}
     if args.sample:
         plan = {"close-genie-south": plan["close-genie-south"]}
     rims = literal("data/terrain/satellite-rims.js")
@@ -232,6 +238,13 @@ def main():
     for key, scenes in sorted(plan.items()):
         tiles[key], images[key] = compose(key, scenes, rims[key]["bounds"], parents[key], items, windows)
     print(len(tiles), "satellite surrounds from", len(items), "same-pass source scenes")
+    if args.check_tile:
+        published = json.loads(REVIEW.read_text())["tiles"]
+        pixels = literal(OUTPUT)
+        for key in sorted(tiles):
+            if tiles[key] != published[key] or images[key] != pixels[key]:
+                raise ValueError(f"Cached source or conversion differs at {key}")
+        return
     if args.sample:
         print(json.dumps(tiles["close-genie-south"], indent=2))
         return

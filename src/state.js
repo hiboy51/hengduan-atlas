@@ -83,7 +83,7 @@ narrowNavigation.addEventListener('change',labelReturnButtons);
 function atlasRoute(){
   const route=new URLSearchParams();
   if(!columnView.hidden) return columnRoute(columnTopic,columnArticle,columnSection);
-  if(state.group) return groupHash(state.group,state.groupMember,state.groupDetail,state.groupDirection);
+  if(state.group) return groupHash(state.group,state.groupMember,state.groupDetail,state.groupDirection,state.passView);
   if(state.mode==='places'){
     if(state.preview) route.set('preview',state.preview.id);
     else if(state.place){
@@ -110,7 +110,7 @@ function atlasRoute(){
 
 function mapSceneKey(map){
   if(map.mode==='story') return JSON.stringify(['story',map.story,map.ridge,map.ridge&&map.rangeSegment,map.indexRiver,map.reach,Boolean(map.extent)]);
-  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),currentPlaceScale(map)]);
+  if(map.group) return JSON.stringify(['group',map.group,map.groupMember,Boolean(map.groupDetail),Boolean(map.groupDirection),currentPlaceScale(map),map.passView]);
   if(map.place) return JSON.stringify(['place',map.place,currentPlaceScale(map),Boolean(map.placeRelation),map.passView]);
   if(map.preview) return JSON.stringify(['preview',map.preview.id]);
   return 'directory';
@@ -284,6 +284,18 @@ function restoreAtlasLocation(snapshot,initial=false){
   clearTimeout(navigationSaveTimer);
   const requested=new URLSearchParams(location.hash.slice(1));
   let route=readingDestination(requested);
+  // An old group link keeps its member and view, but needs the new extent.
+  const oldGroup=route.get('group');
+  if(oldGroup&&!Object.hasOwn(landmarkGroups,oldGroup)){
+    const merged=Object.keys(landmarkGroups).find(id=>Object.hasOwn(landmarkGroups[id].formerGroups||{},oldGroup));
+    if(merged){
+      route=new URLSearchParams(route);
+      route.set('group',merged);
+      if(route.has('member')&&!landmarkGroups[merged].formerGroups[oldGroup].includes(route.get('member'))){
+        for(const key of ['member','detail','view'])route.delete(key);
+      }
+    }
+  }
   // A tab left open on the old three-scale map can reload on this version.
   // Restore the saved close-up instead of interpreting a valley pose as one.
   if(snapshot?.map&&Object.hasOwn(snapshot.map,'placeNearby')){
@@ -354,7 +366,7 @@ function restoreAtlasLocation(snapshot,initial=false){
       }
       openColumn(topic,route.get('article'),route.get('section'));
     }else if(group&&Object.hasOwn(landmarkGroups,group)){
-      openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')!=='terrain');
+      openLandmarkGroup(group,route.get('member'),route.get('detail')==='1',route.get('view')!=='terrain',null,route.get('view'));
     }else if(previewCandidate){
       showReferencePreview(previewCandidate);
     }else if(place&&Object.hasOwn(places,place)){

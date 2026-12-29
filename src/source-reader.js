@@ -4,7 +4,6 @@ const sourceReader=(()=>{
   const dialog=root.querySelector('#ha-source'),caption=dialog.querySelector('div');
   const original=dialog.querySelector('a'),status=dialog.querySelector('p');
   const sources=new WeakMap();
-  const kind=mode=>mode.startsWith('caption')?'图说':'原文';
   let opener,frame,entry,closing=false;
   function items(){
     const panel=columnView.hidden?readingPanel:columnView;
@@ -12,13 +11,13 @@ const sourceReader=(()=>{
   }
   function present(link,token){
     const {url,mode}=sources.get(link);
-    const name=kind(mode);
+    const name='原文照片';
     opener=link;
     entry=token;
     dialog.setAttribute('aria-label','阅读'+name);
     dialog.querySelector('span').textContent=new URL(url).hostname;
     original.href=url;
-    original.textContent=/^(text|caption)/.test(mode)?'在原站看图 ↗':'在原站打开 ↗';
+    original.textContent='在原站打开 ↗';
     caption.toggleAttribute('data-wide',mode.endsWith('-wide'));
     caption.replaceChildren(...Array.from(link.children,n=>n.cloneNode(true)));
     status.hidden=false;
@@ -73,7 +72,6 @@ const sourceReader=(()=>{
   dialog.querySelector('button').onclick=close;
   dialog.addEventListener('cancel',close);
   return {
-    kind,
     get open(){return dialog.open},
     dismiss,
     bind(link,mode){

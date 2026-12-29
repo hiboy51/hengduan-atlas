@@ -23,18 +23,18 @@ class SourceReaders(unittest.TestCase):
         return reader.reviewed_pages(self.file)
 
     def test_exact_url_and_permissions(self):
-        modes = self.register(self.article, mode='text', narrow=False)
+        modes = self.register(self.article, mode='page', narrow=False)
         entries = [dict(url=u, dateEvidence='field notes') for u in
                    (self.article, self.article[:-1] + '3', self.article.split('#')[0])]
         reader.prepare_links(entries, modes)
-        self.assertEqual([x.get('reader') for x in entries], ['text-wide', None, None])
+        self.assertEqual([x.get('reader') for x in entries], ['page-wide', None, None])
         self.assertTrue(all('dateEvidence' not in x for x in entries))
         for k in ('gallery', 'page', None):
             with self.assertRaises(ValueError):
                 reader.prepare_links([dict(url=self.article, dateEvidence='source', reader=k)], modes)
 
     def test_review_required(self):
-        for override in [dict(mode='media'), dict(mode='gallery'), dict(mode='caption'),
+        for override in [dict(mode='media'), dict(mode='text'), dict(mode='gallery'), dict(mode='caption'),
                          dict(rights=' '), dict(verified=''), dict(reviewed='2026-02-29'),
                          dict(narrow='no'), dict(terms=['javascript:alert(1)'])]:
             with self.subTest(override=override), self.assertRaises(ValueError):
@@ -59,7 +59,46 @@ class SourceReaders(unittest.TestCase):
         for target in ['https://nightchina.net/?p=123', 'https://wangchuan0123.blogspot.com/a?m=1#section']:
             self.assertEqual(self.register(target), {target: 'page'})
         url = 'https://www.scph.cn/media/123'
-        self.assertEqual(self.register(url, mode='caption'), {url: 'caption'})
+        with self.assertRaises(ValueError):
+            self.register(url, mode='caption')
+
+    def test_both_viewports_and_reopening_required(self):
+        url = self.article
+        modes = self.register(url, narrow=False)
+        directory = self.file.parent
+        uses = ['use/external/test/place@正文第 4 图', 'use/external/test/place@正文第 5 图',
+                'use/article/rivers/2/external/test/place@正文第 4 图']
+        (directory / 'current.json').write_text(json.dumps({
+            'sources': [['external/test/place', url]], 'uses': [[key, url] for key in uses]}))
+        with self.assertRaises(ValueError):
+            reader.check_images(directory, modes, [url])
+        sizes = ['820×610,610×820'] * 2 + ['320×240,240×320'] * 2
+        def check(modes=modes, **changes):
+            row = dict(url=url, mode='page', result='visible', note='Both views show the bridge',
+                       positions=[4, 5], assigned=uses, files=['arch.jpg', 'pier.jpg'], page=sizes)
+            row.update(changes)
+            report = dict(reviewed='2026-12-29', rows=[row])
+            (directory / 'reader-live-20261229.json').write_text(json.dumps(report))
+            reader.check_images(directory, modes, [url])
+        check()
+        for changes in [dict(result='intermittent'), dict(note=''), dict(page=sizes[:3]),
+                        dict(page=sizes[:3]+['320×240,0×0']), dict(mode='gallery'),
+                        dict(files=['loadding.jpg'] * 2), dict(page=['320×240'] * 4),
+                        dict(assigned=uses[:2]), dict(assigned=[*uses, uses[1]]),
+                        dict(assigned=[uses[0], uses[2], 'use/external/test/place@正文第 2 图']),
+                        dict(positions=[4, 4]), dict(positions=[0, 5]),
+                        dict(modes={}, result='unverified')]:
+            with self.subTest(**changes), self.assertRaises(ValueError):
+                check(**changes)
+        reader.check_images(directory, {}, ['https://example.com/other'])
+
+    def test_one_photo_with_two_roles(self):
+        url = self.article
+        uses = reader.reader_uses({'sources': [['external/lake/place', url],
+            ['external/point/observation', url], ['article/mountain', url]],
+            'uses': [['use/article/mountain/1/external/point/observation', url]]})
+        self.assertEqual(uses[url], {'use/external/lake/place', 'use/external/point/observation',
+                                      'use/article/mountain/1/external/point/observation'})
 
     def test_paper_reference(self):
         for url in ['https://news.scol.com.cn/item', 'https://chinanews.com.cn/report',

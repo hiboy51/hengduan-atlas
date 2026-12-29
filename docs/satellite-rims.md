@@ -4,16 +4,20 @@
 
 ## 地形与影像范围
 
-- 84 幅近景有外围高程网格。三江源整组使用 900 米网格。格聂南线的外围约 310 米网格，向外延伸 12 公里。
-- 71 幅过渡图与中景使用同日同轨的 [Sentinel-2 L2A](https://registry.opendata.aws/sentinel-2-l2a-cogs/) 产品。步长约 88 至 120 米。[逐图记录](../data/imagery/satellite-rims.json)包含产品、日期、像元、云影占比及校验摘要。图幅覆盖不足或云影影响较大时，13 处只保留外围网格，直接接区域影像。
+- 当前 142 幅中景和观景图中，132 幅有外围高程网格。三江源整组使用 900 米网格。格聂南线的外围约 310 米网格，向外延伸 12 公里。
+- 119 幅过渡图与中景使用同日同轨的 [Sentinel-2 L2A](https://registry.opendata.aws/sentinel-2-l2a-cogs/) 产品。步长约 88 至 135 米。[逐图记录](../data/imagery/satellite-rims.json)包含产品、日期、像元、云影占比及校验摘要。图幅覆盖不足或云影影响较大时，13 处只保留外围网格，直接接区域影像。
 - 若尔盖夏季湿地与 11 月区域图的草色不同。格聂南线东侧有散云和云影。卫星图层跨季节或分辨率变化，放大后仍能分辨。
+
+- 另有 6 幅景观公路中景和 3 幅远眺图直接衔接所在区域或站位图。公路图幅先汇总共享同图的各条路线及图钉。相邻路段之间有缺口时各算各的。理小路本身有独立外围，仍按路段控制内部清晰区。
 
 ## 绘制与校验
 
 外围地形与局部地形使用同一世界坐标。每一层边缘落在父层渲染三角面上，粗细网格交界处按像素覆盖范围保留底层，防止抗锯齿采样漏出背景。纹理按地面位置和地形起伏改变过渡宽度，向外逐步匹配粗层像素大小，单独调整低频色差。不同镜头共用同一地理位置，不将边缘像素拉伸到图幅之外。
 
+[国道 350、214 修复记录](material-review/feather-20261229.md)对照了 `c84dfaa`、`0ea4ff4` 和 `07f8a8c` 的处理与 RC5。地面位置越接近真实路段或视线，保留的本层细节越多。坡面和影像使用一致的过渡范围。普通近景仍保留宽过渡，单独保护靠边图钉。共用图幅必须同时核对全部使用者。图幅最外边权重为零，远离路线的角内样点也应逐渐退回父图。只测是否露底会漏掉四边都不透明的矩形。
+
 日常构建只用仓库内的数据。网页将外围数据放入原来的近景请求，首屏及 10 米核心图层无需再下载一份。
 
-- 重建外围高程用 `python3 scripts/build_satellite_rims.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/relief-sources/cache/9` 和 `dist/sanjiang-context` 的源文件。移除检查选项才会写入。
-- 核对影像用 `python3 scripts/build_rim_imagery.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/satellite-audit` 缓存。首次取数可加 `--fetch`。更新时复查拼接线、云斑和来源变化，再移除检查选项重建。
-- 用 `python3 scripts/debug.py --check satellite-seams terrain-blocks loading` 验证图层、完整像素覆盖、裁剪与完整网格一致、加载失败及重试。视觉复核另对照同镜头截图，至少包含格聂南线默认与转向、雪山、湖谷、草甸。像素覆盖检查不能代替图像质量判断。
+- 重建外围高程用 `python3 scripts/build_satellite_rims.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/relief-sources/cache/9` 和 `dist/sanjiang-context` 的源文件。独立工作树可加 `--cache-root /原工作树/dist` 复用经摘要验证的两组源数据。移除检查选项才会写入。公路及远眺专用图层走单独的路线融合，通用脚本不为其补矩形外围。
+- 核对影像用 `python3 scripts/build_rim_imagery.py --check`，需 NumPy、Pillow、Rasterio 及 `dist/satellite-audit` 缓存。首次取数可加 `--fetch`。局部核验可重复传 `--check-tile close-lugu --check-tile close-lugu-walking-bridge`，须同时用 `--check`，逐项比对元数据和完整影像。更改边界时用新缓存目录，避免撞上同产品的旧裁幅。更新时复查拼接线、云斑和来源变化，再移除检查选项重建。
+- 用 `python3 scripts/debug.py --check satellite-footprint satellite-seams terrain-blocks loading` 验证图层、完整像素覆盖、裁剪与完整网格一致、加载失败及重试。视觉复核另对照同镜头截图，至少包含改动图幅、国道 350 与 214、格聂南线、雪山、湖谷、草甸，桌面与手机分别对照默认和转向。像素覆盖检查不能代替图像质量判断。

@@ -257,12 +257,16 @@ function placeCoreKey(id){
 // A shared tile must keep every station and observation target out of
 // the edge fade, regardless of which catalogue or route opened it.
 const coreFeathers=new Map();
+const corePins=new Map();
 function protectCorePoint(key,point){
   const photo=satelliteData[key];
   if(!photo||!point)return;
   const [x,z]=world(...point),[w,n,e,s]=opticalBounds(photo);
   const margin=Math.min(x-w,z-n,e-x,s-z);
-  if(margin>0)coreFeathers.set(key,Math.min(coreFeathers.get(key)??2.55,margin/1.5));
+  if(margin<=0) return;
+  coreFeathers.set(key,Math.min(coreFeathers.get(key)??2.55,margin/1.5));
+  if(!corePins.has(key)) corePins.set(key,[]);
+  corePins.get(key).push([point]);
 }
 for(const [id,point] of Object.entries(geographicPlaces)){
   protectCorePoint(placeCoreKey(id),point);
@@ -381,7 +385,7 @@ function terrainSourceText(area,real=false){
   }
   function presetVertical(){
     if(state.group&&state.placeContext) return overviewVertical;
-    if(state.group) return 1.1;
+    if(state.group) return state.passView==='saddle'?1.35:1.1;
     if(state.place) return state.placeContext?overviewVertical:state.passView==='saddle'?1.35:1.1;
     if(overviewScene()) return currentTributary()?1:overviewVertical;
     if(state.ridge) return 2.42;
@@ -635,7 +639,7 @@ function imageFigure(key){
 /* @include src/explore-photos.js */
 // Supplementary landscapes follow the explanation, separate from a peak portrait.
 function renderStationPhotos(id,member=null){
-  const {place,view,both}=stationPhotos(id);
+  const {place,view,both,readerPhotos}=stationPhotos(id);
   const scenic=landmarkCategories[id]?.includes('site')||member?.kind==='site';
   const lead=[];
   if(both)lead.push(photoFigure(place,'both','景点与观景实拍'));
@@ -647,6 +651,9 @@ function renderStationPhotos(id,member=null){
     }else if(place)lead.push(photoFigure(place,'place',scenic?'景点实拍':'地标实拍'));
     if(view)lead.push(photoFigure(view,'observation','观景实拍'));
   }
+  // Both ways to see a photo belong next to the landmark, including
+  // road stops and focused members. The publisher supplies its own image.
+  appendPhotoSources(placeFacts,readerPhotos,null,placeFacts.firstChild);
   placeFacts.prepend(...lead);
 }
 // A citation alone never grants permission to display the file.
@@ -671,6 +678,7 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
   if(!references?.length)return;
   const list=document.createElement('ul');
   list.className='external-photo-list';
+  if(references[0].reader)list.classList.add('reader-photos');
   // One article can cite several photographs from the same report.
   const reports=new Map();
   for(const {role,title,source,url,takenOn,section,reader} of references){
@@ -697,10 +705,10 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
       meta.dataset.referenceRole=role;
     }
     const detail=(label||link.childElementCount>1)?title+' · ':'';
-    meta.textContent=(section?'第 '+section+' 节 · ':'')+kind+' · '+detail+source+' · '+takenOn.replace('/',' 至 ');
+    meta.textContent=(section&&!reader?'第 '+section+' 节 · ':'')+kind+' · '+detail+source+' · '+takenOn.replace('/',' 至 ');
     link.append(meta);
     link.setAttribute('aria-label',Array.from(link.children,n=>n.textContent).join('，')+
-      (reader?'（弹窗阅读'+sourceReader.kind(reader)+'）':'（新标签页打开）'));
+      (reader?'（弹窗看原文照片）':'（新标签页打开）'));
   }
   host.insertBefore(list,before);
 }
@@ -1618,6 +1626,7 @@ function openColumn(key,articleId,sectionId){
   const body=root.querySelector('#ha-column-body');
   body.replaceChildren();
   columnOutline.replaceChildren();
+  const photos=[];
   article.sections.forEach(([heading,copy],index)=>{
     const id=String(index+1);
     const section=document.createElement('section');
@@ -1644,6 +1653,14 @@ function openColumn(key,articleId,sectionId){
         section.append(photo);
       }
     }
+    const reference=article.fieldReferences?.[id];
+    const sectionPhotos=reference?(landmarkExternalPhotos[reference[0]]||[])
+      .filter(photo=>photo.role===reference[1]):[];
+    const illustration=columnPhotoLinks[article.id]?.[id];
+    if(illustration)sectionPhotos.push(illustration);
+    const annotated=sectionPhotos.map(photo=>({...photo,section:index+1}));
+    photos.push(...annotated);
+    appendPhotoSources(section,annotated.filter(photo=>photo.reader));
     if(article.angquFigure?.section===index+1) section.append(angquFigure(article.angquFigure));
     if(article.fieldProfile?.section===index+1) section.append(sightProfileFigure(article.fieldProfile));
     if(article.fieldChart?.section===index+1) section.append(fieldChartFigure(article.fieldChart));
@@ -1673,19 +1690,6 @@ function openColumn(key,articleId,sectionId){
 
   const sourceList=root.querySelector('#ha-column-source');
   sourceList.replaceChildren();
-  const photos=[];
-  article.sections.forEach((_,index)=>{
-    const section=index+1;
-    const reference=article.fieldReferences?.[section];
-    if(reference){
-      const [place,role]=reference;
-      for(const photo of landmarkExternalPhotos[place]||[]){
-        if(photo.role===role)photos.push({...photo,section});
-      }
-    }
-    const illustration=columnPhotoLinks[article.id]?.[section];
-    if(illustration)photos.push({...illustration,section});
-  });
   const photoUrls=new Set(photos.map(photo=>photo.url));
   const articleLabels=new Map();
   for(const [label,url] of article.sources){
@@ -1695,7 +1699,7 @@ function openColumn(key,articleId,sectionId){
     }
     sourceList.append(sourceReference(url,label,true));
   }
-  appendPhotoSources(sourceList,photos,articleLabels);
+  appendPhotoSources(sourceList,photos.filter(photo=>!photo.reader),articleLabels);
   const place=Object.hasOwn(places,article.place)?article.place:null;
   columnExample.hidden=!place||state.place===place||
     Object.values(articleObservations[article.id]||{}).some(([target])=>target===place);
@@ -1982,8 +1986,8 @@ function renderReferencePreview(){
     if(state.place){
       state.area=placeLocalArea(state.place,scale==='local'&&state.placeRelation&&currentViewpoint());
       updateViewpointUI();
-      updateSaddleUI();
     }
+    updateSaddleUI();
     updatePlaceLocator();
     if(global){
       fly(placeRegionCamera(state.place),true,82,resetting?560:1050,true);

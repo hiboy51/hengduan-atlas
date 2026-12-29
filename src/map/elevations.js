@@ -20,7 +20,10 @@ function gridElevation(id,kind){
   if(!sample) return null;
   const [metres,step,provider]=sample;
   const [name,url]=gridElevationSources[provider];
-  const label=['lixiao-east','lixiao-west'].includes(id)?'洞口附近地表海拔':
+  const label=id==='jiesi'?'乡驻地旁谷底海拔':
+    id==='xiaozhongdian'?'镇街图钉处海拔':
+    id==='zhonggu'?'村内图钉处海拔':
+    ['lixiao-east','lixiao-west'].includes(id)?'洞口附近地表海拔':
     ['chola-east','chola-west','baima1-se','baima1-nw','dulong-se','dulong-nw'].includes(id)?'隧道接线处地表海拔':
     ['nujiang-bridge','zhubalong-bridge','zhubalong-south'].includes(id)?'桥址图钉处地表海拔':
     {peak:'峰顶附近海拔',ice:'冰川图钉处海拔',pass:'垭口附近海拔',

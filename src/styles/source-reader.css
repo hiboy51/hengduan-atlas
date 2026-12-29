@@ -3,9 +3,36 @@
 }
 #hengduan-atlas .summit-elevation .print-source{font-size:.75rem}
 #hengduan-atlas .viewpoint-reading .print-source{margin-top:.45em}
-#hengduan-atlas .external-photo-list a[aria-haspopup] span:after{content:"  读原文"}
-#hengduan-atlas .external-photo-list a:is([data-reader^="page"],[data-reader="gallery"]) span:after{content:"  看图文"}
-#hengduan-atlas .external-photo-list a[data-reader^="caption"] span:after{content:"  读图说"}
+/* A reviewed photo opens in place. Its caption identifies the actual
+   frame, even where the publisher provides only a chapter anchor. */
+#hengduan-atlas.folio .external-photo-list.reader-photos{
+  gap:10px;margin:16px 0 18px;padding:0;list-style:none;text-indent:0
+}
+#hengduan-atlas.folio .reader-photos li{margin:0;padding:0;list-style:none}
+#hengduan-atlas.folio .reader-photos a[data-reader]{
+  display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;
+  gap:5px 10px;padding:13px 16px 14px;background:var(--wash);color:var(--ink);
+  border-block:1px solid var(--rule);text-decoration:none;text-align:left
+}
+#hengduan-atlas.folio .reader-photos a::before{
+  content:"看原文照片";color:var(--water);font:650 .91rem/1.5 system-ui
+}
+#hengduan-atlas.folio .reader-photos a::after{
+  content:"";grid-area:1/2;align-self:center;width:.56rem;height:.56rem;margin-right:3px;
+  border:solid var(--water);border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+#hengduan-atlas.folio .reader-photos a span{
+  grid-column:1/-1;text-decoration:none;font:600 1.03rem/1.55 "Songti SC","Noto Serif CJK SC",serif;
+  text-wrap:pretty;overflow-wrap:anywhere;color:var(--ink)
+}
+#hengduan-atlas.folio .reader-photos a span::after{content:none}
+#hengduan-atlas.folio .reader-photos small{
+  grid-column:1/-1;color:var(--muted);font:.82rem/1.55 system-ui
+}
+#hengduan-atlas.folio .reader-photos a:is(:hover,:focus-visible)::before{
+  text-decoration:underline;text-underline-offset:.2em
+}
+#hengduan-atlas.folio #ha-place-facts .reader-photos:first-child{margin-top:8px}
 #hengduan-atlas.folio #ha-source{
   width:min(1060px,96vw);height:92dvh;max-width:100vw;max-height:100dvh;margin:auto;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;border-radius:0;

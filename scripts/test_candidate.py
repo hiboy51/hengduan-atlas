@@ -184,6 +184,15 @@ class CandidateTests(unittest.TestCase):
         candidate.git('switch', '-q', 'main')
         self.cli('preflight')
 
+    def test_terrain_shortcuts_do_not_duplicate_data_or_full_checks(self):
+        extra = ['satellite-footprint', 'satellite-seams-mobile', 'satellite-seams-desktop',
+                 'satellite-seams', 'saddles', 'saddles-desktop', 'saddles-mobile']
+        for full in [True, False]:
+            self.assertEqual(candidate.plan(BRANCH, VERSION, ['data'], extra, full),
+                             candidate.plan(BRANCH, VERSION, ['data'], [], full))
+        self.assertEqual(candidate.plan(BRANCH, VERSION, ['fix'], extra[:2])[1],
+                         ['release-smoke', 'exploration', *extra[:2]])
+
     def test_failed_browser_check_cannot_create_receipt(self):
         def abort_browser(*args):
             if '--check' in args:

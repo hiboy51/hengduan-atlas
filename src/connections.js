@@ -1,6 +1,6 @@
 const placeConnections = {
   "erdao-spring":[["muge-junction","溯雅拉河往北，找通往木格措的岔口"]],
-  "muge-junction":[["qisehai","往西进沟，找七色海弯成月牙的湖岸"],["zhonggu","留在省道上，往北看中谷村的河弯"]],
+  "muge-junction":[["qisehai","往西进沟，找七色海弯成月牙的湖岸"],["zhonggu","沿省道往北，找中谷村温泉旁的河弯"]],
   "zhonggu":[["honghaizi","随公路折向西南，找林地上方的红海子"]],
   "yala-pass":[["kangding-airport","从山口往南，找草地上的跑道"]],
   "kangding-airport":[["sidingcuo","看跑道西侧的斯丁措，找湖岸最窄的一头"]],
@@ -151,8 +151,8 @@ const placeConnections = {
   "lixiao-east":[["lixiao-west","穿到小金一侧，比较两个洞口外的山谷"]],
   "lixiao-west":[["daerpu","向西南顺溪看大二普的草甸"]],
   "daerpu":[["xianghua","下到结斯沟，找向花村旁山坡上的田地"]],
-  "xianghua":[["jiesi","沿结斯沟往南，找乡驻地旁的盘山小路"]],
-  "jiesi":[["daba","看下游大坝村东边顺着山势弯曲的田块"]],
+  "xianghua":[["jiesi","沿结斯沟往南，找东坡上来回折转的小路"]],
+  "jiesi":[["daba","顺沟到大坝村，看东坡的田块怎样沿山势弯曲"]],
   "daba":[["chenmazi","顺沟到陈麻子桥，看公路在哪里接上国道 350"]],
   "chenmazi":[["wori","沿国道 350 向西，找沃日镇河边的街道"],["shuangqiao","往东到双桥沟口，进沟看宽谷底"],["siguniang-town","沿主谷继续向东，找四姑娘山镇的街区"]],
   "chenduo":[["guowu","往南到郭吾村，找沟旁的台地"]],

@@ -23,7 +23,7 @@ from build_sanjiangyuan_context import GRID, TILE90
 
 PROJECT = Path(__file__).resolve().parents[1]
 TERRAIN = PROJECT / "data/terrain"
-CACHE = PROJECT / "dist/relief-sources/cache" / str(Z)
+CACHE = PROJECT / "dist"
 OUTPUT = TERRAIN / "satellite-rims.js"
 SPACING_KM = 0.31
 # Limit the 5 May cloud coverage and stay within the edge of
@@ -45,14 +45,14 @@ GLO_DIGESTS = {
 }
 
 
-def glo_mosaic():
+def glo_mosaic(cache=CACHE):
     lon_keys, lat_keys = zip(*GLO_DIGESTS)
     west, north = min(lon_keys), max(lat_keys) + 1
     east, south = max(lon_keys) + 1, min(lat_keys)
     heights = np.full(((north - south) * GRID, (east - west) * GRID), np.nan, dtype=np.float32)
     for (lon, lat), digest in GLO_DIGESTS.items():
         name = f"Copernicus_DSM_COG_30_N{lat:02d}_00_E{lon:03d}_00_DEM"
-        blob = (PROJECT / "dist/sanjiang-context" / (name + ".tif")).read_bytes()
+        blob = (cache / "sanjiang-context" / (name + ".tif")).read_bytes()
         if hashlib.sha256(blob).hexdigest() != digest:
             raise ValueError(f"Cache differs from reviewed {TILE90}/{name}/{name}.tif")
         # Same point grid as build_sanjiangyuan_context.elevation. Its get()
@@ -69,7 +69,7 @@ def glo_mosaic():
     return heights, (west, north), coverage
 
 
-def verified_mosaic():
+def verified_mosaic(cache=CACHE):
     review = json.loads((TERRAIN / "atlas-shade.json").read_text())
     coordinates = [tuple(map(int, name[:-4].split("/"))) for name in review["tiles"]]
     columns, rows = zip(*coordinates)
@@ -79,7 +79,7 @@ def verified_mosaic():
         raise ValueError("Reviewed source tiles no longer form a full rectangle")
     mosaic = np.empty((tiles_h * 256, tiles_w * 256), dtype=np.float32)
     for (x, y), (name, digest) in zip(coordinates, review["tiles"].items()):
-        blob = (CACHE / name).read_bytes()
+        blob = (cache / "relief-sources/cache" / str(Z) / name).read_bytes()
         if hashlib.sha256(blob).hexdigest() != digest:
             raise ValueError(f"Source digest mismatch for {name}")
         with Image.open(BytesIO(blob)) as image:
@@ -162,12 +162,18 @@ def quantize(values):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--cache-root", type=Path, default=CACHE,
+                        help="Root containing relief-sources and sanjiang-context (default: dist)")
     args = parser.parse_args()
-    mosaic, origin, tile_count = verified_mosaic()
+    mosaic, origin, tile_count = verified_mosaic(args.cache_root)
     coverage = source_bounds(mosaic, origin)
-    glo, (glo_west, glo_north), glo_coverage = glo_mosaic()
+    glo, (glo_west, glo_north), glo_coverage = glo_mosaic(args.cache_root)
     locals_by_id = {}
     for filename in GRIDS:
+        # Surveyed corridors and station-to-subject sheets blend directly
+        # into their host. A generic rectangle would introduce a second seam.
+        if filename == "road-imagery.js":
+            continue
         for name, grid in literal("data/terrain/" + filename).items():
             if name.startswith("close-"):
                 locals_by_id[name] = (grid["bounds"], grid["step"])
