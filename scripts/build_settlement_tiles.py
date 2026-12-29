@@ -134,6 +134,9 @@ def prepare(cache, output):
         else:
             photo, stats = photo_for_grid(point, record["scene"], bounds, cache=cache, res=step, max_cloud=.4)
         terrain[key] = grid_for(bounds, stride, parent, label, cache)
+        if key == "close-lixiao":
+            # Chenmazi is only six km inside the optical footprint.
+            photo["featherKm"] = 3.9
         imagery[key] = photo
         webp = b64decode(photo["image"].split(",")[1], validate=True)
         review[key] = dict(stats, sha256=sha256(webp).hexdigest())

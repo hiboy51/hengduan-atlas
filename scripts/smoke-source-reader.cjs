@@ -17,7 +17,8 @@ const scenarios=[
 const expectedViews=['390x844-light','1378x900-dark','320x633-dark','1280x900-light','667x320-light'];
 const viewName=([w,h,theme])=>w+'x'+h+'-'+theme;
 const extraRoutes=['#group=xindu&member=ge-di-la-mu','#topic=crafts&article=xiaojin-stitches',
-  '#place=yubeng-ice-lake','#place=jinsha-bend','#place=pearl'];
+  '#place=yubeng-ice-lake','#place=jinsha-bend','#place=pearl',
+  '#place=honghaizi','#group=road-s434&member=honghaizi'];
 assert.deepEqual(scenarios.map(viewName),expectedViews);
 async function test(browser,[width,height,theme]){
   const mobile=width<760;
@@ -60,7 +61,7 @@ async function test(browser,[width,height,theme]){
       '<title>测试用原文</title><style>body{font:16px system-ui;margin:20px;color:#29332e;background:#fff}'+
       'article{height:130vh}header{border-bottom:1px solid #bdc7c4;padding-bottom:12px}</style>'+
       '<article><header>本地测试页</header><h1>原文</h1><p>在这里滚动阅读。</p>'+
-      '<a href="/following">下一页</a></article><footer id="toc10">'+
+      '<a href="/following">下一页</a></article><h2 id="Day-02：泸定-—-新都桥">第二天</h2><footer id="toc10">'+
       (url.pathname==='/following'?'子页已打开':'文末')+'</footer>'+
       '<script>document.body.dataset.script="executed"</script></html>'});
   });
@@ -128,9 +129,12 @@ async function test(browser,[width,height,theme]){
     await el.waitFor();
     await el.evaluate(link=>link.scrollIntoView({block:'center',behavior:'instant'}));
     assert.equal(await el.getAttribute('aria-haspopup'),'dialog');
-    url=await el.getAttribute('href');
-    assert.ok(pages[url]);
-    const kind=pages[url].mode==='caption'?'图说':'原文';
+    const raw=await el.getAttribute('href'),documentInfo=pages[raw];
+    assert.ok(documentInfo);
+    // The whitelist uses source spelling. The browser encodes CJK fragments
+    // when assigning the URL to an iframe, the original link and history.
+    url=new URL(raw).href;
+    const kind=documentInfo.mode==='caption'?'图说':'原文';
     assert.ok((await el.getAttribute('aria-label')).endsWith('（弹窗阅读'+kind+'）'));
     copy=await el.textContent();
     const count=requests.length;
@@ -154,7 +158,7 @@ async function test(browser,[width,height,theme]){
     }
     assert.equal(await frame.getAttribute('src'),url);
     assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
-    assert.equal(await frame.getAttribute('sandbox'),pages[url].mode==='gallery'?'allow-scripts':'');
+    assert.equal(await frame.getAttribute('sandbox'),documentInfo.mode==='gallery'?'allow-scripts':'');
     assert.equal(await frame.getAttribute('credentialless'),'');
     assert.equal(await frame.getAttribute('title'),kind+' · '+(await el.locator('span').textContent()));
     if(expect==='pending'){
@@ -168,7 +172,7 @@ async function test(browser,[width,height,theme]){
     if(expect==='document'){
       const article=page.frameLocator('#ha-source iframe');
       await article.getByText('在这里滚动阅读。').waitFor();
-      assert.equal(await article.locator('body').getAttribute('data-script'),pages[url].mode==='gallery'?'executed':null);
+      assert.equal(await article.locator('body').getAttribute('data-script'),documentInfo.mode==='gallery'?'executed':null);
       const boxes=await dialog.evaluate(d=>[d,d.querySelector('header'),d.querySelector('a'),d.querySelector('button'),
         d.querySelector('iframe'),d.querySelector('div')].map(n=>{
           const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom,r.width,r.height,n.scrollWidth-n.clientWidth];
@@ -292,6 +296,21 @@ async function test(browser,[width,height,theme]){
       await page.frameLocator('#ha-source iframe').locator('#toc10:target').waitFor();
       assert.ok(await end.evaluate(n=>scrollY>0&&n.getBoundingClientRect().bottom<=innerHeight+1));
       await press(close);await restored();
+      for(const group of [false,true]){
+        if(group)await enter('#group=road-s434&member=honghaizi',flat?'regional':'close-road-s434');
+        else await enter('#place=honghaizi','close-muge','core-honghaizi');
+        const refs=get('#ha-reading-panel .external-photo-list');
+        const links=refs.locator('a');
+        assert.equal(await links.first().getAttribute('data-reader'),'gallery');
+        assert.equal(await links.last().getAttribute('data-reader'),'caption');
+        assert.match(await links.first().locator('span').evaluate(n=>getComputedStyle(n,'::after').content),/看图文/);
+        assert.match(await links.last().locator('span').evaluate(n=>getComputedStyle(n,'::after').content),/读图说/);
+        await start('decision01.com');
+        assert.match(copy,/湖岸的黑色立石.*第 2 天第 3 组第 1 图.*Solan.*2024-05-30/);
+        await page.frameLocator('#ha-source iframe').locator('h2:target').waitFor();
+        if(group)assert.equal(before.groupOpen,true);
+        await press(close);await restored();
+      }
     }
     await enter('#place=erdaoqiao','close-lixiao','core-erdaoqiao');
     await start('8264.com');assert.match(copy,/第 20 图/);
@@ -312,10 +331,10 @@ async function test(browser,[width,height,theme]){
     assert.match(await restricted.textContent(),/大二普.*正文第 8 图.*廖辉、江澜 · C视觉 · 2026-12-21/);
     await outside(restricted);
     assert.deepEqual(visited,['#place=ge-di-la-mu',...(expectedExtra?extraRoutes:[]),'#place=erdaoqiao','#place=daerpu']);
-    const more=['nightchina.net','www.scjyxw.com','sourcexu.com','cthks.com','saihate-travel.com'];
+    const more=['nightchina.net','www.scjyxw.com','sourcexu.com','cthks.com','saihate-travel.com','decision01.com','decision01.com'];
     assert.deepEqual(clicked,['www.scph.cn',...Array(7).fill('nightchina.net'),...(expectedExtra?more:[]),
       'www.8264.com',...(mobile?[]:['www.8264.com']),'cbgc.scol.com.cn']);
-    assert.equal(requests.length,12+(expectedExtra?6:0)+(mobile?0:1),'Missing or repeated fixture navigation');
+    assert.equal(requests.length,12+(expectedExtra?8:0)+(mobile?0:1),'Missing or repeated fixture navigation');
     assert.deepEqual(errors,[]);
     console.log('PASS',width,height,theme,requests.length,'fixture requests',visited.length,'routes',clicked.length,'source link clicks');
   }catch(e){

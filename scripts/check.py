@@ -37,6 +37,16 @@ def read_literal(relative_path):
     return json.loads(source.split("=", maxsplit=1)[1].removesuffix(";"))
 
 
+def full_detail(layer, point):
+    """Match the map's constant longitude scale and maximum shader fade."""
+    west, south, east, north = layer["bounds"]
+    lon, lat = point
+    dx = 111.32 * math.cos(math.radians(29.1))
+    margin = min((lon-west)*dx, min(lat-south, north-lat)*111.32)
+    return (margin >= 1.38*layer["featherKm"] > 0 and
+            (east-lon)*dx >= 1.38*layer.get("eastFeatherKm", layer["featherKm"]) > 0)
+
+
 def road_position(pin, paths):
     """Nearest position along a map trace. Never join separate parts across a gap."""
     def positions():
@@ -200,6 +210,11 @@ def check_data():
         area = relation["area"]
         assert area in imagery and elevations[area]["bounds"] == imagery[area]["bounds"], f"Invalid observation imagery: {name}"
         assert contains(elevations[area]["bounds"], point), f"Subject outside its detailed terrain: {name}"
+        if outer := relation.get("surroundArea"):
+            assert outer != area and outer in outer_images and "stationArea" not in relation, name
+            w, s, e, n = imagery[area]["bounds"]
+            assert all(contains(rims[outer]["bounds"], p) for p in ((w, s), (e, n))), name
+            assert contains(imagery[outer]["bounds"], point), name
         if station_area := relation.get("stationArea"):
             assert station_area != area and station_area in imagery, f"Invalid station imagery: {name}"
             assert elevations[station_area]["bounds"] == imagery[station_area]["bounds"]
@@ -247,15 +262,36 @@ def check_data():
         review = reviewed[key]
         scene = review["scene"]
         assert photo["source"].endswith("/" + scene) and photo["acquired"].replace("-", "") == scene.split("_")[2], key
+        sections = review.get("sections", [review])
         if "scenes" in review:
             sources = photo["sources"]
-            assert sources[0] == photo["source"] and review["datatake"], key
+            assert sources[0] == photo["source"] and sections, key
             assert [src.rsplit("/", 1)[-1] for src in sources] == review["scenes"], key
             assert all(item.split("_")[2] == scene.split("_")[2] for item in review["scenes"]), key
-        assert not (review["nodata"] or review["defect"]) and review["target"] not in (3, 8, 9, 10), key
-        if review["center_clouds"]:
-            assert review["center_clouds"] <= .4 and review.get("reviewNote"), key
-        assert review["clouds"] + review["cloud_shadow"] <= .4, key
+            assert list(dict.fromkeys(item for part in sections for item in part["scenes"])) == review["scenes"], key
+            assert all(part["datatake"] for part in sections), key
+        if "sections" in review:
+            # Each adjacent section is one fully covered pass of the same day.
+            w, s, e, n = photo["bounds"]
+            axis = 0 if sections[0]["bounds"][0::2] != [w, e] else 1
+            cursor = w if axis == 0 else n
+            for part in sections:
+                a, b, c, d = part["bounds"]
+                assert a < c and b < d and part["scene"] == part["scenes"][0], key
+                if axis == 0:
+                    assert (a, b, d) == (cursor, s, n), key
+                    cursor = c
+                else:
+                    assert (a, c, d) == (w, e, cursor), key
+                    cursor = b
+                assert all(part["datatake"].startswith("G" + item[:3] + "_" + item.split("_")[2] + "T")
+                           for item in part["scenes"]), key
+            assert cursor == (e if axis == 0 else s), key
+        for part in sections:
+            assert not (part["nodata"] or part["defect"]) and part["target"] not in (3, 8, 9, 10), key
+            if part["center_clouds"]:
+                assert part["center_clouds"] <= .4 and part.get("reviewNote"), key
+            assert part["clouds"] + part["cloud_shadow"] <= .4, key
         assert hashlib.sha256(b64decode(photo["image"].split(",")[1], validate=True)).hexdigest() == review["sha256"], key
     print(f"Validated {len(rendered)} reviewed satellite scenes and their image checksums.")
     for name, relation in relations.items():
@@ -291,13 +327,36 @@ def check_data():
     scenic_roads = read_literal("data/vectors/scenic-roads.js")
     evidence = json.loads((PROJECT / "docs/material-review/scenic-vectors-20261228.json").read_text())
     assert set(scenic_roads) == {key for key, group in group_entries.items() if group.get("road")}
+    lixiao_lines = read_literal("data/vectors/lixiao.js")
+    road_groups = {r["id"].removeprefix("group:") for r in
+                   json.loads((PROJECT / "docs/audit-west/routes.json").read_text())
+                   if "scenic-roads" in r["categories"]}
+    assert road_groups == set(scenic_roads) | {"lixiao"}
     for key, group in group_entries.items():
         terrain = elevations[group["area"]]
         photo = imagery[group["area"]]
+        if key in road_groups:
+            assert group["area"].startswith("close-"), key
+            assert terrain["bounds"] == photo["bounds"] and terrain["step"] <= 300, key
+            assert photo["step"] <= 75 and group["area"] in reviewed, key
+            assert len(b64decode(terrain["height"], validate=True)) == 2*terrain["w"]*terrain["h"], key
+            assert max(photo["w"], photo["h"]) <= 4096, key
+            for member in group["members"]:
+                place = member["place"]
+                assert full_detail(photo, coordinates[place]), key
+                core = "core-" + shared.get(place, place)
+                assert core_elevations[core]["parent"] == index[place], (key, place)
+                assert contains(core_imagery[core]["bounds"], coordinates[place]), (key, place)
+                if view := relations.get(place):
+                    if "core" not in view:
+                        layer = imagery[view["area"]]
+                        target = view.get("point") or coordinates[view["target"]]
+                        assert layer["step"] == 10 and all(full_detail(layer, p)
+                            for p in (coordinates[place], target)), (key, place)
+            if key == "lixiao":
+                assert all(full_detail(photo, point) for line in lixiao_lines for point in line), key
         if key in scenic_roads:
-            # The regional MODIS mosaic is wider than the base DEM. Both must
-            # contain every trace, portal and landmark, even at the ends.
-            assert group["area"] == "regional" and group["regionalScale"]
+            assert group["regionalScale"], key
             record = evidence["routes"][group["road"]]
             lines = scenic_roads[key]
             assert lines and len(lines) == len(record["parts"])
@@ -307,12 +366,11 @@ def check_data():
                 assert len(line) == part["simplified"]["vertexCount"] >= 2
                 assert len(tunnels) == 2 * len(part["tunnels"]) and tunnels == sorted(tunnels)
                 assert all(0 <= a < b < len(line) for a, b in zip(tunnels[::2], tunnels[1::2]))
-                assert all(contains(layer["bounds"], point) for point in line for layer in (terrain, photo)), key
+                assert all(full_detail(photo, point) for point in line), key
             previous = (-1, 0)
             for member in group["members"]:
                 assert member.keys() <= {"place", "section", "overviewPriority", "mapLabel", "label", "labelSide"}, key
                 place = member["place"]
-                assert contains(photo["bounds"], coordinates[place]), key
                 offset, position = road_position(coordinates[place], lines)
                 assert position > previous, f"Out of order along {key}: {place}"
                 previous = position
@@ -374,7 +432,7 @@ def check_data():
                 assert member["target"] in ids and member["id"] != member["target"]
         assert all(label and urlsplit(url).scheme == "https" for label, url in group["sources"])
         assert all(label and name in places for label, name in group.get("itinerary", []))
-    check_route(read_literal("data/vectors/lixiao.js"), coordinates)
+    check_route(lixiao_lines, coordinates)
     check_angqu(read_literal("data/vectors/angqu.js"), coordinates)
     check_pass_roads(read_literal("data/vectors/pass-roads.js"), coordinates, elevations)
     photos = json.loads(PHOTO_MANIFEST.read_text(encoding="utf-8"))

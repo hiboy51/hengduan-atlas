@@ -50,23 +50,23 @@ const viewpointRelations={
   },
   "feilai": {
     "label": "飞来寺",
-    "area": "close-meili",
+    "area": "close-view-feilai",
+    "surroundArea": "close-meili",
     "explanation": "向西看，卡瓦格博的东坡正对着观景台。明永冰川沿山谷伸向澜沧江。",
     "source": "https://www.ynxc.gov.cn/html/2025/dianyoumudedi_0304/3020692.html",
     "target": "kawagebo",
     "angle": 26
   },
   "maobiliang": {
-    "stationArea": "close-jiajin",
     "label": "猫鼻梁",
-    "area": "close-siguniang",
+    "area": "close-view-maobiliang",
+    "surroundArea": "close-siguniang",
     "explanation": "从猫鼻梁向北偏东望，幺妹峰在四座山峰的最北端。沿山脊往南，依次是三峰、二峰和大峰。",
     "source": "https://sichuan.scol.com.cn/ggxw/202411/82849439.html",
     "target": "siguniang",
     "subject": "幺妹峰",
     "center": 0.78,
-    "angle": 26,
-    "regional": true
+    "angle": 26
   },
   "nuorilang-lookout": {
     "label": "瀑布观景台",
@@ -291,7 +291,8 @@ const viewpointRelations={
     "subject": "青绕神山一带的岩脊",
     "explanation": "往东北偏东看，隔着谷地，草坡上方露出一列灰白色的岩脊。",
     "source": "https://you.ctrip.com/travels/754/4071780.html",
-    "area": "close-yala",
+    "area": "close-view-qingrao",
+    "surroundArea": "close-yala",
     "angle": 29,
     "zoom": 49
   }

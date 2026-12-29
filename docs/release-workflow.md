@@ -66,7 +66,8 @@ python3 scripts/candidate.py 0.25.0-rc1 fix data feature --also terrain west-sic
 
 快检在真实 WebGL 页面确认桌面总览山系加载完毕、手机直达九寨沟五彩池且高清图层就绪。采用减少动态效果设置。动效、手势、慢网、全量群景飞行等按改动选择，不再默认每版全跑。
 
-- 在 RC 命令加 `--also` 指定受影响的路径，例如卫星接缝用 `--also satellite-seams-desktop satellite-seams-mobile`。重构地图、全局导航或大范围交互时，可用 `--full` 在本机追加[原有 47 组](../scripts/browser_matrix.py)，用 `--plan` 先核对范围。
+- 在 RC 命令加 `--also` 指定受影响的路径，例如卫星接缝用 `--also satellite-seams-desktop satellite-seams-mobile`。重构地图、全局导航或大范围交互时，可用 `--full` 在本机执行[完整回归](../scripts/browser_matrix.py)，用 `--plan` 先核对范围。
+- 景观公路改动追加 `--also road-imagery road-navigation`。前者从冷启动地址逐一核群景、组内成员、局部和去重后的独立地标，后者从地图点按沿线地标并检查返回、两种地图和专题衔接。卫星图幅变更另看两端默认和转向截图。`--full` 已包含这些检查。
 - `python3 scripts/test_browser_matrix.py` 只核对分组和完整分片编号。失败时保留第一份日志，用 `python3 scripts/debug.py --check 组名` 在本机复现对应组。不要循环重跑工作流。远程纯测试须获授权，两项发布参数都留空。
 - 目标从已验收版本获准发布开始，到双站回读通过为止，控制在 5 分钟内。预留同步与排队 60 秒、构建校验及制品上传 75 秒、两站并行部署 120 秒、最终复核 45 秒。分段记录实际时间，包含排队和重跑。RC 和等待人工验收单独计时。超预算查耗时最长的阶段，不用 5 分钟强行中止部署。
 

@@ -159,6 +159,8 @@ function rangeScene(story){return ['relief','climate','ice'].includes(story);}
 /* @include-line data/imagery/settlements.js */
 /* @include-line data/terrain/scenic-road-sites.js */
 /* @include-line data/imagery/scenic-road-sites.js */
+/* @include-line data/terrain/road-imagery.js */
+/* @include-line data/imagery/road-imagery.js */
 /* @include-line data/terrain/gongga-group-elevation.js */
 /* @include-line data/imagery/gongga-group-satellite.js */
 /* @include-line data/terrain/travel-group-elevation.js */
@@ -176,8 +178,8 @@ for(const [elevation,imagery] of [[gonggaGroupElevation,gonggaGroupSatellite],[d
 // This Xindu tile is also the dedicated catalogue close-up for its lookout.
 detailElevation['core-juli-platform']=xinduGroupElevation['core-juli-platform'];
 detailSatellite['core-juli-platform']=xinduGroupSatellite['core-juli-platform'];
-Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation,scenicSiteElevation);
-Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite,scenicSiteSatellite);
+Object.assign(demSource,expandedElevation,detailElevation,gonggaGroupElevation,travelGroupElevation,jiuzhaiDetailElevation,genieSouthElevation,xinduGroupElevation,zoigeGroupElevation,sanjiangyuanGroupElevation,sanjiangyuanContextElevation,danglingSedaElevation,westernSichuanElevation,lancangRcElevation,bandaElevation,valleysElevation,settlementElevation,scenicSiteElevation,roadElevation);
+Object.assign(satelliteData,expandedSatellite,detailSatellite,gonggaGroupSatellite,travelGroupSatellite,jiuzhaiDetailSatellite,genieSouthSatellite,xinduGroupSatellite,zoigeGroupSatellite,sanjiangyuanGroupSatellite,sanjiangyuanContextSatellite,danglingSedaSatellite,westernSichuanSatellite,lancangRcSatellite,bandaSatellite,valleysSatellite,settlementSatellite,scenicSiteSatellite,roadSatellite);
 /* @include-line data/terrain/ridge-colors.js */
 /* @include src/map/motion-clock.js */
 /* @include src/map/terrain.js */
@@ -252,6 +254,24 @@ const localFraming={
 function placeCoreKey(id){
   return 'core-'+(catalogAdditions[id]?.sharedCore||id);
 }
+// A shared tile must keep every station and observation target out of
+// the edge fade, regardless of which catalogue or route opened it.
+const coreFeathers=new Map();
+function protectCorePoint(key,point){
+  const photo=satelliteData[key];
+  if(!photo||!point)return;
+  const [x,z]=world(...point),[w,n,e,s]=opticalBounds(photo);
+  const margin=Math.min(x-w,z-n,e-x,s-z);
+  if(margin>0)coreFeathers.set(key,Math.min(coreFeathers.get(key)??2.55,margin/1.5));
+}
+for(const [id,point] of Object.entries(geographicPlaces)){
+  protectCorePoint(placeCoreKey(id),point);
+  const view=viewpointRelations[id];
+  if(view?.core){
+    protectCorePoint(view.core,point);
+    protectCorePoint(view.core,view.point||geographicPlaces[view.target]);
+  }
+}
 function placeCamera(id){
   const original=sceneForPlace[id];
   const key=closeupForPlace[id];
@@ -277,7 +297,7 @@ chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高
 function terrainSourceText(area,real=false){
   const group=state.group&&selectedGroup();
   const place=state.place||(state.groupDetail&&selectedGroupMember()?.place);
-  const label=group&&!state.groupDetail&&area.id===group.overviewCore?groupDestination(state.group):
+  const label=group&&!state.groupDetail&&(area.id===group.overviewCore||group.road&&area.id===group.area)?groupDestination(state.group):
     catalogAdditions[place]?.sharedCore&&area.id===placeCoreKey(place)?places[place][0]:area.label;
   return label+' · 网格约 '+(area.step>=1000?(area.step/1000).toFixed(1)+' 公里':area.step+' 米')+(real?' · 高程 1×':'');
 }
@@ -647,7 +667,7 @@ function sourceReference(url,label,newTab=false){
   }
   return link;
 }
-function appendPhotoSources(host,references,articleLabels=null){
+function appendPhotoSources(host,references,articleLabels=null,before=null){
   if(!references?.length)return;
   const list=document.createElement('ul');
   list.className='external-photo-list';
@@ -682,7 +702,7 @@ function appendPhotoSources(host,references,articleLabels=null){
     link.setAttribute('aria-label',Array.from(link.children,n=>n.textContent).join('，')+
       (reader?'（弹窗阅读'+sourceReader.kind(reader)+'）':'（新标签页打开）'));
   }
-  host.append(list);
+  host.insertBefore(list,before);
 }
 function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
@@ -1374,7 +1394,12 @@ function renderAtlasArticle(story,place){
       link.textContent='Sentinel-2 · 地标所在图幅 · '+image.acquired;
       references.append(link);
     }
-    appendPhotoSources(references,stationPhotos(place).references);
+    const photos=stationPhotos(place).references;
+    if(photos.length){
+      const heading=references.querySelector('h2');
+      heading.textContent='照片与资料来源';
+      appendPhotoSources(references,photos,null,heading.nextSibling);
+    }
     host.append(references);
     return;
   }
@@ -2259,7 +2284,7 @@ function renderReferencePreview(){
     node.replaceChildren();
     for(const [label,image] of [['站位影像',satelliteData[stationId]],['外围影像',satelliteData[surroundId]],['过渡影像',rimCredits[rimId]]]){
       if(!image?.source||(!image.acquired&&!image.mosaic)) continue;
-      if(label==='外围影像'&&image.source===primary?.source&&image.sources?.length===primary?.sources?.length) continue;
+      if(label==='外围影像'&&image.source===primary?.source&&image.step===primary.step&&image.sources?.length===primary?.sources?.length) continue;
       const year=image.mosaic?null:image.acquired.slice(0,4);
       const title=year?'Sentinel-2 L2A':'NASA GIBS · Terra / MODIS';
       const date=image.acquired;
@@ -2293,7 +2318,7 @@ function renderReferencePreview(){
     const groupScenicCore=state.groupDirection&&viewpointRelations[selectedGroupMember()?.place]?.core;
     const targetCore=currentPlaceScale()!=='local'?null:scenic?(currentViewpoint()?.core||groupScenicCore):
       state.groupDetail?groupDetailCore(selectedGroupMember()):detailCoreId();
-    const stationArea=scenic?currentViewpoint()?.stationArea:null;
+    const stationArea=scenic?currentViewpoint()?.stationArea||currentViewpoint()?.surroundArea:null;
     const local=state.mode==='places'&&!state.placeContext;
     const tributary=currentTributary();
     const reachArea=tributary?closeupForPlace[tributary.from]:null;
@@ -2321,7 +2346,7 @@ function renderReferencePreview(){
       coreId:departure?departure.core:targetCore
     });
     const targetZoom=flight?.to.zoom??camera.zoom;
-    const loadingArea=state.ridge||local&&targetZoom>=5?state.area:reachArea;
+    const loadingArea=state.ridge||local&&(group?.road||targetZoom>=5)?state.area:reachArea;
     followLayer(loadingArea,local&&targetZoom>106?targetCore:null,Boolean(reachArea));
     drawGroupMarkers(projected);
     const saddleDisplayed=drawSaddle(projected,model);
@@ -2339,14 +2364,15 @@ function renderReferencePreview(){
     if(!baseCredit.hidden) setReadout('#ha-base-date',satelliteData.regional.acquired.replace('/',' 至 '));
     const mapKind=state.preview?'参考定位':model?(place||localPoint||groupLocationUV?'全局位置':'模拟地形')
       :flat?'二维地形':canvas.dataset.imagery==='close-sanjiangyuan-group'?'源区总图'
-      :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'群景局部':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
+      :scenic?(currentViewpoint()?.regional?'区域观景示意':'观景视角'):core?'高清卫星近景':group&&!localPoint?(state.groupDetail?'群景局部':group.road&&canvas.dataset.imagery!==group.area?'区域卫星图':'卫星中景'):canvas.dataset.imagery?.startsWith('close-')?'卫星近景':'区域卫星图';
     setReadout('#ha-map-kind',mapKind);
     const glo90=detail.source==='copernicus-glo90';
     root.querySelector('#ha-core-credit').hidden=!(core||detail.source==='copernicus-glo30');
     root.querySelector('#ha-context-credit').hidden=!glo90;
     const currentImagery=satelliteData[core?.id||canvas.dataset.imagery];
-    const stationId=canvas.dataset.stationImagery;
-    const surroundId=core&&canvas.dataset.imagery?.startsWith('close-')?canvas.dataset.imagery:'';
+    const backdrop=canvas.dataset.stationImagery;
+    const stationId=backdrop===currentViewpoint()?.surroundArea?'':backdrop;
+    const surroundId=core&&canvas.dataset.imagery?.startsWith('close-')?canvas.dataset.imagery:stationId?'':backdrop;
     secondaryCredits(currentImagery,stationId,surroundId);
     setReadout('#ha-primary-caption',stationId?'目标区影像':'卫星影像');
     const coreDate=currentImagery?.mosaic?null:currentImagery?.acquired;

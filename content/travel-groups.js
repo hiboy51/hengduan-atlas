@@ -4553,7 +4553,7 @@ const travelGroups ={
   "road-g350": {
     "title": "中国熊猫大道 · 映秀至小金",
     "shortName": "熊猫大道",
-    "area": "regional",
+    "area": "close-road-g350",
     "regionalScale": true,
     "road": "G350",
     "composition": {
@@ -4650,7 +4650,7 @@ const travelGroups ={
   "road-g318": {
     "title": "国道 318 · 康定至巴塘",
     "shortName": "318 川西段",
-    "area": "regional",
+    "area": "close-road-g318",
     "regionalScale": true,
     "road": "G318",
     "composition": {
@@ -4765,7 +4765,7 @@ const travelGroups ={
   "road-g248": {
     "title": "国道 248 · 八美至新都桥",
     "shortName": "八美至新都桥",
-    "area": "regional",
+    "area": "close-road-s434",
     "regionalScale": true,
     "road": "G248",
     "composition": {
@@ -4838,7 +4838,7 @@ const travelGroups ={
   "road-g214": {
     "title": "滇藏公路 · 香格里拉至飞来寺",
     "shortName": "滇藏公路",
-    "area": "regional",
+    "area": "close-road-g214",
     "regionalScale": true,
     "road": "G214",
     "composition": {
@@ -4950,7 +4950,7 @@ const travelGroups ={
   "road-g219": {
     "title": "怒江美丽公路 · 六库至丙中洛",
     "shortName": "怒江美丽公路",
-    "area": "regional",
+    "area": "close-road-g219",
     "regionalScale": true,
     "road": "G219",
     "composition": {
@@ -5045,7 +5045,7 @@ const travelGroups ={
   "road-s434": {
     "title": "省道 434 · 康定至塔公",
     "shortName": "省道 434",
-    "area": "regional",
+    "area": "close-road-s434",
     "regionalScale": true,
     "road": "S434",
     "composition": {
@@ -5147,7 +5147,7 @@ const travelGroups ={
   "road-g317": {
     "title": "川藏北线 · 炉霍至德格",
     "shortName": "川藏北线",
-    "area": "regional",
+    "area": "close-road-g317",
     "regionalScale": true,
     "road": "G317",
     "composition": {

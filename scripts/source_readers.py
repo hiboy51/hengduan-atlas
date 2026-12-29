@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 # Only these documents require scripting to load photographs when scrolled.
 # Each was tested without the publisher's cookies, referrer or origin access.
 SCRIPTED_DOCUMENTS = frozenset((
+    "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
     "https://sourcexu.com/yubeng",
     "https://cthks.com/20261214/161690",
     "https://www.cthks.com/20261220/162384",

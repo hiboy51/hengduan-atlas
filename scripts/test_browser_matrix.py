@@ -57,6 +57,9 @@ exploration
 navigation
 appearance
 trails
+road-imagery
+scenic-roads
+scenic-roads --2d
 chapters
 chapter-touch
 west-sichuan

@@ -21,6 +21,18 @@
     "narrow": true,
     "limits": "加载依赖报社原文的延迟加载与第三方图床。只记文章地址。"
   },
+  "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥": {
+    "mode": "gallery",
+    "reviewed": "2026-12-28",
+    "rights": "作者将文章标为 CC BY-NC-SA 4.0。未见禁止原站整页阅读的声明。只在点击后加载作者页面，不单独引用、热链或复制原片。",
+    "terms": [
+      "https://decision01.com/about/",
+      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    ],
+    "verified": "无登录核对第二日标题、红海子段及第 3 组第 1 张。桌面与手机原站整页中均能辨认湖岸的立石及雪脊，解码 1920×823。",
+    "narrow": true,
+    "limits": "相册由原站脚本生成。章节锚点以下需滚动，原站未提供单图锚点。"
+  },
   "https://lionhill2000.blogspot.com/2026/05/70p.html": {
     "mode": "page",
     "reviewed": "2026-12-28",
