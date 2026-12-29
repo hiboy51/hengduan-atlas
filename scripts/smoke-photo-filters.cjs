@@ -69,14 +69,14 @@ async function check(browser,width){
     assert.deepEqual(await order(),unfiltered);
     await pick('role','observation');await at(filtered);
     assert.equal(await inside('[data-media=inline]').getAttribute('aria-pressed'),'true');
-    assert.deepEqual(await order(),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai']);
+    assert.deepEqual(await order(),['lijiang-black-dragon','wunongding','feilai']);
     await fits();await shot('diqing');
     await press(toggle);await at(filtered);
     await page.reload({waitUntil:'domcontentloaded',timeout:60000});
     await ready();await at(filtered);
     if(small)await page.addStyleTag({content:'html{font-size:160%!important}'});
     assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-    assert.deepEqual(await order(),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai']);
+    assert.deepEqual(await order(),['lijiang-black-dragon','wunongding','feilai']);
     await press(toggle);
     const dep=await pressFrom(inside('[data-destination=feilai]'),mobile,list);
     const first=await map('feilai');await read();
@@ -86,7 +86,7 @@ async function check(browser,width){
     const second=await map('wunongding');await read();
     const views=get(panel+' [data-reference-role=observation]');
     assert.equal(await views.count(),2);
-    assert.match(await views.first().getAttribute('href'),/aumjumma\.com\/.*#0d82$/);
+    assert.match(await views.first().getAttribute('href'),/aumjumma\.com\/.*#4045$/);
     assert.match(await views.last().getAttribute('href'),/autohome\.com\.cn/);
     const b=await pressFrom(get(panel+' .continue-trip .trip-article'),mobile,panel);
     await get(article).waitFor();
@@ -105,15 +105,15 @@ async function check(browser,width){
     assert.equal(await inside('[data-destination=feilai]').getAttribute('aria-current'),'true');
     await press(inside('[data-dismiss]'));await at('#story=overview');
     await open();await at(filtered);
-    assert.deepEqual(await order(),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai']);
+    assert.deepEqual(await order(),['lijiang-black-dragon','wunongding','feilai']);
     await press(clear);await at(trail);assert.deepEqual(await order(),unfiltered);
     await press(inside('[data-reset]'));
     await press(toggle);await pick('media','links');await at('#photo=any&media=links');
     const links=await order();
-    assert.ok(!links.includes('bing'));
+    assert.ok(links.includes('bing')&&!links.includes('jinsha-bend-view'));
     assert.ok(!links.includes('feilai')&&links.includes('minor-rock'));
     await pick('role','observation');
-    assert.equal((await order()).filter(id=>id==='bing').length,1);
+    for(const place of ['bing','jinsha-bend-view'])assert.equal((await order()).filter(id=>id===place).length,1);
     await input.fill('黑石城');await at('#story=overview');
     assert.deepEqual(await order(),['minor-rock']);
     await pick('destination','minor-rock');await at('#place=minor-rock');await read();
@@ -140,7 +140,7 @@ async function check(browser,width){
     await dialog.waitFor();
     assert.deepEqual((await order()).sort(),[
       'feilai','maobiliang','yuzixi','lijiang-black-dragon','jianziwan-bends-view',
-      'lige-lookout','luyuan','lugu-south-view','lengga','jinsha-bend-view','wunongding',
+      'lige-lookout','luyuan','lugu-south-view','lengga','wunongding',
       'zimei-pass','yaha-pass','yunrao-yala',
     ].sort());
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

@@ -516,10 +516,11 @@ console.log('Verified map links for '+Object.keys(placeConnections).length+' des
     sets[role]=byType;
     console.log(role+': '+byType.inline.length+' inline, '+byType.links.length+' link only, '+byType.none.length+' without this photo role.');
   }
-  assert.ok(sets.place.inline.includes('bing')&&sets.observation.links.includes('bing'));
+  assert.ok(sets.place.links.includes('bing')&&sets.observation.links.includes('bing'));
+  assert.ok(sets.place.inline.includes('jinsha-bend-view')&&sets.observation.links.includes('jinsha-bend-view'));
   for(const role of ['place','observation'])assert.ok(sets[role].links.includes('minor-rock'));
-  assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai','lugu-south-view','luyuan','lige-lookout']);
-  assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','jinsha-bend-view','wunongding','feilai']);
+  assert.deepEqual(ids('滇西北','observation','inline','viewpoint'),['lijiang-black-dragon','wunongding','feilai','lugu-south-view','luyuan','lige-lookout']);
+  assert.deepEqual(ids('丽江至德钦','observation','inline','viewpoint'),['lijiang-black-dragon','wunongding','feilai']);
   assert.deepEqual(ids('汤堆','any','has'),[]);
   assert.deepEqual(ids('鹤庆坝','place','links'),['heqing-xinhua']);
   assert.deepEqual(ids('鹤庆坝','observation','has'),[]);

@@ -16,6 +16,13 @@ const {checkWebArgs}=require('./atlas-web.cjs');
 const base=checkWebArgs(process.argv.slice(2));
 const routes=new Map(Object.entries(library).flatMap(([topic,{articles}])=>
   articles.map(article=>[article.id,'#topic='+topic+'&article='+article.id])));
+// These sections used to require scrolling through a long gallery. Check
+// the rendered sections even when their reference disappears from the data.
+const oldSections=new Map([
+  ['nujiang-villages/3','https://www.cthks.com/20261220/162384'],
+  ['benzilan-flood-silt/1','https://cthks.com/20261214/161690'],
+  ['xiaojin-stitches/1','https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html']
+]);
 
 // Independent transcriptions of Figshare v2 (A5:A10, M5:M10) and Hou et al.
 // (section 3.3, Figure 5). The latter gives means, with no numeric error column.
@@ -120,6 +127,7 @@ async function checkChart(view){
 }
 
 async function check(browser,width){
+  const remainingSections=new Set(oldSections.keys());
   const mobile=width<760;
   const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
   page.setDefaultTimeout(20000);
@@ -198,6 +206,13 @@ async function check(browser,width){
     assert.deepEqual(dialogLinks,urls.filter(url=>readerPages[url]),id+' originals in reader');
     for(let n=1;n<=sections.length;n++){
       const block=view.locator('#ha-column-section-'+n);
+      const retired=oldSections.get(id+'/'+n);
+      if(retired){
+        remainingSections.delete(id+'/'+n);
+        assert.equal(await block.count(),1,id+' former picture section');
+        assert.equal(await block.locator('a[href^="'+retired+'"]').count(),0,id+' retired photo');
+        assert.equal(await photoSources.locator('a[href^="'+retired+'"]').count(),0,id+' link fallback');
+      }
       const expected=observations[id]?.[n];
       const rendered=await block.locator('[data-trip-target]').evaluateAll(nodes=>nodes.map(node=>node.dataset.tripTarget));
       assert.deepEqual(rendered,expected?[expected[0]]:[],id+' section '+n);
@@ -261,6 +276,7 @@ async function check(browser,width){
     }
     count++;
   }
+  assert.deepEqual([...remainingSections],[],'Unvisited sections with retired photographs');
   assert.deepEqual(errors,[]);
   console.log(width,count,'articles,',links,'further reading links and',figures,'illustration links passed');
   await page.close();

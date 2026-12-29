@@ -65,6 +65,13 @@
   }
   #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>*{grid-column:1/-1;min-width:0}
   #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>#ha-place-facts{grid-row:2}
+  #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>.context-navigation:has([data-group-reset]:not([hidden])){
+    grid-row:2;margin-block:0;position:static;justify-content:space-between;
+    border-top:1px solid var(--rule)
+  }
+  #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading:has([data-group-reset]:not([hidden]))>#ha-place-facts{
+    grid-row:3
+  }
   #hengduan-atlas[data-sheet=half] #ha-reading-panel.paired-heading>.reading-header{
     grid-area:1/1;display:grid;align-items:center;position:sticky;top:0;
     z-index:5;pointer-events:none;padding-block:5px;
@@ -78,5 +85,10 @@
   #hengduan-atlas.folio[data-sheet=half] #ha-reading-panel.paired-heading .sheet-handle:before{
     width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;
     border-radius:0;background:none;transform:rotate(-45deg) translateY(2px);
+  }
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:530px){
+  #hengduan-atlas.folio[data-sheet=half] .atlas #ha-reading-panel.paired-heading:has([data-group-reset]:not([hidden])) .reading-titles h1{
+    font-size:min(1.3rem,24px,3vw)
   }
 }

@@ -5,7 +5,8 @@ Input: {id: {"file": "Commons filename.ext", "caption": "...", "alt": "...",
              "takenOn": "YYYY-MM-DD", "dateEvidence": "Commons EXIF DateTimeOriginal",
              "credit": "optional exact author credit from file page",
              "crop": [x, y, width, height]}}  # optional, in oriented original pixels
-For a supplementary landscape, set context to true. Only include original
+For a second picture at the same place, use <id>--second and provide pair,
+the two short subject labels in reading order. For a supplementary landscape, set context to true. Only include original
 {url, integrity} after checking the full Commons file and its permission.
 Use a -view key for a verified observation photograph; the base key depicts the
 landmark itself. Editorial verification is required before adding each file.
@@ -216,6 +217,8 @@ def process(id, item, info, directory=None):
             raise ValueError("preview too small")
         (DIR/(id+".webp")).write_bytes(image.read_bytes())
     extra = {key: True for key in ("alsoObservation", "context") if item.get(key)}
+    if "pair" in item:
+        extra["pair"] = item["pair"]
     if original:
         extra["original"] = original
     return extra | attribution | {

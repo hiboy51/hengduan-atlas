@@ -33,12 +33,14 @@
     }
     if (root.dataset.sheet !== 'full' && root.dataset.sheet !== 'half') root.dataset.sheet = 'half';
     const full = root.dataset.sheet === 'full';
-    // Pair short titles with the handle only when it is the sole action.
-    // Long names and group controls need their own line, especially in landscape.
+    // A two-photo group keeps its actions on a separate line under the
+    // compact title. Other complex headers keep their full layout.
+    const lead = facts.firstElementChild;
     panel.classList.toggle('paired-heading',
-      Boolean(facts.firstElementChild?.matches('.landmark-photo')) &&
+      Boolean(lead?.matches('.landmark-photo,.reader-photos')) &&
       panel.querySelector('#ha-title').textContent.length <= 10 &&
-      !panel.querySelector('.context-navigation button:not([hidden],[data-place-return],[data-nav-overview],.group-reading-return)'));
+      (lead.matches('.photo-pair') ||
+       !panel.querySelector('.context-navigation button:not([hidden],[data-place-return],[data-nav-overview],.group-reading-return)')));
     if (scene.inert !== full) scene.inert = full;
     handle.hidden = false;
     handle.setAttribute('aria-expanded', String(full));

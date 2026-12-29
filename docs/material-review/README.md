@@ -1,6 +1,7 @@
 # 五年内资料补采
 
-- 2026 年 12 月 29 日 · [弹窗逐图复核与展示](reader-check-20261229.md)。复核 97 个旧地址，撤下 67 个，另补洛绒牛场和波密县城。现有 32 个可在弹窗看图的原文地址。[原站实测](reader-live-20261229.json) · [逐用途补采与留缺](reader-replacements-20261229.json) · [两张采用与其余候选](reader-alternatives-20261229.md)。
+- 2026 年 12 月 29 日 · [并列实拍与弹窗首屏直达](photo-landing-20261229/README.md)。按 RC6 的 44 个用途重查，另核独立、群景、公路与专题入口。[原站首开和重开](reader-live-20261229b.json) · [逐用途查询和取舍](photo-landing-20261229/replacements.json) · [洛绒牛场第二张实拍](photo-landing-20261229/approved.json)。
+- 2026 年 12 月 29 日 · [弹窗逐图复核与展示](reader-check-20261229.md)。复核 97 个旧地址，撤下 67 个，另补洛绒牛场和波密县城。RC6 有 32 个可在弹窗看图的原文地址。[原站实测](reader-live-20261229.json) · [逐用途补采与留缺](reader-replacements-20261229.json) · [两张采用与其余候选](reader-alternatives-20261229.md)。
 - 2026 年 12 月 29 日 · [丽江、香格里拉、泸沽湖及聚落取舍](destinations-20261229.md)。[192 处逐点表](settlement-screen-20261229.json)保留改前基线。查[19 处垭口的双向剖面](saddles-20261229.md)与[卫星图幅边缘、观景和公路复验](feather-20261229.md)。
 
 - 2026 年 12 月 28 日 · [公路新增地点按原文阅读规则复核](scenic-stops-20261228.md#合版复核--2026-12-28)。16 处地点中 1 处有署名实拍，12 处有原帖，3 处留缺。核实[五条原帖定位](scenic-reader-20261228.json)。

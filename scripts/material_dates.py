@@ -88,6 +88,7 @@ def viewpoint_ids():
 
 def landmark_photo_role(key):
     """An actual viewpoint ID takes precedence over the observation suffix."""
+    key = key.removesuffix("--second")
     if key.endswith("-view") and key not in viewpoint_ids():
         return key.removesuffix("-view"), "observation"
     return key, "place"
@@ -176,13 +177,16 @@ def chapter_articles():
     return static_object(body.split("=", 1)[1].split(";\n", 1)[0].removesuffix(";"))
 
 
-def column_articles():
+def column_library():
     body = (ROOT / "content/column-library.js").read_text(encoding="utf-8")
     match = re.search(r"\bconst\s+columnLibrary\s*=\s*", body)
     if not match:
         raise ValueError("Missing column library")
-    library = static_object(body[match.end():].strip().removesuffix(";"))
-    for topic in library.values():
+    return static_object(body[match.end():].strip().removesuffix(";"))
+
+
+def column_articles():
+    for topic in column_library().values():
         yield from topic["articles"]
 
 

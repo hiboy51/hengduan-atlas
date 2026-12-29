@@ -651,10 +651,51 @@ function renderStationPhotos(id,member=null){
     }else if(place)lead.push(photoFigure(place,'place',scenic?'景点实拍':'地标实拍'));
     if(view)lead.push(photoFigure(view,'observation','观景实拍'));
   }
-  // Both ways to see a photo belong next to the landmark, including
-  // road stops and focused members. The publisher supplies its own image.
-  appendPhotoSources(placeFacts,readerPhotos,null,placeFacts.firstChild);
+  const second=landmarkPhotographs[id+'--second'];
+  if(lead.length===1&&(second||(readerPhotos.length===1&&readerPhotos[0].pair))){
+    pairPhotos(lead[0],second||readerPhotos[0]);
+  }else{
+    appendPhotoSources(placeFacts,readerPhotos,null,placeFacts.firstChild);
+  }
   placeFacts.prepend(...lead);
+}
+// The image and its label are one button. The next photograph sits
+// beside that label, with its own opener, credit and history entry.
+function pairPhotos(figure,second){
+  const first=figure.firstElementChild;
+  const [left,right]=second.pair;
+  const label=(number,title,source)=>{
+    const tile=document.createElement('b'),index=document.createElement('i'),type=document.createElement('em'),name=document.createElement('strong');
+    tile.className='shot-label';
+    tile.setAttribute('aria-hidden','true');
+    index.textContent=number;
+    type.textContent=source;
+    name.textContent=title;
+    tile.append(index,type,name);
+    return tile;
+  };
+  figure.classList.add('photo-pair');
+  first.append(label('01',left,'图集大图'));
+  first.setAttribute('aria-label','01 '+left+'，'+first.getAttribute('aria-label'));
+  first.setAttribute('aria-haspopup','dialog');
+  first.setAttribute('aria-controls',mediaDialog.id);
+  let action;
+  if(second.reader){
+    const list=appendPhotoSources(figure,[second],null,figure.lastElementChild);
+    action=list.querySelector('a');
+    for(const detail of action.children)detail.hidden=true;
+    action.setAttribute('aria-label','02 '+right+'，'+action.getAttribute('aria-label'));
+  }else{
+    action=document.createElement('button');
+    action.type='button';
+    action.className='second-photo';
+    action.setAttribute('aria-label','02 '+right+'，查看实拍：'+second.caption);
+    action.setAttribute('aria-haspopup','dialog');
+    action.setAttribute('aria-controls',mediaDialog.id);
+    atlasPhotoViewer.bind(second,action);
+    first.after(action);
+  }
+  action.append(label('02',right,second.reader?'原站照片':'图集大图'));
 }
 // A citation alone never grants permission to display the file.
 function sourceReference(url,label,newTab=false){
@@ -681,7 +722,7 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
   if(references[0].reader)list.classList.add('reader-photos');
   // One article can cite several photographs from the same report.
   const reports=new Map();
-  for(const {role,title,source,url,takenOn,section,reader} of references){
+  for(const {role,title,source,url,takenOn,section,reader,fit} of references){
     const label=articleLabels?.get(url);
     let link=reports.get(url);
     if(!link){
@@ -692,7 +733,7 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
       link.target='_blank';
       link.rel='noopener noreferrer';
       link.dataset.referenceRole=role;
-      if(reader)sourceReader.bind(link,reader);
+      if(reader)sourceReader.bind(link,reader,fit);
       link.append(text);
       item.append(link);
       list.append(item);
@@ -705,12 +746,19 @@ function appendPhotoSources(host,references,articleLabels=null,before=null){
       meta.dataset.referenceRole=role;
     }
     const detail=(label||link.childElementCount>1)?title+' · ':'';
-    meta.textContent=(section&&!reader?'第 '+section+' 节 · ':'')+kind+' · '+detail+source+' · '+takenOn.replace('/',' 至 ');
+    meta.textContent=(section&&!reader?'第 '+section+' 节 · ':'')+kind+' · '+detail+source+' · ';
+    takenOn.split('/').forEach((day,i)=>{
+      const time=document.createElement('time');
+      time.dateTime=time.textContent=day;
+      if(i)meta.append(' 至 ');
+      meta.append(time);
+    });
     link.append(meta);
     link.setAttribute('aria-label',Array.from(link.children,n=>n.textContent).join('，')+
       (reader?'（弹窗看原文照片）':'（新标签页打开）'));
   }
   host.insertBefore(list,before);
+  return list;
 }
 function photoFigure(data,kind=null,role=null,loading='eager'){
   const figure=document.createElement('figure');
