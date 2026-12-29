@@ -1,6 +1,6 @@
 # 穿行横断 · A 方案与 Android 首版开发计划
 
-**2026-12-29 · 已选定共用图集核心和各平台原生容器，首期只做 Android。** 本地功能分支 `codex/feature/android-app` 从 `main` 的 `v0.34.0`（`8af2b4e`）起步。目前只完成规划，没有移动端工程、安装包、真机成绩或发布授权。参见[多端开发与版本管理建议](multi-platform-workflow.md)。
+**2026-12-29 · Android 0.1.0（构建 3）已在本机签名并交付。** `codex/feature/android-app` 从 `main` 的 `v0.34.0`（`8af2b4e`）起步，安装包对应 `49fd51c`。本轮用 Android 模拟器验收，OPPO Find X8 Ultra 由使用者自行安装。未推送、未发布，iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
 
 **首版要验证的体验**　第一次打开就能断网读图。从庄房村沿路看到凉台沟，横过手机看山谷，打开专题再回到地图。系统返回能一步步走回来。切出去接电话、升级应用后重新打开，仍能找到刚才的位置。
 
@@ -21,10 +21,10 @@
 
 | 交互 | 图集核心 | 宿主 |
 |---|---|---|
-| 页面就绪 | 报告接口版本、内容版本及可恢复状态 | 回传支持的能力和可用区域。缺可选能力时隐藏对应入口，必需接口不兼容时给出可重试的提示 |
+| 页面就绪 | 报告接口版本、内容版本及是否已恢复现场 | 回传「关于」入口是否可用和应用可见状态。缺可选能力时隐藏对应入口，必需接口不兼容时给出可重试的提示 |
 | 返回 | 主动报告能否返回。收到已提交的返回动作时只处理一层，并回报结果 | 先处理系统或原生层。手势取消不发送返回，同一请求只处理一次，到根页交还系统 |
-| 可见性与布局 | 根据有效视口重排，按可见性暂停或恢复绘制与声音 | 通知前后台和可用区域变化。安全区只扣一次，旋转不新增导航记录 |
-| 保存与恢复 | 生成带格式版本的状态，校验地点、相机和文章锚点后恢复 | 在本机保存最近有效记录，待页面就绪后交还。忽略旧页面迟到的消息 |
+| 可见性与布局 | 根据有效视口重排，按可见性暂停或恢复绘制与声音 | 通知前后台切换。Android 宿主为系统栏、挖孔和键盘留出空间，网页按实际视口布局。安全区只扣一次，旋转不新增导航记录 |
+| 保存与恢复 | 在当前应用固定的本地来源保存最近 12 层有效导航、镜头与阅读锚点。清单独立存储 | 通知进入后台、安装前保存。重建时使用同一来源并忽略失效页面的消息，恢复由图集核心完成 |
 | 关于与更新 | 只请求显示宿主提供的关于页面 | 版本信息、检查方式、网络、签名和安装均由宿主决定。页面不能指定安装地址、文件或命令 |
 
 **离线资源约定**　共用生成步骤先输出 `index.html`、`tiles/` 和资源清单。清单记录格式版本、内容标识、相对路径、大小、类型、SHA-256 与适用的资料期限。包内引用和恢复记录使用相对路径或稳定标识，不带 Android 域名、设备绝对路径或原生对象。每个平台只在装入应用时决定资源根地址。平台筛选造成的差异随包登记。资源清单与第 6 节用于升级的签名版本清单分别维护。
@@ -35,35 +35,35 @@
 
 首版面向 Android 手机、自用和小范围邀请。适配横竖屏、系统返回和必要的前后台管理。保留本机清单，去掉导入导出、文件选择和相关提示。联网只用于应用内自更新。只在进入应用和手动操作时检查更新，没有每日任务、后台轮询、推送或统计。全原生重写、在线读图、单独下载地图包和增量更新均不排期。
 
-**暂定工程参数**　Android 10（API 29）起测，按实际受邀设备、系统 WebView 能力和 GPU 回归结果确定最低版本。编译和目标 SDK、AndroidX 版本在开工时选定并锁定。开发调试包独立使用测试应用 ID 和证书。首个长期使用的邀请包发出前，确定正式应用 ID、签名密钥保管方式、递增的 `versionCode` 和渠道。计划将来覆盖升级为公开版的邀请包，从第一版就使用相同的应用 ID 和正式签名。网页版本只用于追查内容来源。
+**工程参数**　应用 ID `com.hengduan.atlas`，桌面名「穿行横断」。Android 10（API 29）起，编译与目标 API 36。工程使用 JDK 17、Gradle 8.12.1、AGP 8.10.1、Kotlin 2.1.21、AndroidX Activity 1.10.1 与 WebKit 1.13.0。调试版用 `.debug` 后缀和独立证书。自用安装包沿用长期签名，后续在相同 ID 和证书下递增 `versionCode`。更换 ID 会另装一个应用，原有本机记录不会自动迁移。
 
 ## 2　从哪个版本开始
 
-本分支对应网页 `v0.34.0`。已将 `v0.34.0-rc7` 标签记录的清单摘要与封存原件比对，再逐文件核对 SHA-256。基线为 **663 个文件，219,322,345 字节（209.16 MiB）**，其中 497 份 JSON 合计 186.98 MiB。以上均为网页文件原始大小。APK 压缩体积、安装空间和运行内存待测。开工若同步新主线，重算这一组数据并记录新提交。
+本分支对应网页 `v0.34.0`。已将 `v0.34.0-rc7` 标签记录的清单摘要与封存原件比对，再逐文件核对 SHA-256。基线为 **663 个文件，219,322,345 字节（209.16 MiB）**，其中 497 份 JSON 合计 186.98 MiB。以上均为网页文件原始大小。移动版按用途筛选后另行构建。构建 3 含 663 份资源共 219,406,357 字节，签名 APK 149.52 MiB。每次同步主线后重新核对来源和两个产物。
 
 [本版目录](../README.md)记录 472 个搜索入口、53 篇专栏。Android 取同一来源保留地点、群景、路线、专题和有效直达地址。资料继续遵守[五年复核和用途登记](landmark-update.md)与[探索数据标准](exploration-data-workflow.md)。每版另外核对离线再分发权、失效日期、实际显示的署名与许可。先按原用途核查合规替代，仍不可离线使用的图按用途留缺。保留必要的出处文字，不复制原站图片。
 
 **离线到期处理**　按文字发布或实质修订日 `published`、原片拍摄日 `takenOn`、影像采集日 `acquired`，使用现有[资料时限脚本](../scripts/material_dates.py)的北京时间五公历年规则，按用途随包保存首次失效日 `firstExpired`。复核、制包和安装均不能延长有效期。冷启动、回前台和跨日时复查。用最后可用日与次日分别验证地标图、图幅、专题、筛选和关联入口，过期内容不再展示。
 
-**读图基线**　沿用 [理小路实走脚本](../scripts/smoke-reading-pointer.cjs)。在探索中输入「理小路 村庄」，从筛选结果开始，依次选庄房村、凉台沟、《理小路两头的水，到乐山才会合》和小金洞口。现有手机脚本含两次展开资料，共 6 次前进点按，随后 4 次逐级返回。这里不计输入、滚动和最后的关闭再打开。首版同一路径前进不超过 6 次，保持 4 次返回。键盘或额外弹窗在场时另测消耗的返回手势。另开探索时仍选中庄房村，搜索词、筛选和列表位置保留。此为脚本基线，尚未在 Android 实走。
+**读图基线**　沿用 [理小路实走脚本](../scripts/smoke-reading-pointer.cjs)。在探索中输入「理小路 村庄」，从筛选结果开始，依次选庄房村、凉台沟、《理小路两头的水，到乐山才会合》和小金洞口。现有手机脚本含两次展开资料，共 6 次前进点按，随后 4 次逐级返回。这里不计输入、滚动和最后的关闭再打开。首版同一路径前进不超过 6 次，保持 4 次返回。键盘或额外弹窗在场时另测消耗的返回手势。另开探索时仍选中庄房村，搜索词、筛选和列表位置保留。模拟器已复走。另测普通拼音搜索、清单和地图共用同一地址时，进程回收后仍能返回正确的结果层。
 
 ## 3　实施顺序
 
-下表仅安排 Android 首版。共用接口与 Android 实现分批提交，均在现有功能分支完成。下列文件和目录是未来改动范围。按可独立验收和撤回的边界分批提交，每批记录输入提交、设备与 WebView 版本、结果和未过项。
+下表保留首版的实施顺序与放行条件。本次范围截至本机签名和模拟器交付，真机、邀请和公开发布分别记录。
 
 | 阶段 | 计划交付 | 完成条件 |
 |---|---|---|
 | 0　先验证两项风险 | 先用最小页面验证本地资源、消息往返与缺少宿主时的网页路径。用调试包验证总览、卫星近景和二维降级。用同一测试证书、两个递增版本验证覆盖安装和重开 | 飞行模式首次启动能读图。至少在一台目标真机记录安装授权、确认和重开路径。若三维不可用或系统拦截安装，先定位原因再估后续工作 |
-| 1　离线图集 | 拟在 `android/` 放宿主工程，在 `scripts/` 生成和核验可复用的离线资源。Android 构建只负责装入资源和接入宿主 | 全量资源核对通过，实拍与筛选一致，读图零外联，清单可保存，Android 没有文件入口。网页原功能不变 |
+| 1　离线图集 | 在 `android/` 放宿主工程，在 `scripts/` 生成和核验可复用的离线资源。Android 构建只负责装入资源和接入宿主 | 全量资源核对通过，实拍与筛选一致，读图零外联，清单可保存，Android 没有文件入口。网页原功能不变 |
 | 2　系统适配 | 按第 1 节接口接入横竖布局、手势返回、前后台切换和现场恢复 | 主路径、手势取消、旋转、进程被回收、深浅色和大字号都通过。三维与二维分别记录 |
 | 3　应用内更新 | Android 原生关于页、签名清单、前台下载、完整性校验、安装和跨版恢复 | 用本地受控的 HTTPS 测试源走通两版升级。拒绝、断网、损坏包、存储不足均能回到旧版。合并清单和成品权限符合要求 |
 | 4　邀请候选 | 固定版本和签名，形成设备结果表、资源与包摘要、权限报告、已知限制和回退办法 | 网页回归、Android 真机、使用者验收分别留证。待托管和邀请范围确认并获授权后分发 |
 
-**阶段 0 先测旧版 WebView**　[启动脚本](../src/startup-network.js)在进入三维或二维之前就使用 `Object.hasOwn`。在目标机上验证脚本能解析、总览可解码、受限消息接口可用，并实际收到页面就绪信号。仅缺解压能力时走 raw 数据。必需能力缺失或脚本未启动时，显示可恢复的兼容提示，提供检查系统 WebView 后重试的路径，避免无限加载。记录最低验证通过的 WebView 版本。
+**阶段 0 先测旧版 WebView**　[启动脚本](../src/startup-network.js)在进入三维或二维之前就使用 `Object.hasOwn`。在目标机上验证脚本能解析、总览可解码、受限消息接口可用，并实际收到页面就绪信号。仅缺解压能力时走 raw 数据。必需能力缺失或脚本未启动时，显示可恢复的兼容提示，提供检查系统 WebView 后重试的路径，避免无限加载。本轮最低验证到 Android 10 的 WebView 91，已补离线兼容处理。
 
 **阶段 0 的两组样本**　用 [G318 横向图幅和 G219 纵向图幅](../data/imagery/road-imagery.js)测试纹理载入、边缘接缝与连续切图，再用五花海检查近景与全局往返。二维按北向坡影单独验收，不要求显示卫星纹理。更新样本从设备上的旧版内发起，全程记录每次点击，不能用开发工具代装新版来替代。
 
-**依赖关系**　先做阶段 0。通过后，资源筛选与更新协议可分别推进。导航、状态恢复和升级恢复共用一份状态格式，合在阶段 2 确认，再接入完整更新流程。国内托管尚未选定，不影响本地验证。
+**交付边界**　图集生成和平台接入分开检查，导航、进程回收和升级使用同一份恢复记录。首版保留 GitHub 地址，本机用隔离的测试源核对安装流程。国内托管和公开发布另行决定。
 
 ## 4　打包、加载和联网隔离
 
@@ -89,19 +89,19 @@
 
 ## 6　Android 更新、权限与发布
 
-**只计划声明 [`INTERNET`](https://developer.android.com/reference/android/Manifest.permission#INTERNET) 和 [`REQUEST_INSTALL_PACKAGES`](https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES)。** 首次启动、读图、检查更新零授权弹窗。直接请求 HTTPS，不预读网络状态。无需文件、相册、定位、通知、开机、常驻服务、唤醒锁、精确闹钟和悬浮窗权限。用[合并清单](https://developer.android.com/build/manage-manifests)和 [`apkanalyzer manifest permissions`](https://developer.android.com/tools/apkanalyzer) 双查，解释并清理依赖引入的额外系统权限。
+**签名 APK 仅声明 [`INTERNET`](https://developer.android.com/reference/android/Manifest.permission#INTERNET) 和 [`REQUEST_INSTALL_PACKAGES`](https://developer.android.com/reference/android/Manifest.permission#REQUEST_INSTALL_PACKAGES)。** 首次启动、读图、检查更新零授权弹窗。直接请求 HTTPS，不预读网络状态。无需文件、相册、定位、通知、开机、常驻服务、唤醒锁、精确闹钟和悬浮窗权限。用[合并清单](https://developer.android.com/build/manage-manifests)和成品 `aapt2 dump badging` 交叉核查，依赖带入的额外权限已移除。
 
 1. **查版本并验证清单。** 仅在冷启动、整个应用从后台进入前台、用户点「关于穿行横断 → 检查更新」时触发。旋转、切页、授权返回不重复发起。手动与自动重叠时合并请求。请求结果用内置公钥验签，拒绝过期、旧修订或错误渠道。核查最低系统、应用 ID、递增版本号、下载标识、大小和摘要。检查失败不展示未核实的更新。自动失败不打断读图，手动失败可重试。同一版本每天最多主动提醒一次，仍然每次进入都检查。
 2. **确认后下载。** 展示版本、主要变化和包大小。点击「立即更新」才下载完整 APK，在应用内显示进度和取消。仅前台下载，切走或锁屏后暂停，回前台核对版本与文件标识再续传。服务端不支持续传或文件已变更时重新下载。空间不足、断网、凭证过期和用户取消都要能继续读图。
 3. **核对 APK。** 下载前和每次重定向都检查 HTTPS 主机。下载后对照签名清单核查长度、SHA-256、包名和版本号，核实与在用版本的签名证书一致。拒绝错包、损坏、同版或降级。签名私钥、GitHub 令牌和云端长期凭证不放入源码或 APK。
-4. **授权与安装。** 校验通过后，在前台检查 [安装来源许可](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())。未获准时保存现场和目标文件，再打开本应用的安装来源设置。返回后复查许可和文件，获准后继续安装，拒绝后不循环请求。优先用 [FileProvider](https://developer.android.com/reference/androidx/core/content/FileProvider) 将单个 APK 临时只读授权给已核实的[系统安装器](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/PackageInstaller/AndroidManifest.xml#60)。使用 `ACTION_VIEW`，保留系统成功页显示[打开入口](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository.kt#L859-L867)的机会。无可确认的系统组件时选用 [PackageInstaller.Session](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)，在前台处理系统确认。一次只选一条路径，不绕过用户拒绝或系统拦截。
+4. **授权与安装。** 校验通过后，在前台检查 [安装来源许可](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())。未获准时保存现场和目标文件，再打开本应用的安装来源设置。返回后复查许可和文件，获准后继续安装，拒绝后不循环请求。优先用不对外导出的 [UpdateProvider](../android/app/src/main/java/atlas/mobile/UpdateInstaller.kt) 将单个已校验 APK 临时只读授权给已核实的[系统安装器](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/PackageInstaller/AndroidManifest.xml#60)。使用 `ACTION_VIEW`，保留系统成功页显示[打开入口](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository.kt#L859-L867)的机会。无可确认的系统组件时选用 [PackageInstaller.Session](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)，在前台处理系统确认。一次只选一条路径，不绕过用户拒绝或系统拦截。
 5. **重开与清理。** 安装前再次保存现场和目标版本。[覆盖安装通常会结束旧进程](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setDontKillApp(boolean))，且 [Android 限制后台启动](https://developer.android.com/guide/components/activities/secure-bal)。优先验证自动回到新版。未自动打开时，点安装完成页的「打开」，没有该按钮就点图集图标。新版核对实际版本，再恢复地点、镜头、清单、设置和阅读进度，清理旧安装包与待安装记录。旧版重开不误报安装成功。临时包、凭证和安装状态排除在[备份和设备迁移](https://developer.android.com/identity/data/autobackup)之外。
 
-**Android 分发建议**　邀请包如需转入正式渠道，按[渠道切换步骤](multi-platform-workflow.md)验证旧版能收到升级且保留本机清单。GitHub Releases 留存签名原件，国内入口提供同一份 APK 和签名清单。小范围邀请优先私有仓库和受控下载，若需限制下载资格，由服务端签发短时地址。国内节点和下载域名尚未决定，候选包括内地或香港对象存储，按配置条件及移动、联通、电信的实际下载和续传结果选择。先回读每个地址的文件与证书，再发布版本清单。问题版本停发并撤回推荐，已升级用户用更高版本号修复。公开前另核分发、资料授权和地图相关要求。
+**更新来源**　已预留 `https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json`。当前没有对外发布的 Android 清单，手动检查可能提示暂时找不到清单或连不上更新源。正式包只接受指定仓库的下载地址和受限的 GitHub 资源重定向，未内置访问私有仓库的凭据。未来若需国内镜像或受限邀请，先调整信任域和访问方式，经测试后用同一证书分发新版。见[渠道切换](multi-platform-workflow.md)。公开前另核地图、图片授权与分发要求。
 
 ## 7　验收表
 
-下表是首轮目标，尚无 Android 测量值。建议先用一台 6–8 GB 内存的主力测试机，再覆盖另一种 GPU 和最低支持系统。保留系统、WebView、设备型号、构建号、内容摘要和原始记录。
+下表保留性能目标和测试范围。已测系统、WebView、构建号、原始记录位置和未测项见[本机验收](android-acceptance.md)。模拟器数字不作为 OPPO 的性能承诺。
 
 | 项目 | 目标与实测方式 |
 |---|---|
@@ -114,4 +114,4 @@
 | 更新 | 版本清单正文 ≤10 KiB，手动检查总等待 ≤8 秒。测试弱网、损坏包、错证书、空间不足、断点、取消安装、授权页进程回收。用同签名两个版本实测升级。按机型分列自动打开、点「打开」、点桌面图标，后两项不计作自动重启 |
 | 网页保护 | 实施时运行 `python3 scripts/material_dates.py`、`python3 scripts/build.py`、`python3 scripts/check.py`。按[功能候选流程](release-workflow.md)覆盖 `release-smoke`、`exploration`、`trails`、`chapters` 及涉及的移动布局、实拍、清单和阅读返回。桌面与手机实走现有网页，另测 Android 真机 |
 
-**下一次开工先做阶段 0。** 先定资源清单和最小接口，实测三维首屏、二维回退和两个版本间的覆盖安装。根据真机结果确定最终支持范围、工期和邀请测试设备。在[开发计划](exploration-roadmap.md)更新进度。按[仓库流程](release-workflow.md)将候选证据和人工验收关联到冻结的提交，验收与发布授权分开记录。
+**下一步**　先在 OPPO Find X8 Ultra 确认离线首装、系统返回、旋转、切换应用和清单恢复。下一个更高构建号再核对 ColorOS 安装授权、确认和重开。按[开发计划](exploration-roadmap.md)登记结果，按[仓库流程](release-workflow.md)分别记录人工验收和发布授权。

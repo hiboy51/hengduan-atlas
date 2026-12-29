@@ -16,6 +16,10 @@ python3 scripts/debug.py
 
 单独构建和检查时，依次运行 `python3 scripts/build.py` 和 `python3 scripts/check.py`。静态网站托管 `dist/web/` 内的 `index.html` 和 `tiles/`，通过 HTTP 或 HTTPS 打开。扉页使用真实高程和三江河道，主程序与总览地形并行下载。进入地标后才请求对应的近景、高清核心区和实拍。地标直达链接会优先加载对应的近景。
 
+## Android 离线版
+
+「穿行横断」0.1.0 支持 Android 10 及以上，地图与文章随 APK 安装，手机横屏可同时看地图和资料。点总览左上角的「穿行横断」可查看版本和手动检查更新。首版只在本机交付，尚未开通线上更新。见[安装、构建和模拟器验收](docs/android-acceptance.md)、[开发计划](docs/android-development-plan.md)和[多端版本管理](docs/multi-platform-workflow.md)。
+
 ## 本机 Debug 预览
 
 快速迭代默认在本机提交和验证。运行 `python3 scripts/debug.py`，在[侧边栏或本机浏览器](http://127.0.0.1:8890/)查看。脚本构建和检查一次网页版，仅在回环地址提供 `dist/web/`。服务运行时用 `python3 scripts/debug.py --build-only` 更新，然后刷新原页。Ctrl+C 停止。Debug 流程不执行推送或部署。
