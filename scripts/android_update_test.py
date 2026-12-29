@@ -116,6 +116,15 @@ fun main(args: Array<String>) {
     val body = File(root, "fixture").readBytes()
     val source = release.copy(size = body.size.toLong(),
         sha256 = java.security.MessageDigest.getInstance("SHA-256").digest(body).hex())
+    // Test the preflight without filling an emulator's disk.
+    val full = object : File(root, "full") {
+        override fun getUsableSpace() = 0L
+    }
+    val blocked = object : File(root, "blocked.apk") {
+        override fun getParentFile() = full
+    }
+    val storage = runCatching { transfer.download(origin, source, blocked) {} }.exceptionOrNull()
+    check(storage is UpdateProblem && storage.message == NO_ROOM && !blocked.exists())
     for (name in listOf("normal", "ignore", "wrong", "range", "stale")) {
         val prefix = body.copyOf(4096)
         if (name == "stale") prefix[0] = 1
@@ -130,7 +139,7 @@ fun main(args: Array<String>) {
     val cancel = UpdateTransfer()
     val failure = runCatching { cancel.download(origin, source, file) { cancel.cancel() } }.exceptionOrNull()
     check(failure is CancellationException && file.length() in 1 until source.size)
-    println("PASS signature, app/version, SDK, expiry, rollback, HTTPS redirects, limits, integrity, resume, cancellation")
+    println("PASS signature, app/version, SDK, expiry, rollback, HTTPS redirects, limits, storage, integrity, resume, cancellation")
 }
 '''
 
