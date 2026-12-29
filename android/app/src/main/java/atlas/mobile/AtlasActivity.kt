@@ -183,6 +183,12 @@ class AtlasActivity : ComponentActivity() {
 
     private fun receive(message: JSONObject, reply: JavaScriptReplyProxy) {
         if (message.optInt("v") != 1) return
+        if (message.optString("type") == "loadFailed" && !rendered) {
+            // A failed data or script load cannot be fixed by retrying in 2D.
+            val old = page
+            ui.post { if (page === old && old != null && !rendered) showError() }
+            return
+        }
         if (message.optString("type") == "ready") {
             port = reply
             send("capabilities", "about", true)

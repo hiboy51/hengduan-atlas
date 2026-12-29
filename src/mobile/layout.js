@@ -1,6 +1,6 @@
 // The offline WebView keeps the atlas, canvas and navigation stack alive on rotation.
 (() => {
-  const wide=matchMedia('(orientation:landscape) and (min-width:480px) and (max-height:530px) and (pointer:coarse)');
+  const wide=matchMedia('(orientation:landscape) and (min-width:480px) and (max-height:530px)');
   const header=root.querySelector('.head');
   const controls=root.querySelector('.mobile-map-tools');
   const readerSwitch=root.querySelector('.mobile-map-switch');
@@ -45,6 +45,21 @@
     queueRender();
   }
   const sheetObserver=new MutationObserver(syncScene);
+  if(!CSS.supports('selector(:has(*))')){
+    const camera=controls.querySelector('.mobile-camera-tools');
+    const cover=readingCover.closest('.reading-header');
+    const syncLegacy=()=>{
+      root.toggleAttribute('data-app-reading',mapView.dataset.mobileView==='reading');
+      for(const el of [controls,camera])el.toggleAttribute('data-app-locator',!locatorControls.hidden);
+      chapterDock.toggleAttribute('data-app-facts',!chapterFacts.hidden);
+      cover.toggleAttribute('data-app-cover',!readingCover.hidden);
+    };
+    const legacy=new MutationObserver(syncLegacy);
+    for(const el of [mapView,locatorControls,chapterFacts,readingCover]){
+      legacy.observe(el,{attributes:true,attributeFilter:['hidden','data-mobile-view']});
+    }
+    syncLegacy();
+  }
   sheetObserver.observe(mapView,{attributes:true,attributeFilter:['data-mobile-view']});
   sheetObserver.observe(root,{attributes:true,attributeFilter:['data-sheet','data-journal','data-long-read']});
   wide.addEventListener('change',arrange);

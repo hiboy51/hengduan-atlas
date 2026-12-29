@@ -9,6 +9,10 @@
 }
 #hengduan-atlas .app-info{color:var(--muted)}
 #hengduan-atlas .map-fullscreen{display:none}
+@supports not selector(:has(*)){
+  #hengduan-atlas [inert],#hengduan-atlas [inert] *{pointer-events:none!important}
+  #hengduan-atlas .mobile-camera-tools .locator-scales button{min-width:52px}
+}
 @media (max-width:390px){
   #hengduan-atlas .app-info{display:none}
 }
@@ -19,7 +23,7 @@
 
 /* Use the same compact cutoff as the map, without mistaking the keyboard
    shrinking a portrait phone for a request to switch to two columns. */
-@media (orientation:landscape) and (min-width:480px) and (max-height:530px) and (pointer:coarse){
+@media (orientation:landscape) and (min-width:480px) and (max-height:530px){
   #hengduan-atlas.folio{
     --bar:60px;--edge:14px;--gutter:8px;--reader:0px;--read-action:88px;
     --pad:16px;--glass:#102c2be6;--glass-rule:#fff6;
@@ -310,6 +314,17 @@
   #hengduan-atlas.folio #atlas-explore[open] form{font-size:clamp(16px,1rem,21px)}
 
   #hengduan-atlas.folio .head{container:map-bar / inline-size}
+  @supports not (container-type:inline-size){
+    #hengduan-atlas.folio .head :is(.app-info,.app-name,.rail svg),
+    #hengduan-atlas.folio .head .modes button[data-mode=story],
+    #hengduan-atlas.folio .head .mobile-place-rail [data-mode=columns]{display:none}
+    #hengduan-atlas.folio .head .rail button{font-size:14px}
+    #hengduan-atlas.folio .head .mobile-place-rail [data-primary-back]{max-width:98px;padding-inline:3px}
+    #hengduan-atlas.folio:is([data-app-reading],[data-journal]) .head #ha-sound-toggle,
+    #hengduan-atlas.folio[data-app-reading] .head .rail{display:none}
+    #hengduan-atlas.folio .head .modes button[data-mode=places]{min-width:44px;width:44px;font-size:0;gap:0}
+    #hengduan-atlas.folio .head #ha-mobile-place-type{font-size:16px}
+  }
   @container map-bar (width < 720px){
     #hengduan-atlas.folio .head .app-info,
     #hengduan-atlas.folio .head .rail svg{display:none}

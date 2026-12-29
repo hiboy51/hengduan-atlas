@@ -1,9 +1,13 @@
 (() => {
+  /* @mobile if(!Object.hasOwn)Object.defineProperty(Object,'hasOwn',{
+    value:(item,key)=>Object.prototype.hasOwnProperty.call(item,key),configurable:true,writable:true
+  }); */
   const pack=ATLAS_OVERVIEW_PACK;
   const zipped=typeof DecompressionStream==='function';
   const [url,total]=zipped?pack.gzip:pack.raw;
   const state=window.atlasOpeningState={download};
   window.atlasOpeningFailed=()=>{
+    /* @mobile if(!state.failed)window.AtlasBridge?.postMessage(JSON.stringify({v:1,type:'loadFailed'})); */
     state.failed=true;
     state.paint?.();
   };

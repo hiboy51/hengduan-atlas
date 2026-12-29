@@ -196,6 +196,8 @@ def check_offline(output, files, materials):
             raise ValueError(f"Online or file feature in the offline bundle: {token}")
     if "fetch(" in script or page.count("fetch(") != 1 or "mode:'same-origin',redirect:'error'" not in page:
         raise ValueError("Unexpected offline network path")
+    if "(pointer:coarse) and (max-height:530px)" in script:
+        raise ValueError("Compact phone controls must work with an attached mouse")
     rules, = re.findall(r"const firstExpired=(.+?);\n", script)
     if json.loads(rules) != expiry_rules(materials):
         raise ValueError("Incomplete offline expiry data")

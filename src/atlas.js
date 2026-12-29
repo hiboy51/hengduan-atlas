@@ -2864,6 +2864,7 @@ function renderReferencePreview(){
 window.atlasOpening.then(data=>{
   delete window.atlasOpening;
   if(!data) return;
+  /* @mobile include compatibility.js */
   document.getElementById('ha-atlas-style').textContent=data.css;
   delete data.css;
   startAtlas(data);

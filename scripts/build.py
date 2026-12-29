@@ -29,6 +29,10 @@ MOBILE = re.compile(r"^[ \t]*/\* @mobile (.*?) \*/\n", re.M | re.S)
 def select_sections(text, mobile):
     text = WEB_ONLY.sub(r"\1" if mobile is None else "", text)
     result = MOBILE.sub(lambda m: mobile.section(m[1]) if mobile else "", text)
+    if mobile:
+        # A WebView may report a mouse as its primary input. Keep the phone
+        # breakpoints identical in styles, layout and the sheet's matchMedia.
+        result = result.replace("(pointer:coarse) and ", "")
     if any(marker in result for marker in ("/* @web", "/* @end-web", "/* @mobile")):
         raise ValueError("Unmatched atlas build marker")
     return result
