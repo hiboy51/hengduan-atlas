@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">穿行横断</string>
+    <color name="seal">#AE3627</color>
+    <color name="paper">#F6F1E6</color>
+    <color name="accent">#9F3723</color>
+    <style name="AtlasTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <string name="cannot_start">图集没能打开。请检查 Android 系统 WebView 是否需要更新，或试试二维地图。</string>
+    <string name="retry">重试</string>
+    <string name="start_flat">从二维总览打开</string>
+    <string name="check_version">检查应用更新</string>
+</resources>

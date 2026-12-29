@@ -1,0 +1,10 @@
+<resources>
+    <color name="paper">#142525</color>
+    <color name="accent">#E6B579</color>
+    <style name="AtlasTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>
