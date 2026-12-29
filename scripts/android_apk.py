@@ -78,7 +78,7 @@ def sign(destination, keys):
         require(secret.is_file() and not secret.is_symlink() and not secret.stat().st_mode & 0o077,
                 f"请核对 {name} 是否存在且仅当前用户可读")
     info = inspect(UNSIGNED)
-    output_name = f"Hengduan-Atlas-{info['versionName']}.apk"
+    output_name = f"Hengduan-Atlas-{info['versionName']}-{info['versionCode']}.apk"
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".atlas-sign-") as temp:
         stage = Path(temp) / "release"

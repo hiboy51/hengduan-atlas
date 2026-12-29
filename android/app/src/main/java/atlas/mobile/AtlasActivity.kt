@@ -37,6 +37,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import org.json.JSONException
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 class AtlasActivity : ComponentActivity() {
     private lateinit var frame: FrameLayout
@@ -100,6 +101,11 @@ class AtlasActivity : ComponentActivity() {
             view.isSaveEnabled = false
             view.setBackgroundColor(getColor(R.color.paper))
             view.settings.apply {
+                // Scale the atlas's rem text at the root. WebView textZoom
+                // separately enlarges even the fixed labels that CSS bounds
+                // to a phone toolbar, without expanding their touch targets.
+                textZoom = 100
+                defaultFontSize = (16f * resources.configuration.fontScale).roundToInt().coerceIn(1, 72)
                 javaScriptEnabled = true
                 domStorageEnabled = true
                 useWideViewPort = true

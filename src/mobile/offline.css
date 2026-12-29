@@ -8,3 +8,11 @@
   font:400 min(.86rem,18px)/1.55 system-ui;color:var(--muted);padding-block:.3em;
 }
 #hengduan-atlas.folio .article-references:not(:has(a,cite)){display:none}
+
+/* The native WebView sets its root type size from the user's font preference.
+   Let prose and captions reflow, retaining bounded map and toolbar labels. */
+#hengduan-atlas.folio .atlas #ha-reading-panel :is(.description,.article-passage p){font-size:1rem}
+#hengduan-atlas.folio .atlas #ha-reading-panel .place-geography p{font-size:.75rem}
+#hengduan-atlas.folio .atlas #ha-reading-panel h2{font-size:clamp(23px,1.12rem,34px)}
+#hengduan-atlas.folio .atlas #ha-reading-panel .group-elevations dt a{font-size:min(1rem,22px)}
+#hengduan-atlas.folio .atlas #ha-reading-panel .group-elevations dd{font-size:min(.9375rem,20px)}
