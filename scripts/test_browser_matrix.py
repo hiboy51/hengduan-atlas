@@ -7,8 +7,10 @@ import unittest
 
 if __package__:
     from .browser_matrix import SUITES
+    from .candidate import INCLUDES, SPLIT
 else:
     from browser_matrix import SUITES
+    from candidate import INCLUDES, SPLIT
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -101,6 +103,26 @@ def commands(suite):
 
 
 class BrowserMatrix(unittest.TestCase):
+    def test_candidate_shortcuts_match_their_scripts(self):
+        def expanded(names):
+            jobs = []
+            for suite in names:
+                for command in commands(suite):
+                    # Omitting the device runs both widths in this script.
+                    if command == 'satellite-seams':
+                        jobs.extend(['satellite-seams --desktop', 'satellite-seams --mobile'])
+                    else:
+                        jobs.append(command)
+            return Counter(jobs)
+
+        for suite, parts in SPLIT.items():
+            with self.subTest(suite=suite):
+                self.assertEqual(expanded([suite]), expanded(parts))
+        for suite, shortcuts in INCLUDES.items():
+            with self.subTest(suite=suite):
+                self.assertFalse(expanded(shortcuts) - expanded([suite]))
+                self.assertTrue(expanded([suite]) - expanded(shortcuts))
+
     def test_smoke_is_one_script(self):
         self.assertEqual(list(commands('release-smoke')), ['release'])
 
