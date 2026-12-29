@@ -17,8 +17,10 @@ const scenarios=[
 const expectedViews=['390x844-light','1378x900-dark','320x633-dark','1280x900-light','667x320-light'];
 const viewName=([w,h,theme])=>w+'x'+h+'-'+theme;
 const extraRoutes=['#group=xindu&member=ge-di-la-mu','#topic=crafts&article=xiaojin-stitches',
-  '#place=yubeng-ice-lake','#place=jinsha-bend','#place=pearl',
-  '#place=honghaizi','#group=road-s434&member=honghaizi'];
+  '#topic=ranges&article=mountain-stations','#place=yubeng-ice-lake','#place=bomi',
+  '#place=jinsha-bend','#place=pearl','#place=letong','#place=yading-village',
+  '#place=honghaizi','#group=road-s434&member=honghaizi',
+  '#place=yulongcuo','#group=road-g317&member=yulongcuo'];
 assert.deepEqual(scenarios.map(viewName),expectedViews);
 async function test(browser,[width,height,theme]){
   const mobile=width<760;
@@ -61,7 +63,8 @@ async function test(browser,[width,height,theme]){
       '<title>测试用原文</title><style>body{font:16px system-ui;margin:20px;color:#29332e;background:#fff}'+
       'article{height:130vh}header{border-bottom:1px solid #bdc7c4;padding-bottom:12px}</style>'+
       '<article><header>本地测试页</header><h1>原文</h1><p>在这里滚动阅读。</p>'+
-      '<a href="/following">下一页</a></article><h2 id="Day-02：泸定-—-新都桥">第二天</h2><footer id="toc10">'+
+      '<a href="/following">下一页</a></article><h2 id="post-11476">正文</h2>'+
+      '<h2 id="toc6">章节</h2><footer id="attachment_24586">'+
       (url.pathname==='/following'?'子页已打开':'文末')+'</footer>'+
       '<script>document.body.dataset.script="executed"</script></html>'});
   });
@@ -92,6 +95,14 @@ async function test(browser,[width,height,theme]){
     assert.equal(await get('iframe').count(),0);
     assert.equal(await dialog.isVisible(),false);
     visited.push(new URL(page.url()).hash);
+  };
+  // Keep the withdrawn routes pinned even when the new catalogue no longer
+  // reports any pictures there. An ordinary link is also a regression.
+  const withdrawn=async(host,empty=false)=>{
+    const panel=get(visited.at(-1).startsWith('#topic=')?'#ha-column-view':'#ha-reading-panel');
+    assert.equal(await panel.locator('a[href*="'+host+'"]').count(),0,host);
+    assert.equal(await panel.locator('.external-photo-list:not(:has(a))').count(),0,host);
+    if(empty)assert.equal(await panel.locator('.external-photo-list,a[data-reader]').count(),0,host);
   };
   const snapshot=()=>page.evaluate(()=>{
     const state=history.state.atlas,scene=document.querySelector('#ha-scene>canvas');
@@ -124,21 +135,24 @@ async function test(browser,[width,height,theme]){
     assert.deepEqual(await snapshot(),from);
   };
   let before,url,el,copy,sequence=0;
-  const start=async(host,expect='document')=>{
-    el=get('.external-photo-list a[href*="'+host+'"]:visible');
+  const start=async(host,expect='document',section=0)=>{
+    const scope=section?'#ha-column-section-'+section+' ':'';
+    el=get(scope+'.external-photo-list a[href*="'+host+'"]:visible');
     await el.waitFor();
     await el.evaluate(link=>link.scrollIntoView({block:'center',behavior:'instant'}));
     assert.equal(await el.getAttribute('aria-haspopup'),'dialog');
     const raw=await el.getAttribute('href'),documentInfo=pages[raw];
     assert.ok(documentInfo);
-    // The whitelist uses source spelling. The browser encodes CJK fragments
-    // when assigning the URL to an iframe, the original link and history.
+    // Only the document request loses the fragment. History, iframe and
+    // original-link targets must retain the selected photograph.
     url=new URL(raw).href;
     const kind='原文照片';
     assert.ok(await el.evaluate(n=>n.closest('.reader-photos')&&!n.closest('details,#ha-column-source')&&
       !!n.closest('#ha-place-facts,.column-section')));
     assert.ok((await el.getAttribute('aria-label')).endsWith('（弹窗看原文照片）'));
-    copy=await el.textContent();
+    const title=await el.evaluate(n=>n.firstElementChild.textContent);
+    copy=title+await el.locator('small').textContent();
+    if(section)assert.equal(await el.locator('small').getAttribute('data-section'),String(section));
     const count=requests.length;
     mode=expect;
     if(expect==='pending'){
@@ -162,11 +176,11 @@ async function test(browser,[width,height,theme]){
     assert.equal(await frame.getAttribute('referrerpolicy'),'no-referrer');
     assert.equal(await frame.getAttribute('sandbox'),documentInfo.mode==='gallery'?'allow-scripts':'');
     assert.equal(await frame.getAttribute('credentialless'),'');
-    assert.equal(await frame.getAttribute('title'),kind+' · '+(await el.locator('span').textContent()));
+    assert.equal(await frame.getAttribute('title'),kind+' · '+title);
     if(expect==='pending'){
       assert.equal(typeof pending,'function');
       assert.equal(await dialog.locator('p').isVisible(),true);
-      assert.deepEqual(requests.slice(count),[[url,undefined,undefined,'document']]);
+      assert.deepEqual(requests.slice(count),[[url.split('#')[0],undefined,undefined,'document']]);
       return;
     }
     await dialog.locator('p').waitFor({state:'hidden'});
@@ -176,10 +190,14 @@ async function test(browser,[width,height,theme]){
       await article.getByText('在这里滚动阅读。').waitFor();
       assert.equal(await article.locator('body').getAttribute('data-script'),documentInfo.mode==='gallery'?'executed':null);
       const boxes=await dialog.evaluate(d=>[d,d.querySelector('header'),d.querySelector('a'),d.querySelector('button'),
-        d.querySelector('iframe'),d.querySelector('div')].map(n=>{
+        d.querySelector('.source-stage > iframe'),d.querySelector('#ha-source-caption'),d.querySelector('.source-stage')].map(n=>{
           const r=n.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom,r.width,r.height,n.scrollWidth-n.clientWidth];
         }));
-      for(const [x,y,r,b,w,h,over] of boxes){
+      // The stage clips the pre-transform iframe layout box. Validate the
+      // painted document against its container, including on short screens.
+      const [left,top,right,bottom]=boxes[4],[x0,y0,x1,y1]=boxes[6];
+      assert.ok(left>=x0-1&&right<=x1+1&&Math.abs(top-y0)<=1&&Math.abs(bottom-y1)<=1,JSON.stringify(boxes));
+      for(const [x,y,r,b,w,h,over] of boxes.slice(0,6)){
         assert.ok(x>=-1&&y>=-1&&r<=width+1&&b<=height+1&&w>0&&h>0&&over<=1,JSON.stringify(boxes));
       }
       assert.ok(boxes[2][5]>=44&&boxes[3][5]>=44&&boxes[3][4]>=44&&boxes[4][5]>=height*.43,JSON.stringify(boxes));
@@ -196,7 +214,7 @@ async function test(browser,[width,height,theme]){
   };
   const checkCredit=async()=>{
     const credit=caption.locator('small');
-    assert.match(await credit.innerText(),/Solan · 甘孜州五日游记/);
+    assert.match(await credit.innerText(),/冯赣勇 · 中華時報 China Times/);
     const clipped=await credit.evaluate(n=>{
       const box=n.parentElement;
       return n.getBoundingClientRect().bottom>box.getBoundingClientRect().top+box.clientHeight+1;
@@ -232,6 +250,7 @@ async function test(browser,[width,height,theme]){
     assert.equal(await get('a[href*="scph.cn/media/"]').count(),0);
     await start('nightchina.net');
     assert.ok(url.startsWith('https://nightchina.net/2026/06/20/'));
+    assert.equal(new URL(url).hash,'#post-15575');
     assert.equal(pages[url].mode,'page');
     assert.equal(await el.getAttribute('data-reader'),'page');
     assert.match(await el.evaluate(n=>getComputedStyle(n,'::before').content),/看原文照片/);
@@ -274,10 +293,20 @@ async function test(browser,[width,height,theme]){
       await start('nightchina.net');assert.equal(before.groupOpen,true);
       await press(close);await restored();
       await enter('#topic=crafts&article=xiaojin-stitches','close-xiaojin','core-xiaojin');
-      await start('scjyxw.com');assert.match(copy,/正文第 4 图.*插图/);
-      await press(close);await restored();
+      await withdrawn('scjyxw.com');
+      assert.equal(await get('#ha-column-view .reader-photos').count(),0);
+      assert.equal(await get('#ha-column-source a[href*="mkszyxy.lsnu.edu.cn"] small[data-section="2"]').count(),1);
+      await enter('#topic=ranges&article=mountain-stations','close-gongga-group');
+      for(const [section,id,credit] of [[1,13104,/雅哈垭口.*观景照.*子夜/],[3,13497,/云绕雅拉.*观景照.*钟锐恒/]]){
+        await start('nightchina.net','document',section);
+        assert.equal(new URL(url).hash,'#post-'+id);
+        assert.match(copy,credit);
+        await press(close);await restored();
+      }
       await enter('#place=yubeng-ice-lake','close-meili','core-yubeng-ice-lake');
-      await start('sourcexu.com');assert.match(copy,/第 14 图/);
+      await withdrawn('sourcexu.com',true);
+      await enter('#place=bomi','close-bomi','core-bomi');
+      await start('www.cthks.com');assert.match(copy,/正文第 1 图.*冯赣勇/);
       const gallery=page.frameLocator('#ha-source iframe');
       await pressFrame(gallery.getByText('下一页'));
       await gallery.getByText('子页已打开').waitFor();
@@ -291,27 +320,46 @@ async function test(browser,[width,height,theme]){
       assert.equal(new URL(await firstBend.getAttribute('href')).hash,'#attachment_37550');
       assert.equal(await firstBend.getAttribute('aria-haspopup'),'dialog');
       assert.match(await firstBend.textContent(),/正文第 1 图.*CY 游记/);
-      await start('cthks.com');assert.match(copy,/正文第 18 图.*冯赣勇/);
+      await withdrawn('cthks.com');
+      await start('chekyang.com');assert.match(copy,/正文第 1 图.*CY 游记/);
       const end=page.frameLocator('#ha-source iframe').getByText('文末');
       await end.scrollIntoViewIfNeeded();
       assert.ok(await end.evaluate(n=>scrollY>0&&n.getBoundingClientRect().bottom<=innerHeight+1));
       await press(close);await restored();
       await enter('#place=pearl','close-yading','core-pearl');
-      await start('saihate-travel.com');assert.match(copy,/「短線」第 5 图.*最果て放浪記/);
-      assert.equal(new URL(url).hash,'#toc10');
-      await page.frameLocator('#ha-source iframe').locator('#toc10:target').waitFor();
+      await withdrawn('saihate-travel.com');
+      await start('jaiktravelblog.com');assert.match(copy,/第 41 图.*jaikyong/i);
+      assert.equal(new URL(url).hash,'#attachment_24586');
+      await page.frameLocator('#ha-source iframe').locator('#attachment_24586:target').waitFor();
       assert.ok(await end.evaluate(n=>scrollY>0&&n.getBoundingClientRect().bottom<=innerHeight+1));
       await press(close);await restored();
+      await enter('#place=letong','close-litang','core-letong');
+      await start('saihate-travel.com');assert.match(copy,/「仁康古街」第 1 图.*最果て放浪記/);
+      assert.equal(new URL(url).hash,'#toc6');
+      await page.frameLocator('#ha-source iframe').locator('#toc6:target').waitFor();
+      assert.ok(await end.evaluate(n=>scrollY>0&&n.getBoundingClientRect().bottom<=innerHeight+1));
+      await press(close);await restored();
+      await enter('#place=yading-village','close-yading','core-yading-village');
+      const mixed=get('#ha-reading-panel figure .reader-photos a[data-reader]');
+      assert.ok(await mixed.locator('.shot-label').isVisible());
+      await start('nightchina.net');
+      assert.equal(new URL(url).hash,'#post-11891');
+      assert.match(copy,/亚丁村.*地点照.*子夜/);
+      await press(close);await restored();
+      await enter('#place=honghaizi','close-muge','core-honghaizi');
+      await withdrawn('decision01.com',true);
+      await enter('#group=road-s434&member=honghaizi',flat?'regional':'close-road-s434');
+      await withdrawn('decision01.com',true);
       for(const group of [false,true]){
-        if(group)await enter('#group=road-s434&member=honghaizi',flat?'regional':'close-road-s434');
-        else await enter('#place=honghaizi','close-muge','core-honghaizi');
-        const refs=get('#ha-reading-panel .external-photo-list');
-        const links=refs.locator('a');
-        assert.equal(await links.first().getAttribute('data-reader'),'gallery');
+        if(group)await enter('#group=road-g317&member=yulongcuo',flat?'regional':'close-road-g317');
+        else await enter('#place=yulongcuo','close-chola','core-yulongcuo');
+        const links=get('#ha-reading-panel .external-photo-list a');
         assert.equal(await links.count(),1);
+        assert.equal(await links.first().getAttribute('data-reader'),'page');
         assert.match(await links.first().evaluate(n=>getComputedStyle(n,'::before').content),/看原文照片/);
-        await start('decision01.com');
-        assert.match(copy,/湖岸的黑色立石.*第 2 天第 3 组第 1 图.*Solan.*2024-05-30/);
+        await start('nightchina.net');
+        assert.match(copy,/新路海.*气辉与银河.*Lafa拉法.*2023-05-24/);
+        assert.equal(new URL(url).hash,'#post-11476');
         await page.frameLocator('#ha-source iframe').locator('h2:target').waitFor();
         if(group)assert.equal(before.groupOpen,false);
         await press(close);await restored();
@@ -320,7 +368,11 @@ async function test(browser,[width,height,theme]){
     await enter('#place=erdaoqiao','close-lixiao','core-erdaoqiao');
     assert.equal(await get('#ha-reading-panel .external-photo-list').count(),0);
     await enter('#place=honghaizi','close-muge','core-honghaizi');
-    await start('decision01.com');assert.match(copy,/第 2 天第 3 组第 1 图/);
+    await withdrawn('decision01.com',true);
+    await enter('#place=bomi','close-bomi','core-bomi');
+    await start('www.cthks.com');assert.match(copy,/波密县城.*正文第 1 图.*冯赣勇.*2023-09-20/);
+    assert.equal(await el.getAttribute('data-reader'),'gallery');
+    assert.equal(new URL(url).hash,'#post-161330');
     assert.match(await original.textContent(),/在原站打开/);
     if(large)await checkCredit();
     await press(close);await restored();
@@ -337,11 +389,13 @@ async function test(browser,[width,height,theme]){
     assert.match(await restricted.getAttribute('aria-label'),/新标签页打开/);
     assert.match(await restricted.textContent(),/大二普.*正文第 8 图.*廖辉、江澜 · C视觉 · 2026-12-21/);
     await outside(restricted);
-    assert.deepEqual(visited,['#place=ge-di-la-mu',...(expectedExtra?extraRoutes:[]),'#place=erdaoqiao','#place=honghaizi','#place=daerpu']);
-    const more=['nightchina.net','nightchina.net','www.scjyxw.com','sourcexu.com','cthks.com','saihate-travel.com','decision01.com','decision01.com'];
+    assert.deepEqual(visited,['#place=ge-di-la-mu',...(expectedExtra?extraRoutes:[]),
+      '#place=erdaoqiao','#place=honghaizi','#place=bomi','#place=daerpu']);
+    const more=['nightchina.net','nightchina.net','nightchina.net','nightchina.net','www.cthks.com',
+      'www.chekyang.com','www.jaiktravelblog.com','saihate-travel.com','nightchina.net','nightchina.net','nightchina.net'];
     assert.deepEqual(clicked,[...Array(8).fill('nightchina.net'),...(expectedExtra?more:[]),
-      'decision01.com',...(mobile?[]:['decision01.com']),'cbgc.scol.com.cn']);
-    assert.equal(requests.length,12+(expectedExtra?9:0)+(mobile?0:1),'Missing or repeated fixture navigation');
+      'www.cthks.com',...(mobile?[]:['www.cthks.com']),'cbgc.scol.com.cn']);
+    assert.equal(requests.length,12+(expectedExtra?12:0)+(mobile?0:1),'Missing or repeated fixture navigation');
     assert.deepEqual(errors,[]);
     console.log('PASS',width,height,theme,requests.length,'fixture requests',visited.length,'routes',clicked.length,'source link clicks');
   }catch(e){

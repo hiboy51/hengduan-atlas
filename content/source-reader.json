@@ -1,180 +1,213 @@
 {
-  "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82": {
+  "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#4045": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "站点介绍和原文说明为作者团队所写，未查见明确禁止整页阅读。只引用原文，水印和全文留在原站。",
     "terms": [
       "https://aumjumma.com/?travel_view=about"
     ],
-    "verified": "原站 Day 4 标题 #0d82，两端均落在视口内。该节第 6、7、8 图可见。",
+    "verified": "直接打开雾浓顶照片的图框 #4045，Day 4 第 6 图，冰川、经幡可辨。",
     "narrow": true,
-    "limits": "向上回看第 4、5 图有其他江弯机位，未混用。"
+    "limits": "保留原站整页，署名按游记而非推测拍摄者。",
+    "fit": [
+      67,
+      145
+    ]
   },
-  "https://cthks.com/20261214/161690": {
-    "mode": "gallery",
-    "reviewed": "2026-12-29",
-    "rights": "报社版权声明第 1 条欢迎注明出处链接整页。第 2 条保留部分图片许可要求，不能单独取图。署摄影者和中華時報 China Times。",
-    "terms": [
-      "https://www.cthks.com/%E9%9A%B1%E7%A7%81%E6%AC%8A%E6%94%BF%E7%AD%96"
-    ],
-    "verified": "无脚本时为 150px 占位。只允许原页运行脚本的隔离框架内，桌面与窄屏实际滚动到第 18、20 图，原文自带照片均解码为 1200 × 900。",
-    "narrow": true,
-    "limits": "加载依赖报社原文的延迟加载与第三方图床。只记文章地址。"
-  },
-  "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥": {
-    "mode": "gallery",
-    "reviewed": "2026-12-29",
-    "rights": "作者将文章标为 CC BY-NC-SA 4.0。未见禁止原站整页阅读的声明。只在点击后加载作者页面，不单独引用、热链或复制原片。",
-    "terms": [
-      "https://decision01.com/about/",
-      "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-    ],
-    "verified": "无登录核对第二日标题、红海子段及第 3 组第 1 张。桌面与手机原站整页中均能辨认湖岸的立石及雪脊，解码 1920×823。",
-    "narrow": true,
-    "limits": "相册由原站脚本生成。章节锚点以下需滚动，原站未提供单图锚点。"
-  },
-  "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/": {
+  "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/#post-10922": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《仙乃日流星》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-10922 同顶。流星在仙乃日雪壁右上方。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      150,
+      10
+    ]
   },
-  "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/": {
+  "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/#post-11306": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-11306 同顶。湖岸石块，上方有流星。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      71,
+      10
+    ]
   },
-  "https://nightchina.net/2023/06/22/11476/": {
+  "https://nightchina.net/2023/06/22/11476/#post-11476": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《气辉与银河》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-11476 同顶。水面、林边小路、雪山与银河。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      150,
+      10
+    ]
   },
-  "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/": {
+  "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/#post-11671": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《银河落九曲》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-11671 同顶。亮线沿河弯转折。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      113,
+      10
+    ]
   },
-  "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/": {
+  "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/#post-11959": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《血色贡嘎》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-11959 同顶。雪峰泛红，下方是云海。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      65,
+      10
+    ]
   },
-  "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/": {
+  "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/#post-12847": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《凝望星空的眼睛》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-12847 同顶。暗色草地环着水面。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      57,
+      10
+    ]
   },
-  "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/": {
+  "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/#post-15465": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登，未见原站整页展示禁条。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "匿名双端看到《雪巅织锦》的单幅主图、作者与拍摄信息。",
+    "verified": "正文主图与原站 #post-15465 同顶。雪顶右侧连着几座尖峰。",
     "narrow": true,
-    "limits": "另两张峰顶较小或人物入画，未另收。"
+    "limits": "另两张峰顶较小或人物入画，未另收。",
+    "fit": [
+      150,
+      10
+    ]
   },
-  "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/": {
+  "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/#post-15575": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-15575 同顶。发亮的帐篷左边是灯塔。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      67,
+      10
+    ]
   },
-  "https://nightchina.net/?p=10944": {
+  "https://nightchina.net/?p=10944#post-10944": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《贡嘎与黄道光》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-10944 同顶。水面有山峰倒影，左下有冰。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      67,
+      10
+    ]
   },
-  "https://nightchina.net/?p=11891": {
+  "https://nightchina.net/?p=11891#post-11891": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《星光织梦》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-11891 同顶。两侧山坡之间有村灯。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      64,
+      10
+    ]
   },
-  "https://nightchina.net/?p=12060": {
+  "https://nightchina.net/?p=12060#post-12060": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《山火映贡嘎》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-12060 同顶。银河下的雪脊泛红。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      55,
+      10
+    ]
   },
-  "https://nightchina.net/?p=13104": {
+  "https://nightchina.net/?p=13104#post-13104": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "两端可见单幅大图，窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-13104 同顶。雪山上方一轮月亮。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      60,
+      10
+    ]
   },
-  "https://nightchina.net/?p=13497": {
+  "https://nightchina.net/?p=13497#post-13497": {
     "mode": "page",
     "reviewed": "2026-12-29",
     "rights": "投稿约定允许夜空中国刊登作品，查到的条文未禁止展示原站整页。只加载原站，不另用单图。",
     "terms": [
       "https://nightchina.net/联系投稿/"
     ],
-    "verified": "双端实见《星耀雅拉》原站单图及署名。窄屏主图宽 360px，顶距 191px。",
+    "verified": "正文主图与原站 #post-13497 同顶。银河拱下的雪峰。",
     "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。",
+    "fit": [
+      57,
+      10
+    ]
   },
   "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6": {
     "mode": "page",
@@ -185,9 +218,13 @@
       "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
       "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
     ],
-    "verified": "#toc6 仁康古街第 1 图，窗框、檐角和临街墙面可辨。两端均落在小节标题，实际核到所列照片。",
+    "verified": "所指小节首图全幅可见。仁康古街的石墙与木窗。",
     "narrow": true,
-    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
+    "limits": "仅限第一张，其他图没有可直达的图框。",
+    "fit": [
+      57,
+      215
+    ]
   },
   "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4": {
     "mode": "page",
@@ -198,71 +235,13 @@
       "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
       "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
     ],
-    "verified": "#toc4 甘孜寺，第 1 图为山坡寺院，第 4 图为从寺院看到的城边田地。两端均落在小节标题，实际核到所列照片。",
+    "verified": "所指小节首图全幅可见。山坡上的寺院和坡脚的房屋。",
     "narrow": true,
-    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
-  },
-  "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9": {
-    "mode": "page",
-    "reviewed": "2026-12-29",
-    "rights": "独立游记。作者栏和站点版权署名最果て放浪記，未见禁止转载、普通链接或展示原站的明确条款，不另用单图。",
-    "terms": [
-      "https://saihate-travel.com/?p=7513",
-      "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
-      "https://saihate-travel.com/%E4%B8%AD%E5%9B%BD%E3%83%93%E3%82%B6%E3%83%A9%E3%83%B3%E3%81%A8%E3%82%BB%E3%83%B3%E3%83%88%E3%83%AC%E3%82%B8%E3%82%B9%E6%B7%B1%E5%9C%B32026-4-28-30/"
-    ],
-    "verified": "#toc9 第 3 天行程，取该节第 2 图街景，剔除第 1 图河谷与第 3 图酒店。两端均落在小节标题，实际核到所列照片。",
-    "narrow": true,
-    "limits": "禁用脚本时相关文章中的地图子框架未载入。仅核正文照片。"
-  },
-  "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10": {
-    "mode": "page",
-    "reviewed": "2026-12-29",
-    "rights": "作者本人具名行程记录。原文、题署和站点版权栏未见禁止整页引用的条款，无图片再使用许可。",
-    "terms": [],
-    "verified": "原站 #toc10 指向短線，两端落到标题。小节第 5、8、12 图分别实见珍珠海、冲古寺和草甸。",
-    "narrow": true,
-    "limits": "原站地图子框架未加载，不影响照片。"
-  },
-  "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc11": {
-    "mode": "page",
-    "reviewed": "2026-12-29",
-    "rights": "作者行程原文未见禁止原站整页阅读的条款。没有取得图片转载许可。",
-    "terms": [],
-    "verified": "#toc11 两端首访、重开均落在「長距離ルート (長線)」标题。第 1 图能辨认草地上的牛群、溪流和积雪。桌面文件 img_1340.jpg，手机 img_1340-577x1024.jpg。",
-    "narrow": true,
-    "limits": "桌面竖幅需要向下滚动看全。原文后半程封闭，未据此认定其他湖泊。"
-  },
-  "https://sourcexu.com/yubeng": {
-    "mode": "gallery",
-    "reviewed": "2026-12-29",
-    "rights": "关于页保留版权，未取得相册作品转载许可，也未查得禁止链接或整页框架的文字。",
-    "terms": [
-      "https://sourcexu.com/about"
-    ],
-    "verified": "空权限仅站名、导航，没有相册。只允许脚本后，滚动至第 14 图，替代文字准确匹配雨崩冰湖全景，双端均解码并在视口内命中。",
-    "narrow": true,
-    "limits": "仅本站此页需 allow-scripts。相册按滚动位置增减页面节点，窄屏解码后节点序号可能变化。"
-  },
-  "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1": {
-    "mode": "page",
-    "reviewed": "2026-12-29",
-    "rights": "原页未见作者明确限制整页转引。平台条款要求尊重他人内容权利，只打开带作者署名和原页导航的原站。",
-    "terms": [
-      "https://policies.google.com/terms?hl=zh-CN"
-    ],
-    "verified": "正文第 2 图的图注、作者、日期已核，按正文计数。两端实际滚到该图核对解码和可见性。原版在窄屏宽 1200px，改用作者同一篇的 Blogger 手机版。360px 屏图宽 332px。",
-    "narrow": true,
-    "limits": "原站没有到单图的锚点。"
-  },
-  "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/": {
-    "mode": "page",
-    "reviewed": "2026-12-29",
-    "rights": "作者个人行记，历史正文未见禁止整篇转载、框架或普通链接的声明。可检索范围有限。",
-    "terms": [],
-    "verified": "英文游记正文和首图可见。窄屏首图距顶 1320px。部分 WordPress 样式及第三方组件未载入。",
-    "narrow": true,
-    "limits": "原站仍可变更页面和嵌入限制，须保留打开原文路径。"
+    "limits": "仅限第一张，其他图没有可直达的图框。",
+    "fit": [
+      57,
+      215
+    ]
   },
   "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540": {
     "mode": "page",
@@ -272,9 +251,13 @@
       "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
       "https://www.chekyang.com/musings/travelling/"
     ],
-    "verified": "第 2 图的图注明示碧塔海，过了前一张属都湖栈道。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "verified": "原生图框 #attachment_37540。第 2 图栈道旁有雪。",
     "narrow": true,
-    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+    "limits": "图号按游记正文顺序。",
+    "fit": [
+      67,
+      10
+    ]
   },
   "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562": {
     "mode": "page",
@@ -284,9 +267,13 @@
       "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
       "https://www.chekyang.com/musings/travelling/"
     ],
-    "verified": "第 1 图的图注明示属都湖，画面木屋和围栏可见。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "verified": "原生图框 #attachment_37562。第 1 图栈道通向木屋。",
     "narrow": true,
-    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+    "limits": "图号按游记正文顺序。",
+    "fit": [
+      67,
+      10
+    ]
   },
   "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537": {
     "mode": "page",
@@ -295,9 +282,13 @@
     "terms": [
       "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/"
     ],
-    "verified": "文章第 1、7、8 图双端实见，取大峡谷一张。原生 #attachment_37537，实测第 8 图上沿在双端框内 4px。",
+    "verified": "原生图框 #attachment_37537。第 8 图栈道沿右边崖壁转弯。",
     "narrow": true,
-    "limits": "原站同时包含其他媒体，只核照片。"
+    "limits": "图号按游记正文顺序。",
+    "fit": [
+      134,
+      10
+    ]
   },
   "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550": {
     "mode": "page",
@@ -307,9 +298,13 @@
       "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
       "https://www.chekyang.com/musings/travelling/"
     ],
-    "verified": "第 1 图为完整江湾，原站下方另有红色平台。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "verified": "原生图框 #attachment_37550。第 1 图河湾及山体阴影。",
     "narrow": true,
-    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+    "limits": "图号按游记正文顺序。",
+    "fit": [
+      67,
+      10
+    ]
   },
   "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560": {
     "mode": "page",
@@ -319,41 +314,75 @@
       "https://www.chekyang.com/musings/2025/12/26/yunnan-western-sichuan-itinerary-retrospection-part-1/",
       "https://www.chekyang.com/musings/travelling/"
     ],
-    "verified": "第 2 图宽幅说明下可见红色步道和圆台，此图为竖幅。1040 与 360 宽均落在本文原生图片锚点，目标图上沿距窗口顶部 4px。",
+    "verified": "原生图框 #attachment_37560。第 2 图红栏杆和圆台。",
     "narrow": true,
-    "limits": "另附视频未用。作者名按原文章节列出，不推定图片著作权归属。"
+    "limits": "图号按游记正文顺序。",
+    "fit": [
+      134,
+      10
+    ]
   },
-  "https://www.cthks.com/20261211/161330": {
+  "https://www.cthks.com/20261211/161330#post-161330": {
     "mode": "gallery",
     "reviewed": "2026-12-29",
     "rights": "报社版权声明第 1 条欢迎注明出处链接整页，第 2 条保留部分图片的许可要求。只读摄影者署名的原站整页。",
     "terms": [
       "https://www.cthks.com/%E9%9A%B1%E7%A7%81%E6%AC%8A%E6%94%BF%E7%AD%96"
     ],
-    "verified": "禁脚本时正文第 1、2 图为 150×150 占位。仅允许脚本的隔离框中，第 1 图两端首访、重开均解码 1280×960。桥、江岸楼房和山腰低云可辨。",
+    "verified": "从报社正文 #post-161330 打开，等照片淡入后可见第 1 图的桥和江岸。",
     "narrow": true,
-    "limits": "原站延迟加载，依赖站方图床。没有单图锚点。"
+    "limits": "须原站脚本，在独立沙箱中运行。禁脚本时只显示 150×150 占位。",
+    "fit": [
+      0,
+      760
+    ]
   },
-  "https://www.cthks.com/20261220/162384": {
-    "mode": "gallery",
-    "reviewed": "2026-12-29",
-    "rights": "报社版权声明第 1 条欢迎注明出处链接整页。第 2 条保留部分图片许可要求，不能单独取图。署摄影者和中華時報 China Times。",
-    "terms": [
-      "https://www.cthks.com/%E9%9A%B1%E7%A7%81%E6%AC%8A%E6%94%BF%E7%AD%96"
-    ],
-    "verified": "无脚本时为 150px 占位。只允许原页运行脚本的隔离框架内，桌面与窄屏实际滚动到第 7、21 图，原文自带照片均解码为 1200 × 900。",
-    "narrow": true,
-    "limits": "加载依赖报社原文的延迟加载与第三方图床。只记文章地址。"
-  },
-  "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html": {
+  "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24582": {
     "mode": "page",
     "reviewed": "2026-12-29",
-    "rights": "四川教育在线的机构介绍及原稿现存证据无明确转载、框架或链接禁条，稿件署学校提供者。",
+    "rights": "首页、About Us 与原文下部版权标注 See Jaik Yong (2014)，保留全部权利，作者自述夫妇摄影，未标哪一人拍摄某图。未找到授权转载，不取原图。仅为可核整页原帖候选。",
     "terms": [
-      "https://www.scjyxw.com/about/index.html"
+      "https://www.jaiktravelblog.com/about-us/",
+      "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/"
     ],
-    "verified": "7 个不同图位解码，桌面可读，窄屏页面固定 1000px，主图宽 600px。",
-    "narrow": false,
-    "limits": "窄屏需要水平滚动。"
+    "narrow": true,
+    "limits": "仅载入原站整页，图号含正文开头的行程图。",
+    "verified": "原站第 37 图的独立图框 #attachment_24582。冲古寺的白墙上露出金顶，林子后面是雪山。原注 ChongGu Temple。",
+    "fit": [
+      56,
+      10
+    ]
+  },
+  "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24586": {
+    "mode": "page",
+    "reviewed": "2026-12-29",
+    "rights": "首页、About Us 与原文下部版权标注 See Jaik Yong (2014)，保留全部权利，作者自述夫妇摄影，未标哪一人拍摄某图。未找到授权转载，不取原图。仅为可核整页原帖候选。",
+    "terms": [
+      "https://www.jaiktravelblog.com/about-us/",
+      "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/"
+    ],
+    "narrow": true,
+    "limits": "仅载入原站整页，图号含正文开头的行程图。",
+    "verified": "原站第 41 图的独立图框 #attachment_24586。珍珠海，绿水对岸的林子已经变黄，树梢上方露出雪山。原注 ZhuoMa LaCuo (Pearl Lake)。",
+    "fit": [
+      55,
+      10
+    ]
+  },
+  "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24598": {
+    "mode": "page",
+    "reviewed": "2026-12-29",
+    "rights": "首页、About Us 与原文下部版权标注 See Jaik Yong (2014)，保留全部权利，作者自述夫妇摄影，未标哪一人拍摄某图。未找到授权转载，不取原图。仅为可核整页原帖候选。",
+    "terms": [
+      "https://www.jaiktravelblog.com/about-us/",
+      "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/"
+    ],
+    "narrow": true,
+    "limits": "仅载入原站整页，图号含正文开头的行程图。",
+    "verified": "原站第 48 图的独立图框 #attachment_24598。冲古草甸，黄叶沿着谷底铺开，远处是雪峰。原注 ChongGu Meadow。",
+    "fit": [
+      48,
+      10
+    ]
   }
 }

@@ -1,0 +1,973 @@
+{
+  "reviewed": "2026-12-29",
+  "base": "6c7a2ad",
+  "build": {
+    "sha": "f67239cf21442f2b228028cf9bc1d4ff64c25c4e98861f283712600786b29d8d",
+    "js": "tiles/atlas-8fb13f2280af.js",
+    "jsSha": "8fb13f2280af17054684386102743d3f9bd3488e52f930d3e5c8a5810084a007"
+  },
+  "method": [
+    "同日第二轮，逐个从图集成品入口实点。核对地标、成员或专题节次、入口用途、原文完整地址和沙箱。桌面 1378×900、模拟触屏 390×844 分别使用匿名 Chromium 上下文。首开后关闭，在原入口重开。恢复焦点、阅读位置和历史层数。",
+    "不对原文发送寻图手势，不执行脚本滚动。指向原文中的照片或正文，等待排版和完整照片稳定至少一秒。判定起点为原站 DOM 就绪，ms 为此后到观测结束的耗时。逐张核实文件名和画面，允许原站选择同图的自适应尺寸。",
+    "每条 routes 独立记录四次 checks。view 为原文视口，box 为图框左上坐标和宽高，visible 为图框落在视口内的宽高，decoded 为解码尺寸，scale 为原页呈现比例。clear 核对可见性与祖先透明度，hits 为图内 7×7 个检测点，unobstructed 为整页无越界及 7×7 点无遮挡。CSS 取整容差 1 像素。只留数值与出处，不存原图。"
+  ],
+  "rows": [
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537",
+      "mode": "page",
+      "selector": "#attachment_37537 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "blog-2025-yunnan-day-07-20251211_154748.jpg"
+      ],
+      "note": "第 8 图栈道沿右边崖壁转弯。",
+      "fit": [
+        134,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=balagezong",
+          "use": "use/external/balagezong/place@正文第 8 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 3446, "file": "blog-2025-yunnan-day-07-20251211_154748.jpg", "decoded": [471, 628], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 1885, "file": "blog-2025-yunnan-day-07-20251211_154748.jpg", "decoded": [471, 628], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3434, "file": "blog-2025-yunnan-day-07-20251211_154748.jpg", "decoded": [332, 442], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1887, "file": "blog-2025-yunnan-day-07-20251211_154748.jpg", "decoded": [332, 442], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/#post-11671",
+      "mode": "page",
+      "selector": "#post-11671 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-768x866.jpg"
+      ],
+      "note": "亮线沿河弯转折。",
+      "fit": [
+        113,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#group=zoige&member=zoige-yellow-river-bend",
+          "use": "use/external/zoige-yellow-river-bend/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [628, 720], "scale": 1, "unobstructed": true, "ms": 1917, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-768x866.jpg", "decoded": [628, 708], "box": [31, 0, 565, 637], "visible": [565, 637], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [628, 720], "scale": 1, "unobstructed": true, "ms": 1889, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-768x866.jpg", "decoded": [628, 708], "box": [31, 0, 565, 637], "visible": [565, 637], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1900, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [390, 439], "box": [0, 0, 390, 440], "visible": [390, 439], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1889, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [390, 439], "box": [0, 0, 390, 440], "visible": [390, 439], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/#post-11959",
+      "mode": "page",
+      "selector": "#post-11959 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg"
+      ],
+      "note": "雪峰泛红，下方是云海。",
+      "fit": [
+        65,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=zimei-pass",
+          "use": "use/external/zimei-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2199, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg", "decoded": [1060, 688], "box": [53, 0, 954, 620], "visible": [954, 620], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1877, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg", "decoded": [1060, 688], "box": [53, 0, 954, 620], "visible": [954, 620], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2847, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-494x321.jpg", "decoded": [390, 253], "box": [0, 0, 390, 253], "visible": [390, 253], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-494x321.jpg", "decoded": [390, 253], "box": [0, 0, 390, 253], "visible": [390, 253], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=gongga&member=zimei",
+          "use": "use/external/zimei-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2800, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg", "decoded": [1060, 688], "box": [53, 0, 954, 620], "visible": [954, 620], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1889, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg", "decoded": [1060, 688], "box": [53, 0, 954, 620], "visible": [954, 620], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2233, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-494x321.jpg", "decoded": [390, 253], "box": [0, 0, 390, 253], "visible": [390, 253], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1890, "file": "20240130-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-494x321.jpg", "decoded": [390, 253], "box": [0, 0, 390, 253], "visible": [390, 253], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/?p=13497#post-13497",
+      "mode": "page",
+      "selector": "#post-13497 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg"
+      ],
+      "note": "银河拱下的雪峰。",
+      "fit": [
+        57,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#topic=ranges&article=mountain-stations",
+          "use": "use/article/mountain-stations/3/external/yunrao-yala/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2519, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1872, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3101, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1873, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=yunrao-yala",
+          "use": "use/external/yunrao-yala/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4419, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1880, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1924, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1869, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yala&member=yunrao-yala",
+          "use": "use/external/yunrao-yala/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2856, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1891, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1898, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1895, "file": "20250817-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/#post-15575",
+      "mode": "page",
+      "selector": "#post-15575 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "99995244_watermarked-1240x826.jpg"
+      ],
+      "note": "发亮的帐篷左边是灯塔。",
+      "fit": [
+        67,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=ge-di-la-mu",
+          "use": "use/external/ge-di-la-mu/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 2223, "file": "99995244_watermarked-1240x826.jpg", "decoded": [1059, 705], "box": [53, 0, 953, 635], "visible": [953, 635], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1878, "file": "99995244_watermarked-1240x826.jpg", "decoded": [1059, 705], "box": [53, 0, 953, 635], "visible": [953, 635], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 1879, "file": "99995244_watermarked-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 1871, "file": "99995244_watermarked-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=xindu&member=ge-di-la-mu",
+          "use": "use/external/ge-di-la-mu/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 3168, "file": "99995244_watermarked-1240x826.jpg", "decoded": [1059, 705], "box": [53, 0, 953, 635], "visible": [953, 635], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1888, "file": "99995244_watermarked-1240x826.jpg", "decoded": [1059, 705], "box": [53, 0, 953, 635], "visible": [953, 635], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 2558, "file": "99995244_watermarked-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 1887, "file": "99995244_watermarked-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/?p=10944#post-10944",
+      "mode": "page",
+      "selector": "#post-10944 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg"
+      ],
+      "note": "水面有山峰倒影，左下有冰。",
+      "fit": [
+        67,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#group=gongga&member=lengga",
+          "use": "use/external/lengga/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1866, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1854, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1897, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1882, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=lenggacuo",
+          "use": "use/external/lenggacuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1927, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1882, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1884, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/#post-12847",
+      "mode": "page",
+      "selector": "#post-12847 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20250127-%E6%9E%97%E5%B0%8F%E4%BA%94%E5%A4%A7%E5%93%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-1240x698.jpg"
+      ],
+      "note": "暗色草地环着水面。",
+      "fit": [
+        57,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#group=genie-south&member=genie-eye",
+          "use": "use/external/genie-eye/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1891, "file": "20250127-%E6%9E%97%E5%B0%8F%E4%BA%94%E5%A4%A7%E5%93%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1884, "file": "20250127-%E6%9E%97%E5%B0%8F%E4%BA%94%E5%A4%A7%E5%93%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-1240x698.jpg", "decoded": [1060, 596], "box": [53, 0, 954, 537], "visible": [954, 537], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1900, "file": "20250127-%E6%9E%97%E5%B0%8F%E4%BA%94%E5%A4%A7%E5%93%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1883, "file": "20250127-%E6%9E%97%E5%B0%8F%E4%BA%94%E5%A4%A7%E5%93%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-494x278.jpg", "decoded": [390, 219], "box": [0, 0, 390, 219], "visible": [390, 219], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6",
+      "mode": "page",
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        1
+      ],
+      "section": true,
+      "files": [
+        "img_1679-1024x577.jpg"
+      ],
+      "note": "仁康古街的石墙与木窗。",
+      "fit": [
+        57,
+        215
+      ],
+      "routes": [
+        {
+          "entry": "#place=letong",
+          "use": "use/external/letong/place@「仁康古街」第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 2217, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 1905, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1919, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1884, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=litang-basin&member=letong",
+          "use": "use/external/letong/place@「仁康古街」第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 2223, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 1898, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1908, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1865, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=road-g318&member=letong",
+          "use": "use/external/letong/place@「仁康古街」第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 2243, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 1913, "file": "img_1679-1024x577.jpg", "decoded": [885, 498], "box": [40, 139, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2189, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1882, "file": "img_1679-640x360.jpg", "decoded": [390, 219], "box": [16, 148, 358, 201], "visible": [358, 201], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/#post-11306",
+      "mode": "page",
+      "selector": "#post-11306 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20230401-%E7%BE%8E%E7%89%B9%E6%96%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-1240x881.jpg"
+      ],
+      "note": "湖岸石块，上方有流星。",
+      "fit": [
+        71,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=xingyicuo",
+          "use": "use/external/xingyicuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1000, 720], "scale": 1, "unobstructed": true, "ms": 4420, "file": "20230401-%E7%BE%8E%E7%89%B9%E6%96%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-1240x881.jpg", "decoded": [1000, 710], "box": [50, 0, 900, 639], "visible": [900, 639], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1000, 720], "scale": 1, "unobstructed": true, "ms": 1890, "file": "20230401-%E7%BE%8E%E7%89%B9%E6%96%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-1240x881.jpg", "decoded": [1000, 710], "box": [50, 0, 900, 639], "visible": [900, 639], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 5012, "file": "20230401-%E7%BE%8E%E7%89%B9%E6%96%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-494x351.jpg", "decoded": [390, 277], "box": [0, 0, 390, 277], "visible": [390, 277], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 736], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20230401-%E7%BE%8E%E7%89%B9%E6%96%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-494x351.jpg", "decoded": [390, 277], "box": [0, 0, 390, 277], "visible": [390, 277], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540",
+      "mode": "page",
+      "selector": "#attachment_37540 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "blog-2025-yunnan-day-06-20251210_163317.jpg"
+      ],
+      "note": "第 2 图栈道旁有雪。",
+      "fit": [
+        67,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=bitahai",
+          "use": "use/external/bitahai/place@正文第 2 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 10979, "file": "blog-2025-yunnan-day-06-20251210_163317.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1906, "file": "blog-2025-yunnan-day-06-20251210_163317.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 7862, "file": "blog-2025-yunnan-day-06-20251210_163317-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "blog-2025-yunnan-day-06-20251210_163317-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562",
+      "mode": "page",
+      "selector": "#attachment_37562 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "blog-2025-yunnan-day-06-ling-20251210_141524.jpg"
+      ],
+      "note": "第 1 图栈道通向木屋。",
+      "fit": [
+        67,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=shudu",
+          "use": "use/external/shudu/place@正文第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 3794, "file": "blog-2025-yunnan-day-06-ling-20251210_141524.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1878, "file": "blog-2025-yunnan-day-06-ling-20251210_141524.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3456, "file": "blog-2025-yunnan-day-06-ling-20251210_141524-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1894, "file": "blog-2025-yunnan-day-06-ling-20251210_141524-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/#post-15465",
+      "mode": "page",
+      "selector": "#post-15465 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "99995200_watermarked-1240x1860.jpg"
+      ],
+      "note": "雪顶右侧连着几座尖峰。",
+      "fit": [
+        150,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=haba",
+          "use": "use/external/haba/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1888, "file": "99995200_watermarked-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1887, "file": "99995200_watermarked-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1901, "file": "99995200_watermarked-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1893, "file": "99995200_watermarked-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yulong&member=haba",
+          "use": "use/external/haba/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 2550, "file": "99995200_watermarked-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1839, "file": "99995200_watermarked-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2553, "file": "99995200_watermarked-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1879, "file": "99995200_watermarked-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#4045",
+      "mode": "page",
+      "selector": "figure[id=\"4045\"] img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg"
+      ],
+      "note": "Day 4 第 6 图，栏杆上的彩旗后方是云下冰川。",
+      "fit": [
+        67,
+        145
+      ],
+      "routes": [
+        {
+          "entry": "#group=meili&member=wunongding",
+          "use": "use/external/wunongding/observation@Day 4 第 6 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [858, 720], "scale": 1, "unobstructed": true, "ms": 4365, "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg", "decoded": [716, 477], "box": [71, 134, 716, 477], "visible": [716, 477], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [858, 720], "scale": 1, "unobstructed": true, "ms": 1882, "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-1024x682.jpg", "decoded": [716, 476], "box": [71, 134, 716, 477], "visible": [716, 477], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 689], "scale": 1, "unobstructed": true, "ms": 2195, "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg", "decoded": [358, 238], "box": [16, 134, 358, 238], "visible": [358, 238], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 689], "scale": 1, "unobstructed": true, "ms": 1886, "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg", "decoded": [358, 238], "box": [16, 134, 358, 238], "visible": [358, 238], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "mode": "page",
+      "selector": "img[class*=wp-image]",
+      "positions": [
+        1
+      ],
+      "section": true,
+      "files": [
+        "img_1920-1024x577.jpg"
+      ],
+      "note": "山坡上的寺院和坡脚的房屋。",
+      "fit": [
+        57,
+        215
+      ],
+      "routes": [
+        {
+          "entry": "#place=garze-monastery",
+          "use": "use/external/garze-monastery/place@「甘孜寺」第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 1881, "file": "img_1920-1024x577.jpg", "decoded": [885, 498], "box": [40, 171, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [885, 720], "scale": 1, "unobstructed": true, "ms": 1896, "file": "img_1920-1024x577.jpg", "decoded": [885, 498], "box": [40, 171, 805, 454], "visible": [805, 454], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3153, "file": "img_1920-640x360.jpg", "decoded": [390, 219], "box": [16, 177, 358, 201], "visible": [358, 201], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "img_1920-640x360.jpg", "decoded": [390, 219], "box": [16, 177, 358, 201], "visible": [358, 201], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/?p=13104#post-13104",
+      "mode": "page",
+      "selector": "#post-13104 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg"
+      ],
+      "note": "雪山上方一轮月亮。",
+      "fit": [
+        60,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#topic=ranges&article=mountain-stations",
+          "use": "use/article/mountain-stations/1/external/yaha-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1885, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1889, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1888, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=yaha-pass",
+          "use": "use/external/yaha-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 3445, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1890, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2842, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=gongga&member=yaha",
+          "use": "use/external/yaha-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2205, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1887, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2205, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1888, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=yaha-pass&view=photo",
+          "use": "use/external/yaha-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 7227, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1894, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3165, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1895, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=gongga&member=yaha&view=photo",
+          "use": "use/external/yaha-pass/observation",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1881, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1886, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg", "decoded": [1060, 629], "box": [53, 0, 954, 566], "visible": [954, 566], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1917, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1860, "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg", "decoded": [390, 231], "box": [0, 0, 390, 231], "visible": [390, 231], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/?p=11891#post-11891",
+      "mode": "page",
+      "selector": "#post-11891 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg"
+      ],
+      "note": "两侧山坡之间有村灯。",
+      "fit": [
+        64,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=xianuo",
+          "use": "use/external/xianuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4130, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1887, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3767, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1890, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=yading-village",
+          "use": "use/external/yading-village/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 5328, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1894, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 4399, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1898, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yading&member=yading-xianuo",
+          "use": "use/external/xianuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 2526, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1877, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg", "decoded": [1060, 676], "box": [53, 0, 954, 609], "visible": [954, 609], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1910, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg", "decoded": [390, 248], "box": [0, 0, 390, 249], "visible": [390, 248], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/?p=12060#post-12060",
+      "mode": "page",
+      "selector": "#post-12060 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg"
+      ],
+      "note": "银河下的雪脊泛红。",
+      "fit": [
+        55,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=gongga",
+          "use": "use/external/gongga/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4094, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1886, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 4733, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1882, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=gongga&member=gongga",
+          "use": "use/external/gongga/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4726, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1906, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3469, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24598",
+      "mode": "page",
+      "selector": "#attachment_24598 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "cn_20241027_111905_S23U-1536x733.jpg"
+      ],
+      "note": "冲古草甸，黄叶沿着谷底铺开，远处是雪峰。原注 ChongGu Meadow。",
+      "fit": [
+        48,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=chonggu",
+          "use": "use/external/chonggu/place@正文第 48 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 3792, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [597, 285], "box": [67, 0, 597, 285], "visible": [597, 285], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1894, "file": "cn_20241027_111905_S23U-1536x733.jpg", "decoded": [597, 284], "box": [67, 0, 597, 285], "visible": [597, 285], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3153, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [334, 159], "box": [28, 0, 334, 160], "visible": [334, 160], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1874, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [334, 159], "box": [28, 0, 334, 160], "visible": [334, 160], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yading&member=chonggu",
+          "use": "use/external/chonggu/place@正文第 48 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1881, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [597, 285], "box": [67, 0, 597, 285], "visible": [597, 285], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1883, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [597, 285], "box": [67, 0, 597, 285], "visible": [597, 285], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1884, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [334, 159], "box": [28, 0, 334, 160], "visible": [334, 160], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1896, "file": "cn_20241027_111905_S23U-1024x489.jpg", "decoded": [334, 159], "box": [28, 0, 334, 160], "visible": [334, 160], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24582",
+      "mode": "page",
+      "selector": "#attachment_24582 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "cn_20241026_131047_S23U-1536x852.jpg"
+      ],
+      "note": "冲古寺的白墙上露出金顶，林子后面是雪山。原注 ChongGu Temple。",
+      "fit": [
+        56,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#group=yading&member=chonggu-temple",
+          "use": "use/external/chonggu-temple/place@正文第 37 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4691, "file": "cn_20241026_131047_S23U-1024x568.jpg", "decoded": [597, 331], "box": [67, 0, 597, 331], "visible": [597, 331], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1873, "file": "cn_20241026_131047_S23U-1536x852.jpg", "decoded": [597, 331], "box": [67, 0, 597, 331], "visible": [597, 331], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1903, "file": "cn_20241026_131047_S23U-1024x568.jpg", "decoded": [334, 185], "box": [28, 0, 334, 186], "visible": [334, 186], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1877, "file": "cn_20241026_131047_S23U-1024x568.jpg", "decoded": [334, 185], "box": [28, 0, 334, 186], "visible": [334, 186], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24586",
+      "mode": "page",
+      "selector": "#attachment_24586 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "cn_20241026_141154_S24U-1024x561.jpg"
+      ],
+      "note": "珍珠海，绿水对岸的林子已经变黄，树梢上方露出雪山。原注 ZhuoMa LaCuo (Pearl Lake)。",
+      "fit": [
+        55,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=pearl",
+          "use": "use/external/pearl/place@正文第 41 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 4063, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [597, 327], "box": [67, 0, 597, 327], "visible": [597, 326], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1874, "file": "cn_20241026_141154_S24U-1536x841.jpg", "decoded": [597, 326], "box": [67, 0, 597, 327], "visible": [597, 326], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2821, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [334, 182], "box": [28, 0, 334, 183], "visible": [334, 183], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [334, 182], "box": [28, 0, 334, 183], "visible": [334, 183], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yading&member=pearl",
+          "use": "use/external/pearl/place@正文第 41 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1891, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [597, 327], "box": [67, 0, 597, 327], "visible": [597, 326], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1880, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [597, 327], "box": [67, 0, 597, 327], "visible": [597, 326], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1876, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [334, 182], "box": [28, 0, 334, 183], "visible": [334, 183], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "cn_20241026_141154_S24U-1024x561.jpg", "decoded": [334, 182], "box": [28, 0, 334, 183], "visible": [334, 183], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/#post-10922",
+      "mode": "page",
+      "selector": "#post-10922 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg"
+      ],
+      "note": "流星在仙乃日雪壁右上方。",
+      "fit": [
+        150,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=xian",
+          "use": "use/external/xian/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1889, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1896, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1894, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1887, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=yading&member=yading-xian",
+          "use": "use/external/xian/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 2198, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1888, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1925, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1873, "file": "20221205-%E6%9E%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://nightchina.net/2023/06/22/11476/#post-11476",
+      "mode": "page",
+      "selector": "#post-11476 img.wp-post-image",
+      "positions": [
+        1
+      ],
+      "files": [
+        "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg"
+      ],
+      "note": "水面、林边小路、雪山与银河。",
+      "fit": [
+        150,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=yulongcuo",
+          "use": "use/external/yulongcuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1880, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1888, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2505, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1872, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=road-g317&member=yulongcuo",
+          "use": "use/external/yulongcuo/place",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 4048, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [456, 694], "scale": 1, "unobstructed": true, "ms": 1865, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [456, 684], "box": [0, 0, 456, 684], "visible": [456, 684], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3136, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1875, "file": "20230622-Lafa%E6%8B%89%E6%B3%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg", "decoded": [390, 585], "box": [0, 0, 390, 585], "visible": [390, 585], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "mode": "page",
+      "selector": "#attachment_37550 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "blog-2025-yunnan-day-08-20251212_101000.jpg"
+      ],
+      "note": "第 1 图河湾及山体阴影。",
+      "fit": [
+        67,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#topic=rivers&article=benzilan-flood-silt",
+          "use": "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 10048, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1881, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 11746, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1875, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#place=jinsha-bend",
+          "use": "use/external/jinsha-bend/place@正文第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 4084, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1890, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 4380, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=benzilan-valley&member=jinsha-bend",
+          "use": "use/external/jinsha-bend/place@正文第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 3766, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1881, "file": "blog-2025-yunnan-day-08-20251212_101000.jpg", "decoded": [1000, 667], "box": [29, 4, 682, 455], "visible": [682, 455], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3138, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1870, "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg", "decoded": [389, 260], "box": [29, 4, 332, 222], "visible": [332, 222], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560",
+      "mode": "page",
+      "selector": "#attachment_37560 img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "blog-2025-yunnan-day-08-ling-20251212_100128.jpg"
+      ],
+      "note": "第 2 图红栏杆和圆台。",
+      "fit": [
+        134,
+        10
+      ],
+      "routes": [
+        {
+          "entry": "#place=jinsha-bend-view",
+          "use": "use/external/jinsha-bend-view/place@正文第 2 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 6249, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 1872, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 4986, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1896, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=benzilan-valley&member=jinsha-bend-view",
+          "use": "use/external/jinsha-bend-view/place@正文第 2 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 3785, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 1878, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 3452, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1881, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true}
+          ]
+        },
+        {
+          "entry": "#group=road-g214&member=jinsha-bend-view",
+          "use": "use/external/jinsha-bend-view/place@正文第 2 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 4087, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [529, 720], "scale": 1, "unobstructed": true, "ms": 1904, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [529, 705], "box": [29, 4, 471, 628], "visible": [471, 628], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 6271, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg", "decoded": [389, 519], "box": [29, 4, 332, 443], "visible": [332, 443], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    },
+    {
+      "url": "https://www.cthks.com/20261211/161330#post-161330",
+      "mode": "gallery",
+      "selector": ".td-post-content img",
+      "positions": [
+        1
+      ],
+      "files": [
+        "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image"
+      ],
+      "note": "清晨的波密县城。第 1 图能看到桥、沿江房屋和低云，第 2 图为街边树木，不代作江岸照。",
+      "fit": [
+        0,
+        760
+      ],
+      "routes": [
+        {
+          "entry": "#place=bomi",
+          "use": "use/external/bomi/place@正文第 1 图",
+          "checks": [
+            {"device": "desktop", "open": "first", "passed": true, "gestures": 0, "view": [1060, 760], "scale": 0.947, "unobstructed": true, "ms": 4432, "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image", "decoded": [1280, 960], "box": [40, 222, 640, 480], "visible": [640, 480], "hits": 49, "clear": true},
+            {"device": "desktop", "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 760], "scale": 0.947, "unobstructed": true, "ms": 4360, "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image", "decoded": [1280, 960], "box": [40, 222, 640, 480], "visible": [640, 480], "hits": 49, "clear": true},
+            {"device": "touch", "open": "first", "passed": true, "gestures": 0, "view": [417, 760], "scale": 0.934, "unobstructed": true, "ms": 4404, "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image", "decoded": [1280, 960], "box": [20, 289, 377, 283], "visible": [377, 283], "hits": 49, "clear": true},
+            {"device": "touch", "open": "reopen", "passed": true, "gestures": 0, "view": [417, 760], "scale": 0.934, "unobstructed": true, "ms": 4396, "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image", "decoded": [1280, 960], "box": [20, 289, 377, 283], "visible": [377, 283], "hits": 49, "clear": true}
+          ]
+        }
+      ],
+      "result": "visible"
+    }
+  ]
+}

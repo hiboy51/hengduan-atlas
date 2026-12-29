@@ -4,13 +4,31 @@ const sourceReader=(()=>{
   const dialog=root.querySelector('#ha-source'),caption=dialog.querySelector('div');
   const original=dialog.querySelector('a'),status=dialog.querySelector('p');
   const sources=new WeakMap();
+  const stage=dialog.querySelector('.source-stage');
   let opener,frame,entry,closing=false;
+  // Only size the publisher's whole page. Follow its native fragment once,
+  // without seeking inside a foreign document or cropping its contents.
+  function fitPage(){
+    if(!frame)return;
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(!w||!h)return;
+    const [percent,headroom]=sources.get(opener).fit;
+    const minimum=Math.min(w,320);
+    const width=percent?Math.min(w,Math.max(minimum,Math.floor((h-headroom)*100/percent))):
+      Math.max(w,Math.min(700,Math.floor(w*headroom/h)));
+    const scale=Math.min(1,w/width,h/Math.ceil(headroom+width*percent/100));
+    frame.style.width=width+'px';
+    frame.style.height=Math.floor(h/scale)+'px';
+    frame.style.transform='translateX(-50%) scale('+scale+')';
+  }
+  new ResizeObserver(fitPage).observe(stage);
   function items(){
     const panel=columnView.hidden?readingPanel:columnView;
     return Array.from(panel.querySelectorAll('a[aria-haspopup=dialog]')).filter(n=>sources.has(n));
   }
   function present(link,token){
-    const {url,mode}=sources.get(link);
+    const {url,mode,fit}=sources.get(link);
+    dialog.style.setProperty('--source-aspect',fit[0]?100/fit[0]:2);
     const name='原文照片';
     opener=link;
     entry=token;
@@ -18,11 +36,13 @@ const sourceReader=(()=>{
     dialog.querySelector('span').textContent=new URL(url).hostname;
     original.href=url;
     original.textContent='在原站打开 ↗';
-    caption.toggleAttribute('data-wide',mode.endsWith('-wide'));
-    caption.replaceChildren(...Array.from(link.children,n=>n.cloneNode(true)));
+    const details=Array.from(link.querySelectorAll(':scope > span, :scope > small'),n=>n.cloneNode(true));
+    for(const child of details)child.hidden=false;
+    caption.replaceChildren(...details);
     status.hidden=false;
     dialog.showModal();
     caption.scrollTop=0;
+    dialog.toggleAttribute('data-offline',!navigator.onLine);
     if(!navigator.onLine){
       status.textContent='当前离线，联网后可重新打开'+name+'。';
       return;
@@ -37,8 +57,9 @@ const sourceReader=(()=>{
     // Cross-origin load also fires on errors. The original remains accessible
     // in the fixed header even if the publisher starts denying framing.
     frame.onload=event=>{if(event.target===frame)status.hidden=true};
+    fitPage();
     frame.src=url;
-    dialog.append(frame);
+    stage.append(frame);
   }
   function dismiss(restoreFocus){
     frame?.remove();
@@ -74,12 +95,12 @@ const sourceReader=(()=>{
   return {
     get open(){return dialog.open},
     dismiss,
-    bind(link,mode){
+    bind(link,mode,fit){
       const url=link.href;
       link.dataset.reader=mode;
       link.setAttribute('aria-haspopup','dialog');
       link.setAttribute('aria-controls',dialog.id);
-      sources.set(link,{url,mode});
+      sources.set(link,{url,mode,fit});
       link.addEventListener('click',event=>{
         if(event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
         event.preventDefault();

@@ -1,0 +1,20 @@
+{
+  "yala": ["yunrao-yala"],
+  "gongga": ["lengga", "gongga", ["zimei", "zimei-pass"], ["yaha", "yaha-pass"]],
+  "yading": [["yading-xian", "xian"], ["yading-xianuo", "xianuo"], "luorong", "pearl", "chonggu", "chonggu-temple"],
+  "zoige": ["zoige-yellow-river-bend"],
+  "xindu": ["ge-di-la-mu"],
+  "genie-south": ["genie-eye"],
+  "meili": ["wunongding", "yubeng"],
+  "yulong": ["haba"],
+  "muge-lakes": ["honghaizi"],
+  "bing-villages": ["bing", "qiunatong"],
+  "litang-basin": ["letong"],
+  "benzilan-valley": ["jinsha-bend-view", "jinsha-bend"],
+  "road-g318": ["letong"],
+  "road-g214": ["jinsha-bend-view"],
+  "road-g219": ["bing"],
+  "road-s434": ["honghaizi"],
+  "road-g317": ["garze-town", "yulongcuo"],
+  "standalone": ["balagezong", "barkam", "bing", "bitahai", "bomi", "chonggu", "garze-monastery", "garze-town", "ge-di-la-mu", "gongga", "haba", "honghaizi", "jinsha-bend", "jinsha-bend-view", "lenggacuo", "letong", "pearl", "qiunatong", "shudu", "xian", "xianuo", "xingyicuo", "yading-village", "yaha-pass", "yubeng", "yubeng-ice-lake", "yubeng-waterfall", "yulongcuo", "yunrao-yala", "zimei-pass"]
+}

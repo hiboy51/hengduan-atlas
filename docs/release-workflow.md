@@ -68,7 +68,7 @@ python3 scripts/candidate.py 0.25.0-rc1 fix data feature --also terrain west-sic
 
 - 在 RC 命令加 `--also` 指定受影响的路径，例如仅修复地图边缘时用 `--also satellite-footprint satellite-seams-desktop satellite-seams-mobile`。含 `data` 的常规计划已通过 `content` 运行边缘权重、双端接缝和鞍部三维与二维检查，无需重复追加。重构地图、全局导航或大范围交互时，可用 `--full` 在本机执行[完整回归](../scripts/browser_matrix.py)，用 `--plan` 先核对范围。
 - 可以按问题分开追加检查。例如 `--also destinations --also satellite-seams-desktop satellite-seams-mobile` 保留三组。已由必测组完整覆盖的附加组会省去。候选若拆分 `content`，正式放行时还要核对 `content-photos`、`content-atlas`、双端接缝及完整的 `saddles`。两个端的三维垭口检查仍缺二维。
-- 原站照片改动核 `content-photos`、`reader-paths` 和 `journal`。若已含 `content` 可省 `content-photos`。群景合并、改名或调整路线时按需加 `destinations`、`settlements` 和 `journey-links`，复核旧地址、保存列表与现场恢复。原站真实照片须另以匿名会话查，常规候选验收不访问出版方。以上组均在本地 `--full` 内。
+- 原站照片改动核 `content-photos`、`reader-paths` 和 `journal`。若已含 `content` 可省 `content-photos`。群景合并、改名或调整路线时按需加 `destinations`、`settlements` 和 `journey-links`，复核旧地址、保存列表与现场恢复。以上组均在本地 `--full` 内。并列实拍另跑 `node scripts/smoke-photo-pairs.cjs 本机网址`。常规候选验收不访问出版方。原站实际照片另按 [实拍复核](landmark-update.md#实拍在线原片和出处) 从每个入口双端匿名实点，首开与重开均须整张入屏且无需找图。
 - 景观公路改动追加 `--also road-imagery road-navigation`。前者从冷启动地址逐一核群景、组内成员、局部和去重后的独立地标，后者从地图点按沿线地标并检查返回、两种地图和专题衔接。卫星图幅变更另看两端默认和转向截图。`--full` 已包含这些检查。
 - `python3 scripts/test_browser_matrix.py` 只核对分组和完整分片编号。失败时保留第一份日志，用 `python3 scripts/debug.py --check 组名` 在本机复现对应组。不要循环重跑工作流。远程纯测试须获授权，两项发布参数都留空。
 - 目标从已验收版本获准发布开始，到双站回读通过为止，控制在 5 分钟内。预留同步与排队 60 秒、构建校验及制品上传 75 秒、两站并行部署 120 秒、最终复核 45 秒。分段记录实际时间，包含排队和重跑。RC 和等待人工验收单独计时。超预算查耗时最长的阶段，不用 5 分钟强行中止部署。

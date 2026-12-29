@@ -27,7 +27,7 @@ from build_angqu_figure import check_angqu
 from build_pass_roads import check_pass_roads
 from seasonal import crop_bytes
 from photo_sources import validate_attribution
-from source_readers import check_images, reviewed_pages
+from source_readers import check_images, check_pairs, reviewed_pages
 from build_sight_profiles import OUTPUT as SIGHT_DATA, generate as sight_profiles, render as render_sight
 from build_saddles import OUTPUT as SADDLE_DATA, generate as generate_saddles, render as render_saddles
 
@@ -534,6 +534,7 @@ def check_data():
         assert payload[:4] == b"RIFF" and payload[8:12] == b"WEBP" and len(payload) <= 320 * 1024, id
     external_photos = read_literal("content/external-landmark-photos.js")
     pages = reviewed_pages(PROJECT / "content/source-reader.json")
+    check_pairs(photos, external_photos, pages)
     cited = {x['url'] for entries in external_photos.values() for x in entries}
     cited.update(x['url'] for entries in illustrations.values() for x in entries.values())
     check_images(PROJECT / 'docs/material-review', pages, cited)

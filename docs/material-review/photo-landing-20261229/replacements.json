@@ -1,0 +1,529 @@
+{
+  "reviewed": "2026-12-29",
+  "basis": "原 44 个用途见 reader-entry-20261229.json。按未操作的首屏复核。章节、题名、文字片段和原生图框分别判断。按旧地点、观景或专题分节用途交叉查旧轮留缺、图库和新候选。选中项的原站与本地截帧分开记，其他已独立合格的照片不作本次补采。",
+  "items": [
+    {
+      "scope": "external/ge-di-la-mu/place",
+      "old": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+      "query": "夜空中国 发亮的帐篷左边是灯塔 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+        "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/#post-15575"
+      ],
+      "selected": [
+        "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/#post-15575"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-15575，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/genie-eye/place",
+      "old": "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/",
+      "query": "夜空中国 暗色草地环着水面 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/",
+        "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/#post-12847"
+      ],
+      "selected": [
+        "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/#post-12847"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-12847，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/gongga/place",
+      "old": "https://nightchina.net/?p=12060",
+      "query": "夜空中国 银河下的雪脊泛红 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=12060",
+        "https://nightchina.net/?p=12060#post-12060"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=12060#post-12060"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-12060，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/haba/place",
+      "old": "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/",
+      "query": "夜空中国 雪顶右侧连着几座尖峰 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/",
+        "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/#post-15465"
+      ],
+      "selected": [
+        "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/#post-15465"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-15465，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/lengga/observation",
+      "old": "https://nightchina.net/?p=10944",
+      "query": "夜空中国 水面有山峰倒影，左下有冰 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=10944",
+        "https://nightchina.net/?p=10944#post-10944"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=10944#post-10944"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-10944，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/lenggacuo/place",
+      "old": "https://nightchina.net/?p=10944",
+      "query": "夜空中国 水面有山峰倒影，左下有冰 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=10944",
+        "https://nightchina.net/?p=10944#post-10944"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=10944#post-10944"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-10944，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/xian/place",
+      "old": "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/",
+      "query": "夜空中国 流星在仙乃日雪壁右上方 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/",
+        "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/#post-10922"
+      ],
+      "selected": [
+        "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/#post-10922"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-10922，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/xianuo/place",
+      "old": "https://nightchina.net/?p=11891",
+      "query": "夜空中国 两侧山坡之间有村灯 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=11891",
+        "https://nightchina.net/?p=11891#post-11891"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=11891#post-11891"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11891，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/xingyicuo/place",
+      "old": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+      "query": "夜空中国 湖岸石块，上方有流星 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+        "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/#post-11306"
+      ],
+      "selected": [
+        "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/#post-11306"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11306，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/yading-village/place",
+      "old": "https://nightchina.net/?p=11891",
+      "query": "夜空中国 两侧山坡之间有村灯 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=11891",
+        "https://nightchina.net/?p=11891#post-11891"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=11891#post-11891"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11891，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/yaha-pass/observation",
+      "old": "https://nightchina.net/?p=13104",
+      "query": "夜空中国 雪山上方一轮月亮 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=13104",
+        "https://nightchina.net/?p=13104#post-13104"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13104#post-13104"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-13104，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/yulongcuo/place",
+      "old": "https://nightchina.net/2023/06/22/11476/",
+      "query": "夜空中国 水面、林边小路、雪山与银河 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2023/06/22/11476/",
+        "https://nightchina.net/2023/06/22/11476/#post-11476"
+      ],
+      "selected": [
+        "https://nightchina.net/2023/06/22/11476/#post-11476"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11476，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/yunrao-yala/observation",
+      "old": "https://nightchina.net/?p=13497",
+      "query": "夜空中国 银河拱下的雪峰 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=13497",
+        "https://nightchina.net/?p=13497#post-13497"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13497#post-13497"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-13497，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/zimei-pass/observation",
+      "old": "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/",
+      "query": "夜空中国 雪峰泛红，下方是云海 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/",
+        "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/#post-11959"
+      ],
+      "selected": [
+        "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/#post-11959"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11959，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "external/zoige-yellow-river-bend/place",
+      "old": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/",
+      "query": "夜空中国 亮线沿河弯转折 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/",
+        "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/#post-11671"
+      ],
+      "selected": [
+        "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/#post-11671"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-11671，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 18 图",
+      "old": "https://cthks.com/20261214/161690",
+      "query": "site:commons.wikimedia.org \"Deqin\" \"Jinsha\" Bend Big Turn 2025 Aerial Omega_ 2024 mountain bend / \"Moon Bay\" \"Jinsha River\" \"Creative Commons\" Benzilan 大湾 source 2024 2025 2026 free image / \"金沙江大湾\" 观景台 栏杆 弯 2026 2025 摄 奔子栏 -site:cthks.com -site:meipian.cn -site:xinhuanet.com / site:unsplash.com OR site:flickr.com \"Jinsha\" turn Deqin great bend 2025 OR 2024",
+      "checked": [
+        "https://cthks.com/20261214/161690",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E9%87%91%E6%B2%99%E6%B1%9F%E5%A4%A7%E6%8B%90%E5%BC%AF-888616.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E4%BA%91%E5%8D%97%EF%BC%8C%E6%9C%88%E4%BA%AE%E6%B9%BE.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E6%8B%96%E9%A1%B6%E4%B9%A1%E6%8B%96%E9%A1%B6%E6%9D%91_%E6%94%AF%E5%B7%B4%E6%B4%9B%E6%B2%B3%E6%B1%87%E5%85%A5%E9%87%91%E6%B2%99%E6%B1%9F_%E8%88%AA%E6%8B%8D_2026-06-27_01.jpg",
+        "https://www.cicphoto.com/cn/view14419725",
+        "https://zk.cicphoto.com/cn/copyright.php"
+      ],
+      "selected": [],
+      "note": "第 18 图无单图 id，页面显示 data: 占位。相同照片用作专题与地点。Commons 大拐弯 2015 年已发布，月亮湾原片拍于 2012-04-02，2026 年的拖顶村是支巴洛河汇入口航拍。廖祖平 CIC419725 摄于 2025-11-12，有游客在奔子栏 G214 观景台看大湾的图注。版权仅见协议使用，详情页实测 X-Frame-Options: SAMEORIGIN，未授权转载，不能嵌整页。"
+    },
+    {
+      "scope": "use/article/mountain-stations/1/external/yaha-pass/observation",
+      "old": "https://nightchina.net/?p=13104",
+      "query": "夜空中国 雪山上方一轮月亮 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=13104",
+        "https://nightchina.net/?p=13104#post-13104"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13104#post-13104"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-13104，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "use/article/mountain-stations/3/external/yunrao-yala/observation",
+      "old": "https://nightchina.net/?p=13497",
+      "query": "夜空中国 银河拱下的雪峰 · 原作主图 figure.featured-media、img.wp-post-image、同顶正文锚点和图档名",
+      "checked": [
+        "https://nightchina.net/?p=13497",
+        "https://nightchina.net/?p=13497#post-13497"
+      ],
+      "selected": [
+        "https://nightchina.net/?p=13497#post-13497"
+      ],
+      "note": "同一作品保留原始署名和拍摄日期。改用原站包含主图的 #post-13497，跳过刊头，核对原站自适应图档和可见范围。"
+    },
+    {
+      "scope": "use/article/nujiang-villages/3/external/qiunatong/place@正文第 21 图",
+      "old": "https://www.cthks.com/20261220/162384",
+      "query": "site:commons.wikimedia.org 第一湾 怒江 丙中洛 Bingzhongluo first bend 2023 2024 2025 2026 / site:commons.wikimedia.org 秋那桶 qiunatong 2025 2024 / \"秋那桶\" \"摄\" 木屋 村庄 玉米 2026 2025 村道 -site:cthks.com -site:ctrip.com / site:unsplash.com OR site:flickr.com Qiuna Tong Autumn Yunnan 2024 2025 / \"秋那桶\" \"木屋\" 2025 OR 2026 老木屋 拍照 旅拍 骑行 访客 摄影 贡山 村口 -site:cthks.com / \"秋那桶\" 摄影 \"玉米\" 怒江 2025 2024 银杏 2026 实地 site:meipian.cn OR site:500px.com.cn OR site:zol.com.cn",
+      "checked": [
+        "https://www.cthks.com/20261220/162384",
+        "https://commons.wikimedia.org/wiki/Category%3ABingzhongluo",
+        "https://m.yunnan.cn/system/2024/07/29/033163589.shtml",
+        "https://www.yn.xinhuanet.com/20250411/56162b3b71c64d27911a88dbd5a5f5d7/c.html",
+        "https://www.ynmzly.com/mobile/content/43-2107.html"
+      ],
+      "selected": [],
+      "note": "第 21 图无单图 id，页面显示 data: 占位。地点与专题共用。图说文字定位测试仍停在页首。Commons 丙中洛分类未核到秋那桶同角度。2024 年怒江日报为植树与环境治理，2025 年新华网为集体经济。云南民族旅游网有村内木屋、教堂和峡谷沿途记述，未核到目标画面、拍摄时段及转载授权。"
+    },
+    {
+      "scope": "use/external/barkam/place@「金川→馬爾康」第 2 图",
+      "old": "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+      "query": "site:commons.wikimedia.org 波密县城 扎木镇 2024 2025 Bome Tibet Zhamu / site:commons.wikimedia.org \"甘孜县城\" Garze Ganzi town monastery 2024 2025 2026 / site:commons.wikimedia.org \"马尔康\" Barkam Maerkang 2024 2025 Sichuan / site:commons.wikimedia.org \"Garzê Town\" Sichuan overview 2025 2024 Ganzi County houses / site:commons.wikimedia.org \"雾浓顶\" 德钦 明永 冰川 2023 2024 2025 2026 OR \"Wunongding\" / site:commons.wikimedia.org 马尔康 城区 街道 2023 2024 Maerkang Sichuan / \"Barkam\" Maerkang street town downtown Sichuan 2024 2025 photographed travel photo blog flickr / \"马尔康市区\" 2024 2025 2026 行记 逛街 旅拍 步行街 摄 -site:scph.cn -site:8264.com 图集 博客",
+      "checked": [
+        "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+        "https://commons.wikimedia.org/wiki/File%3ABarkam%2C_Sichuan%2C_China_banner.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3ABarkam",
+        "https://club.m.autohome.com.cn/bbs/thread/281d1b8abebcfb74/115502899-1.html",
+        "https://hnrb.hunantoday.cn/hnrb_epaper/html/2024-10/30/content_1709336.htm?div=0"
+      ],
+      "selected": [],
+      "note": "首屏主要呈现第 1 张河谷，目标第 2 张桌面只见约 1 px。Commons ArcticFox Leaves 2026-07-13 的横幅来自昌列寺停车场，不能用于城区。汽车之家同为昌列寺线路。湖南日报 2024-10-30 对嶂恰岭公园俯瞰、直波村等的记述未证实市区同角度临街实拍日期和授权。"
+    },
+    {
+      "scope": "use/external/bing/place@正文第 7 图",
+      "old": "https://www.cthks.com/20261220/162384",
+      "query": "site:commons.wikimedia.org 第一湾 怒江 丙中洛 Bingzhongluo first bend 2023 2024 2025 2026 / site:commons.wikimedia.org 秋那桶 qiunatong 2025 2024 / \"怒江第一湾\" \"摄\" 2026 2025 丙中洛 地面 观景台 -site:cthks.com -site:kunming.cn / site:unsplash.com OR site:flickr.com Bingzhongluo \"Nujiang\" bend 2024 OR 2025 / \"怒江第一湾\" 丙中洛 2025 2026 \"拍摄于\" 拍摄日期 田园 site:zol.com.cn OR site:500px.com.cn OR site:meipian.cn OR site:flickr.com / \"怒江第一湾\" 摄影 \"2025\" 坎桶 全景 观景台 田野 -site:cthks.com -site:trip.com -site:ctrip.com",
+      "checked": [
+        "https://www.cthks.com/20261220/162384",
+        "https://commons.wikimedia.org/wiki/Category%3ANujiang_River_in_Gongshan",
+        "https://commons.wikimedia.org/wiki/Category%3ABingzhongluo",
+        "https://news.cri.cn/n/20220810/b7698852-5132-ad65-b42e-30412d60e5fa.html",
+        "https://www.yn.xinhuanet.com/20240420/7c1c8b2dbe1a4b5ca9fcfdcdfb7cd246/c.html",
+        "https://www.zgjtb.com/zhitong/2025-12/31/content_500791.html"
+      ],
+      "selected": [],
+      "note": "第 7 图无单图 id，页面显示 data: 占位。Commons 贡山段有航拍、茨开箐和石门关，未确认新同地地面原作。坎桶报道 2022-08-10 仅见发稿日。新华网 2024-04-20 是云海视频截图，未核单图拍摄日及地面站位，未取得转载许可。"
+    },
+    {
+      "scope": "use/external/bomi/place@正文第 1 图",
+      "old": "https://www.cthks.com/20261211/161330",
+      "query": "site:commons.wikimedia.org 波密县城 扎木镇 2024 2025 Bome Tibet Zhamu / site:commons.wikimedia.org \"甘孜县城\" Garze Ganzi town monastery 2024 2025 2026 / site:commons.wikimedia.org \"马尔康\" Barkam Maerkang 2024 2025 Sichuan / \"Zhamo\" OR \"Bomi Town\" river bridge Tibet County seat photos 2024 2025 photographer site:flickr.com OR site:unsplash.com OR site:wordpress.com / \"波密县城\" 桥头 低云 帕隆藏布 清晨 2024 2025 2026 旅行 游记 原创 照片 摄 -site:cthks.com -site:8264.com",
+      "checked": [
+        "https://www.cthks.com/20261211/161330",
+        "https://commons.wikimedia.org/wiki/File%3AStreet_of_Zhamu_Town.jpg",
+        "https://commons.wikimedia.org/wiki/Category%3AZhamo",
+        "https://www.flyert.com.cn/a-511570-1.html",
+        "https://club.autohome.com.cn/bbs/threadowner/1d05a06ff8fff621/114842266-1.html",
+        "https://www.cthks.com/20261211/161330#post-161330"
+      ],
+      "selected": [
+        "https://www.cthks.com/20261211/161330#post-161330"
+      ],
+      "note": "正文 ARTICLE 有原生 id post-161330，首图在短文后。原站淡入期间已解码仍透明。约 3.0–3.4 秒后可辨沿江楼房、桥与低云。Commons 扎木镇街景日期 2006-09-18。《101天川滇藏大环线》图档 20241121，出城后帕隆藏布与彼得藏布交汇处及铁路桥工地，未见县城桥头地面图证。汽车之家 D9 到波密、次日去墨脱，图片缺少对应县城角度与转载许可的依据。采用原站图框或正文锚点。从报社正文 #post-161330 打开，等照片淡入后可见第 1 图的桥和江岸。"
+    },
+    {
+      "scope": "use/external/chonggu-temple/place@「短線」第 8 图",
+      "old": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "query": "site:commons.wikimedia.org Luorong pasture farm meadow Yading 洛绒牛场 2024 2025 2026 / site:commons.wikimedia.org \"Chonggu\" Yading Pearl Lake 2024 2025 冲古寺 珍珠海 / \"冲古草甸\" \"冲古寺\" \"珍珠海\" 2025 摄 旅拍 原创 游记 wordpress 2026 / site:unsplash.com OR site:flickr.com \"Chonggu\" \"Yading\" lake temple 2024 OR 2025 OR 2026 / \"Yading\" \"Pearl lake\" site:flickr.com/photos/ OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com 2024 2025 / \"Yading\" \"Chonggu\" meadow wetland grassland 2024 2025 photography CC BY picturesque river wordpress blog 2025",
+      "checked": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+        "https://commons.wikimedia.org/wiki/File%3AChonggu_Temple_%2848074094833%29.jpg",
+        "https://www.flickr.com/photos/bychu/54161492309",
+        "https://www.jaiktravelblog.com/2024/11/01/day-1819202122-yading-nature-reserve/",
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24582",
+        "https://www.jaiktravelblog.com/about-us/",
+        "https://www.jaiktravelblog.com/2024/10/08/start-to-a-29-days-diy-trip-to-china/"
+      ],
+      "selected": [
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24582"
+      ],
+      "note": "短線段首距目标第 8 张太远，无单图 id。Commons Chonggu Temple 为 marroyo12 于 2019-06-05 拍摄，CC BY 2.0。Bon Yu Chu 2024-10-21 的 Flickr 图提示仙乃日与寺同框，原页读取失败。新行记 2024-10-26 抵冲古寺，正文第 37 图图注点名。署名 jaikyong，原站保留全部权利，未确认图片可转载。查首页、作者页及文章未见明示禁止原站整页框架或链接，HTML 响应未见 XFO 或 CSP。在图集匿名双端首开、重开，目标图均完整入屏，原站内零次操作。原站第 37 图的独立图框 #attachment_24582。冲古寺的白墙上露出金顶，林子后面是雪山。原注 ChongGu Temple。"
+    },
+    {
+      "scope": "use/external/chonggu/place@「短線」第 12 图",
+      "old": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "query": "site:commons.wikimedia.org \"Yading\" 2024 OR 2025 OR 2026 \"Pearl\" Lake 四川 亚丁 珍珠海 / site:commons.wikimedia.org 亚丁 珍珠海 卓玛拉措 冲古草甸 2023 2024 2025 2026 / site:peopo.org 稻城亞丁 沖古寺 珍珠海 洛絨牛場 2025 阿ben 藏地 / site:peopo.org 奔子欄 金沙江大灣 雲南 怒江 第一灣 秋那桶 2024 2025 2026 / site:peopo.org 雨崩村 亞丁 甘孜 馬爾康 寺 四川 雲南 珍珠海 / site:creativecommons.org \"Yading\" OR site:pixabay.com \"Yading\" \"Pearl Lake\" temple 2025 OR 2024 / \"Yading\" \"Pearl lake\" site:flickr.com/photos/ OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com 2024 2025 / \"Yading\" \"Chonggu\" meadow wetland grassland 2024 2025 photography CC BY picturesque river wordpress blog 2025",
+      "checked": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+        "https://commons.wikimedia.org/wiki/Category%3AChonggu_Grassland",
+        "https://www.peopo.org/news/836829",
+        "https://www.peopo.org/news/836826",
+        "https://www.jaiktravelblog.com/2024/11/01/day-1819202122-yading-nature-reserve/",
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24598",
+        "https://www.jaiktravelblog.com/about-us/",
+        "https://www.jaiktravelblog.com/2024/10/08/start-to-a-29-days-diy-trip-to-china/"
+      ],
+      "selected": [
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24598"
+      ],
+      "note": "短線段首距目标第 12 张太远，无单图 id。Commons 冲古草坪组中有 2012 旧照。PeoPo 2025-05-29 同路线见服务区、树后水面，既有资料核实回程牧群在洛绒牛场。新行记 2024-10-27 正文第 48 图紧随草甸对面休息站，第 49 图是悬冰川。署名 jaikyong，原站保留全部权利，未确认图片可转载。查首页、作者页及文章未见明示禁止原站整页框架或链接，HTML 响应未见 XFO 或 CSP。在图集匿名双端首开、重开，目标图均完整入屏，原站内零次操作。原站第 48 图的独立图框 #attachment_24598。冲古草甸，黄叶沿着谷底铺开，远处是雪峰。原注 ChongGu Meadow。"
+    },
+    {
+      "scope": "use/external/garze-town/place@「甘孜寺」第 4 图",
+      "old": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "query": "site:commons.wikimedia.org \"Garzê Town\" Sichuan overview 2025 2024 Ganzi County houses / site:commons.wikimedia.org \"雾浓顶\" 德钦 明永 冰川 2023 2024 2025 2026 OR \"Wunongding\" / site:commons.wikimedia.org 马尔康 城区 街道 2023 2024 Maerkang Sichuan / \"Ganzi town\" \"from the monastery\" 2024 2025 photo Garze Sichuan rooftops trip wordpress Flickr unsplash / \"甘孜寺\" 俯瞰 \"甘孜县城\" 2024 2025 2026 现场 游记 摄 行记 川藏线 日记 -site:scph.cn",
+      "checked": [
+        "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+        "https://commons.wikimedia.org/wiki/Category%3AGarz%C3%AA_County",
+        "https://commons.wikimedia.org/wiki/Category%3AGanzi_monastery",
+        "https://bbs.zol.com.cn/dcbbs/d1061_191238_0.html",
+        "https://club.autohome.com.cn/bbs/threadowner/f7e67b5cf3673154/110963946-1.html"
+      ],
+      "selected": [],
+      "note": "同节第 4 张街区和田地未入首屏，无单图 id。Commons 甘孜县、甘孜寺分类未核到新同机位图。中关村在线 2023 西行游记页面只有短响应，未取到正文和图注。汽车之家 2023-05-10 旅行记录去卡萨湖、甘孜寺和格萨尔王城，有 3 张图位，未能从正文确定从寺内俯看城区的具体照片与授权。"
+    },
+    {
+      "scope": "use/external/honghaizi/place@第 2 天第 3 组第 1 图",
+      "old": "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
+      "query": "site:commons.wikimedia.org \"红海子\" 康定 2024 2025 2026 Honghaizi Kangding / site:commons.wikimedia.org \"Wunongding\" Meili 雾浓顶 2024 2025 / \"红海子\" 康定 湖边 石头 摄于 2026 2025 地面 site:flickr.com OR site:nightchina.net OR site:news.cn OR site:cthks.com / \"Honghaizi\" lake Kangding 2025 2026 \"photo\" red stone rock hiking free image / \"红海子\" \"拍摄于\" 康定 黑石 湖畔 倒影 2026 2025 成片 site:tuchong.com OR site:flickr.com OR site:500px.com.cn OR site:zol.com.cn / \"红海子\" \"黑色\" \"康定\" 2025 2026 站在 湖边 石头 旅拍 游记 石头 拍摄日期 摄影 高清 图库 -site:trip.com -site:ctrip.com",
+      "checked": [
+        "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
+        "https://commons.wikimedia.org/wiki/File%3A%E4%BC%8A%E9%87%91%E9%9C%8D%E6%B4%9B_%E4%B8%9C%E7%BA%A2%E6%B5%B7%E5%AD%90%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD%E4%B9%8B%E8%A5%BF%E9%83%A8%E5%88%86.webm",
+        "https://sa.trip.com/moments/detail/kangding-344-140263825?locale=en-SA",
+        "https://hellodk.cn/post/1185"
+      ],
+      "selected": [],
+      "note": "Day 2 各相册在章节标题以下排版。目标是第 3 组的第 1 张，无单图 id。排版后对应 data-fancybox=gallery 第 12 项，#gallery-12 双端停在文章顶部，未出现原站相册。Commons 东红海子是伊金霍洛湿地，不属康定。Trip.com 有湖面倒影介绍，未核拍摄日期。Allen Hua 在 2024 年 8 月行记里注明前往红海子途中和离开后的进村路，未核实岸边黑石与对岸雪脊同幅及可转载许可。"
+    },
+    {
+      "scope": "use/external/jinsha-bend-view/observation@正文第 20 图",
+      "old": "https://cthks.com/20261214/161690",
+      "query": "site:commons.wikimedia.org \"Deqin\" \"Jinsha\" Bend Big Turn 2025 Aerial Omega_ 2024 mountain bend / \"Moon Bay\" \"Jinsha River\" \"Creative Commons\" Benzilan 大湾 source 2024 2025 2026 free image / \"金沙江大湾\" 观景台 栏杆 弯 2026 2025 摄 奔子栏 -site:cthks.com -site:meipian.cn -site:xinhuanet.com / site:unsplash.com OR site:flickr.com \"Jinsha\" turn Deqin great bend 2025 OR 2024",
+      "checked": [
+        "https://cthks.com/20261214/161690",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E9%87%91%E6%B2%99%E6%B1%9F%E5%A4%A7%E6%8B%90%E5%BC%AF-888616.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E4%BA%91%E5%8D%97%EF%BC%8C%E6%9C%88%E4%BA%AE%E6%B9%BE.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E6%8B%96%E9%A1%B6%E4%B9%A1%E6%8B%96%E9%A1%B6%E6%9D%91_%E6%94%AF%E5%B7%B4%E6%B4%9B%E6%B2%B3%E6%B1%87%E5%85%A5%E9%87%91%E6%B2%99%E6%B1%9F_%E8%88%AA%E6%8B%8D_2026-06-27_01.jpg",
+        "https://www.cicphoto.com/cn/view14419725"
+      ],
+      "selected": [],
+      "note": "第 20 图无单图 id，页面显示 data: 占位。图说文字定位测试仍停在页首。Commons 大拐弯 2015 年已发布，月亮湾原片拍于 2012-04-02，2026 年的拖顶村是支巴洛河汇入口航拍。廖祖平 CIC419725 摄于 2025-11-12，有游客在奔子栏 G214 观景台看大湾的图注。版权仅见协议使用，详情页实测 X-Frame-Options: SAMEORIGIN，未授权转载，不能嵌整页。 不能仅凭游客站在台上的图注确认摄影者同机位。"
+    },
+    {
+      "scope": "use/external/jinsha-bend/place@正文第 18 图",
+      "old": "https://cthks.com/20261214/161690",
+      "query": "site:commons.wikimedia.org \"Deqin\" \"Jinsha\" Bend Big Turn 2025 Aerial Omega_ 2024 mountain bend / \"Moon Bay\" \"Jinsha River\" \"Creative Commons\" Benzilan 大湾 source 2024 2025 2026 free image / \"金沙江大湾\" 观景台 栏杆 弯 2026 2025 摄 奔子栏 -site:cthks.com -site:meipian.cn -site:xinhuanet.com / site:unsplash.com OR site:flickr.com \"Jinsha\" turn Deqin great bend 2025 OR 2024",
+      "checked": [
+        "https://cthks.com/20261214/161690",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E9%87%91%E6%B2%99%E6%B1%9F%E5%A4%A7%E6%8B%90%E5%BC%AF-888616.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E4%BA%91%E5%8D%97%EF%BC%8C%E6%9C%88%E4%BA%AE%E6%B9%BE.jpg",
+        "https://commons.wikimedia.org/wiki/File%3A%E5%BE%B7%E9%92%A6%E5%8E%BF%E6%8B%96%E9%A1%B6%E4%B9%A1%E6%8B%96%E9%A1%B6%E6%9D%91_%E6%94%AF%E5%B7%B4%E6%B4%9B%E6%B2%B3%E6%B1%87%E5%85%A5%E9%87%91%E6%B2%99%E6%B1%9F_%E8%88%AA%E6%8B%8D_2026-06-27_01.jpg",
+        "https://www.cicphoto.com/cn/view14419725",
+        "https://zk.cicphoto.com/cn/copyright.php"
+      ],
+      "selected": [],
+      "note": "第 18 图无单图 id，页面显示 data: 占位。相同照片用作专题与地点。Commons 大拐弯 2015 年已发布，月亮湾原片拍于 2012-04-02，2026 年的拖顶村是支巴洛河汇入口航拍。廖祖平 CIC419725 摄于 2025-11-12，有游客在奔子栏 G214 观景台看大湾的图注。版权仅见协议使用，详情页实测 X-Frame-Options: SAMEORIGIN，未授权转载，不能嵌整页。"
+    },
+    {
+      "scope": "use/external/luorong/place@「長線」第 1 图",
+      "old": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc11",
+      "query": "site:commons.wikimedia.org Luorong pasture farm meadow Yading 洛绒牛场 2024 2025 2026 / site:commons.wikimedia.org \"Chonggu\" Yading Pearl Lake 2024 2025 冲古寺 珍珠海 / site:unsplash.com \"Luorong\" Yading Sichuan meadow ranch Daoceng Daocheng cattle yak / site:flickr.com \"Luorong\" river Yading \"2025\" OR \"2024\" OR \"2023\" meadow / \"洛绒牛场\" 雪 牦牛 2024 2025 2026 \"摄\" site:cthks.com OR site:news.cn OR site:news.com.cn OR site:people.com.cn / \"洛绒牛场\" 牦牛 溪流 \"拍摄\" 2025 2026 2024 作者 摄影 岁月 光影 / \"洛绒牛场\" 残雪 牛群 溪流 拍摄于 2025 2026 4月 -site:scph.cn / \"Luorong\" snow \"yaks\" River Yading April 2025 ranch photographs travels Creative Commons / site:peopo.org 稻城亞丁 沖古寺 珍珠海 洛絨牛場 2025 阿ben 藏地 / site:peopo.org 奔子欄 金沙江大灣 雲南 怒江 第一灣 秋那桶 2024 2025 2026",
+      "checked": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc11",
+        "https://commons.wikimedia.org/wiki/Category%3ALuorong_Grassfield",
+        "https://commons.wikimedia.org/wiki/File%3A%E6%B4%9B%E7%BB%92%E7%89%9B%E5%9C%BAQ30023595.jpg",
+        "https://www.flickr.com/photos/bychu/54160307167/",
+        "https://sj.scpo.cn/detail/572467",
+        "https://www.chekyang.com/musings/2025/12/13/day-09-sichuan-yading-nature-reserve/",
+        "https://www.peopo.org/news/836829",
+        "https://www.peopo.org/news/836910",
+        "https://www.peopo.org/news/836843"
+      ],
+      "selected": [
+        "https://www.peopo.org/news/836910"
+      ],
+      "note": "章标题至竖图有四段文字，仅能看见照片上部。wp-image-8085 是 class，IMG 和 FIGURE 无 id，文字定位未生效。Commons Guyin Lee 洛绒牛场原作 CC BY-SA 4.0 拍于 2016-08-02，早于窗口。Flickr Bon Yu Chu 的 2024-10-20 作品侧重央迈勇、保留全部权利。轩视界 572467（2023-10-23）为 RM 计费图。CY 2025-12-13 正文同时写到航拍及地面行程，HTML 未见 attachment_ 单图锚。PeoPo 836829 写乘车途中见牦牛，不能把沿途当牛场。836910 已核地面画面与 CC BY 3.0 TW 许可，可单独补牧群和溪槽，雪在高处岩壁，原图溪边雪斑仍缺。采用第二张地点照，原站弹窗撤下，保留首图及各自署名。"
+    },
+    {
+      "scope": "use/external/pearl/place@「短線」第 5 图",
+      "old": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "query": "site:commons.wikimedia.org \"Yading\" 2024 OR 2025 OR 2026 \"Pearl\" Lake 四川 亚丁 珍珠海 / site:commons.wikimedia.org 亚丁 珍珠海 卓玛拉措 冲古草甸 2023 2024 2025 2026 / \"Yading\" \"Pearl lake\" site:flickr.com/photos/ OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com 2024 2025 / \"Yading\" \"Chonggu\" meadow wetland grassland 2024 2025 photography CC BY picturesque river wordpress blog 2025",
+      "checked": [
+        "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+        "https://commons.wikimedia.org/wiki/File%3A%E7%8F%8D%E7%8F%A0%E6%B5%B7%28%E5%8D%93%E7%8E%9B%E6%8B%89%E9%94%99%29_-_Pearl_Lake_-_2012.10_-_panoramio.jpg",
+        "https://www.flickr.com/photos/123919377%40N07/45879593281/",
+        "https://www.jaiktravelblog.com/2024/11/01/day-1819202122-yading-nature-reserve/",
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24585",
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24586",
+        "https://www.jaiktravelblog.com/about-us/",
+        "https://www.jaiktravelblog.com/2024/10/08/start-to-a-29-days-diy-trip-to-china/"
+      ],
+      "selected": [
+        "https://www.jaiktravelblog.com/2024/10/30/day-1819202122-yading-nature-reserve/#attachment_24586"
+      ],
+      "note": "短線段首距目标第 5 张太远，无单图 id。Commons 珍珠海拍于 2012-10-24，Flickr 珍珠海拍于 2018-11-08。新行记 2024-10-26 抵珍珠海，正文第 40、41 图图注明确湖名。署名 jaikyong，原站保留全部权利，未确认图片可转载。查首页、作者页及文章未见明示禁止原站整页框架或链接，HTML 响应未见 XFO 或 CSP。在图集匿名双端首开、重开，目标图均完整入屏，原站内零次操作。原站第 41 图的独立图框 #attachment_24586。珍珠海，绿水对岸的林子已经变黄，树梢上方露出雪山。原注 ZhuoMa LaCuo (Pearl Lake)。"
+    },
+    {
+      "scope": "use/external/qiunatong/place@正文第 21 图",
+      "old": "https://www.cthks.com/20261220/162384",
+      "query": "site:commons.wikimedia.org 第一湾 怒江 丙中洛 Bingzhongluo first bend 2023 2024 2025 2026 / site:commons.wikimedia.org 秋那桶 qiunatong 2025 2024 / \"秋那桶\" \"摄\" 木屋 村庄 玉米 2026 2025 村道 -site:cthks.com -site:ctrip.com / site:unsplash.com OR site:flickr.com Qiuna Tong Autumn Yunnan 2024 2025 / \"秋那桶\" \"木屋\" 2025 OR 2026 老木屋 拍照 旅拍 骑行 访客 摄影 贡山 村口 -site:cthks.com / \"秋那桶\" 摄影 \"玉米\" 怒江 2025 2024 银杏 2026 实地 site:meipian.cn OR site:500px.com.cn OR site:zol.com.cn",
+      "checked": [
+        "https://www.cthks.com/20261220/162384",
+        "https://commons.wikimedia.org/wiki/Category%3ABingzhongluo",
+        "https://m.yunnan.cn/system/2024/07/29/033163589.shtml",
+        "https://www.yn.xinhuanet.com/20250411/56162b3b71c64d27911a88dbd5a5f5d7/c.html",
+        "https://www.ynmzly.com/mobile/content/43-2107.html"
+      ],
+      "selected": [],
+      "note": "第 21 图无单图 id，页面显示 data: 占位。地点与专题共用。图说文字定位测试仍停在页首。Commons 丙中洛分类未核到秋那桶同角度。2024 年怒江日报为植树与环境治理，2025 年新华网为集体经济。云南民族旅游网有村内木屋、教堂和峡谷沿途记述，未核到目标画面、拍摄时段及转载授权。"
+    },
+    {
+      "scope": "use/external/wunongding/observation@Day 4 第 6 图",
+      "old": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+      "query": "\"吾侬顶\" 梅里 摄影 2024 2025 晨雾 2026 风光 白塔 冰川 2025 2026 照片原图 site:blogspot.com OR site:wordpress.com OR site:500px.com.cn OR site:zhihu.com OR site:meipian.cn / \"梅里雪山\" \"雾浓顶\" 2024 2025 2026 拍摄 site:flickr.com OR site:tuchong.com OR site:500px.com.cn OR site:unsplash.com / \"雾浓顶\" 梅里 观景台 栏杆 摄于 2026 2025 2024 组图 site:nightchina.net OR site:news.cn OR site:flickr.com / \"wunongding\" Meili \"shot\" 2025 2026 glacier location temple -site:aumjumma.com",
+      "checked": [
+        "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+        "https://tuchong.com/16018302/84676154/",
+        "https://stock.tuchong.com/image/detail/1984882783270076431?entryFrom=%E6%90%9C%E7%B4%A2%E5%88%97%E8%A1%A8%E9%A1%B5&index=98&page=1&platform=image&requestId=&searchId=8e1db3aa90bab00f30f048487474b661&term=%E9%9B%BE%E6%B5%93%E9%A1%B6",
+        "https://www.yn.news.cn/20260930/0d66bef2038940b3b5103ff698468639/c.html",
+        "https://us.trip.com/moments/poi-wunongding-viewing-platform-10544001/",
+        "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#4045"
+      ],
+      "selected": [
+        "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#4045"
+      ],
+      "note": "Day 4 第 6 图的 figure 有原生 id 4045。原有 #0d82 仅定位到 Day 4 段首。图虫《梅里雪山全景 雾浓顶观景台拍摄》于 2021-02-19 已发表，超期。创意图库命中为林芝。新华网观霞推荐与旅行平台攻略未证实目标拍摄日期、站位及可转载许可。采用原站图框或正文锚点。直接打开雾浓顶照片的图框 #4045，Day 4 第 6 图，冰川、经幡可辨。"
+    },
+    {
+      "scope": "use/external/yubeng-ice-lake/place@第 14 图《雨崩冰湖全景》",
+      "old": "https://sourcexu.com/yubeng",
+      "query": "site:commons.wikimedia.org Yubeng village rain avalanche 冰湖 下雨崩 2025 2024 / site:commons.wikimedia.org Yubeng sacred waterfall 冰湖 神瀑 2023 2024 rain / \"雨崩下村\" \"上村\" 俯视 2024 2025 2026 站在 摄 村舍 site:flickr.com OR site:cthks.com OR site:unsplash.com OR site:nightchina.net OR site:blogspot.com / \"lower yubeng\" \"View\" \"upper yubeng\" 2024 2025 photography wordpress hike Yunnan Creative Commons / \"雨崩冰湖\" 瀑布 \"拍摄\" 2024 2025 2026 site:flickr.com OR site:cthks.com OR site:unsplash.com OR site:nightchina.net OR site:blogspot.com / \"Yubeng\" \"Ice Lake\" waterfall \"Iceland\" Yunnan 2024 2025 hiking wordpress photo blog Creative Commons / \"雨崩\" \"神瀑\" \"冰湖\" 徒步 wordpress 2024 2025 2026 日期 day 行程 旅行記 -site:wangchuan0123.blogspot.com -site:wiseclaninstanland.blog / \"雨崩\" 冰湖 神瀑 2024 2025 遊記 site:wordpress.com OR site:travelblog.org OR site:note.com OR site:ameblo.jp after:2022-01-01",
+      "checked": [
+        "https://sourcexu.com/yubeng",
+        "https://commons.wikimedia.org/wiki/Category%3AYubeng_Ice_Lake",
+        "https://wangchuan0123.blogspot.com/2025/02/blog-post.html",
+        "https://ca.trip.com/moments/poi-ice-lake-89729/",
+        "https://www.nickkembel.com/yubeng-china-hiking-visiting-guide/",
+        "https://hiking.biji.co/index.php?act=info&q=review&review_id=46676",
+        "https://ameblo.jp/takatokotai/entry-12800823761.html"
+      ],
+      "selected": [],
+      "note": "相册初始位置第 14 图未解码，触屏初始只排入 12 张，未见目标单图链接。Commons 冰湖分类 5 张均为旧 Panoramio。王傳的冰湖行程正文有沿途组图，未见正文单图定位，未获转载授权。旅行平台景点指南缺原片拍摄日，不能把神瀑当成湖后落水。《2025 雲南雨崩徒步完全自助》冰湖段明确写冬季结冰，神瀑段 11:05 写作者推测可能结冰，未证实有下落水柱。页脚标明版权所有、转载必究。鉄人三項大さん健さん《雨崩氷湖》提及透明雪融水，未见湖后台壁多道瀑布的文字证据，未核许可和具体拍摄日。"
+    },
+    {
+      "scope": "use/external/yubeng-waterfall/place@第 1 图",
+      "old": "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+      "query": "\"Yubeng\" \"Sacred Waterfall\" site:flickr.com/photos/ OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com / \"Yubeng\" \"Ice Lake\" site:flickr.com/photos/ OR site:commons.wikimedia.org OR site:unsplash.com OR site:pexels.com / \"雨崩神瀑\" \"摄于\" 瀑布 2025 2024 2026 wordpress 旅行摄影 site:blogspot.com OR site:flickr.com OR site:wp.com OR site:news.cn / \"Yubeng\" \"Sacred Waterfall\" hike 2024 2025 2026 wordpress photography Creative Commons -site:wiseclaninstanland.blog / \"雨崩下村\" \"上村\" 俯视 2024 2025 2026 站在 摄 村舍 site:flickr.com OR site:cthks.com OR site:unsplash.com OR site:nightchina.net OR site:blogspot.com / \"lower yubeng\" \"View\" \"upper yubeng\" 2024 2025 photography wordpress hike Yunnan Creative Commons / \"雨崩\" \"神瀑\" \"冰湖\" 徒步 wordpress 2024 2025 2026 日期 day 行程 旅行記 -site:wangchuan0123.blogspot.com -site:wiseclaninstanland.blog / \"雨崩\" 冰湖 神瀑 2024 2025 遊記 site:wordpress.com OR site:travelblog.org OR site:note.com OR site:ameblo.jp after:2022-01-01",
+      "checked": [
+        "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+        "https://www.flickr.com/photos/james_wheeler/5245849832/",
+        "https://www.flickr.com/photos/agrinberg/2081982318/",
+        "https://www.wikiloc.com/hiking-trails/lower-yubeng-sacred-waterfall-284749466",
+        "https://www.uscreditcards101.com/en/us/article/yu-beng-trip-2/",
+        "https://www.nickkembel.com/yubeng-china-hiking-visiting-guide/",
+        "https://hiking.biji.co/index.php?act=info&q=review&review_id=46676",
+        "https://ameblo.jp/takatokotai/entry-12800823761.html"
+      ],
+      "selected": [],
+      "note": "上方最近可用的 main id 距第 1 图仍超过一屏，原图无 id。Flickr 两张神瀑拍于 2010-09-22、2007-06-11。Wikiloc 是步道记录，不能仅凭线路名判定照片。US Credit Cards 101 与 Nick Kembel 文章未查到对应单图锚和可转载许可。《2025 雲南雨崩徒步完全自助》冰湖段明确写冬季结冰，神瀑段 11:05 写作者推测可能结冰，未证实有下落水柱。页脚标明版权所有、转载必究。鉄人三項大さん健さん《雨崩氷湖》提及透明雪融水，未见湖后台壁多道瀑布的文字证据，未核许可和具体拍摄日。"
+    },
+    {
+      "scope": "use/external/yubeng/place@正文第 2 图",
+      "old": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+      "query": "site:commons.wikimedia.org Yubeng village rain avalanche 冰湖 下雨崩 2025 2024 / site:commons.wikimedia.org Yubeng sacred waterfall 冰湖 神瀑 2023 2024 rain / \"Yubeng Village\" \"2025\" or \"2024\" site:flickr.com/photos OR site:unsplash.com OR site:pexels.com / \"yubeng\" site:pixabay.com OR site:unsplash.com OR site:pexels.com lower / \"雨崩下村\" \"上村\" 俯视 2024 2025 2026 站在 摄 村舍 site:flickr.com OR site:cthks.com OR site:unsplash.com OR site:nightchina.net OR site:blogspot.com / \"lower yubeng\" \"View\" \"upper yubeng\" 2024 2025 photography wordpress hike Yunnan Creative Commons / \"雨崩\" \"神瀑\" \"冰湖\" 徒步 wordpress 2024 2025 2026 日期 day 行程 旅行記 -site:wangchuan0123.blogspot.com -site:wiseclaninstanland.blog / \"雨崩\" 冰湖 神瀑 2024 2025 遊記 site:wordpress.com OR site:travelblog.org OR site:note.com OR site:ameblo.jp after:2022-01-01",
+      "checked": [
+        "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+        "https://commons.wikimedia.org/wiki/Category%3AYubeng_Village%2C_Deqin",
+        "https://pixabay.com/images/search/yubeng/",
+        "https://www.pexels.com/search/yubeng%20village/",
+        "https://www.nickkembel.com/yubeng-china-hiking-visiting-guide/",
+        "https://www.wikiloc.com/hiking-trails/yubeng-lower-village-ninong-108778907",
+        "https://hiking.biji.co/index.php?act=info&q=review&review_id=46676",
+        "https://ameblo.jp/takatokotai/entry-12800823761.html"
+      ],
+      "selected": [],
+      "note": "上方最近可用的正文 id 到第 2 图仍隔一整张大图。下方 more 跳过了目标图。Commons 村落分类以 Panoramio 旧照为主，Pixabay、Pexels 只有主题列表，不能证明机位与年代。Nick Kembel 有上村看下村的住宿说明，页面未找到对应单图锚点及摄影许可。Wikiloc 从下村去尼农的路线与目标方向不同。《2025 雲南雨崩徒步完全自助》冰湖段明确写冬季结冰，神瀑段 11:05 写作者推测可能结冰，未证实有下落水柱。页脚标明版权所有、转载必究。鉄人三項大さん健さん《雨崩氷湖》提及透明雪融水，未见湖后台壁多道瀑布的文字证据，未核许可和具体拍摄日。"
+    },
+    {
+      "scope": "use/illustration/xiaojin-stitches/1@正文第 4 图",
+      "old": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+      "query": "\"藏族挑花\" \"美兴小学\" 传习 \"小金\" 2025 2026 摄 图片 -site:scjyxw.com / \"小金\" \"挑花\" 美兴镇 刺绣 2025 site:scnews.com.cn OR site:sc.gov.cn OR site:scdfz.org.cn OR site:people.com.cn OR site:scol.com.cn / \"小金县\" \"别斯满\" 袖口 李琼坪 学生 2026 摄影 小学 刺绣 课堂 2025 阿坝 摄 图 -site:scjyxw.com / \"别斯满\" 服饰 袖口 \"小金\" 拍摄 2025 2026 \"摄\" site:news.cn OR site:edu.cn OR site:gov.cn OR site:peopo.org",
+      "checked": [
+        "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+        "https://cbgc.scol.com.cn/news/5207141",
+        "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
+        "https://sj.scpo.cn/detail/419572",
+        "https://abazhou.gov.cn/abazhou/c101960/202601/6889de53025f4628b0da9c6a14d23e1d.shtml"
+      ],
+      "selected": [],
+      "note": "文章正文第 4 图为页面第 5 个 img，无单图 id。正文开头仍距图较远。乐山师范学院图署甲央卓玛、李媛，行程 2025-08-25 至 28，所学插针绣属第 2 节，且原页响应 X-Frame-Options: SAMEORIGIN。川观、阿坝州介绍别斯满服饰，未证实美兴小学该课堂图。轩视界 419572 是服饰店花朵，按用途收费，未核拍摄日与授权。"
+    }
+  ]
+}

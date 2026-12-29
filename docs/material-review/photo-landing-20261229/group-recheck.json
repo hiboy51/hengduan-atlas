@@ -1,0 +1,62 @@
+{
+  "reviewed": "2026-12-29",
+  "build": {
+    "sha": "17d74c83ab0b95de37308ef73b58e31e3685151a0fe9f3fe17822c996da33bc5",
+    "js": "tiles/atlas-c03b6e112d5e.js",
+    "jsSha": "c03b6e112d5ed0e94954e4ca4421abf35821e2d6a4fa24d7dccee6db2a06eccf"
+  },
+  "method": "半屏群景标题和操作改动后，重新实点受影响的原站入口。原文检查与 reader-live-20261229b.json 相同。screen 为宽、高与图集根字号百分数。原站字体未干预。首开、重开重新测量。",
+  "groups": [
+    {
+      "entry": "#group=zoige&member=zoige-yellow-river-bend",
+      "use": "use/external/zoige-yellow-river-bend/place",
+      "url": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/#post-11671",
+      "checks": [
+        {"screen": [1378, 900, 100], "open": "first", "passed": true, "gestures": 0, "view": [628, 720], "scale": 1, "unobstructed": true, "ms": 1919, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-768x866.jpg", "decoded": [628, 708], "box": [31, 0, 565, 637], "visible": [565, 637], "hits": 49, "clear": true},
+        {"screen": [1378, 900, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [628, 720], "scale": 1, "unobstructed": true, "ms": 1885, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-768x866.jpg", "decoded": [628, 708], "box": [31, 0, 565, 637], "visible": [565, 637], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1892, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [390, 439], "box": [0, 0, 390, 440], "visible": [390, 439], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1866, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [390, 439], "box": [0, 0, 390, 440], "visible": [390, 439], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "first", "passed": true, "gestures": 0, "view": [320, 372], "scale": 0.925, "unobstructed": true, "ms": 1902, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [320, 360], "box": [0, 0, 320, 361], "visible": [320, 360], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [320, 372], "scale": 0.925, "unobstructed": true, "ms": 1853, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [320, 360], "box": [0, 0, 320, 361], "visible": [320, 360], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "first", "passed": true, "gestures": 0, "view": [320, 372], "scale": 0.86, "unobstructed": true, "ms": 2193, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [320, 360], "box": [0, 0, 320, 361], "visible": [320, 360], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [320, 372], "scale": 0.86, "unobstructed": true, "ms": 1893, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [320, 360], "box": [0, 0, 320, 361], "visible": [320, 360], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "first", "passed": true, "gestures": 0, "view": [336, 390], "scale": 1, "unobstructed": true, "ms": 1893, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [336, 378], "box": [0, 0, 336, 379], "visible": [336, 378], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "reopen", "passed": true, "gestures": 0, "view": [336, 390], "scale": 1, "unobstructed": true, "ms": 1864, "file": "20230916-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg", "decoded": [336, 378], "box": [0, 0, 336, 379], "visible": [336, 378], "hits": 49, "clear": true}
+      ]
+    },
+    {
+      "entry": "#group=gongga&member=lengga",
+      "use": "use/external/lengga/observation",
+      "url": "https://nightchina.net/?p=10944#post-10944",
+      "checks": [
+        {"screen": [1378, 900, 100], "open": "first", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1890, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+        {"screen": [1378, 900, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [1059, 720], "scale": 1, "unobstructed": true, "ms": 1875, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg", "decoded": [1059, 706], "box": [53, 0, 953, 636], "visible": [953, 636], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 2550, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1896, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [390, 259], "box": [0, 0, 390, 260], "visible": [390, 259], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "first", "passed": true, "gestures": 0, "view": [320, 344], "scale": 1, "unobstructed": true, "ms": 1900, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [320, 213], "box": [0, 0, 320, 213], "visible": [320, 213], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [320, 344], "scale": 1, "unobstructed": true, "ms": 1891, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [320, 213], "box": [0, 0, 320, 213], "visible": [320, 213], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "first", "passed": true, "gestures": 0, "view": [352, 320], "scale": 1, "unobstructed": true, "ms": 1872, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [352, 234], "box": [0, 0, 352, 234], "visible": [352, 234], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [352, 320], "scale": 1, "unobstructed": true, "ms": 1873, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg", "decoded": [352, 234], "box": [0, 0, 352, 234], "visible": [352, 234], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "first", "passed": true, "gestures": 0, "view": [523, 390], "scale": 1, "unobstructed": true, "ms": 2206, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-768x512.jpg", "decoded": [523, 348], "box": [0, 0, 523, 349], "visible": [523, 349], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "reopen", "passed": true, "gestures": 0, "view": [523, 390], "scale": 1, "unobstructed": true, "ms": 1870, "file": "20221212-%E6%9E%97%E8%9D%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-768x512.jpg", "decoded": [523, 348], "box": [0, 0, 523, 349], "visible": [523, 349], "hits": 49, "clear": true}
+      ]
+    },
+    {
+      "entry": "#group=gongga&member=gongga",
+      "use": "use/external/gongga/place",
+      "url": "https://nightchina.net/?p=12060#post-12060",
+      "checks": [
+        {"screen": [1378, 900, 100], "open": "first", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1914, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+        {"screen": [1378, 900, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [1060, 720], "scale": 1, "unobstructed": true, "ms": 1893, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg", "decoded": [1060, 578], "box": [53, 0, 954, 521], "visible": [954, 521], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "first", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1883, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true},
+        {"screen": [390, 844, 100], "open": "reopen", "passed": true, "gestures": 0, "view": [390, 710], "scale": 1, "unobstructed": true, "ms": 1885, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [390, 213], "box": [0, 0, 390, 213], "visible": [390, 213], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "first", "passed": true, "gestures": 0, "view": [320, 344], "scale": 1, "unobstructed": true, "ms": 1926, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [320, 174], "box": [0, 0, 320, 175], "visible": [320, 174], "hits": 49, "clear": true},
+        {"screen": [320, 633, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [320, 344], "scale": 1, "unobstructed": true, "ms": 1893, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [320, 174], "box": [0, 0, 320, 175], "visible": [320, 174], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "first", "passed": true, "gestures": 0, "view": [352, 320], "scale": 1, "unobstructed": true, "ms": 2241, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [352, 192], "box": [0, 0, 352, 192], "visible": [352, 192], "hits": 49, "clear": true},
+        {"screen": [568, 320, 200], "open": "reopen", "passed": true, "gestures": 0, "view": [352, 320], "scale": 1, "unobstructed": true, "ms": 1868, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg", "decoded": [352, 192], "box": [0, 0, 352, 192], "visible": [352, 192], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "first", "passed": true, "gestures": 0, "view": [523, 390], "scale": 1, "unobstructed": true, "ms": 1864, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-768x419.jpg", "decoded": [523, 285], "box": [0, 0, 523, 285], "visible": [523, 285], "hits": 49, "clear": true},
+        {"screen": [844, 390, 150], "open": "reopen", "passed": true, "gestures": 0, "view": [523, 390], "scale": 1, "unobstructed": true, "ms": 1880, "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-768x419.jpg", "decoded": [523, 285], "box": [0, 0, 523, 285], "visible": [523, 285], "hits": 49, "clear": true}
+      ]
+    }
+  ]
+}

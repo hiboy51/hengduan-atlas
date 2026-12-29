@@ -3,38 +3,107 @@
 }
 #hengduan-atlas .summit-elevation .print-source{font-size:.75rem}
 #hengduan-atlas .viewpoint-reading .print-source{margin-top:.45em}
-/* A reviewed photo opens in place. Its caption identifies the actual
-   frame, even where the publisher provides only a chapter anchor. */
+/* The full-width image and both actions precede the first credit. A publisher
+   supplies its own picture only after an explicit click. */
+#hengduan-atlas.folio{
+  --album:#163c36;--album-hover:#23554b;--album-ink:#fff9eb;--album-index:#f0d1a0
+}
+#hengduan-atlas.folio[data-theme=dark]{--album:#193953;--album-hover:#26516d}
 #hengduan-atlas.folio .external-photo-list.reader-photos{
   gap:10px;margin:16px 0 18px;padding:0;list-style:none;text-indent:0
 }
 #hengduan-atlas.folio .reader-photos li{margin:0;padding:0;list-style:none}
 #hengduan-atlas.folio .reader-photos a[data-reader]{
   display:grid;align-content:start;grid-template-columns:minmax(0,1fr) auto;
-  gap:5px 10px;padding:13px 16px 14px;background:var(--wash);color:var(--ink);
-  border-block:1px solid var(--rule);text-decoration:none;text-align:left
+  gap:6px 10px;padding:16px 18px;background:var(--album);color:var(--album-ink);
+  border:0;text-decoration:none;text-align:left
 }
 #hengduan-atlas.folio .reader-photos a::before{
-  content:"看原文照片";color:var(--water);font:650 .91rem/1.5 system-ui
+  content:"看原文照片";color:var(--album-index);font:600 min(.86rem,18px)/1.45 system-ui;letter-spacing:.06em
 }
-#hengduan-atlas.folio .reader-photos a::after{
-  content:"";grid-area:1/2;align-self:center;width:.56rem;height:.56rem;margin-right:3px;
-  border:solid var(--water);border-width:2px 2px 0 0;transform:rotate(45deg)
+#hengduan-atlas.folio .reader-photos a::after,
+#hengduan-atlas.folio .shot-label::after{
+  content:"";grid-area:1/2;align-self:center;width:18px;height:18px;
+  --corner:linear-gradient(currentColor,currentColor);
+  background:var(--corner) left top,var(--corner) left top,var(--corner) right top,var(--corner) right top,
+    var(--corner) left bottom,var(--corner) left bottom,var(--corner) right bottom,var(--corner) right bottom;
+  background-size:7px 2px,2px 7px;background-repeat:no-repeat
 }
 #hengduan-atlas.folio .reader-photos a span{
-  grid-column:1/-1;text-decoration:none;font:600 1.03rem/1.55 "Songti SC","Noto Serif CJK SC",serif;
-  text-wrap:pretty;overflow-wrap:anywhere;color:var(--ink)
+  grid-column:1/-1;text-decoration:none;font:600 1.1rem/1.5 var(--serif);
+  text-wrap:pretty;overflow-wrap:anywhere;color:var(--album-ink)
 }
 #hengduan-atlas.folio .reader-photos a span::after{content:none}
 #hengduan-atlas.folio .reader-photos small{
-  grid-column:1/-1;color:var(--muted);font:.82rem/1.55 system-ui
+  grid-column:1/-1;color:#d7e6e2;font:.8rem/1.55 system-ui
 }
-#hengduan-atlas.folio .reader-photos a:is(:hover,:focus-visible)::before{
-  text-decoration:underline;text-underline-offset:.2em
+#hengduan-atlas.folio #ha-place-facts > .reader-photos:first-child{margin-top:8px}
+#hengduan-atlas.folio .atlas #ha-place-facts .photo-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));container-type:inline-size;
+  --shot-row:2;--image-row:1
 }
-#hengduan-atlas.folio #ha-place-facts .reader-photos:first-child{margin-top:8px}
+#hengduan-atlas.folio .atlas #ha-place-facts .photo-pair > button:first-child{
+  grid-area:1/1/3/3;display:grid;grid-template-rows:subgrid;
+  grid-template-columns:repeat(2,minmax(0,1fr));background:var(--album);min-width:0
+}
+#hengduan-atlas.folio .photo-pair img{grid-column:1/-1;grid-row:var(--image-row)}
+#hengduan-atlas.folio .photo-pair figcaption{grid-area:3/1/4/3}
+#hengduan-atlas.folio #ha-place-facts .photo-pair > :is(.reader-photos,.second-photo){
+  position:relative;grid-column:2;grid-row:var(--shot-row);margin:0;align-self:stretch;
+  background:var(--album);min-width:0
+}
+#hengduan-atlas.folio .photo-pair .reader-photos :is(li,a[data-reader]){
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:stretch;padding:0;gap:0;min-width:0
+}
+#hengduan-atlas.folio .photo-pair .reader-photos a::before,
+#hengduan-atlas.folio .photo-pair .reader-photos a::after,
+#hengduan-atlas.folio #ha-place-facts .photo-pair > button::after{content:none}
+#hengduan-atlas.folio .photo-pair .shot-label{
+  color:var(--album-ink);display:grid;position:relative;grid-template-columns:auto 1fr 18px;
+  min-height:66px;min-width:0;padding:11px clamp(12px,5cqi,24px) 12px;gap:4px 8px;
+  text-align:left;align-content:center;align-items:baseline;cursor:pointer
+}
+#hengduan-atlas.folio .photo-pair > button:first-child .shot-label{grid-column:1;grid-row:var(--shot-row)}
+#hengduan-atlas.folio .photo-pair :is(a,.second-photo) .shot-label::before{
+  content:"";position:absolute;inset:12px auto 12px 0;width:1px;background:#dce8e354
+}
+#hengduan-atlas.folio .shot-label::after{grid-area:1/3/3/4}
+#hengduan-atlas.folio .shot-label i{font:italic .92rem/1.25 Georgia,serif;color:var(--album-index)}
+#hengduan-atlas.folio .shot-label em{font:500 .8rem/1.4 system-ui;color:#d7e6e2;overflow-wrap:anywhere}
+#hengduan-atlas.folio .shot-label strong{
+  grid-column:1/3;font:650 1.12rem/1.3 var(--serif);color:inherit;overflow-wrap:anywhere;text-wrap:balance
+}
+#hengduan-atlas.folio .reader-photos a[data-reader]:is(:hover,:active),
+#hengduan-atlas.folio .photo-pair button:is(:hover,:active) .shot-label{background:var(--album-hover)}
+#hengduan-atlas.folio .reader-photos a[data-reader]:focus-visible,
+#hengduan-atlas.folio .photo-pair button:focus-visible .shot-label{
+  outline:2px solid var(--album-index);outline-offset:-4px
+}
+#hengduan-atlas.folio[data-sheet=half] .atlas #ha-place-facts .photo-pair{
+  --shot-row:1;--image-row:2
+}
+/* A narrow, enlarged sheet still has room for both subjects above the
+   fold. Put the frame mark on the first line, leaving the title its full cell. */
+@container (max-width:23rem){
+  #hengduan-atlas.folio .photo-pair .shot-label{
+    grid-template-columns:auto minmax(0,1fr) 15px;padding-inline:clamp(8px,3.6cqi,20px);column-gap:5px
+  }
+  #hengduan-atlas.folio .shot-label::after{grid-area:1/3;justify-self:end;width:15px;height:15px;background-size:6px 2px,2px 6px}
+  #hengduan-atlas.folio .shot-label strong{grid-column:1/-1;font-size:min(1.12rem,7.6cqi)}
+  #hengduan-atlas.folio .shot-label i{font-size:min(.92rem,5.6cqi)}
+  #hengduan-atlas.folio .shot-label em{font-size:min(.8rem,5cqi)}
+}
+#hengduan-atlas.folio .reader-photos time{white-space:nowrap}
+#hengduan-atlas.folio[data-sheet=half] #ha-reading-panel.paired-heading #ha-place-facts > .reader-photos:first-child{
+  margin:0 calc(-1 * var(--pad,26px)) 12px
+}
+#hengduan-atlas.folio[data-sheet=half] .paired-heading .reader-photos a span{
+  font-size:min(1.1rem,22px)
+}
+#hengduan-atlas.folio[data-sheet=half] .paired-heading .reader-photos small{font-size:min(.8rem,17px)}
 #hengduan-atlas.folio #ha-source{
-  width:min(1060px,96vw);height:92dvh;max-width:100vw;max-height:100dvh;margin:auto;
+  width:min(1060px,96vw,max(480px,calc((92dvh - 90px) * var(--source-aspect))));
+  height:92dvh;max-width:100vw;max-height:100dvh;margin:auto;
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;border-radius:0;
   color:var(--ink);background:var(--paper);overflow:hidden;overscroll-behavior:contain;
   --side:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))
@@ -57,10 +126,20 @@
 }
 #ha-source-caption span{display:block;text-wrap:balance;font:600 1.06rem/1.5 "Songti SC","Noto Serif CJK SC",serif}
 #ha-source-caption small{display:block;font:.85rem/1.55 system-ui;color:var(--muted);margin-top:4px}
-#hengduan-atlas #ha-source p{padding:12px var(--side);color:var(--muted)}
-#ha-source iframe{display:block;flex:1 1 0;min-height:0;width:100%;border:0;background:white;color-scheme:light}
-@media(max-width:1040px){
-  #ha-source-caption[data-wide]::after{content:"原文较宽，可左右滑动";display:block;color:var(--muted);font-size:.82rem}
+#ha-source .source-stage{
+  position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:var(--ground)
+}
+#ha-source header:has(p:not([hidden])) span{display:none}
+#hengduan-atlas #ha-source header p{
+  flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)
+}
+#hengduan-atlas #ha-source[data-offline] header p{
+  position:absolute;top:48%;inset-inline:var(--side);z-index:1;white-space:normal;text-align:center
+}
+#ha-source[data-offline] header span{display:block}
+#ha-source iframe{
+  position:absolute;top:0;left:50%;transform-origin:top center;
+  display:block;border:0;background:white;color-scheme:light
 }
 @media(max-width:760px),(max-height:500px){
   #hengduan-atlas.folio #ha-source{width:100vw;height:100dvh}
@@ -73,4 +152,18 @@
   #ha-source-caption{max-height:38%;padding-bottom:4px}
   #ha-source-caption span{font-size:min(1.06rem,21px);line-height:1.35}
   #ha-source-caption small{font-size:min(.85rem,17px);line-height:1.35;margin-top:2px}
+}
+@media (min-width:530px) and (max-height:500px){
+  #ha-source[open]{
+    display:grid;grid-template-columns:clamp(214px,38vw,355px) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr)
+  }
+  #hengduan-atlas #ha-source header{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 5px;
+    font-size:min(.88rem,16px);padding-top:6px
+  }
+  #ha-source header :is(span,p){grid-column:1/-1}
+  #hengduan-atlas #ha-source header a{justify-content:start}
+  #ha-source-caption{grid-row:2;max-height:none;border:0}
+  #ha-source .source-stage{grid-area:1/2/3/3}
 }
