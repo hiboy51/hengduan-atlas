@@ -16,12 +16,20 @@ const mobileSession=(()=>{
        m.group&&!Object.hasOwn(landmarkGroups,m.group)||
        m.groupMember&&!landmarkGroups[m.group]?.members.some(x=>x.id===m.groupMember)||
        m.indexRiver&&!overviewRiver(m.indexRiver,m.reach))return false;
-    return !s.explore||(typeof s.explore.query==='string'&&typeof s.background==='string');
+    if(!s.explore)return true;
+    if(typeof s.explore.query!=='string')return false;
+    // Only shareable trail/photo filters put the underlying map in background.
+    // Free text, categories and the saved list reuse the map's own route.
+    if(s.background===null){
+      const path=new URLSearchParams(s.route.slice(1));
+      return !path.has('trail')&&!path.has('photo');
+    }
+    return typeof s.background==='string'&&s.background.startsWith('#');
   }
   function restoreCandidate(s){
     const m=s?.map;
     if(!m||typeof s.route!=='string'||s.background&&typeof s.background!=='string')return false;
-    const field=s.explore?'background':'route';
+    const field=s.explore&&s.background!==null?'background':'route';
     if(!s[field]?.startsWith('#'))return false;
     const path=new URLSearchParams(s[field].slice(1));
     // On a map, article may simply identify the last text the reader visited.

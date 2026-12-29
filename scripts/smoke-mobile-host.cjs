@@ -83,6 +83,34 @@ async function test(browser,subpath){
     assert.equal((await snap()).depth,2);
     await back(1);await at(trip);
     assert.equal(await q(field).inputValue(),'理小路 村庄');
+    // A plain search shares its hash with the map underneath. Retain both
+    // distinct entries even when no shareable trail URL was generated.
+    await q(field).fill('zhuangfang');
+    await at(home);
+    await send({type:'save'});
+    const entries=()=>page.evaluate(k=>JSON.parse(localStorage[k]).entries,storageKey);
+    const plain=await entries();
+    assert.deepEqual(plain.map(s=>s.route),[home,home]);
+    assert.equal(plain.at(-1).explore.query,'zhuangfang');
+    await enter('');
+    await q('#atlas-explore[open]').waitFor();
+    assert.equal(await q(field).inputValue(),'zhuangfang');
+    await press('[data-destination=zhuangfang]');
+    await at(place);
+    await send({type:'save'});
+    assert.deepEqual((await entries()).map(s=>s.route),[home,home,place]);
+    await enter('');
+    await at(place);
+    assert.equal((await snap()).depth,2);
+    await back(1);
+    await q('#atlas-explore[open] [data-destination=zhuangfang][aria-current=true]').waitFor();
+    assert.equal(await q(field).inputValue(),'zhuangfang');
+    await back(2);await close();
+    assert.equal((await snap()).depth,0);
+    await press(explore);
+    await q('#atlas-explore[open] [data-destination=zhuangfang][aria-current=true]').waitFor();
+    assert.equal(await q(field).inputValue(),'zhuangfang');
+    await back(3);await close();
     // Retired articles must not invalidate valid later maps. A missing middle
     // screen cannot retain its depth or supply a misleading Back label.
     const [root,,map]=saved.entries;
