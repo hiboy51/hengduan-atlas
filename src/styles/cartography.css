@@ -201,7 +201,7 @@
   #hengduan-atlas #ha-scene .range-caption small{display:block}
   #hengduan-atlas #ha-scene .range-caption small::before{content:none}
 }
-@media(pointer:coarse) and (min-width:600px) and (max-height:530px){
+@media(pointer:coarse) and (min-width:480px) and (max-height:530px){
   #hengduan-atlas #ha-scene .map-intro{min-height:44px}
   #hengduan-atlas .map-intro br{display:none}
 }

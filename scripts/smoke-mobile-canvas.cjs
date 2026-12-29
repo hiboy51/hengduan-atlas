@@ -1,15 +1,17 @@
 // Compare the visible map rectangle and the WebGL backing store throughout a selection.
 const assert=require('node:assert/strict');
 const {launchAtlasBrowser}=require('./atlas-browser.cjs');
-const base=process.argv[2]||'http://127.0.0.1:8875/web/';
-async function check(browser,width,height,large){
+const {checkWebArgs}=require('./atlas-web.cjs');
+const {pressFrom,checkViewport}=require('./check-interaction.cjs');
+const base=checkWebArgs(process.argv.length===2?['http://127.0.0.1:8875/web/']:process.argv.slice(2));
+async function check(browser,width,height,fontPercent){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   try{
     await page.goto(new URL('#group=jiuzhai',base).href);
     await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
-    if(large)await page.addStyleTag({content:'html{font-size:200%!important}'});
+    if(fontPercent!==100)await page.addStyleTag({content:'html{font-size:'+fontPercent+'%!important}'});
     await page.evaluate(()=>{
       const el=s=>document.querySelector(s),canvas=el('#ha-scene > canvas');
       window.measure=()=>{
@@ -40,7 +42,7 @@ async function check(browser,width,height,large){
         await settle();
         const after=await page.evaluate(()=>measure());
         if(process.env.ATLAS_REVIEW_DIR&&['yaha','five-flower','nuorilang-lookout'].includes(id))
-          await page.screenshot({path:process.env.ATLAS_REVIEW_DIR+'/canvas-'+width+'-'+id+'.png'});
+          await page.screenshot({path:process.env.ATLAS_REVIEW_DIR+'/canvas-'+width+(fontPercent===150?'-150':'')+'-'+id+'.png'});
         const problems=await page.evaluate(()=>{
           const controls=[...document.querySelectorAll('.viewpoint-controls button,.saddle-controls button,.mobile-map-tools button,.mobile-map-tools summary,.mobile-map-switch button')];
           return controls.filter(n=>{
@@ -56,7 +58,7 @@ async function check(browser,width,height,large){
           window.collect=false;
           return frames.filter(f=>f.some((v,i)=>v!==start[i]));
         },start);
-        console.log(width,large?'200%':'100%',id,start[3],after[3],changes.length,'shifted frames',problems);
+        console.log(width,fontPercent+'%',id,start[3],after[3],changes.length,'shifted frames',problems);
         assert.deepEqual(problems,[],id);
         assert.deepEqual(changes[0],undefined,id+' initial '+start);
       }
@@ -77,15 +79,28 @@ async function check(browser,width,height,large){
     };
     await page.evaluate(hash=>{location.hash=hash},overview);
     const homePose=await ready(overview);
+    if(width>height){
+      // A wrapped reading switch can leave both modes equally small and
+      // hide the mountain used to enter the group on a short phone.
+      const buttons=await page.locator('.mobile-map-switch button').evaluateAll(nodes=>nodes.map(node=>{
+        const label=[...node.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+        const range=document.createRange();
+        range.selectNodeContents(label);
+        const box=node.getBoundingClientRect();
+        return [range.getClientRects().length,box.width>=44&&box.height>=44,
+          node.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))];
+      }));
+      assert.deepEqual(buttons,[[1,true,true],[1,true,true]],width+'px '+fontPercent+'% landscape map/reading switch');
+    }
     const original=await page.evaluate(()=>{
       window.frames=[];window.collect=true;
       return measure();
     });
-    await page.locator('.range-marker[data-mountain=shaluli]').tap();
+    await pressFrom(page.locator('.range-marker[data-mountain=shaluli]'),true,'#ha-map-view');
     const ridgePose=await ready(ridge);
-    await page.locator('[data-geography-label=genie-south]').tap();
+    await pressFrom(page.locator('[data-geography-label=genie-south]'),true,'#ha-map-view');
     await ready('#group=genie-south');
-    await page.locator('.mobile-place-rail [data-place-directory]').tap();
+    await pressFrom(page.locator('.mobile-place-rail [data-place-directory]'),true,'#ha-map-view');
     assert.deepEqual(await ready(ridge),ridgePose);
     await page.goBack({waitUntil:'commit'});
     assert.deepEqual(await ready(overview),homePose);
@@ -94,12 +109,15 @@ async function check(browser,width,height,large){
       return frames.find(values=>values.some((n,i)=>n!==before[i]));
     },original);
     assert.deepEqual(shifted,undefined,width+'px: overview → Shaluli → Genie South → overview, initial '+original);
-    console.log(width,'Shaluli, Genie South and both returns kept the canvas fixed.');
+    console.log(width,fontPercent+'%','Shaluli, Genie South and both returns kept the canvas fixed.');
     assert.deepEqual(errors,[]);
   }finally{await page.close()}
 }
 (async()=>{
   const browser=await launchAtlasBrowser();
-  try{for(const args of [[390,844,false],[320,700,true],[844,390,true]])await check(browser,...args)}
+  try{
+    for(const args of [[390,844,100],[320,700,200],[568,320,150],[568,320,200],[844,390,200]])
+      await checkViewport(browser,args[0],()=>check(browser,...args));
+  }
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

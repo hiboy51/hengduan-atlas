@@ -146,6 +146,7 @@
 }
 @container map-tools (width < 360px){
   #hengduan-atlas .mobile-camera-tools:has(.locator-controls:not([hidden])){padding-left:max(8px,env(safe-area-inset-left))}
+  #hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-fullscreen-label{white-space:nowrap}
 }
 /* At large type the two controls can split across rows. The scale choices
    then share the full first row rather than shrinking their touch targets. */
@@ -156,6 +157,8 @@
 }
 #hengduan-atlas .mobile-camera-tools .locator-scales button{
   min-width:max(clamp(44px,(100cqi - 188px) / 2,68px),2em + 10px);
+  /* Match the overview controls at 200% while retaining a 44px touch target. */
+  min-height:max(44px,1.5em);
 }
 #hengduan-atlas .mobile-camera-tools .locator-scales button[aria-pressed=true]::before{inset-inline:2px;border-radius:5px}
 #hengduan-atlas .mobile-camera-tools [data-locator-map]{
@@ -200,20 +203,6 @@
     }
   }
 }
-@media(pointer:coarse) and (orientation:landscape) and (max-height:530px){
-  /* Keep the map tall when the dock and reading switch sit side by side. */
-  #hengduan-atlas.folio:not([data-journal]) .atlas:has(.locator-controls:not([hidden])){
-    grid-template-columns:minmax(0,1fr) max(206px,32%);gap:0;padding:0;
-  }
-  #hengduan-atlas.folio .atlas .mobile-map-switch{
-    grid-template-columns:2fr 3.3fr;container:reading-switch / inline-size;
-  }
-  @container reading-switch (width < 9.5rem){
-    #hengduan-atlas.folio .atlas .mobile-map-switch button{
-      flex-direction:column;gap:2px;letter-spacing:0;
-    }
-  }
-}
 #hengduan-atlas.folio .atlas .mobile-map-switch{
   background:var(--paper);gap:0;border:0;box-shadow:inset 0 1px var(--rule);
 }
@@ -238,6 +227,20 @@
 }
 @media(max-width:365px){
   #hengduan-atlas.folio .atlas .mobile-map-switch button{gap:4px;letter-spacing:0}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:530px){
+  /* Overview and group share the same canvas. Allow one line for six
+     .875rem characters, two icons and the spacing around them. */
+  #hengduan-atlas.folio:not([data-journal]) .atlas{
+    grid-template-columns:minmax(0,1fr) max(206px,32%,5.25rem + 80px);gap:0;padding:0;
+  }
+  #hengduan-atlas.folio .atlas .mobile-map-switch{
+    grid-template-columns:minmax(max-content,2fr) minmax(max-content,3.3fr);
+    container:reading-switch / inline-size;
+  }
+  @container reading-switch (width < 9.5rem){
+    #hengduan-atlas.folio .atlas .mobile-map-switch button{gap:3px;letter-spacing:0}
+  }
 }
 /* Anchor help to the rail even when the three camera tools are centered. */
 #hengduan-atlas.folio .mobile-camera-tools .camera-actions .map-help{position:static}
