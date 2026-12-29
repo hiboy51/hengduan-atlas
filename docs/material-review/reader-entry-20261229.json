@@ -1,0 +1,1610 @@
+{
+  "commit": "f376bb2a28fdf0d51d31a138e5a605fddcc26f38",
+  "index": "c92834eb0a8fafea809b0b34d1a90f25b364a64314b495fd09afddb6f84a4f25",
+  "web_sha256": "e171b97614f9a9607272a6e17adce61b1b9fe196339d4bb9d6c8af940bd2a4cf",
+  "method": "图集子路径，匿名 Chromium，二维，1378×900 及 390×844 模拟触控。每次实按、正文图号核对、特定照片解码与可见范围、关闭后返回。手势仅记查找照片阶段的滚动。",
+  "limitations": [
+    "原帖按实际图号核对。有些长文只能定位到章节，还需滚动至目标照片。",
+    "滚动次数随视口和原站排版变化。未复制或保存原站照片。",
+    "web_sha256 是按网页相对路径列出的逐文件摘要表的 SHA-256。manifest_sha256 对应候选原始清单。"
+  ],
+  "records": [
+    {
+      "entry": "#group=meili&member=wunongding",
+      "url": "https://aumjumma.com/en/lijiang-shangri-la-and-deqin/#0d82",
+      "use": "use/external/wunongding/observation@Day 4 第 6 图",
+      "1378": [
+        {
+          "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-1024x682.jpg",
+          "decoded": [
+            716,
+            476
+          ],
+          "visible": [
+            716,
+            477
+          ],
+          "gestures": 7
+        }
+      ],
+      "390": [
+        {
+          "file": "mc5f9f5e0fc26-c5f9f5e0fc26-044-768x512.jpg",
+          "decoded": [
+            358,
+            238
+          ],
+          "visible": [
+            358,
+            238
+          ],
+          "gestures": 5
+        }
+      ]
+    },
+    {
+      "entry": "#topic=rivers&article=benzilan-flood-silt",
+      "url": "https://cthks.com/20261214/161690",
+      "use": "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 18 图",
+      "1378": [
+        {
+          "file": "4cfe636011d24d5db6fb9fc389e39e03~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            461
+          ],
+          "gestures": 25
+        }
+      ],
+      "390": [
+        {
+          "file": "4cfe636011d24d5db6fb9fc389e39e03~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 20
+        }
+      ]
+    },
+    {
+      "entry": "#place=jinsha-bend-view",
+      "url": "https://cthks.com/20261214/161690",
+      "use": "use/external/jinsha-bend-view/observation@正文第 20 图",
+      "1378": [
+        {
+          "file": "fadb3e4d66c2442c8a69b7b83125acb2~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            480
+          ],
+          "gestures": 28
+        }
+      ],
+      "390": [
+        {
+          "file": "fadb3e4d66c2442c8a69b7b83125acb2~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 22
+        }
+      ]
+    },
+    {
+      "entry": "#place=jinsha-bend",
+      "url": "https://cthks.com/20261214/161690",
+      "use": "use/external/jinsha-bend/place@正文第 18 图",
+      "1378": [
+        {
+          "file": "4cfe636011d24d5db6fb9fc389e39e03~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            461
+          ],
+          "gestures": 25
+        }
+      ],
+      "390": [
+        {
+          "file": "4cfe636011d24d5db6fb9fc389e39e03~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 20
+        }
+      ]
+    },
+    {
+      "entry": "#place=honghaizi",
+      "url": "https://decision01.com/post/b5ca29f5.html#Day-02：泸定-—-新都桥",
+      "use": "use/external/honghaizi/place@第 2 天第 3 组第 1 图",
+      "1378": [
+        {
+          "file": "202406231023187.jpg",
+          "decoded": [
+            1920,
+            823
+          ],
+          "visible": [
+            682,
+            301
+          ],
+          "gestures": 4
+        },
+        {
+          "file": "202406231023187.jpg",
+          "decoded": [
+            1920,
+            823
+          ],
+          "visible": [
+            682,
+            301
+          ],
+          "gestures": 4
+        }
+      ],
+      "390": [
+        {
+          "file": "202406231023187.jpg",
+          "decoded": [
+            1920,
+            823
+          ],
+          "visible": [
+            352,
+            160
+          ],
+          "gestures": 6
+        },
+        {
+          "file": "202406231023187.jpg",
+          "decoded": [
+            1920,
+            823
+          ],
+          "visible": [
+            352,
+            160
+          ],
+          "gestures": 8
+        }
+      ]
+    },
+    {
+      "entry": "#place=xian",
+      "url": "https://nightchina.net/2022/12/05/%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F/",
+      "use": "use/external/xian/place",
+      "1378": [
+        {
+          "file": "7%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-1240x1860.jpg",
+          "decoded": [
+            1060,
+            1589
+          ],
+          "visible": [
+            954,
+            720
+          ],
+          "gestures": 2
+        }
+      ],
+      "390": [
+        {
+          "file": "%97%E8%9D%99%E8%9D%A0-%E4%BB%99%E4%B9%83%E6%97%A5%E6%B5%81%E6%98%9F-NightChina.net_-508x762.jpg",
+          "decoded": [
+            390,
+            585
+          ],
+          "visible": [
+            390,
+            520
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=xingyicuo",
+      "url": "https://nightchina.net/2023/04/01/%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA/",
+      "use": "use/external/xingyicuo/place",
+      "1378": [
+        {
+          "file": "AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-1240x881.jpg",
+          "decoded": [
+            1060,
+            753
+          ],
+          "visible": [
+            954,
+            678
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "%AF%E5%8C%A1%E8%91%B3-%E7%87%83%E7%83%A7%E7%9A%84%E5%A4%A9%E7%A9%BA-NightChina.net_-494x351.jpg",
+          "decoded": [
+            390,
+            277
+          ],
+          "visible": [
+            390,
+            277
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=yulongcuo",
+      "url": "https://nightchina.net/2023/06/22/11476/",
+      "use": "use/external/yulongcuo/place",
+      "1378": [
+        {
+          "file": "5-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-1240x1859.jpg",
+          "decoded": [
+            1060,
+            1589
+          ],
+          "visible": [
+            954,
+            720
+          ],
+          "gestures": 2
+        }
+      ],
+      "390": [
+        {
+          "file": "%95-%E9%9B%80%E5%84%BF%E5%B1%B1%E6%B0%94%E8%BE%89%E9%93%B6%E6%B2%B3-NightChina.net_-508x762.jpg",
+          "decoded": [
+            390,
+            585
+          ],
+          "visible": [
+            390,
+            520
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#group=zoige&member=zoige-yellow-river-bend",
+      "url": "https://nightchina.net/2023/09/16/%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-2/",
+      "use": "use/external/zoige-yellow-river-bend/place",
+      "1378": [
+        {
+          "file": "E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-1240x1398.jpg",
+          "decoded": [
+            1060,
+            1195
+          ],
+          "visible": [
+            954,
+            720
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "-%E6%97%A5%E6%9C%8847-%E9%93%B6%E6%B2%B3%E8%90%BD%E4%B9%9D%E6%9B%B2-NightChina.net_-438x494.jpg",
+          "decoded": [
+            390,
+            439
+          ],
+          "visible": [
+            390,
+            440
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=zimei-pass",
+      "url": "https://nightchina.net/2024/01/30/%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E/",
+      "use": "use/external/zimei-pass/observation",
+      "1378": [
+        {
+          "file": "0-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-1240x806.jpg",
+          "decoded": [
+            1060,
+            688
+          ],
+          "visible": [
+            954,
+            620
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "30-%E8%9C%82%E5%B2%BA%E8%86%8F-%E8%A1%80%E8%89%B2%E8%B4%A1%E5%98%8E-NightChina.net_-494x321.jpg",
+          "decoded": [
+            390,
+            253
+          ],
+          "visible": [
+            390,
+            253
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#group=genie-south&member=genie-eye",
+      "url": "https://nightchina.net/2025/01/27/%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B/",
+      "use": "use/external/genie-eye/place",
+      "1378": [
+        {
+          "file": "A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-1240x698.jpg",
+          "decoded": [
+            1060,
+            596
+          ],
+          "visible": [
+            954,
+            537
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "%A5-%E5%87%9D%E6%9C%9B%E6%98%9F%E7%A9%BA%E7%9A%84%E7%9C%BC%E7%9D%9B-NightChina.net_-494x278.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            390,
+            219
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=haba",
+      "url": "https://nightchina.net/2026/05/17/%E9%9B%AA%E5%B7%85%E7%BB%87%E9%94%A6/",
+      "use": "use/external/haba/place",
+      "1378": [
+        {
+          "file": "99995200_watermarked-1240x1860.jpg",
+          "decoded": [
+            1060,
+            1589
+          ],
+          "visible": [
+            954,
+            720
+          ],
+          "gestures": 2
+        }
+      ],
+      "390": [
+        {
+          "file": "99995200_watermarked-508x762.jpg",
+          "decoded": [
+            390,
+            585
+          ],
+          "visible": [
+            390,
+            520
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=ge-di-la-mu",
+      "url": "https://nightchina.net/2026/06/20/%E6%9C%AA%E6%9B%BE%E5%9C%A8%E6%84%8F%E7%9A%84%E9%93%B6%E6%B2%B3/",
+      "use": "use/external/ge-di-la-mu/place",
+      "1378": [
+        {
+          "file": "99995244_watermarked-1240x826.jpg",
+          "decoded": [
+            1060,
+            706
+          ],
+          "visible": [
+            954,
+            635
+          ],
+          "gestures": 1
+        },
+        {
+          "file": "99995244_watermarked-1240x826.jpg",
+          "decoded": [
+            1060,
+            706
+          ],
+          "visible": [
+            954,
+            635
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "99995244_watermarked-494x329.jpg",
+          "decoded": [
+            390,
+            259
+          ],
+          "visible": [
+            390,
+            260
+          ],
+          "gestures": 0
+        },
+        {
+          "file": "99995244_watermarked-494x329.jpg",
+          "decoded": [
+            390,
+            259
+          ],
+          "visible": [
+            390,
+            260
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#group=gongga&member=lengga",
+      "url": "https://nightchina.net/?p=10944",
+      "use": "use/external/lengga/observation",
+      "1378": [
+        {
+          "file": "99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg",
+          "decoded": [
+            1060,
+            706
+          ],
+          "visible": [
+            954,
+            636
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg",
+          "decoded": [
+            390,
+            259
+          ],
+          "visible": [
+            390,
+            260
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=lenggacuo",
+      "url": "https://nightchina.net/?p=10944",
+      "use": "use/external/lenggacuo/place",
+      "1378": [
+        {
+          "file": "99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-1240x827.jpg",
+          "decoded": [
+            1060,
+            706
+          ],
+          "visible": [
+            954,
+            636
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "%99%E8%9D%A0-%E8%B4%A1%E5%98%8E%E4%B8%8E%E9%BB%84%E9%81%93%E5%85%89-NightChina.net_-494x329.jpg",
+          "decoded": [
+            390,
+            259
+          ],
+          "visible": [
+            390,
+            260
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=xianuo",
+      "url": "https://nightchina.net/?p=11891",
+      "use": "use/external/xianuo/place",
+      "1378": [
+        {
+          "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg",
+          "decoded": [
+            1060,
+            676
+          ],
+          "visible": [
+            954,
+            609
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg",
+          "decoded": [
+            390,
+            248
+          ],
+          "visible": [
+            390,
+            249
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=yading-village",
+      "url": "https://nightchina.net/?p=11891",
+      "use": "use/external/yading-village/place",
+      "1378": [
+        {
+          "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-1240x791.jpg",
+          "decoded": [
+            1060,
+            676
+          ],
+          "visible": [
+            954,
+            609
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "20231226-%E5%AD%90%E5%A4%9C-%E7%8C%8E%E6%88%B7%E4%B8%9C%E5%8D%87-NightChina.net_-494x315.jpg",
+          "decoded": [
+            390,
+            248
+          ],
+          "visible": [
+            390,
+            249
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=gongga",
+      "url": "https://nightchina.net/?p=12060",
+      "use": "use/external/gongga/place",
+      "1378": [
+        {
+          "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-1240x677.jpg",
+          "decoded": [
+            1060,
+            578
+          ],
+          "visible": [
+            954,
+            521
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "20240320-Lucas-Li-%E5%B1%B1%E7%81%AB%E6%98%A0%E8%B4%A1%E5%98%8E-NightChina.net_-494x270.jpg",
+          "decoded": [
+            390,
+            213
+          ],
+          "visible": [
+            390,
+            213
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#topic=ranges&article=mountain-stations",
+      "url": "https://nightchina.net/?p=13104",
+      "use": "use/article/mountain-stations/1/external/yaha-pass/observation",
+      "1378": [
+        {
+          "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg",
+          "decoded": [
+            1060,
+            629
+          ],
+          "visible": [
+            954,
+            566
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg",
+          "decoded": [
+            390,
+            231
+          ],
+          "visible": [
+            390,
+            231
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=yaha-pass",
+      "url": "https://nightchina.net/?p=13104",
+      "use": "use/external/yaha-pass/observation",
+      "1378": [
+        {
+          "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-1240x736.jpg",
+          "decoded": [
+            1060,
+            629
+          ],
+          "visible": [
+            954,
+            566
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "20250416-%E5%AD%90%E5%A4%9C-%E8%B4%A1%E5%98%8E%E4%B9%8B%E7%9C%BC-NightChina.net_-494x293.jpg",
+          "decoded": [
+            390,
+            231
+          ],
+          "visible": [
+            390,
+            231
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#topic=ranges&article=mountain-stations",
+      "url": "https://nightchina.net/?p=13497",
+      "use": "use/article/mountain-stations/3/external/yunrao-yala/observation",
+      "1378": [
+        {
+          "file": "7-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg",
+          "decoded": [
+            1060,
+            596
+          ],
+          "visible": [
+            954,
+            537
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "17-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            390,
+            219
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=yunrao-yala",
+      "url": "https://nightchina.net/?p=13497",
+      "use": "use/external/yunrao-yala/observation",
+      "1378": [
+        {
+          "file": "7-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-1240x698.jpg",
+          "decoded": [
+            1060,
+            596
+          ],
+          "visible": [
+            954,
+            537
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "17-%E9%92%9F%E9%94%90%E6%81%92-%E4%BA%91%E7%BB%95%E9%9B%85%E6%8B%89-NightChina.net_-494x278.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            390,
+            219
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=letong",
+      "url": "https://saihate-travel.com/%E4%B8%96%E7%95%8C%E6%9C%80%E9%AB%98%E6%89%80%E3%81%AE%E8%A1%97-%E7%90%86%E5%A1%98%E3%81%B8/#toc6",
+      "use": "use/external/letong/place@「仁康古街」第 1 图",
+      "1378": [
+        {
+          "file": "img_1679-1024x577.jpg",
+          "decoded": [
+            1024,
+            577
+          ],
+          "visible": [
+            654,
+            369
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1679-640x360.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            358,
+            201
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=garze-monastery",
+      "url": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "use": "use/external/garze-monastery/place@「甘孜寺」第 1 图",
+      "1378": [
+        {
+          "file": "img_1920-1024x577.jpg",
+          "decoded": [
+            1024,
+            577
+          ],
+          "visible": [
+            654,
+            369
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1920-640x360.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            358,
+            201
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#place=garze-town",
+      "url": "https://saihate-travel.com/%e6%9d%b1%e3%83%81%e3%83%99%e3%83%83%e3%83%88-%e3%82%ab%e3%83%a0%e5%9c%b0%e6%96%b9%e3%81%ae%e4%b8%ad%e5%bf%83-%e7%94%98%e5%ad%9c%e3%81%b8/#toc4",
+      "use": "use/external/garze-town/place@「甘孜寺」第 4 图",
+      "1378": [
+        {
+          "file": "img_1859-577x1024.jpg",
+          "decoded": [
+            577,
+            1024
+          ],
+          "visible": [
+            577,
+            694
+          ],
+          "gestures": 5
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1859-577x1024.jpg",
+          "decoded": [
+            390,
+            692
+          ],
+          "visible": [
+            358,
+            635
+          ],
+          "gestures": 4
+        }
+      ]
+    },
+    {
+      "entry": "#place=barkam",
+      "url": "https://saihate-travel.com/%e7%94%98%e5%ad%9c%e3%81%8b%e3%82%89%e5%ba%b7%e5%ae%9a%e3%80%81%e4%b8%b9%e5%b7%b4%e3%82%92%e7%b5%8c%e3%81%a6%e9%a6%ac%e7%88%be%e5%ba%b7-%e3%83%9e%e3%83%ab%e3%82%ab%e3%83%a0/#toc9",
+      "use": "use/external/barkam/place@「金川→馬爾康」第 2 图",
+      "1378": [
+        {
+          "file": "img_2171-1024x577.jpg",
+          "decoded": [
+            1024,
+            577
+          ],
+          "visible": [
+            654,
+            369
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "img_2171-640x360.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            358,
+            201
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#group=yading&member=chonggu-temple",
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "use": "use/external/chonggu-temple/place@「短線」第 8 图",
+      "1378": [
+        {
+          "file": "img_1156-1024x577.jpg",
+          "decoded": [
+            1024,
+            577
+          ],
+          "visible": [
+            654,
+            369
+          ],
+          "gestures": 9
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1156-640x360.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            358,
+            201
+          ],
+          "gestures": 6
+        }
+      ]
+    },
+    {
+      "entry": "#place=chonggu",
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "use": "use/external/chonggu/place@「短線」第 12 图",
+      "1378": [
+        {
+          "file": "img_1289-577x1024.jpg",
+          "decoded": [
+            577,
+            1024
+          ],
+          "visible": [
+            577,
+            720
+          ],
+          "gestures": 13
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1289-577x1024.jpg",
+          "decoded": [
+            390,
+            692
+          ],
+          "visible": [
+            358,
+            635
+          ],
+          "gestures": 9
+        }
+      ]
+    },
+    {
+      "entry": "#place=pearl",
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc10",
+      "use": "use/external/pearl/place@「短線」第 5 图",
+      "1378": [
+        {
+          "file": "img_1125-1024x577.jpg",
+          "decoded": [
+            1024,
+            577
+          ],
+          "visible": [
+            654,
+            369
+          ],
+          "gestures": 4
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1125-640x360.jpg",
+          "decoded": [
+            390,
+            219
+          ],
+          "visible": [
+            358,
+            201
+          ],
+          "gestures": 3
+        }
+      ]
+    },
+    {
+      "entry": "#place=yubeng-ice-lake",
+      "url": "https://sourcexu.com/yubeng",
+      "use": "use/external/yubeng-ice-lake/place@第 14 图《雨崩冰湖全景》",
+      "1378": [
+        {
+          "file": "hxe8hque43hnrmlgzz6svh85.webp",
+          "decoded": [
+            1600,
+            1066
+          ],
+          "visible": [
+            251,
+            167
+          ],
+          "gestures": 2
+        }
+      ],
+      "390": [
+        {
+          "file": "hxe8hque43hnrmlgzz6svh85.webp",
+          "decoded": [
+            1600,
+            1066
+          ],
+          "visible": [
+            180,
+            120
+          ],
+          "gestures": 2
+        }
+      ]
+    },
+    {
+      "entry": "#place=yubeng",
+      "url": "https://wangchuan0123.blogspot.com/2025/01/blog-post.html?m=1",
+      "use": "use/external/yubeng/place@正文第 2 图",
+      "1378": [
+        {
+          "file": "_MG_3387-C.jpg",
+          "decoded": [
+            800,
+            550
+          ],
+          "visible": [
+            816,
+            566
+          ],
+          "gestures": 2
+        },
+        {
+          "file": "_MG_3387-C.jpg",
+          "decoded": [
+            800,
+            550
+          ],
+          "visible": [
+            816,
+            566
+          ],
+          "gestures": 2
+        }
+      ],
+      "390": [
+        {
+          "file": "_MG_3387-C.jpg",
+          "decoded": [
+            800,
+            550
+          ],
+          "visible": [
+            362,
+            254
+          ],
+          "gestures": 2
+        },
+        {
+          "file": "_MG_3387-C.jpg",
+          "decoded": [
+            800,
+            550
+          ],
+          "visible": [
+            362,
+            254
+          ],
+          "gestures": 2
+        }
+      ]
+    },
+    {
+      "entry": "#place=yubeng-waterfall",
+      "url": "https://wiseclaninstanland.blog/2026/03/09/sacred-waterfalls-and-the-long-walk-out-yubeng-meili-snow-mountain/",
+      "use": "use/external/yubeng-waterfall/place@第 1 图",
+      "1378": [
+        {
+          "file": "1000127476.jpg",
+          "decoded": [
+            1024,
+            768
+          ],
+          "visible": [
+            700,
+            525
+          ],
+          "gestures": 4
+        }
+      ],
+      "390": [
+        {
+          "file": "1000127476.jpg",
+          "decoded": [
+            390,
+            292
+          ],
+          "visible": [
+            342,
+            257
+          ],
+          "gestures": 3
+        }
+      ]
+    },
+    {
+      "entry": "#place=bitahai",
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37540",
+      "use": "use/external/bitahai/place@正文第 2 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-06-20251210_163317.jpg",
+          "decoded": [
+            1000,
+            667
+          ],
+          "visible": [
+            683,
+            455
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-06-20251210_163317-731x488.jpg",
+          "decoded": [
+            389,
+            260
+          ],
+          "visible": [
+            332,
+            222
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#place=shudu",
+      "url": "https://www.chekyang.com/musings/2025/12/10/day-06-shangri-la-pudacuo-national-park/#attachment_37562",
+      "use": "use/external/shudu/place@正文第 1 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-06-ling-20251210_141524.jpg",
+          "decoded": [
+            1000,
+            667
+          ],
+          "visible": [
+            683,
+            455
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-06-ling-20251210_141524-731x488.jpg",
+          "decoded": [
+            389,
+            260
+          ],
+          "visible": [
+            332,
+            222
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#place=balagezong",
+      "url": "https://www.chekyang.com/musings/2025/12/11/day-07-shangri-la-balagezong-national-park/#attachment_37537",
+      "use": "use/external/balagezong/place@正文第 8 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-07-20251211_154748.jpg",
+          "decoded": [
+            675,
+            900
+          ],
+          "visible": [
+            675,
+            716
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-07-20251211_154748.jpg",
+          "decoded": [
+            332,
+            442
+          ],
+          "visible": [
+            332,
+            443
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#topic=rivers&article=benzilan-flood-silt",
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "use": "use/article/benzilan-flood-silt/1/external/jinsha-bend/place@正文第 1 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-08-20251212_101000.jpg",
+          "decoded": [
+            1000,
+            667
+          ],
+          "visible": [
+            683,
+            455
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg",
+          "decoded": [
+            389,
+            260
+          ],
+          "visible": [
+            332,
+            222
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#place=jinsha-bend",
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37550",
+      "use": "use/external/jinsha-bend/place@正文第 1 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-08-20251212_101000.jpg",
+          "decoded": [
+            1000,
+            667
+          ],
+          "visible": [
+            683,
+            455
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-08-20251212_101000-731x488.jpg",
+          "decoded": [
+            389,
+            260
+          ],
+          "visible": [
+            332,
+            222
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#place=jinsha-bend-view",
+      "url": "https://www.chekyang.com/musings/2025/12/12/day-08-shangri-la-to-daocheng/#attachment_37560",
+      "use": "use/external/jinsha-bend-view/place@正文第 2 图",
+      "1378": [
+        {
+          "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg",
+          "decoded": [
+            675,
+            900
+          ],
+          "visible": [
+            675,
+            716
+          ],
+          "gestures": 0
+        }
+      ],
+      "390": [
+        {
+          "file": "blog-2025-yunnan-day-08-ling-20251212_100128.jpg",
+          "decoded": [
+            389,
+            519
+          ],
+          "visible": [
+            332,
+            443
+          ],
+          "gestures": 0
+        }
+      ]
+    },
+    {
+      "entry": "#topic=people&article=nujiang-villages",
+      "url": "https://www.cthks.com/20261220/162384",
+      "use": "use/article/nujiang-villages/3/external/qiunatong/place@正文第 21 图",
+      "1378": [
+        {
+          "file": "92038b817bd34a72896f0822effbe0c1~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            480
+          ],
+          "gestures": 30
+        }
+      ],
+      "390": [
+        {
+          "file": "92038b817bd34a72896f0822effbe0c1~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 23
+        }
+      ]
+    },
+    {
+      "entry": "#place=bing",
+      "url": "https://www.cthks.com/20261220/162384",
+      "use": "use/external/bing/place@正文第 7 图",
+      "1378": [
+        {
+          "file": "3229e436f54e45aa83de5ec67f6b24dc~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            480
+          ],
+          "gestures": 10
+        }
+      ],
+      "390": [
+        {
+          "file": "3229e436f54e45aa83de5ec67f6b24dc~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 7
+        }
+      ]
+    },
+    {
+      "entry": "#place=qiunatong",
+      "url": "https://www.cthks.com/20261220/162384",
+      "use": "use/external/qiunatong/place@正文第 21 图",
+      "1378": [
+        {
+          "file": "92038b817bd34a72896f0822effbe0c1~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            640,
+            480
+          ],
+          "gestures": 30
+        }
+      ],
+      "390": [
+        {
+          "file": "92038b817bd34a72896f0822effbe0c1~tplv-obj.image",
+          "decoded": [
+            1200,
+            900
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 23
+        }
+      ]
+    },
+    {
+      "entry": "#topic=crafts&article=xiaojin-stitches",
+      "url": "https://www.scjyxw.com/szjy/aba/20250325/1000010000410245.html",
+      "use": "use/illustration/xiaojin-stitches/1@正文第 4 图",
+      "1378": [
+        {
+          "file": "1742883638815840.jpg",
+          "decoded": [
+            600,
+            335
+          ],
+          "visible": [
+            600,
+            335
+          ],
+          "gestures": 3
+        },
+        {
+          "file": "1742883638815840.jpg",
+          "decoded": [
+            600,
+            335
+          ],
+          "visible": [
+            600,
+            335
+          ],
+          "gestures": 3
+        }
+      ],
+      "390": [
+        {
+          "file": "1742883638815840.jpg",
+          "decoded": [
+            600,
+            335
+          ],
+          "visible": [
+            390,
+            335
+          ],
+          "gestures": 5
+        },
+        {
+          "file": "1742883638815840.jpg",
+          "decoded": [
+            600,
+            335
+          ],
+          "visible": [
+            390,
+            335
+          ],
+          "gestures": 5
+        }
+      ]
+    },
+    {
+      "entry": "#group=yading&member=luorong",
+      "url": "https://saihate-travel.com/%e7%a8%b2%e5%9f%8e%e4%ba%9c%e4%b8%81-2026-4-9-11/#toc11",
+      "use": "use/external/luorong/place@「長線」第 1 图",
+      "1378": [
+        {
+          "file": "img_1340.jpg",
+          "decoded": [
+            1060,
+            1882
+          ],
+          "visible": [
+            654,
+            720
+          ],
+          "gestures": 1
+        },
+        {
+          "file": "img_1340.jpg",
+          "decoded": [
+            1060,
+            1882
+          ],
+          "visible": [
+            654,
+            720
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "img_1340-577x1024.jpg",
+          "decoded": [
+            390,
+            692
+          ],
+          "visible": [
+            358,
+            635
+          ],
+          "gestures": 1
+        },
+        {
+          "file": "img_1340-577x1024.jpg",
+          "decoded": [
+            390,
+            692
+          ],
+          "visible": [
+            358,
+            635
+          ],
+          "gestures": 1
+        }
+      ]
+    },
+    {
+      "entry": "#place=bomi",
+      "url": "https://www.cthks.com/20261211/161330",
+      "use": "use/external/bomi/place@正文第 1 图",
+      "1378": [
+        {
+          "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image",
+          "decoded": [
+            1280,
+            960
+          ],
+          "visible": [
+            640,
+            464
+          ],
+          "gestures": 1
+        },
+        {
+          "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image",
+          "decoded": [
+            1280,
+            960
+          ],
+          "visible": [
+            640,
+            464
+          ],
+          "gestures": 1
+        }
+      ],
+      "390": [
+        {
+          "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image",
+          "decoded": [
+            1280,
+            960
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 1
+        },
+        {
+          "file": "180775ddfb094b9ca1f48c2ebdb5a89f~tplv-obj.image",
+          "decoded": [
+            1280,
+            960
+          ],
+          "visible": [
+            350,
+            263
+          ],
+          "gestures": 1
+        }
+      ]
+    }
+  ],
+  "manifest_sha256": "3d3e887e8cd1e0dd4863bef0f4a11d57ff5dfdffabb8b3723d1724d2df53fc59"
+}
