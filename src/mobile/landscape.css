@@ -9,6 +9,21 @@
 }
 #hengduan-atlas .app-info{color:var(--muted)}
 #hengduan-atlas .map-fullscreen{display:none}
+/* Older WebViews accept paint-order for SVG but stroke HTML glyphs over
+   their fill. Draw the halo behind the characters on every phone. */
+#hengduan-atlas.folio #ha-scene :is(.atlas-labels span,.chapter-field span,.range-labels span.map-river,
+  .locator-river,.national-labels>span,#ha-grid,.range-key span){
+  -webkit-text-stroke-width:0;
+}
+#hengduan-atlas.folio #ha-scene[data-model=true] :is(.atlas-labels span,.chapter-field span,.range-labels span.map-river){
+  --letter-halo:#142f2b;
+  text-shadow:0 1px 1px var(--letter-halo),0 -1px 1px var(--letter-halo),
+    1px 0 1px var(--letter-halo),-1px 0 1px var(--letter-halo),0 0 5px var(--letter-halo);
+}
+#hengduan-atlas.folio #ha-scene .locator-river{
+  text-shadow:0 1px 1px var(--river-halo),0 -1px 1px var(--river-halo),
+    1px 0 1px var(--river-halo),-1px 0 1px var(--river-halo),0 0 3px var(--river-halo);
+}
 @supports not selector(:has(*)){
   #hengduan-atlas [inert],#hengduan-atlas [inert] *{pointer-events:none!important}
   #hengduan-atlas .mobile-camera-tools .locator-scales button{min-width:52px}
@@ -368,7 +383,7 @@
   }
   @media (max-height:348px){
     /* Retain the leader endpoints while shortening the lines below the top bar. */
-    #hengduan-atlas.folio[data-chapter=relief] .chapter-field .north{translate:0 22px}
+    #hengduan-atlas.folio[data-chapter=relief] .chapter-field .north{margin-top:22px}
     #hengduan-atlas.folio[data-chapter=relief] .chapter-field .north:before{height:max(0px,var(--reach) - 22px)}
     #hengduan-atlas.folio[data-chapter=relief] .chapter-field .north:after{top:calc(100% + var(--reach) - 26px)}
   }
