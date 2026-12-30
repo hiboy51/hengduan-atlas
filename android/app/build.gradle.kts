@@ -23,8 +23,8 @@ val testEndpoint = providers.gradleProperty("testIndexUrl").orNull
 val testKey = providers.gradleProperty("testUpdateKey").orNull
 val testRoot = providers.gradleProperty("testFixtureRoot").orNull
     ?.let { projectDirAtlas.resolve(it) } ?: projectDirAtlas.resolve("dist/update-fixture")
-val buildNumber = providers.gradleProperty("atlasCode").orElse("7").get().toInt()
-val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.3").get()
+val buildNumber = providers.gradleProperty("atlasCode").orElse("8").get().toInt()
+val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.4").get()
 require(displayVersion.matches(Regex("""[0-9]+\.[0-9]+\.[0-9]+""")) && buildNumber > 0)
 require(testEndpoint == null || testEndpoint.matches(Regex("""https://localhost:[0-9]+/stable\.json""")))
 require((testEndpoint == null) == (testKey == null))
