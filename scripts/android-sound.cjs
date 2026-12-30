@@ -30,8 +30,9 @@ async function run(){
   let page=await connect();
   await page.check(loaded);
   assert.equal(await page.js(prefs),null,'Use a fresh debug installation');
-  const check=async(name,enabled,condition='')=>{
+  const check=async(name,enabled,condition='',reason='')=>{
     await page.check(playing+'==='+enabled+'&&window.atlasAudioPaused!=='+enabled,5500);
+    await page.check('window.atlasAudioReason==='+JSON.stringify(reason),5500);
     const info=await until(()=>{
       const dump=system();
       const live=dump.split('\n').filter(line=>line.includes('AudioPlaybackConfiguration ')&&
@@ -40,8 +41,11 @@ async function run(){
         line.includes(' -- pack: '+pkg+' ')&&line.includes('AtlasAudio')).length;
       if(dump.includes(condition)&&live===Number(enabled)&&focus===Number(enabled))return {live,focus};
     },5400,name);
+    const message=await page.js('document.querySelector("#ha-sound [aria-live=polite]").textContent');
+    assert.equal(Boolean(message),Boolean(reason));
+    if(message)assert((await page.js('document.querySelector("#ha-sound-toggle").getAttribute("aria-label")')).includes(message));
     assert.deepEqual(page.errors,[]);
-    console.log(name,info,await page.js(both));
+    console.log(name,info,await page.js(both),message);
   };
   const ready=async()=>{
     await page.check('performance.getEntriesByName("atlas-map-interactive").length>0');
@@ -64,21 +68,28 @@ async function run(){
     await ready();
     await check('default without touch',true);
     ring('VIBRATE');
-    await check('vibration',false,'(external) = VIBRATE');
-    ring('SILENT');
-    await check('silent',false,'(external) = SILENT');
+    await check('vibrate with media',true,'(external) = VIBRATE');
     await relaunch();
     await ready();
-    await check('cold while silent',false,'(external) = SILENT');
-    ring('NORMAL');
-    await check('unmute',true,'(external) = NORMAL');
+    await check('cold while vibrating',true,'(external) = VIBRATE');
+    ring('SILENT');
+    await check('silent',false,'(external) = SILENT','SILENT');
+    await relaunch();
+    await ready();
+    await check('cold while silent',false,'(external) = SILENT','SILENT');
+    ring('VIBRATE');
+    await check('silent to vibrate',true,'(external) = VIBRATE');
     await volume(0);
-    await check('zero media',false);
+    await check('vibrate with zero media',false,'(external) = VIBRATE','VOLUME');
     assert.equal(readVolume(),0);
     await volume(level);
-    await check('restore media',true);
+    await check('vibrate with restored media',true,'(external) = VIBRATE');
+    ring('NORMAL');
+    await check('normal ringer',true,'(external) = NORMAL');
     dnd('priority');
-    await check('do not disturb',false,'ZEN_MODE_IMPORTANT_INTERRUPTIONS');
+    await check('do not disturb',false,'ZEN_MODE_IMPORTANT_INTERRUPTIONS','DND');
+    dnd('none');
+    await check('no interruptions',false,'ZEN_MODE_NO_INTERRUPTIONS','DND');
     dnd('off');
     await check('leave do not disturb',true,'zen mode:ZEN_MODE_OFF');
     assert.equal(await page.js(prefs),null);
@@ -94,7 +105,9 @@ async function run(){
     assert.deepEqual(await page.js(both),['false','false']);
     assert(!('atlas-music-ready' in await page.js(marks)));
     await check('mute after restart',false);
-    ring('VIBRATE');await wait(650);ring('NORMAL');await wait(1100);
+    ring('VIBRATE');await wait(1100);
+    await check('manual mute in vibrate',false,'(external) = VIBRATE');
+    ring('NORMAL');await wait(1100);
     await check('system change preserves mute',false);
     console.log('PASS focus, live player, mute policy, preloading and saved choice');
   }finally{

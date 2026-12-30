@@ -13,12 +13,14 @@ import android.os.Handler
 import android.os.Looper
 
 /** The foreground reader's preference is a request, never permission to play. */
-internal class AtlasAudio(private val context: Context, private val mute: (Boolean) -> Unit) {
+internal class AtlasAudio(private val context: Context, private val notifyOutput: (Output) -> Unit) {
+    enum class Output { INACTIVE, ALLOWED, SILENT, VOLUME, DND, CALL, MEDIA, WAITING, DENIED, UNKNOWN }
+
     private val audio = context.getSystemService(AudioManager::class.java)
     private val notifications = context.getSystemService(NotificationManager::class.java)
     private val ui = Handler(Looper.getMainLooper())
     private var wanted = false
-    private var playing = false
+    private var output = Output.INACTIVE
     private var denied = false
     private var request: AudioFocusRequest? = null
     private val check = Runnable { refresh() }
@@ -32,7 +34,7 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
         denied = false
         if (!active) {
             context.unregisterReceiver(ringer)
-            release()
+            release(Output.INACTIVE)
             return
         }
         val filter = IntentFilter(AudioManager.RINGER_MODE_CHANGED_ACTION)
@@ -44,27 +46,40 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
         refresh()
     }
 
-    private fun systemAllowsSound(): Boolean = try {
-        audio.ringerMode == AudioManager.RINGER_MODE_NORMAL &&
-            audio.mode == AudioManager.MODE_NORMAL &&
-            !audio.isStreamMute(AudioManager.STREAM_MUSIC) &&
-            audio.getStreamVolume(AudioManager.STREAM_MUSIC) > 0 &&
-            notifications.currentInterruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL &&
+    private fun restriction(): Output? = try {
+        val ring = audio.ringerMode
+        val mode = audio.mode
+        val filter = notifications.currentInterruptionFilter
+        when {
+            // Do Not Disturb can also expose SILENT as the public ringer
+            // mode, even if the device's underlying ringer is normal.
+            filter == NotificationManager.INTERRUPTION_FILTER_UNKNOWN -> Output.UNKNOWN
+            filter != NotificationManager.INTERRUPTION_FILTER_ALL -> Output.DND
+            // Vibrate applies to the ringer. A non-muted media stream remains usable.
+            ring == AudioManager.RINGER_MODE_SILENT -> Output.SILENT
+            ring != AudioManager.RINGER_MODE_NORMAL && ring != AudioManager.RINGER_MODE_VIBRATE -> Output.UNKNOWN
+            mode == AudioManager.MODE_RINGTONE || mode == AudioManager.MODE_IN_CALL ||
+                mode == AudioManager.MODE_IN_COMMUNICATION -> Output.CALL
+            mode != AudioManager.MODE_NORMAL -> Output.WAITING
+            audio.isStreamMute(AudioManager.STREAM_MUSIC) ||
+                audio.getStreamVolume(AudioManager.STREAM_MUSIC) <= 0 -> Output.VOLUME
             // Once focus is ours, an active music stream can be our own.
-            (request != null || !audio.isMusicActive)
+            request == null && audio.isMusicActive -> Output.MEDIA
+            else -> null
+        }
     } catch (_: RuntimeException) {
-        false
+        Output.UNKNOWN
     }
 
-    private fun output(enabled: Boolean) {
-        if (playing == enabled) return
-        playing = enabled
-        mute(!enabled)
+    private fun publish(next: Output) {
+        if (output == next) return
+        output = next
+        notifyOutput(next)
     }
 
-    private fun release() {
+    private fun release(reason: Output) {
         ui.removeCallbacks(check)
-        output(false)
+        publish(reason)
         val old = request ?: return
         request = null
         audio.abandonAudioFocusRequest(old)
@@ -72,8 +87,9 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
 
     private fun refresh() {
         if (!wanted || denied) return
-        if (!systemAllowsSound()) {
-            release()
+        val blocked = restriction()
+        if (blocked != null) {
+            release(blocked)
         } else if (request == null) {
             acquire()
         }
@@ -86,7 +102,7 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
     // Unrelated page state changes must not fight a denial or permanent loss.
     private fun stopUntilReactivated() {
         denied = true
-        release()
+        release(Output.DENIED)
     }
 
     private fun acquire() {
@@ -99,9 +115,9 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
             .setOnAudioFocusChangeListener({ state ->
                 if (request === next && wanted) {
                     when (state) {
-                        AudioManager.AUDIOFOCUS_GAIN -> if (systemAllowsSound()) output(true) else refresh()
+                        AudioManager.AUDIOFOCUS_GAIN -> if (restriction() == null) publish(Output.ALLOWED) else refresh()
                         AudioManager.AUDIOFOCUS_LOSS -> stopUntilReactivated()
-                        else -> output(false)
+                        else -> publish(Output.WAITING)
                     }
                 }
             }, ui).build()
@@ -112,8 +128,8 @@ internal class AtlasAudio(private val context: Context, private val mute: (Boole
             AudioManager.AUDIOFOCUS_REQUEST_FAILED
         }
         when (result) {
-            AudioManager.AUDIOFOCUS_REQUEST_GRANTED -> output(true)
-            AudioManager.AUDIOFOCUS_REQUEST_DELAYED -> output(false)
+            AudioManager.AUDIOFOCUS_REQUEST_GRANTED -> publish(Output.ALLOWED)
+            AudioManager.AUDIOFOCUS_REQUEST_DELAYED -> publish(Output.WAITING)
             else -> stopUntilReactivated()
         }
     }

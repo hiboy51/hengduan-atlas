@@ -71,10 +71,12 @@ const mobileHost=(()=>{
     back();
     if(!waitsForPop)done();
   }
-  function syncActivity(){
+  function syncActivity(reason=''){
     const paused=!active||muted;
-    if(window.atlasAudioPaused!==paused){
+    const block=paused&&active&&sound.hasAttribute('data-audio-wanted')?reason:'';
+    if(window.atlasAudioPaused!==paused||window.atlasAudioReason!==block){
       window.atlasAudioPaused=paused;
+      window.atlasAudioReason=block;
       window.dispatchEvent(new Event('atlas:audio'));
     }
   }
@@ -113,7 +115,7 @@ const mobileHost=(()=>{
       case 'save': mobileSession.save();break;
       case 'audio':
         muted=msg.muted!==false||!active||!sound.hasAttribute('data-audio-wanted');
-        syncActivity();
+        syncActivity(typeof msg.reason==='string'?msg.reason:'');
         break;
     }
   };

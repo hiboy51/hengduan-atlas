@@ -1,11 +1,35 @@
 // Preferences survive a system mute. Only a positive reply from the active
 // host may open the output device, including after a trip to the background.
 window.atlasAudioPaused=true;
+window.atlasAudioReason='';
+const restrictions=new Map([
+  ['SILENT','手机已静音。可切换到振动或响铃模式。'],
+  ['VOLUME','媒体已静音。请调高手机的媒体音量。'],
+  ['DND','勿扰模式已开启，图集已暂停播放。'],
+  ['CALL','来电或通话期间，图集暂停播放。'],
+  ['MEDIA','已有媒体在播放，图集已暂停。'],
+  ['WAITING','正在等待系统恢复播放。'],
+  ['DENIED','暂时无法播放。切到后台再回到图集可重试。'],
+  ['UNKNOWN','暂时无法读取系统声音设置。']
+]);
+// A system pause leaves both user switches untouched. Explain it above
+// the switches, even if the restriction changes while sound stays paused.
+const reasonLine=document.createElement('p');
+reasonLine.setAttribute('aria-live','polite');
+dialog.querySelector('h2').after(reasonLine);
+const settingsLabel=toggle.getAttribute('aria-label');
 let mobileGate;
 function syncMobileAudio(){
   const wanted=!document.hidden&&(enabled.cue||enabled.music&&volume.valueAsNumber>0);
   toggle.toggleAttribute('data-audio-wanted',wanted);
   toggle.toggleAttribute('data-playing',wanted&&!window.atlasAudioPaused);
+  const message=(wanted&&window.atlasAudioPaused&&restrictions.get(window.atlasAudioReason))||
+    (enabled.music&&!volume.valueAsNumber?'背景音乐音量为零。':'');
+  if(reasonLine.textContent!==message){
+    reasonLine.textContent=message;
+    status.hidden=Boolean(message);
+    toggle.setAttribute('aria-label',message?settingsLabel+'，'+message:settingsLabel);
+  }
   return wanted;
 }
 function mobileOutput(){

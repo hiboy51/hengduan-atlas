@@ -142,6 +142,33 @@ async function fresh(browser){
 }
 
 async function blocked(browser){
+  await scenario(browser,{allow:false},async({page,open,send,press,q,focus,wait,snapshot,switches})=>{
+    await open();
+    await press(toggle);
+    const line=q('#ha-sound [aria-live=polite]');
+    for(const [reason,word] of [['SILENT','静音'],['VOLUME','媒体音量'],['DND','勿扰'],
+        ['MEDIA','已有媒体'],['CALL','通话'],['WAITING','等待'],['DENIED','重试'],['UNKNOWN','系统声音']]){
+      await send({type:'audio',muted:true,reason});
+      await switches(true,true);
+      assert.equal((await snapshot()).playing,false);
+      assert.equal((await snapshot()).contexts,0);
+      assert((await line.innerText()).includes(word));
+      assert((await q(toggle).getAttribute('aria-label')).includes(word));
+      assert(await line.isVisible());
+    }
+    await focus(true);await wait('running');
+    assert.equal(await line.innerText(),'');
+    assert.equal(await q(toggle).getAttribute('aria-label'),'声音设置');
+    assert.equal((await snapshot()).playing,true);
+    assert.equal((await snapshot()).saved,null);
+    await send({type:'audio',muted:true,reason:'SILENT'});
+    await press(mute);
+    await switches(false,false);
+    assert.equal(await line.innerText(),'');
+    await focus(true);
+    assert.equal((await snapshot()).playing,false);
+    console.log('PASS switch preferences, changing pause reasons, resume, mute and stale grant');
+  });
   const initial={music:true,cue:false,volume:17};
   await scenario(browser,{mobile:false,initial,allow:false},async({open,send,press,focus,wait,snapshot,switches,page,q})=>{
     await open(article);

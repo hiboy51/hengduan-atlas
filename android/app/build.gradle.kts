@@ -12,8 +12,8 @@ val indexUrl = "https://github.com/hiboy51/hengduan-atlas/releases/download/andr
 val verificationKey = rootProject.file("update-public.der.b64").readText().trim()
 val testEndpoint = providers.gradleProperty("testIndexUrl").orNull
 val testKey = providers.gradleProperty("testUpdateKey").orNull
-val buildNumber = providers.gradleProperty("atlasCode").orElse("4").get().toInt()
-val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.1").get()
+val buildNumber = providers.gradleProperty("atlasCode").orElse("5").get().toInt()
+val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.2").get()
 require(displayVersion.matches(Regex("""[0-9]+\.[0-9]+\.[0-9]+""")) && buildNumber > 0)
 require(testEndpoint == null || testEndpoint.matches(Regex("""https://localhost:[0-9]+/stable\.json""")))
 require((testEndpoint == null) == (testKey == null))

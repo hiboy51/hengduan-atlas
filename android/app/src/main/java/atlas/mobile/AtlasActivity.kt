@@ -49,7 +49,11 @@ class AtlasActivity : ComponentActivity() {
     private lateinit var frame: FrameLayout
     private lateinit var updates: UpdateController
     private val assetsLoader by lazy { AtlasAssets(applicationContext) }
-    private val audio by lazy { AtlasAudio(this) { send("audio", "muted", it) } }
+    private val audio by lazy {
+        AtlasAudio(this) { output ->
+            send("audio", "muted" to (output != AtlasAudio.Output.ALLOWED), "reason" to output.name)
+        }
+    }
     private val preferences by lazy { getSharedPreferences("atlas-audio", MODE_PRIVATE) }
     private val ui = Handler(Looper.getMainLooper())
     private var page: WebView? = null
@@ -65,7 +69,7 @@ class AtlasActivity : ComponentActivity() {
     private var sequence = 0L
     private val back = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
-            send("back", "id", ++sequence)
+            send("back", "id" to ++sequence)
         }
     }
     private val watchdog = Runnable { if (active && !rendered) recover() }
@@ -128,7 +132,7 @@ class AtlasActivity : ComponentActivity() {
         for (rect in cutouts) {
             bounds.put(JSONArray().put(rect.left).put(rect.top).put(rect.right).put(rect.bottom))
         }
-        send("viewport", "cutout", bounds)
+        send("viewport", "cutout" to bounds)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -246,10 +250,10 @@ class AtlasActivity : ComponentActivity() {
         }
     }
 
-    private fun send(type: String, key: String? = null, value: Any? = null) {
+    private fun send(type: String, vararg fields: Pair<String, Any?>) {
         val channel = port ?: return
         val message = JSONObject().put("v", 1).put("type", type)
-        if (key != null) message.put(key, value)
+        for ((key, value) in fields) message.put(key, value)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             channel.postMessage(message.toString())
         }
@@ -265,9 +269,9 @@ class AtlasActivity : ComponentActivity() {
         }
         if (message.optString("type") == "ready") {
             port = reply
-            send("capabilities", "about", true)
+            send("capabilities", "about" to true)
             sendCutouts()
-            send("visible", "value", active)
+            send("visible", "value" to active)
             return
         }
         if (port !== reply) return
@@ -376,7 +380,7 @@ class AtlasActivity : ComponentActivity() {
         active = true
         layoutWindow()
         page?.onResume()
-        send("visible", "value", true)
+        send("visible", "value" to true)
         audio.setActive(wantsAudio)
         watchStartup()
     }
@@ -384,7 +388,7 @@ class AtlasActivity : ComponentActivity() {
     override fun onPause() {
         active = false
         ui.removeCallbacks(watchdog)
-        send("visible", "value", false)
+        send("visible", "value" to false)
         audio.setActive(false)
         page?.onPause()
         super.onPause()
