@@ -18,7 +18,7 @@ python3 scripts/debug.py
 
 ## Android 离线版
 
-「穿行横断」0.1.0 支持 Android 10 及以上，地图与文章随 APK 安装，手机横屏可同时看地图和资料。点总览左上角的「穿行横断」可查看版本和手动检查更新。首版只在本机交付，尚未开通线上更新。见[安装、构建和模拟器验收](docs/android-acceptance.md)、[开发计划](docs/android-development-plan.md)和[多端版本管理](docs/multi-platform-workflow.md)。
+「穿行横断」0.1.1（4）支持 Android 10 及以上，地图和文章随 APK 安装。手机横放后全屏显示，点「资料」可边读边看图。音乐和操作音效默认开启，遵守系统静音并记住手动选择。点总览左上角的「穿行横断」可查看版本和检查更新。目前仅本机交付，尚未开通线上更新。见[安装与验收](docs/android-acceptance.md)、[开发计划](docs/android-development-plan.md)和[多端版本管理](docs/multi-platform-workflow.md)。
 
 ## 本机 Debug 预览
 

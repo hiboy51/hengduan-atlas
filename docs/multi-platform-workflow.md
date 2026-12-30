@@ -1,6 +1,6 @@
 # 穿行横断 · 多端开发与版本管理建议
 
-**2026-12-29 · 网页和 Android 分开构建，移动端尚未公开发布。** 网页继续执行[现行流程](release-workflow.md)。[A 方案](android-development-plan.md)已完成 [Android 0.1.0（3）本机交付](android-acceptance.md)，应用 ID 为 `com.hengduan.atlas`。源提交 `49fd51c`，保留长期签名。`versionCode` 1、2、3 均已使用，后续新包从 4 或更高的未用编号开始。本文中的发版标签和第 4 节的版本为示例。iOS 另行立项。
+**2026-12-30 · 网页和 Android 分开构建，移动端尚未公开发布。** 网页继续执行[现行流程](release-workflow.md)。[A 方案](android-development-plan.md)已交付 [Android 0.1.1（4）](android-acceptance.md)，沿用 `com.hengduan.atlas` 与原签名。源提交 `3b4da86`，已在 OPPO Find X8 Ultra 上从构建 3 覆盖安装。下次分发使用尚未占用且不低于 5 的 `versionCode`。本文中的发版标签和第 4 节的版本为示例。iOS 另行立项。
 
 ## 1　一个主仓库，一条主线，各端独立发版
 
