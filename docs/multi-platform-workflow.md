@@ -1,6 +1,6 @@
 # 穿行横断 · 多端开发与版本管理建议
 
-**2026-12-30 · 网页和 Android 分开构建，移动端尚未公开发布。** 网页继续执行[现行流程](release-workflow.md)。[A 方案](android-development-plan.md)已交付 [Android 0.1.2（6）](android-acceptance.md)，沿用 `com.hengduan.atlas` 与原签名。源提交 `45d33e8`，已在 OPPO Find X8 Ultra 上从构建 4 覆盖安装。构建 5 仅作本机候选。下次分发使用尚未占用且不低于 7 的 `versionCode`。本文中的发版标签和第 4 节的版本为示例。iOS 另行立项。
+**2026-12-30 · 网页和 Android 分开构建，Android 已供持链接者下载测试，尚未正式发版。** 网页继续执行[现行流程](release-workflow.md)。[A 方案](android-development-plan.md)已交付 [Android 0.1.2（6）](android-acceptance.md)，沿用 `com.hengduan.atlas` 与原签名。源提交 `45d33e8`，已在 OPPO Find X8 Ultra 上从构建 4 覆盖安装。构建 5 仅作本机候选。下次分发使用尚未占用且不低于 7 的 `versionCode`。本文中的发版标签和第 4 节的版本为示例。iOS 另行立项。
 
 ## 1　一个主仓库，一条主线，各端独立发版
 
@@ -48,7 +48,7 @@
 
 **内容更新如何到达手机**　Android 使用离线整包。网页发布新地点后，已安装的手机仍读原包，直到该端发布并安装包含新地点的版本。资料到期或授权撤回时按影响范围单独安排更新。网页与 Android 的更新源分开，Android 只认本平台、本渠道的签名版本清单，不使用仓库中时间最新的 Release 判断是否升级。
 
-**发布顺序**　当前只预留 `hiboy51/hengduan-atlas` 的 Android 地址。获准后先将验收原包放在单独的版本 Release，回读并验证签名、字节数和摘要，再用独立密钥签署 `stable.json`，最后更新固定 `android-updates` Release 的清单。清单中的 `revision` 递增，即使只续有效期也需重新签署。清单默认有效 30 天。更新器不带仓库凭据，请在开放渠道前验证无登录可读。静态清单失效时仍能读本地图集。
+**Android 发布顺序**　构建 6 只认原 GitHub 地址。下一版采用[花生壳主源与 GitHub 备用源](android-dual-source.md)。获准后把同一签名 APK 先放入 GitHub 版本 Release，再放入花生壳 Android 专站。两端均须匿名回读，验证文件、签名和续传。用独立密钥签署一次 `stable.json`，先更新 GitHub 固定的 `android-updates` Release，再更新花生壳正式清单，回读比对。清单默认有效 30 天，续期也需提高 `revision`，两站共用同一份签名原件。站点改期、清单续期和发新版分别登记。清单失效时仍能读本地图集。
 
 **Android 邀请包转正式**　从首个长期邀请包开始沿用同一应用 ID 和签名证书。若邀请端和正式端读取不同的签名清单，邀请端需保留一条受信的升级路径。切换时，先用邀请渠道的签名清单向旧版提供构建号更高的正式 APK，核对该包与正式发布文件一致。升级后由新版读取正式渠道。测试从已分发的旧邀请包直接升级，验证清单、阅读位置和后续正式更新。若当前正式包构建号较低，等更高构建号发布，不引导卸载。独立调试包不参与转换。
 

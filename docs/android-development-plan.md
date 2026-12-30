@@ -1,6 +1,6 @@
 # 穿行横断 · A 方案与 Android 首版开发计划
 
-**2026-12-30 · Android 0.1.2（6）已在 OPPO Find X8 Ultra 上覆盖安装。** `codex/feature/android-app` 基于网页 `v0.34.0`（`8af2b4e`）。构建 4 对应 `3b4da86`，本次签名包对应 `45d33e8`。横屏改为沉浸式，竖屏保留系统栏。移动端在地图可操作前准备声音，振动模式按媒体音量播放。未推送、未发布，iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
+**2026-12-30 · Android 0.1.2（6）已在 OPPO Find X8 Ultra 上覆盖安装。** `codex/feature/android-app` 基于网页 `v0.34.0`（`8af2b4e`）。构建 4 对应 `3b4da86`，本次签名包对应 `45d33e8`。横屏改为沉浸式，竖屏保留系统栏。移动端在地图可操作前准备声音，振动模式按媒体音量播放。已提供免登录下载测试，未推送、未正式发版。iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
 
 **首版要验证的体验**　第一次打开就能断网读图。从庄房村沿路看到凉台沟，横过手机看山谷，打开专题再回到地图。系统返回能一步步走回来。切出去接电话、升级应用后重新打开，仍能找到刚才的位置。
 
@@ -64,7 +64,7 @@
 
 **阶段 0 的两组样本**　用 [G318 横向图幅和 G219 纵向图幅](../data/imagery/road-imagery.js)测试纹理载入、边缘接缝与连续切图，再用五花海检查近景与全局往返。二维按北向坡影单独验收，不要求显示卫星纹理。更新样本从设备上的旧版内发起，全程记录每次点击，不能用开发工具代装新版来替代。
 
-**交付边界**　图集生成和平台接入分开检查，导航、进程回收和升级使用同一份恢复记录。首版保留 GitHub 地址，本机用隔离的测试源核对安装流程。国内托管和公开发布另行决定。
+**交付边界**　图集生成和平台接入分开检查，导航、进程回收和升级使用同一份恢复记录。首版保留 GitHub 地址，本机用隔离的测试源核对安装流程。已选择花生壳独立站作为后续主源，GitHub 备用。接入和正式发布另行进行。
 
 ## 4　打包、加载和联网隔离
 
@@ -103,7 +103,9 @@
 4. **授权与安装。** 校验通过后，在前台检查 [安装来源许可](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())。未获准时保存现场和目标文件，再打开本应用的安装来源设置。返回后复查许可和文件，获准后继续安装，拒绝后不循环请求。优先用不对外导出的 [UpdateProvider](../android/app/src/main/java/atlas/mobile/UpdateInstaller.kt) 将单个已校验 APK 临时只读授权给已核实的[系统安装器](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/PackageInstaller/AndroidManifest.xml#60)。使用 `ACTION_VIEW`，保留系统成功页显示[打开入口](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository.kt#L859-L867)的机会。无可确认的系统组件时选用 [PackageInstaller.Session](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)，在前台处理系统确认。一次只选一条路径，不绕过用户拒绝或系统拦截。
 5. **重开与清理。** 安装前再次保存现场和目标版本。[覆盖安装通常会结束旧进程](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setDontKillApp(boolean))，且 [Android 限制后台启动](https://developer.android.com/guide/components/activities/secure-bal)。优先验证自动回到新版。未自动打开时，点安装完成页的「打开」，没有该按钮就点图集图标。新版核对实际版本，再恢复地点、镜头、清单、设置和阅读进度，清理旧安装包与待安装记录。旧版重开不误报安装成功。临时包、凭证和安装状态排除在[备份和设备迁移](https://developer.android.com/identity/data/autobackup)之外。
 
-**更新来源**　已预留 `https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json`。当前没有对外发布的 Android 清单，手动检查可能提示暂时找不到清单或连不上更新源。正式包只接受指定仓库的下载地址和受限的 GitHub 资源重定向，未内置访问私有仓库的凭据。未来若需国内镜像或受限邀请，先调整信任域和访问方式，经测试后用同一证书分发新版。见[渠道切换](multi-platform-workflow.md)。公开前另核地图、图片授权与分发要求。
+**构建 6 的更新来源**　只认 `https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json`、该仓库的 APK 和受限的资源跳转主机。当前未发布正式清单，不内置仓库凭据。
+
+**下一版的[双更新源方案](android-dual-source.md)**　花生壳原独立站已改为跟随账号服务期。计划自动检查优先查该站，失败转 GitHub，手动检查对照两站。两边提供相同的正式签名清单和 APK，下载可独立换源。暂未改动安装包或启用新渠道。首次迁移和[发布顺序](multi-platform-workflow.md)单列，正式发版前复核地图、图片授权与分发要求。
 
 ## 7　验收表
 
