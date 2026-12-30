@@ -178,7 +178,7 @@ function sightProfileFigure({key,caption,legend}){
     );
     row.append(saddleElement('strong','',places[id][0]+' → 龙山'),saddleElement('span','',km(distance)),svg);
     const delta=Math.round(Math.abs(clearance)/10)*10;
-    const summary='距垭口'+km(distance*ridge/n)+'，山脊'+(clearance>0?'低于':'高出')+'连线约 '+delta+' 米。';
+    const summary='距垭口'+km(distance*ridge/n)+'处，山脊'+(clearance>0?'低于':'高出')+'两点间的连线约 '+delta+' 米。';
     chart.append(row,saddleElement('small','',summary));
   }
   const credit=saddleElement('a','','Copernicus GLO-30 · 剖面取自 90 米网格');

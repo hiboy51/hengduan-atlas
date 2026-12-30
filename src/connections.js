@@ -2,264 +2,264 @@ const placeConnections = {
   "erdao-spring":[["muge-junction","溯雅拉河往北，找通往木格措的岔口"]],
   "muge-junction":[["qisehai","往西进沟，找七色海弯成月牙的湖岸"],["zhonggu","沿省道往北，找中谷村温泉旁的河弯"]],
   "zhonggu":[["honghaizi","随公路折向西南，找林地上方的红海子"]],
-  "yala-pass":[["kangding-airport","从山口往南，找草地上的跑道"]],
-  "kangding-airport":[["sidingcuo","看跑道西侧的斯丁措，找湖岸最窄的一头"]],
-  "sidingcuo":[["yala-pass","向东北回望，找公路翻过山脊的地方"],["qingrao","沿省道往塔公方向，在观景台望青绕神山"]],
-  "qingrao":[["tagong","往西到塔公，看河弯旁铺开的草原"]],
-  "shouling":[["kasa-view","沿国道往西，到山坡上俯看卡萨湖"]],
-  "kasa-lake":[["kasa-view","从南侧公路的回头弯上方俯看湖岸"]],
+  "yala-pass":[["kangding-airport","往南看草地上康定机场的跑道"]],
+  "kangding-airport":[["sidingcuo","看斯丁措哪一段湖岸和跑道几乎平行"]],
+  "sidingcuo":[["yala-pass","往北偏东看公路翻过的雅拉山口"],["qingrao","到青绕神山观景台，望一望草坡上方的岩脊"]],
+  "qingrao":[["tagong","往西北到塔公，看河弯旁的草原"]],
+  "shouling":[["kasa-view","沿国道 317 往西北，到山坡上俯看卡萨湖"]],
+  "kasa-lake":[["kasa-view","到南岸的盘山公路上俯看卡萨湖"]],
   "kasa-view":[["gesar-city","沿国道西行，在雅砻江谷地找格萨尔王城"]],
   "gesar-city":[["garze-town","沿河谷往西北，找甘孜县城的街区"]],
   "panda-wolong":[["wolong-town","回到渔子溪，往上游看卧龙镇的河弯"]],
   "wolong-town":[["maobiliang","穿过巴朗山隧道，在猫鼻梁隔谷望四姑娘山"]],
   "haizi-mountain":[["haizi-sisters","沿弯道下山，看姊妹湖之间的窄草地"]],
   "haizi-sisters":[["batang","沿国道 318 下山，到巴塘看河谷里的田地"]],
-  "botanic":[["napa","从北面的山坡往下看，找纳帕海曲折的水边"]],
+  "botanic":[["napa","往南看山脚下纳帕海曲折的湖岸"]],
 
-  "diexi-shawan":[["diexi-upper","看大海子入口的几股水在何处汇合"]],
-  "diexi-upper":[["diexi-town","顺岷江到小海子东南岸，找叠溪镇的街道"],["songpan","往上游到松潘，找岷江穿城的那一段"]],
+  "diexi-shawan":[["diexi-upper","看岷江的几股水流怎样汇入大海子"]],
+  "diexi-upper":[["diexi-town","顺岷江到小海子东南岸，找叠溪镇的街道"],["songpan","沿岷江往上游，看河水怎样穿过松潘古城"]],
   "diexi-town":[["diexi-lookout","从镇北的碉楼旁，望向小海子"],["lianghekou-songping","从镇南过岷江，往松坪沟里找两河口村"]],
-  "diexi-lookout":[["diexi","俯看小海子，找山脚两侧的水湾"]],
-  "tuanjie-diexi":[["lianghekou-songping","沿西岸的山谷往西北看，找两河口村的岔谷"]],
+  "diexi-lookout":[["diexi","看小海子伸向山谷的湖湾"]],
+  "tuanjie-diexi":[["lianghekou-songping","沿松坪沟往西北，到两河口村看山谷分岔"]],
   "lianghekou-songping":[["baila-lower","顺着北边的山谷，去下白腊海看东岸的屋顶"]],
   "baila-lower":[["baila-upper","穿过两湖之间的村落，找上白腊海"]],
-  "baila-upper":[["songping-white","沿松坪沟上行，到白石海找水磨沟的入口方向"]],
+  "baila-upper":[["songping-white","往上游到白石海，看水磨沟从哪边岔出去"]],
   "songping-white":[["songping-long","转进东北面的水磨沟，到长海看两岸山坡"]],
   "songping-long":[["songping-ink","沿水磨沟下行，找墨海南头的水湾"]],
   "songping-ink":[["songping-white","回到水磨沟口，比较白石海与墨海的湖面宽窄"]],
   "jiasangka":[["jiduo","离开吉曲，沿窄谷南下到吉多乡"]],
   "jiduo":[["riwoche","越过吉拉山，找紫曲北岸的类乌齐镇"]],
-  "riwoche":[["chajema","沿街往西，看看查杰玛大殿底层的三色条纹"],["daritong","顺紫曲到达日通，看水道怎样绕过河滩"]],
-  "chajema":[["daritong","沿紫曲往东南，到达日通找河滩"]],
-  "daritong":[["sangduo","顺河到桑多镇，看两条山谷间的县城"]],
-  "sangduo":[["zhaxigong","沿河往东南，到扎西贡村看河弯旁的平地"],["riwoche","往上游去类乌齐镇，找镇上的大殿"]],
+  "riwoche":[["chajema","往西看查杰玛大殿外墙上的三色条纹"],["daritong","顺紫曲往下游，看达日通村旁的河滩"]],
+  "chajema":[["daritong","沿紫曲往东南，看达日通村旁的河滩"]],
+  "daritong":[["sangduo","顺河到桑多镇，看两条山谷交会处的县城"]],
+  "sangduo":[["zhaxigong","沿河往东南，到扎西贡村看河弯旁的平地"],["riwoche","沿紫曲往上游，到类乌齐镇看查杰玛大殿"]],
   "zhaxigong":[["jialin","穿过珠角拉山隧道，到加林村看昂曲河弯"]],
-  "jialin":[["eluozhen","顺昂曲往东，看俄洛镇的河弯朝哪边拐"]],
-  "eluozhen":[["qamdo-town","沿昂曲到昌都，找扎曲从哪一边汇进来"]],
+  "jialin":[["eluozhen","沿昂曲往东，到俄洛镇看山脚下的河弯"]],
+  "eluozhen":[["qamdo-town","沿昂曲到昌都，看它和扎曲在哪里汇合"]],
   "engansiluo":[["shuangkuidi","往北到双奎地村，看房屋怎样从江边散上山坡"]],
   "weizhou":[["taoping","溯杂谷脑河，到桃坪找沟口的羌寨"],["wenchuan","顺岷江下行，看映秀的渔子溪汇口"]],
-  "taoping":[["xuecheng","沿河往西，看薛城分岔的街区"],["ganbao","到甘堡看河里的石头怎样砌成墙"]],
+  "taoping":[["xuecheng","沿河往西，看薛城的街道在哪儿分岔"],["ganbao","到甘堡看河里的石头怎样砌成墙"]],
   "xuecheng":[["ganbao","往西南沿河上行，看甘堡山坡上的石屋"]],
   "ganbao":[["lixian","到理县县城，看街道怎样绕过山嘴"]],
   "lixian":[["erdaoqiao","往上游到二道桥，看理小路从哪里进山"]],
   "yezhi":[["tongle","向南转进山沟，到同乐看木楞房怎样顺坡排列"]],
   "tongle":[["shouguo","回江边往南，转入岔枝公路去寿国寺"]],
   "shouguo":[["tongle","沿江北上，换一条支路看同乐山坡上的木屋"]],
-  "zhubalong-east":[["zhubalong-bridge","往南找金沙江上的两座桥"],["zhubalong-west","隔江看西岸朱巴龙乡背后的深沟"]],
-  "zhubalong-west":[["zhubalong-east","回望东岸，看竹巴龙的房屋沿江排开"],["jiasuding","回国道沿海通沟上行，到加素顶找上山的岔口"]],
+  "zhubalong-east":[["zhubalong-bridge","往南看横跨金沙江的两座桥"],["zhubalong-west","隔江看西岸朱巴龙乡背后的深沟"]],
+  "zhubalong-west":[["zhubalong-east","隔江往东看竹巴龙乡沿江的房屋"],["jiasuding","沿国道 318 进海通沟，到加素顶看上山的岔路"]],
   "zhubalong-bridge":[["zhubalong-west","从西岸桥头往北，找朱巴龙乡"],["jiasuding","向西进海通沟，看加素顶附近的岔路"]],
   "zhubalong-south":[["zhubalong-east","从东岸桥头往北看竹巴龙的沿江街区"],["jiasuding","过江往西，经海通沟到加素顶看上山的路"]],
   "jiasuding":[["zongla-pass","沿折返的山路爬上宗拉山垭口"]],
-  "zongla-pass":[["mangkang","翻到西南面，看芒康县城沿谷底展开"]],
-  "dulong-se":[["dulong-nw","到独龙江一侧，看公路从哪里钻出山坡"]],
+  "zongla-pass":[["mangkang","往西南看芒康县城沿谷底延伸的街区"]],
+  "dulong-se":[["dulong-nw","到独龙江一侧，看出隧道后的下山路"]],
   "dulong-nw":[["dugong","沿公路下到独龙江边，找孔当集镇"]],
-  "baima1-se":[["baima1-nw","穿到一号隧道西北端，看公路怎样从山影里伸出来"],["baima-pass","看旧路在白马雪山的哪儿翻过山脊"]],
-  "baima1-nw":[["wunongding-village","往德钦方向，在山脊上找雾浓顶组"],["baima-pass","往东南看老路上的白马雪山垭口"]],
-  "chola-east":[["chola-west","去隧道西端，找新旧两条路汇合的地方"],["chola-old-pass","往西北看山脊，旧公路从哪里翻过去？"]],
+  "baima1-se":[["baima1-nw","穿到一号隧道西北端，看公路怎样从山影里伸出来"],["baima-pass","沿老路看白马雪山垭口"]],
+  "baima1-nw":[["wunongding-village","往德钦方向看雾浓顶组的村舍"],["baima-pass","往东南看老路上的白马雪山垭口"]],
+  "chola-east":[["chola-west","去隧道西端，找新旧两条路汇合的地方"],["chola-old-pass","往西北看旧公路翻过的雀儿山垭口"]],
   "chola-west":[["dege-town","往德格县城，看街区怎样沿着两条河铺开"],["chola-old-pass","沿山坡往东找雀儿山旧垭口"]],
   "zheduotang":[["kangding","沿折多河下到康定老城，找两条河交汇的地方"],["zheduo-pass","往西北找折多山垭口，看公路怎样绕上山脊"]],
-  "lugu-south-view":[["lugu","从南岸往北看，找泸沽湖东侧的大草海"],["daluoshui","到西南岸，看大洛水的村屋怎样沿湖拐弯"]],
-  "daluoshui":[["langfang","沿南岸往东，到蒗放找山脚下的小湾"],["lige-village","换到西北岸，看里格村怎样挤在山口"]],
-  "langfang":[["puluo","往东看普洛，湖岸和公路在村边分开"],["lugu-south-view","沿山坡向西，换到高处看里务比岛"]],
+  "lugu-south-view":[["lugu","到泸沽湖上空，看北岸的山坡怎样伸进湖里"],["daluoshui","到西南岸，看大洛水的村屋怎样沿湖拐弯"]],
+  "daluoshui":[["langfang","沿南岸往东，到蒗放找山脚下的小湾"],["lige-village","到西北岸看里格村和谷口的湖湾"]],
+  "langfang":[["puluo","往东看普洛，湖岸和公路在村边分开"],["lugu-south-view","到西南面的山坡上，俯看里务比岛"]],
   "puluo":[["shekua","离开湖边，向东看舍垮村周围的田地"],["langfang","沿湖向西，找山坡下的蒗放村"]],
   "shekua":[["miwa","转往东北，在密洼村找草海南岸的水道"],["puluo","向西走，看看公路在哪里回到湖边"]],
-  "miwa":[["lugu-walking-bridge","沿草海南岸朝东，找斜穿草丛的走婚桥"],["shekua","往西南看，找舍垮村旁连片的田地"]],
+  "miwa":[["lugu-walking-bridge","沿草海南岸往东北，看斜穿草丛的走婚桥"],["shekua","往西南看，找舍垮村旁连片的田地"]],
   "wuzhiluo":[["luowa","继续沿北岸往西，到洛洼北看后龙山"],["lugu-walking-bridge","沿草海北岸向东，找走婚桥西北端"]],
-  "luowa":[["lugu-goddess-bay","隔着后龙山，看看朝向大湖的女神湾"],["wuzhiluo","向东看五支洛，找草海边的村屋"]],
-  "lugu-goddess-bay":[["luowa","把视线移到山脊东侧，找草海边的洛洼北村"],["lugu","拉远看泸沽湖，找东岸向湖心伸出的山嘴"]],
-  "lugu-town":[["dazu","回到北岸向西，在达祖村看湖边的谷口"],["lugu-walking-bridge","向南找草海里的木桥，沿桥看水道转弯"]],
-  "dazu":[["luyuan","往西绕到泸源崖，看格姆女神山的岩壁"],["lugu-town","沿北岸往东，找离开湖岸的泸沽湖镇"]],
-  "luyuan":[["gemu-peak","沿着岩壁向上，看看格姆女神山的山脊"],["xiaoluoshui","沿岸向西，到小洛水看山嘴背后的湖湾"]],
-  "xiaoluoshui":[["nisai","再翻过西边的山嘴，看格姆女神山下的尼塞村"],["luyuan","换到东面的泸源崖，望向小洛水背后的大山"]],
-  "nisai":[["lige-lookout","向西南到里格观景台，看半岛旁的两道湖湾"],["gemu-peak","向西北看，找格姆女神山林坡上方的岩壁"]],
-  "lige-lookout":[["lige-peninsula","到里格半岛找小丘与北岸之间的窄地"],["lige-village","向西南看，找山脚和水边之间的里格村"]],
+  "luowa":[["lugu-goddess-bay","到后龙山另一侧，看湾口朝西的女神湾"],["wuzhiluo","向东看五支洛，找草海边的村屋"]],
+  "lugu-goddess-bay":[["luowa","到山脊东侧，看草海边的洛洼北村"],["lugu","拉远看泸沽湖，找东岸向湖心伸出的山嘴"]],
+  "lugu-town":[["dazu","回到北岸向西，在达祖村看湖边的谷口"],["lugu-walking-bridge","往东南到走婚桥，看木桥下的水道"]],
+  "dazu":[["luyuan","往西绕到泸源崖，看格姆女神山的岩壁"],["lugu-town","沿北岸往东，看山谷里的泸沽湖镇"]],
+  "luyuan":[["gemu-peak","近看格姆女神山的山脊"],["xiaoluoshui","沿岸向西，到小洛水看山嘴背后的湖湾"]],
+  "xiaoluoshui":[["nisai","往西南看山嘴另一边的尼塞村"],["luyuan","到东面的泸源崖，回望格姆女神山"]],
+  "nisai":[["lige-lookout","向西南到里格观景台，看半岛旁的两道湖湾"],["gemu-peak","往西北看格姆女神山林带上方的岩壁"]],
+  "lige-lookout":[["lige-peninsula","到里格半岛，看小丘与北岸之间的窄地"],["lige-village","往西南看山脚下临水的里格村"]],
   "lige-village":[["daluoshui","沿西岸往南，到大洛水找伸进湖里的三角地"],["lige-lookout","到村子东北边的观景台，看里格半岛"]],
-  "danba-mouth":[["meilong-mouth","沿东北来的小金川，往上游找梅龙沟口"],["zhonglu","在小金川东南侧的高坡上，找中路藏寨"],["suopo-view","顺大渡河向东南，隔河看梭坡的石碉"]],
-  "jiaju-one":[["jiaju","再向北看，甲居的房子沿山坡铺到哪里？"],["danba","顺着大金川回到丹巴县城"]],
-  "suopo-view":[["moluo","换到对岸，俯看莫洛村南边的沟口"],["danba-mouth","沿大渡河往上游，看两条金川从哪边汇入"]],
-  "moluo":[["suopo-view","回到西岸的观景台，隔河看村屋和石碉"],["danba-mouth","从村旁沿河向西北，在丹巴找两条金川的汇口"]],
-  "zhonglu-view":[["jikayi","到基卡依村，看看这些石碉是怎样砌起来的"]],
-  "jikayi":[["zhonglu","放眼中路藏寨，看周围的村落分布在哪些坡上"],["meilong-mouth","回到谷底，沿小金川往上游找梅龙沟口"]],
-  "banshanmen":[["xiaojin","沿小金川往上游，找美兴镇的河湾"],["meilong-mouth","向西南看梅龙沟口，找对岸的坡脚"]],
-  "xiaojin":[["menggu-mouth","往城东的猛固桥一带，看两条河从哪里来"],["banshanmen","顺着小金川往下游，在半扇门看河谷转向"]],
-  "menggu-mouth":[["wori","沿东边的沃日河往上游，看小镇怎样临河铺开"],["xiaojin","顺小金川往西南，找县城的街道"]],
-  "wori":[["wori-tower","沿河南岸向西，找官寨前广场的经楼与石碉"],["chenmazi","顺山谷往东，在陈麻子桥找理小路的岔口"]],
-  "wori-tower":[["chenmazi","往东到陈麻子桥，看理小路怎样转进北侧的结斯沟"],["wori","看看广场东边，沃日镇的房屋怎样临河排列"]],
+  "danba-mouth":[["meilong-mouth","沿小金川往东北，到上游看梅龙沟口"],["zhonglu","在小金川东南侧的高坡上，找中路藏寨"],["suopo-view","顺大渡河向东南，隔河看梭坡的石碉"]],
+  "jiaju-one":[["jiaju","继续往北，看甲居藏寨的村落"],["danba","顺着大金川回到丹巴县城"]],
+  "suopo-view":[["moluo","换到东岸，看莫洛村南边的沟口"],["danba-mouth","沿大渡河往上游，到丹巴看大小金川汇合"]],
+  "moluo":[["suopo-view","回到西岸的观景台，隔河看村屋和石碉"],["danba-mouth","沿大渡河往西北，到丹巴看大小金川汇合"]],
+  "zhonglu-view":[["jikayi","到基卡依村看田边的石碉"]],
+  "jikayi":[["zhonglu","看中路藏寨的村子分布在哪些山坡上"],["meilong-mouth","回到谷底，沿小金川往上游找梅龙沟口"]],
+  "banshanmen":[["xiaojin","沿小金川往上游，找美兴镇的河湾"],["meilong-mouth","顺小金川到梅龙沟口，看对岸阿娘寨的坡脚"]],
+  "xiaojin":[["menggu-mouth","往城东看猛固桥旁的两条河谷"],["banshanmen","顺着小金川往下游，在半扇门看河谷转向"]],
+  "menggu-mouth":[["wori","沿沃日河往东，看南岸的沃日镇"],["xiaojin","顺小金川往西南，找县城的街道"]],
+  "wori":[["wori-tower","沿河向西，找官寨前广场的经楼与石碉"],["chenmazi","顺山谷往东，在陈麻子桥找理小路的岔口"]],
+  "wori-tower":[["chenmazi","往东到陈麻子桥，看理小路怎样转进北侧的结斯沟"],["wori","往东看沃日镇沿河的街道"]],
   "yousuotun":[["gaotunzi","顺着国道往北，找西岸的高屯子村"]],
   "gaotunzi":[["songpan-datun","隔着岷江往东北，看大屯村和河边的田块"]],
-  "songpan-datun":[["huanglong-jiuzhai-station","向北看铁路，在河西找黄龙九寨站"],["gaotunzi","向西南看，找国道贴近高屯子的那段河湾"]],
-  "huanglong-jiuzhai-station":[["songpan-monument","向东北越过岷江，看元宝山上的纪念碑"],["jiuzhai","向东北到九寨沟口，沿沟向上找湖泊"]],
+  "songpan-datun":[["huanglong-jiuzhai-station","往北看岷江西岸的黄龙九寨站"],["gaotunzi","隔江往西南看高屯子村旁的河弯"]],
+  "huanglong-jiuzhai-station":[["songpan-monument","往东北到岷江东岸，看元宝山上的纪念碑"],["jiuzhai","到九寨沟口，沿沟往上游看湖泊"]],
   "songpan-monument":[["chuanzhusi","从山上往北看，找岷江边的川主寺镇"]],
-  "huangshengguan":[["banyou","越过尕里台，到班佑村看公路两边的草地"],["huanglong-jiuzhai-station","回到岷江边，看火车在哪里停靠"]],
-  "banyou":[["zoige-county","沿国道向北再转西，到达扎寺镇找若尔盖县城"],["zoige-yellow-river-bend","换到唐克镇北，看黄河在草地上转出多大的弯"]],
-  "huahu-centre":[["zoige-flower-lake","往西南越过草甸，找花湖水边的深浅变化"]],
-  "ese":[["zoige-yellow-river-bend","顺着白河往西北找，在哪里汇入黄河？"],["tangke","往南看白河沿岸的唐克镇"]],
-  "zhimenda-bridge":[["giana","过河往西，在新寨村找嘉那玛尼石堆"],["zhimenda-village","隔河向东北，看旧渡口旁的村子"]],
-  "yushu-quake":[["wencheng","从城南转进贝纳沟，找崖下的文成公主庙"],["yushu","顺巴塘河往北，看街区在河口分成哪几路"]],
-  "baizha-village":[["baizha-salt","往村南看，找路边那一片盐畦"],["bamai","往西南进峡谷，看巴麦村靠着什么样的山坡"]],
+  "huangshengguan":[["banyou","越过尕里台，到班佑村看公路两边的草地"],["huanglong-jiuzhai-station","回到岷江西岸，看黄龙九寨站"]],
+  "banyou":[["zoige-county","沿国道先往北再往西，到若尔盖县城达扎寺镇"],["zoige-yellow-river-bend","到唐克镇北边，看黄河在草原上拐的大弯"]],
+  "huahu-centre":[["zoige-flower-lake","往西南越过草地，看花湖近岸的水色"]],
+  "ese":[["zoige-yellow-river-bend","沿白河往西北，看它在哪里汇入黄河"],["tangke","往南看白河沿岸的唐克镇"]],
+  "zhimenda-bridge":[["giana","过河往西，到新寨村看嘉那嘛呢石经城"],["zhimenda-village","往东北看旧渡口旁的直门达村"]],
+  "yushu-quake":[["wencheng","从城南转进贝纳沟，找崖下的文成公主庙"],["yushu","沿巴塘河往北，看两河汇合处的街区"]],
+  "baizha-village":[["baizha-salt","到村南的盐场，看方格旁的圆池"],["bamai","往西南进峡谷，看林坡下的巴麦村"]],
   "baizha-salt":[["bamai","离开盐田，往西南找林坡下的巴麦村"],["salt","对照芒康盐井，看看那里的盐田怎样架在木梁上"]],
   "bamai":[["gaer-temple","折回岔口，沿盘山路上到尕尔寺"]],
-  "gaer-temple":[["bamai","向西北看，崖壁下方就是巴麦村"]],
+  "gaer-temple":[["bamai","往西北看林坡下的巴麦村"]],
   "jiangda":[["gangtuo","向东穿过矮拉山隧道，找几条山谷交会处的岗托镇"]],
   "gangtuo":[["gangtuo-village","从镇子往东北，找江边的岗托村"],["gangtuo-bridge","沿国道到江边，看公路从哪一座桥过江"]],
-  "gangtuo-village":[["sequ-mouth","看村子对岸的色曲从哪条山谷来"],["gangtuo-old-bridge","往下游找第一座桥，看照片里的双拱"]],
-  "sequ-mouth":[["gangtuo-old-bridge","顺流向东南，找村旁的老桥"],["gongya-town","沿色曲往上游，找两河之间的龚垭镇"]],
+  "gangtuo-village":[["sequ-mouth","看村子对岸的色曲从哪条山谷来"],["gangtuo-old-bridge","往下游看老桥的两道桥拱"]],
+  "sequ-mouth":[["gangtuo-old-bridge","顺流向东南，找村旁的老桥"],["gongya-town","沿色曲往上游，看龚垭镇西边的山脊"]],
   "gangtuo-old-bridge":[["gangtuo-bridge","沿江再往东南，看新桥怎样接上两岸的公路"]],
-  "gangtuo-bridge":[["gongya-town","过江往北，在龚垭看色曲和金沙江之间的山脊"],["gangtuo-village","回望上游，看老桥以外的红屋顶"]],
-  "gongya-town":[["dege-town","沿色曲往上游，看更庆镇的两条河谷"],["sequ-mouth","顺水往南，看看色曲汇进金沙江的地方"]],
+  "gangtuo-bridge":[["gongya-town","过江往北，在龚垭看色曲和金沙江之间的山脊"],["gangtuo-village","往上游越过老桥，看岗托村的红屋顶"]],
+  "gongya-town":[["dege-town","沿色曲往上游，看更庆镇的两条河谷"],["sequ-mouth","顺色曲往南，看河水从哪里汇入金沙江"]],
   "rawok-outlet":[["midui-gate","顺帕隆藏布往下游，找米堆河汇进来的谷口"]],
-  "midui-gate":[["midui-houses","沿米堆河向南，找林子旁的屋顶"],["yupu","沿大河继续向西，到玉普乡看河拐弯"]],
-  "midui-houses":[["midui-lake","往上游越过林带，看米堆冰川前的湖"]],
-  "midui-lake":[["laigu","到来古村，对照雅弄冰川末端的湖"],["yupu","回到国道，沿帕隆藏布去玉普乡"]],
-  "yupu":[["songzong","沿江往西北，看看松宗镇的谷口有多宽"]],
-  "songzong":[["bomi","再往下游，看波密县城怎样跨过帕隆藏布"]],
-  "bomi":[["songzong","逆流到松宗，对比同一条河上的两座镇子"]],
-  "helong-bridge":[["benzilan","溯江到奔子栏，看镇子占了哪一岸"]],
-  "jinsha-bend-view":[["dongzhulin","接着往西，看东竹林寺旁的树林"]],
+  "midui-gate":[["midui-houses","沿米堆河往上游，看林子旁的村舍"],["yupu","顺帕隆藏布往西，看玉普乡驻地旁的河弯"]],
+  "midui-houses":[["midui-lake","继续往上游，看米堆冰川前的光谢错"]],
+  "midui-lake":[["laigu","到来古村，对照雅弄冰川末端的湖"],["yupu","从沟口转向西，看玉普乡驻地旁的河弯"]],
+  "yupu":[["songzong","沿河往西北，看松宗镇旁扇形的谷口"]],
+  "songzong":[["bomi","往下游看波密县城两岸的街区"]],
+  "bomi":[["songzong","往上游到松宗，看镇子建在河的哪一边"]],
+  "helong-bridge":[["benzilan","沿金沙江往上游，看西岸的奔子栏"]],
+  "jinsha-bend-view":[["dongzhulin","继续往西，到东竹林寺看山坡上的树林"]],
   "jinsha-bend":[["benzilan","顺江到奔子栏，看房屋怎样从沟口铺到江边"],["yangtze-first-bend","再往下游，到石鼓看金沙江折向东北"]],
-  "dongzhulin":[["baima1-se","沿国道 214 往德钦，找一号隧道东南端"],["baima-pass","另看老滇藏公路翻过白马雪山的地方"]],
-  "cizhong-bridge":[["cizhong","沿桥面往西看茨中村的台地"],["yezhi","转到东岸往南，在叶枝村找土司衙署"]],
-  "cizhong-church":[["cizhong-bridge","回到江面，看茨中大桥两端的坡地"]],
+  "dongzhulin":[["baima1-se","沿国道 214 往德钦，看白马雪山一号隧道东南口"],["baima-pass","看老滇藏公路从哪里翻过白马雪山"]],
+  "cizhong-bridge":[["cizhong","到桥西头，看高出江面的茨中村"],["yezhi","沿东岸往南，到叶枝村看土司衙署"]],
+  "cizhong-church":[["cizhong-bridge","到江边看茨中大桥两端的坡地"]],
   "dugong":[["dizhengdang","溯独龙江往北，在山谷里找迪政当村"],["bapo","顺江往南，到巴坡村看江边的房子"]],
-  "bapo":[["dugong","往上游回到孔当，隔着江看东岸的集镇"]],
+  "bapo":[["dugong","沿独龙江往北，到孔当看河弯里的集镇"]],
   "dizhengdang":[["dugong","顺江往南，看孔当的房子怎样沿河弯排开"]],
   "jianchuan-old-town":[["jianhu","向东南看剑湖，找伸进湖里的田块"],["sideng-square","往南到沙溪，看古戏台对面是哪座寺院"]],
-  "jianhu":[["yujin-bridge","顺着水系往南，到沙溪看玉津桥下的河道"]],
-  "sideng-square":[["yujin-bridge","沿河往南找玉津桥"],["beilong","另访东北面的北龙村，找旧粮仓改成的书局"]],
-  "yujin-bridge":[["jianhu","往上游找到剑湖，看看水从哪里来"]],
-  "beilong":[["sideng-square","越过田地往西南看，回到寺登村四方街"]],
-  "xizhou":[["zhoucheng","沿苍山脚下往北，看周城村的田地分布在哪一边"]],
-  "zhoucheng":[["xizhou","沿山脚向东南看喜洲，比较古镇离湖有多远"]],
+  "jianhu":[["yujin-bridge","往下游到沙溪，看玉津桥下的河道"]],
+  "sideng-square":[["yujin-bridge","沿河往南找玉津桥"],["beilong","去东北面的北龙村，看旧粮仓改成的书店"]],
+  "yujin-bridge":[["jianhu","往上游看剑湖西北岸的两个湖湾"]],
+  "beilong":[["sideng-square","隔河看寺登村，找古戏台前的四方街"]],
+  "xizhou":[["zhoucheng","沿苍山脚下往北，看周城村的房屋和田地"]],
+  "zhoucheng":[["xizhou","往东南看喜洲，比较两地离洱海的远近"]],
   "heqing-xinhua":[["heqing-dongcaohai","往东南看坝子里的水面，找东草海收窄的地方"]],
-  "heqing-dongcaohai":[["heqing-xinhua","向西北看凤凰山下，找新华村与农田的交界"]],
-  "sanjiang-maduo":[["eling","向西找离县城较近的鄂陵湖"]],
+  "heqing-dongcaohai":[["heqing-xinhua","往西北看凤凰山下的新华村"]],
+  "sanjiang-maduo":[["eling","往西看鄂陵湖的入湖口"]],
   "eling":[["zhaling","逆着水流，到西边的扎陵湖比较湖面高度"]],
-  "tongtian-bridge":[["zhimenda","顺通天河看下游，在直门达找桥下的河弯"]],
-  "sanjiang-zaduo":[["sanjiang-angsai","沿扎曲向东南，找山坡夹紧河道的地方"]],
-  "wenchuan":[["panda-wolong","溯渔子溪到耿达，找神树坪基地两侧的山沟"],["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"],["weizhou","沿岷江上行，到威州看杂谷脑河汇入口"]],
+  "tongtian-bridge":[["zhimenda","顺通天河往下游，看直门达的河弯"]],
+  "sanjiang-zaduo":[["sanjiang-angsai","顺扎曲到昂赛，看紧贴河道的山崖"]],
+  "wenchuan":[["panda-wolong","溯渔子溪到耿达，找神树坪基地两侧的山沟"],["maobiliang","经卧龙和巴朗山隧道，到猫鼻梁看四姑娘山"],["weizhou","溯岷江到威州，看杂谷脑河汇入岷江的地方"]],
   "batang":[["zhubalong-east","沿国道 318 到竹巴龙，看金沙江两岸的房屋"]],
   "sangdui-town":[["sangdui-wetland","往稻城方向，到吉乙村找公路旁的红草地"]],
   "dege-town":[["dege-press","沿色曲河往南，转入东侧的山谷找印经院"],["gongya-town","顺色曲到龚垭，隔着山脊找金沙江"]],
-  "dege-press":[["gengqing-temple","往东看更庆寺，找山脚下连成片的屋顶"]],
+  "dege-press":[["gengqing-temple","沿欧曲河往东，到山脚下看更庆寺的屋顶"]],
   "gengqing-temple":[["dege-town","到色曲河边，比较东西两岸的街区有多宽"]],
-  "erdaoqiao":[["sinanda","沿西南侧的支谷，看四南达村怎样顺溪排开"]],
-  "sinanda":[["bipeng-gate","往西找毕棚沟口，看看两条沟在哪里相接"]],
+  "erdaoqiao":[["sinanda","沿理小路进山，看四南达村溪边的房屋"]],
+  "sinanda":[["bipeng-gate","往西到毕棚沟口，找两条溪流交会的地方"]],
   "bipeng-gate":[["zhuangfang","沿理小路向西，在溪边找庄房村"],["longwang-hai","转进南侧的毕棚沟，看林间的龙王海"]],
-  "zhuangfang":[["liangtaigou","往凉台沟口看，找公路折向南的弯道"]],
+  "zhuangfang":[["liangtaigou","往西到凉台沟口，看公路在哪儿转弯"]],
   "liangtaigou":[["leishenwang","沿凉台沟上行，找雷神王瀑布所在的岩坡"]],
-  "leishenwang":[["lixiao-east","沿沟往西，看公路在哪儿进山"]],
-  "lixiao-east":[["lixiao-west","穿到小金一侧，比较两个洞口外的山谷"]],
+  "leishenwang":[["lixiao-east","往西看理小隧道前的最后一道弯"]],
+  "lixiao-east":[["lixiao-west","穿过隧道到小金，比较两端的山谷"]],
   "lixiao-west":[["daerpu","向西南顺溪看大二普的草甸"]],
   "daerpu":[["xianghua","下到结斯沟，找向花村旁山坡上的田地"]],
   "xianghua":[["jiesi","沿结斯沟往南，找东坡上来回折转的小路"]],
-  "jiesi":[["daba","顺沟到大坝村，看东坡的田块怎样沿山势弯曲"]],
+  "jiesi":[["daba","顺沟到大坝村，看东坡上一层层的田地"]],
   "daba":[["chenmazi","顺沟到陈麻子桥，看公路在哪里接上国道 350"]],
-  "chenmazi":[["wori","沿国道 350 向西，找沃日镇河边的街道"],["shuangqiao","往东到双桥沟口，进沟看宽谷底"],["siguniang-town","沿主谷继续向东，找四姑娘山镇的街区"]],
+  "chenmazi":[["wori","沿国道 350 向西，找沃日镇河边的街道"],["shuangqiao","往东到双桥沟，看两山之间宽阔的谷底"],["siguniang-town","沿沃日河向东，到四姑娘山镇看河边的台地"]],
   "chenduo":[["guowu","往南到郭吾村，找沟旁的台地"]],
   "guowu":[["labu","向东看拉布乡，比较台地和谷底的房屋"]],
   "labu":[["guowu","沿山谷往西找郭吾村的石屋"]],
   "xiewu":[["zhimenda-village","沿国道 214 向西南下到直门达村"]],
-  "zhimenda-village":[["zhimenda","在村西找通天河的大弯"],["zhimenda-bridge","往西南看并排过河的桥，找国道从哪里过江"]],
-  "zhimenda":[["zhimenda-bridge","顺着河弯往下游，看桥面怎样横过河道"],["zhimenda-village","在河湾东侧找旧渡口旁的直门达村"]],
+  "zhimenda-village":[["zhimenda","在村西找通天河的大弯"],["zhimenda-bridge","到村子西南，看国道 214 走的是哪座桥"]],
+  "zhimenda":[["zhimenda-bridge","沿河湾看横跨通天河的大桥"],["zhimenda-village","在河湾东侧找旧渡口旁的直门达村"]],
   "giana":[["jiegu-temple","沿河向西，找北山坡上的结古寺"]],
-  "jiegu-temple":[["yushu","转到山下看结古，找两条河汇合的地方"]],
+  "jiegu-temple":[["yushu","下山到结古，看两条河在哪里汇合"]],
   "yushu":[["yushu-quake","沿巴塘河西岸向南，找感恩路边的纪念馆"],["nangqen","到囊谦县城，看另一条扎曲穿过的河谷"]],
   "wencheng":[["batang-qinghai","出沟再向东南，看巴塘乡南边铺开的草地"]],
   "batang-qinghai":[["nangqen","回到国道 214 南下，找扎曲河畔的香达镇"]],
-  "nangqen":[["baizha-village","从香达往南，转进支谷找白扎村的盐田"],["jiasangka","沿国道 214 南下，到甲桑卡看吉曲河湾"]],
-  "mangkang":[["zhuka-village","向西翻过山岭，看竹卡村的跨江桥"],["quzika","沿国道 214 南下，在曲孜卡找临江的台地"]],
+  "nangqen":[["baizha-village","往南转进支谷，看白扎村路旁的盐田"],["jiasangka","沿国道 214 南下，到甲桑卡看吉曲河湾"]],
+  "mangkang":[["zhuka-village","向西翻山，到竹卡村看澜沧江上的桥"],["quzika","沿国道 214 南下，在曲孜卡找临江的台地"]],
   "zuogong":[["tiantuo","沿玉曲河上溯，到田妥看支沟里的房屋"]],
   "tiantuo":[["banda-town","沿河谷往西北，找邦达镇旁的草地"]],
-  "nujiang-bridge":[["basu","过江向西，找八宿县城沿河的街区"]],
+  "nujiang-bridge":[["basu","过桥往西，看八宿县城沿冷曲铺开的街道"]],
   "basu":[["ranwu","翻过安久拉山，到然乌看镇子和湖湾"]],
-  "ranwu":[["ranwu-lake","从镇边向东南，顺湖岸找两山之间的窄口"],["rawok-outlet","往西到下湖，看湖水从哪里流出去"]],
-  "ranwu-lake":[["laigu","沿湖上溯，转进来古村旁的冰川谷"],["rawok-outlet","顺着湖岸向西，找通往帕隆藏布的水道"]],
-  "laigu":[["ranwu-lake","回到下游看然乌湖，比较小湖和长湖的岸线"]],
+  "ranwu":[["ranwu-lake","沿湖向东南，看然乌湖在哪里又宽起来"],["rawok-outlet","往西到下湖，看湖水从哪里流进帕隆藏布"]],
+  "ranwu-lake":[["laigu","沿曲尺河往上游，到来古村看山脚下的湖泊"],["rawok-outlet","往然乌镇以西找湖水的出口"]],
+  "laigu":[["ranwu-lake","顺曲尺河往下游，看然乌湖曲折的湖岸"]],
   "karuo":[["jitang","离开澜沧江，沿色曲河谷找吉塘的街道"],["zhuka-village","顺澜沧江到竹卡村，比较河弯两岸的屋舍"]],
   "jitang":[["banda-town","往南到邦达镇，看两条国道在哪里相接"]],
   "quzika":[["upper-yanjing","沿江向南，找上盐井村的坡地"]],
   "upper-yanjing":[["salt","向西下到澜沧江边，近看晒盐台"]],
-  "old-lijiang":[["lijiang-black-dragon","沿古城北缘，找山脚的黑龙潭","photo"],["shuhe","向西北看束河古镇，找山脚和田地的交界"]],
+  "old-lijiang":[["lijiang-black-dragon","沿古城北缘，到象山脚下看黑龙潭","photo"],["shuhe","向西北看束河古镇，找山脚和田地的交界"]],
   "lijiang-black-dragon":[["shuhe","往西北看束河古镇，找连着山脚的街区"]],
-  "shuhe":[["baisha-town","向北看白沙古镇，找两镇之间的田地"]],
+  "shuhe":[["baisha-town","往北看束河与白沙古镇之间的田地"]],
   "baisha-town":[["lashizhen","越过西南面的山梁，找拉市海边的拉市镇"],["yulong","沿坝子北缘仰望玉龙雪山，找林带上方的山脊"]],
-  "lashizhen":[["lashihai","顺着田地往西北，找拉市海的湖岸"]],
+  "lashizhen":[["lashihai","到拉市海，看田地和湖水相接的地方"]],
   "longpan":[["qiaotou","顺金沙江到桥头，找冲江河的河口"]],
-  "qiaotou":[["xiaozhongdian","往北离开峡谷，看小中甸坝的草甸"],["tiger","顺金沙江向东，找虎跳峡收窄的江面"]],
-  "tiger":[["bendiwan","把视线抬到江面西北侧，找高路上的本地湾"]],
+  "qiaotou":[["xiaozhongdian","从桥头往北，看小中甸坝的草甸"],["tiger","顺金沙江向东，找虎跳峡收窄的江面"]],
+  "tiger":[["bendiwan","顺江往下游，在哈巴雪山一侧的山腰找本地湾"]],
   "bendiwan":[["hetaoyuan","沿高路往东北，看核桃园的村道怎样折下山坡"]],
   "hetaoyuan":[["haba-village","往北离开金沙江，找哈巴村的山间平地"]],
-  "haba-village":[["baidi","往北到白地村，找白水台山脚的田块"],["haba","向西南看哈巴雪山，找村子上方的雪岭"]],
-  "haba":[["haba-village","向东北下到哈巴村，找山下开阔的谷地"]],
-  "baidi":[["baishuitai","向西北越过树林，近看白水台的浅色池缘"]],
-  "baishuitai":[["baidi","沿坡向东南，在田地之间找白地村"]],
+  "haba-village":[["baidi","往西北到白地村，看白水台山脚的田地"],["haba","从村子往西南，仰望哈巴雪山主峰"]],
+  "haba":[["haba-village","往北偏东到哈巴村，看山下开阔的谷地"]],
+  "baidi":[["baishuitai","到白水台近看层层相叠的池缘"]],
+  "baishuitai":[["baidi","往东偏南下到坡脚，看田地间的白地村"]],
   "xiaozhongdian":[["dukzong","北上到建塘坝，找山脚的独克宗古城"]],
-  "dukzong":[["songzanlin","穿过建塘坝，找城北山坡上的松赞林寺"],["napa","向西北看纳帕海边成片的湿地"]],
+  "dukzong":[["songzanlin","到建塘坝北面看松赞林寺的金顶"],["napa","向西北看纳帕海边成片的湿地"]],
   "songzanlin":[["napa","越过西面的山坡，看纳帕海湖盆"]],
   "tangdui":[["nixi","往西北看尼西乡驻地，找公路绕过的山梁"]],
   "nixi":[["helong-bridge","下到金沙江，找老贺龙桥留下的钢索"]],
   "benzilan":[["jinsha-bend-view","往上游去观景台，俯看金沙江大湾"],["dongzhulin","离开江边，找东竹林寺的金顶"]],
-  "baima-pass":[["baima1-nw","朝西北看，找一号隧道出来的公路"],["wunongding-village","翻过山脊，在澜沧江东侧找雾浓顶的房屋"]],
+  "baima-pass":[["baima1-nw","往西北看从白马雪山一号隧道伸出的公路"],["wunongding-village","到澜沧江谷东侧，看雾浓顶村的房屋"]],
   "wunongding-village":[["deqin","隔谷向北，看德钦老城的街道怎样绕过山脚"],["wunongding","到村西北的观景台，隔江望梅里雪山"]],
-  "wunongding":[["feilai","到西偏南的飞来寺，离卡瓦格博再近三公里多"],["wunongding-village","向东南找观景台附近的雾浓顶村落"]],
+  "wunongding":[["feilai","换到飞来寺，离卡瓦格博近了三公里多"],["wunongding-village","向东南找观景台附近的雾浓顶村落"]],
   "deqin":[["feilai","向西南到飞来寺，从山脊隔江望卡瓦格博"]],
   "feilai":[["wunongding","换到雾浓顶，比较两地看卡瓦格博的方向"],["mingyong-village","下到澜沧江，过江找明永冰川下的村落"]],
-  "xidang":[["yubeng","从西当温泉翻岭，先看上雨崩的屋舍"],["ninong","顺澜沧江往南，找尼农峡谷的出口"]],
-  "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿溪上行，先到下雨崩"]],
-  "cizhong":[["cizhong-church","往村北找葡萄架旁的教堂"],["ninong","沿澜沧江上溯，到尼农看山沟怎样接上大江"]],
-  "shuangkuidi":[["pihe","沿江往北找匹河，看看哪里有路上东坡"]],
-  "pihe":[["laomudeng","从布莱沿盘山路上行，找老姆登村"],["fugong","沿江继续北上，看福贡县城伸展在河谷里的街区"]],
-  "laomudeng":[["zhiziluo","沿山腰往南，找旧州府知子罗"]],
+  "xidang":[["yubeng","从西当温泉翻岭，先看上雨崩的屋舍"],["ninong","顺澜沧江往南，到尼农看峡谷的出口"]],
+  "ninong":[["cizhong","顺澜沧江下行，看茨中村旁的宽阔水面"],["yubeng","沿雨崩河往上游看下雨崩的村舍"]],
+  "cizhong":[["cizhong-church","往村北找葡萄架旁的教堂"],["ninong","沿澜沧江往上游，到尼农看雨崩河口"]],
+  "shuangkuidi":[["pihe","沿怒江往北，到匹河看东岸的盘山路"]],
+  "pihe":[["laomudeng","从布莱沿盘山路往上看老姆登村"],["fugong","沿江继续往北，看福贡县城沿河伸展的街区"]],
+  "laomudeng":[["zhiziluo","沿山腰向南，到知子罗看旧城的街道"]],
   "zhiziluo":[["fugong","回到怒江谷底，往北看福贡县城"]],
-  "lazhudi":[["mieluo","沿怒江向北，比较米俄洛沿坡散开的村屋"]],
-  "mieluo":[["shiyueliang","往北找石月亮乡驻地，看看沟口的平地有多宽"]],
+  "lazhudi":[["mieluo","向北到米俄洛，看村屋从江边散布到半山腰"]],
+  "mieluo":[["shiyueliang","沿江往北，看石月亮乡驻地旁的沟口"]],
   "shiyueliang":[["naba","沿江往北到普拉底，找山脚下的房屋"]],
   "bing-town":[["nu-shimen","往西北看石门关，找公路贴着崖壁的那一段"]],
   "nu-shimen":[["wuli","沿江向北，过桥找雾里村的田地"]],
-  "wuli":[["qiunatong","回沿江公路，转进北面的山沟看秋那桶"]],
+  "wuli":[["qiunatong","回到沿江公路往北走，进山沟看秋那桶村"]],
   "qiunatong":[["wuli","下到江边找雾里村，比较山沟与江岸的平地"]],
-  "banda-town":[["yela-pass","顺旧路向南，找公路越过业拉山脊的地方"]],
-  "yubeng-ice-lake":[["yubeng","顺山谷向东找雨崩村，看看房屋聚在哪一段缓坡上"]],
-  "yubeng-waterfall":[["yubeng-ice-lake","换到上村西北的冰湖，看陡壁脚下积水的湖盆"]],
-  "manigango":[["yulongcuo","沿国道 317 向西找新路海，看公路贴近哪一侧湖岸"]],
-  "chola-old-pass":[["chola-east","向东南找隧道东端，看桥头的两条路"],["chola","向东南找雀儿山主峰，比较峰顶和垭口的高度"]],
+  "banda-town":[["yela-pass","循着旧路往南，看公路在业拉山口翻过山脊"]],
+  "yubeng-ice-lake":[["yubeng","沿谷往东，看雨崩村所在的缓坡"]],
+  "yubeng-waterfall":[["yubeng-ice-lake","换到上村西北，看陡壁下的雨崩冰湖"]],
+  "manigango":[["yulongcuo","沿国道 317 到新路海，看公路靠近哪侧湖岸"]],
+  "chola-old-pass":[["chola-east","到隧道东口，看桥头分开的两条路"],["chola","往东南看雀儿山主峰，比较峰顶和垭口的高度"]],
   "meilong-mouth":[["banshanmen","沿河向东北，到半扇门看两山夹着的镇子"],["danba-mouth","顺小金川向西南，看它与大金川汇合"]],
   "yela-pass":[["nujiang-bends","转向西南，看七十二拐怎样沿山坡逐层下降"],["banda-town","向北看邦达镇，找公路伸进草地的地方"]],
   "nujiang-bends":[["yela-pass","向东北看盘山路怎样绕上业拉山口"],["nujiang-bridge","下到江边往西，找峡谷里的怒江大桥"]],
-  "liuku":[["engansiluo","沿怒江北上，在恩感思落看公路与江岸间的楼房"],["fugong","沿怒江向北看福贡县城，比较两岸街区的宽窄"]],
-  "mingyong-village":[["xidang","往东南到西当，看通往雨崩的山坡"],["mingyong","溯谷看明永冰川，找两侧林木夹住的冰舌"]],
+  "liuku":[["engansiluo","沿怒江北上，在恩感思落看公路与江岸间的楼房"],["fugong","再往上游到福贡，比较两岸街区的宽窄"]],
+  "mingyong-village":[["xidang","往东南到西当，看通往雨崩的山坡"],["mingyong","沿明永河谷往上游，看伸进林带的冰舌"]],
   "sinong-glacier":[["mingyong","越过南侧山脊，看明永冰川怎样伸进林带"]],
   "zhangde-grassland":[["cuopu-lake","向西北看措普湖边的草坝和林带"]],
-  "maoya-grassland":[["haizi-mountain","向西翻上海子山，找国道越过山脊的地方"],["zhangde-grassland","从国道转进措普沟，比较章德草原上的河弯"]],
-  "xingyicuo":[["sangdui-wetland","往南看桑堆红草地，比较湖边的石滩和河谷里的草滩"]],
+  "maoya-grassland":[["haizi-mountain","向西翻上海子山，找国道越过山脊的地方"],["zhangde-grassland","转进措普沟，看章德草原北边的河弯"]],
+  "xingyicuo":[["sangdui-wetland","到桑堆红草地，看河谷里的草滩"]],
   "sangdui-wetland":[["daocheng","沿河谷向东南看稻城县城，找街区铺开的平地"]],
-  "jianziwan-bends-view":[["jianziwan-pass","往西北看旧路怎样翻过剪子弯山垭口"],["nujiang-bends","换到业拉山，找草坡上的怒江七十二拐"]],
-  "lige-peninsula":[["lige-village","沿着窄地回到湖岸，向西找里格村"],["lige-lookout","到里格观景台，俯看半岛两侧的湖湾"]],
-  "gemu-peak":[["nisai","从山脊往东南看，找山脚和湖岸之间的尼塞村"],["luyuan","换到泸源崖，隔着湖湾看山壁上的竖纹"]],
-  "lugu-dacaohai":[["lugu-walking-bridge","向东偏北找走婚桥，近看桥边的水道"],["miwa","到南岸看密洼村，找山脚与水道之间的房子"]],
-  "lugu-walking-bridge":[["wuzhiluo","从桥的西北端沿草海向西，看五支洛村前的水道"],["lugu-town","从桥头往北，在谷地里找泸沽湖镇"]],
-  "lugu":[["lige-peninsula","到北岸看里格半岛与湖岸相连的窄地"],["lugu-dacaohai","向东看大草海里曲折的水道"]],
-  "yubeng":[["yubeng-ice-lake","从上村向西北看山谷尽头的冰湖"],["yubeng-waterfall","从下村向西南看神瀑上方的岩壁"]],
+  "jianziwan-bends-view":[["jianziwan-pass","往西北看旧路怎样翻过剪子弯山垭口"],["nujiang-bends","换到业拉山，看怒江七十二拐的回头弯"]],
+  "lige-peninsula":[["lige-village","沿小路回到湖岸，往西看里格村"],["lige-lookout","到里格观景台，俯看半岛两侧的湖湾"]],
+  "gemu-peak":[["nisai","往东南看山脚和湖岸之间的尼塞村"],["luyuan","从泸源崖隔着湖湾看格姆女神山"]],
+  "lugu-dacaohai":[["lugu-walking-bridge","向东偏北找走婚桥，近看桥边的水道"],["miwa","往南到密洼村，看水道和山脚之间的房屋"]],
+  "lugu-walking-bridge":[["wuzhiluo","从桥的西北端沿草海向西，看五支洛村前的水道"],["lugu-town","从桥头往西北，在山谷里找泸沽湖镇"]],
+  "lugu":[["lige-peninsula","到西北岸，看里格半岛怎样与湖岸相连"],["lugu-dacaohai","到东岸的大草海，沿水道找走婚桥"]],
+  "yubeng":[["yubeng-ice-lake","从上村往西北，找冰湖岸边的碎石脊"],["yubeng-waterfall","从下村往西南，看神瀑落下的岩壁"]],
   "mingyong":[["mingyong-village","向东看明永村，找林带下方的屋舍"],["sinong-glacier","越过北侧的山脊，比较斯农冰川的冰面"]],
-  "fugong":[["lazhudi","沿江向北，在山脚和江岸之间找腊竹底村"],["liuku","沿怒江向南看六库，比较河弯两侧的街区"]],
+  "fugong":[["lazhudi","沿江向北，在山脚和江岸之间找腊竹底村"],["liuku","顺怒江到六库，看河弯两岸的街区"]],
 
   siguniang:[
     ['maobiliang','到猫鼻梁，隔谷辨认幺妹峰'],
-    ['siguniang-changping','转到西侧，沿长坪沟看山壁']
+    ['siguniang-changping','到长坪沟看幺妹峰的西壁']
   ],
-  'siguniang-da':[['siguniang-er','沿山脊北上，找大峰与二峰之间的鞍部']],
+  'siguniang-da':[['siguniang-er','沿山脊向北找二峰']],
   'siguniang-er':[['siguniang-san','向北看三峰，比较两座峰顶的轮廓']],
-  'siguniang-san':[['siguniang','沿山脊往北，看幺妹峰隆起的山壁']],
-  'siguniang-haizi':[['siguniang-changping','转到四峰西侧，比较长坪沟的宽谷底']],
+  'siguniang-san':[['siguniang','沿山脊往北，看幺妹峰陡峭的西壁']],
+  'siguniang-haizi':[['siguniang-changping','到四峰西侧，看长坪沟谷底的草甸']],
   'siguniang-changping':[
     ['siguniang','从木骡子向东找幺妹峰'],
-    ['shuangqiao','翻过西侧山脊，比较双桥沟的宽谷底']
+    ['shuangqiao','往西看山脊那边的双桥沟']
   ],
   shuangqiao:[
     ['siguniang-changping','向东看长坪沟的木骡子草甸'],
     ['longzhucuo','沿双桥沟向北，找隆珠措水中的枯树']
   ],
-  longzhucuo:[['shuangqiao','沿双桥沟向南，看两侧陡坡间的宽谷底']],
+  longzhucuo:[['shuangqiao','沿双桥沟向南，看两侧陡坡间宽阔的谷底']],
   'siguniang-town':[
     ['siguniang-changping','沿长坪沟向北，找木骡子草甸'],
     ['maobiliang','换到猫鼻梁，隔着河谷望幺妹峰']
@@ -269,42 +269,42 @@ const placeConnections = {
     ['siguniang-town','到西北面的四姑娘山镇，看河谷里的台地']
   ],
   'balang-pass':[
-    ['maobiliang','转到西北坡的猫鼻梁，隔谷辨认四姑娘山'],
-    ['siguniang-town','往西北看四姑娘山镇，找山路落到谷底的地方']
+    ['maobiliang','到西北坡的猫鼻梁，隔谷辨认四姑娘山'],
+    ['siguniang-town','沿山路下到河谷，看四姑娘山镇的台地']
   ],
-  "longwang-hai":[["bipeng-gate","顺沟下到毕棚沟口，找通往庄房村的岔路"],["panyang-lake","向毕棚沟上游看磐羊湖背后的雪峰"]],
+  "longwang-hai":[["bipeng-gate","顺沟下到毕棚沟口，找通往庄房村的路"],["panyang-lake","往上游到磐羊湖，看湖边的岩壁"]],
   'panyang-lake':[
     ['longwang-hai','顺沟向东北，看龙王海两岸的森林和峭壁'],
-    ['siguniang-changping','转到南侧的长坪沟，比较木骡子草甸的谷底']
+    ['siguniang-changping','转到南面的长坪沟，看木骡子草甸两侧的山坡']
   ],
   gongga: [
     ['zimei-pass', '从子梅垭口望主峰'],
     ['hailuo', '看东坡的海螺沟冰川']
   ],
   // Follow named summits, saddles and glacier valleys in content/gongga-group.js.
-  xiaogongga:[['jiazi','向东南看嘉子峰与小贡嘎之间的山脊']],
+  xiaogongga:[['jiazi','往南看嘉子峰北侧的山脊']],
   jiazi:[
     ['riwuqie','向西南找嘉子峰与日乌且峰之间的鞍部'],
-    ['edgar','转向东南，找山脊另一端的爱德嘉峰']
+    ['edgar','向东南看爱德嘉峰']
   ],
   riwuqie:[['reddomain','往西南看勒多曼因，比较两座峰顶的轮廓']],
-  reddomain:[['daddomain','沿山脊向南，看勒多曼因与达多曼因之间的起伏']],
-  daddomain:[['gongga','向东南看达多曼因与贡嘎主峰之间的高差']],
-  edgar:[['zhongshan','往南看贡嘎主峰东北面的中山峰']],
-  zhongshan:[['gongga','隔着冰川谷地，向西南看贡嘎主峰']],
+  reddomain:[['daddomain','向南看通往达多曼因的山脊']],
+  daddomain:[['gongga','往东南看贡嘎主峰，比一比两峰的高度']],
+  edgar:[['zhongshan','向南看中山峰和贡嘎主峰之间的冰川谷']],
+  zhongshan:[['gongga','往西南看冰川谷那头的贡嘎主峰']],
   longshan:[['gongga','往北偏西看龙山和贡嘎主峰之间的山脊']],
   'zimei-pass': [
-    ['yaha-pass', '换到雅哈垭口，从西北看贡嘎'],
-    ['longshan', '到贡嘎南偏东找龙山，看看两峰之间的山脊']
+    ['yaha-pass', '换到雅哈垭口，从西北侧看贡嘎'],
+    ['longshan', '看贡嘎主峰南偏东的龙山和两峰之间的山脊']
   ],
   'yaha-pass': [
-    ['zimei-pass', '换到子梅垭口，从西南看贡嘎'],
-    ['longshan', '到主峰后面找龙山，看看两峰隔多远']
+    ['zimei-pass', '往南到子梅垭口，换个方向看贡嘎'],
+    ['longshan', '在地图上看龙山与贡嘎主峰之间的山脊']
   ],
-  zesangla:[['yaha-pass','换到更近的雅哈垭口，找贡嘎前方的山脊']],
-  'juli-platform':[['yaha-pass','移到雅哈垭口，同样向东南看贡嘎主峰']],
-  'minor-rock':[['zimei-pass','换到子梅垭口，从贡嘎西南侧看主峰']],
-  'yulongxi-pass':[['zimei-pass','往南到子梅垭口，找山脊对面的贡嘎主峰']],
+  zesangla:[['yaha-pass','换到离主峰更近的雅哈垭口看贡嘎']],
+  'juli-platform':[['yaha-pass','换到雅哈垭口，离贡嘎主峰更近']],
+  'minor-rock':[['zimei-pass','到子梅垭口，从西南侧看贡嘎主峰']],
+  'yulongxi-pass':[['zimei-pass','到子梅垭口，隔谷望贡嘎主峰']],
   // The lake, its view of Gongga (a group member) and the pass are separate destinations.
   lenggacuo:[
     ['lengga','从冷嘎措湖畔望贡嘎主峰'],
@@ -314,203 +314,203 @@ const placeConnections = {
     ['lenggacuo','拉近看冷嘎措的湖岸轮廓'],
     ['zimei-pass','换到子梅垭口，从西南看贡嘎']
   ],
-  'lenggacuo-pass':[['lenggacuo','向东看山脊下的冷嘎措湖盆']],
+  'lenggacuo-pass':[['lenggacuo','向东看冷嘎措和湖边的山坡']],
   hailuo: [
     ['yanzi', '向北看燕子沟冰川'],
     ['gongga', '回望贡嘎主峰']
   ],
   yanzi:[
-    ['hailuo','向南看海螺沟，比较两条东坡冰川谷'],
+    ['hailuo','往南到海螺沟，比较两条冰川所在的山谷'],
     ['yajiageng','向东北看雅家埂红石滩，找林间的碎石河床']
   ],
   dagong:[
-    ['xiaogong','向东北看小贡巴冰川，比较两条西坡冰川的走向'],
+    ['xiaogong','往东北看小贡巴冰川，比较两条冰川的走向'],
     ['hailuo','转到贡嘎东坡，看海螺沟冰舌下段的碎石']
   ],
-  xiaogong:[['dagong','转向西南，看大贡巴冰川下段的碎石']],
+  xiaogong:[['dagong','看大贡巴冰川下段覆盖着碎石的冰舌']],
   moxi:[
-    ['hailuo','沿海螺沟往上游，找山林间的冰舌'],
+    ['hailuo','沿海螺沟往上游，找贡嘎山的冰舌'],
     ['yajiageng','往西北看雅家埂红石滩，比较两处谷底的宽窄']
   ],
-  yajiageng:[['moxi','向东南看磨西古镇，找河谷间的台地']],
+  yajiageng:[['moxi','往东南到磨西古镇，看海螺沟口的台地']],
   // Compare the western and southwestern lines of sight in content/viewpoint-relations.js.
   yala:[
     ['yunrao-yala','从云绕雅拉向东看主峰'],
     ['balang-shengdu','从八郎生都隔着草甸望雅拉']
   ],
-  yuzixi:[['ge-di-la-mu','换到东北侧的格底拉姆，看雅拉旁的雅姆雪山']],
-  'ge-di-la-mu':[['yuzixi','换到西南侧的鱼子西，看雅拉峰前的山脊']],
+  yuzixi:[['ge-di-la-mu','到东偏北的格底拉姆，看雅拉旁的雅姆雪山']],
+  'ge-di-la-mu':[['yuzixi','换到鱼子西，看雅拉雪山前的山脊']],
   'yunrao-yala':[
-    ['balang-shengdu','换到西南侧的八郎生都，看山脊的轮廓怎样变'],
+    ['balang-shengdu','换到八郎生都，比较雅拉主峰两侧的山脊'],
     ['yala-youcuo','转到雅拉北坡，找山脚下的雅拉友措']
   ],
   'balang-shengdu':[
-    ['yala','靠近雅拉主峰看两侧山脊'],
-    ['yunrao-yala','到更靠近主峰的云绕雅拉看雪壁']
+    ['yala','从雅拉主峰往两侧看山脊的走向'],
+    ['yunrao-yala','换到云绕雅拉，近看主峰的雪壁']
   ],
-  'yala-youcuo':[['yala','沿湖南侧的陡坡向上看雅拉主峰']],
+  'yala-youcuo':[['yala','沿湖对岸的岩壁向上找雅拉主峰']],
   tagong:[
     ['tagong-monastery','向南找镇上院墙围起的塔公寺'],
     ['muya-stupa','向东南找草地边的木雅金塔']
   ],
-  'tagong-monastery':[['muya-stupa','往东偏北到街巷外的木雅金塔']],
+  'tagong-monastery':[['muya-stupa','往东偏北，到镇边草地上看木雅金塔']],
   'muya-stupa':[
-    ['yala','沿东偏北的方向，找山梁背后的雅拉主峰'],
-    ['tagong-monastery','往西偏南到塔公镇，找屋顶间的塔公寺']
+    ['yala','向东偏北望，找山梁背后的雅拉主峰'],
+    ['tagong-monastery','往西偏南看镇子里塔公寺的院落']
   ],
   bamei:[
     ['moshi','向东南看墨石公园草地上的灰黑色石林'],
     ['daofu','沿公路向西北，到道孚看鲜水河拐弯的地方']
   ],
   moshi:[
-    ['bamei','向西北找山脚下的八美镇'],
+    ['bamei','从石林往西北，看山脚下的八美镇'],
     ['tagong','向南到塔公草原，比较石林与草丘的轮廓']
   ],
   daofu:[['luhuo','溯鲜水河到炉霍，找达曲和泥曲的交汇处']],
   luhuo:[
     ['shouling','到达曲北岸的寿灵寺，俯看炉霍县城'],
     ['daofu','顺鲜水河到道孚，看街巷怎样伸入山沟'],
-    ['garze-town','向西北到甘孜县城，比较雅砻江边开阔的滩地']
+    ['garze-town','沿国道 317 西行，到甘孜县城看雅砻江边的滩地']
   ],
   kangding:[
     ['erdao-spring','沿雅拉河往北，找二道桥温泉旁狭窄的河谷'],
     ['zheduotang','沿折多河往上游，在国道旁找折多塘村'],
-    ['muge','转入雅拉河上游，看木格措的湖盆']
+    ['muge','沿雅拉河往上游，转进木格措的山谷']
   ],
   'zheduo-pass':[
     ['zheduotang','下到东南面的山脚，在河谷里找折多塘村'],
     ['xinduqiao','向西看新都桥开阔的谷底']
   ],
-  'zheduo-lookout':[['zheduo-pass','到折多山垭口，看公路怎样越过山脊']],
+  'zheduo-lookout':[['zheduo-pass','看公路在折多山垭口翻过山脊的地方']],
   xinduqiao:[
-    ['waze','沿谷向东到瓦泽村，看房屋与田块怎样相间分布'],
-    ['juli-platform','到镇南的居里寺垭口观景平台，向东南望贡嘎']
+    ['waze','沿谷往东，看瓦泽村的田地'],
+    ['juli-platform','到镇东南的居里寺垭口观景平台望贡嘎']
   ],
-  waze:[['jiagenba','往南到甲根坝，比较两处耕地在谷底铺开的宽度']],
-  jiagenba:[['zesangla','从谷底转到东南面的泽桑拉，在山脊草甸上望贡嘎']],
+  waze:[['jiagenba','往南到甲根坝，看谷底的农田有多宽']],
+  jiagenba:[['zesangla','到东南面的泽桑拉，在山脊上望贡嘎']],
   muge:[
     ['qisehai','沿沟向东北，看七色海弯曲的湖岸'],
     ['honghaizi','越过西北侧的山脊，看草地上的红海子']
   ],
   qisehai:[['muge','沿沟向西南，看木格措开阔的湖面']],
-  honghaizi:[['yala-pass','沿公路往西，找通往雅拉山口的急弯'],['muge','越过东南侧的山脊，比较木格措的湖盆大小']],
+  honghaizi:[['yala-pass','沿公路往西，找通往雅拉山口的急弯'],['muge','到山脊那边，看木格措的湖盆']],
   danba:[
-    ['danba-mouth','沿着城边的河往东，在山脚下找大小金川汇口'],
-    ['jiaju-one','往北看甲居一村，找大金川西岸的盘山路']
+    ['danba-mouth','往城东看大金川与小金川交会的地方'],
+    ['jiaju-one','沿大金川往北，看甲居一村的盘山路']
   ],
   jiaju:[
-    ['danba-mouth','顺大金川向南，在丹巴找两河交汇处'],
-    ['barkam','到大金川上游的马尔康，看梭磨河两岸狭长的街区']
+    ['danba-mouth','顺大金川到丹巴，看它和小金川汇合'],
+    ['barkam','到马尔康看梭磨河两岸狭长的街区']
   ],
-  barkam:[['danba','沿水系向下游，到丹巴看大金川与小金川汇合']],
-  zhonglu:[['zhonglu-view','到二号观景台看基卡依村一带的田地'],['meilong-mouth','沿小金川向上游看梅龙沟口，找隔河相对的两面坡']],
-  dangling:[['hulu-hai','沿村西南的山谷向上，找葫芦海曲折的湖岸']],
-  'hulu-hai':[['dangling','顺谷向东北，看党岭村周围的山坡']],
+  barkam:[['danba','到下游的丹巴，看大金川和小金川汇合']],
+  zhonglu:[['zhonglu-view','到二号观景台看基卡依村一带的田地'],['meilong-mouth','往上游到梅龙沟口，看对岸的阿娘寨']],
+  dangling:[['hulu-hai','从村子往上游，沿山谷找葫芦海曲折的湖岸']],
+  'hulu-hai':[['dangling','沿谷往下游，看党岭村周围的山坡']],
   'garze-town':[
-    ['garze-monastery','到城北山坡，看甘孜寺与河谷的高差'],
-    ['manigango','沿国道 317 往西北，找马尼干戈镇的岔路']
+    ['garze-monastery','从城北的甘孜寺往下看雅砻江谷'],
+    ['manigango','沿国道 317 西行，找马尼干戈镇的岔路口']
   ],
-  'garze-monastery':[['garze-town','向南看甘孜县城和雅砻江边的滩地']],
+  'garze-monastery':[['garze-town','往东南看甘孜县城和江边的滩地']],
   xinlong:[
     ['garze-town','溯雅砻江到甘孜县城，看江边开阔的滩地'],
     ['yajiang','顺江到雅江县城，看两岸山脚下狭长的街区']
   ],
   yajiang:[
-    ['jianziwan-pass','向西看旧公路怎样爬上剪子弯山垭口'],
-    ['xinlong','溯雅砻江到新龙，看街区如何伸进支沟']
+    ['jianziwan-pass','往西看通往剪子弯山垭口的盘山旧路'],
+    ['xinlong','溯雅砻江到新龙，看伸进支沟的街巷']
   ],
-  'seda-town':[['seda','转向东南的喇荣沟，看僧舍怎样从沟底排到山坡']],
-  seda:[['seda-town','向西北看色达县城，比较谷底街区与坡上僧舍']],
+  'seda-town':[['seda','往东南到喇荣沟，看从沟底排到山坡的僧舍']],
+  seda:[['seda-town','回到色达县城，看河谷里的街区']],
   'jianziwan-pass':[['yajiang','向东看雅江县城沿江的街道'],["jianziwan-bends-view","从东南侧的天路十八弯观景台俯看盘山路"]],
   'cuopu-temple':[
     ['cuopu-lake','向西南看措普湖与岸边树林的分界'],
     ['batang','出沟回到国道 318，找巴塘县城沿河的街区']
   ],
   'cuopu-lake':[
-    ['cuopu-sisters','移到北岸，找树林里的两片小湖'],
+    ['cuopu-sisters','到北岸的树林里找姊妹湖'],
     ['cuopu-temple','越过东北岸的树林，找山脚下的措普寺']
   ],
   'cuopu-sisters':[
-    ['cuopu-temple','向东北找措普寺，看树林在哪里让出空地'],
-    ['cuopu-lake','向南看措普湖，比较大湖与小湖的岸线']
+    ['cuopu-temple','往东北看林边的措普寺'],
+    ['cuopu-lake','到南边的措普湖，比较三座湖的岸线']
   ],
-  "salt":[["upper-yanjing","往东看上盐井村，比较江岸和村址的高度"],["zhuka-village","沿澜沧江上溯到竹卡村，找跨江的桥"]],
+  "salt":[["upper-yanjing","到东岸的上盐井村，找江面上方的房屋"],["zhuka-village","沿澜沧江上溯到竹卡村，找跨江的桥"]],
   'zhuka-village':[
-    ['zuogong','向西翻山到左贡，找玉曲河边的街区'],
+    ['zuogong','翻山到左贡，看玉曲河边的街区'],
     ['salt','顺江到芒康盐井，看晒盐台怎样架在坡上']
   ],
   'sanjiang-angsai':[['nangqen','顺扎曲到囊谦县城，看河水怎样分成几股']],
   'qamdo-town':[
-    ['sanjiang-angsai','沿扎曲上溯到昂赛，比较上游峡谷与城中的河谷'],
-    ['karuo','顺澜沧江往南看卡若，找山脚和江水之间的公路']
+    ['sanjiang-angsai','溯扎曲到昂赛，比较峡谷和城区的河岸'],
+    ['karuo','顺澜沧江往南，到卡若看江边的公路']
   ],
-  "yangtze-first-bend":[["longpan","从石鼓顺江向北，看龙蟠乡旁的河岸平地"],["tiger","顺金沙江到虎跳峡，看江面怎样收进陡坡之间"]],
+  "yangtze-first-bend":[["longpan","顺江到龙蟠乡，看两山之间的河岸平地"],["tiger","沿金沙江往下游，看虎跳峡两岸的陡坡"]],
   kawagebo:[['mingyong','沿卡瓦格博东坡向下，找明永冰川的冰舌']],
-  "bing":[["bing-town","沿江往北，在开阔的坝子里找丙中洛镇"],["ugong","顺怒江到贡山县城，找河岸与山脚之间的街区"]],
+  "bing":[["bing-town","沿怒江往上游，看丙中洛镇所在的坝子"],["ugong","顺怒江到贡山县城，找河岸与山脚之间的街区"]],
   "ugong":[["bing","溯江到丙中洛南边，找怒江第一湾"],["dulong-se","向西看独龙江隧道，找高黎贡山东面的盘山路"]],
-  "naba":[["ugong","往上游看贡山县城，找两岸街区之间的桥"],["fugong","向下游看福贡县城，比较街区沿江延伸的长度"]],
-  chola:[['yulongcuo','往东北看雀儿山脚下的新路海，找伸入山谷的湖岸'],["chola-old-pass","向西北找雀儿山垭口，看旧路在哪儿翻过山脊"]],
-  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["chola-east","沿国道 317 向西，去雀儿山隧道东端找旧路"]],
+  "naba":[["ugong","往上游到贡山县城，看桥怎样连起两岸的街区"],["fugong","顺江到福贡，看县城沿江伸展的街道"]],
+  chola:[['yulongcuo','沿山谷往东北，看新路海的湖岸'],["chola-old-pass","往西北看雀儿山垭口，找旧路翻过山脊的地方"]],
+  yulongcuo:[['chola','转向西南，看雀儿山主峰周围的冰川谷地'],["chola-east","沿国道 317 往西，到雀儿山隧道东口看旧路"]],
   // Follow the same valley and its opening to the grassland in the Genyen group.
   genie:[
-    ['lenggu','向东北找山谷里的老冷古寺'],
+    ['lenggu','沿东坡下到谷底，看老冷古寺'],
     ['genie-eye','往东看格聂之眼，找草甸上的浅色圆环']
   ],
-  lenggu:[['lenggu-new','往东南看新冷古寺，比较两座寺院所在的谷底宽度']],
-  'lenggu-new':[['genie','向西看格聂峰东侧伸向谷地的山脊']],
+  lenggu:[['lenggu-new','到新冷古寺，看谷底在哪儿变宽']],
+  'lenggu-new':[['genie','往西看格聂峰伸向谷底的山脊']],
   'genie-eye':[
     ['genie','从草甸向西望格聂峰的东坡'],
     ['naiganduo','向西南找草甸旁的乃干多村']
   ],
   naiganduo:[['genie-eye','向东北看草甸上近圆的格聂之眼']],
   xiazetong:[['genie-eye','向西南找公路拐弯处的格聂之眼']],
-  'yilaka-pass':[['xiazetong','往西南看下则通的房屋怎样排在谷地里']],
+  'yilaka-pass':[['xiazetong','往西南看下则通的山谷']],
   // Valley and slope relationships from content/other-peak-groups.js.
   'litang-monastery':[['letong','往西南看勒通古镇，找山脚下的密集街巷']],
   letong:[
     ['maoya-grassland','沿国道 318 往西，看无量河在毛垭草原上拐的弯'],
     ['sangdui-town','沿国道 227 南下，到桑堆镇找山谷交会的平地']
   ],
-  daocheng:[['shangrila-town','向南到香格里拉镇，比较两处谷底的宽窄'],["sangdui-wetland","向西北看桑堆红草地，找村边的浅水草滩"]],
+  daocheng:[['shangrila-town','向南到香格里拉镇，比较两处谷底的宽窄'],["sangdui-wetland","往西北到桑堆，看吉乙村旁的红草地"]],
   'shangrila-town':[['yading-village','再往南，到亚丁村看半山的田地和屋舍']],
   'yading-village':[
     ['chonggu','往东南看冲古草甸，比较山坡和谷底的平地'],
     ['xian','向南找仙乃日的北坡']
   ],
   milk:[
-    ['yading-five-color','越过东北侧的山坡看五色海'],
-    ['yang','向东南看牛奶海旁的央迈勇']
+    ['yading-five-color','到五色海，比较两座湖的湖盆'],
+    ['yang','向南偏东看央迈勇尖削的峰顶']
   ],
   'yading-five-color':[
-    ['milk','向西南找山坡另一侧的牛奶海'],
+    ['milk','越过山坡，看牛奶海两岸的碎石坡'],
     ['xian','向北看仙乃日宽缓的峰顶']
   ],
-  xian:[['pearl','到北坡山脚找珍珠海'],['yang','比较央迈勇尖削的峰顶']],
-  yang:[['milk','到西北侧看牛奶海的湖盆'],['xianuo','向东看夏诺多吉的岩壁']],
-  xianuo:[['luorong','往西看洛绒牛场，找雪峰之间的谷底草甸']],
+  xian:[['pearl','到北坡山脚找珍珠海'],['yang','往南看央迈勇的尖顶']],
+  yang:[['milk','向北偏西看牛奶海的湖盆'],['xianuo','向东偏北看夏诺多吉的岩壁']],
+  xianuo:[['luorong','往西看三座雪峰之间的洛绒牛场']],
   luorong:[
     ['chonggu','顺谷向北，到冲古草甸看溪水绕出的弯'],
-    ['yang','向西南找草甸尽头的央迈勇']
+    ['yang','向西南看央迈勇尖削的峰顶']
   ],
-  pearl:[['chonggu','向东北看冲古草甸'],['xian','从湖边向南看仙乃日北坡']],
+  pearl:[['chonggu','往东北到冲古草甸，看溪水在草地上拐弯'],['xian','沿雪壁往上，看仙乃日的峰顶']],
   chonggu:[
     ['chonggu-temple','看草甸西侧山坡上的冲古寺'],
-    ['luorong','沿谷向南到洛绒牛场，比较两处草甸旁的谷壁']
+    ['luorong','往南到洛绒牛场，看看谷底有多宽']
   ],
   'chonggu-temple':[['pearl','向西南找山脚下的珍珠海']],
   // Compare lake margins using the landscape notes in the atlas catalogue.
-  shudu:[['bitahai','向南看碧塔海狭长的湖盆']],
-  bitahai:[['shudu','到属都湖比较湖岸与森林的交界']],
-  "napa":[["botanic","看湖盆北面的山坡，找林间的高山植物园"],["tangdui","往北到尼西乡，找汤堆村和沿坡折返的路"],["lashihai","比较拉市海低平湖盆中的浅水与湿地"]],
-  "lashihai":[["longpan","翻过西北侧山岭，到金沙江边看龙蟠乡"],["napa","到纳帕海看季节性湿地的湖盆"]],
+  shudu:[['bitahai','往南看碧塔海狭长的湖盆']],
+  bitahai:[['shudu','到北面的属都湖，看湖边的湿地和林坡']],
+  "napa":[["botanic","看湖盆北面的山坡，找林间的高山植物园"],["tangdui","往西北到尼西乡，看汤堆村东的盘山路"],["lashihai","到拉市海，比较两座湖周围的湿地"]],
+  "lashihai":[["longpan","往北翻过山岭，到金沙江边看龙蟠乡"],["napa","到纳帕海，看水退后露出的草甸"]],
   dagu:[['dagu-tear-lake','向东南找冰川旁的泪湖']],
   'dagu-tear-lake':[['dagu','向西北看达古 17 号冰川的冰面']],
-  diexi:[['tuanjie-diexi','沿西南那道湖湾，找团结村的屋顶'],['diexi-upper','往上游找大海子，比较两个湖的出口']],
+  diexi:[['tuanjie-diexi','沿西南那道湖湾，找团结村的屋顶'],['diexi-upper','往上游看大海子，比较两座湖的出水口']],
   songpan:[['yousuotun','从北门出城，往上游看东岸的佑所屯村'],['diexi-shawan','顺岷江南下，去沙湾村看河滩怎样接上湖面']],
   chuanzhusi:[
     ['huanglong','越过东侧的山岭，看黄龙沟的钙华彩池'],
-    ['jiuzhai','向东北到九寨沟口，沿沟向上找湖泊'],
-    ['huangshengguan','转向西北，沿国道看黄胜关村的沟口']
+    ['jiuzhai','往东北到九寨沟口，看树正沟里的湖泊'],
+    ['huangshengguan','沿国道往西北，看黄胜关村旁的沟口']
   ],
   huanglong:[
     ['huanglong-five-color','向上游看黄龙古寺旁的五彩池'],
@@ -518,270 +518,270 @@ const placeConnections = {
   ],
   xuebaoding:[['huanglong','转到雪宝顶北侧，找黄龙沟里的钙华池群']],
   'huanglong-five-color':[
-    ['huanglong-temple','找池群北侧的黄龙古寺'],
+    ['huanglong-temple','往西北看池群旁的黄龙古寺'],
     ['zhengyan-pools','顺黄龙沟向下，看争艳池怎样沿沟底铺开']
   ],
   'zhengyan-pools':[['huanglong-five-color','往上游找黄龙古寺背后的五彩池']],
-  'huanglong-temple':[['huanglong-five-color','看寺后沿坡面铺开的五彩池']],
+  'huanglong-temple':[['huanglong-five-color','到寺后看五彩池的水色']],
   // Group notes, sections, observation sources and coordinates: content/travel-groups.js.
   tangke:[['ese','从镇上向北，看俄色村和白河之间的草滩'],['zoige-yellow-river-bend','到镇北的黄河第一湾看白河汇入口']],
   'zoige-county':[
-    ['zoige-dazha-monastery','向东北看达扎寺与县城相接的街区'],
+    ['zoige-dazha-monastery','看县城东北角的达扎寺'],
     ['huahu-centre','向北走国道 213，找草原上的花湖游客中心'],
-    ['tangke','向西南转国道 248，到唐克镇看白河']
+    ['tangke','沿国道 248 往西南，到唐克镇看白河']
   ],
   'zoige-dazha-monastery':[['zoige-county','向西南看若尔盖县城的街区']],
-  'zoige-flower-lake':[['zoige-yellow-river-bend','往西南看黄河第一湾，比较湖滨湿草甸和河弯内侧的草滩']],
-  'zoige-observation':[['zoige-flower-lake','转向东北面的花湖，比较河弯和湖岸旁的草滩']],
+  'zoige-flower-lake':[['zoige-yellow-river-bend','到唐克镇北，看黄河弯道内侧的草滩']],
+  'zoige-observation':[['zoige-flower-lake','到东北面的花湖，看湖岸的湿草甸']],
   'zoige-yellow-river-bend':[
     ['zoige-observation','从法螺观景台看两河汇流'],
     ['tangke','沿白河南下到唐克镇']
   ],
   jiuzhai: [
-    ['jiuzhai-shuzheng','沿树正沟看阶梯般的树正群海'],
-    ['nuorilang','到诺日朗看两条支沟在哪里汇合']
+    ['jiuzhai-shuzheng','沿树正沟往上游，看层层相接的树正群海'],
+    ['nuorilang','到诺日朗瀑布，看两条支沟交会的地方']
   ],
   'jiuzhai-shuzheng': [
-    ['jiuzhai-rhinoceros','向上游看犀牛海，比较整片湖面与一串小湖']
+    ['jiuzhai-rhinoceros','往上游看犀牛海连成一片的水面']
   ],
   'jiuzhai-rhinoceros': [
     ['nuorilang','继续向上游看诺日朗瀑布']
   ],
   nuorilang: [
-    ['nuorilang-lookout','从谷地另一侧看诺日朗瀑布'],
-    ['five-flower-lake','沿日则沟去看五花海']
+    ['nuorilang-lookout','到对面的观景台看诺日朗瀑布'],
+    ['five-flower-lake','沿日则沟往上游看五花海']
   ],
   'nuorilang-lookout': [
-    ['nuorilang','靠近看瀑顶与上游湖群'],
+    ['nuorilang','到瀑顶看上游的诺日朗群海'],
     ['long-lake','转入则查洼沟，看狭长的长海']
   ],
   'long-lake': [
     ['jiuzhai-five-color','沿沟往北，到公路旁的林子里找五彩池']
   ],
   'jiuzhai-five-color': [
-    ['long-lake','往南看长海，找给五彩池补水的大湖'],
+    ['long-lake','往南看长海和五彩池之间的山坡'],
     ['huanglong-five-color','换到黄龙，找古寺旁连成片的五彩池']
   ],
   'jiuzhai-pearl-shoal': [
-    ['jiuzhai-mirror','顺流而下，看镜海平静的水面']
+    ['jiuzhai-mirror','顺着水流，看镜海狭长的湖面']
   ],
   'jiuzhai-mirror': [
-    ['nuorilang','沿日则沟回到诺日朗汇流处'],
+    ['nuorilang','沿日则沟向下游看诺日朗瀑布'],
     ['arrow-bamboo','向上游看箭竹海，比较两片狭长的湖面']
   ],
-  'arrow-bamboo':[['jiuzhai-panda','沿日则沟向北，看下游的熊猫海']],
+  'arrow-bamboo':[['jiuzhai-panda','顺着日则沟往北，看熊猫海的浅滩']],
   'five-flower-lake': [
     ['jiuzhai-panda', '沿日则沟向上游看熊猫海'],
     ['jiuzhai-pearl-shoal','向下游看珍珠滩瀑布的弧形崖缘']
   ],
   'jiuzhai-panda': [
     ['five-flower-lake', '沿日则沟向下游看五花海'],
-    ['jiuzhai-mirror','沿日则沟比较镜海狭长的湖面']
+    ['jiuzhai-mirror','再往下游，看镜海狭长的水面']
   ]
 };
 
 // A section can offer a concrete observation on the same map.
 const articleObservations={
   "dagu-ice-step":{
-    1:["dagu","从 17 号冰川往东南找泪湖","从图钉往东南看，灰褐色的山坡下有一汪蓝绿色的水。往西南看，山脊两边散着几块亮白的斑。"],
-    3:["dagu-tear-lake","看泪湖的东岸往哪儿拐","湖面北边宽。沿东岸往南看，岸线向湖心折进去，水面收窄，南端拖出一个小尖角。"]
+    1:["dagu","从 17 号冰川找泪湖","从图钉往东南看，灰褐色的山坡下有一汪蓝绿色的水。往西南看，山脊两边散着几块亮白的斑。"],
+    3:["dagu-tear-lake","沿泪湖东岸往南看","湖面北宽南窄。东岸有一处向湖心凸出，水面从这里收窄，南端拖出一个小尖角。"]
   },
   "diexi-terraces":{
-    1:["diexi","从小海子找西南岸的水湾","小海子西边有一道山嘴。水面在山嘴两侧分开，往西南伸出的那一湾更窄。"],
-    2:["tuanjie-diexi","从侧面看团结村的田地与湖岸","沿着水湾往坡上看，田地铺在几片较平的地方。转动地图，从侧面看田地和湖岸的高差。"]
+    1:["diexi","看小海子西南的湖湾","湖西边有一道山嘴。水面在山嘴两侧分成两湾，伸向西南的那一湾更窄。"],
+    2:["tuanjie-diexi","从侧面看团结村的田地与湖岸","沿水湾往坡上看，田地铺在几片较平的地方。转动地图，从侧面比较田地和湖岸的高低。"]
   },
   "xiaojin-stitches":{
-    1:["xianghua","沿理小路找向花村的房屋","图钉旁，一小片浅色屋顶沿山脚斜排。往东北和西南看，两头的山脚都贴近了谷底的路。"],
-    2:["xiaojin","看看小金县城的街道往哪儿伸","图钉西边，沿河的街区拐了道弯。往东南看，还有一片房屋顺着支沟伸进山里。"]
+    1:["xianghua","沿理小路找向花村","图钉旁，一片浅色屋顶沿山脚斜排。往东北和西南看，村子两头的山脚都紧挨着谷底的路。"],
+    2:["xiaojin","看小金县城的街道","图钉西边，街区沿着河道拐了个弯。东南边还有一片房屋，顺着支沟伸进山里。"]
   },
   "angqu-detour":{
-    1:["jiasangka","在甲桑卡找过河的桥","从图钉往西南看。桥横在一段斜着走的河面上，两头各有一片屋顶。"],
-    2:["eluozhen","沿昂曲看俄洛镇两岸","看镇东。河水贴着山嘴转向南，下一道河弯又拐向东。"],
-    3:["jialin","到加林村看河弯里的地","先找向北凸出的那段河岸。南边山脚和岸线之间，哪一段平地最宽？"]
+    1:["jiasangka","在甲桑卡找过河的桥","从图钉向西南看，河道从桥下斜穿过去，桥的两头各有一片屋顶。"],
+    2:["eluozhen","沿昂曲看俄洛镇东的河弯","镇子东边，昂曲贴着山嘴转向南，过了下一道弯，又向东流去。"],
+    3:["jialin","看加林村南边的山脚","河道往北弯的地方，南岸空出一片平地，一直延伸到山脚下。"]
   },
   "mieluo-caoguo":{
-    1:["mieluo","看米俄洛村的房屋沿江排到哪里","先在卫星图左下方找盘山路。回到近景，顺着西岸往北看，两片房屋之间，有一道山梁伸到水边。"]
+    1:["mieluo","沿怒江西岸找米俄洛村","卫星图左下方有一条盘山路。回到地图，沿着西岸往北看，两片房屋之间有一道山梁伸到水边。"]
   },
   "engansiluo-baseballs":{
-    1:["engansiluo","从街口看楼房离怒江有多近","往东，楼房外就是江水。沿江往南看，山脚向河边伸出来，房屋到这里就断了。"]
+    1:["engansiluo","看恩感思落社区和江岸","从街口往东看，楼房外就是怒江。沿江往南，山脚伸到水边，一排排房屋到这里就断了。"]
   },
   "taoping-channels":{
-    1:["taoping","在河弯里找桃坪羌寨","沿着屋前的杂谷脑河找河弯。北边的深沟一直伸到寨子背后。"]
+    1:["taoping","在河弯里找桃坪羌寨","寨前，杂谷脑河绕了个弯。往北看，一道深沟从山里一直伸到寨子背后。"]
   },
   "tongle-roofs":{
-    1:["tongle","看同乐老寨建在哪面坡上","从图钉往南看，山坡很快落进沟底。隔着这条沟，地势又高起来。"]
+    1:["tongle","看同乐老寨所在的山坡","从老寨往南看，山坡很快降到沟底。过了这条沟，地势又高了起来。"]
   },
   "zhubalong-banks":{
-    1:["zhubalong-bridge","从北桥沿江找两岸的村镇","从图钉往北，江水拐了个弯。拐弯前，两岸的房子都挨着江边。"],
-    2:["zhubalong-west","从朱巴龙乡看西岸的山坡","在江边房屋的西侧，几道深沟把山坡分成一条条山梁。"]
+    1:["zhubalong-bridge","从北桥找两岸的房屋","从北桥沿江往北看，两岸的房屋沿着河弯排开，北面有一道山脊伸到水边。"],
+    2:["zhubalong-west","看朱巴龙乡背后的山坡","从西岸的房屋往西看，几道深沟把山坡分成一条条山梁。"]
   },
   "heqing-silver":{
-    1:["heqing-xinhua","看新华村怎样沿山脚展开","从图钉向南，灰白的屋顶连成一条长带。往西是山坡，东面是一块块平整的田。"]
+    1:["heqing-xinhua","看新华村的屋顶和田地","从图钉往南看，灰白的屋顶沿山脚连成一条长带。西边是山坡，东边是平整的田地。"]
   },
   "heqing-birdwatcher":{
-    1:["heqing-dongcaohai","沿东草海西岸找伸入水面的田块","从图钉往南看，湖面收窄。一条细线横过水面，西岸的绿地从它下方伸到湖中。"]
+    1:["heqing-dongcaohai","看东草海西岸的田地","从图钉往南看，水面渐渐收窄。一道细线横过湖面。在它南边，西岸的绿地伸进了湖里。"]
   },
   "wetland-seasons":{
-    1:["napa","在纳帕海东岸找路弯","把湖面移到左边，放大东岸的田块。地图拍摄于另一天，先认村屋，再往南找靠水的路弯。"],
-    2:["lugu-walking-bridge","从走婚桥看水面在哪里收窄","图钉在走婚桥一带。沿南岸的路往东看，隔着窄口，水面又往两边展开。"]
+    1:["napa","在纳帕海东岸找路弯","近景里的卫星影像拍于另一天。把湖面移到左边，放大东岸的田块，先认出村屋，再往南找靠水的路弯。"],
+    2:["lugu-walking-bridge","从走婚桥看大草海的窄口","沿南岸公路往东看，过了两岸相距最近的地方，水面又向两边展开。"]
   },
   "chola-roadmen":{
-    1:["chola-east","到雀儿山东端找两条路","图钉东边的路通向新路海，北边山坡上有几道折返。打开雀儿山公路群景，顺白线找旧垭口。"],
-    2:["chola-old-pass","看旧路翻过哪道山脊","沿绿色实线看两边的山肩。换到仅看卫星，找旧公路贴着坡面拐弯的地方。"],
-    3:["zheduotang","到折多塘看山脚的村子","找两侧山坡分开的地方，折多塘村就在谷底。往西北到折多山垭口，看公路怎样绕上山脊。"]
+    1:["chola-east","找雀儿山隧道东端的岔路","东边的路通向新路海，北边的山坡上还有几道回头弯。在「雀儿山公路」群景里，白线沿着旧路一直通到垭口。"],
+    2:["chola-old-pass","看雀儿山老路越过的山脊","沿绿色实线，从垭口往山脊两头看。再切到「仅看卫星」，找山坡上的弯道。"],
+    3:["zheduotang","看折多山脚下的折多塘村","两边的山脚分开，谷底稍宽的地方就是折多塘村。往西北看，公路沿坡绕向折多山垭口。"]
   },
   "mountain-stations":{
-    1:["zimei-pass","从子梅朝东北看贡嘎","地图上的虚线指向贡嘎主峰。到龙山看两峰之间的山脊，再回子梅，换到雅哈垭口比较看主峰的方向。"],
-    2:["wunongding","从雾浓顶向西看卡瓦格博","沿梅里雪山东坡找到澜沧江谷。再到飞来寺看同一座山，比较两处观景台到峰顶的距离。"],
-    3:["balang-shengdu","从八郎生都望向雅拉","找一找观景台与雪山之间隔着的山梁。换到云绕雅拉，看哪一道山梁还横在眼前。"]
+    1:["zimei-pass","从子梅垭口望向贡嘎主峰","观景虚线指向贡嘎主峰。转到龙山，往北偏西看两峰之间的山脊。再回到子梅，换到雅哈垭口看主峰。"],
+    2:["wunongding","从雾浓顶向西看卡瓦格博","顺着梅里雪山东坡往下找澜沧江谷。再到飞来寺，比较两处观景台离主峰有多远。"],
+    3:["balang-shengdu","从八郎生都看雅拉雪山","从观景台往雪山看，中间隔着几道山梁。换到云绕雅拉，看看离得近了，山梁和雪峰的位置有什么变化。"]
   },
   "jikayi-stones":{
-    1:["jikayi","看基卡依村与小金川之间的山坡","沿着浅色田块往西北看。田地尽头，山坡一直落到河边。顺着谷底往西南找，小金川在山脚转了个弯。"]
+    1:["jikayi","从基卡依村望向小金川","沿着浅色的田块往西北看。田地尽头，山坡一直伸到河边。顺着谷底往西南看，小金川绕着山脚拐了个弯。"]
   },
   "zoige-oxbow":{
-    1:["banyou","看班佑村南的河弯","沿村西的河往南看，哪道河弯的两头离得最近？"]
+    1:["banyou","看班佑村南的河弯","从村西沿班佑河往南看，比较几道河弯两头的草地，哪一处最窄？"]
   },
   "baizha-monkeys":{
-    1:["baizha-village","对照航拍，找白扎村的盐田","从屋顶往南稍偏东看，一条浅色的带子斜着贴在公路旁。要分辨圆池和方格，看薛蒂拍的白扎村全景。"],
-    2:["bamai","到巴麦村看林地和山路","从村子向南看，公路在山脚拐向东南。路旁几处深色的斑块是林子。"]
+    1:["baizha-village","从白扎村找盐田","从村屋往南稍偏东看，公路旁有一片狭长的浅色地带，那里就是盐田。要分辨方格和圆池，还得看航拍照片。"],
+    2:["bamai","到巴麦村看林地和山路","从村子往南看，公路在山脚拐向东南。路旁深色的斑块是林地。"]
   },
   "gangtuo-bags":{
-    1:["gangtuo-bridge","在新桥上游找老桥","沿江往西北看，第二道横跨江面的细线是老桥。再往上游找，岸边就是岗托村的红屋顶。"],
-    2:["gangtuo-village","从岗托村找对岸的河口","隔着江面，东北方向有一道狭窄的支谷。色曲从那里流出来，河口正对着村边的房子。"]
+    1:["gangtuo-bridge","从岗托新桥找老桥","沿江往西北看，另一道横跨江面的细线就是老桥。再往上游，岸边是一片红屋顶。"],
+    2:["gangtuo-village","从岗托村看对岸的河口","隔江往东北看，色曲从一道狭窄的山谷里流出来，正对着岗托村汇入金沙江。"]
   },
   "midui-depths":{
-    1:["midui-gate","在国道边找米堆沟口","沿着帕隆藏布浅色的河道找转弯处。米堆沟从南面伸到这里，谷底比两侧的山坡平缓。"],
-    2:["midui-lake","找光谢错靠近冰川的那一头","顺着褐色的水面往南看。2021 年量到的最深处就在南边，靠近当时的冰舌。"]
+    1:["midui-gate","在帕隆藏布江边找米堆沟口","沿着帕隆藏布浅色的河道找转弯处。米堆沟从南面伸到这里，谷底比两侧的山坡平缓。"],
+    2:["midui-lake","看光谢错靠近冰川的南岸","沿着褐色的湖面往南看。米堆冰川从西南方向绕过山脚，伸向湖边。"]
   },
   "benzilan-flood-silt":{
-    1:["benzilan","在奔子栏找跨江的桥","桥北，房屋密集在西岸。桥南，东岸的房屋顺着河弯铺开。"],
-    2:["yangtze-first-bend","在石鼓找江心的沙洲","江水向南流到石鼓，转向东北。沿着转弯后的水面看，浅色的沙洲把江水分成了几股。"]
+    1:["benzilan","在奔子栏找跨江的桥","桥北，房屋密集在西岸。到了桥南，东岸的房屋沿着河弯铺开。"],
+    2:["yangtze-first-bend","在石鼓找江心的沙洲","金沙江向南流到石鼓，转向东北。顺着转弯后的河道看，几片浅色的沙洲把江水分成了几股。"]
   },
   "dulong-portrait":{
-    1:["ugong","在怒江边找贡山县城","从怒江边往西看，几道深沟从县城背后伸进山里。"],
-    2:["dugong","从孔当找独龙江两岸","河湾东岸的一排排屋顶紧挨着江水。对岸，山坡上的树林一直长到水边。"],
-    3:["dizhengdang","沿独龙江往北到迪政当村","顺着江水往南看，河谷转过一个弯，两边的山脚又靠到了一起。"]
+    1:["ugong","看怒江边的贡山县城","从江边往西看，几道深沟从县城背后伸进山里。"],
+    2:["dugong","看孔当的河湾","东岸，一排排屋顶紧挨着江水。对岸山坡上的树林一直长到水边。"],
+    3:["dizhengdang","到独龙江上游看迪政当村","从村边顺流往南看，江水转了个弯，两岸的山脚又靠到了一起。"]
   },
   "shaxi-paving":{
-    1:["sideng-square","在四方街找东边的河弯","从屋顶密集的寺登村往东看。河道在村边拐了个弯，玉津桥就在四方街南边。"],
-    2:["beilong","隔着田地看北龙村和寺登村","把地图缩小一点。从北龙村往西南看，黑潓江穿过两村之间的田地。"]
+    1:["sideng-square","看寺登村东边的河弯","从四方街往东看，黑潓江贴着村边拐了个弯。玉津桥在四方街南边。"],
+    2:["beilong","隔着田野看两座村子","缩小地图，从北龙村往西南看。黑潓江从两村之间的田地里穿过。"]
   },
   "zhoucheng-knots":{
-    1:["zhoucheng","看苍山脚下的周城村","从村屋往西北看，山坡陡起来。缩小地图，往东看田地怎样铺向洱海。"]
+    1:["zhoucheng","看苍山脚下的周城村","村子西北，山坡陡了起来。缩小地图，往东看，田地一直铺到洱海边。"]
   },
   "ranwu-silt":{
-    1:["laigu","到来古村找冰舌前的湖","先把地图缩小，从村子往西北看。沿着冰面上弯曲的暗带往下游找，冰舌前方横着一片水。"],
-    2:["ranwu-lake","回到下游看然乌湖","沿湖往东南看，先是一段宽水面，到浅色滩地附近收成细细的水道，再往上游又宽了起来。"]
+    1:["laigu","到来古村找冰舌前的湖","先缩小地图，从来古村往西北看。沿着冰面上弯曲的暗带往下游找，冰舌前方横着一片水。"],
+    2:["ranwu-lake","回到下游看然乌湖","沿湖面往东南看，水面在浅色滩地旁收成窄窄的水道。再往上游看，湖面又渐渐宽了起来。"]
   },
   "baishuitai-layers":{
-    1:["baishuitai","在林间找白水台","缩小地图，从山林里那片亮白的坡地往东南看，沿谷底的田块找白地村。"]
+    1:["baishuitai","在林间找白水台","缩小地图，白水台是林间一片亮白的坡地。往东南看，沿着谷底的田地可以找到白地村。"]
   },
   "bipeng-streams":{
-    1:["longwang-hai","在龙王海找林带","沿湖岸往山坡上看。深绿的林地连成一片，山沟把林子分成一条条伸向高处的窄带。"]
+    1:["longwang-hai","从龙王海看两岸的林地","从湖岸往山坡上看，深绿的林子连成一片。再往高处，一道道山沟把林地分成了窄带。"]
   },
   "karuo-jar":{
-    1:["qamdo-town","从昌都城区认准澜沧江","先找两条河交汇的地方。顺着汇合后向南去的河道看，两岸的楼房在哪里开始稀疏？"],
-    2:["karuo","沿江看卡若镇旁的河谷","找到镇旁的河弯，沿江再往东南看。两面山坡向河边靠拢，房屋落在支沟敞开的地方。"]
+    1:["qamdo-town","在昌都市区找澜沧江","两条河从不同方向穿过街区，汇合后，澜沧江沿着两山之间的谷地向南流去。"],
+    2:["karuo","看卡若镇一带的河谷","从镇旁的河弯往东南看，山坡逼近江岸。支沟敞开的地方，聚着一片房屋。"]
   },
   "dege-printing-blocks":{
-    1:["dege-press","从印经院看县城的两条河谷","缩小地图，向西找支谷接上色曲河的地方。顺着色曲河往北看，街区一直伸到山脚下。"]
+    1:["dege-press","从印经院看德格县城的两条河谷","缩小地图，从印经院往西看，两条河谷在这里相接。沿色曲河向北，街区一直延伸到山脚下。"]
   },
   "zhimenda-fish":{
-    2:["zhimenda","看直门达桥下的河弯","找出横跨河面的公路桥。桥上游的河道沿山脚向东南流，到了桥边转向南。"]
+    2:["zhimenda","看直门达公路桥旁的河弯","找到公路桥上游的河道，顺水往下看，通天河贴着山脚流向东南，到了桥边转向南。"]
   },
   "lijiang-water":{
-    2:["lijiang-black-dragon","在古城北边找黑龙潭","先看潭边哪一侧紧挨山脚，再向西南看，大研古城的屋顶就在那边。","photo"]
+    2:["lijiang-black-dragon","在古城北边找黑龙潭","黑龙潭的一侧紧挨着山脚。从潭边往西南看，便是大研古城连成一片的屋顶。","photo"]
   },
   "laomudeng-names":{
-    1:["laomudeng","从老姆登村往西看","把地图缩小。村子的西边，山坡一直降到怒江岸边。河对岸又是一面陡坡。"],
-    3:["zhiziluo","到知子罗找旧县城","沿着山腰向北找老姆登。两处的房屋都聚在江面以上的缓坡上。"]
+    1:["laomudeng","从老姆登村往西看","缩小地图，山坡从村子一直伸到怒江边。隔着窄窄的江面，对岸又是一面陡坡。"],
+    3:["zhiziluo","从知子罗回望老姆登","沿山腰往北找老姆登，两处的房屋都聚在高出江面的缓坡上。"]
   },
   "lixiao-road":{
-    1:["bipeng-gate","在毕棚沟口辨认两条山谷","沟口往南，支谷通向毕棚沟。往西看，通往庄房村的谷地绕过了山脚。"],
+    1:["bipeng-gate","回到毕棚沟口看岔路","毕棚沟口在凉台沟口以东。往南看，山谷通向龙王海。往西看，理小路绕过山脚，通往庄房村。"],
     2:["lixiao-west","从小金洞口看大二普沟","雪坡夹着灰褐色的谷底，往西南，两边的山脚渐渐分开。"],
-    3:["danba-mouth","在丹巴找大小金川的汇口","图钉左上方有条窄谷，往上游一拐就转向东北，那是小金川来的方向。缩小地图，沿另一股水往西找丹巴县城。"]
+    3:["danba-mouth","在丹巴找大小金川的汇口","小金川从东北方的山谷流来，大金川从西边的丹巴县城绕过来。两河在山脚下汇合，向东南流去。"]
   },
   "tiger-leaping-gorge":{
-    1:["bendiwan","到本地湾看山腰的村子","先找坡上的屋顶，再往东南找江面。高路与江边的路隔着一道陡坡。"],
-    3:["tiger","沿江回到上虎跳","两岸石壁在这里靠得很近，江面收成一道窄槽。"]
+    1:["bendiwan","看本地湾的山坡","从屋顶往东南看，高路和江边的路之间隔着一道陡坡。"],
+    3:["tiger","看上虎跳的江面","两岸的岩壁在这里靠得很近，江面只剩下窄窄的一道。"]
   },
   "nujiang-villages":{
-    1:["nu-shimen","看石门关外的江面","从狭窄的峡口往东南看，沿江展开的平地就是丙中洛坝。"],
-    2:["wuli","在河弯里找雾里村","这幅卫星图每个像元约 10 米，能分出村旁的田块，很难看清古道。"],
-    3:["qiunatong","转进秋那桶的支谷","村子以南，支沟正好在怒江转弯处开口。"]
+    1:["nu-shimen","从石门关回望丙中洛坝","从狭窄的峡口往东南看，沿江展开的那片平地就是丙中洛坝。"],
+    2:["wuli","在河弯里找雾里村","这幅卫星图的网格间距约 10 米，能辨认村边的田块，很难看清崖壁上的古道。"],
+    3:["qiunatong","沿溪谷找秋那桶村","从村子沿山沟往南看，沟口就在怒江转弯的地方。"]
   },
   "banda-road":{
-    1:["yela-pass","在业拉山口找鞍部","山脊向两侧抬高，找一找路越过脊线之前的最后一道弯。"],
-    2:["nujiang-bends","顺着怒江七十二拐下山","从外侧弯头往回追，能把看似平行的几段路接起来。"],
-    3:["jianziwan-pass","回到川西看剪子弯山旧垭口","旧公路从山坡折上来，在山脊的缺口换到另一面。"]
+    1:["yela-pass","在业拉山口找鞍部","从公路越过山脊的地方向两侧看，山脊往两头渐渐升高。"],
+    2:["nujiang-bends","看怒江七十二拐的弯道","选一段浅色的路，沿着它绕过弯头，再往回看，折回来的那一段在山坡的什么位置？"],
+    3:["jianziwan-pass","看剪子弯山旧垭口","旧公路沿坡折返，到了山脊的缺口，才绕到山的另一边。"]
   },
   "siguniang-ridge":{
-    1:["maobiliang","站到猫鼻梁，认幺妹峰","从观景台望向幺妹峰，沿视线往右找三峰和二峰。"],
-    3:["siguniang-changping","从木骡子草甸看幺妹峰西壁","沿长坪沟往北，草甸东边的山坡陡然升高。"]
+    1:["maobiliang","从猫鼻梁望向幺妹峰","顺着观景虚线找到幺妹峰。沿山脊往南看，先是三峰，再是二峰。"],
+    3:["siguniang-changping","从木骡子草甸看幺妹峰西壁","沿长坪沟往北看，谷底在草甸一带变宽。往东看，山坡陡然升高。"]
   },
   "feilai-morning":{
     1:["feilai","从飞来寺隔江看雪山","顺着观景方向越过澜沧江，江对面是卡瓦格博向东伸出的山脊。"],
     2:["mingyong","跟着明永冰川往下看","把地图缩小一点。沿浅蓝色的轮廓往下游看，冰面从白色变成灰色，冰舌在山脚下拐了个弯。"]
   },
   "daocheng-sky":{
-    1:["xingyicuo","找兴伊措西南的窄地","在湖心认出几座小岛，再往西南看。两片弯弯曲曲的水面，中间只隔一道褐色的窄地。"],
-    3:["daocheng","沿傍河看稻城的街区","河道贴着县城北边拐过山脚。顺着河弯找，灰白的屋顶在哪一岸铺得最宽？"]
+    1:["xingyicuo","看兴伊措西南的湖岸","从湖心的小岛往西南看，两片水面之间，只隔着一道狭窄的褐色陆地。"],
+    3:["daocheng","沿傍河看稻城县城","河道沿着县城北边的山脚拐了个弯。顺着河弯看，两岸灰白色的屋顶，哪一边更密？"]
   },
   "jiegu-valleys":{
-    1:["yushu","看结古城里的两条河","沿着从南面进城的河往北，找到丁字形的汇口。往东看，河道和路一起转向东北。"],
-    2:["nangqen","沿香达镇的河汊找沙洲","在镇东找到宽阔的河床。把桥边的浅滩移到图中央，再放大看两侧的水道在哪里合拢。"],
-    3:["qamdo-town","在昌都找两河夹着的街区","从图钉往西南看，两排楼房在河边收成一个尖角。顺着澜沧江往南，街道又分到两岸。"]
+    1:["yushu","在结古找巴塘河与扎曲河的汇口","从城南沿巴塘河往北，在丁字形的汇口转向东看，公路和河道一起拐向东北。"],
+    2:["nangqen","沿香达镇的河汊找沙洲","把桥边的浅滩移到图中央，再放大看浅滩两侧的水道在哪里合拢。"],
+    3:["qamdo-town","在昌都找两河夹着的街区","从图钉往西南看，到了两河交汇的地方，沿街的两排楼房也靠在了一起。再往南，街道分列在澜沧江两岸。"]
   },
   "river-capture-evidence":{
-    1:["yangtze-first-bend","沿石鼓的江心沙洲转弯","江水从北面来，转向东北。弯道外侧的山脚几乎就贴着江面，内侧却留出了一整片田。"],
-    4:["yanyuan-basin","到盐源找平缓田野边上的峡口","沿着田间的河弯望向西南，两边的山脚把谷底夹得越来越窄。"]
+    1:["yangtze-first-bend","在石鼓看金沙江转弯","从江湾内侧的田地望向对岸，外侧的山脚几乎紧贴着江面。"],
+    4:["yanyuan-basin","看盐源盆地西南的峡口","顺着田间的河弯往西南看，两边的山脚把谷底夹得越来越窄。"]
   },
   "mountain-flood-chain":{
-    1:["meilong-mouth","隔着小金川河找阿娘寨的坡脚","主河道从东北向西南延伸。西北侧的支沟正对着东南岸的一片坡地。"]
+    1:["meilong-mouth","隔着小金川河找阿娘寨的坡脚","小金川河从东北流向西南。隔着河，西北岸是梅龙沟口，东南岸是阿娘寨。"]
   },
   "five-flower-water":{
-    1:["jiuzhai-panda","沿日则沟向上游看熊猫海","从照片里的两面山崖往下看，它们夹住的山谷通向五花海。"],
-    2:["five-flower-lake","顺日则沟回到五花海","从北侧湖岸往南看，湖湾伸入林中。顺着岸线找一找，哪几面山坡一直落到水边？"],
+    1:["jiuzhai-panda","沿日则沟向上游看熊猫海","顺着日则沟向南，五花海上游的山谷渐渐收窄，熊猫海就在两面山坡之间。"],
+    2:["five-flower-lake","顺日则沟回到五花海","从五花海北岸往南看，湖湾伸进了树林。"],
     3:["jiuzhai-shuzheng","到树正群海看分开的水面","沿树正沟找一道道深绿色的树带。浅蓝的水面在树带之间铺开，再往下游又分成几片。"]
   },
   "lakes-and-pools":{
-    1:["huanglong-five-color","去黄龙古寺上方找彩池","先找林间浅蓝色的池群，再看它西北边的黄龙古寺。把图缩小，池群和寺院都在两面山坡之间。"],
-    2:["jiuzhai-five-color","到林子里找九寨沟五彩池","顺着弯曲的公路找，路西边的林子里露出一小块浅蓝。再到上游看长海，两处水面之间隔着山坡。"],
-    3:["long-lake","回到上游看长海","把视野放宽，看看这片水怎样顺着山脚接连转了几道弯。"]
+    1:["huanglong-five-color","在黄龙古寺上方找五彩池","林间浅蓝色的池群西北边，是黄龙古寺。缩小地图，能看见两面山坡把彩池和寺院夹在中间。"],
+    2:["jiuzhai-five-color","在林间找九寨沟五彩池","顺着弯曲的公路看，路西边的树林里露出一小片浅蓝色的水面。"],
+    3:["long-lake","到五彩池上游看长海","缩小地图，沿狭长的湖面往南看，湖岸顺着山脚接连转了几道弯。"]
   },
   "cuopu-sisters":{
-    1:["cuopu-sisters","到树林里找姊妹湖","先认出较大的那片水，再向东北找，比它小得多的湖在林间只露出一点蓝。"],
-    2:["cuopu-lake","从林带往南看措普湖","从北岸的小湖往南看。到南岸，深色的林带让开了，水边留出一片浅褐色的草坝。"]
+    1:["cuopu-sisters","在措普湖北岸找姊妹湖","在林间找到较大的那片水面，再向东北看。另一座湖小得多，只在树丛里露出一点蓝。"],
+    2:["cuopu-lake","看措普湖南岸的草坝","从北岸的林带往南看，过了开阔的湖面，南岸水边有一片浅褐色的草地。"]
   },
   "lugu-shores":{
-    1:["lige-peninsula","从上方看里格半岛","从尽头的小山丘往北找，半岛最窄处，两道弧线几乎碰在一起。"],
-    2:["lugu-dacaohai","到大草海找分岔的水道","从草丛间的深色水面往东找，看看哪几条水道连在一起。"],
-    3:["lugu-goddess-bay","在山嘴旁找女神湾","沿着山嘴西北侧的岸线往南找，哪里向里凹出一个小湾？"]
+    1:["lige-peninsula","从空中看里格半岛","从尽头的小山丘往北看，找一找半岛接上北岸的那段窄地。"],
+    2:["lugu-dacaohai","到大草海找分岔的水道","顺着草丛间深色的水面往东看，几条细细的水道又连到了一起。"],
+    3:["lugu-goddess-bay","在后龙山西北侧找女神湾","沿着伸向西南的山嘴往南看，湖岸向里凹出一个小湾，湾口朝西。"]
   },
   "hailuogou-monitoring":{
     1:["hailuo","跟着海螺沟冰舌转个弯","缩小地图，从白色的冰瀑布往谷底看。冰舌一点点收窄，到了转弯处，冰和碎石已经很难凭颜色分开。"],
     2:["gongga","回到贡嘎主峰，找东侧的冰川谷","从主峰东侧往下看，几条山脊把冰分隔开来。海螺沟在其中一道深谷里。"]
   },
   "forest-line-observations":{
-    2:["hailuo","顺着海螺沟看谷底的林缘","缩小地图，沿冰舌往下游找。过了冰舌末端，灰白色的河滩在两片深色的林坡之间拐了个弯。"]
+    2:["hailuo","看海螺沟冰舌下方的河滩","缩小地图，沿冰舌往下游看。过了冰舌末端，灰白色的河滩在两片深色的林坡之间拐了个弯。"]
   },
   "seasonal-wetlands":{
-    2:["napa","看纳帕海南北两头的湖岸","从北端夹在山脚间的窄水面往南看，湖盆渐宽，深色的水面到了南边，分出许多细岔。"]
+    2:["napa","看纳帕海南北两头的湖岸","北端的水面夹在山脚之间。往南看，湖盆渐渐敞开，深色的水面分出许多细岔。"]
   },
   "pedicularis-buzz":{
     1:["yulong","从扇子陡往下看林坡","缩小地图，从主峰往东看。雪坡分成几道，伸进山腰深色的林地。"]
   },
   "yushu-otters":{
-    1:["yushu","看结古的两条河在哪里相会","从城南沿着巴塘河向北看，另一条河从西边穿过街区，两河汇合后往东流进山谷。"]
+    1:["yushu","在结古找两河汇合处","从城南顺着河道往北看，另一条河从西边的街区穿过来。两河汇合后，河水向东流进山谷。"]
   },
   "nixi-black-pottery":{
     1:["tangdui","找汤堆村谷底的房屋","村子东边的公路在山坡上折了几道弯。往坡下看，屋顶聚在两片林地之间。"]
   },
   "salt-and-caravan-valleys":{
-    1:["upper-yanjing","从上盐井村找江岸","从村屋往西下坡，找到两山之间的深槽。澜沧江就在槽底绕过山脚。"],
-    2:["salt","对照澜沧江两岸的谷坡","沿澜沧江找河弯，比较两岸的坡脚，哪里紧挨着水面，哪里留出一片缓地？"]
+    1:["upper-yanjing","从上盐井村看澜沧江","从村屋往西，沿坡往下看。两山之间，澜沧江正绕过山脚。"],
+    2:["salt","看澜沧江两岸的山坡","顺着河弯看，有些地方山脚紧贴江面，有些地方江岸上还留着一片缓坡。"]
   },
   "cizhong-wine-labels":{
-    1:["cizhong","看桥西头的茨中村","沿西岸往南看，过了村子，山脚又贴近了水面。"]
+    1:["cizhong","找茨中大桥西头的村子","顺着澜沧江西岸往南看，过了茨中村，山脚又紧贴着江面了。"]
   }
 };

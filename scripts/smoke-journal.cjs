@@ -109,7 +109,12 @@ async function checkChart(view){
   assert.match(await chart.locator('figcaption').textContent(),/中度分解有机层厚度.*厘米/);
   assert.match(await chart.locator('small').textContent(),/3 个样方.*均值.*标准差/);
   assert.deepEqual(await chart.locator('.field-scale span').allTextContents(),['0','1','2','3','4','5']);
-  assert.equal(await chart.locator('a').getAttribute('href'),'https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/');
+  const refs=chart.locator('a');
+  assert.deepEqual(await refs.evaluateAll(links=>links.map(link=>link.href)),[
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC11789653/','https://creativecommons.org/licenses/by/4.0/'
+  ]);
+  assert.match(await refs.first().innerText(),/Yang、Luo、Shu、Hu、Tang、Li.*PeerJ.*表 1 重绘/);
+  assert.equal(await refs.last().innerText(),'CC BY 4.0');
   const rows=await chart.locator('.field-track').evaluateAll(nodes=>nodes.map(node=>{
     const bar=getComputedStyle(node,'::before'),error=getComputedStyle(node,'::after');
     const fraction=v=>parseFloat(v)/node.getBoundingClientRect().width;
@@ -133,10 +138,17 @@ async function check(browser,width){
   page.setDefaultTimeout(20000);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.goto(base+routes.get('zhimenda-fish'),{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#hengduan-atlas:not([data-atlas-loading])');
   const view=page.locator('#ha-column-view');
   const press=node=>mobile?node.tap():node.click();
+  const direct=view.locator('.journal-tools [data-primary-back]');
+  const reach='#group=sanjiangyuan&member=zhimenda&detail=1';
+  await direct.waitFor();
+  assert.equal(await direct.getAttribute('aria-label'),'看直门达河段');
+  await press(direct);
+  await page.waitForFunction(hash=>location.hash===hash&&history.state?.atlas?.route===hash,reach);
+  assert.equal(await page.evaluate(()=>history.state.atlas.map.groupMember),'zhimenda');
   let count=0,links=0,figures=0;
   for(const {articles} of Object.values(library))for(const article of articles){
     const {id,title,summary,sections,image,fieldChart,fieldProfile,fieldPhotos,fieldReferences,sources,related=[]}=article;
@@ -144,6 +156,12 @@ async function check(browser,width){
     await page.waitForFunction(title=>document.querySelector('#ha-column-title').textContent===title,title);
     if(mobile&&!await page.locator('[data-long-read]').count())await press(page.locator('.journal-tools button:last-child'));
     await view.waitFor();
+    if(id==='zhimenda-fish'||id==='chola-roadmen'){
+      const label=id==='zhimenda-fish'?'看直门达河段':'看雀儿山隧道东端';
+      assert.equal(await direct.getAttribute('aria-label'),label);
+      assert.equal(await direct.innerText(),label);
+      assert.ok(await direct.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
     assert.equal(await view.locator('#ha-column-deck').textContent(),summary,id);
     assert.deepEqual(await view.locator('.column-section>h2').allTextContents(),Array.from(sections,s=>s[0]),id);
     assert.deepEqual(await view.locator('.column-section>p').allTextContents(),Array.from(sections).flatMap(s=>s[1]),id);

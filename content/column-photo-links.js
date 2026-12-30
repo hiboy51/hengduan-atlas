@@ -2,7 +2,7 @@ const columnPhotoLinks={
   "daocheng-sky": {
     "2": {
       "role": "illustration",
-      "title": "航拍「拉索」的三片池顶（从首张署名照片起数，第 7 图）",
+      "title": "俯看「拉索」，三座水池上覆盖着银灰色的屋顶（从首张署名照片起数，第 7 图）",
       "source": "刘坤 · 新华社",
       "url": "https://www.news.cn/tech/20251118/133b695d78e748af9070d261c8958f42/c.html",
       "takenOn": "2025-10-28",
@@ -42,7 +42,7 @@ const columnPhotoLinks={
       "takenOn": "2024-11-02",
       "dateEvidence": "2024 年 11 月 3 日组图第 6 页，图注直接给出 11 月 2 日、德格印经院、使用院藏印版印刷和拍摄人。",
       "role": "illustration",
-      "title": "印版上方，工人正把纸揭起来（第 6 图）"
+      "title": "工人正从印版上揭起一张纸（第 6 图）"
     }
   },
   "zhimenda-fish": {
@@ -52,7 +52,7 @@ const columnPhotoLinks={
       "takenOn": "2025-07-27",
       "dateEvidence": "首段和次段明确本年 7 月 27 日下午通天河直门达河段开展采样，紧接当日观察，图注为刚孵化不久的高原特有鱼类。",
       "role": "illustration",
-      "title": "手套指向白色网面上的小鱼（第 2 图）"
+      "title": "戴着手套的手指向白色网面上的小鱼（第 2 图）"
     }
   },
   "lijiang-water": {
@@ -126,7 +126,7 @@ const columnPhotoLinks={
   "gangtuo-bags": {
     "2": {
       "role": "illustration",
-      "title": "一条绿带子从黄袋子旁垂到车架边（「从“佳话”到“家常”」第 2 图）",
+      "title": "黄袋子旁，一条绿色带子垂到车架边（「从“佳话”到“家常”」第 2 图）",
       "source": "党黎 · 新华社",
       "url": "https://www.news.cn/20260329/c82a0c1c039b496e99f99ca96f1cc7ff/c.html",
       "takenOn": "2026-02-08",
@@ -172,7 +172,7 @@ const columnPhotoLinks={
     },
     "2": {
       "role": "illustration",
-      "title": "蒹葭在新华村拍下的银匠，正对着木墩上的夹具举锤。原帖未注明他的姓名（正文第 18 图）",
+      "title": "新华村，一位银匠对着木墩上的夹具举起锤子。原帖未注明他的姓名（正文第 18 图）",
       "source": "蒹葭 · 美篇",
       "url": "https://www.meipian.cn/5fpr31bq",
       "takenOn": "2025-08-07",
@@ -210,7 +210,7 @@ const columnPhotoLinks={
   "xiaojin-stitches": {
     "2": {
       "role": "illustration",
-      "title": "合影背后的展柜里，一排圆形花样各装一框（正文第 2 图）",
+      "title": "合影中，人们身后的展柜里摆着一排圆形花样，每个花样各装一框（正文第 2 图）",
       "source": "甲央卓玛、李媛 · 乐山师范学院马克思主义学院",
       "url": "https://mkszyxy.lsnu.edu.cn/info/1124/1762.htm",
       "takenOn": "2025-08-25/2025-08-28",

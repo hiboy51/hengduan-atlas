@@ -123,7 +123,7 @@ function landmarkCategoryText(id){
 /* @include src/map/elevations.js */
 /* @include data/text-sources.json */
 /* @include-line content/landmark-geography.js */
-const principalRivers=[["367","岷江","长江上游支流，大渡河在乐山汇入岷江。",[103.57,31.47]],["309","大渡河","经川西高山峡谷，在乐山汇入岷江。",[102.19,29.63]],["540","雅砻江","上游部分河段流经大雪山与沙鲁里山之间，在攀枝花汇入金沙江。",[101.1,29.62]],["15","金沙江","长江上游，在宜宾与岷江汇合后，干流通常称长江。",[99.03,29.61]],["40","澜沧江","出境后称湄公河，流入南海。",[98.59,28.26]],["146","怒江","出境后称萨尔温江，流入安达曼海。",[98.8,27.83]]];
+const principalRivers=[["367","岷江","岷江在乐山接纳大渡河，到宜宾与金沙江汇合。",[103.57,31.47]],["309","大渡河","大渡河穿过川西的高山峡谷，在乐山汇入岷江。",[102.19,29.63]],["540","雅砻江","雅砻江从沙鲁里山和大雪山之间流过，到攀枝花汇入金沙江。",[101.1,29.62]],["15","金沙江","金沙江是长江的上游。在宜宾和岷江汇合以后，干流通常就叫长江。",[99.03,29.61]],["40","澜沧江","出境后称湄公河，流入南海。",[98.59,28.26]],["146","怒江","出境后称萨尔温江，流入安达曼海。",[98.8,27.83]]];
 const ridgeRiverPalette=['#efd0ff','#88daff','#a6e679','#ffd063','#4fe8d3','#81aaff'];
 /* @include-line data/vectors/principal-rivers.js */
 const researchAreaAnchors=[["北缘","昌都—德格—马尔康—若尔盖",[102.96,33.58],"若尔盖"],["西缘","类乌齐—察隅—腾冲",[98.5,25.02],"腾冲"],["南缘","保山—南涧—攀枝花—寻甸以北",[101.72,26.58],"攀枝花"],["东缘","文县—北川—都江堰—天全—永善—会泽以西",[103.62,31.0],"都江堰"]];
@@ -298,13 +298,13 @@ chapters.life[7]=placeCamera('milk');
 chapters.people[7]=[...uv(98.86,28.87),2.9,.12];
 chapters.ice[7]=placeCamera('hailuo');
 chapters.overview[3]='拖动旋转，滚轮或双指缩放，右键拖动或双指平移。';
-chapters.relief[3]='移动剖切线，比较谷底和山脊的海拔。';
+chapters.relief[3]='南北移动剖面线，比较谷底和山脊的海拔。';
 chapters.rivers[3]='选一条江，顺流看它在哪里转弯。';
-chapters.climate[3]='移动滑块可高亮指定海拔。植被和雪线还会随坡向、地点及季节变化。';
+chapters.climate[3]='拖动滑块，看同一海拔的地方分布在哪些山坡上。植被和雪线还受坡向、地点和季节的影响。';
 chapters.life[3]='俯视亚丁的高山谷地与湖盆。';
-chapters.people[3]='顺着澜沧江找盐井，再看两岸哪里有平地可铺盐田。';
+chapters.people[3]='沿澜沧江找到芒康盐井，看看盐田架在岸边什么地方。';
 chapters.ice[3]='冰蓝色线条是开放街图收录的冰川轮廓。';
-chapters.relief[2]='河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。';
+chapters.relief[2]='沿剖面从西往东看，雅砻江谷地两边是沙鲁里山和大雪山。剖面上的海拔由间距约 2.2 公里的地形网格估算。';
 function terrainSourceText(area,real=false){
   const group=state.group&&selectedGroup();
   const place=state.place||(state.groupDetail&&selectedGroupMember()?.place);
@@ -556,22 +556,22 @@ const mediaDialog=root.querySelector('#ha-media');
 const diagramParts={
   life:{
     title:'山脊、深谷与生境',
-    caption:'概念剖面。高山生境可能被低海拔河谷分隔，低处河谷也可以成为其他物种的迁移通道。',
+    caption:'地形剖面示意。深谷把相邻山头的高山草甸隔开。有些物种却能沿着河谷迁移。',
     labels:['高山草甸','河谷与水体','高山碎石坡']
   },
   climate:{
     title:'从谷底到冰雪带',
-    caption:'以山地高度带作机制示意，各带边界会随水热条件与坡向而变。',
+    caption:'山地垂直带示意。森林的上界、冰雪带的下界，都随水分、气温和坡向而变。',
     labels:['河谷','山地森林','高山植被','冰雪带']
   },
   people:{
     title:'沿河与翻山',
-    caption:'路径原理图。沿河路线受河道及谷壁限制，翻山路线往往要寻找坡度较缓的山口。',
+    caption:'路线示意。沿河走，路要从河岸和陡崖之间穿过。翻山时，人们往往选坡度较缓的山口。',
     labels:['谷地通道','渡点','山口']
   },
   ice:{
     title:'冰川怎样流动',
-    caption:'机制示意。冰体沿谷地向下运动；冰川末端在一段时期内仍可能向上游退缩。',
+    caption:'冰川运动示意。冰体沿山谷向下流动。冰川的末端却可能向上游退缩。',
     labels:['积累区','冰体向下游流动','消融区']
   }
 };
@@ -1455,7 +1455,7 @@ function renderAtlasArticle(story,place){
     if(place==='gongga'){
       const observe=document.createElement('section');
       observe.className='article-passage observation';
-      observe.innerHTML='<h2>一座山，两条冰川谷</h2><p>从主峰往东看，海螺沟与北面的燕子沟之间隔着一道山脊。沿两条谷地往下，能看到高处连片的冰雪逐渐收窄成冰舌。</p>';
+      observe.innerHTML='<h2>一座山，两条冰川谷</h2><p>贡嘎山东坡有两条相邻的山谷，北边是燕子沟，南边是海螺沟，中间隔着一道山脊。顺着山谷往下看，高处连成一片的冰雪渐渐收窄，各伸出一条冰舌。</p>';
       host.append(observe);
       /* @mobile if(offlineStalePlaces.has(place))observe.remove(); */
     }
@@ -1471,7 +1471,7 @@ function renderAtlasArticle(story,place){
       references.append(heading,sourceReference(addition.source,label));
       if(addition.backgroundSource){
         const background=addition.backgroundLabel||(addition.backgroundSource.includes('earth-search.aws.element84.com')?
-          'Sentinel-2 · 地标所在图幅':'地理资料');
+          'Sentinel-2 · 地标所在图幅':addition.backgroundSource.includes('openstreetmap.org')?'OpenStreetMap · 地图定位':'地理资料');
         references.append(sourceReference(addition.backgroundSource,background));
       }
       if(addition.travelRole){
@@ -1531,9 +1531,9 @@ function renderAtlasArticle(story,place){
     landmark.append(visit);
 
     const narrative=document.createElement('div');
-    narrative.innerHTML='<section class="article-passage"><h2>横穿七脉六江</h2><p>青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。</p></section>';
-    guide.querySelector('h2').textContent='从江谷到贡嘎雪峰';
-    guide.querySelector('p').textContent='雅砻江和大渡河之间，大雪山的主峰是贡嘎。东坡高处的积雪压实成冰，顺着海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。';
+    narrative.innerHTML='<section class="article-passage"><h2>三条江的下游</h2><p>金沙江是长江的上游。从石鼓往下，江水绕过几道山岭，转向东流，最后随长江流入东海。西边的两条江继续向南。澜沧江出境后叫湄公河，流入南海。怒江出境后叫萨尔温江，流入安达曼海。</p></section>';
+    guide.querySelector('h2').textContent='横穿七脉六江';
+    guide.querySelector('p').textContent='横断山脉位于青藏高原东南缘，纵贯川西、藏东南和滇西北。山岭大多南北延伸，江水沿着岭间的河谷不断下切。从金沙江往东，翻过沙鲁里山，下到雅砻江边，隔江就是大雪山。主峰贡嘎山的东坡上，积雪在高处压实成冰。冰川顺着海螺沟缓缓下移，冰舌一直伸到两侧的森林之间。';
     const scope=document.createElement('details');
     scope.innerHTML='<summary>地图范围与划分依据</summary>';
     const bounds=document.createElement('p');
@@ -1946,7 +1946,7 @@ function renderReferencePreview(){
       tag.textContent=reach?(reach.name||riverNames[reach.river]):label;
       if(reach) setGeographicText(title,article.title);
       else title.textContent=article.title;
-      // Let the opening question start on its own line when both sentences fit.
+      // Start the second sentence of the overview on its own line.
       const pause=article.lead.indexOf('。')+1;
       if(!reach&&state.story==='overview'&&pause&&pause<article.lead.length){
         description.replaceChildren(article.lead.slice(0,pause),document.createElement('br'),article.lead.slice(pause));

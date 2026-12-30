@@ -141,14 +141,14 @@ function updateSaddleUI(){
   saddleFoot.hidden=!data;
   if(!data){
     saddleTitle.textContent='看山口周边';
-    saddleIntro.textContent='两侧山肩之间的低处就是鞍部。这里的高程网格间距约 30 米，难以辨清鞍部的具体位置。';
+    saddleIntro.textContent='两侧山肩之间的低处叫鞍部。这里的高程网格间距约 30 米，难以确定鞍部的位置。';
     return;
   }
   saddleTitle.textContent='垭口的两条地形剖面';
   const landmark=catalogAdditions[id]||groupCloseup();
   saddleIntro.textContent=id==='haizi-mountain'?'南北两侧的山坡之间有一道浅鞍部。图钉标在国道 318 上，公路从鞍部北侧经过。':
-    id==='maerke-pass'?'从图钉沿公路往西北看，路在两侧山肩之间转向西，穿过一处宽缓的凹口。':
-    '从山脊上看，鞍部是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。';
+    id==='maerke-pass'?'从图钉沿公路往西北看，公路在两侧山肩之间转向西，穿过一道宽缓的凹口。':
+    '顺着山脊走，到了鞍部，脚下比两边低。从一侧山谷翻到另一侧，鞍部却是途中要越过的高处。';
   saddleFoot.textContent=data.offset?'剖面中心在图钉'+saddleSide(data.center,landmark.point)+'约 '+data.offset+' 米处。':
     '两条剖面都穿过图钉。';
   /* @web */

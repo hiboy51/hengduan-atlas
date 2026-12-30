@@ -1,0 +1,1146 @@
+id	类别	来源	原文或模板	状态
+scripts/build.py#构建注入/img.atlas-startup-image/@alt/1	无障碍	scripts/build.py:232	横断山脉地形总览预览	有输出入口 · 未审
+src/appearance.js#apply/label/literal/1	代码候选	src/appearance.js:14	夜航三江	候选 · 未审
+src/appearance.js#apply/label/literal/2	代码候选	src/appearance.js:14	山河长卷	候选 · 未审
+src/appearance.js#apply/toggle.title/1	页面属性	src/appearance.js:15	切换主题 · ⟦preference==='system'?'跟随系统，':''⟧⟦label⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/syncFullscreen/name/literal/1	代码候选	src/atlas.js:35	退出全屏	候选 · 未审
+src/atlas.js#startAtlas/syncFullscreen/name/literal/2	代码候选	src/atlas.js:35	全屏地图	候选 · 未审
+src/atlas.js#startAtlas/syncFullscreen/fullscreenButton.querySelector('.map-fullscreen-label').textContent/1	运行期文字	src/atlas.js:36	name	动态引用 · 未审
+src/atlas.js#startAtlas/syncFullscreen/fullscreenButton.setAttribute/@aria-label/1	无障碍	src/atlas.js:37	name	动态引用 · 未审
+src/atlas.js#startAtlas/syncFullscreen/fullscreenButton.title/1	页面属性	src/atlas.js:38	name	动态引用 · 未审
+src/atlas.js#startAtlas/fullscreenStatus.textContent/1	运行期文字	src/atlas.js:59	当前浏览器不支持网页全屏。	有输出入口 · 未审
+src/atlas.js#startAtlas/fullscreenStatus.textContent/2	运行期文字	src/atlas.js:72	浏览器未能切换全屏，请重试。	有输出入口 · 未审
+src/atlas.js#startAtlas/regionLabels/literal/1	代码候选	src/atlas.js:86	青藏高原东缘	候选 · 未审
+src/atlas.js#startAtlas/regionLabels/literal/2	代码候选	src/atlas.js:87	川西	候选 · 未审
+src/atlas.js#startAtlas/regionLabels/literal/3	代码候选	src/atlas.js:88	滇西北	候选 · 未审
+src/atlas.js#startAtlas/regionLabels/node.textContent/1	运行期文字	src/atlas.js:91	text	动态引用 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/1	代码候选	src/atlas.js:126	岷江	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/2	代码候选	src/atlas.js:126	长江上游支流，大渡河在乐山汇入岷江。	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/3	代码候选	src/atlas.js:126	大渡河	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/4	代码候选	src/atlas.js:126	经川西高山峡谷，在乐山汇入岷江。	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/5	代码候选	src/atlas.js:126	雅砻江	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/6	代码候选	src/atlas.js:126	上游部分河段流经大雪山与沙鲁里山之间，在攀枝花汇入金沙江。	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/7	代码候选	src/atlas.js:126	金沙江	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/8	代码候选	src/atlas.js:126	长江上游，在宜宾与岷江汇合后，干流通常称长江。	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/9	代码候选	src/atlas.js:126	澜沧江	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/10	代码候选	src/atlas.js:126	出境后称湄公河，流入南海。	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/11	代码候选	src/atlas.js:126	怒江	候选 · 未审
+src/atlas.js#startAtlas/principalRivers/literal/12	代码候选	src/atlas.js:126	出境后称萨尔温江，流入安达曼海。	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/1	代码候选	src/atlas.js:129	北缘	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/2	代码候选	src/atlas.js:129	昌都—德格—马尔康—若尔盖	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/3	代码候选	src/atlas.js:129	若尔盖	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/4	代码候选	src/atlas.js:129	西缘	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/5	代码候选	src/atlas.js:129	类乌齐—察隅—腾冲	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/6	代码候选	src/atlas.js:129	腾冲	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/7	代码候选	src/atlas.js:129	南缘	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/8	代码候选	src/atlas.js:129	保山—南涧—攀枝花—寻甸以北	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/9	代码候选	src/atlas.js:129	攀枝花	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/10	代码候选	src/atlas.js:129	东缘	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/11	代码候选	src/atlas.js:129	文县—北川—都江堰—天全—永善—会泽以西	候选 · 未审
+src/atlas.js#startAtlas/researchAreaAnchors/literal/12	代码候选	src/atlas.js:129	都江堰	候选 · 未审
+src/atlas.js#startAtlas/literal/1	代码候选	src/atlas.js:300	拖动旋转，滚轮或双指缩放，右键拖动或双指平移。	候选 · 未审
+src/atlas.js#startAtlas/literal/2	代码候选	src/atlas.js:301	移动剖切线，比较谷底和山脊的海拔。	候选 · 未审
+src/atlas.js#startAtlas/literal/3	代码候选	src/atlas.js:302	选一条江，顺流看它在哪里转弯。	候选 · 未审
+src/atlas.js#startAtlas/literal/4	代码候选	src/atlas.js:303	移动滑块可高亮指定海拔。植被和雪线还会随坡向、地点及季节变化。	候选 · 未审
+src/atlas.js#startAtlas/literal/5	代码候选	src/atlas.js:304	俯视亚丁的高山谷地与湖盆。	候选 · 未审
+src/atlas.js#startAtlas/literal/6	代码候选	src/atlas.js:305	顺着澜沧江找盐井，再看两岸哪里有平地可铺盐田。	候选 · 未审
+src/atlas.js#startAtlas/literal/7	代码候选	src/atlas.js:306	冰蓝色线条是开放街图收录的冰川轮廓。	候选 · 未审
+src/atlas.js#startAtlas/literal/8	代码候选	src/atlas.js:307	河流沿山谷向下侵蚀，而构造活动塑造地表高低。拖动剖切线，从真实高程读取谷底、两侧山岭与局部高差。	候选 · 未审
+src/atlas.js#startAtlas/terrainSourceText/literal/1	代码候选	src/atlas.js:313	· 网格约	候选 · 未审
+src/atlas.js#startAtlas/terrainSourceText/literal/2	代码候选	src/atlas.js:313	公里	候选 · 未审
+src/atlas.js#startAtlas/terrainSourceText/literal/3	代码候选	src/atlas.js:313	米	候选 · 未审
+src/atlas.js#startAtlas/terrainSourceText/literal/4	代码候选	src/atlas.js:313	· 高程 1×	候选 · 未审
+src/atlas.js#startAtlas/makeButton/symbol.textContent/1	运行期文字	src/atlas.js:510	types[place[1]][1]	动态引用 · 未审
+src/atlas.js#startAtlas/makeButton/labels.textContent/1	运行期文字	src/atlas.js:518	landmarkCategoryText(id)	动态引用 · 未审
+src/atlas.js#startAtlas/makeButton/button.textContent/1	运行期文字	src/atlas.js:521	place[0]	动态引用 · 未审
+src/atlas.js#startAtlas/satellitePlate/alt/literal/1	代码候选	src/atlas.js:545	（卫星图）	候选 · 未审
+src/atlas.js#startAtlas/satellitePlate/author/literal/1	代码候选	src/atlas.js:545	米	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/title/literal/1	代码候选	src/atlas.js:558	山脊、深谷与生境	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/caption/literal/1	代码候选	src/atlas.js:559	概念剖面。高山生境可能被低海拔河谷分隔，低处河谷也可以成为其他物种的迁移通道。	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/1	代码候选	src/atlas.js:560	高山草甸	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/2	代码候选	src/atlas.js:560	河谷与水体	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/3	代码候选	src/atlas.js:560	高山碎石坡	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/title/literal/2	代码候选	src/atlas.js:563	从谷底到冰雪带	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/caption/literal/2	代码候选	src/atlas.js:564	以山地高度带作机制示意，各带边界会随水热条件与坡向而变。	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/4	代码候选	src/atlas.js:565	河谷	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/5	代码候选	src/atlas.js:565	山地森林	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/6	代码候选	src/atlas.js:565	高山植被	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/7	代码候选	src/atlas.js:565	冰雪带	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/title/literal/3	代码候选	src/atlas.js:568	沿河与翻山	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/caption/literal/3	代码候选	src/atlas.js:569	路径原理图。沿河路线受河道及谷壁限制，翻山路线往往要寻找坡度较缓的山口。	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/8	代码候选	src/atlas.js:570	谷地通道	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/9	代码候选	src/atlas.js:570	渡点	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/10	代码候选	src/atlas.js:570	山口	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/title/literal/4	代码候选	src/atlas.js:573	冰川怎样流动	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/caption/literal/4	代码候选	src/atlas.js:574	机制示意。冰体沿谷地向下运动；冰川末端在一段时期内仍可能向上游退缩。	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/11	代码候选	src/atlas.js:575	积累区	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/12	代码候选	src/atlas.js:575	冰体向下游流动	候选 · 未审
+src/atlas.js#startAtlas/diagramParts/labels/literal/13	代码候选	src/atlas.js:575	消融区	候选 · 未审
+src/atlas.js#startAtlas/diagram/annotate/context.fillText/1	画布标注	src/atlas.js:599	label	动态引用 · 未审
+src/atlas.js#startAtlas/diagram/context.fillText/1	画布标注	src/atlas.js:601	title	动态引用 · 未审
+src/atlas.js#startAtlas/renderStationPhotos/literal/1	代码候选	src/atlas.js:653	景点与观景实拍	候选 · 未审
+src/atlas.js#startAtlas/renderStationPhotos/landscape/literal/1	代码候选	src/atlas.js:656	山景实拍	候选 · 未审
+src/atlas.js#startAtlas/renderStationPhotos/literal/2	代码候选	src/atlas.js:659	景点实拍	候选 · 未审
+src/atlas.js#startAtlas/renderStationPhotos/literal/3	代码候选	src/atlas.js:659	地标实拍	候选 · 未审
+src/atlas.js#startAtlas/renderStationPhotos/literal/4	代码候选	src/atlas.js:660	观景实拍	候选 · 未审
+src/atlas.js#startAtlas/pairPhotos/label/index.textContent/1	运行期文字	src/atlas.js:679	number	动态引用 · 未审
+src/atlas.js#startAtlas/pairPhotos/label/type.textContent/1	运行期文字	src/atlas.js:680	source	动态引用 · 未审
+src/atlas.js#startAtlas/pairPhotos/label/name.textContent/1	运行期文字	src/atlas.js:681	title	动态引用 · 未审
+src/atlas.js#startAtlas/pairPhotos/literal/1	代码候选	src/atlas.js:686	图集大图	候选 · 未审
+src/atlas.js#startAtlas/pairPhotos/first.setAttribute/@aria-label/1	无障碍	src/atlas.js:687	01 ⟦left⟧，⟦first.getAttribute('aria-label')⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/pairPhotos/action.setAttribute/@aria-label/1	无障碍	src/atlas.js:696	02 ⟦right⟧，⟦action.getAttribute('aria-label')⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/pairPhotos/action.setAttribute/@aria-label/2	无障碍	src/atlas.js:703	02 ⟦right⟧，查看实拍：⟦second.caption⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/pairPhotos/literal/2	代码候选	src/atlas.js:710	原站照片	候选 · 未审
+src/atlas.js#startAtlas/pairPhotos/literal/3	代码候选	src/atlas.js:710	图集大图	候选 · 未审
+src/atlas.js#startAtlas/pairPhotos/literal/4	代码候选	src/atlas.js:712	图集大图	候选 · 未审
+src/atlas.js#startAtlas/sourceReference/cite.textContent/1	运行期文字	src/atlas.js:721	[label,!label.includes(publisher)&&publisher,day].filter(Boolean).join(' · ')	动态引用 · 未审
+src/atlas.js#startAtlas/sourceReference/link.textContent/1	运行期文字	src/atlas.js:727	label	动态引用 · 未审
+src/atlas.js#startAtlas/sourceReference/offlineCredit/1	运行期文字	src/atlas.js:734	label	动态引用 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/text.textContent/1	运行期文字	src/atlas.js:750	label||title	动态引用 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/kind/literal/1	代码候选	src/atlas.js:762	地点与观景照	候选 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/kind/literal/2	代码候选	src/atlas.js:762	观景照	候选 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/kind/literal/3	代码候选	src/atlas.js:762	插图	候选 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/kind/literal/4	代码候选	src/atlas.js:762	地点照	候选 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/meta.textContent/1	运行期文字	src/atlas.js:768	⟦section&&!reader?'第 '+section+' 节 · ':''⟧⟦kind⟧ · ⟦detail⟧⟦source⟧ ·	有输出入口 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/time.textContent/1	运行期文字	src/atlas.js:771	day	动态引用 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/meta.append/1	运行期文字	src/atlas.js:772	至	有输出入口 · 未审
+src/atlas.js#startAtlas/appendPhotoSources/link.setAttribute/@aria-label/1	无障碍	src/atlas.js:776	⟦Array.from(link.children,n=>n.textContent).join('，')⟧⟦reader?'（弹窗看原文照片）':'（新标签页打开）'⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/action.setAttribute/@aria-label/1	无障碍	src/atlas.js:790	⟦data.satellite?'查看卫星图：':'查看实拍：'⟧⟦data.caption⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/img.alt/1	无障碍	src/atlas.js:794	data.alt	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/original.textContent/1	运行期文字	src/atlas.js:810	⟦data.author⟧ · ⟦photoSourceLabel(data)⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/original.title/1	页面属性	src/atlas.js:812	data.title	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/licence.textContent/1	运行期文字	src/atlas.js:814	data.license	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/offlineCredit/1	运行期文字	src/atlas.js:817	⟦data.author⟧ · ⟦photoSourceLabel(data)⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/original.title/2	页面属性	src/atlas.js:818	data.title	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/licence/offlineCredit/1	运行期文字	src/atlas.js:819	data.license	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/label.textContent/1	运行期文字	src/atlas.js:823	role	动态引用 · 未审
+src/atlas.js#startAtlas/photoFigure/credit.append/1	运行期文字	src/atlas.js:829	data.satellite?' · 卫星图':' · '+data.takenOn+photoCopyNote(data)	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/full.textContent/1	运行期文字	src/atlas.js:835	查看在线原片	有输出入口 · 未审
+src/atlas.js#startAtlas/photoFigure/full.setAttribute/@aria-label/1	无障碍	src/atlas.js:837	查看在线原片，⟦data.caption⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/diagramFigure/image.setAttribute/@aria-label/1	无障碍	src/atlas.js:853	⟦info.title⟧。⟦info.labels.join('、')⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/diagramFigure/caption.textContent/1	运行期文字	src/atlas.js:856	info.caption	动态引用 · 未审
+src/atlas.js#startAtlas/riverNames/15/literal/1	代码候选	src/atlas.js:862	金沙江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/35/literal/1	代码候选	src/atlas.js:862	澜沧江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/40/literal/1	代码候选	src/atlas.js:862	澜沧江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/125/literal/1	代码候选	src/atlas.js:862	独龙江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/134/literal/1	代码候选	src/atlas.js:862	怒江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/146/literal/1	代码候选	src/atlas.js:862	怒江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/309/literal/1	代码候选	src/atlas.js:862	大渡河	候选 · 未审
+src/atlas.js#startAtlas/riverNames/367/literal/1	代码候选	src/atlas.js:862	岷江	候选 · 未审
+src/atlas.js#startAtlas/riverNames/540/literal/1	代码候选	src/atlas.js:862	雅砻江	候选 · 未审
+src/atlas.js#startAtlas/referenceList/label.textContent/1	运行期文字	src/atlas.js:867	资料来源	有输出入口 · 未审
+src/atlas.js#startAtlas/referenceList/sourceReference/1	运行期文字	src/atlas.js:871	text	动态引用 · 未审
+src/atlas.js#startAtlas/appendGeographyGuide/guide.setAttribute/@aria-label/1	无障碍	src/atlas.js:919	七脉六江	有输出入口 · 未审
+src/atlas.js#startAtlas/appendGeographyGuide/button.textContent/1	运行期文字	src/atlas.js:934	name	动态引用 · 未审
+src/atlas.js#startAtlas/appendGeographyGuide/button.title/1	页面属性	src/atlas.js:935	info	动态引用 · 未审
+src/atlas.js#startAtlas/appendResearchExtent/term.textContent/1	运行期文字	src/atlas.js:947	direction	动态引用 · 未审
+src/atlas.js#startAtlas/appendResearchExtent/detail.textContent/1	运行期文字	src/atlas.js:949	locations	动态引用 · 未审
+src/atlas.js#startAtlas/appendResearchExtent/link.textContent/1	运行期文字	src/atlas.js:955	查看论文图 1 的研究区范围	有输出入口 · 未审
+src/atlas.js#startAtlas/appendResearchExtent/offlineCredit/1	运行期文字	src/atlas.js:958	研究区范围 · 论文图 1	有输出入口 · 未审
+src/atlas.js#startAtlas/makeRangeButton/node.textContent/1	运行期文字	src/atlas.js:971	entry.name	动态引用 · 未审
+src/atlas.js#startAtlas/appendRangeReading/heading.textContent/1	运行期文字	src/atlas.js:1015	name	动态引用 · 未审
+src/atlas.js#startAtlas/appendRangeReading/paragraph.textContent/1	运行期文字	src/atlas.js:1017	copy	动态引用 · 未审
+src/atlas.js#startAtlas/appendRangeReading/label.textContent/1	运行期文字	src/atlas.js:1024	资料来源	有输出入口 · 未审
+src/atlas.js#startAtlas/appendRangeReading/sourceReference/1	运行期文字	src/atlas.js:1027	name	动态引用 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/rangeCaption.textContent/1	运行期文字	src/atlas.js:1037	focus?.name||range?.name||river?.[1]||''	动态引用 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/segment.textContent/1	运行期文字	src/atlas.js:1040	focus?.caption||range.segment.replace(/^横断七脉 · /,'')	有输出入口 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/label.textContent/1	运行期文字	src/atlas.js:1050	⟦direction⟧ · ⟦location⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/label.textContent/2	运行期文字	src/atlas.js:1065	name	动态引用 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/literal/1	代码候选	src/atlas.js:1069	岷江	候选 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/literal/2	代码候选	src/atlas.js:1069	大渡河	候选 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/literal/3	代码候选	src/atlas.js:1069	雅砻江	候选 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/label.setAttribute/@aria-label/1	无障碍	src/atlas.js:1070	聚焦⟦name⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/node.textContent/1	运行期文字	src/atlas.js:1088	name	动态引用 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/node.textContent/2	运行期文字	src/atlas.js:1094	focus.name	动态引用 · 未审
+src/atlas.js#startAtlas/prepareRangeMarkers/node.setAttribute/@aria-label/1	无障碍	src/atlas.js:1099	rangeLandmarks[name]?'进入'+name+'卫星近景':'聚焦'+name	有输出入口 · 未审
+src/atlas.js#startAtlas/renderPlaceFacts/label.textContent/1	运行期文字	src/atlas.js:1384	name	动态引用 · 未审
+src/atlas.js#startAtlas/renderPlaceFacts/paragraph.textContent/1	运行期文字	src/atlas.js:1389	line	动态引用 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/observation.textContent/1	运行期文字	src/atlas.js:1423	⟦data.caption⟧。	有输出入口 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/detail/literal/1	代码候选	src/atlas.js:1426	米	候选 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/credit.textContent/1	运行期文字	src/atlas.js:1427	卫星图 · ⟦data.author⟧⟦detail⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/credit.textContent/2	运行期文字	src/atlas.js:1429	· ⟦data.takenOn⟧⟦photoCopyNote(data)⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/credit.setAttribute/@aria-label/1	无障碍	src/atlas.js:1431	原图出处 · ⟦credit.textContent⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/updateOverviewPlate/visit.textContent/1	运行期文字	src/atlas.js:1434	在地图上看⟦reach?.labels[1]||'石鼓 · 长江第一湾'⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/observe.innerHTML/h2/text/1	运行期模板	src/atlas.js:1458	一座山，两条冰川谷	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/observe.innerHTML/p/text/1	运行期模板	src/atlas.js:1458	从主峰往东看，海螺沟与北面的燕子沟之间隔着一道山脊。沿两条谷地往下，能看到高处连片的冰雪逐渐收窄成冰舌。	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/heading.textContent/1	运行期文字	src/atlas.js:1468	资料来源	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/label/literal/1	代码候选	src/atlas.js:1469	OpenStreetMap · 地图定位	候选 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/label/literal/2	代码候选	src/atlas.js:1470	Sentinel-2 · 地标所在图幅	候选 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/label/literal/3	代码候选	src/atlas.js:1470	· 地理资料	候选 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/sourceReference/1	运行期文字	src/atlas.js:1471	label	动态引用 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/background/literal/1	代码候选	src/atlas.js:1474	Sentinel-2 · 地标所在图幅	候选 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/background/literal/2	代码候选	src/atlas.js:1474	地理资料	候选 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/sourceReference/2	运行期文字	src/atlas.js:1475	background	动态引用 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/sourceReference/3	运行期文字	src/atlas.js:1478	addition.travelLabel||addition.travelRole	动态引用 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/link.textContent/1	运行期文字	src/atlas.js:1489	Sentinel-2 · 地标所在图幅 · ⟦image.acquired⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/heading.textContent/2	运行期文字	src/atlas.js:1496	照片与资料来源	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/guide.querySelector('h2').textContent/1	运行期文字	src/atlas.js:1510	七脉六江	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/heading.textContent/3	运行期文字	src/atlas.js:1515	资料来源	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/sourceReference/4	运行期文字	src/atlas.js:1519	⟦reach.labels[i]⟧ · 地理资料	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/landmark.innerHTML/h2/text/1	运行期模板	src/atlas.js:1526	贡嘎山	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/landmark.innerHTML/p.tag/text/1	运行期模板	src/atlas.js:1526	代表地标	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/landmark.innerHTML/p/text/1	运行期模板	src/atlas.js:1526	大雪山主峰 · 7508.9 米	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/visit.textContent/1	运行期文字	src/atlas.js:1529	查看卫星近景	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/visit.setAttribute/@aria-label/1	无障碍	src/atlas.js:1530	查看贡嘎山卫星近景	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/narrative.innerHTML/section.article-passage/h2/text/1	运行期模板	src/atlas.js:1534	横穿七脉六江	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/narrative.innerHTML/section.article-passage/p/text/1	运行期模板	src/atlas.js:1534	青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/guide.querySelector('h2').textContent/2	运行期文字	src/atlas.js:1535	从江谷到贡嘎雪峰	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/guide.querySelector('p').textContent/1	运行期文字	src/atlas.js:1536	雅砻江和大渡河之间，大雪山的主峰是贡嘎。东坡高处的积雪压实成冰，顺着海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/scope.innerHTML/summary/text/1	运行期模板	src/atlas.js:1538	地图范围与划分依据	有输出入口 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/bounds.textContent/1	运行期文字	src/atlas.js:1540	article.sections[0][1]	动态引用 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/heading.textContent/4	运行期文字	src/atlas.js:1550	name	动态引用 · 未审
+src/atlas.js#startAtlas/renderAtlasArticle/paragraph.textContent/1	运行期文字	src/atlas.js:1552	copy	动态引用 · 未审
+src/atlas.js#startAtlas/columnEntry/heading.textContent/1	运行期文字	src/atlas.js:1614	article.title	动态引用 · 未审
+src/atlas.js#startAtlas/columnEntry/summary.textContent/1	运行期文字	src/atlas.js:1616	article.summary	动态引用 · 未审
+src/atlas.js#startAtlas/link.textContent/1	运行期文字	src/atlas.js:1635	columnLibrary[key].title	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/columnDirectoryHeading.textContent/1	运行期文字	src/atlas.js:1700	topic.title	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/root.querySelector('#ha-column-topic').textContent/1	运行期文字	src/atlas.js:1708	topic.title	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/root.querySelector('#ha-column-deck').textContent/1	运行期文字	src/atlas.js:1710	article.summary	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/title.textContent/1	运行期文字	src/atlas.js:1727	heading	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/paragraph.textContent/1	运行期文字	src/atlas.js:1731	paragraphText	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/cue.textContent/1	运行期文字	src/atlas.js:1764	hint	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/link.textContent/1	运行期文字	src/atlas.js:1766	地图观察 · ⟦link.textContent⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/openColumn/outline.textContent/1	运行期文字	src/atlas.js:1773	heading	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/sourceReference/1	运行期文字	src/atlas.js:1791	label	动态引用 · 未审
+src/atlas.js#startAtlas/openColumn/columnExample.textContent/1	运行期文字	src/atlas.js:1800	在地图上看⟦places[place][0]⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/referencePreviewById/region/literal/1	代码候选	src/atlas.js:1833	研究区	候选 · 未审
+src/atlas.js#startAtlas/referencePreviewById/region/literal/2	代码候选	src/atlas.js:1833	参照点	候选 · 未审
+src/atlas.js#startAtlas/referencePreviewById/region/literal/3	代码候选	src/atlas.js:1839	代表岭段的参照点	候选 · 未审
+src/atlas.js#startAtlas/renderReferencePreview/tag.textContent/1	运行期文字	src/atlas.js:1862	参考定位⟦candidate.region?' / '+candidate.region:''⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/renderReferencePreview/description.textContent/1	运行期文字	src/atlas.js:1864	图钉标示大致位置。	有输出入口 · 未审
+src/atlas.js#startAtlas/renderReferencePreview/source/sourceReference/1	运行期文字	src/atlas.js:1867	参考定位资料	有输出入口 · 未审
+src/atlas.js#startAtlas/renderReferencePreview/previewPin.textContent/1	运行期文字	src/atlas.js:1872	candidate.name	动态引用 · 未审
+src/atlas.js#startAtlas/renderReferencePreview/action.textContent/1	运行期文字	src/atlas.js:1874	打开地标目录	有输出入口 · 未审
+src/atlas.js#startAtlas/shortName/chola/literal/1	代码候选	src/atlas.js:1886	雀儿山主峰	候选 · 未审
+src/atlas.js#startAtlas/shortName/dagu/literal/1	代码候选	src/atlas.js:1886	达古17号冰川	候选 · 未审
+src/atlas.js#startAtlas/shortName/jiuzhai-five-color/literal/1	代码候选	src/atlas.js:1886	九寨五彩池	候选 · 未审
+src/atlas.js#startAtlas/shortName/yuzixi/literal/1	代码候选	src/atlas.js:1886	鱼子西	候选 · 未审
+src/atlas.js#startAtlas/shortName/huanglong-five-color/literal/1	代码候选	src/atlas.js:1887	黄龙五彩池	候选 · 未审
+src/atlas.js#startAtlas/shortName/shangrila-town/literal/1	代码候选	src/atlas.js:1887	稻城香格里拉镇	候选 · 未审
+src/atlas.js#startAtlas/shortName/yading-five-color/literal/1	代码候选	src/atlas.js:1887	亚丁五色海	候选 · 未审
+src/atlas.js#startAtlas/renderDetails/locationName/literal/1	代码候选	src/atlas.js:1911	全部地标	候选 · 未审
+src/atlas.js#startAtlas/renderDetails/railTitle.textContent/1	运行期文字	src/atlas.js:1912	selectedGroup()&&!state.groupMember ?groupDestination(state.group):mapPlaceName(state.place||groupCloseup()?.id,locationName)	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/railTitle.textContent/2	运行期文字	src/atlas.js:1915	groupDestination(state.group)	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/railTitle.title/1	页面属性	src/atlas.js:1917	locationName	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/tag.textContent/1	运行期文字	src/atlas.js:1930	focus?focus.parent+' · '+focus.caption:entry.segment	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/description.textContent/1	运行期文字	src/atlas.js:1932	(focus||entry).lead	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/action.textContent/1	运行期文字	src/atlas.js:1938	rangeLandmarks[spotName]?'进入'+spotName+'卫星近景':'聚焦'+spotName	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/tag.textContent/2	运行期文字	src/atlas.js:1946	reach?(reach.name||riverNames[reach.river]):label	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/title.textContent/1	运行期文字	src/atlas.js:1948	article.title	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/description.textContent/2	运行期文字	src/atlas.js:1953	article.lead	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/action.textContent/2	运行期文字	src/atlas.js:1955	state.story==='overview'?'继续阅读三江并流':cta	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/tag.textContent/3	运行期文字	src/atlas.js:1990	地标探索	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/title.textContent/2	运行期文字	src/atlas.js:1991	在地图上选一处	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/description.textContent/3	运行期文字	src/atlas.js:1992	按类别浏览，或搜索地名。	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/action.textContent/3	运行期文字	src/atlas.js:1994	回到地图导览	有输出入口 · 未审
+src/atlas.js#startAtlas/renderDetails/description.textContent/4	运行期文字	src/atlas.js:2002	geoPlaceNarrative[state.place]||body	动态引用 · 未审
+src/atlas.js#startAtlas/renderDetails/action.textContent/4	运行期文字	src/atlas.js:2006	专题 · ⟦columnLibrary[article[0]].articles.find(a=>a.id===article[1]).title⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/riverChoice/label.textContent/1	运行期文字	src/atlas.js:2261	name	动态引用 · 未审
+src/atlas.js#startAtlas/literal/9	代码候选	src/atlas.js:2266	三江	候选 · 未审
+src/atlas.js#startAtlas/syncMobileControls/button.setAttribute/@aria-label/1	无障碍	src/atlas.js:2360	placeLocator.getAttribute('aria-label')	动态引用 · 未审
+src/atlas.js#startAtlas/setReadout/node.textContent/1	运行期文字	src/atlas.js:2372	value	动态引用 · 未审
+src/atlas.js#startAtlas/secondaryCredits/literal/1	代码候选	src/atlas.js:2383	站位影像	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/literal/2	代码候选	src/atlas.js:2383	外围影像	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/literal/3	代码候选	src/atlas.js:2383	过渡影像	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/literal/4	代码候选	src/atlas.js:2385	外围影像	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/title/literal/1	代码候选	src/atlas.js:2387	Sentinel-2 L2A	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/title/literal/2	代码候选	src/atlas.js:2387	NASA GIBS · Terra / MODIS	候选 · 未审
+src/atlas.js#startAtlas/secondaryCredits/a.textContent/1	运行期文字	src/atlas.js:2395	i?' · 图幅 '+(i+1):title	有输出入口 · 未审
+src/atlas.js#startAtlas/secondaryCredits/offlineCredit/1	运行期文字	src/atlas.js:2399	i?' · 图幅 '+(i+1):title	有输出入口 · 未审
+src/atlas.js#startAtlas/secondaryCredits/node.append/1	运行期文字	src/atlas.js:2402	· ⟦date⟧ · 约 ⟦image.step⟧ 米	有输出入口 · 未审
+src/atlas.js#startAtlas/secondaryCredits/node.append/2	运行期文字	src/atlas.js:2403	（Contains modified Copernicus Sentinel data ⟦year⟧，已裁切与重采样）	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/literal/1	代码候选	src/atlas.js:2466	至	候选 · 未审
+src/atlas.js#startAtlas/draw/setReadout/1	运行期文字	src/atlas.js:2466	satelliteData.regional.acquired.replace('/',' 至 ')	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/1	代码候选	src/atlas.js:2467	参考定位	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/2	代码候选	src/atlas.js:2467	全局位置	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/3	代码候选	src/atlas.js:2467	模拟地形	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/4	代码候选	src/atlas.js:2468	二维地形	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/5	代码候选	src/atlas.js:2468	源区总图	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/6	代码候选	src/atlas.js:2469	区域观景示意	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/7	代码候选	src/atlas.js:2469	观景视角	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/8	代码候选	src/atlas.js:2469	高清卫星近景	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/9	代码候选	src/atlas.js:2469	群景局部	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/10	代码候选	src/atlas.js:2469	区域卫星图	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/11	代码候选	src/atlas.js:2469	卫星中景	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/12	代码候选	src/atlas.js:2469	卫星近景	候选 · 未审
+src/atlas.js#startAtlas/draw/mapKind/literal/13	代码候选	src/atlas.js:2469	区域卫星图	候选 · 未审
+src/atlas.js#startAtlas/draw/setReadout/2	运行期文字	src/atlas.js:2470	mapKind	动态引用 · 未审
+src/atlas.js#startAtlas/draw/setReadout/9	运行期文字	src/atlas.js:2471	模拟地形	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/setReadout/3	运行期文字	src/atlas.js:2480	stationId?'目标区影像':'卫星影像'	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/date.textContent/1	运行期文字	src/atlas.js:2487	coreDate	动态引用 · 未审
+src/atlas.js#startAtlas/draw/root.querySelector('#ha-core-year').textContent/1	运行期文字	src/atlas.js:2489	coreDate.slice(0,4)	动态引用 · 未审
+src/atlas.js#startAtlas/draw/companion.textContent/1	运行期文字	src/atlas.js:2507	图幅 ⟦index⟧⟦2⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/imageryCredit/literal/1	代码候选	src/atlas.js:2524	目标区	候选 · 未审
+src/atlas.js#startAtlas/draw/imageryCredit/literal/2	代码候选	src/atlas.js:2524	卫星影像	候选 · 未审
+src/atlas.js#startAtlas/draw/imageryCredit/literal/3	代码候选	src/atlas.js:2524	区域影像 · NASA Terra / MODIS	候选 · 未审
+src/atlas.js#startAtlas/draw/elevationCredit/literal/1	代码候选	src/atlas.js:2525	高程 · Copernicus GLO-30 / GLO-90	候选 · 未审
+src/atlas.js#startAtlas/draw/elevationCredit/literal/2	代码候选	src/atlas.js:2525	高程 · Copernicus GLO-90	候选 · 未审
+src/atlas.js#startAtlas/draw/elevationCredit/literal/3	代码候选	src/atlas.js:2526	高程 · Copernicus GLO-30 / Mapzen Terrain Tiles	候选 · 未审
+src/atlas.js#startAtlas/draw/elevationCredit/literal/4	代码候选	src/atlas.js:2526	高程 · Mapzen Terrain Tiles	候选 · 未审
+src/atlas.js#startAtlas/draw/setReadout/4	运行期文字	src/atlas.js:2527	nationalView.active()?'地势 · NOAA / Mapzen　 国界示意 · Natural Earth / 天地图': model?elevationCredit+'　 河流 · Natural Earth / OpenStreetMap':flat?elevationCredit:imageryCredit+'　 '+elevationCredit	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/setReadout/5	运行期文字	src/atlas.js:2529	root.querySelector('#ha-map-credit').textContent	动态引用 · 未审
+src/atlas.js#startAtlas/draw/imageDate/literal/1	代码候选	src/atlas.js:2533	至	候选 · 未审
+src/atlas.js#startAtlas/draw/photoLabel/literal/1	代码候选	src/atlas.js:2534	目标区影像	候选 · 未审
+src/atlas.js#startAtlas/draw/photoLabel/literal/2	代码候选	src/atlas.js:2534	影像	候选 · 未审
+src/atlas.js#startAtlas/draw/setReadout/6	运行期文字	src/atlas.js:2535	!model&&imageDate&&opticalScale&&canvas.dataset.mode==='webgl' ?imageDate+' · '+photoLabel+'约 '+opticalScale+' 米':''	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/opticalLabel/literal/1	代码候选	src/atlas.js:2538	约	候选 · 未审
+src/atlas.js#startAtlas/draw/opticalLabel/literal/2	代码候选	src/atlas.js:2538	米	候选 · 未审
+src/atlas.js#startAtlas/draw/opticalLabel/literal/3	代码候选	src/atlas.js:2538	· 正在准备影像	候选 · 未审
+src/atlas.js#startAtlas/draw/setReadout/7	运行期文字	src/atlas.js:2539	model?(detail===region?'主区网格约 2.2 公里':terrainSourceText(detail))+(canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):' · 2D 坡影'):terrainSourceText(core||detail)+(canvas.dataset.mode==='relief'?' · 2D 坡影':'')+opticalLabel	有输出入口 · 未审
+src/atlas.js#startAtlas/draw/setReadout/8	运行期文字	src/atlas.js:2541	⟦latitude.toFixed(3)⟧° N · ⟦longitude.toFixed(3)⟧° E⟦!model&&canvas.dataset.mode==='webgl'?' · 垂直 ×'+vertical.toFixed(1):''⟧	有输出入口 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/locatorScales.querySelector('[data-locator-scale=local]').textContent/1	运行期文字	src/atlas.js:2714	whole?'群景':'近景'	有输出入口 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/back/literal/1	代码候选	src/atlas.js:2723	飞回群景	候选 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/back/literal/2	代码候选	src/atlas.js:2723	飞回观景视角	候选 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/back/literal/3	代码候选	src/atlas.js:2723	飞回卫星近景	候选 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/locatorAction.textContent/1	运行期文字	src/atlas.js:2724	scale==='region'?back:'查看全局位置'	有输出入口 · 未审
+src/atlas.js#startAtlas/updatePlaceLocator/placeLocator.setAttribute/@aria-label/1	无障碍	src/atlas.js:2725	⟦locatorAction.textContent⟧：⟦group?(point?.label||group.title):places[place][0]⟧	有输出入口 · 未审
+src/atlas.js#root/document.getElementById('ha-atlas-style').textContent/1	运行期文字	src/atlas.js:2877	data.css	动态引用 · 未审
+src/explore-photos.js#photoRoles/any/literal/1	代码候选	src/explore-photos.js:22	不限	候选 · 未审
+src/explore-photos.js#photoRoles/observation/literal/1	代码候选	src/explore-photos.js:22	观景照	候选 · 未审
+src/explore-photos.js#photoRoles/place/literal/1	代码候选	src/explore-photos.js:22	地点照	候选 · 未审
+src/explore-photos.js#photoMedia/has/literal/1	代码候选	src/explore-photos.js:24	全部来源	候选 · 未审
+src/explore-photos.js#photoMedia/inline/literal/1	代码候选	src/explore-photos.js:24	页内可看	候选 · 未审
+src/explore-photos.js#photoMedia/links/literal/1	代码候选	src/explore-photos.js:24	仅外链	候选 · 未审
+src/explore-photos.js#photoMedia/none/literal/1	代码候选	src/explore-photos.js:24	无实拍	候选 · 未审
+src/explore-photos.js#photoMedia/inline/literal/2	代码候选	src/explore-photos.js:26	有实拍	候选 · 未审
+src/explore-photos.js#photoMedia/none/literal/2	代码候选	src/explore-photos.js:26	无实拍	候选 · 未审
+src/explore.js#root/exploreDialog.innerHTML/header/#explore-heading/text/1	运行期模板	src/explore.js:8	探索山河	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/header/button/text/1	运行期模板	src/explore.js:10	关闭	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/form/input/@aria-label/1	无障碍	src/explore.js:14	搜索地标	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/form/input/@placeholder/1	页面属性	src/explore.js:14	地名、拼音或首字母	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/form/button/text/1	运行期模板	src/explore.js:15	清除	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/div.explore-tools/button/text/1	运行期模板	src/explore.js:19	实拍筛选	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/div.explore-tools/button/@aria-label/1	无障碍	src/explore.js:20	清空实拍筛选	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/div.explore-tools/button/text/2	运行期模板	src/explore.js:20	清空筛选	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/nav.explore-trails/@aria-label/1	无障碍	src/explore.js:23	目的地、游线与主题	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/div.explore-types/@aria-label/1	无障碍	src/explore.js:24	地标分类	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/div.explore-summary/button/text/1	运行期模板	src/explore.js:28	返回分类	有输出入口 · 未审
+src/explore.js#root/exploreDialog.innerHTML/div.explore-scroll/details/summary/text/1	运行期模板	src/explore.js:31	图片来源与许可 · 版面裁切	有输出入口 · 未审
+src/explore.js#exploreLabels/all/literal/1	代码候选	src/explore.js:44	全部	候选 · 未审
+src/explore.js#exploreLabels/literal/1	代码候选	src/explore.js:44	湖泊	候选 · 未审
+src/explore.js#explorationExit/nav.setAttribute/@aria-label/1	无障碍	src/explore.js:59	重新出发	有输出入口 · 未审
+src/explore.js#explorationExit/button.textContent/1	运行期文字	src/explore.js:66	fresh?'探索其他风景':''	有输出入口 · 未审
+src/explore.js#syncExplorationExits/label/literal/1	代码候选	src/explore.js:80	继续查看清单	候选 · 未审
+src/explore.js#syncExplorationExits/label/literal/2	代码候选	src/explore.js:80	继续查找「	候选 · 未审
+src/explore.js#syncExplorationExits/label/literal/3	代码候选	src/explore.js:80	继续筛选实拍	候选 · 未审
+src/explore.js#syncExplorationExits/label/literal/4	代码候选	src/explore.js:81	继续浏览	候选 · 未审
+src/explore.js#syncExplorationExits/label/literal/5	代码候选	src/explore.js:81	全部地标	候选 · 未审
+src/explore.js#syncExplorationExits/resume.title/1	页面属性	src/explore.js:86	query||''	动态引用 · 未审
+src/explore.js#syncExplorationExits/resume.textContent/1	运行期文字	src/explore.js:87	label	动态引用 · 未审
+src/explore.js#exploreEntries/note/literal/1	代码候选	src/explore.js:102	可望	候选 · 未审
+src/explore.js#exploreFilterTerms/town/literal/1	代码候选	src/explore.js:114	聚居地	候选 · 未审
+src/explore.js#exploreFilterTerms/town/literal/2	代码候选	src/explore.js:114	聚落	候选 · 未审
+src/explore.js#exploreFilterTerms/town/literal/3	代码候选	src/explore.js:114	村镇	候选 · 未审
+src/explore.js#exploreFilterTerms/village/literal/1	代码候选	src/explore.js:114	村庄	候选 · 未审
+src/explore.js#exploreFilterTerms/village/literal/2	代码候选	src/explore.js:114	村寨	候选 · 未审
+src/explore.js#exploreFilterTerms/village/literal/3	代码候选	src/explore.js:114	村子	候选 · 未审
+src/explore.js#exploreFilterTerms/village/literal/4	代码候选	src/explore.js:114	乡村	候选 · 未审
+src/explore.js#exploreFilterTerms/ice/literal/1	代码候选	src/explore.js:115	冰川	候选 · 未审
+src/explore.js#exploreFilterTerms/pass/literal/1	代码候选	src/explore.js:115	垭口	候选 · 未审
+src/explore.js#exploreFilterTerms/pass/literal/2	代码候选	src/explore.js:115	山口	候选 · 未审
+src/explore.js#exploreFilterTerms/peak/literal/1	代码候选	src/explore.js:115	山峰	候选 · 未审
+src/explore.js#exploreFilterTerms/site/literal/1	代码候选	src/explore.js:115	景点	候选 · 未审
+src/explore.js#exploreFilterTerms/cluster/literal/1	代码候选	src/explore.js:116	群景	候选 · 未审
+src/explore.js#exploreFilterTerms/lake/literal/1	代码候选	src/explore.js:116	湖泊	候选 · 未审
+src/explore.js#exploreFilterTerms/lake/literal/2	代码候选	src/explore.js:116	海子	候选 · 未审
+src/explore.js#exploreFilterTerms/viewpoint/literal/1	代码候选	src/explore.js:116	观景台	候选 · 未审
+src/explore.js#exploreFilterTerms/viewpoint/literal/2	代码候选	src/explore.js:116	观景点	候选 · 未审
+src/explore.js#exploreMatches/literal/1	代码候选	src/explore.js:257	色达	候选 · 未审
+src/explore.js#syncPhotoOptions/photoToggle.textContent/1	运行期文字	src/explore.js:381	explorePhoto? [role!=='any'&&photoRoles[role],photoMedia[media]].filter(Boolean).join(' · '):'实拍筛选'	有输出入口 · 未审
+src/explore.js#syncPhotoOptions/photoToggle.setAttribute/@aria-label/1	无障碍	src/explore.js:383	explorePhoto?'实拍筛选，'+photoToggle.textContent:'实拍筛选'	有输出入口 · 未审
+src/explore.js#root/literal/1	代码候选	src/explore.js:390	照片	候选 · 未审
+src/explore.js#root/literal/2	代码候选	src/explore.js:390	查看	候选 · 未审
+src/explore.js#root/group.setAttribute/@aria-label/1	无障碍	src/explore.js:393	label	动态引用 · 未审
+src/explore.js#root/title.textContent/1	运行期文字	src/explore.js:394	label	动态引用 · 未审
+src/explore.js#root/button.textContent/1	运行期文字	src/explore.js:400	name	动态引用 · 未审
+src/explore.js#renderExplore/exploreReset.textContent/1	运行期文字	src/explore.js:439	browsing?'返回分类':'全部地标'	有输出入口 · 未审
+src/explore.js#renderExplore/stopToggle.textContent/1	运行期文字	src/explore.js:456	compact?'查看全部 '+hits.length+' 处':'只看主要站点'	有输出入口 · 未审
+src/explore.js#renderExplore/status.textContent/1	运行期文字	src/explore.js:458	hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标'	有输出入口 · 未审
+src/explore.js#renderExplore/status.textContent/2	运行期文字	src/explore.js:459	主要站点 · ⟦keep.size⟧ 处	有输出入口 · 未审
+src/explore.js#renderExplore/exploreList.textContent/1	运行期文字	src/explore.js:462	实拍分在各个地标下。清空实拍筛选可看整组。	有输出入口 · 未审
+src/explore.js#renderExplore/retry.textContent/1	运行期文字	src/explore.js:466	⟦query?'在全部分类中搜索「'+exploreInput.value+'」':'查看全部分类'⟧ · ⟦otherHits⟧ 条	有输出入口 · 未审
+src/explore.js#renderExplore/exploreList.textContent/2	运行期文字	src/explore.js:469	explorePhoto?'换一种照片，或清空实拍筛选再试。':'试试地名、别名或拼音首字母。'	有输出入口 · 未审
+src/explore.js#renderExplore/region.textContent/1	运行期文字	src/explore.js:483	entry.name.slice(0,split+3)	动态引用 · 未审
+src/explore.js#renderExplore/name.textContent/1	运行期文字	src/explore.js:485	entry.name	动态引用 · 未审
+src/explore.js#renderExplore/caption.textContent/1	运行期文字	src/explore.js:487	keep&&stop?.caption?(journeyGuide.cues[exploreStopId(entry)]||stop.caption): entry.group&&stop?[stop.caption,groupKindLabel,entry.group.members.length+' 处'].filter(Boolean).join(' · '): kind==='cluster'?entry.group.members.length+' 处地标':[stop?.caption||exploreLabels[kind],stop?.caption?.startsWith('望')?exploreLabels[kind]:entry.note].filter(Boolean).join(' · ')	有输出入口 · 未审
+src/explore.js#renderExplore/literal/1	代码候选	src/explore.js:488	处	候选 · 未审
+src/explore.js#renderExplore/literal/2	代码候选	src/explore.js:489	望	候选 · 未审
+src/explore.js#root/count.textContent/1	运行期文字	src/explore.js:503	⟦exploreEntries.filter(entry=>entry.kinds.includes(kind)).length⟧ 项	有输出入口 · 未审
+src/explore.js#root/image.alt/1	无障碍	src/explore.js:514	photo.alt	动态引用 · 未审
+src/explore.js#attribution/literal/1	代码候选	src/explore.js:520	卫星图 ·	候选 · 未审
+src/explore.js#root/link.textContent/1	运行期文字	src/explore.js:524	caption	动态引用 · 未审
+src/explore.js#root/name.textContent/1	运行期文字	src/explore.js:536	label	动态引用 · 未审
+src/guide.js#showOtherTrails/moreTrails.textContent/1	运行期文字	src/guide.js:13	open?'收起游线与主题':'更多游线与主题'	有输出入口 · 未审
+src/guide.js#guideSection/title.textContent/1	运行期文字	src/guide.js:35	label	动态引用 · 未审
+src/guide.js#trailButton/button.textContent/1	运行期文字	src/guide.js:46	title	动态引用 · 未审
+src/guide.js#placesGrid/guideSection/1	运行期文字	src/guide.js:62	经典目的地	有输出入口 · 未审
+src/guide.js#root/button.textContent/1	运行期文字	src/guide.js:68	name	动态引用 · 未审
+src/guide.js#routesGrid/guideSection/1	运行期文字	src/guide.js:73	经典游线	有输出入口 · 未审
+src/guide.js#section/guideSection/1	运行期文字	src/guide.js:83	region.title	动态引用 · 未审
+src/guide.js#section/guideSection/2	运行期文字	src/guide.js:90	旅行主题	有输出入口 · 未审
+src/index.html#html/head/title/text/1	页面文字	src/index.html:5	穿行横断 · 山河探索图集	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/div.mast/span/text/1	页面文字	src/index.html:30	山河探索图集	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/header.head/div.mast/text/1	页面文字	src/index.html:30	穿行横断	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/div.mast/#ha-sound-toggle/@aria-label/1	无障碍	src/index.html:31	声音设置	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/div.mast/#ha-sound-toggle/@title/1	页面属性	src/index.html:31	声音设置	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/div.mast/#ha-appearance-toggle/@aria-label/1	无障碍	src/index.html:36	切换主题	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/div.mast/#ha-appearance-toggle/@title/1	页面属性	src/index.html:36	切换主题	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/header.head/nav.modes/@aria-label/1	无障碍	src/index.html:43	浏览方式	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/nav.modes/button[data-mode=story]/text/1	页面文字	src/index.html:44	地图导览	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/nav.modes/button[data-mode=places]/text/1	页面文字	src/index.html:45	探索	有输出入口 · 未审
+src/index.html##hengduan-atlas/header.head/nav.modes/button[data-mode=columns]/text/1	页面文字	src/index.html:46	专题专栏	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/header.head/button.header-attribution/text/1	页面文字	src/index.html:48	地图数据与署名	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-appearance/form/#ha-appearance-title/text/1	页面文字	src/index.html:51	外观主题	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-appearance/form/button/text/1	页面文字	src/index.html:51	关闭	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-appearance/button[data-appearance=system]/text/1	页面文字	src/index.html:52	跟随系统	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-appearance/button[data-appearance=light]/small/text/1	页面文字	src/index.html:53	浅色	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-appearance/button[data-appearance=light]/text/1	页面文字	src/index.html:53	山河长卷	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-appearance/button[data-appearance=dark]/small/text/1	页面文字	src/index.html:54	深色	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-appearance/button[data-appearance=dark]/text/1	页面文字	src/index.html:54	夜航三江	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-frontispiece/small/text/1	页面文字	src/index.html:67	30° N	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-title/span/text/1	页面文字	src/index.html:69	山河探索图集	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-title/strong/text/1	页面文字	src/index.html:69	穿行横断	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-load/progress.atlas-loading-progress/@aria-label/1	无障碍	src/index.html:71	地图载入进度	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-load/p.atlas-loading-status/text/1	页面文字	src/index.html:73	正在展开地图	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-load/button.atlas-loading-retry/text/1	页面文字	src/index.html:74	重新加载	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-load/button.atlas-loading-skip/text/1	页面文字	src/index.html:75	直接看横断山区	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-load/noscript/text/1	页面文字	src/index.html:76	此地图需要启用 JavaScript。	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/nav.rail/@aria-label/1	无障碍	src/index.html:81	地图导览章节	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.rail/button[data-story=overview]/text/1	页面文字	src/index.html:82	总览	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.rail/button[data-story=relief]/text/1	页面文字	src/index.html:83	地势	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.rail/button[data-story=rivers]/text/1	页面文字	src/index.html:84	三江并流	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/nav.mobile-place-rail/@aria-label/1	无障碍	src/index.html:86	地标导航	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.mobile-place-rail/button/text/1	页面文字	src/index.html:87	地标目录	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.mobile-place-rail/button[data-mode=columns]/text/1	页面文字	src/index.html:89	专题专栏	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/figure.map-figure/@aria-label/1	无障碍	src/index.html:91	横断山脉互动地图	有输出入口 · 未审
+src/index.html#div.atlas/figure.map-figure/#ha-scene/canvas/@aria-label/1	无障碍	src/index.html:93	横断山脉三维地形。拖动环绕，滚轮或双指缩放，右键或方向键平移。	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.national-labels/button.national-target/@aria-label/1	无障碍	src/index.html:95	回到横断山区	有输出入口 · 未审
+src/index.html#div.atlas/figure.map-figure/#ha-scene/div.pins/@aria-label/1	无障碍	src/index.html:98	地图上的地标	有输出入口 · 未审
+src/index.html#div.atlas/figure.map-figure/#ha-scene/div.range-labels/@aria-label/1	无障碍	src/index.html:99	山脉与河谷	有输出入口 · 未审
+src/index.html##ha-scene/div.map-discovery/div.range-key/span.province-legend/text/1	页面文字	src/index.html:101	省界示意	有输出入口 · 未审
+src/index.html##ha-scene/div.map-discovery/div.range-key/span/text/1	页面文字	src/index.html:101	代表岭带	有输出入口 · 未审
+src/index.html##ha-scene/div.map-discovery/div.range-key/span/text/2	页面文字	src/index.html:101	主要河道	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.map-discovery/button.section-launch/text/1	页面文字	src/index.html:102	东西向剖面	有输出入口 · 未审
+src/index.html##ha-scene/#ridge-section/header/#ridge-section-title/text/1	页面文字	src/index.html:108	金沙江至大渡河	有输出入口 · 未审
+src/index.html##ha-scene/#ridge-section/header/div.section-tools/@aria-label/1	无障碍	src/index.html:109	剖面显示	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button[data-section-scale=1]/@aria-label/1	无障碍	src/index.html:110	水平和垂直等比例	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button[data-section-scale=1]/text/1	页面文字	src/index.html:110	等比	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button[data-section-scale=5]/@aria-label/1	无障碍	src/index.html:111	剖面垂直夸张五倍	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button[data-section-scale=5]/text/1	页面文字	src/index.html:111	5×	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button/@aria-label/1	无障碍	src/index.html:112	关闭剖面	有输出入口 · 未审
+src/index.html##ridge-section/header/div.section-tools/button/text/1	页面文字	src/index.html:112	关闭	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/#ridge-section/svg.section-plot/@aria-label/1	无障碍	src/index.html:115	北纬 29.60 度的东西向地形剖面，依次跨过金沙江、沙鲁里山、雅砻江、大雪山和大渡河	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/#ridge-section/#ridge-offset/@aria-label/1	无障碍	src/index.html:116	剖面上的东西位置	有输出入口 · 未审
+src/index.html##ha-scene/div.map-heading/p.map-intro/span/text/1	页面文字	src/index.html:121	三条大江在横断山脉并肩南下，	有输出入口 · 未审
+src/index.html##ha-scene/div.map-heading/p.map-intro/span/text/2	页面文字	src/index.html:121	为何最终流向三片海？	有输出入口 · 未审
+src/index.html#div.map-brand/div.map-key-strip/#ha-layer-load/progress/@aria-label/1	无障碍	src/index.html:126	图层载入进度	有输出入口 · 未审
+src/index.html#div.map-brand/div.map-key-strip/#ha-layer-load/button/text/1	页面文字	src/index.html:127	重试	有输出入口 · 未审
+src/index.html#div.map-heading/div.map-brand/div.map-key-strip/#ha-map-kind/text/1	页面文字	src/index.html:129	模拟地形	有输出入口 · 未审
+src/index.html#div.locator-controls/button.place-locator/svg/text/text/1	页面文字	src/index.html:139	北	有输出入口 · 未审
+src/index.html##ha-scene/div.locator-controls/button.place-locator/span.locator-action/text/1	页面文字	src/index.html:142	查看全局位置	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.locator-controls/div.locator-scales/@aria-label/1	无障碍	src/index.html:144	地图范围	有输出入口 · 未审
+src/index.html##ha-scene/div.locator-controls/div.locator-scales/button/text/1	页面文字	src/index.html:145	近景	有输出入口 · 未审
+src/index.html##ha-scene/div.locator-controls/div.locator-scales/button/text/2	页面文字	src/index.html:146	全局	有输出入口 · 未审
+src/index.html#div.camera-actions/button.compass/span/span.dock-caption/text/1	页面文字	src/index.html:153	正北	有输出入口 · 未审
+src/index.html#div.camera-actions/button.compass/span/span.north-label/text/1	页面文字	src/index.html:153	北	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.camera-actions/button.compass/@aria-label/1	无障碍	src/index.html:153	恢复正北	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.camera-actions/button.compass/@title/1	页面属性	src/index.html:153	点击恢复正北朝上	有输出入口 · 未审
+src/index.html##ha-scene/div.camera-actions/div.map-fullscreen/button.map-fullscreen-toggle/@aria-label/1	无障碍	src/index.html:155	全屏地图	有输出入口 · 未审
+src/index.html##ha-scene/div.camera-actions/div.map-fullscreen/button.map-fullscreen-toggle/@title/1	页面属性	src/index.html:155	全屏地图	有输出入口 · 未审
+src/index.html#div.camera-actions/div.map-fullscreen/button.map-fullscreen-toggle/span.map-fullscreen-label/text/1	页面文字	src/index.html:155	全屏地图	有输出入口 · 未审
+src/index.html##ha-scene/div.camera-actions/details.map-help/summary/@aria-label/1	无障碍	src/index.html:159	地图操作帮助	有输出入口 · 未审
+src/index.html#div.camera-actions/details.map-help/summary/span.dock-caption/text/1	页面文字	src/index.html:159	帮助	有输出入口 · 未审
+src/index.html##ha-scene/div.camera-actions/details.map-help/p/text/1	页面文字	src/index.html:160	拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点地标看近景。在总览中继续缩小可看全国地势，放大或点高亮区域返回。选中地图后也可按减号或加号切换。浅虚线表示省界，垂直倍率表示高差放大的倍数。	有输出入口 · 未审
+src/index.html##ha-scene/div.map-facts/label.level-control/#ha-level/@aria-label/1	无障碍	src/index.html:164	从北往南移动剖面	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.map-facts/div.river-key/@aria-label/1	无障碍	src/index.html:165	顺着一条江看下游	有输出入口 · 未审
+src/index.html#figure.map-figure/#ha-scene/div.map-facts/#ha-profile/@aria-label/1	无障碍	src/index.html:166	剖面高程图	有输出入口 · 未审
+src/index.html#div.atlas/figure.map-figure/figcaption.map-credit/#ha-map-credit/text/1	页面文字	src/index.html:171	高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/#ha-reading-panel/@aria-label/1	无障碍	src/index.html:173	当前讲解	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/div.context-navigation/button.range-back/text/1	页面文字	src/index.html:174	返回	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/div.context-navigation/button/text/1	页面文字	src/index.html:174	山系总览	有输出入口 · 未审
+src/index.html##ha-reading-panel/header.reading-header/div.reading-titles/#ha-tag/text/1	页面文字	src/index.html:178	山系总览	有输出入口 · 未审
+src/index.html##ha-reading-panel/header.reading-header/div.reading-titles/#ha-title/text/1	页面文字	src/index.html:179	认识横断山脉	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/#ha-place-facts/@aria-label/1	无障碍	src/index.html:183	地标资料	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/#ha-description/text/1	页面文字	src/index.html:184	横断山脉位于青藏高原东南缘。	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/div.mobile-reading-actions/button/text/1	页面文字	src/index.html:186	读七脉六江	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/div.mobile-reading-actions/button/text/2	页面文字	src/index.html:187	东西向剖面	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/#ha-reading-credit/text/1	页面文字	src/index.html:189	高程 · Mapzen Terrain Tiles	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/section.place-directory/@aria-label/1	无障碍	src/index.html:191	地标目录	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/section.place-directory/form.atlas-search/@aria-label/1	无障碍	src/index.html:192	搜索本地图集	有输出入口 · 未审
+src/index.html##ha-reading-panel/section.place-directory/form.atlas-search/label/text/1	页面文字	src/index.html:193	搜索地标	有输出入口 · 未审
+src/index.html#section.place-directory/form.atlas-search/div.atlas-search-fields/#ha-place-query/@placeholder/1	页面属性	src/index.html:195	新路海、折多山等	有输出入口 · 未审
+src/index.html#section.place-directory/form.atlas-search/div.atlas-search-fields/button.atlas-search-clear/text/1	页面文字	src/index.html:196	清除	有输出入口 · 未审
+src/index.html#section.place-directory/form.atlas-search/div.filter/label/text/1	页面文字	src/index.html:198	地标类别	有输出入口 · 未审
+src/index.html#form.atlas-search/div.filter/#ha-category/option/text/1	页面文字	src/index.html:199	全部地标	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/section.place-directory/div.stop-list/@aria-label/1	无障碍	src/index.html:203	搜索结果	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/section.place-directory/p.atlas-empty/text/1	页面文字	src/index.html:204	没找到地标。换个地名或清除筛选再试。	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/button.extent-button/text/1	页面文字	src/index.html:207	地图范围定位	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/#ha-reading-panel/#ha-action/text/1	页面文字	src/index.html:208	了解三江并流	有输出入口 · 未审
+src/index.html#div.atlas/#ha-reading-panel/nav.satellite-directory/#ha-satellite-directory-title/text/1	页面文字	src/index.html:210	按类别浏览全部地标	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/1	页面文字	src/index.html:212	景点	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/2	页面文字	src/index.html:213	山峰	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/3	页面文字	src/index.html:214	湖泊	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/4	页面文字	src/index.html:215	冰川	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/5	页面文字	src/index.html:216	垭口	有输出入口 · 未审
+src/index.html##ha-reading-panel/nav.satellite-directory/div.place-types/button/text/6	页面文字	src/index.html:217	观景台	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/div.mobile-map-tools/div.mobile-camera-tools/@aria-label/1	无障碍	src/index.html:223	地图操作	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/nav.mobile-map-switch/@aria-label/1	无障碍	src/index.html:225	地图与阅读	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.mobile-map-switch/button[data-mobile-view=map]/text/1	页面文字	src/index.html:226	地图	有输出入口 · 未审
+src/index.html##ha-map-view/div.atlas/nav.mobile-map-switch/button[data-mobile-view=reading]/text/1	页面文字	src/index.html:227	了解更多	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/form/button/@aria-label/1	无障碍	src/index.html:233	关闭地图署名	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/form/button/text/1	页面文字	src/index.html:233	关闭	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/#ha-attribution-title/text/1	页面文字	src/index.html:234	地图数据与署名	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-context-credit/a/text/1	页面文字	src/index.html:235	Copernicus DEM GLO-90	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-context-credit/a/text/2	页面文字	src/index.html:235	许可条款	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-core-credit/a/text/1	页面文字	src/index.html:235	Copernicus DEM GLO-30	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-core-scene-credit/#ha-core-sentinel-link/text/1	页面文字	src/index.html:235	Sentinel-2 L2A	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-core-scene-credit/#ha-primary-caption/text/1	页面文字	src/index.html:235	卫星影像	有输出入口 · 未审
+src/index.html##ha-attribution/div.attribution-sources/#ha-satellite-credit/a/text/1	页面文字	src/index.html:235	NASA Worldview（GIBS · Terra / MODIS）	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-context-credit/text/1	页面文字	src/index.html:235	中景高程	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-context-credit/text/2	页面文字	src/index.html:235	（源区高程经 Copernicus WorldDEM™-90 裁切、重采样和取整，© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018。欧洲联盟与 ESA 通过 Copernicus 计划提供，保留所有权利。依法或受托负责 Copernicus 计划的机构对使用 Copernicus WorldDEM™-90 不承担任何责任。	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-core-credit/text/1	页面文字	src/index.html:235	高程	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-core-credit/text/2	页面文字	src/index.html:235	（© DLR e.V. 2010–2014、© Airbus Defence and Space GmbH 2014–2018，欧洲联盟与 ESA 计划提供。已裁切与重采样。）	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-core-scene-credit/text/1	页面文字	src/index.html:235	（Contains modified Copernicus Sentinel data	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-core-scene-credit/text/2	页面文字	src/index.html:235	，已裁切与重采样）	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-osm-credit/text/1	页面文字	src/index.html:235	OpenStreetMap contributors	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-satellite-credit/text/1	页面文字	src/index.html:235	区域卫星底图	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/#ha-satellite-credit/text/2	页面文字	src/index.html:235	合成	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/1	页面文字	src/index.html:235	Mapzen Terrain Tiles	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/2	页面文字	src/index.html:235	数据署名	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/3	页面文字	src/index.html:235	NOAA / NCEI ETOPO1	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/4	页面文字	src/index.html:235	Natural Earth · 中国视角	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/5	页面文字	src/index.html:235	www.tianditu.gov.cn	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/6	页面文字	src/index.html:235	JayMuShui 整理版	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/7	页面文字	src/index.html:235	MIT	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/8	页面文字	src/index.html:235	Natural Earth	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/9	页面文字	src/index.html:235	Natural Earth	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/div.attribution-sources/a/text/10	页面文字	src/index.html:235	ODbL 1.0	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/1	页面文字	src/index.html:235	高程 ©	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/2	页面文字	src/index.html:235	· 山影采用美国地质调查局（USGS）的 SRTM / GMTED2010 高程数据（	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/3	页面文字	src/index.html:235	） · 全国地势	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/4	页面文字	src/index.html:235	（经 Mapzen 重采样） · 陆地国界与海岸	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/5	页面文字	src/index.html:235	· 海上断续线引自天地图（	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/6	页面文字	src/index.html:235	），采用	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/7	页面文字	src/index.html:235	（© 2025 JayMuShui，	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/8	页面文字	src/index.html:235	）。界线及岛礁点为全国尺度示意 · 河流	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/9	页面文字	src/index.html:235	· 省级行政区界	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-attribution/div.attribution-sources/text/10	页面文字	src/index.html:235	（裁切、简化，仅作区域示意） · 岷江、湖岸、冰川轮廓、公路及地标定位 ©	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-attribution/details/summary/text/1	页面文字	src/index.html:236	海上断续线整理数据许可	有输出入口 · 未审
+src/index.html#html/body/#hengduan-atlas/#ha-column-view/@aria-label/1	无障碍	src/index.html:238	专题专栏	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-column-view/nav.column-nav/@aria-label/1	无障碍	src/index.html:239	专题目录	有输出入口 · 未审
+src/index.html#div.column-hero/div.column-width/div/nav.column-reading-nav/@aria-label/1	无障碍	src/index.html:249	文章导航	有输出入口 · 未审
+src/index.html#div.column-width/div/nav.column-reading-nav/#ha-column-directory-link/text/1	页面文字	src/index.html:250	‹ 专题文章	有输出入口 · 未审
+src/index.html#div.column-width/article.column-article/div.column-actions/#ha-column-map-example/text/1	页面文字	src/index.html:263	在地图上看	有输出入口 · 未审
+src/index.html#div.column-width/article.column-article/section.column-related/#ha-column-related-title/text/1	页面文字	src/index.html:266	接着读	有输出入口 · 未审
+src/index.html##ha-column-view/div.column-width/aside.column-support/h2/text/1	页面文字	src/index.html:271	本文目录	有输出入口 · 未审
+src/index.html##ha-column-view/div.column-width/aside.column-support/#ha-column-outline/@aria-label/1	无障碍	src/index.html:272	本文目录	有输出入口 · 未审
+src/index.html#div.column-width/aside.column-support/div.column-aside/h2/text/1	页面文字	src/index.html:274	资料来源	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/form/button/@aria-label/1	无障碍	src/index.html:281	关闭声音设置	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/form/button/text/1	页面文字	src/index.html:281	完成	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-sound/#ha-sound-title/text/1	页面文字	src/index.html:282	声音	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-sound/button/@aria-label/1	无障碍	src/index.html:283	背景音乐	有输出入口 · 未审
+src/index.html##ha-sound/button/span/small/text/1	页面文字	src/index.html:284	《江源》	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/button/span/text/1	页面文字	src/index.html:284	背景音乐	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-sound/label.music-volume/text/1	页面文字	src/index.html:286	音乐音量	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/label.music-volume/#ha-music-volume/@aria-valuetext/1	无障碍	src/index.html:287	32%	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/label.music-volume/span/text/1	页面文字	src/index.html:288	32%	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-sound/button/@aria-label/2	无障碍	src/index.html:291	探索音效	有输出入口 · 未审
+src/index.html##ha-sound/button/span/small/text/2	页面文字	src/index.html:292	点选按钮、地标与专题	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-sound/button/span/text/2	页面文字	src/index.html:292	探索音效	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-sound/#ha-mute-all/text/1	页面文字	src/index.html:296	全部静音	有输出入口 · 未审
+src/index.html#html/body/#hengduan-atlas/#ha-media/@aria-label/1	无障碍	src/index.html:299	图片与出处	有输出入口 · 未审
+src/index.html##ha-media/div.dialog-head/button/span/text/1	页面文字	src/index.html:304	放大	有输出入口 · 未审
+src/index.html##ha-media/div.dialog-head/form/button/text/1	页面文字	src/index.html:306	关闭大图	有输出入口 · 未审
+src/index.html#body/#hengduan-atlas/#ha-media/#ha-media-stage/@aria-label/1	无障碍	src/index.html:310	整幅图片	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-media/div.media-details/p.media-error/text/1	页面文字	src/index.html:316	图片没能打开。可从下方链接查看出处。	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-media/div.media-details/p.media-error/text/2	页面文字	src/index.html:318	图片没能打开。关闭大图后再试。	有输出入口 · 未审
+src/index.html##ha-media/div.media-details/p.media-links/a.media-license/text/1	页面文字	src/index.html:320	图片许可	有输出入口 · 未审
+src/index.html##ha-media/div.media-details/p.media-links/a.media-link/text/1	页面文字	src/index.html:320	查看原图与出处	有输出入口 · 未审
+src/index.html#html/body/#hengduan-atlas/#ha-source/@aria-label/1	无障碍	src/index.html:324	阅读原文	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-source/header/a/text/1	页面文字	src/index.html:328	在原站打开 ↗	有输出入口 · 未审
+src/index.html##hengduan-atlas/#ha-source/header/button/text/1	页面文字	src/index.html:329	关闭	有输出入口 · 未审
+src/journal.js#root/journalIndex.textContent/1	运行期文字	src/journal.js:9	专题目录	有输出入口 · 未审
+src/journal.js#syncJournalSize/journalExpand.textContent/1	运行期文字	src/journal.js:24	full?'分屏':'展开'	有输出入口 · 未审
+src/journal.js#tripButton/button.textContent/1	运行期文字	src/journal.js:43	⟦label⟧ →	有输出入口 · 未审
+src/journal.js#addConnections/next.setAttribute/@aria-label/1	无障碍	src/journal.js:77	沿地图继续探索	有输出入口 · 未审
+src/journal.js#addConnections/button.textContent/1	运行期文字	src/journal.js:85	⟦reach.paths?'看两河汇口':'看'+name+'河段'⟧ · ⟦reach.title.replace(/^从/,'')⟧ →	有输出入口 · 未审
+src/journal.js#addConnections/read.textContent/1	运行期文字	src/journal.js:95	专题 · ⟦columnLibrary[topic].articles.find(a=>a.id===key).title⟧	有输出入口 · 未审
+src/journal.js#addConnections/button/modeButton/1	运行期文字	src/journal.js:101	⟦name⟧ →	有输出入口 · 未审
+src/journal.js#angquFigure/saddleElement/1	运行期文字	src/journal.js:115	国道 214	有输出入口 · 未审
+src/journal.js#angquFigure/saddleElement/2	运行期文字	src/journal.js:115	吉曲、昂曲	有输出入口 · 未审
+src/journal.js#angquFigure/label/node.textContent/1	运行期文字	src/journal.js:121	text	动态引用 · 未审
+src/journal.js#angquFigure/literal/1	代码候选	src/journal.js:130	北	候选 · 未审
+src/journal.js#angquFigure/literal/2	代码候选	src/journal.js:131	20 公里	候选 · 未审
+src/journal.js#angquFigure/literal/3	代码候选	src/journal.js:132	吉曲	候选 · 未审
+src/journal.js#angquFigure/literal/4	代码候选	src/journal.js:133	昂曲	候选 · 未审
+src/journal.js#angquFigure/credit/saddleElement/1	运行期文字	src/journal.js:140	© OpenStreetMap contributors · ODbL 1.0 ↗	有输出入口 · 未审
+src/journal.js#angquFigure/credit/offlineCredit/1	运行期文字	src/journal.js:145	© OpenStreetMap contributors · ODbL 1.0	有输出入口 · 未审
+src/journal.js#angquFigure/saddleElement/3	运行期文字	src/journal.js:146	caption	动态引用 · 未审
+src/journal.js#sightProfileFigure/saddleElement/1	运行期文字	src/journal.js:160	caption	动态引用 · 未审
+src/journal.js#sightProfileFigure/saddleElement/2	运行期文字	src/journal.js:160	legend	动态引用 · 未审
+src/journal.js#sightProfileFigure/km/literal/1	代码候选	src/journal.js:169	约	候选 · 未审
+src/journal.js#sightProfileFigure/km/literal/2	代码候选	src/journal.js:169	公里	候选 · 未审
+src/journal.js#sightProfileFigure/saddleElement/3	运行期文字	src/journal.js:179	⟦places[id][0]⟧ → 龙山	有输出入口 · 未审
+src/journal.js#sightProfileFigure/saddleElement/4	运行期文字	src/journal.js:179	km(distance)	动态引用 · 未审
+src/journal.js#sightProfileFigure/summary/literal/1	代码候选	src/journal.js:181	距垭口	候选 · 未审
+src/journal.js#sightProfileFigure/summary/literal/2	代码候选	src/journal.js:181	，山脊	候选 · 未审
+src/journal.js#sightProfileFigure/summary/literal/3	代码候选	src/journal.js:181	低于	候选 · 未审
+src/journal.js#sightProfileFigure/summary/literal/4	代码候选	src/journal.js:181	高出	候选 · 未审
+src/journal.js#sightProfileFigure/summary/literal/5	代码候选	src/journal.js:181	连线约	候选 · 未审
+src/journal.js#sightProfileFigure/summary/literal/6	代码候选	src/journal.js:181	米。	候选 · 未审
+src/journal.js#sightProfileFigure/saddleElement/5	运行期文字	src/journal.js:182	summary	动态引用 · 未审
+src/journal.js#sightProfileFigure/credit/saddleElement/1	运行期文字	src/journal.js:184	Copernicus GLO-30 · 剖面取自 90 米网格	有输出入口 · 未审
+src/journal.js#fieldChartFigure/title.textContent/1	运行期文字	src/journal.js:199	caption	动态引用 · 未审
+src/journal.js#fieldChartFigure/date.textContent/1	运行期文字	src/journal.js:204	typeof label==='number'?label+' 年':label	有输出入口 · 未审
+src/journal.js#fieldChartFigure/number.textContent/1	运行期文字	src/journal.js:206	value.toFixed(decimals)	动态引用 · 未审
+src/journal.js#fieldChartFigure/label.textContent/1	运行期文字	src/journal.js:229	String(Number((i*step).toPrecision(10)))	动态引用 · 未审
+src/journal.js#fieldChartFigure/explanation.textContent/1	运行期文字	src/journal.js:234	note	动态引用 · 未审
+src/journal.js#fieldChartFigure/link.textContent/1	运行期文字	src/journal.js:236	sourceLabel	动态引用 · 未审
+src/journal.js#fieldChartFigure/license.textContent/1	运行期文字	src/journal.js:251	CC BY ⟦version⟧	有输出入口 · 未审
+src/map/chapter.js#riverVisits/literal/1	代码候选	src/map/chapter.js:12	丙中洛	候选 · 未审
+src/map/chapter.js#riverVisits/literal/2	代码候选	src/map/chapter.js:12	怒江 → 萨尔温江 → 安达曼海	候选 · 未审
+src/map/chapter.js#riverVisits/literal/3	代码候选	src/map/chapter.js:12	怒江绕过丙中洛的山脚，河湾内侧的田地三面临水。	候选 · 未审
+src/map/chapter.js#riverVisits/literal/4	代码候选	src/map/chapter.js:13	芒康盐井	候选 · 未审
+src/map/chapter.js#riverVisits/literal/5	代码候选	src/map/chapter.js:13	澜沧江 → 湄公河 → 南海	候选 · 未审
+src/map/chapter.js#riverVisits/literal/6	代码候选	src/map/chapter.js:13	云岭乡的田地在崖顶。沿澜沧江往上游到芒康盐井，盐田却架在陡坡下的江边。	候选 · 未审
+src/map/chapter.js#riverVisits/literal/7	代码候选	src/map/chapter.js:14	石鼓	候选 · 未审
+src/map/chapter.js#riverVisits/literal/8	代码候选	src/map/chapter.js:14	金沙江 → 长江 → 东海	候选 · 未审
+src/map/chapter.js#riverVisits/literal/9	代码候选	src/map/chapter.js:14	在石鼓，原本向南流的江水绕过山脚折向东北。	候选 · 未审
+src/map/chapter.js#drawChapterField/caption/literal/1	代码候选	src/map/chapter.js:55	沙鲁里山脊	候选 · 未审
+src/map/chapter.js#drawChapterField/caption/literal/2	代码候选	src/map/chapter.js:55	雅砻江谷	候选 · 未审
+src/map/chapter.js#drawChapterField/caption/literal/3	代码候选	src/map/chapter.js:55	大雪山脊	候选 · 未审
+src/map/chapter.js#drawChapterField/value/literal/1	代码候选	src/map/chapter.js:77	米	候选 · 未审
+src/map/chapter.js#drawChapterField/text/literal/1	代码候选	src/map/chapter.js:79	约	候选 · 未审
+src/map/chapter.js#drawChapterField/node.textContent/1	运行期文字	src/map/chapter.js:80	text	动态引用 · 未审
+src/map/chapter.js#syncChapter/coordinate/literal/1	代码候选	src/map/chapter.js:112	北纬	候选 · 未审
+src/map/chapter.js#syncChapter/root.querySelector('#ha-level-name').textContent/1	运行期文字	src/map/chapter.js:113	coordinate	动态引用 · 未审
+src/map/chapter.js#syncChapter/range.setAttribute/@aria-valuetext/1	无障碍	src/map/chapter.js:114	coordinate	动态引用 · 未审
+src/map/chapter.js#syncChapter/example.textContent/1	运行期文字	src/map/chapter.js:115	江谷至大雪山，高差约 ⟦difference.toLocaleString('zh-CN')⟧ 米	有输出入口 · 未审
+src/map/chapter.js#syncChapter/chapterJump.textContent/1	运行期文字	src/map/chapter.js:116	看贡嘎 ↗	有输出入口 · 未审
+src/map/chapter.js#syncChapter/example.textContent/2	运行期文字	src/map/chapter.js:121	visit?visit[2]:'北纬 28° · 怒江至金沙江约 '+riverSpan+' 公里'	有输出入口 · 未审
+src/map/chapter.js#syncChapter/chapterJump.textContent/2	运行期文字	src/map/chapter.js:123	看⟦visit[1]⟧ ↗	有输出入口 · 未审
+src/map/chapter.js#updateRiverReading/text.textContent/1	运行期文字	src/map/chapter.js:148	copy	动态引用 · 未审
+src/map/chapter.js#updateRiverReading/link.textContent/1	运行期文字	src/map/chapter.js:151	到⟦name⟧看⟦channels[index].name⟧ →	有输出入口 · 未审
+src/map/directory.js#extraAliases/muge/literal/1	代码候选	src/map/directory.js:2	野人海	候选 · 未审
+src/map/directory.js#extraAliases/pearl/literal/1	代码候选	src/map/directory.js:2	卓玛拉措	候选 · 未审
+src/map/directory.js#extraAliases/gongga/literal/1	代码候选	src/map/directory.js:3	木雅贡嘎	候选 · 未审
+src/map/directory.js#extraAliases/gongga/literal/2	代码候选	src/map/directory.js:3	贡嘎雪山	候选 · 未审
+src/map/directory.js#extraAliases/siguniang/literal/1	代码候选	src/map/directory.js:4	四姑娘山	候选 · 未审
+src/map/directory.js#extraAliases/siguniang/literal/2	代码候选	src/map/directory.js:4	幺妹峰	候选 · 未审
+src/map/directory.js#extraAliases/baishui/literal/1	代码候选	src/map/directory.js:5	白水1号冰川	候选 · 未审
+src/map/directory.js#extraAliases/baishui/literal/2	代码候选	src/map/directory.js:5	白水一号冰川	候选 · 未审
+src/map/directory.js#extraAliases/yulongcuo/literal/1	代码候选	src/map/directory.js:6	新路海	候选 · 未审
+src/map/directory.js#extraAliases/yulongcuo/literal/2	代码候选	src/map/directory.js:6	玉隆拉错	候选 · 未审
+src/map/directory.js#extraAliases/yulongcuo/literal/3	代码候选	src/map/directory.js:6	玉龙拉措	候选 · 未审
+src/map/directory.js#extraAliases/milk/literal/1	代码候选	src/map/directory.js:7	牛奶海	候选 · 未审
+src/map/directory.js#extraAliases/milk/literal/2	代码候选	src/map/directory.js:7	俄绒措	候选 · 未审
+src/map/directory.js#extraAliases/shudu/literal/1	代码候选	src/map/directory.js:8	属都湖	候选 · 未审
+src/map/directory.js#extraAliases/shudu/literal/2	代码候选	src/map/directory.js:8	都湖	候选 · 未审
+src/map/directory.js#extraAliases/kawagebo/literal/1	代码候选	src/map/directory.js:9	梅里雪山	候选 · 未审
+src/map/directory.js#extraAliases/kawagebo/literal/2	代码候选	src/map/directory.js:9	卡瓦格博峰	候选 · 未审
+src/map/directory.js#extraAliases/kawagebo/literal/3	代码候选	src/map/directory.js:9	梅里主峰	候选 · 未审
+src/map/directory.js#extraAliases/kawagebo/literal/4	代码候选	src/map/directory.js:9	卡瓦博格	候选 · 未审
+src/map/directory.js#lakeTerms/literal/1	代码候选	src/map/directory.js:63	湖泊	候选 · 未审
+src/map/directory.js#groupKindLabel/literal/1	代码候选	src/map/directory.js:87	群景	候选 · 未审
+src/map/directory.js#groupNames/gongga/literal/1	代码候选	src/map/directory.js:89	贡嘎	候选 · 未审
+src/map/directory.js#groupNames/siguniang/literal/1	代码候选	src/map/directory.js:89	四姑娘山	候选 · 未审
+src/map/directory.js#groupNames/yading/literal/1	代码候选	src/map/directory.js:89	亚丁	候选 · 未审
+src/map/directory.js#groupNames/yala/literal/1	代码候选	src/map/directory.js:89	雅拉	候选 · 未审
+src/map/directory.js#groupNames/zoige/literal/1	代码候选	src/map/directory.js:89	若尔盖	候选 · 未审
+src/map/directory.js#groupNames/genie-south/literal/1	代码候选	src/map/directory.js:90	格聂	候选 · 未审
+src/map/directory.js#groupNames/meili/literal/1	代码候选	src/map/directory.js:90	梅里	候选 · 未审
+src/map/directory.js#groupNames/sanjiangyuan/literal/1	代码候选	src/map/directory.js:90	三江源	候选 · 未审
+src/map/directory.js#groupNames/xindu/literal/1	代码候选	src/map/directory.js:90	新都桥	候选 · 未审
+src/map/directory.js#groupNames/yulong/literal/1	代码候选	src/map/directory.js:90	玉龙	候选 · 未审
+src/map/directory.js#groupNames/danba-valley/literal/1	代码候选	src/map/directory.js:91	丹巴	候选 · 未审
+src/map/directory.js#groupNames/jiuzhai/literal/1	代码候选	src/map/directory.js:91	九寨沟	候选 · 未审
+src/map/directory.js#groupNames/muge-lakes/literal/1	代码候选	src/map/directory.js:91	木格措	候选 · 未审
+src/map/directory.js#groupNames/tagong-basin/literal/1	代码候选	src/map/directory.js:91	塔公	候选 · 未审
+src/map/directory.js#groupNames/bipeng/literal/1	代码候选	src/map/directory.js:92	毕棚沟	候选 · 未审
+src/map/directory.js#groupNames/huanglong-pools/literal/1	代码候选	src/map/directory.js:92	黄龙	候选 · 未审
+src/map/directory.js#groupNames/songpan-valley/literal/1	代码候选	src/map/directory.js:92	松潘	候选 · 未审
+src/map/directory.js#groupNames/baila-valley/literal/1	代码候选	src/map/directory.js:93	上下白腊海	候选 · 未审
+src/map/directory.js#groupNames/baima-roads/literal/1	代码候选	src/map/directory.js:93	白马雪山公路	候选 · 未审
+src/map/directory.js#groupNames/baizha-valley/literal/1	代码候选	src/map/directory.js:93	白扎与巴麦	候选 · 未审
+src/map/directory.js#groupNames/benzilan-valley/literal/1	代码候选	src/map/directory.js:93	奔子栏	候选 · 未审
+src/map/directory.js#groupNames/chenduo-valley/literal/1	代码候选	src/map/directory.js:93	称多	候选 · 未审
+src/map/directory.js#groupNames/chenggan/literal/1	代码候选	src/map/directory.js:93	称杆乡	候选 · 未审
+src/map/directory.js#groupNames/chola-crossing/literal/1	代码候选	src/map/directory.js:93	雀儿山公路	候选 · 未审
+src/map/directory.js#groupNames/cizhong-valley/literal/1	代码候选	src/map/directory.js:93	茨中	候选 · 未审
+src/map/directory.js#groupNames/cuopu/literal/1	代码候选	src/map/directory.js:93	措普沟	候选 · 未审
+src/map/directory.js#groupNames/dege-valley/literal/1	代码候选	src/map/directory.js:93	德格	候选 · 未审
+src/map/directory.js#groupNames/diexi-banks/literal/1	代码候选	src/map/directory.js:93	叠溪两岸	候选 · 未审
+src/map/directory.js#groupNames/diexi-upper-bank/literal/1	代码候选	src/map/directory.js:93	沙湾村与大海子	候选 · 未审
+src/map/directory.js#groupNames/dulong-tunnel/literal/1	代码候选	src/map/directory.js:93	独龙江隧道	候选 · 未审
+src/map/directory.js#groupNames/dulong-valley/literal/1	代码候选	src/map/directory.js:93	独龙江	候选 · 未审
+src/map/directory.js#groupNames/eluozhen-bend/literal/1	代码候选	src/map/directory.js:93	加林与俄洛	候选 · 未审
+src/map/directory.js#groupNames/gangtuo-crossing/literal/1	代码候选	src/map/directory.js:93	岗托两桥	候选 · 未审
+src/map/directory.js#groupNames/gangtuo-valley/literal/1	代码候选	src/map/directory.js:93	岗托与龚垭	候选 · 未审
+src/map/directory.js#groupNames/heqing-basin/literal/1	代码候选	src/map/directory.js:93	鹤庆	候选 · 未审
+src/map/directory.js#groupNames/jiaduo/literal/1	代码候选	src/map/directory.js:93	甲桑卡与吉多	候选 · 未审
+src/map/directory.js#groupNames/jianchuan/literal/1	代码候选	src/map/directory.js:93	剑川	候选 · 未审
+src/map/directory.js#groupNames/karuo-valley/literal/1	代码候选	src/map/directory.js:93	昌都	候选 · 未审
+src/map/directory.js#groupNames/litang-basin/literal/1	代码候选	src/map/directory.js:93	理塘	候选 · 未审
+src/map/directory.js#groupNames/lixiao/literal/1	代码候选	src/map/directory.js:93	理小路	候选 · 未审
+src/map/directory.js#groupNames/lugu-lake/literal/1	代码候选	src/map/directory.js:93	泸沽湖	候选 · 未审
+src/map/directory.js#groupNames/midui-valley/literal/1	代码候选	src/map/directory.js:93	米堆沟	候选 · 未审
+src/map/directory.js#groupNames/palung-valley/literal/1	代码候选	src/map/directory.js:93	玉普与松宗	候选 · 未审
+src/map/directory.js#groupNames/riwoche-town/literal/1	代码候选	src/map/directory.js:93	类乌齐镇	候选 · 未审
+src/map/directory.js#groupNames/sangduo-valley/literal/1	代码候选	src/map/directory.js:93	达日通至扎西贡	候选 · 未审
+src/map/directory.js#groupNames/shaxi/literal/1	代码候选	src/map/directory.js:93	沙溪	候选 · 未审
+src/map/directory.js#groupNames/shuimo-valley/literal/1	代码候选	src/map/directory.js:93	水磨沟口	候选 · 未审
+src/map/directory.js#groupNames/xiaojin-valley/literal/1	代码候选	src/map/directory.js:93	小金与沃日	候选 · 未审
+src/map/directory.js#groupNames/xizhou-shore/literal/1	代码候选	src/map/directory.js:93	喜洲	候选 · 未审
+src/map/directory.js#groupNames/yezhi-valley/literal/1	代码候选	src/map/directory.js:93	叶枝	候选 · 未审
+src/map/directory.js#groupNames/yushu-valley/literal/1	代码候选	src/map/directory.js:93	玉树	候选 · 未审
+src/map/directory.js#groupNames/zagunao/literal/1	代码候选	src/map/directory.js:93	杂谷脑河	候选 · 未审
+src/map/directory.js#groupNames/zhubalong/literal/1	代码候选	src/map/directory.js:93	竹巴龙	候选 · 未审
+src/map/directory.js#groupNames/zongla/literal/1	代码候选	src/map/directory.js:93	宗拉山	候选 · 未审
+src/map/directory.js#groupNames/banda-valley/literal/1	代码候选	src/map/directory.js:94	邦达	候选 · 未审
+src/map/directory.js#groupNames/mangkang-valley/literal/1	代码候选	src/map/directory.js:94	芒康	候选 · 未审
+src/map/directory.js#groupNames/rawok/literal/1	代码候选	src/map/directory.js:94	然乌	候选 · 未审
+src/map/directory.js#groupNames/yuqu/literal/1	代码候选	src/map/directory.js:94	左贡	候选 · 未审
+src/map/directory.js#groupNames/hutiao-villages/literal/1	代码候选	src/map/directory.js:95	虎跳峡	候选 · 未审
+src/map/directory.js#groupNames/lijiang-basin/literal/1	代码候选	src/map/directory.js:95	丽江	候选 · 未审
+src/map/directory.js#groupNames/sanba/literal/1	代码候选	src/map/directory.js:95	白地	候选 · 未审
+src/map/directory.js#groupNames/yanjing/literal/1	代码候选	src/map/directory.js:95	盐井	候选 · 未审
+src/map/directory.js#groupNames/deqin-valley/literal/1	代码候选	src/map/directory.js:96	德钦	候选 · 未审
+src/map/directory.js#groupNames/jiantang/literal/1	代码候选	src/map/directory.js:96	香格里拉	候选 · 未审
+src/map/directory.js#groupNames/nixi-valley/literal/1	代码候选	src/map/directory.js:96	尼西	候选 · 未审
+src/map/directory.js#groupNames/pihe-valley/literal/1	代码候选	src/map/directory.js:96	匹河	候选 · 未审
+src/map/directory.js#groupNames/bing-villages/literal/1	代码候选	src/map/directory.js:97	丙中洛	候选 · 未审
+src/map/directory.js#groupNames/fugong-valley/literal/1	代码候选	src/map/directory.js:97	福贡	候选 · 未审
+src/map/directory.js#groupNames/shiyueliang-valley/literal/1	代码候选	src/map/directory.js:97	石月亮	候选 · 未审
+src/map/directory.js#groupDirectoryLink/type.textContent/1	运行期文字	src/map/directory.js:132	member?types[member.kind][0]+' · '+group.title:'景点 · '+groupKindLabel	有输出入口 · 未审
+src/map/directory.js#renderLandmarkDirectory/placeCount.textContent/1	运行期文字	src/map/directory.js:178	groupCount?'找到 '+entries.length+' 条结果':'找到 '+entries.length+' 处地标'	有输出入口 · 未审
+src/map/elevations.js#listedElevation/label/literal/1	代码候选	src/map/elevations.js:13	海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/1	代码候选	src/map/elevations.js:23	乡驻地旁谷底海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/2	代码候选	src/map/elevations.js:24	镇街图钉处海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/3	代码候选	src/map/elevations.js:25	村内图钉处海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/4	代码候选	src/map/elevations.js:26	洞口附近地表海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/5	代码候选	src/map/elevations.js:27	隧道接线处地表海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/6	代码候选	src/map/elevations.js:28	桥址图钉处地表海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/ice/literal/1	代码候选	src/map/elevations.js:29	冰川图钉处海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/pass/literal/1	代码候选	src/map/elevations.js:29	垭口附近海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/peak/literal/1	代码候选	src/map/elevations.js:29	峰顶附近海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/lake/literal/1	代码候选	src/map/elevations.js:30	湖泊图钉处海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/literal/7	代码候选	src/map/elevations.js:30	图钉处海拔	候选 · 未审
+src/map/elevations.js#gridElevation/label/viewpoint/literal/1	代码候选	src/map/elevations.js:30	观景点海拔	候选 · 未审
+src/map/elevations.js#gridElevation/source/literal/1	代码候选	src/map/elevations.js:31	米高程网格	候选 · 未审
+src/map/elevations.js#formatLandmarkElevation/literal/1	代码候选	src/map/elevations.js:34	约	候选 · 未审
+src/map/elevations.js#formatLandmarkElevation/literal/2	代码候选	src/map/elevations.js:34	米	候选 · 未审
+src/map/elevations.js#elevationFigure/caption.textContent/1	运行期文字	src/map/elevations.js:42	label||'海拔'	有输出入口 · 未审
+src/map/elevations.js#elevationFigure/value.textContent/1	运行期文字	src/map/elevations.js:44	formatLandmarkElevation(elevation)	动态引用 · 未审
+src/map/elevations.js#elevationFigure/citation/sourceReference/1	运行期文字	src/map/elevations.js:48	official&&year?year+' 年公告':source	有输出入口 · 未审
+src/map/elevations.js#elevationFigure/citation.title/1	页面属性	src/map/elevations.js:49	source	动态引用 · 未审
+src/map/geography-index-labels.js#appendGeographyIndexLabels/link.textContent/1	运行期文字	src/map/geography-index-labels.js:46	label	动态引用 · 未审
+src/map/groups.js#landmarkGroups/title/literal/1	代码候选	src/map/groups.js:6	雅拉雪山与周边	候选 · 未审
+src/map/groups.js#landmarkGroups/lead/literal/1	代码候选	src/map/groups.js:7	雅拉雪山西侧有两处观景台。云绕雅拉离主峰近，八郎生都与主峰之间隔着大片草甸和河谷。	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/1	代码候选	src/map/groups.js:8	雅拉	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/2	代码候选	src/map/groups.js:8	亚拉	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/3	代码候选	src/map/groups.js:8	雅拉雪山	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/4	代码候选	src/map/groups.js:8	云绕雅拉	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/5	代码候选	src/map/groups.js:8	八郎生都	候选 · 未审
+src/map/groups.js#landmarkGroups/label/literal/1	代码候选	src/map/groups.js:10	雅拉主峰	候选 · 未审
+src/map/groups.js#landmarkGroups/label/literal/2	代码候选	src/map/groups.js:11	云绕雅拉	候选 · 未审
+src/map/groups.js#landmarkGroups/note/literal/1	代码候选	src/map/groups.js:11	向东隔谷望去，雅拉主峰高出前方的山脊。	候选 · 未审
+src/map/groups.js#landmarkGroups/label/literal/3	代码候选	src/map/groups.js:12	八郎生都	候选 · 未审
+src/map/groups.js#landmarkGroups/note/literal/2	代码候选	src/map/groups.js:12	从山梁向东偏北望，雅拉主峰两侧的山脊向外展开。	候选 · 未审
+src/map/groups.js#landmarkGroups/sources/literal/1	代码候选	src/map/groups.js:14	观景资料	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/6	代码候选	src/map/groups.js:16	贡嘎	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/7	代码候选	src/map/groups.js:16	贡嘎山	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/8	代码候选	src/map/groups.js:16	贡嘎群峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/9	代码候选	src/map/groups.js:16	贡嘎主峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/10	代码候选	src/map/groups.js:16	雅哈	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/11	代码候选	src/map/groups.js:16	雅哈垭口	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/12	代码候选	src/map/groups.js:16	子梅	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/13	代码候选	src/map/groups.js:16	子梅垭口	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/14	代码候选	src/map/groups.js:16	冷嘎措	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/15	代码候选	src/map/groups.js:16	冷噶措	候选 · 未审
+src/map/groups.js#landmarkGroups/title/literal/2	代码候选	src/map/groups.js:16	贡嘎山与周边	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/16	代码候选	src/map/groups.js:17	四姑娘	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/17	代码候选	src/map/groups.js:17	四姑娘山	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/18	代码候选	src/map/groups.js:17	四姑娘山四峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/19	代码候选	src/map/groups.js:17	双桥沟	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/20	代码候选	src/map/groups.js:17	长坪沟	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/21	代码候选	src/map/groups.js:17	海子沟	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/22	代码候选	src/map/groups.js:17	幺妹峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/23	代码候选	src/map/groups.js:17	大峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/24	代码候选	src/map/groups.js:17	二峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/25	代码候选	src/map/groups.js:17	三峰	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/26	代码候选	src/map/groups.js:18	稻城亚丁	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/27	代码候选	src/map/groups.js:18	亚丁	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/28	代码候选	src/map/groups.js:18	亚丁三神山	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/29	代码候选	src/map/groups.js:18	三神山	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/30	代码候选	src/map/groups.js:18	仙乃日	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/31	代码候选	src/map/groups.js:18	央迈勇	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/32	代码候选	src/map/groups.js:18	夏诺多吉	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/33	代码候选	src/map/groups.js:18	牛奶海	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/34	代码候选	src/map/groups.js:18	五色海	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/35	代码候选	src/map/groups.js:18	珍珠海	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/36	代码候选	src/map/groups.js:18	洛绒牛场	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/37	代码候选	src/map/groups.js:18	冲古草甸	候选 · 未审
+src/map/groups.js#landmarkGroups/aliases/literal/38	代码候选	src/map/groups.js:18	冲古寺	候选 · 未审
+src/map/groups.js#modeButton/button.textContent/1	运行期文字	src/map/groups.js:99	label	动态引用 · 未审
+src/map/groups.js#groupReset/modeButton/1	运行期文字	src/map/groups.js:104	看整组	有输出入口 · 未审
+src/map/groups.js#groupDirection/modeButton/1	运行期文字	src/map/groups.js:107	观景视角	有输出入口 · 未审
+src/map/groups.js#root/groupOverlay.setAttribute/@aria-label/1	无障碍	src/map/groups.js:126	群景地标	有输出入口 · 未审
+src/map/groups.js#syncGroupUI/groupDirection.textContent/1	运行期文字	src/map/groups.js:384	state.groupDirection?'看周边地形':'观景视角'	有输出入口 · 未审
+src/map/groups.js#syncGroupUI/button.querySelector('span').textContent/1	运行期文字	src/map/groups.js:391	欣赏⟦groupDestination(destination)⟧	有输出入口 · 未审
+src/map/groups.js#syncGroupUI/marker/modeButton/1	运行期文字	src/map/groups.js:399	item.mapLabel||item.label	动态引用 · 未审
+src/map/groups.js#syncGroupUI/marker.setAttribute/@aria-label/1	无障碍	src/map/groups.js:400	item.label	动态引用 · 未审
+src/map/groups.js#groupDetailText/literal/1	代码候选	src/map/groups.js:414	观景视角	候选 · 未审
+src/map/groups.js#groupDetailText/literal/2	代码候选	src/map/groups.js:415	查看观景点	候选 · 未审
+src/map/groups.js#groupDetailText/literal/3	代码候选	src/map/groups.js:416	进入高清近景	候选 · 未审
+src/map/groups.js#groupDetailText/literal/4	代码候选	src/map/groups.js:417	聚焦所在源区	候选 · 未审
+src/map/groups.js#groupDetailText/literal/5	代码候选	src/map/groups.js:417	局部近看	候选 · 未审
+src/map/groups.js#groupReferences/label.textContent/1	运行期文字	src/map/groups.js:424	photos.length?'照片与资料来源':'资料来源'	有输出入口 · 未审
+src/map/groups.js#groupReferences/sourceReference/1	运行期文字	src/map/groups.js:432	name	动态引用 · 未审
+src/map/groups.js#groupMemberElevation/label/literal/1	代码候选	src/map/groups.js:444	海拔	候选 · 未审
+src/map/groups.js#groupMemberElevation/source/literal/1	代码候选	src/map/groups.js:445	资料来源	候选 · 未审
+src/map/groups.js#groupMemberElevation/label/literal/2	代码候选	src/map/groups.js:449	海拔	候选 · 未审
+src/map/groups.js#renderGroupReading/tag.textContent/1	运行期文字	src/map/groups.js:454	groupKindLabel	动态引用 · 未审
+src/map/groups.js#renderGroupReading/description.textContent/1	运行期文字	src/map/groups.js:456	member?(member.note||geoPlaceNarrative[member.place]||catalogAdditions[member.place]?.description||''):group.lead	动态引用 · 未审
+src/map/groups.js#renderGroupReading/text.textContent/1	运行期文字	src/map/groups.js:473	note	动态引用 · 未审
+src/map/groups.js#renderGroupReading/key.textContent/1	运行期文字	src/map/groups.js:485	黄线为 ⟦group.road⟧ 走向⟦tunnels?'，虚线为隧道':''⟧。图钉标在景物上。	有输出入口 · 未审
+src/map/groups.js#renderGroupReading/list.setAttribute/@aria-label/1	无障碍	src/map/groups.js:494	sectionName?sectionName+'地标与海拔':'各地标海拔'	有输出入口 · 未审
+src/map/groups.js#renderGroupReading/heading.textContent/1	运行期文字	src/map/groups.js:499	sectionName	动态引用 · 未审
+src/map/groups.js#renderGroupReading/height.textContent/1	运行期文字	src/map/groups.js:515	formatLandmarkElevation(elevation)	动态引用 · 未审
+src/map/groups.js#renderGroupReading/height.title/1	页面属性	src/map/groups.js:516	⟦elevation.label⟧ · ⟦elevation.source⟧	有输出入口 · 未审
+src/map/groups.js#renderGroupReading/link.title/1	页面属性	src/map/groups.js:516	height.title=elevation.label+' · '+elevation.source	动态引用 · 未审
+src/map/groups.js#renderGroupReading/observation.textContent/1	运行期文字	src/map/groups.js:523	member.observe	动态引用 · 未审
+src/map/groups.js#renderGroupReading/groupSightDistance.textContent/1	运行期文字	src/map/groups.js:529	distance	动态引用 · 未审
+src/map/groups.js#renderGroupReading/note.textContent/1	运行期文字	src/map/groups.js:534	⟦distance⟧⟦state.groupDirection?' · 地形示意':' · 虚线表示观景方向'⟧	有输出入口 · 未审
+src/map/groups.js#renderGroupReading/heading.textContent/2	运行期文字	src/map/groups.js:541	滇西北其他地标	有输出入口 · 未审
+src/map/groups.js#renderGroupReading/link.textContent/1	运行期文字	src/map/groups.js:546	name	动态引用 · 未审
+src/map/groups.js#renderGroupReading/imagerySources/literal/1	代码候选	src/map/groups.js:554	Sentinel-2 影像图幅	候选 · 未审
+src/map/groups.js#renderGroupReading/memberSource/literal/1	代码候选	src/map/groups.js:555	所在图幅	候选 · 未审
+src/map/groups.js#renderGroupReading/memberSource/literal/2	代码候选	src/map/groups.js:555	资料	候选 · 未审
+src/map/groups.js#renderGroupReading/literal/1	代码候选	src/map/groups.js:556	参考位置	候选 · 未审
+src/map/groups.js#renderGroupReading/heightSources/literal/1	代码候选	src/map/groups.js:557	海拔 ·	候选 · 未审
+src/map/groups.js#renderGroupReading/action.textContent/1	运行期文字	src/map/groups.js:568	groupDetailText(member)	动态引用 · 未审
+src/map/groups.js#drawGroupMarkers/marker.title/1	页面属性	src/map/groups.js:688	focused&&state.groupDetail?item.label:item.label+'：'+groupDetailText(item)	动态引用 · 未审
+src/map/load-indicator.js#paintLayerNotice/text/literal/1	代码候选	src/map/load-indicator.js:28	未载入	候选 · 未审
+src/map/load-indicator.js#paintLayerNotice/text/literal/2	代码候选	src/map/load-indicator.js:28	载入	候选 · 未审
+src/map/load-indicator.js#paintLayerNotice/layerLabel.textContent/1	运行期文字	src/map/load-indicator.js:29	text	动态引用 · 未审
+src/map/load-indicator.js#paintLayerNotice/layerPercent.textContent/1	运行期文字	src/map/load-indicator.js:36	⟦percent⟧%	有输出入口 · 未审
+src/map/load-indicator.js#followLayer/name/literal/1	代码候选	src/map/load-indicator.js:52	地形	候选 · 未审
+src/map/load-indicator.js#followLayer/name/literal/2	代码候选	src/map/load-indicator.js:52	高清影像	候选 · 未审
+src/map/load-indicator.js#followLayer/name/literal/3	代码候选	src/map/load-indicator.js:52	卫星图	候选 · 未审
+src/map/load-indicator.js#followLayer/name/literal/4	代码候选	src/map/load-indicator.js:52	地形	候选 · 未审
+src/map/locator-groups.js#prepareLocatorGroups/layer/literal/1	代码候选	src/map/locator-groups.js:5	群景位置	候选 · 未审
+src/map/locator-groups.js#prepareLocatorGroups/marker/node.setAttribute/@aria-label/1	无障碍	src/map/locator-groups.js:20	飞回⟦groupDestination(id)⟧	有输出入口 · 未审
+src/map/locator-groups.js#prepareLocatorGroups/marker/label.textContent/1	运行期文字	src/map/locator-groups.js:22	groupDestination(id)	动态引用 · 未审
+src/map/locator-groups.js#prepareLocatorGroups/marker/node.setAttribute/@aria-label/2	无障碍	src/map/locator-groups.js:25	欣赏⟦groupDestination(id)⟧	有输出入口 · 未审
+src/map/locator-neighbors.js#locatorMarker/label.textContent/1	运行期文字	src/map/locator-neighbors.js:52	mapPlaceName(id,name)	动态引用 · 未审
+src/map/locator-neighbors.js#locatorLayer/layer.setAttribute/@aria-label/1	无障碍	src/map/locator-neighbors.js:66	name	动态引用 · 未审
+src/map/locator-neighbors.js#prepareLocatorNeighbors/layer/literal/1	代码候选	src/map/locator-neighbors.js:81	附近地标	候选 · 未审
+src/map/locator-neighbors.js#prepareLocatorNeighbors/focusButton.setAttribute/@aria-label/1	无障碍	src/map/locator-neighbors.js:86	查看⟦origin.entry.name⟧卫星近景	有输出入口 · 未审
+src/map/locator-neighbors.js#prepareLocatorNeighbors/neighbors/node.setAttribute/@aria-label/1	无障碍	src/map/locator-neighbors.js:96	查看⟦item.entry.name⟧卫星近景，⟦bearing⟧，直线⟦distance⟧	有输出入口 · 未审
+src/map/locator-neighbors.js#locatorRiverLabels/node.textContent/1	运行期文字	src/map/locator-neighbors.js:182	name	动态引用 · 未审
+src/map/national-view.js#nationalView/flatDescription/literal/1	代码候选	src/map/national-view.js:5	横断山区二维地形，北朝上。	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/1	代码候选	src/map/national-view.js:9	中国	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/2	代码候选	src/map/national-view.js:9	青藏高原	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/3	代码候选	src/map/national-view.js:9	四川盆地	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/4	代码候选	src/map/national-view.js:9	云贵高原	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/5	代码候选	src/map/national-view.js:10	塔里木盆地	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/6	代码候选	src/map/national-view.js:10	东北平原	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/7	代码候选	src/map/national-view.js:10	北京	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/8	代码候选	src/map/national-view.js:11	上海	候选 · 未审
+src/map/national-view.js#nationalView/points/literal/9	代码候选	src/map/national-view.js:11	南海	候选 · 未审
+src/map/national-view.js#nationalView/points/el.textContent/1	运行期文字	src/map/national-view.js:14	text	动态引用 · 未审
+src/map/national-view.js#nationalView/flat/canvas.setAttribute/@aria-label/1	无障碍	src/map/national-view.js:83	regionalDescription	动态引用 · 未审
+src/map/national-view.js#nationalView/flat/root.querySelector('.map-help p').textContent/1	运行期文字	src/map/national-view.js:84	地图上方是北。点地标查看详情。在总览中选中地图，按减号看全国地势，按加号返回。浅虚线表示省界。	有输出入口 · 未审
+src/map/national-view.js#nationalView/display/canvas.setAttribute/@aria-label/1	无障碍	src/map/national-view.js:131	active()?'全国地势。横断山脉位于青藏高原东南缘。放大或按加号返回横断山区。':regionalDescription	有输出入口 · 未审
+src/map/national-view.js#nationalView/message/status.textContent/1	运行期文字	src/map/national-view.js:237	text	动态引用 · 未审
+src/map/national-view.js#nationalView/outward/literal/1	代码候选	src/map/national-view.js:246	正在载入全国地势…	候选 · 未审
+src/map/national-view.js#nationalView/outward/literal/2	代码候选	src/map/national-view.js:252	全国地势未载入，继续缩小可重试	候选 · 未审
+src/map/saddle.js#saddleElement/node.textContent/1	运行期文字	src/map/saddle.js:6	text	动态引用 · 未审
+src/map/saddle.js#root/saddleControls.setAttribute/@aria-label/1	无障碍	src/map/saddle.js:18	垭口地图视图	有输出入口 · 未审
+src/map/saddle.js#saddleButtons/literal/1	代码候选	src/map/saddle.js:20	鞍部读图	候选 · 未审
+src/map/saddle.js#saddleButtons/literal/2	代码候选	src/map/saddle.js:20	观景视角	候选 · 未审
+src/map/saddle.js#saddleButtons/literal/3	代码候选	src/map/saddle.js:20	仅看卫星	候选 · 未审
+src/map/saddle.js#saddleButtons/button/saddleElement/1	运行期文字	src/map/saddle.js:22	label	动态引用 · 未审
+src/map/saddle.js#root/saddleReading.setAttribute/@aria-label/1	无障碍	src/map/saddle.js:57	垭口地形说明	有输出入口 · 未审
+src/map/saddle.js#root/saddleElement/1	运行期文字	src/map/saddle.js:61	绿实线沿山脊，两头高	有输出入口 · 未审
+src/map/saddle.js#root/saddleElement/2	运行期文字	src/map/saddle.js:62	金虚线横切山脊，两头低	有输出入口 · 未审
+src/map/saddle.js#saddleCoordinate/saddleElement/1	运行期文字	src/map/saddle.js:70	地标位置	有输出入口 · 未审
+src/map/saddle.js#saddleDEM/saddleElement/1	运行期文字	src/map/saddle.js:71	Copernicus GLO-30 高程网格	有输出入口 · 未审
+src/map/saddle.js#saddleSide/direction/literal/1	代码候选	src/map/saddle.js:119	北	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/2	代码候选	src/map/saddle.js:119	东北	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/3	代码候选	src/map/saddle.js:119	东	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/4	代码候选	src/map/saddle.js:119	东南	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/5	代码候选	src/map/saddle.js:119	南	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/6	代码候选	src/map/saddle.js:119	西南	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/7	代码候选	src/map/saddle.js:119	西	候选 · 未审
+src/map/saddle.js#saddleSide/direction/literal/8	代码候选	src/map/saddle.js:119	西北	候选 · 未审
+src/map/saddle.js#updateSaddleUI/saddleTitle.textContent/1	运行期文字	src/map/saddle.js:143	看山口周边	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/saddleIntro.textContent/1	运行期文字	src/map/saddle.js:144	两侧山肩之间的低处就是鞍部。这里的高程网格间距约 30 米，难以辨清鞍部的具体位置。	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/saddleTitle.textContent/2	运行期文字	src/map/saddle.js:147	垭口的两条地形剖面	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/saddleIntro.textContent/2	运行期文字	src/map/saddle.js:149	id==='haizi-mountain'?'南北两侧的山坡之间有一道浅鞍部。图钉标在国道 318 上，公路从鞍部北侧经过。': id==='maerke-pass'?'从图钉沿公路往西北看，路在两侧山肩之间转向西，穿过一处宽缓的凹口。': '从山脊上看，鞍部是两侧山肩之间的凹口。从谷底向上看，它又是翻山时要越过的高处。'	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/saddleFoot.textContent/1	运行期文字	src/map/saddle.js:152	data.offset?'剖面中心在图钉'+saddleSide(data.center,landmark.point)+'约 '+data.offset+' 米处。': '两条剖面都穿过图钉。'	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/pass.text.textContent/1	运行期文字	src/map/saddle.js:161	data.offset?'鞍部低处':'垭口 · 低处'	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/a.text.textContent/1	运行期文字	src/map/saddle.js:162	⟦saddleSide(data.ridge[0],data.center)⟧侧山肩	有输出入口 · 未审
+src/map/saddle.js#updateSaddleUI/b.text.textContent/1	运行期文字	src/map/saddle.js:163	⟦saddleSide(data.ridge[1],data.center)⟧侧山肩	有输出入口 · 未审
+src/map/saddle.js#updateSaddleProfile/describe/literal/1	代码候选	src/map/saddle.js:213	米。	候选 · 未审
+src/map/saddle.js#updateSaddleProfile/literal/1	代码候选	src/map/saddle.js:214	顺山脊	候选 · 未审
+src/map/saddle.js#updateSaddleProfile/saddleNumbers.textContent/1	运行期文字	src/map/saddle.js:214	从左到右，⟦describe('顺山脊',data.ridge,ridge)⟧⟦describe('横切',data.cross,cross)⟧高程取自 30 米网格，均为约值。剖面每隔约 ⟦step⟧ 米取一点。	有输出入口 · 未审
+src/map/saddle.js#updateSaddleProfile/literal/2	代码候选	src/map/saddle.js:215	横切	候选 · 未审
+src/map/saddle.js#drawSaddle/label/literal/1	代码候选	src/map/saddle.js:221	仅看地形	候选 · 未审
+src/map/saddle.js#drawSaddle/label/literal/2	代码候选	src/map/saddle.js:221	仅看卫星	候选 · 未审
+src/map/saddle.js#drawSaddle/saddleButtons.photo.textContent/1	运行期文字	src/map/saddle.js:222	label	动态引用 · 未审
+src/map/terrain.js#channels/name/literal/1	代码候选	src/map/terrain.js:111	怒江	候选 · 未审
+src/map/terrain.js#channels/name/literal/2	代码候选	src/map/terrain.js:112	澜沧江	候选 · 未审
+src/map/terrain.js#channels/name/literal/3	代码候选	src/map/terrain.js:113	金沙江	候选 · 未审
+src/map/terrain.js#drawProfile/canvas.setAttribute/@aria-label/1	无障碍	src/map/terrain.js:196	自西向东，⟦profile.marks.map((p,i)=>['沙鲁里山','雅砻江谷','大雪山'][i]+'约'+Math.round(p.height/100)*100+'米').join('，')⟧	有输出入口 · 未审
+src/map/terrain.js#drawProfile/literal/1	代码候选	src/map/terrain.js:196	沙鲁里山	候选 · 未审
+src/map/terrain.js#drawProfile/literal/2	代码候选	src/map/terrain.js:196	雅砻江谷	候选 · 未审
+src/map/terrain.js#drawProfile/literal/3	代码候选	src/map/terrain.js:196	大雪山	候选 · 未审
+src/map/terrain.js#drawProfile/literal/4	代码候选	src/map/terrain.js:196	约	候选 · 未审
+src/map/terrain.js#drawProfile/literal/5	代码候选	src/map/terrain.js:196	米	候选 · 未审
+src/map/terrain.js#researchExtentRelief/area/label/literal/1	代码候选	src/map/terrain.js:1146	区域底图	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/1	代码候选	src/map/transect.js:9	怒江	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/2	代码候选	src/map/transect.js:9	澜沧江	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/3	代码候选	src/map/transect.js:9	金沙江	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/4	代码候选	src/map/transect.js:10	雅砻江	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/5	代码候选	src/map/transect.js:10	大渡河	候选 · 未审
+src/map/transect.js#overviewRiverLabels/literal/6	代码候选	src/map/transect.js:10	岷江	候选 · 未审
+src/map/transect.js#renderRidgeSection/riverGuides/literal/text/1	运行期模板	src/map/transect.js:62	text x="	候选 · 未审
+src/map/transect.js#renderRidgeSection/names/literal/1	代码候选	src/map/transect.js:66	沙鲁里山	候选 · 未审
+src/map/transect.js#renderRidgeSection/names/literal/2	代码候选	src/map/transect.js:66	大雪山	候选 · 未审
+src/map/transect.js#renderRidgeSection/rangeLabels/literal/text/1	运行期模板	src/map/transect.js:71	text x="	候选 · 未审
+src/map/transect.js#renderRidgeSection/heightReference/literal/text/1	运行期模板	src/map/transect.js:75	" stroke="#51706e" stroke-dasharray="2 4"/>	候选 · 未审
+src/map/transect.js#renderRidgeSection/heightReference/literal/text/2	运行期模板	src/map/transect.js:75	text x="16" y="	候选 · 未审
+src/map/transect.js#renderRidgeSection/heightReference/literal/text/3	运行期模板	src/map/transect.js:75	" fill="#c3d3ca">海拔 5 公里	候选 · 未审
+src/map/transect.js#renderRidgeSection/sectionPlot.innerHTML/g/text/1	运行期模板	src/map/transect.js:77	⟦heightReference⟧	动态引用 · 未审
+src/map/transect.js#renderRidgeSection/sectionPlot.innerHTML/g/text/2	运行期模板	src/map/transect.js:81	⟦riverGuides⟧⟦rangeLabels⟧	有输出入口 · 未审
+src/map/transect.js#renderRidgeSection/sectionPlot.innerHTML/g/text/text/1	运行期模板	src/map/transect.js:82	西 · 0 公里	有输出入口 · 未审
+src/map/transect.js#renderRidgeSection/sectionPlot.innerHTML/g/text/text/2	运行期模板	src/map/transect.js:83	东 · ⟦Math.round(sectionKm)⟧ 公里	有输出入口 · 未审
+src/map/transect.js#renderRidgeSection/sectionPanel.querySelector('.section-scale').textContent/1	运行期文字	src/map/transect.js:89	sectionScale===1?'北纬 29.60° · 横纵同尺':'北纬 29.60° · 垂直放大 5 倍'	有输出入口 · 未审
+src/map/transect.js#updateSectionCursor/sectionPanel.querySelector('output').textContent/1	运行期文字	src/map/transect.js:104	⟦distance⟧ 公里 · 海拔约 ⟦elevation.toLocaleString('zh-CN')⟧ 米	有输出入口 · 未审
+src/map/transect.js#updateSectionCursor/sectionSlider.setAttribute/@aria-valuetext/1	无障碍	src/map/transect.js:105	距西端 ⟦distance⟧ 公里，海拔约 ⟦elevation⟧ 米	有输出入口 · 未审
+src/map/viewpoints.js#root/viewpointControls.setAttribute/@aria-label/1	无障碍	src/map/viewpoints.js:7	观景视角	有输出入口 · 未审
+src/map/viewpoints.js#viewpointButtons/literal/1	代码候选	src/map/viewpoints.js:8	观景视角	候选 · 未审
+src/map/viewpoints.js#viewpointButtons/literal/2	代码候选	src/map/viewpoints.js:8	查看观景点	候选 · 未审
+src/map/viewpoints.js#viewpointButtons/button.textContent/1	运行期文字	src/map/viewpoints.js:11	label	动态引用 · 未审
+src/map/viewpoints.js#straightDistanceText/literal/1	代码候选	src/map/viewpoints.js:33	不足 10 米	候选 · 未审
+src/map/viewpoints.js#straightDistanceText/literal/2	代码候选	src/map/viewpoints.js:33	约	候选 · 未审
+src/map/viewpoints.js#straightDistanceText/literal/3	代码候选	src/map/viewpoints.js:33	米	候选 · 未审
+src/map/viewpoints.js#straightDistanceText/literal/4	代码候选	src/map/viewpoints.js:34	约	候选 · 未审
+src/map/viewpoints.js#straightDistanceText/literal/5	代码候选	src/map/viewpoints.js:34	公里	候选 · 未审
+src/map/viewpoints.js#sightDistanceText/literal/1	代码候选	src/map/viewpoints.js:37	直线	候选 · 未审
+src/map/viewpoints.js#viewpointLabels/literal/1	代码候选	src/map/viewpoints.js:126	站位	候选 · 未审
+src/map/viewpoints.js#viewpointLabels/literal/2	代码候选	src/map/viewpoints.js:126	主峰	候选 · 未审
+src/map/viewpoints.js#root/viewpointReading.setAttribute/@aria-label/1	无障碍	src/map/viewpoints.js:141	观景关系	有输出入口 · 未审
+src/map/viewpoints.js#root/viewpointReadingTitle.textContent/1	运行期文字	src/map/viewpoints.js:143	观景方向	有输出入口 · 未审
+src/map/viewpoints.js#root/viewpointReadingNote.textContent/1	运行期文字	src/map/viewpoints.js:148	近景和远景的影像分辨率不同。	有输出入口 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointLabels[0].text.textContent/1	运行期文字	src/map/viewpoints.js:172	观景点 · ⟦relation.label⟧	有输出入口 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointLabels[1].text.textContent/1	运行期文字	src/map/viewpoints.js:175	name	动态引用 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointReadingText.textContent/1	运行期文字	src/map/viewpoints.js:176	relation.explanation	动态引用 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointDistance.textContent/1	运行期文字	src/map/viewpoints.js:179	distance	动态引用 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointReadingDistance.textContent/1	运行期文字	src/map/viewpoints.js:181	⟦distance⟧⟦relation.regional?' · 区域地形示意':' · 地形示意'⟧	有输出入口 · 未审
+src/map/viewpoints.js#updateViewpointUI/viewpointTarget.textContent/1	运行期文字	src/map/viewpoints.js:186	在地图上看⟦places[relation.target][0]⟧	有输出入口 · 未审
+src/map/viewpoints.js#updateViewpointUI/citation/sourceReference/1	运行期文字	src/map/viewpoints.js:188	观景资料	有输出入口 · 未审
+src/mobile/audio.js#restrictions/literal/1	代码候选	src/mobile/audio.js:6	手机已静音。可切换到振动或响铃模式。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/2	代码候选	src/mobile/audio.js:7	媒体已静音。请调高手机的媒体音量。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/3	代码候选	src/mobile/audio.js:8	勿扰模式已开启，图集已暂停播放。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/4	代码候选	src/mobile/audio.js:9	来电或通话期间，图集暂停播放。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/5	代码候选	src/mobile/audio.js:10	已有媒体在播放，图集已暂停。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/6	代码候选	src/mobile/audio.js:11	正在等待系统恢复播放。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/7	代码候选	src/mobile/audio.js:12	暂时无法播放。切到后台再回到图集可重试。	候选 · 未审
+src/mobile/audio.js#restrictions/literal/8	代码候选	src/mobile/audio.js:13	暂时无法读取系统声音设置。	候选 · 未审
+src/mobile/audio.js#syncMobileAudio/message/literal/1	代码候选	src/mobile/audio.js:27	背景音乐音量为零。	候选 · 未审
+src/mobile/audio.js#syncMobileAudio/reasonLine.textContent/1	运行期文字	src/mobile/audio.js:29	message	动态引用 · 未审
+src/mobile/audio.js#syncMobileAudio/toggle.setAttribute/@aria-label/1	无障碍	src/mobile/audio.js:31	message?settingsLabel+'，'+message:settingsLabel	动态引用 · 未审
+src/mobile/host.js#mobileHost/about.setAttribute/@aria-label/1	无障碍	src/mobile/host.js:94	关于穿行横断，检查更新	有输出入口 · 未审
+src/mobile/host.js#mobileHost/about.title/1	页面属性	src/mobile/host.js:96	关于穿行横断	有输出入口 · 未审
+src/mobile/host.js#mobileHost/name/literal/1	代码候选	src/mobile/host.js:124	穿行横断	候选 · 未审
+src/mobile/host.js#mobileHost/about.setAttribute/@aria-label/2	无障碍	src/mobile/host.js:129	穿行横断	有输出入口 · 未审
+src/mobile/host.js#mobileHost/title.textContent/1	运行期文字	src/mobile/host.js:132	name?.textContent.trim()||'穿行横断'	有输出入口 · 未审
+src/mobile/landscape.css##hengduan-atlas.folio .scene .map-key-strip .header-attribution:before/content/1	样式生成	src/mobile/landscape.css:253	'i' / ''	有输出入口 · 未审
+src/mobile/layout.js#applyAtlasCutout/arrange/readingLabel.textContent/1	运行期文字	src/mobile/layout.js:28	wide.matches?'资料':originalLabel	有输出入口 · 未审
+src/mobile/layout.js#applyAtlasCutout/arrange/mapButton.setAttribute/@aria-label/1	无障碍	src/mobile/layout.js:29	收起资料，查看地图	有输出入口 · 未审
+src/mobile/offline-saved.js#warning/literal/1	代码候选	src/mobile/offline-saved.js:6	旧清单无法读取。	候选 · 未审
+src/mobile/offline-saved.js#warning/literal/2	代码候选	src/mobile/offline-saved.js:6	这次改动未保存。	候选 · 未审
+src/mobile/offline-saved.js#warning/literal/3	代码候选	src/mobile/offline-saved.js:8	本机清单已更改。这次改动未保存。	候选 · 未审
+src/mobile/offline-saved.js#warning/literal/4	代码候选	src/mobile/offline-saved.js:9	这次改动未保存，关闭图集后会丢失。	候选 · 未审
+src/mobile/offline-saved.js#warning/literal/5	代码候选	src/mobile/offline-saved.js:9	无法读取本机清单。	候选 · 未审
+src/mobile/offline-saved.js#storageNote/note/literal/1	代码候选	src/mobile/offline-saved.js:12	清单仅保存在本机。卸载应用或清除数据会移除清单。	候选 · 未审
+src/mobile/offline-saved.js#storageNote/literal/1	代码候选	src/mobile/offline-saved.js:13	其中	候选 · 未审
+src/mobile/offline-saved.js#storageNote/literal/2	代码候选	src/mobile/offline-saved.js:13	处未收录，已保留编号。	候选 · 未审
+src/mobile/offline-saved.js#fileError/literal/1	代码候选	src/mobile/offline-saved.js:15	清单最多 1024 处。	候选 · 未审
+src/mobile/offline-saved.js#fileError/literal/2	代码候选	src/mobile/offline-saved.js:15	清单没能更改。请重试。	候选 · 未审
+src/mobile/offline.js#offlineCredit/node.textContent/1	运行期文字	src/mobile/offline.js:24	label	动态引用 · 未审
+src/mobile/offline.js#root/address.textContent/1	运行期文字	src/mobile/offline.js:52	item.dataset.credit	动态引用 · 未审
+src/nearby.js#nearbyDirection/literal/1	代码候选	src/nearby.js:18	北	候选 · 未审
+src/nearby.js#nearbyDirection/literal/2	代码候选	src/nearby.js:18	东北	候选 · 未审
+src/nearby.js#nearbyDirection/literal/3	代码候选	src/nearby.js:18	东	候选 · 未审
+src/nearby.js#nearbyDirection/literal/4	代码候选	src/nearby.js:18	东南	候选 · 未审
+src/nearby.js#nearbyDirection/literal/5	代码候选	src/nearby.js:18	南	候选 · 未审
+src/nearby.js#nearbyDirection/literal/6	代码候选	src/nearby.js:18	西南	候选 · 未审
+src/nearby.js#nearbyDirection/literal/7	代码候选	src/nearby.js:18	西	候选 · 未审
+src/nearby.js#nearbyDirection/literal/8	代码候选	src/nearby.js:18	西北	候选 · 未审
+src/nearby.js#addNearbyLandmarks/nav.setAttribute/@aria-label/1	无障碍	src/nearby.js:55	图集中的其他地标，按直线距离排序	有输出入口 · 未审
+src/nearby.js#addNearbyLandmarks/heading.textContent/1	运行期文字	src/nearby.js:57	地标由近到远	有输出入口 · 未审
+src/nearby.js#addNearbyLandmarks/toggle.textContent/1	运行期文字	src/nearby.js:61	只看⟦origin.kind==='lake'?'湖泊':types[origin.kind][0]⟧	有输出入口 · 未审
+src/nearby.js#addNearbyLandmarks/update/distance.textContent/1	运行期文字	src/nearby.js:77	⟦nearbyDirection(origin.point,item.point)⟧ · 直线⟦straightDistanceText(km)⟧	有输出入口 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/1	代码候选	src/photo-viewer.js:3	原图与出处	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/7	代码候选	src/photo-viewer.js:5	影像出处	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/2	代码候选	src/photo-viewer.js:6	转载自 Unsplash	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/3	代码候选	src/photo-viewer.js:7	转载自 Flickr	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/4	代码候选	src/photo-viewer.js:8	转载自 PeoPo《	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/5	代码候选	src/photo-viewer.js:9	转载自论文原图	候选 · 未审
+src/photo-viewer.js#photoSourceLabel/literal/6	代码候选	src/photo-viewer.js:9	转载自维基共享资源	候选 · 未审
+src/photo-viewer.js#photoCopyNote/frame/literal/1	代码候选	src/photo-viewer.js:12	· 视频截帧	候选 · 未审
+src/photo-viewer.js#photoCopyNote/note/literal/1	代码候选	src/photo-viewer.js:13	· 原报道注明使用 AI 辅助，未说明具体环节	候选 · 未审
+src/photo-viewer.js#photoCopyNote/literal/1	代码候选	src/photo-viewer.js:14	· 裁切缩图	候选 · 未审
+src/photo-viewer.js#photoCopyNote/literal/2	代码候选	src/photo-viewer.js:14	· 缩图	候选 · 未审
+src/photo-viewer.js#atlasPhotoViewer/loadOriginal/status.textContent/1	运行期文字	src/photo-viewer.js:31	正在加载原片…	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/loadOriginal/get('.media-byline').textContent/1	运行期文字	src/photo-viewer.js:48	⟦data.author⟧ · 拍摄于 ⟦data.takenOn⟧ · 原片	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/loadOriginal/status.textContent/2	运行期文字	src/photo-viewer.js:52	原片没能打开，当前显示图集缩图。	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/setScale/zoom.querySelector('span').textContent/1	运行期文字	src/photo-viewer.js:92	enlarge?'还原':'放大'	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/setScale/stage.setAttribute/@aria-label/1	无障碍	src/photo-viewer.js:96	enlarge?'大图，可拖动或按方向键移动':'整幅图片'	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/image.alt/1	无障碍	src/photo-viewer.js:193	data.alt	动态引用 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/credit/literal/1	代码候选	src/photo-viewer.js:199	卫星图 · Contains modified Copernicus Sentinel data	候选 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/credit/literal/2	代码候选	src/photo-viewer.js:200	拍摄于	候选 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/get('.media-subject').textContent/1	运行期文字	src/photo-viewer.js:201	data.caption	动态引用 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/get('.media-byline').textContent/1	运行期文字	src/photo-viewer.js:202	⟦data.author⟧ · ⟦credit⟧	有输出入口 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/source.textContent/1	运行期文字	src/photo-viewer.js:208	photoSourceLabel(data)	动态引用 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/source.title/1	页面属性	src/photo-viewer.js:209	data.title||''	动态引用 · 未审
+src/photo-viewer.js#atlasPhotoViewer/present/get('.media-license').textContent/1	运行期文字	src/photo-viewer.js:214	data.license	动态引用 · 未审
+src/preview-startup.js#goal/literal/1	代码候选	src/preview-startup.js:10	正在打开专题	候选 · 未审
+src/preview-startup.js#goal/literal/2	代码候选	src/preview-startup.js:10	正在展开群景	候选 · 未审
+src/preview-startup.js#goal/literal/3	代码候选	src/preview-startup.js:11	正在定位地标	候选 · 未审
+src/preview-startup.js#goal/literal/4	代码候选	src/preview-startup.js:11	正在展开地图	候选 · 未审
+src/preview-startup.js#paint/label/literal/1	代码候选	src/preview-startup.js:57	正在载入地形	候选 · 未审
+src/preview-startup.js#paint/literal/1	代码候选	src/preview-startup.js:64	正在载入全国地势	候选 · 未审
+src/preview-startup.js#paint/literal/2	代码候选	src/preview-startup.js:65	正在载入横断山影	候选 · 未审
+src/preview-startup.js#paint/literal/3	代码候选	src/preview-startup.js:65	正在绘制横断山脉	候选 · 未审
+src/preview-startup.js#paint/literal/4	代码候选	src/preview-startup.js:65	正在展开地图	候选 · 未审
+src/preview-startup.js#paint/literal/5	代码候选	src/preview-startup.js:67	地图载入失败	候选 · 未审
+src/preview-startup.js#paint/status.textContent/1	运行期文字	src/preview-startup.js:68	label	动态引用 · 未审
+src/preview-startup.js#paint/percent.textContent/1	运行期文字	src/preview-startup.js:74	⟦progress⟧%	有输出入口 · 未审
+src/saved-list.js#savedList/button/node.textContent/1	运行期文字	src/saved-list.js:10	text	动态引用 · 未审
+src/saved-list.js#savedList/open.innerHTML/span/text/1	运行期模板	src/saved-list.js:14	我的清单	有输出入口 · 未审
+src/saved-list.js#savedList/open.innerHTML/text/1	运行期模板	src/saved-list.js:14	⟦icon⟧	动态引用 · 未审
+src/saved-list.js#savedList/toggle.innerHTML/span/text/1	运行期模板	src/saved-list.js:18	加入清单	有输出入口 · 未审
+src/saved-list.js#savedList/toggle.innerHTML/text/1	运行期模板	src/saved-list.js:18	⟦icon⟧	动态引用 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-tools/button/text/1	运行期模板	src/saved-list.js:29	← 继续探索	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-tools/button/text/2	运行期模板	src/saved-list.js:31	调整顺序	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-feedback/button/text/1	运行期模板	src/saved-list.js:35	撤销	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/p.saved-empty/text/1	运行期模板	src/saved-list.js:38	打开一个地标或一组群景，在介绍下方点「加入清单」。	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-files/button/text/1	运行期模板	src/saved-list.js:43	导出清单	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-files/button/text/2	运行期模板	src/saved-list.js:44	从文件导入	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-preview/div.saved-files/button/text/1	运行期模板	src/saved-list.js:50	取消	有输出入口 · 未审
+src/saved-list.js#savedList/sheet.innerHTML/div.saved-preview/div.saved-files/button/text/2	运行期模板	src/saved-list.js:51	合并清单	有输出入口 · 未审
+src/saved-list.js#savedList/warning/literal/1	代码候选	src/saved-list.js:78	这次移除只在本页生效。刷新后可能仍有旧清单。	候选 · 未审
+src/saved-list.js#savedList/warning/literal/2	代码候选	src/saved-list.js:79	此浏览器无法保存清单。	候选 · 未审
+src/saved-list.js#savedList/warning/literal/3	代码候选	src/saved-list.js:79	浏览器里的旧清单无法读取。	候选 · 未审
+src/saved-list.js#savedList/warning/literal/4	代码候选	src/saved-list.js:81	另一个标签页也改了清单。请先导出这一页的清单。	候选 · 未审
+src/saved-list.js#savedList/warning/literal/5	代码候选	src/saved-list.js:82	浏览器里的旧清单无法读取。请在关页前导出新清单。	候选 · 未审
+src/saved-list.js#savedList/warning/literal/6	代码候选	src/saved-list.js:83	清单只能留在本页。请在关页前导出。	候选 · 未审
+src/saved-list.js#savedList/fileError/literal/1	代码候选	src/saved-list.js:85	文件上限为 128 KiB，清单最多 1024 处。	候选 · 未审
+src/saved-list.js#savedList/fileError/literal/2	代码候选	src/saved-list.js:86	清单版本不兼容，请选择版本 1 的文件。	候选 · 未审
+src/saved-list.js#savedList/fileError/literal/3	代码候选	src/saved-list.js:86	没能读入清单，请选择从图集导出的 JSON 文件。	候选 · 未审
+src/saved-list.js#savedList/sync/open.querySelector('span').textContent/1	运行期文字	src/saved-list.js:91	我的清单⟦keys.length?' '+keys.length:''⟧	有输出入口 · 未审
+src/saved-list.js#savedList/sync/toggle.querySelector('span').textContent/1	运行期文字	src/saved-list.js:94	added?'已加入清单':'加入清单'	有输出入口 · 未审
+src/saved-list.js#savedList/sync/toggle.setAttribute/@aria-label/1	无障碍	src/saved-list.js:95	⟦toggle.querySelector('span').textContent⟧，⟦key?describe(key):''⟧⟦added?'，再次点按移除':''⟧	有输出入口 · 未审
+src/saved-list.js#savedList/sync/toggle.title/1	页面属性	src/saved-list.js:96	added?'从清单移除':'加入我的清单'	有输出入口 · 未审
+src/saved-list.js#savedList/sync/notice.textContent/1	运行期文字	src/saved-list.js:97	key&&(keys.length||pending)?warning(snapshot):''	动态引用 · 未审
+src/saved-list.js#savedList/inform/message.textContent/1	运行期文字	src/saved-list.js:101	text	动态引用 · 未审
+src/saved-list.js#savedList/show/heading.textContent/1	运行期文字	src/saved-list.js:127	on?'我的清单':'探索山河'	有输出入口 · 未审
+src/saved-list.js#savedList/render/find('small').textContent/1	运行期文字	src/saved-list.js:133	⟦keys.length⟧ 处	有输出入口 · 未审
+src/saved-list.js#savedList/render/edit.textContent/1	运行期文字	src/saved-list.js:136	editing?'完成':keys.length===1?'整理清单':'调整顺序'	有输出入口 · 未审
+src/saved-list.js#savedList/render/note/literal/1	代码候选	src/saved-list.js:143	清单保存在这个浏览器里。	候选 · 未审
+src/saved-list.js#savedList/render/find('.saved-storage').textContent/1	运行期文字	src/saved-list.js:144	⟦note⟧⟦missing.length?'其中 '+missing.length+' 处未收录，导出时会保留。':''⟧	有输出入口 · 未审
+src/saved-list.js#savedList/render/find('.saved-storage').textContent/2	运行期文字	src/saved-list.js:146	storageNote(snapshot)	动态引用 · 未审
+src/saved-list.js#savedList/render/number.textContent/1	运行期文字	src/saved-list.js:153	String(index+1).padStart(2,'0')	动态引用 · 未审
+src/saved-list.js#savedList/render/name.textContent/1	运行期文字	src/saved-list.js:154	describe(key)	动态引用 · 未审
+src/saved-list.js#savedList/render/kind.textContent/1	运行期文字	src/saved-list.js:169	entry?(entry.group?groupKindLabel:exploreLabels[entry.kinds[0]]||entry.note):'这份图集未收录'	有输出入口 · 未审
+src/saved-list.js#savedList/render/literal/1	代码候选	src/saved-list.js:172	上移	候选 · 未审
+src/saved-list.js#savedList/render/literal/2	代码候选	src/saved-list.js:172	下移	候选 · 未审
+src/saved-list.js#savedList/render/literal/3	代码候选	src/saved-list.js:172	移除	候选 · 未审
+src/saved-list.js#savedList/render/control.setAttribute/@aria-label/1	无障碍	src/saved-list.js:175	⟦label⟧，⟦describe(key)⟧	有输出入口 · 未审
+src/saved-list.js#savedList/adjust/literal/1	代码候选	src/saved-list.js:198	已移到第	候选 · 未审
+src/saved-list.js#savedList/adjust/literal/2	代码候选	src/saved-list.js:198	位。	候选 · 未审
+src/saved-list.js#savedList/adjust/literal/3	代码候选	src/saved-list.js:198	已移除第	候选 · 未审
+src/saved-list.js#savedList/adjust/literal/4	代码候选	src/saved-list.js:198	处。	候选 · 未审
+src/saved-list.js#savedList/literal/1	代码候选	src/saved-list.js:207	已放回清单。	候选 · 未审
+src/saved-list.js#savedList/notice.textContent/1	运行期文字	src/saved-list.js:222	fileError(result.error)	动态引用 · 未审
+src/saved-list.js#savedList/literal/2	代码候选	src/saved-list.js:266	穿行横断-我的清单.json	候选 · 未审
+src/saved-list.js#savedList/summary.textContent/1	运行期文字	src/saved-list.js:291	data.ok?'可新增 '+data.added+' 处，跳过 '+data.duplicates+' 处重复。'+ (data.missing.length?data.missing.length+' 处未收录，将保留编号。':''):fileError(data.error)	有输出入口 · 未审
+src/saved-list.js#savedList/item.textContent/1	运行期文字	src/saved-list.js:298	⟦describe(key)⟧⟦model.has(key)?' · 已在清单':''⟧	有输出入口 · 未审
+src/saved-list.js#savedList/cancel.textContent/1	运行期文字	src/saved-list.js:305	confirm.hidden?'返回清单':'取消'	有输出入口 · 未审
+src/saved-list.js#savedList/literal/3	代码候选	src/saved-list.js:321	已新增	候选 · 未审
+src/saved-list.js#savedList/literal/4	代码候选	src/saved-list.js:321	处。	候选 · 未审
+src/saved-list.js#savedList/update.textContent/1	运行期文字	src/saved-list.js:344	清单在另一页改过，请重新选择文件。	有输出入口 · 未审
+src/sheet.js#sync/label/literal/1	代码候选	src/sheet.js:47	收回半屏	候选 · 未审
+src/sheet.js#sync/label/literal/2	代码候选	src/sheet.js:47	展开全文	候选 · 未审
+src/sheet.js#sync/handle.textContent/1	运行期文字	src/sheet.js:48	label	动态引用 · 未审
+src/sound.js#atlasSound/updateVolume/volume.nextElementSibling.textContent/1	运行期文字	src/sound.js:59	⟦value⟧%	有输出入口 · 未审
+src/sound.js#atlasSound/updateVolume/volume.setAttribute/@aria-valuetext/1	无障碍	src/sound.js:60	⟦value⟧%	有输出入口 · 未审
+src/sound.js#atlasSound/fail/status.textContent/1	运行期文字	src/sound.js:99	声音暂时无法播放，请稍后重试。	有输出入口 · 未审
+src/sound.js#atlasSound/prepare/status.textContent/1	运行期文字	src/sound.js:114	正在准备《江源》…	有输出入口 · 未审
+src/source-reader.js#sourceReader/present/name/literal/1	代码候选	src/source-reader.js:32	原文照片	候选 · 未审
+src/source-reader.js#sourceReader/present/dialog.setAttribute/@aria-label/1	无障碍	src/source-reader.js:35	阅读⟦name⟧	有输出入口 · 未审
+src/source-reader.js#sourceReader/present/dialog.querySelector('span').textContent/1	运行期文字	src/source-reader.js:36	new URL(url).hostname	动态引用 · 未审
+src/source-reader.js#sourceReader/present/original.textContent/1	运行期文字	src/source-reader.js:38	在原站打开 ↗	有输出入口 · 未审
+src/source-reader.js#sourceReader/present/status.textContent/1	运行期文字	src/source-reader.js:47	当前离线，联网后可重新打开⟦name⟧。	有输出入口 · 未审
+src/source-reader.js#sourceReader/present/status.textContent/2	运行期文字	src/source-reader.js:50	正在打开⟦name⟧…	有输出入口 · 未审
+src/source-reader.js#sourceReader/present/frame.title/1	页面属性	src/source-reader.js:52	⟦name⟧ · ⟦link.firstElementChild.textContent⟧	有输出入口 · 未审
+src/state.js#currentDestination/name/literal/1	代码候选	src/state.js:24	我的清单	候选 · 未审
+src/state.js#currentDestination/name/literal/2	代码候选	src/state.js:25	搜索结果	候选 · 未审
+src/state.js#currentDestination/name/literal/3	代码候选	src/state.js:25	实拍筛选	候选 · 未审
+src/state.js#currentDestination/name/literal/4	代码候选	src/state.js:25	地标列表	候选 · 未审
+src/state.js#currentDestination/name/literal/5	代码候选	src/state.js:25	探索	候选 · 未审
+src/state.js#currentDestination/name/literal/6	代码候选	src/state.js:26	正文	候选 · 未审
+src/state.js#currentDestination/name/literal/7	代码候选	src/state.js:26	专题目录	候选 · 未审
+src/state.js#currentDestination/scope/literal/1	代码候选	src/state.js:27	全局位置	候选 · 未审
+src/state.js#currentDestination/name/literal/8	代码候选	src/state.js:31	地标目录	候选 · 未审
+src/state.js#currentDestination/overview/literal/1	代码候选	src/state.js:34	总览	候选 · 未审
+src/state.js#currentDestination/relief/literal/1	代码候选	src/state.js:34	地势	候选 · 未审
+src/state.js#currentDestination/rivers/literal/1	代码候选	src/state.js:34	三江并流	候选 · 未审
+src/state.js#primaryLabel/literal/1	代码候选	src/state.js:39	回第	候选 · 未审
+src/state.js#primaryLabel/literal/2	代码候选	src/state.js:39	节	候选 · 未审
+src/state.js#primaryLabel/literal/3	代码候选	src/state.js:39	回文章	候选 · 未审
+src/state.js#primaryLabel/literal/4	代码候选	src/state.js:41	回	候选 · 未审
+src/state.js#primaryLabel/literal/5	代码候选	src/state.js:41	上一页	候选 · 未审
+src/state.js#primaryLabel/literal/6	代码候选	src/state.js:43	看	候选 · 未审
+src/state.js#primaryLabel/literal/7	代码候选	src/state.js:43	地图导览	候选 · 未审
+src/state.js#primaryLabel/literal/8	代码候选	src/state.js:44	总览	候选 · 未审
+src/state.js#primaryLabel/literal/9	代码候选	src/state.js:45	地标目录	候选 · 未审
+src/state.js#primaryLabel/literal/10	代码候选	src/state.js:45	地图导览	候选 · 未审
+src/state.js#setPrimary/回专题目录/literal/1	代码候选	src/state.js:54	回专题	候选 · 未审
+src/state.js#setPrimary/回地标目录/literal/1	代码候选	src/state.js:54	回目录	候选 · 未审
+src/state.js#setPrimary/回搜索结果/literal/1	代码候选	src/state.js:54	回搜索	候选 · 未审
+src/state.js#setPrimary/地标目录/literal/1	代码候选	src/state.js:54	目录	候选 · 未审
+src/state.js#setPrimary/literal/1	代码候选	src/state.js:55	回	候选 · 未审
+src/state.js#setPrimary/button.textContent/1	运行期文字	src/state.js:57	label	动态引用 · 未审
+src/state.js#setPrimary/button.setAttribute/@aria-label/1	无障碍	src/state.js:58	text	动态引用 · 未审
+src/state.js#setPrimary/literal/2	代码候选	src/state.js:60	地标目录	候选 · 未审
+src/state.js#syncOverviewReturn/mobileTopic.textContent/1	运行期文字	src/state.js:72	narrowNavigation.matches?'专题':'专题专栏'	有输出入口 · 未审
+src/styles/base.css##hengduan-atlas .photo button:after/content/1	样式生成	src/styles/base.css:178	"查看大图"	有输出入口 · 未审
+src/styles/explore.css##atlas-explore .explore-results button[aria-current=true]:after/content/1	样式生成	src/styles/explore.css:41	'上次查看'	有输出入口 · 未审
+src/styles/folio.css##hengduan-atlas.folio .group-elevations [data-last-visited]::after/content/1	样式生成	src/styles/folio.css:144	"上次查看"	有输出入口 · 未审
+src/styles/layout.css##hengduan-atlas .range-key.extent-active::after/content/1	样式生成	src/styles/layout.css:180	"研究区边缘参照点"	有输出入口 · 未审
+src/styles/national.css##hengduan-atlas #ha-scene[data-scale-view]:not([data-scale-view=regional]) .map-intro::after/content/1	样式生成	src/styles/national.css:17	"横断山脉在青藏高原的东南缘"	有输出入口 · 未审
+src/styles/national.css##hengduan-atlas .national-labels::after/content/1	样式生成	src/styles/national.css:52	"全国地势"	有输出入口 · 未审
+src/styles/saved-list.css##ha-saved-list button.saved-title[aria-current=true]::after/content/1	样式生成	src/styles/saved-list.css:41	'上次查看'	有输出入口 · 未审
+src/styles/source-reader.css##hengduan-atlas.folio .reader-photos a::before/content/1	样式生成	src/styles/source-reader.css:22	"看原文照片"	有输出入口 · 未审
+src/typography.js#geographicPhrases/贡嘎山与周边/literal/1	代码候选	src/typography.js:3	贡嘎山	候选 · 未审
+src/typography.js#geographicPhrases/贡嘎山与周边/literal/2	代码候选	src/typography.js:3	与周边	候选 · 未审
+src/typography.js#geographicPhrases/雅拉雪山与周边/literal/1	代码候选	src/typography.js:4	雅拉雪山	候选 · 未审
+src/typography.js#geographicPhrases/雅拉雪山与周边/literal/2	代码候选	src/typography.js:4	与周边	候选 · 未审
+src/typography.js#geographicPhrases/梅里雪山与周边/literal/1	代码候选	src/typography.js:5	梅里雪山	候选 · 未审
+src/typography.js#geographicPhrases/梅里雪山与周边/literal/2	代码候选	src/typography.js:5	与周边	候选 · 未审
+src/typography.js#geographicPhrases/四姑娘山四峰/literal/1	代码候选	src/typography.js:6	四姑娘山	候选 · 未审
+src/typography.js#geographicPhrases/四姑娘山四峰/literal/2	代码候选	src/typography.js:6	四峰	候选 · 未审
+src/typography.js#geographicPhrases/亚丁三神山/literal/1	代码候选	src/typography.js:7	亚丁	候选 · 未审
+src/typography.js#geographicPhrases/亚丁三神山/literal/2	代码候选	src/typography.js:7	三神山	候选 · 未审
+src/typography.js#geographicPhrases/玉龙雪山与虎跳峡/literal/1	代码候选	src/typography.js:8	玉龙雪山	候选 · 未审
+src/typography.js#geographicPhrases/玉龙雪山与虎跳峡/literal/2	代码候选	src/typography.js:8	与虎跳峡	候选 · 未审
+src/typography.js#geographicPhrases/长青春科尔寺/literal/1	代码候选	src/typography.js:9	长青春科尔寺	候选 · 未审
+src/typography.js#geographicPhrases/17号冰川/literal/1	代码候选	src/typography.js:10	17号冰川	候选 · 未审
+src/typography.js#geographicToken/part.textContent/1	运行期文字	src/typography.js:22	text	动态引用 · 未审
+src/typography.js#geographicToken/punctuation.textContent/1	运行期文字	src/typography.js:27	separator	动态引用 · 未审
+src/typography.js#setArticleHeading/phrase.textContent/1	运行期文字	src/typography.js:76	text	动态引用 · 未审

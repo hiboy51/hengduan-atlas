@@ -11,7 +11,7 @@ function atLatitude(parts,lat){
 const riverVisits=[
   ['bing','丙中洛','怒江 → 萨尔温江 → 安达曼海','怒江绕过丙中洛的山脚，河湾内侧的田地三面临水。'],
   ['salt','芒康盐井','澜沧江 → 湄公河 → 南海','云岭乡的田地在崖顶。沿澜沧江往上游到芒康盐井，盐田却架在陡坡下的江边。','lancang'],
-  ['yangtze-first-bend','石鼓','金沙江 → 长江 → 东海','在石鼓，原本向南流的江水绕过山脚折向东北。']
+  ['yangtze-first-bend','石鼓','金沙江 → 长江 → 东海','沿最东边的金沙江往下游看，到了石鼓，江水绕过山脚，折向东北。']
 ];
 const parallels=channels.map((channel,i)=>waterSource.filter(part=>part.id===i).map(part=>part.coords));
 const riverSection=parallels.map(parts=>atLatitude(parts,28));

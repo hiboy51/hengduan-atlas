@@ -1,8 +1,8 @@
 {
   "arrow-bamboo": {
-    "alt": "枝叶斜伸到箭竹海的水面上",
+    "alt": "一棵树斜伸向箭竹海，细密的波纹一直漾到岸边",
     "author": "EditQ",
-    "caption": "箭竹海的林地一直延伸到湖岸，水边露出一片浅滩",
+    "caption": "箭竹海对岸，树林一直长到水边。近岸的浅水里露出一块白石头",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -45,9 +45,9 @@
     "width": 900
   },
   "benzilan": {
-    "alt": "金沙江沿奔子栏镇旁的山谷流过",
+    "alt": "航拍奔子栏，房屋集中在江岸与山脚之间，右边有桥横跨金沙江",
     "author": "瑞丽江的河水",
-    "caption": "航拍金沙江边的奔子栏镇",
+    "caption": "俯看奔子栏，金沙江贴着镇边拐了个弯",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 506,
     "license": "CC BY-SA 4.0",
@@ -60,7 +60,7 @@
   "bing-town": {
     "alt": "丙中洛镇的多层楼房沿坡排开，房屋下方和身后山谷里都有雾",
     "author": "归零者",
-    "caption": "丙中洛的楼房沿山坡排开，上下各有一层云雾",
+    "caption": "丙中洛，半山腰的楼房从上下两层云雾之间露出来",
     "crop": [
       663,
       0,
@@ -79,7 +79,7 @@
   "blue-moon-valley": {
     "alt": "蓝月谷湖面映出两侧山坡和金色的云",
     "author": "ShuQizhe",
-    "caption": "蓝月谷，山口的云霞映在湖面上，近岸几块石头露出水面",
+    "caption": "蓝月谷，两侧山坡的倒影之间，映着一片金色的云",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -109,7 +109,7 @@
   "chuanzhusi": {
     "alt": "川主寺镇的街道从山脚穿过，两旁排列着低层建筑",
     "author": "EditQ",
-    "caption": "川主寺镇金星路，低层店铺沿街铺开。2023 年 9 月",
+    "caption": "川主寺镇金星路，街边的店铺大多只有一两层，远处是山坡",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -122,7 +122,7 @@
   "cizhong": {
     "alt": "茨中村葡萄架后方的石砌教堂",
     "author": "瑞丽江的河水",
-    "caption": "茨中教堂的钟楼高出屋顶，近处几排葡萄架已经发绿",
+    "caption": "茨中村，葡萄架上已是一片新绿。教堂的钟楼从屋顶后面露出来",
     "dateEvidence": "Commons 文件页原片 EXIF Date and time of data generation 10:28, 11 May 2025",
     "height": 676,
     "license": "CC BY-SA 4.0",
@@ -223,7 +223,7 @@
   "diexi-upper": {
     "alt": "叠溪大海子两侧的山坡，山脚伸进水中",
     "author": "EditQ",
-    "caption": "左边的山脚伸进水里，右岸是陡坡。按岸线和山脊上的电塔推测，拍摄地在大海子东岸",
+    "caption": "叠溪大海子，左边的山脚伸进水里，右边的陡坡一直落到湖边。根据岸线和山脊上电塔的位置推测，照片拍自东岸",
     "dateEvidence": "EditQ 的 Commons 原片 EXIF DateTimeOriginal 为 2023 年 9 月 11 日。原题为 Diexi Lake，未分大小海子。根据东岸观景点对面的岸线、山脊和电塔分布推定为大海子，未见原图 GPS。",
     "height": 675,
     "license": "CC0 1.0",
@@ -247,9 +247,9 @@
     "width": 900
   },
   "dukzong": {
-    "alt": "独克宗古城",
+    "alt": "独克宗古城远景，近处的树丛和远处的山坡之间是一片相连的屋顶",
     "author": "瑞丽江的河水",
-    "caption": "俯瞰独克宗古城",
+    "caption": "俯看独克宗古城，密密的灰瓦屋顶一直铺到山脚",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 676,
     "license": "CC BY-SA 4.0",
@@ -273,9 +273,9 @@
     "width": 900
   },
   "feilai": {
-    "alt": "飞来寺观景台建筑及远处梅里雪山",
+    "alt": "飞来寺观景台上，银色圆顶在右，远处是梅里雪山",
     "author": "瑞丽江的河水",
-    "caption": "飞来寺观景台一带的建筑",
+    "caption": "飞来寺观景台的红栏杆旁，银色圆顶上立着一只展翅的金鸟",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -301,7 +301,7 @@
   "feilai-morning-cover": {
     "alt": "飞来寺观景台的五座白塔，背后是还带着蓝色的雪峰",
     "author": "瑞丽江的河水",
-    "caption": "6:32:56，雪峰和白塔都泛着淡蓝色",
+    "caption": "6:32:56，五座白塔一字排开，观景的人站在塔后",
     "dateEvidence": "Commons 文件页 Date 为 10 May 2025, 06:32:56。同页 EXIF Date and time of data generation 核到当日 06:32，Canon EOS R8，29 毫米，1/60 秒，f/4，ISO 1600。",
     "height": 676,
     "license": "CC BY-SA 4.0",
@@ -312,9 +312,9 @@
     "width": 900
   },
   "feilai-view": {
-    "alt": "飞来寺观景台望见日出的梅里雪山完整山脊",
+    "alt": "从飞来寺望梅里雪山，峰顶已被晨光照亮，近处的山脊仍在阴影里",
     "author": "瑞丽江的河水",
-    "caption": "飞来寺观景台所见：日出照亮梅里雪山东坡",
+    "caption": "梅里雪山的雪脊连成一线，卡瓦格博在画面偏右处",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 210,
     "license": "CC BY-SA 4.0",
@@ -327,7 +327,7 @@
   "five-flower-lake": {
     "alt": "五花海的浅水下能看清树干和分枝",
     "author": "Suicasmo",
-    "caption": "五花海近岸，水下的倒木斜穿过对岸树林的倒影",
+    "caption": "五花海，对岸的栈道掩映在树林里，浅绿的树冠之间夹着几株深绿的针叶树",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 600,
     "license": "CC0 1.0",
@@ -338,7 +338,7 @@
     "width": 900
   },
   "fugong": {
-    "alt": "福贡县城怒江西岸",
+    "alt": "怒江西岸的福贡县城，江堤沿着河道弯向远处，楼房依山而建",
     "author": "瑞丽江的河水",
     "caption": "福贡县城，怒江西岸的房屋从江堤旁排到山坡上",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
@@ -471,7 +471,7 @@
   "huanglong-jiuzhai-station": {
     "alt": "广场上的行人、黄龙九寨站的红色站名和背后的山坡",
     "author": "Yumeto",
-    "caption": "黄龙九寨站正门，白墙上排着一串串菱形图案",
+    "caption": "黄龙九寨站，正门上方是红色的站名，白墙上排着一串串菱形图案",
     "dateEvidence": "原页 Own work，Date 17:40:02 与 EXIF 相符，摄影坐标 32°44′52.21″N 103°36′45.67″E。",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -497,7 +497,7 @@
   "jiajin-pass": {
     "alt": "夹金山垭口的草坡上，公路沿着白色挡墙拐弯，山脊右侧笼着云雾",
     "author": "ダモ リ（darmau）",
-    "caption": "公路在草坡上接连拐了两道弯。左边的弯道外侧有一堵白色挡墙",
+    "caption": "夹金山垭口，公路在草坡上连拐两个弯，左边的弯道外侧砌着白色挡墙",
     "dateEvidence": "作者原作 DOareNKaK9E 的源图元数据 Exif.DateTimeOriginal 2022:08:20 16:57:11 +08:00。相机 ILCE-7M4，TIFF.Artist 为 darmau，作者注明四川夹金山垭口，原片 GPS 距图集标点约 23 米。",
     "height": 600,
     "license": "Unsplash License",
@@ -619,9 +619,9 @@
     "width": 900
   },
   "jiuzhai-five-color": {
-    "alt": "五彩池周围露出一圈灰白色的石滩",
+    "alt": "五彩池周围露出灰白的石滩，近岸的水碧绿，池心深蓝",
     "author": "Suicasmo",
-    "caption": "九寨沟五彩池，岸边的碎石伸进浅水，池心有一片深蓝",
+    "caption": "九寨沟五彩池，岸边浅水里看得清一块块碎石，往池心去，水色渐渐转蓝",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 600,
     "license": "CC0 1.0",
@@ -673,7 +673,7 @@
   "jiuzhai-rhinoceros": {
     "alt": "犀牛海水面上横着一段长出树木的树干",
     "author": "Suicasmo",
-    "caption": "犀牛海近岸，一排小树顺着水中的倒木长向湖心",
+    "caption": "犀牛海近岸，倒木一头伸进湖里，树干上长出一排小树",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 600,
     "license": "CC0 1.0",
@@ -714,9 +714,9 @@
     "width": 900
   },
   "kawagebo": {
-    "alt": "梅里雪山 · 卡瓦格博",
+    "alt": "卡瓦格博的尖顶高出两旁的雪峰，下方是深色的山脊",
     "author": "瑞丽江的河水",
-    "caption": "从飞来寺观景台望卡瓦格博东坡",
+    "caption": "从飞来寺望去，卡瓦格博东坡一条条雪脊从峰顶向下伸展",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 577,
     "license": "CC BY-SA 4.0",
@@ -727,7 +727,7 @@
     "width": 900
   },
   "laomudeng": {
-    "alt": "老姆登村",
+    "alt": "老姆登村，池塘对岸的房子散落在林木茂密的山坡上",
     "author": "瑞丽江的河水",
     "caption": "隔着池塘望去，老姆登村的房屋散落在林间",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
@@ -776,7 +776,7 @@
   "lige-lookout-view": {
     "alt": "树丛下方的半岛把近处湖面隔成两个弯，远处水面连成一片",
     "author": "N509FZ",
-    "caption": "从里格观景台向南偏东看，半岛两边各有一道湖湾",
+    "caption": "里格半岛，一条小路沿着湖岸，通到小丘脚下的房屋",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 600,
     "license": "CC BY-SA 4.0",
@@ -815,7 +815,7 @@
   "lijiang-black-dragon-view": {
     "alt": "从黑龙潭隔着五孔桥和得月楼望玉龙雪山",
     "author": "Roller Coaster Philosophy",
-    "caption": "得月楼右边是五孔桥，桥拱和倒影在水面相接。云下露出玉龙雪山的积雪",
+    "caption": "丽江黑龙潭，五孔桥的桥拱映在水里，左边是得月楼",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 678,
     "license": "CC BY 4.0",
@@ -841,7 +841,7 @@
   "litang-monastery": {
     "alt": "长青春科尔寺的金顶和山门",
     "author": "Izeberg007",
-    "caption": "理塘长青春科尔寺，几排金顶沿着山脚铺开，背后是起伏的草坡",
+    "caption": "理塘长青春科尔寺，金顶沿山脚一字排开，背后是连绵的草坡",
     "dateEvidence": "Commons 作者在文件说明中所记的创作日期",
     "height": 675,
     "license": "CC0 1.0",
@@ -893,7 +893,7 @@
   "lugu": {
     "alt": "泸沽湖里格半岛和两侧的湖湾",
     "author": "Ngguls",
-    "caption": "俯看泸沽湖，里格半岛伸向湖心，最窄处只有一条细长的陆地",
+    "caption": "俯看泸沽湖，里格半岛伸向湖心，最窄的地方像一条细带",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -936,7 +936,7 @@
   "lugu-south-view-view": {
     "alt": "从南岸山上看泸沽湖、里务比岛与对岸的格姆女神山",
     "author": "祝鱼贵",
-    "caption": "里务比岛在画面中间，右边伸来的山嘴和小岛之间，留着一道水面",
+    "caption": "图中央的小岛是里务比岛，岛和右边的山嘴之间留着一道水面",
     "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，09:59:25。原页相机位置 27° 39′ 33.57″ N, 100° 48′ 24.81″ E。",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -1010,7 +1010,7 @@
   "luyuan": {
     "alt": "泸源崖边的岩石、经幡和远处的湖面",
     "author": "Liuxingy",
-    "caption": "泸源崖边，彩色经幡从公路旁一直挂到临水的岩石上",
+    "caption": "泸源崖，彩色经幡从路旁一直挂到临水的岩石上",
     "dateEvidence": "Commons 自摄原页 Date、EXIF 相符，17:46:44。",
     "height": 600,
     "license": "CC BY-SA 4.0",
@@ -1103,7 +1103,7 @@
   "moshi": {
     "alt": "墨石公园灰黑色的尖峰紧挨在一起，左侧是草坡，两段白色栈道沿着石林弯折",
     "author": "阿Ben",
-    "caption": "两段白栏栈道伸进石林，石峰之间只留下一道道窄缝",
+    "caption": "墨石公园，两段白色栏杆夹着栈道，前方的灰黑色石峰之间只留下一道窄缝",
     "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川墨石公園 山谷區》02:25。按作者文末行程“時間：114年5月27日”换算，山谷区现场步道，往下可见栈道和灰黑石林。",
     "frameAt": "02:25",
     "height": 675,
@@ -1119,7 +1119,7 @@
   "muya-stupa": {
     "alt": "木雅金塔正面的石阶和金色屋檐",
     "author": "Marym1718",
-    "caption": "木雅金塔正面，金色塔顶从屋脊后面露了出来",
+    "caption": "木雅金塔前，石阶两旁各有一棵树，金色的檐角向上翘起",
     "dateEvidence": "Commons 原片 EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -1184,7 +1184,7 @@
   "nuorilang": {
     "alt": "诺日朗瀑布，林间的水流越过宽阔崖缘",
     "author": "Chensiyuan",
-    "caption": "从上方看诺日朗瀑布，几片平静的水面到了崖边，分成一排细瀑",
+    "caption": "俯看诺日朗瀑布，林间的水面很平静，到了崖边，水流分成一排细瀑",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 709,
     "license": "CC BY-SA 4.0",
@@ -1210,7 +1210,7 @@
   "pihe": {
     "alt": "匹河乡街道两旁的商铺和三轮车，远处是山坡",
     "author": "瑞丽江的河水",
-    "caption": "匹河乡街头，红、蓝两辆三轮车停在路两边，街尽头是山坡",
+    "caption": "匹河乡街头，两辆三轮车一红一蓝，分别停在路的两边。沿街望去，远处是山坡",
     "dateEvidence": "Commons 文件页 EXIF Date and time of data generation 11:45, 1 June 2024",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -1223,7 +1223,7 @@
   "shangrila-town": {
     "alt": "稻城香格里拉镇广场的夜景，高灯下的地砖围着火盆铺成一个个圆圈",
     "author": "阿Ben",
-    "caption": "广场上，地砖围着火盆铺成一圈圈圆环。栏杆外的铺面亮起了灯",
+    "caption": "稻城香格里拉镇，广场的地砖围着火盆铺成一圈圈圆环，栏杆外的铺面亮起了灯",
     "dateEvidence": "阿Ben 的 PeoPo 现场报道《四川省稻城縣日瓦鄉 香格里拉鎮》00:52。按作者文末行程“時間：114年5月28日”换算，作者在日瓦夜访，前后镜头有同一处栏杆、街灯与“香巴拉广场”标牌。只取镇内广场夜景，保留原来另一处入口的来源。",
     "frameAt": "00:52",
     "height": 675,
@@ -1320,7 +1320,7 @@
   "siguniang-town": {
     "alt": "四姑娘山镇的街口，一座红色凉亭把路分成两岔，亭边停着几匹马",
     "author": "阿Ben",
-    "caption": "几匹上了鞍的马停在红亭旁，亭子右侧的街道沿坡往上",
+    "caption": "四姑娘山镇街口，几匹上了鞍的马停在红亭旁，亭子右边的街道顺坡而上",
     "dateEvidence": "阿Ben 的 PeoPo 现场报道《環 四川四姑娘山鎮》01:12。按作者文末行程“時間：114年5月26日”换算，同一段清晨步行沿街上坡，稍后可见小金县四姑娘山镇金山小学校名。",
     "frameAt": "01:12",
     "height": 675,
@@ -1355,7 +1355,7 @@
   "songpan": {
     "alt": "松潘古城城门与两侧城墙，城内街道穿过屋顶之间",
     "author": "Bob Tan",
-    "caption": "俯看松潘古城，穿过城门的街道直伸进城。2023 年 10 月",
+    "caption": "俯看松潘古城，街道穿过城门，笔直地伸进城里",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 506,
     "license": "CC BY 4.0",
@@ -1366,7 +1366,7 @@
     "width": 900
   },
   "songzanlin": {
-    "alt": "松赞林寺",
+    "alt": "松赞林寺的白墙沿坡层层叠起，山坡下是一片水面",
     "author": "瑞丽江的河水",
     "caption": "隔水看松赞林寺，金顶高出坡上的白墙",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
@@ -1381,7 +1381,7 @@
   "tagong-monastery": {
     "alt": "塔公寺院落，背后是草坡和围墙",
     "author": "Oded Gilad",
-    "caption": "经幡从塔公寺的院落伸向屋顶",
+    "caption": "塔公寺，几串经幡从院落上方斜牵到屋顶",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 388,
     "license": "CC BY-SA 4.0",
@@ -1421,7 +1421,7 @@
   "tongle": {
     "alt": "同乐老寨的木楞房沿山坡一层层排开",
     "author": "瑞丽江的河水",
-    "caption": "同乐老寨，木楞房的三角屋顶沿着山坡一层叠一层",
+    "caption": "同乐老寨，三角形的山墙沿着坡面一层叠着一层",
     "dateEvidence": "Commons 文件页 EXIF Date and time of data generation 15:03, 11 May 2025",
     "height": 676,
     "license": "CC BY-SA 4.0",
@@ -1432,9 +1432,9 @@
     "width": 900
   },
   "ugong": {
-    "alt": "贡山县城沿怒江谷地展开",
+    "alt": "贡山县城全景，江水从画面两侧绕过县城，房屋背后是山坡",
     "author": "瑞丽江的河水",
-    "caption": "航拍怒江河谷中的贡山县城",
+    "caption": "航拍贡山县城，大片屋顶沿怒江的河弯铺开",
     "dateEvidence": "Commons 作者填写的作品日期（DateTimeOriginal）",
     "height": 178,
     "license": "CC BY-SA 4.0",
@@ -1460,7 +1460,7 @@
   "xiaojin": {
     "alt": "小金县城一条弯曲的街道，右侧窗框和墙角勾着红边，街道尽头就是山坡",
     "author": "阿Ben",
-    "caption": "街道在树荫下向左拐，右侧楼房的窗框镶着红边",
+    "caption": "小金县城，街道在树荫下向左拐，右边楼房的窗框镶着红边",
     "dateEvidence": "阿Ben 的 PeoPo 现场报道《從 四姑娘山 到 丹巴縣》03:30。按作者文末行程“時間：114年5月26日”换算，片中先过“小金欢迎您”标志，随后进入县城，沿街走过路灯、超市和加油站。只认定县城街景，不指定街名。",
     "frameAt": "03:30",
     "height": 675,
@@ -1502,7 +1502,7 @@
   "xizhou": {
     "alt": "喜洲宝成府的拱门、题字和门前石路",
     "author": "Kcx36",
-    "caption": "宝成府门前，拱门右边是一整面题了字的白墙",
+    "caption": "喜洲宝成府，拱门右边的白墙上题着一行行字",
     "dateEvidence": "Commons 原图 Date 及 DateTimeOriginal 记录 2025-02-10 18:19:30",
     "height": 675,
     "license": "CC BY-SA 4.0",
@@ -1537,7 +1537,7 @@
   "yading-village": {
     "alt": "亚丁村的路绕过一座石屋，深色窗框上方装饰着两排黑白方格，房子背后是山林",
     "author": "阿Ben",
-    "caption": "沿着矮石墙转弯，窗楣上黑白相间的方格一直绕到屋侧",
+    "caption": "亚丁村，公路绕过矮石墙。底层窗框上方，两排黑白方格一直绕到屋侧",
     "crop": [
       0,
       0,
@@ -1559,7 +1559,7 @@
   "yajiang": {
     "alt": "雅江县城紧贴山坡的两排楼房，前排楼基下露出岩壁和树丛，后排高楼的屋顶是暗红色",
     "author": "阿Ben",
-    "caption": "前排楼房的地基露在陡坡上，后面高出一排红顶楼房",
+    "caption": "雅江县城，前排楼房的地基露在陡坡上，后排的红屋顶高出一截",
     "crop": [
       106,
       0,
@@ -1601,7 +1601,7 @@
   "yang": {
     "alt": "央迈勇的尖顶在秋林上方，雪脊向左降至一处鞍部。近处是长着金黄色树木的岩坡",
     "author": "lastmayday",
-    "caption": "雪脊在央迈勇左侧凹成鞍部，右边岩壁下的树林已经转黄",
+    "caption": "央迈勇，峰顶左侧的雪脊下凹成一道鞍部，右边岩壁下的树林已经转黄",
     "crop": [
       2620,
       1210,
@@ -1731,9 +1731,9 @@
     "width": 900
   },
   "zhiziluo": {
-    "alt": "从空中俯瞰知子罗旧县城和周围的山坡",
+    "alt": "知子罗旧县城的灰瓦屋顶沿街排开，左边是陡峭的山谷",
     "author": "瑞丽江的河水",
-    "caption": "航拍知子罗旧县城",
+    "caption": "知子罗旧县城，沿着弯曲的街道往图上方看，树丛里露出一座八角楼",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 506,
     "license": "CC BY-SA 4.0",
@@ -1746,7 +1746,7 @@
   "zhonglu": {
     "alt": "中路藏寨，田地背后是山坡和村屋",
     "author": "Marym1718",
-    "caption": "中路藏寨的田地铺到村边，房屋沿着山脚排开",
+    "caption": "中路藏寨，田地一直铺到村边，房屋沿山脚排开",
     "dateEvidence": "Commons EXIF DateTimeOriginal",
     "height": 675,
     "license": "CC BY 4.0",

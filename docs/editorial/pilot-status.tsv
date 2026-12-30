@@ -1,0 +1,357 @@
+id	类别	改前来源（新增行为试修来源）	结论	改前	改后
+chapters.overview.0	导览·章节标签	content/catalog.js	保留	山系总览	山系总览
+chapters.rivers.0	导览·章节标签	content/catalog.js	保留	三江并流	三江并流
+atlasArticles.overview.title	导览·篇名	content/articles.js	保留	三条大江，三片海	三条大江，三片海
+atlasArticles.overview.lead	导览·导语	content/articles.js	改写	怒江、澜沧江和金沙江在滇西北并肩南下。隔着几道山岭，江水为何奔向三片不同的海？	怒江、澜沧江和金沙江在滇西北并肩南下。到了石鼓，金沙江绕过山脚，折向东北。
+atlasArticles.overview.sections.0.1	导览·正文	content/articles.js	改写	按「七脉六江」来数，最东边的一列山是岷山。图上根据《地理学报》2024 年山洪研究列出的沿边城镇，标出研究区的大致范围。论文划定的区域约 42 万平方公里，除川西、藏东南和云南北部外，还包括青海、甘肃的部分地区。	图中横断山区的大致范围，依据《地理学报》2024 年一项山洪研究列出的边缘城镇标绘。研究区约 42 万平方公里，包括川西、藏东南、云南北部和青海、甘肃的部分地区。按「七脉六江」的划分，最东一列山是岷山。
+atlasArticles.rivers.title	导览·篇名	content/articles.js	改写	三江并肩南下，为什么没有汇合？	三江之间的分水岭
+atlasArticles.rivers.lead	导览·导语	content/articles.js	改写	沿北纬 28° 横过滇西北，从怒江到金沙江直线约 74 公里，中间还夹着澜沧江。顺流往南，最东边的金沙江却在石鼓折向东北。	沿北纬 28° 从怒江往东，到金沙江，直线距离约 74 公里。两江之间隔着两道山岭，山岭之间还流着一条澜沧江。
+atlasArticles.rivers.sections.0.0	导览·节题	content/articles.js	改写	三道河谷，三大水系	从怒江到金沙江
+atlasArticles.rivers.sections.0.1	导览·正文	content/articles.js	改写	从西向东，最先遇到的是怒江，下游称萨尔温江。隔山相邻的澜沧江出境后称湄公河。再往东翻过山岭，就是长江上游的金沙江。	从怒江东岸翻过怒山，山那边是澜沧江。再往东，越过云岭，才到金沙江。三条江各走一条山谷，隔着山岭向南流。
+atlasArticles.rivers.sections.1.0	导览·节题	content/articles.js	改写	山岭怎样分开江水	山脊两边的雨水
+atlasArticles.rivers.sections.1.1	导览·正文	content/articles.js	改写	横断山区的山岭大多南北延伸，三条江顺着岭间的谷地向南流，不断把河谷切深。两江之间的山脊就是分水岭。雨水和融雪水顺着山脊两侧的坡面流进不同的河道。	同一场雨落在云岭上，顺西坡流下的水进了澜沧江，顺东坡流下的水进了金沙江。把两边的水分开的这道山脊，就是两条江的分水岭。
+atlasArticles.rivers.sections.2.0	导览·节题	content/articles.js	改写	并流景观与世界遗产区	山岭上的八个片区
+atlasArticles.rivers.sections.2.1	导览·正文	content/articles.js	改写	云南三江并流保护区是滇西北的一处系列世界自然遗产。八个片区分布在几列山岭上。沿澜沧江往南看，两岸的白马雪山和梅里雪山同属一个片区。再往东南，金沙江畔的哈巴雪山又是一个片区。	列入《世界遗产名录》的云南三江并流保护区，共有八个片区，分布在这一带的几列山岭上。澜沧江西岸的梅里雪山和东岸的白马雪山，隔江相望，同属一个片区。再往东南，金沙江边的哈巴雪山自成一个片区。
+sources.limits.0	出处·导览与地标	content/sources.js	保留	李怡帆等，《地理学报》· 横断山区研究范围（图 1）与暴雨型山洪	李怡帆等，《地理学报》· 横断山区研究范围（图 1）与暴雨型山洪
+sources.seven.0	出处·导览与地标	content/sources.js	保留	《中国国家地理》· 沙鲁里山与七脉六江	《中国国家地理》· 沙鲁里山与七脉六江
+sources.ridgeDaxue.0	出处·导览与地标	content/sources.js	保留	甘孜州生态环境质量报告 · 金沙江、雅砻江与大渡河的分水岭（第 8 页）	甘孜州生态环境质量报告 · 金沙江、雅砻江与大渡河的分水岭（第 8 页）
+sources.officialPeak.0	出处·导览与地标	content/sources.js	保留	自然资源部、国家林草局 · 贡嘎山等九座山峰高程公告	自然资源部、国家林草局 · 贡嘎山等九座山峰高程公告
+sources.riverSystems.0	出处·导览与地标	content/sources.js	保留	中科院青藏高原所 · 青藏高原东南缘的水系（图 1）	中科院青藏高原所 · 青藏高原东南缘的水系（图 1）
+sources.rivers.0	出处·导览与地标	content/sources.js	保留	云南网 · 三江并流世界自然遗产的八个片区	云南网 · 三江并流世界自然遗产的八个片区
+sources.climate.0	出处·导览与地标	content/sources.js	保留	贡嘎山站 · 从海螺沟森林到冰川的野外观测	贡嘎山站 · 从海螺沟森林到冰川的野外观测
+sources.yangtze.0	出处·导览与地标	content/sources.js	保留	重庆档案信息网 · 金沙江与岷江在宜宾汇流	重庆档案信息网 · 金沙江与岷江在宜宾汇流
+sources.mekong.0	出处·导览与地标	content/sources.js	保留	西双版纳州政法网 · 澜沧江与湄公河	西双版纳州政法网 · 澜沧江与湄公河
+sources.salween.0	出处·导览与地标	content/sources.js	保留	云南日报 · 怒江、萨尔温江与安达曼海	云南日报 · 怒江、萨尔温江与安达曼海
+sources.shigu.0	出处·导览与地标	content/sources.js	保留	云报客户端 · 丽江石鼓与长江第一湾	云报客户端 · 丽江石鼓与长江第一湾
+columnSources.roadValleys.0	出处·专题	content/column-library.js	保留	阿坝州公路管理局 · 理县至小金段沿线沟谷	阿坝州公路管理局 · 理县至小金段沿线沟谷
+columnSources.qionglaiTunnel.0	出处·专题	content/column-library.js	保留	理县政府 · 邛崃山隧道工程长度	理县政府 · 邛崃山隧道工程长度
+columnSources.woriValleys.0	出处·专题	content/column-library.js	保留	李忠东、李馨宇 · 沃日河与结斯沟等支谷	李忠东、李馨宇 · 沃日河与结斯沟等支谷
+columnSources.woriRiver.0	出处·专题	content/column-library.js	保留	中电建 · 沃日河和小金川	中电建 · 沃日河和小金川
+columnSources.abaRivers.0	出处·专题	content/column-library.js	保留	阿坝州水务局 · 杂谷脑河与小金川的归属	阿坝州水务局 · 杂谷脑河与小金川的归属
+columnSources.leshanRivers.0	出处·专题	content/column-library.js	保留	乐山三江岸线调研 · 岷江和大渡河的汇口	乐山三江岸线调研 · 岷江和大渡河的汇口
+columnSources.mlPlatform.0	出处·专题	content/column-library.js	保留	迪庆发布 · 飞来寺观景台的清晨	迪庆发布 · 飞来寺观景台的清晨
+columnSources.mlDeqin.0	出处·专题	content/column-library.js	保留	德钦县 · 卡瓦格博与明永冰川	德钦县 · 卡瓦格博与明永冰川
+columnSources.mlWeatherAlt.0	出处·专题	content/column-library.js	保留	《云南日报》陈云芬等 · 从雾浓顶看晨光	《云南日报》陈云芬等 · 从雾浓顶看晨光
+columnSources.mlRay.0	出处·专题	content/column-library.js	保留	NASA · 日出时大气怎样散射阳光	NASA · 日出时大气怎样散射阳光
+columnSources.meilong.0	出处·专题	content/column-library.js	保留	《Frontiers in Earth Science》· 梅龙沟溃坝洪水与阿娘寨滑坡	《Frontiers in Earth Science》· 梅龙沟溃坝洪水与阿娘寨滑坡
+columnSources.meilongMechanism.0	出处·专题	content/column-library.js	保留	《中国地质灾害与防治学报》· 梅龙沟“6·17”泥石流成灾机理	《中国地质灾害与防治学报》· 梅龙沟“6·17”泥石流成灾机理
+columnSources.oldLake.0	出处·专题	content/column-library.js	保留	谢佐彬等 · 阿娘寨古堰塞湖的发现	谢佐彬等 · 阿娘寨古堰塞湖的发现
+columnSources.jiuzhaigouWater.0	出处·专题	content/column-library.js	保留	阿坝州政府 · 九寨沟湖水的颜色	阿坝州政府 · 九寨沟湖水的颜色
+columnSources.fiveFlower.0	出处·专题	content/column-library.js	保留	Minyuan Zhang 等 · 从空中比较九寨沟三处水面的色差	Minyuan Zhang 等 · 从空中比较九寨沟三处水面的色差
+columnSources.iceFirst.0	出处·专题	content/column-library.js	保留	四川在线徐莉莎 · 跟随调查员走到冰舌末端	四川在线徐莉莎 · 跟随调查员走到冰舌末端
+columnSources.iceWalls.0	出处·专题	content/column-library.js	保留	《Journal of Maps》· 海螺沟冰崖和水道，图 5 与第 4 节	《Journal of Maps》· 海螺沟冰崖和水道，图 5 与第 4 节
+columnSources.debris.0	出处·专题	content/column-library.js	保留	《Remote Sensing》· 海螺沟冰面碎石的厚度	《Remote Sensing》· 海螺沟冰面碎石的厚度
+columnSources.iceWind.0	出处·专题	content/column-library.js	保留	《The Cryosphere》· 海螺沟的季风与夜间融冰，图 7f	《The Cryosphere》· 海螺沟的季风与夜间融冰，图 7f
+columnSources.beeYulong.0	出处·专题	content/column-library.js	保留	徐鑫、梁欢等 · 玉龙雪山三片草甸里的访花记录	徐鑫、梁欢等 · 玉龙雪山三片草甸里的访花记录
+columnSources.beeForce.0	出处·专题	content/column-library.js	保留	徐苑卿等 · 熊蜂咬住花喙的瞬间（图 2）	徐苑卿等 · 熊蜂咬住花喙的瞬间（图 2）
+columnSources.beeLab.0	出处·专题	content/column-library.js	保留	徐苑卿、王红 · 马先蒿花里的花药藏在哪儿	徐苑卿、王红 · 马先蒿花里的花药藏在哪儿
+columnSources.nixiTeapot.0	出处·专题	content/column-library.js	保留	云南网 · 汤堆作坊的酥油茶壶与当珍批初的制坯演示	云南网 · 汤堆作坊的酥油茶壶与当珍批初的制坯演示
+columnSources.nixiClay.0	出处·专题	content/column-library.js	保留	开屏新闻 · 汤堆村茶碗的修整与山里的陶土	开屏新闻 · 汤堆村茶碗的修整与山里的陶土
+columnSources.blackTea.0	出处·专题	content/column-library.js	保留	云南网黄兴能 · 鲁茸恩主在汤堆做茶罐	云南网黄兴能 · 鲁茸恩主在汤堆做茶罐
+columnSources.nixiShards.0	出处·专题	content/column-library.js	保留	昆明信息港 · 格茸汪堆讲镶瓷、阴干和焐熏的次序	昆明信息港 · 格茸汪堆讲镶瓷、阴干和焐熏的次序
+columnSources.nixiKiln.0	出处·专题	content/column-library.js	保留	融设计图书馆 · 红胶土和松柴堆烧（第 142 页）	融设计图书馆 · 红胶土和松柴堆烧（第 142 页）
+columnLibrary.people.title	专题·栏目	content/column-library.js	保留	翻山进村	翻山进村
+columnLibrary.people.articles.lixiao-road.title	专题·篇名	content/column-library.js	改写	理小路两头的水，到乐山才会合	从理县到小金
+columnLibrary.people.articles.lixiao-road.summary	专题·简介兼导语	content/column-library.js	改写	从理县去小金，进隧道前一路迎着溪水上山。出了隧道，车和水却朝着同一个方向走。	从理县坐车去小金，汽车沿着一条小溪往山上开，溪水迎面流来。穿过理小隧道，山的另一边也有一条小溪。这一回，汽车和溪水一道下山了。
+columnLibrary.people.articles.lixiao-road.sections.0.0	专题·节题	content/column-library.js	改写	认准毕棚沟口	毕棚沟口的岔路
+columnLibrary.people.articles.lixiao-road.sections.0.1.0	专题·正文	content/column-library.js	改写	在二道桥离开杂谷脑河，沿支谷往山里走。到了毕棚沟口，眼前向南敞开一条大沟，去龙王海的路就在这里分出去。理小路继续向西，过庄房村，到凉台沟口才折向南。	在理县二道桥，理小路离开杂谷脑河，沿着一条支谷进山。到了毕棚沟口，路分了岔。一条往南，进毕棚沟，通向龙王海。另一条往西，通往小金。
+columnLibrary.people.articles.lixiao-road.sections.0.1.1	专题·正文	content/column-library.js	改写	把车走的方向倒过来，顺着两条路旁的溪流往下游看。对上山的人来说是岔路口，对下山的水来说，正是汇合的地方。	站在岔路口往山里看，两条路旁各有一条溪。一条从南边流来，一条从西边流来，在沟口汇成一条，流向二道桥。
+columnLibrary.people.articles.lixiao-road.sections.1.0	专题·节题	content/column-library.js	改写	分水岭从头顶掠过	穿过邛崃山
+columnLibrary.people.articles.lixiao-road.sections.1.1.0	专题·正文	content/column-library.js	改写	过了雷神王瀑布，车就要钻进长 7.03 公里的理小隧道。走垭口翻山，一到岭上，山那边的景色忽然铺开。走理小路，越过邛崃山分水岭的那一刻，窗外只有隧道壁。	去小金的车沿着西边那条溪，经过庄房村，到凉台沟口转向南。过了雷神王瀑布，汽车开进理小隧道。隧道长 7.03 公里，从邛崃山的分水岭下穿过。
+columnLibrary.people.articles.lixiao-road.sections.1.1.1	专题·正文	content/column-library.js	改写	小金一侧的大二普沟里，溪流在石滩上分成几股，又绕过草地汇在一起。顺着谷底往西南看，公路也朝那边下山。	出了隧道，眼前是小金县的大二普沟。谷底的溪水在石滩上分成几股，绕过草地，又汇在一起。公路贴着石滩边，往西南下山。
+columnLibrary.people.articles.lixiao-road.sections.2.0	专题·节题	content/column-library.js	改写	溪流各走了一条长路	两边的溪水
+columnLibrary.people.articles.lixiao-road.sections.2.1.0	专题·正文	content/column-library.js	改写	出洞这边，溪水沿结斯沟流过向花村，在陈麻子桥附近汇入沃日河，再经小金川到丹巴，与大金川相会，成了大渡河。进洞那边，水循原路回到二道桥附近，入杂谷脑河，再入岷江。	理县那一边，溪水在二道桥附近汇入杂谷脑河，再随杂谷脑河流进岷江。
+columnLibrary.people.articles.lixiao-road.sections.2.1.1	专题·正文	content/column-library.js	改写	隧道把两条谷地接在了一起。要等这两边的水也碰面，得把地图一直往东南翻到乐山。	小金这一边，溪水顺着大二普沟流进结斯沟，绕过向花村，在陈麻子桥附近汇入沃日河。沃日河的水经小金川流到丹巴。小金川和大金川在这里汇成大渡河。
+columnLibrary.ranges.title	专题·栏目	content/column-library.js	保留	看山与看天	看山与看天
+columnLibrary.ranges.articles.feilai-morning.title	专题·篇名	content/column-library.js	改写	飞来寺，雪峰亮了，白塔还在阴影里	飞来寺的清晨
+columnLibrary.ranges.articles.feilai-morning.summary	专题·简介兼导语	content/column-library.js	改写	2025 年 5 月 10 日清晨，摄影者「瑞丽江的河水」在飞来寺拍下了眼前的白塔和澜沧江对岸的雪峰。头两张相隔 18 分 29 秒。对着白塔的塔尖，认一认雪脊上亮起来的那几座山峰。	清晨，从飞来寺向西望去，澜沧江对岸的雪峰和近处的白塔都泛着淡淡的蓝色。等到峰顶染上了金色，白塔还在阴影里。
+columnLibrary.ranges.articles.feilai-morning.sections.0.0	专题·节题	content/column-library.js	改写	塔尖上方是哪座雪峰？	白塔上方的卡瓦格博
+columnLibrary.ranges.articles.feilai-morning.sections.0.1.0	专题·正文	content/column-library.js	改写	找到右数第二座白塔。沿塔尖往上看，稍稍偏右，最高的尖顶就是卡瓦格博。到 6 时 51 分，峰顶的雪已经透出淡金色。循着原路看回塔尖，塔身还泛着青。	2025 年 5 月 10 日，摄影者「瑞丽江的河水」在飞来寺观景台拍下这组照片。在第一张照片里，找到右数第二座白塔。顺着塔尖往上看，稍稍偏右，最高的那座雪峰就是卡瓦格博。
+columnLibrary.ranges.articles.feilai-morning.sections.0.1.1	专题·正文	content/column-library.js	改写	在飞来寺，人朝西看山，太阳从背后升起。阳光越过东边的山岭，先照到江对面高高伸出的峰顶。再看 7 时的全景，雪坡上有一道斜斜的暗边，下面的山脊仍连成黑色的一片。	18 分 29 秒后，摄影者又拍下了这五座白塔。太阳从观景台背后升起，阳光越过东边的山岭，先照到了江对面的峰顶。
+columnLibrary.ranges.articles.feilai-morning.sections.1.0	专题·节题	content/column-library.js	改写	7 时 47 分，雪面已经发白	雪峰从金黄转白
+columnLibrary.ranges.articles.feilai-morning.sections.1.1.0	专题·正文	content/column-library.js	改写	日出时，阳光要斜穿很长一段大气。蓝光容易沿途散向四面八方，直射到雪面上的光里，黄光、红光就显得多了。等太阳升高，阳光在大气中走的路短了，雪也渐渐显出白色。	太阳刚升起时，阳光斜穿大气，要走很长一段路。蓝光容易沿途散向四面八方，直射到雪面上的阳光里，红光和黄光就显得多了。
+columnLibrary.ranges.articles.feilai-morning.sections.1.1.1	专题·正文	content/column-library.js	改写	镜头拉近，顺着卡瓦格博的右坡往下看。两道黑色岩壁间，一股冰沿着山谷拐了弯。换到地图上，还能沿着明永冰川往下找，直到冰舌伸进林带。	太阳渐渐升高，阳光穿过大气的路程短了。到 7 时 47 分，镜头里卡瓦格博的雪面已是一片白。峰顶下方，两道黑色岩脊之间，明永冰川向画面右下方弯去。
+columnLibrary.ranges.articles.feilai-morning.sections.2.0	专题·节题	content/column-library.js	改写	8 时 13 分，影子落到脚边	观景台上
+columnLibrary.ranges.articles.feilai-morning.sections.2.1.0	专题·正文	content/column-library.js	改写	把目光从雪山收回到观景台。银色圆顶上有一块耀眼的亮斑，木地板也晒到了太阳。画面右下角，几道细长的影子斜着伸了进来。	8 时 13 分，阳光已经照到飞来寺的观景台上。银色的圆顶亮了一大片，顶上有一只金色的鸟，双翅高高扬起。木地板上，几道细长的影子从画面右边斜伸进来。
+columnLibrary.ranges.articles.feilai-morning.sections.2.1.1	专题·正文	content/column-library.js	撤并	再翻回头两张。第二张的雪峰亮了，白塔反倒显得更暗。两张都用 29 毫米焦距、f/4 光圈和 1/60 秒快门，感光度却从 ISO 1600 降到了 ISO 100。想分辨阳光照到了哪里，最好在同一张照片里对照塔身和雪坡。	（已并入其他段落）
+columnLibrary.ranges.articles.feilai-morning.fieldPhotos.1.caption	专题·实拍图注	content/column-library.js	保留	7:00，卡瓦格博在画面偏右处，近处的山脊仍在阴影里	7:00，卡瓦格博在画面偏右处，近处的山脊仍在阴影里
+columnLibrary.ranges.articles.feilai-morning.fieldPhotos.2.caption	专题·实拍图注	content/column-library.js	保留	7:47，卡瓦格博东坡，峰顶下方的雪面上露出一条条深色的岩脊	7:47，卡瓦格博东坡，峰顶下方的雪面上露出一条条深色的岩脊
+columnLibrary.ranges.articles.feilai-morning.fieldPhotos.3.caption	专题·实拍图注	content/column-library.js	保留	8:13，飞来寺观景台，红色栏杆外，卡瓦格博在画面中央偏左处	8:13，飞来寺观景台，红色栏杆外，卡瓦格博在画面中央偏左处
+columnLibrary.rivers.title	专题·栏目	content/column-library.js	保留	江河去向	江河去向
+columnLibrary.rivers.articles.mountain-flood-chain.title	专题·篇名	content/column-library.js	改写	梅龙沟对岸，曾有一座山挡住了河	梅龙沟与对岸的阿娘寨
+columnLibrary.rivers.articles.mountain-flood-chain.summary	专题·简介兼导语	content/column-library.js	改写	去丹巴的路上，梅龙沟口像一个歪斜的字母 Y。浅色碎石从左上方一直铺到小金川河边。2020 年那次泥石流，最让人意外的变化出现在 Y 的另一边。	四川丹巴，梅龙沟口和阿娘寨隔着一条小金川河。2020 年 6 月 17 日，泥石流从梅龙沟冲进河里，堵住了河道。河水改了方向，直冲对岸阿娘寨的坡脚。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.0.0	专题·节题	content/column-library.js	改写	河道横移了约 20 米	河道向对岸挪了约 20 米
+columnLibrary.rivers.articles.mountain-flood-chain.sections.0.1.0	专题·正文	content/column-library.js	改写	2020 年 6 月 17 日，泥石流从梅龙沟冲下来。泥沙和大石块堆在沟口，占了小金川河的一部分河床。上游的水很快积成一个湖。	从梅龙沟冲出来的泥沙和石块，在河床上堆成了一道坝。上游的水越积越多，很快就在河谷里积成了一个湖。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.0.1.1	专题·正文	content/column-library.js	改写	约两小时后，堆出来的坝溃了。水有了出路，河床里却还横着一大堆碎石。调查人员发现，河道向左岸偏了约 20 米。改了道的河水直冲阿娘寨，掏掉了坡脚的一部分泥石，坡上原本就滑过的土石又动了起来。	大约两小时后，坝溃了。洪水冲开了缺口，河床上还堆着大片泥石。调查人员发现，这一段河道向阿娘寨一侧偏移了约 20 米。急流冲走了坡脚的一部分泥石。这面山坡早年发生过滑坡，如今，坡上的一些土石又滑动起来。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.1.0	专题·节题	content/column-library.js	改写	沿着河岸往上游找湖底	河岸上的湖泥
+columnLibrary.rivers.articles.mountain-flood-chain.sections.1.1.0	专题·正文	content/column-library.js	改写	再把时间拨远些。地质学家在小金川河两岸看到一层层的粉砂质黏土、砂和砾石。靠下游，是较深的湖水里慢慢沉下来的细泥。往上游，逐渐能认出浅水、湖岸，直到河水携着泥沙入湖的地方。	在阿娘寨上游，小金川河两岸还留着另一座湖的痕迹。那座湖早已消失，河水切开了当年沉在湖底的泥沙，岸边露出一层层的黏土、砂和砾石。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.1.1.1	专题·正文	content/column-library.js	改写	河谷里曾有过一座大湖。要让一条河蓄起这么多水，拦河的坝在哪里？	谢佐彬等人沿河调查了 13 处这样的断面。靠下游，细泥一层叠着一层，当年这里水深，水流缓慢。沿河往上游走，先后能辨认出浅水区和湖岸的沉积，再往上，便是当年河水带着砂石流进湖的地方。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.2.0	专题·节题	content/column-library.js	改写	一座消失了的拦河坝	古湖的坝址
+columnLibrary.rivers.articles.mountain-flood-chain.sections.2.1.0	专题·正文	content/column-library.js	改写	沿着这些湖底沉积往下游追，最后一处出露在团结村。坝还得在村子下游，而且得高到能把湖水托到上游那些沉积层所在的位置。谢佐彬等人对照卫星图和野外剖面，在下游找到一个合适的地方，阿娘寨古滑坡。	这些断面中，最靠下游的一处在团结村。当年拦河的坝还得在村子下游。坝也得足够高，蓄起的水才能淹到上游那些留有湖泥的地方。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.2.1.1	专题·正文	content/column-library.js	改写	研究者推断，一万多年前，阿娘寨一侧的山体滑下来，堵住小金川河，才有了这座古湖。等到 2020 年，泥石却从河的另一岸冲下来。当年把河拦住的山坡，这回轮到它被河水冲刷了。	研究人员对照卫星影像和沿河的岩层，在团结村下游找到了这样一处地方，正是阿娘寨的古滑坡。
+columnLibrary.wetlands.title	专题·栏目	content/column-library.js	保留	湖边细看	湖边细看
+columnLibrary.wetlands.articles.five-flower-water.title	专题·篇名	content/column-library.js	改写	五花海的水里，有两片树林	五花海的倒影和倒木
+columnLibrary.wetlands.articles.five-flower-water.summary	专题·简介兼导语	content/column-library.js	改写	一片倒着长，从对岸一直伸到脚边。另一片只剩横七竖八的枝干，躺在水下。看照片里那根斜穿过湖底的树，越过深色的山影，到了映着天空的地方，它忽然就难找了。	站在九寨沟五花海边，能看见对岸的树林倒映在水面上。透过树影，还能看见横卧在湖底的树干和枝杈。
+columnLibrary.wetlands.articles.five-flower-water.sections.0.0	专题·节题	content/column-library.js	改写	一阵风能吹散哪一片	水面上下
+columnLibrary.wetlands.articles.five-flower-water.sections.0.1.0	专题·正文	content/column-library.js	改写	沿日则沟往上游走，在熊猫海找一找倒过来的山尖。顺着倒影里最陡的那段斜线往上找，岸上也有一道同样陡的山脊。要是起了风，留心看那条斜线怎样随着水纹断开。	照片左下方，一根浅色的树干斜伸进深色的山影里。旁边几根细枝向上翘着，和水里的树影交错在一起。隔着波纹看，树枝也像在摇晃。等水面静下来，枝杈还指向原来的地方。
+columnLibrary.wetlands.articles.five-flower-water.sections.0.1.1	专题·正文	content/column-library.js	改写	回到五花海，挑一根分了杈的倒木，记住枝杈对着岸上的哪一棵树。水纹经过时，水下的树枝看起来也会摇晃。等水面平静下来，再看枝杈指向哪里。	沿日则沟往上游走，就到了熊猫海。这里的水面上，连对岸岩壁的轮廓都映得清清楚楚。要是起了风，整座山的倒影就会随着水纹碎开。
+columnLibrary.wetlands.articles.five-flower-water.sections.1.0	专题·节题	content/column-library.js	改写	水里的路有多长	透进水里的阳光
+columnLibrary.wetlands.articles.five-flower-water.sections.1.1.0	专题·正文	content/column-library.js	改写	阳光一路往水下走，红光更容易被水吸收。九寨沟的湖水里还有细小的碳酸钙颗粒，把蓝绿光散向各处，其中一部分回到了你的眼睛里。	回到五花海，避开山影，湖水本身也有颜色。阳光照进湖里，红光比较容易被水吸收。水中细小的碳酸钙颗粒把蓝光和绿光散向各处，有一部分又从水面透出来。
+columnLibrary.wetlands.articles.five-flower-water.sections.1.1.1	专题·正文	content/column-library.js	改写	浅水里，还有光能碰到湖底，照亮灰白色的钙华、藻类和树枝，再返回水面。水越深，这趟往返越长。走到看不清树枝的地方，湖水依然有颜色。	近岸的水浅，阳光还能照到湖底。灰白的钙华、藻类和倒木反射的光穿过湖水，回到我们眼里。水越深，光来回走的路就越长，能从湖底返回水面的光也越少。
+columnLibrary.wetlands.articles.five-flower-water.sections.2.0	专题·节题	content/column-library.js	改写	一支彩铅能画出五花海吗？	从空中看湖水的颜色
+columnLibrary.wetlands.articles.five-flower-water.sections.2.1.0	专题·正文	content/column-library.js	改写	2025 年 5 月 28 日，天晴，风小。研究人员用无人机拍下了九寨沟的五花海、五彩池和树正群海。他们从树正群海选了最大的一片湖面，和另外两处水面比较。避开阴影和强反光，先给每处水域算出一种代表色，再看各个小块的颜色跟它相差多远。	2025 年 5 月 28 日，天晴，风小。研究人员用无人机从空中记录了五花海、五彩池和树正群海的湖水颜色。在树正群海，他们选了水面最大的那一片湖。
+columnLibrary.wetlands.articles.five-flower-water.sections.2.1.1	专题·正文	content/column-library.js	改写	三处放在一起比，那天最难用一种颜色画出来的是五花海。它各处与代表色的平均差距最大。把岸上的树林遮住，单看水下那截树杈。要画出它两边的水，你会挑哪两支彩铅？	避开阴影和强烈的反光，研究人员根据湖水反射的光，给每片水面各算出一种代表色。湖面上每一小块水的颜色，跟这片水面的代表色差多少，都可以量出来。
+columnLibrary.wetlands.articles.five-flower-water.fieldPhotos.1.caption	专题·实拍图注	content/column-library.js	改写	熊猫海，木栈道从左岸的石滩上方穿过，远处的山岩倒映在水里	熊猫海，画面左侧的木栈道沿着石滩伸向远处，右侧的岩壁一直落到水边
+columnLibrary.ice.title	专题·栏目	content/column-library.js	保留	冰川脚下	冰川脚下
+columnLibrary.ice.articles.hailuogou-monitoring.title	专题·篇名	content/column-library.js	改写	海螺沟，冰面盖上碎石以后	海螺沟冰川上的碎石
+columnLibrary.ice.articles.hailuogou-monitoring.summary	专题·简介兼导语	content/column-library.js	改写	在贡嘎山东坡，海螺沟冰川的下半截灰扑扑的，像一片碎石滩。有的地方，石头替冰挡住了暑气。有的地方，石头却让冰化得更快。	在贡嘎山东坡，海螺沟冰川的末端灰扑扑的，像一片碎石滩。隔着厚厚一层碎石，底下的冰化得慢。要是石子只薄薄地铺了一层，冰有时比直接晒在太阳底下化得还快。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.0.0	专题·节题	content/column-library.js	保留	石堆之间的月牙	石堆之间的月牙
+columnLibrary.ice.articles.hailuogou-monitoring.sections.0.1.0	专题·正文	content/column-library.js	改写	2022 年 7 月，四川在线记者徐莉莎跟随贡嘎山站的冉飞，走到海螺沟一号冰川末端。冰洞口，融水一滴滴落下来。头顶上，碎石不时从冰崖滑落。	2022 年 7 月，四川在线记者徐莉莎跟随贡嘎山站的冉飞，走到海螺沟一号冰川末端。冰洞口，融水一滴滴落下来。不时有碎石从冰崖顶上滑落。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.0.1.1	专题·正文	content/column-library.js	保留	2018 年到 2021 年，研究者四次用无人机拍下这段冰舌。摊开航拍图，石堆之间露出的冰壁，有的又直又长，有的弯成半个月牙。	2018 年到 2021 年，研究者四次用无人机拍下这段冰舌。摊开航拍图，石堆之间露出的冰壁，有的又直又长，有的弯成半个月牙。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.0.1.2	专题·正文	content/column-library.js	改写	碎石从陡坡上滑下来，露出的冰壁容易理解。冰舌下段还有些冰崖，研究者推测，它们可能原本藏在冰里。流水在冰下穿行，头顶的冰层一旦塌下去，水道的内壁就露了出来。	冰坡陡的地方，碎石一滑落，冰面就露了出来。冰舌下段还有些冰崖，研究人员推测，它们原先可能是冰下水道的内壁。水道上方的冰层一旦塌落，两旁的冰壁就露了出来。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.1.0	专题·节题	content/column-library.js	保留	一厘米和一米	一厘米和一米
+columnLibrary.ice.articles.hailuogou-monitoring.sections.1.1.0	专题·正文	content/column-library.js	保留	从冰瀑布往下看，山谷先向东南延伸，又折向东北。冰舌跟着转弯，表面的碎石也大体越铺越厚。上段薄的地方还不到一厘米，到了冰舌尽头，有些地方已经堆了一米多厚。	从冰瀑布往下看，山谷先向东南延伸，又折向东北。冰舌跟着转弯，表面的碎石也大体越铺越厚。上段薄的地方还不到一厘米，到了冰舌尽头，有些地方已经堆了一米多厚。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.1.1.1	专题·正文	content/column-library.js	改写	同样晒一天太阳，薄薄一层深色石子容易吸热，热量传到冰面，冰有时比裸露着化得还快。换成一米多厚的石堆，表面晒得再热，热量也很难在一天内传到底。	深色的石子晒在太阳底下，很容易吸热。石子下面紧挨着冰，热量很快就能传过去。碎石堆厚了，热量从表面传到底下就慢得多。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.2.0	专题·节题	content/column-library.js	改写	入夜以后，热从风里来	夏季风吹来的夜晚
+columnLibrary.ice.articles.hailuogou-monitoring.sections.2.1.0	专题·正文	content/column-library.js	改写	研究者还拿海螺沟一个观测点 2008 年的气象记录做了模拟。那里碎石厚约一厘米，能吸收近九成照上来的阳光。夏季风来了以后，日照弱了，融冰得到的热量反而增加了。多出来的这部分热，大多来自夜里。	海螺沟冰川上有一处观测点，海拔 3550 米。这里的碎石层厚约一厘米，照在石子上的阳光，近九成都被吸收了。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.2.1.1	专题·正文	content/column-library.js	改写	暖湿的风贴着冰面吹过。空气把热传给冰凉的石子，水汽遇冷凝成水滴，又放出一份热。隔着一厘米碎石，这两份热都能传给底下的冰。	研究人员用这里 2008 年的气象记录做了模拟。夏季风到来后，照到碎石上的阳光弱了，用来融化冰的热量却比季风到来前多了。增加的那部分热量，大多来自夜间。
+columnLibrary.ice.articles.hailuogou-monitoring.fieldPhotos.1.caption	专题·实拍图注	content/column-library.js	保留	一月的海螺沟，积雪盖住了冰舌，左边的山影旁还露出几道深色条纹	一月的海螺沟，积雪盖住了冰舌，左边的山影旁还露出几道深色条纹
+columnLibrary.life.title	专题·栏目	content/column-library.js	保留	山野生灵	山野生灵
+columnLibrary.life.articles.pedicularis-buzz.title	专题·篇名	content/column-library.js	改写	熊蜂落稳了，怎么还在嗡嗡响	熊蜂和马先蒿
+columnLibrary.life.articles.pedicularis-buzz.summary	专题·简介兼导语	content/column-library.js	改写	在草甸上听见第二声嗡响，留意一下弯嘴的马先蒿。有些熊蜂落到花上，会咬住花喙，把藏在里面的花粉振出来。	有些马先蒿的花长着细细的弯嘴。熊蜂落到花上，抱住弯嘴，咬住它的根部。嗡的一声，花粉从嘴尖的小孔里抖了出来。
+columnLibrary.life.articles.pedicularis-buzz.sections.0.0	专题·节题	content/column-library.js	改写	林间的花长着弯嘴	玉龙雪山的草甸
+columnLibrary.life.articles.pedicularis-buzz.sections.0.1.0	专题·正文	content/column-library.js	保留	玉龙雪山的松林和栎林之间，散着一片片湿草甸。昆明植物研究所的徐鑫、梁欢等人选了其中三片，平均海拔约 3200 米。2016 至 2019 年，每年七到九月，他们都来记录熊蜂访花，四年里一共认出了十二种熊蜂。有些会到马先蒿上采花粉。	玉龙雪山的松林和栎林之间，散着一片片湿草甸。昆明植物研究所的徐鑫、梁欢等人选了其中三片，平均海拔约 3200 米。2016 至 2019 年，每年七到九月，他们都来记录熊蜂访花，四年里一共认出了十二种熊蜂。有些会到马先蒿上采花粉。
+columnLibrary.life.articles.pedicularis-buzz.sections.0.1.1	专题·正文	content/column-library.js	改写	有些马先蒿从侧面看特别好认。花的上半部鼓起来，像一顶头盔，前头伸出细细的弯嘴，有的还拐了两道弯。花粉藏在盔里。	从侧面看，马先蒿的花上半部鼓起来，像一顶头盔。盔里藏着花药，花药里装着花粉。有些马先蒿的花从盔的前端伸出一截细长的弯嘴，叫作花喙。有的花喙还拐了两道弯。
+columnLibrary.life.articles.pedicularis-buzz.sections.1.0	专题·节题	content/column-library.js	改写	咬住这头，花粉从那头出来	花粉落在肚皮上
+columnLibrary.life.articles.pedicularis-buzz.sections.1.1.0	专题·正文	content/column-library.js	改写	2021 和 2022 年夏天，徐苑卿和同事在丽江、香格里拉选了八种长着花喙的马先蒿。它们都不分泌花蜜。研究者把三台相机架在一起，从上面、侧面和正面拍熊蜂怎样取花粉。	2021 年和 2022 年夏天，徐苑卿和同事在丽江和香格里拉观察了八种长着花喙的马先蒿。它们都不分泌花蜜。三台相机分别从上面、侧面和正面，拍下了熊蜂采粉的动作。
+columnLibrary.life.articles.pedicularis-buzz.sections.1.1.1	专题·正文	content/column-library.js	改写	熊蜂用前腿和中腿抱住花喙，一口咬在喙根。它振动胸部的肌肉，整朵花跟着颤起来。遇到一朵大小合身的花，喙尖的小孔刚好对着蜂的肚皮。花粉从孔里抖出来，熊蜂还空着一对后腿，正好把粉拢起来。	熊蜂用前腿和中腿抱住花喙，一口咬在喙根。它振动胸部的肌肉，整朵花跟着颤起来。花喙的长短要是恰好和熊蜂的身子相配，喙尖的小孔就正对着它的肚皮。花粉落下来，空着的一对后腿正好把粉拢起来。
+columnLibrary.life.articles.pedicularis-buzz.sections.2.0	专题·节题	content/column-library.js	改写	换个地方咬呢	熊蜂下口的地方
+columnLibrary.life.articles.pedicularis-buzz.sections.2.1.0	专题·正文	content/column-library.js	改写	研究者看了 113 段录像。花喙有长有短，熊蜂下口的地方倒很一致，就在细喙连着头盔的位置。	研究人员看了 113 段录像。花喙有长有短，熊蜂下口的位置却很一致，就在花喙和盔相接的地方。
+columnLibrary.life.articles.pedicularis-buzz.sections.2.1.1	专题·正文	content/column-library.js	改写	研究者用同一种马先蒿的 12 朵鲜花做实验。用接了振动器的镊子代替蜂嘴。振动频率固定在每秒 300 次，振动速度的峰值也保持一致。镊子从熊蜂爱咬的地方移开一点，喙尖振动的幅度就只剩原来的六成左右。	他们取来同一种马先蒿的 12 朵鲜花，用一把连着振动器的镊子模仿熊蜂的嘴。每朵花都试两个位置，一处是熊蜂常咬的喙根，另一处就在旁边。
+columnLibrary.life.articles.pedicularis-buzz.sections.2.1.2	专题·正文	content/column-library.js	改写	下回听见这第二声嗡响，看看熊蜂那双后腿。从咬住花到振完，通常只有两到四秒。	镊子每秒振动 300 次。研究人员把振动速度的峰值分成四档，每一档都比较这两个位置。镊子夹在喙根旁边时，喙尖的振幅约为夹在喙根时的六成。
+columnLibrary.crafts.title	专题·栏目	content/column-library.js	保留	村里的手艺	村里的手艺
+columnLibrary.crafts.articles.nixi-black-pottery.title	专题·篇名	content/column-library.js	改写	汤堆的黑陶壶，先镶花，后熏黑	汤堆的黑陶壶
+columnLibrary.crafts.articles.nixi-black-pottery.summary	专题·简介兼导语	content/column-library.js	改写	汤堆村的作坊里，摆着一把酥油茶壶。壶身乌黑，壶面上亮着几小块彩瓷。壶做好以前，得先把小瓷片镶在软泥上。	汤堆村的作坊里，摆着一把酥油茶壶。壶身乌黑，壶面上亮着几小块彩瓷。瓷片镶上去的时候，壶身还是软的。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.0.0	专题·节题	content/column-library.js	改写	半小时做得出茶罐，还烧不得	趁泥坯还没干
+columnLibrary.crafts.articles.nixi-black-pottery.sections.0.1.0	专题·正文	content/column-library.js	改写	沿国道 214 到香格里拉的尼西乡，进了汤堆的作坊，桌上做陶的家什里，有一块木板、一把木尺，还有一把木刀。	汤堆村在云南香格里拉市尼西乡，国道 214 从村边经过。在一间作坊里，鲁茸恩主正给游客示范怎样做小茶罐。云南网记者黄兴能拍下了他手上的活儿。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.0.1.1	专题·正文	content/column-library.js	改写	云南网记者黄兴能拍下鲁茸恩主给游客做小茶罐的过程。他把泥揉匀，拿木板拍成长条，木尺量一量，再用木刀切开。半个小时，手里已经有了个小罐子。要动火，还得把它搁在阴处晾上几天。	他把泥揉匀，拿木板拍成长条，用木尺量一量，再用木刀切开。泥坯成了形，他还要用小木板一下下轻轻地拍。半个钟头，一个小茶罐就做好了。要烧，还得搁在阴处晾上几天。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.0.1.2	专题·正文	content/column-library.js	改写	做带花的壶，多一道等不得的工序。汤堆的手艺人格茸汪堆讲过镶瓷的次序。壶身做好，趁泥坯还没干，就把瓷片嵌进去。等坯子阴干，才轮到磨光和烧制。	要在壶身上镶花，得赶在晾坯以前。汤堆的手艺人格茸汪堆说，壶身做好，趁泥坯还没干，就把瓷片嵌进去。等坯子阴干了，再磨光、烧制。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.1.0	专题·节题	content/column-library.js	保留	红泥在烟里变黑	红泥在烟里变黑
+columnLibrary.crafts.articles.nixi-black-pottery.sections.1.1.0	专题·正文	content/column-library.js	改写	尼西的手艺人到山林里取土，几种颜色的土可以掺在一起用。按当地一种传统做法，匠人用红胶土和泥，把泥条一圈圈盘起来。烧前，眼前还是一堆红坯。	尼西的手艺人到山林里取土，有时把几种颜色的土掺在一起。按当地的一种传统做法，手艺人用红胶土和泥，搓成泥条，一圈一圈往上盘。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.1.1.1	专题·正文	content/column-library.js	改写	把干坯码在露天，撒上锯木灰，点着松柴。烟熏进泥坯里，红色一点点变成了黑色。	泥坯晾干了，还是红的。把这些红坯码在露天，撒上锯木灰，点着松柴。烟熏进陶土里，红色一点点变成了黑色。
+columnLibrary.crafts.articles.nixi-black-pottery.sections.1.1.2	专题·正文	content/column-library.js	撤并	再回头看作坊里的酥油茶壶。彩瓷镶上去的时候，衬在它周围的那一圈黑还没出现。	（已并入其他段落）
+places.gongga.0	地标·名称	content/catalog.js	保留	贡嘎山	贡嘎山
+places.hailuo.0	地标·名称	content/catalog.js	保留	海螺沟冰川	海螺沟冰川
+geoPlaceNarrative.gongga	地标·正文	content/articles.js	保留	贡嘎是大雪山主峰。西侧的子梅垭口与主峰隔谷相望，东侧的海螺沟冰川沿山谷向大渡河方向延伸。	贡嘎是大雪山主峰。西侧的子梅垭口与主峰隔谷相望，东侧的海螺沟冰川沿山谷向大渡河方向延伸。
+geoPlaceNarrative.hailuo	地标·正文	content/articles.js	改写	海螺沟冰川位于贡嘎山东坡。冰沿山谷往下流，可一旦上游补给赶不上末端消融，冰舌就会向上游退缩。	海螺沟冰川从贡嘎山东坡沿山谷缓缓下移。冰舌末端要是消融得快，上游流下来的冰补不上，冰川的尽头就会退向上游。
+catalogAdditions.feilai.name	地标·名称	content/extra-landmarks.js	保留	飞来寺	飞来寺
+catalogAdditions.feilai.description	地标·正文	content/extra-landmarks.js	改写	观景台在飞来寺这座寺院的西南方，两地直线相距约 900 米。	飞来寺观景台在寺院西南，两地直线相距约 900 米。
+catalogAdditions.five-flower-lake.name	地标·名称	content/extra-landmarks.js	保留	九寨沟 · 五花海	九寨沟 · 五花海
+catalogAdditions.five-flower-lake.description	地标·正文	content/extra-landmarks.js	改写	五花海位于日则沟，往上游是熊猫海，往下游是珍珠滩瀑布。浅滩上，湖底的钙华与倒木透过水面显出深浅不同的颜色。	沿日则沟从熊猫海往下游走，两侧山坡渐渐分开，五花海就坐落在这片宽阔的谷底。近岸的浅水下，能看清灰白色的钙华。
+catalogAdditions.meilong-mouth.name	地标·名称	content/extra-landmarks.js	保留	丹巴 · 梅龙沟口	丹巴 · 梅龙沟口
+catalogAdditions.meilong-mouth.description	地标·正文	content/extra-landmarks.js	改写	梅龙沟从西北侧汇入小金川河，隔河正对阿娘寨古滑坡的坡脚。2020 年 6 月，泥石流在沟口堵住河道，河水转向对岸，冲刷了坡脚。	梅龙沟从西北伸到小金川河边，沟口正对着东南岸的阿娘寨。2020 年 6 月，泥石流在沟口堵住河道，河水改道，冲刷了对岸古滑坡的坡脚。
+catalogAdditions.zhuangfang.name	地标·名称	content/extra-landmarks.js	保留	庄房村	庄房村
+catalogAdditions.zhuangfang.description	地标·正文	content/extra-landmarks.js	改写	屋舍挤在溪流与山脚之间。村东的山坡豁开一道口子，向南能沿着这道缺口找到毕棚沟。	庄房村的房屋沿溪排在山脚下。顺着溪水往东，到两条溪流交汇的地方，向南岔出去的山谷就是毕棚沟。
+catalogAdditions.liangtaigou.name	地标·名称	content/extra-landmarks.js	保留	凉台沟 · 情人谷	凉台沟 · 情人谷
+catalogAdditions.liangtaigou.description	地标·正文	content/extra-landmarks.js	改写	到了情人谷，谷底铺开一片浅灰色的石滩。公路离开东西向的宽谷，在沟口折向南，沿凉台沟往上爬。	从庄房村往西，谷底铺开一片浅灰色的石滩。理小路在石滩边转向南，沿凉台沟上山。
+catalogAdditions.lixiao-west.name	地标·名称	content/extra-landmarks.js	保留	理小隧道 · 小金洞口	理小隧道 · 小金洞口
+catalogAdditions.lixiao-west.description	地标·正文	content/extra-landmarks.js	保留	从理县穿山出来，谷底朝西南敞开。路沿着溪流向下延伸，第一片宽缓的草地就在大二普。	从理县穿山出来，谷底朝西南敞开。路沿着溪流向下延伸，第一片宽缓的草地就在大二普。
+catalogAdditions.daerpu.name	地标·名称	content/extra-landmarks.js	保留	大二普	大二普
+catalogAdditions.daerpu.description	地标·正文	content/extra-landmarks.js	保留	两侧山坡陡，谷底却平缓。溪流在草甸里分开又汇合，公路贴着石滩边缘，向西南延伸。	两侧山坡陡，谷底却平缓。溪流在草甸里分开又汇合，公路贴着石滩边缘，向西南延伸。
+catalogAdditions.tangdui.name	地标·名称	content/extra-landmarks.js	保留	汤堆村	汤堆村
+catalogAdditions.tangdui.description	地标·正文	content/extra-landmarks.js	保留	汤堆的藏房沿着谷地排开，村里有烧制黑陶的作坊。东侧山坡上的路几次折返，谷底的路则顺着房屋往北延伸。	汤堆的藏房沿着谷地排开，村里有烧制黑陶的作坊。东侧山坡上的路几次折返，谷底的路则顺着房屋往北延伸。
+landmarkGeography.feilai.0	地标·所属地理单元	content/landmark-geography.js	保留	德钦	德钦
+landmarkGeography.feilai.1	地标·位置与水系	content/landmark-geography.js	保留	云南 · 澜沧江谷东侧	云南 · 澜沧江谷东侧
+landmarkGeography.gongga.0	地标·所属地理单元	content/landmark-geography.js	保留	大雪山	大雪山
+landmarkGeography.gongga.1	地标·位置与水系	content/landmark-geography.js	保留	雅砻江与岷江支流大渡河之间	雅砻江与岷江支流大渡河之间
+landmarkGeography.hailuo.0	地标·所属地理单元	content/landmark-geography.js	保留	大雪山	大雪山
+landmarkGeography.hailuo.1	地标·位置与水系	content/landmark-geography.js	保留	雅砻江与岷江支流大渡河之间	雅砻江与岷江支流大渡河之间
+landmarkGeography.five-flower-lake.0	地标·所属地理单元	content/landmark-geography.js	保留	九寨沟 · 五花海	九寨沟 · 五花海
+landmarkGeography.five-flower-lake.1	地标·位置与水系	content/landmark-geography.js	保留	四川九寨沟 · 岷山	四川九寨沟 · 岷山
+landmarkGeography.meilong-mouth.0	地标·所属地理单元	content/landmark-geography.js	保留	小金川河谷 · 梅龙沟	小金川河谷 · 梅龙沟
+landmarkGeography.meilong-mouth.1	地标·位置与水系	content/landmark-geography.js	保留	四川丹巴 · 半扇门镇	四川丹巴 · 半扇门镇
+landmarkGeography.zhuangfang.0	地标·所属地理单元	content/landmark-geography.js	保留	理小路 · 朴头镇	理小路 · 朴头镇
+landmarkGeography.zhuangfang.1	地标·位置与水系	content/landmark-geography.js	保留	四川理县 · 毕棚沟口以西	四川理县 · 毕棚沟口以西
+landmarkGeography.liangtaigou.0	地标·所属地理单元	content/landmark-geography.js	保留	邛崃山 · 理小路	邛崃山 · 理小路
+landmarkGeography.liangtaigou.1	地标·位置与水系	content/landmark-geography.js	保留	四川理县 · 朴头镇梭罗沟村	四川理县 · 朴头镇梭罗沟村
+landmarkGeography.lixiao-west.0	地标·所属地理单元	content/landmark-geography.js	保留	邛崃山 · 大二普沟	邛崃山 · 大二普沟
+landmarkGeography.lixiao-west.1	地标·位置与水系	content/landmark-geography.js	保留	四川小金 · 理小隧道西端	四川小金 · 理小隧道西端
+landmarkGeography.daerpu.0	地标·所属地理单元	content/landmark-geography.js	保留	邛崃山 · 大二普沟	邛崃山 · 大二普沟
+landmarkGeography.daerpu.1	地标·位置与水系	content/landmark-geography.js	保留	四川小金 · 结斯乡	四川小金 · 结斯乡
+landmarkGeography.tangdui.0	地标·所属地理单元	content/landmark-geography.js	保留	尼西乡 · 汤满村汤堆片区	尼西乡 · 汤满村汤堆片区
+landmarkGeography.tangdui.1	地标·位置与水系	content/landmark-geography.js	保留	云南香格里拉 · 国道 214 沿线	云南香格里拉 · 国道 214 沿线
+viewpointRelations.feilai.label	观景·站位	content/viewpoint-relations.js	保留	飞来寺	飞来寺
+viewpointRelations.feilai.explanation	观景·说明	content/viewpoint-relations.js	保留	向西看，卡瓦格博的东坡正对着观景台。明永冰川沿山谷伸向澜沧江。	向西看，卡瓦格博的东坡正对着观景台。明永冰川沿山谷伸向澜沧江。
+GonggaGroup.members.gongga.note	群景·成员正文	content/gongga-group.js	保留	大雪山主峰，位于雅砻江与大渡河之间。海螺沟冰川从它的东坡伸入谷地。	大雪山主峰，位于雅砻江与大渡河之间。海螺沟冰川从它的东坡伸入谷地。
+travelGroups.meili.members.feilai.note	群景·成员正文	content/travel-groups.js	改写	观景台在寺院西南约 900 米，向西正对卡瓦格博的东坡。	飞来寺观景台在寺院西南，两地直线相距约 900 米。隔着澜沧江，西面就是卡瓦格博的东坡。
+travelGroups.jiuzhai.members.five-flower.note	群景·成员正文	content/travel-groups.js	改写	从熊猫海沿日则沟往下，到了五花海，两侧山坡向外退开。五花海下游是珍珠滩瀑布。	从熊猫海沿日则沟往下游走，到了五花海，两侧山坡渐渐分开。再往下游就是珍珠滩瀑布。
+travelGroups.lixiao.title	群景·标题	content/travel-groups.js	保留	理小路 · 从理县到小金	理小路 · 从理县到小金
+travelGroups.lixiao.lead	群景·导语	content/travel-groups.js	改写	从二道桥沿溪上行，过毕棚沟口，公路在凉台沟折向南。穿过邛崃山，路又顺大二普沟、结斯沟下到陈麻子桥。金色实线沿公路，虚线连接理小隧道的两个洞口。	从理县二道桥沿溪进山，过毕棚沟口，到凉台沟口转向南。穿过理小隧道，公路顺着大二普沟、结斯沟下山，在陈麻子桥接上国道 350。图上金色实线是公路，虚线是隧道。
+travelGroups.lixiao.sources.0.0	出处·群景	content/travel-groups.js	保留	阿坝州公路管理局 · 沿线沟谷和路口	阿坝州公路管理局 · 沿线沟谷和路口
+travelGroups.lixiao.sources.1.0	出处·群景	content/travel-groups.js	保留	理县政府 · 邛崃山隧道工程	理县政府 · 邛崃山隧道工程
+travelGroups.lixiao.sources.2.0	出处·群景	content/travel-groups.js	保留	理县政府 · 国道 662 理县段	理县政府 · 国道 662 理县段
+travelGroups.lixiao.sources.3.0	出处·群景	content/travel-groups.js	保留	阿坝州政府 · 结斯沟的村寨	阿坝州政府 · 结斯沟的村寨
+travelGroups.lixiao.sources.4.0	出处·群景	content/travel-groups.js	保留	道路走向 © OpenStreetMap 贡献者 · ODbL 1.0	道路走向 © OpenStreetMap 贡献者 · ODbL 1.0
+travelGroups.lixiao.members.erdaoqiao.label	群景·成员名	content/travel-groups.js	保留	二道桥路口	二道桥路口
+travelGroups.lixiao.members.erdaoqiao.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.sinanda.label	群景·成员名	content/travel-groups.js	保留	四南达村	四南达村
+travelGroups.lixiao.members.sinanda.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.bipeng-gate.label	群景·成员名	content/travel-groups.js	保留	毕棚沟口	毕棚沟口
+travelGroups.lixiao.members.bipeng-gate.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.zhuangfang.label	群景·成员名	content/travel-groups.js	保留	庄房村	庄房村
+travelGroups.lixiao.members.zhuangfang.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.liangtaigou.label	群景·成员名	content/travel-groups.js	保留	凉台沟情人谷	凉台沟情人谷
+travelGroups.lixiao.members.liangtaigou.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.leishenwang.label	群景·成员名	content/travel-groups.js	保留	雷神王瀑布	雷神王瀑布
+travelGroups.lixiao.members.leishenwang.section	群景·分段	content/travel-groups.js	保留	理县 · 沿溪进山	理县 · 沿溪进山
+travelGroups.lixiao.members.lixiao-east.label	群景·成员名	content/travel-groups.js	保留	理小隧道理县洞口	理小隧道理县洞口
+travelGroups.lixiao.members.lixiao-east.section	群景·分段	content/travel-groups.js	保留	穿过邛崃山	穿过邛崃山
+travelGroups.lixiao.members.lixiao-west.label	群景·成员名	content/travel-groups.js	保留	理小隧道小金洞口	理小隧道小金洞口
+travelGroups.lixiao.members.lixiao-west.section	群景·分段	content/travel-groups.js	保留	穿过邛崃山	穿过邛崃山
+travelGroups.lixiao.members.daerpu.label	群景·成员名	content/travel-groups.js	保留	大二普	大二普
+travelGroups.lixiao.members.daerpu.section	群景·分段	content/travel-groups.js	保留	小金 · 顺沟下行	小金 · 顺沟下行
+travelGroups.lixiao.members.xianghua.label	群景·成员名	content/travel-groups.js	保留	向花村	向花村
+travelGroups.lixiao.members.xianghua.section	群景·分段	content/travel-groups.js	保留	小金 · 顺沟下行	小金 · 顺沟下行
+travelGroups.lixiao.members.jiesi.label	群景·成员名	content/travel-groups.js	保留	结斯沟	结斯沟
+travelGroups.lixiao.members.jiesi.section	群景·分段	content/travel-groups.js	保留	小金 · 顺沟下行	小金 · 顺沟下行
+travelGroups.lixiao.members.daba.label	群景·成员名	content/travel-groups.js	保留	大坝村	大坝村
+travelGroups.lixiao.members.daba.section	群景·分段	content/travel-groups.js	保留	小金 · 顺沟下行	小金 · 顺沟下行
+travelGroups.lixiao.members.chenmazi.label	群景·成员名	content/travel-groups.js	保留	陈麻子桥路口	陈麻子桥路口
+travelGroups.lixiao.members.chenmazi.section	群景·分段	content/travel-groups.js	保留	小金 · 顺沟下行	小金 · 顺沟下行
+travelTrails.lixiao.title	游线·名称	content/exploration-trails.js	保留	理小路	理小路
+travelTrails.lixiao.parts.0	游线·分段	content/exploration-trails.js	保留	全线	全线
+travelTrails.lixiao.parts.1	游线·分段	content/exploration-trails.js	保留	理县段	理县段
+travelTrails.lixiao.parts.2	游线·分段	content/exploration-trails.js	保留	从沟口另进毕棚沟	从沟口另进毕棚沟
+travelTrails.lixiao.parts.3	游线·分段	content/exploration-trails.js	保留	回主路往凉台沟	回主路往凉台沟
+travelTrails.lixiao.parts.4	游线·分段	content/exploration-trails.js	保留	穿过邛崃山	穿过邛崃山
+travelTrails.lixiao.parts.5	游线·分段	content/exploration-trails.js	保留	小金段	小金段
+travelTrails.lixiao.parts.6	游线·分段	content/exploration-trails.js	保留	接国道 350 向东	接国道 350 向东
+journeyGuide.cues.shuangqiao	游线·沿途观察	content/exploration-trails.js	保留	宽谷两旁，山壁高出林梢	宽谷两旁，山壁高出林梢
+journeyGuide.cues.group:lixiao	游线·沿途观察	content/exploration-trails.js	改写	看隧道两头的山谷	沿公路看邛崃山两侧的河谷
+journeyGuide.cues.bipeng-gate	游线·沿途观察	content/exploration-trails.js	保留	往南进毕棚沟，往西去凉台沟	往南进毕棚沟，往西去凉台沟
+journeyGuide.cues.liangtaigou	游线·沿途观察	content/exploration-trails.js	保留	公路在石滩边转向南	公路在石滩边转向南
+journeyGuide.cues.lixiao-west	游线·沿途观察	content/exploration-trails.js	保留	出隧道，山谷向西南敞开	出隧道，山谷向西南敞开
+journeyGuide.cues.daerpu	游线·沿途观察	content/exploration-trails.js	改写	溪流在草甸里分开又汇合	几股溪水绕过草地，又汇到一起
+journeyGuide.cues.siguniang-town	游线·沿途观察	content/exploration-trails.js	保留	三条沟的水都流进沃日河	三条沟的水都流进沃日河
+placeConnections.zhuangfang.liangtaigou.1	关联·地标推荐	src/connections.js	改写	往凉台沟口看，找公路折向南的弯道	往西到凉台沟口，看公路在哪儿转弯
+placeConnections.liangtaigou.leishenwang.1	关联·地标推荐	src/connections.js	保留	沿凉台沟上行，找雷神王瀑布所在的岩坡	沿凉台沟上行，找雷神王瀑布所在的岩坡
+placeConnections.lixiao-west.daerpu.1	关联·地标推荐	src/connections.js	保留	向西南顺溪看大二普的草甸	向西南顺溪看大二普的草甸
+placeConnections.daerpu.xianghua.1	关联·地标推荐	src/connections.js	保留	下到结斯沟，找向花村旁山坡上的田地	下到结斯沟，找向花村旁山坡上的田地
+placeConnections.tangdui.nixi.1	关联·地标推荐	src/connections.js	保留	往西北看尼西乡驻地，找公路绕过的山梁	往西北看尼西乡驻地，找公路绕过的山梁
+placeConnections.feilai.wunongding.1	关联·地标推荐	src/connections.js	保留	换到雾浓顶，比较两地看卡瓦格博的方向	换到雾浓顶，比较两地看卡瓦格博的方向
+placeConnections.feilai.mingyong-village.1	关联·地标推荐	src/connections.js	保留	下到澜沧江，过江找明永冰川下的村落	下到澜沧江，过江找明永冰川下的村落
+placeConnections.meilong-mouth.banshanmen.1	关联·地标推荐	src/connections.js	保留	沿河向东北，到半扇门看两山夹着的镇子	沿河向东北，到半扇门看两山夹着的镇子
+placeConnections.meilong-mouth.danba-mouth.1	关联·地标推荐	src/connections.js	保留	顺小金川向西南，看它与大金川汇合	顺小金川向西南，看它与大金川汇合
+placeConnections.gongga.zimei-pass.1	关联·地标推荐	src/connections.js	保留	从子梅垭口望主峰	从子梅垭口望主峰
+placeConnections.gongga.hailuo.1	关联·地标推荐	src/connections.js	保留	看东坡的海螺沟冰川	看东坡的海螺沟冰川
+placeConnections.hailuo.yanzi.1	关联·地标推荐	src/connections.js	保留	向北看燕子沟冰川	向北看燕子沟冰川
+placeConnections.hailuo.gongga.1	关联·地标推荐	src/connections.js	保留	回望贡嘎主峰	回望贡嘎主峰
+placeConnections.five-flower-lake.jiuzhai-panda.1	关联·地标推荐	src/connections.js	保留	沿日则沟向上游看熊猫海	沿日则沟向上游看熊猫海
+placeConnections.five-flower-lake.jiuzhai-pearl-shoal.1	关联·地标推荐	src/connections.js	保留	向下游看珍珠滩瀑布的弧形崖缘	向下游看珍珠滩瀑布的弧形崖缘
+articleObservations.lixiao-road.1.1	关联·专题回图按钮	src/connections.js	改写	在毕棚沟口辨认两条山谷	回到毕棚沟口看岔路
+articleObservations.lixiao-road.1.2	关联·地图观察	src/connections.js	改写	沟口往南，支谷通向毕棚沟。往西看，通往庄房村的谷地绕过了山脚。	毕棚沟口在凉台沟口以东。往南看，山谷通向龙王海。往西看，理小路绕过山脚，通往庄房村。
+articleObservations.lixiao-road.2.1	关联·专题回图按钮	src/connections.js	保留	从小金洞口看大二普沟	从小金洞口看大二普沟
+articleObservations.lixiao-road.2.2	关联·地图观察	src/connections.js	保留	雪坡夹着灰褐色的谷底，往西南，两边的山脚渐渐分开。	雪坡夹着灰褐色的谷底，往西南，两边的山脚渐渐分开。
+articleObservations.lixiao-road.3.1	关联·专题回图按钮	src/connections.js	保留	在丹巴找大小金川的汇口	在丹巴找大小金川的汇口
+articleObservations.lixiao-road.3.2	关联·地图观察	src/connections.js	改写	图钉左上方有条窄谷，往上游一拐就转向东北，那是小金川来的方向。缩小地图，沿另一股水往西找丹巴县城。	小金川从东北方的山谷流来，大金川从西边的丹巴县城绕过来。两河在山脚下汇合，向东南流去。
+articleObservations.feilai-morning.1.1	关联·专题回图按钮	src/connections.js	保留	从飞来寺隔江看雪山	从飞来寺隔江看雪山
+articleObservations.feilai-morning.1.2	关联·地图观察	src/connections.js	保留	顺着观景方向越过澜沧江，江对面是卡瓦格博向东伸出的山脊。	顺着观景方向越过澜沧江，江对面是卡瓦格博向东伸出的山脊。
+articleObservations.feilai-morning.2.1	关联·专题回图按钮	src/connections.js	保留	跟着明永冰川往下看	跟着明永冰川往下看
+articleObservations.feilai-morning.2.2	关联·地图观察	src/connections.js	保留	把地图缩小一点。沿浅蓝色的轮廓往下游看，冰面从白色变成灰色，冰舌在山脚下拐了个弯。	把地图缩小一点。沿浅蓝色的轮廓往下游看，冰面从白色变成灰色，冰舌在山脚下拐了个弯。
+articleObservations.mountain-flood-chain.1.1	关联·专题回图按钮	src/connections.js	保留	隔着小金川河找阿娘寨的坡脚	隔着小金川河找阿娘寨的坡脚
+articleObservations.mountain-flood-chain.1.2	关联·地图观察	src/connections.js	改写	主河道从东北向西南延伸。西北侧的支沟正对着东南岸的一片坡地。	小金川河从东北流向西南。隔着河，西北岸是梅龙沟口，东南岸是阿娘寨。
+articleObservations.five-flower-water.1.1	关联·专题回图按钮	src/connections.js	保留	沿日则沟向上游看熊猫海	沿日则沟向上游看熊猫海
+articleObservations.five-flower-water.1.2	关联·地图观察	src/connections.js	改写	从照片里的两面山崖往下看，它们夹住的山谷通向五花海。	顺着日则沟向南，五花海上游的山谷渐渐收窄，熊猫海就在两面山坡之间。
+articleObservations.five-flower-water.2.1	关联·专题回图按钮	src/connections.js	保留	顺日则沟回到五花海	顺日则沟回到五花海
+articleObservations.five-flower-water.2.2	关联·地图观察	src/connections.js	改写	从北侧湖岸往南看，湖湾伸入林中。顺着岸线找一找，哪几面山坡一直落到水边？	从五花海北岸往南看，湖湾伸进了树林。
+articleObservations.five-flower-water.3.1	关联·专题回图按钮	src/connections.js	保留	到树正群海看分开的水面	到树正群海看分开的水面
+articleObservations.five-flower-water.3.2	关联·地图观察	src/connections.js	保留	沿树正沟找一道道深绿色的树带。浅蓝的水面在树带之间铺开，再往下游又分成几片。	沿树正沟找一道道深绿色的树带。浅蓝的水面在树带之间铺开，再往下游又分成几片。
+articleObservations.hailuogou-monitoring.1.1	关联·专题回图按钮	src/connections.js	保留	跟着海螺沟冰舌转个弯	跟着海螺沟冰舌转个弯
+articleObservations.hailuogou-monitoring.1.2	关联·地图观察	src/connections.js	保留	缩小地图，从白色的冰瀑布往谷底看。冰舌一点点收窄，到了转弯处，冰和碎石已经很难凭颜色分开。	缩小地图，从白色的冰瀑布往谷底看。冰舌一点点收窄，到了转弯处，冰和碎石已经很难凭颜色分开。
+articleObservations.hailuogou-monitoring.2.1	关联·专题回图按钮	src/connections.js	保留	回到贡嘎主峰，找东侧的冰川谷	回到贡嘎主峰，找东侧的冰川谷
+articleObservations.hailuogou-monitoring.2.2	关联·地图观察	src/connections.js	保留	从主峰东侧往下看，几条山脊把冰分隔开来。海螺沟在其中一道深谷里。	从主峰东侧往下看，几条山脊把冰分隔开来。海螺沟在其中一道深谷里。
+articleObservations.pedicularis-buzz.1.1	关联·专题回图按钮	src/connections.js	保留	从扇子陡往下看林坡	从扇子陡往下看林坡
+articleObservations.pedicularis-buzz.1.2	关联·地图观察	src/connections.js	保留	缩小地图，从主峰往东看。雪坡分成几道，伸进山腰深色的林地。	缩小地图，从主峰往东看。雪坡分成几道，伸进山腰深色的林地。
+articleObservations.nixi-black-pottery.1.1	关联·专题回图按钮	src/connections.js	保留	找汤堆村谷底的房屋	找汤堆村谷底的房屋
+articleObservations.nixi-black-pottery.1.2	关联·地图观察	src/connections.js	保留	村子东边的公路在山坡上折了几道弯。往坡下看，屋顶聚在两片林地之间。	村子东边的公路在山坡上折了几道弯。往坡下看，屋顶聚在两片林地之间。
+landmarkPhotographs.feilai.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	改写	飞来寺观景台一带的建筑	飞来寺观景台的红栏杆旁，银色圆顶上立着一只展翅的金鸟
+landmarkPhotographs.feilai.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	改写	飞来寺观景台建筑及远处梅里雪山	飞来寺观景台上，银色圆顶在右，远处是梅里雪山
+landmarkPhotographs.feilai.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	瑞丽江的河水	瑞丽江的河水
+landmarkPhotographs.feilai.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.feilai.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-05-10	2025-05-10
+landmarkPhotographs.feilai-morning.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	保留	6:51:25，沿着亮起来的雪脊往左看，画面最左边的尖峰也带上了金色	6:51:25，沿着亮起来的雪脊往左看，画面最左边的尖峰也带上了金色
+landmarkPhotographs.feilai-morning.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	淡金色的梅里雪山下，近处的山脊和五座白塔还在暗处	淡金色的梅里雪山下，近处的山脊和五座白塔还在暗处
+landmarkPhotographs.feilai-morning.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	瑞丽江的河水	瑞丽江的河水
+landmarkPhotographs.feilai-morning.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.feilai-morning.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-05-10	2025-05-10
+landmarkPhotographs.feilai-morning-cover.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	改写	6:32:56，雪峰和白塔都泛着淡蓝色	6:32:56，五座白塔一字排开，观景的人站在塔后
+landmarkPhotographs.feilai-morning-cover.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	飞来寺观景台的五座白塔，背后是还带着蓝色的雪峰	飞来寺观景台的五座白塔，背后是还带着蓝色的雪峰
+landmarkPhotographs.feilai-morning-cover.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	瑞丽江的河水	瑞丽江的河水
+landmarkPhotographs.feilai-morning-cover.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.feilai-morning-cover.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-05-10	2025-05-10
+landmarkPhotographs.feilai-view.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	改写	飞来寺观景台所见：日出照亮梅里雪山东坡	梅里雪山的雪脊连成一线，卡瓦格博在画面偏右处
+landmarkPhotographs.feilai-view.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	改写	飞来寺观景台望见日出的梅里雪山完整山脊	从飞来寺望梅里雪山，峰顶已被晨光照亮，近处的山脊仍在阴影里
+landmarkPhotographs.feilai-view.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	瑞丽江的河水	瑞丽江的河水
+landmarkPhotographs.feilai-view.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.feilai-view.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-05-10	2025-05-10
+landmarkPhotographs.five-flower-lake.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	改写	五花海近岸，水下的倒木斜穿过对岸树林的倒影	五花海，对岸的栈道掩映在树林里，浅绿的树冠之间夹着几株深绿的针叶树
+landmarkPhotographs.five-flower-lake.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	五花海的浅水下能看清树干和分枝	五花海的浅水下能看清树干和分枝
+landmarkPhotographs.five-flower-lake.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	Suicasmo	Suicasmo
+landmarkPhotographs.five-flower-lake.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC0 1.0	CC0 1.0
+landmarkPhotographs.five-flower-lake.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2026-05-11	2026-05-11
+landmarkPhotographs.hailuo.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	保留	一月的海螺沟，积雪覆盖了谷底的冰川。右侧林带下方露出灰白色的陡坡	一月的海螺沟，积雪覆盖了谷底的冰川。右侧林带下方露出灰白色的陡坡
+landmarkPhotographs.hailuo.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	海螺沟冰川从远处的雪山间伸向近处，右侧陡坡上方是深色的森林	海螺沟冰川从远处的雪山间伸向近处，右侧陡坡上方是深色的森林
+landmarkPhotographs.hailuo.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	Chatsven	Chatsven
+landmarkPhotographs.hailuo.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.hailuo.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-01-19	2025-01-19
+landmarkPhotographs.jiuzhai-panda.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	保留	熊猫海的浅滩沿着岸边伸展，远处的山脊倒映在湖心	熊猫海的浅滩沿着岸边伸展，远处的山脊倒映在湖心
+landmarkPhotographs.jiuzhai-panda.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	熊猫海的山影和两岸碎石滩	熊猫海的山影和两岸碎石滩
+landmarkPhotographs.jiuzhai-panda.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	Suicasmo	Suicasmo
+landmarkPhotographs.jiuzhai-panda.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC0 1.0	CC0 1.0
+landmarkPhotographs.jiuzhai-panda.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2026-05-11	2026-05-11
+landmarkPhotographs.kawagebo.caption	内嵌实拍·图注	data/imagery/landmark-photos.json	保留	从飞来寺观景台望卡瓦格博东坡	从飞来寺观景台望卡瓦格博东坡
+landmarkPhotographs.kawagebo.alt	内嵌实拍·替代文字	data/imagery/landmark-photos.json	保留	梅里雪山 · 卡瓦格博	梅里雪山 · 卡瓦格博
+landmarkPhotographs.kawagebo.author	内嵌实拍·作者	data/imagery/landmark-photos.json	保留	瑞丽江的河水	瑞丽江的河水
+landmarkPhotographs.kawagebo.license	内嵌实拍·许可	data/imagery/landmark-photos.json	保留	CC BY-SA 4.0	CC BY-SA 4.0
+landmarkPhotographs.kawagebo.takenOn	内嵌实拍·拍摄日期	data/imagery/landmark-photos.json	保留	2025-05-10	2025-05-10
+columnPhotoLinks.nixi-black-pottery.1.title	专题外部实拍·图注	content/column-photo-links.js	保留	格茸汪堆一手扶着泥坯，一手修整坯口（第 1 图）	格茸汪堆一手扶着泥坯，一手修整坯口（第 1 图）
+columnPhotoLinks.nixi-black-pottery.1.source	专题外部实拍·署名	content/column-photo-links.js	保留	虎遵会 · 人民网	虎遵会 · 人民网
+columnPhotoLinks.nixi-black-pottery.1.takenOn	专题外部实拍·拍摄日期	content/column-photo-links.js	保留	2023-11-16	2023-11-16
+columnPhotoLinks.nixi-black-pottery.2.title	专题外部实拍·图注	content/column-photo-links.js	保留	汤堆村餐桌上，双耳黑陶锅里盛着尼西鸡（第 11 图）	汤堆村餐桌上，双耳黑陶锅里盛着尼西鸡（第 11 图）
+columnPhotoLinks.nixi-black-pottery.2.source	专题外部实拍·署名	content/column-photo-links.js	保留	杜明明 · 人民网	杜明明 · 人民网
+columnPhotoLinks.nixi-black-pottery.2.takenOn	专题外部实拍·拍摄日期	content/column-photo-links.js	保留	2023-11-16	2023-11-16
+satellitePlates.yangtze-first-bend.caption	影像·卫星图注	content/satellite-plates.js	改写	石鼓，金沙江绕过岸边的田地，江心露出几条浅色沙洲	石鼓，河湾内侧是成片的田地，江心露出几条浅色沙洲
+satellitePlates.liangtaigou.caption	影像·卫星图注	content/satellite-plates.js	改写	凉台沟口，横贯画面的浅色石滩与一条从左下方伸来的山谷相接	从毕棚沟口沿理小路往西，到凉台沟口。画面左下方的山谷在这里与东西向的浅色石滩相接
+satellitePlates.daerpu.caption	影像·卫星图注	content/satellite-plates.js	保留	大二普沟，狭长的谷底从右上向左下延伸，溪流在浅色石滩间分岔	大二普沟，狭长的谷底从右上向左下延伸，溪流在浅色石滩间分岔
+satellitePlates.chenmazi.caption	影像·卫星图注	content/satellite-plates.js	改写	陈麻子桥，结斯沟从画面上方汇入沃日河，两岸坡地上能看见层层田块	陈麻子桥，结斯沟从画面上方伸到沃日河边，河谷两侧的坡地上分布着一层层田块
+satellitePlates.meilong-mouth.caption	影像·卫星图注	content/satellite-plates.js	保留	梅龙沟口，左上方的浅色冲沟在画面中央与小金川河相接	梅龙沟口，左上方的浅色冲沟在画面中央与小金川河相接
+src/atlas.js#startAtlas/renderAtlasArticle/visit.textContent/1	运行期文字	src/atlas.js:1529	保留	查看卫星近景	查看卫星近景
+src/atlas.js#startAtlas/renderAtlasArticle/narrative.innerHTML/section.article-passage/h2/text/1	运行期模板	src/atlas.js:1534	改写	横穿七脉六江	三条江的下游
+src/atlas.js#startAtlas/renderAtlasArticle/narrative.innerHTML/section.article-passage/p/text/1	运行期模板	src/atlas.js:1534	改写	青藏高原东南缘，横断山脉纵贯川西、藏东南和滇西北。南北延伸的山岭隔开河谷，江水沿谷下切。怒江出境后称萨尔温江，流入安达曼海。澜沧江出境后称湄公河，流入南海。金沙江在石鼓折向东北，绕过山岭后再转向东流。它是长江的上游，江水最终流入东海。	金沙江是长江的上游。从石鼓往下，江水绕过几道山岭，转向东流，最后随长江流入东海。西边的两条江继续向南。澜沧江出境后叫湄公河，流入南海。怒江出境后叫萨尔温江，流入安达曼海。
+src/atlas.js#startAtlas/renderAtlasArticle/guide.querySelector('h2').textContent/2	运行期文字	src/atlas.js:1535	改写	从江谷到贡嘎雪峰	横穿七脉六江
+src/atlas.js#startAtlas/renderAtlasArticle/guide.querySelector('p').textContent/1	运行期文字	src/atlas.js:1536	改写	雅砻江和大渡河之间，大雪山的主峰是贡嘎。东坡高处的积雪压实成冰，顺着海螺沟缓缓下移，冰舌一直伸到两岸的森林之间。	横断山脉位于青藏高原东南缘，纵贯川西、藏东南和滇西北。山岭大多南北延伸，江水沿着岭间的河谷不断下切。从金沙江往东，翻过沙鲁里山，下到雅砻江边，隔江就是大雪山。主峰贡嘎山的东坡上，积雪在高处压实成冰。冰川顺着海螺沟缓缓下移，冰舌一直伸到两侧的森林之间。
+src/atlas.js#startAtlas/renderAtlasArticle/scope.innerHTML/summary/text/1	运行期模板	src/atlas.js:1538	保留	地图范围与划分依据	地图范围与划分依据
+src/atlas.js#startAtlas/openColumn/link.textContent/1	运行期文字	src/atlas.js:1766	保留	地图观察 · ⟦link.textContent⟧	地图观察 · ⟦link.textContent⟧
+src/explore.js#root/exploreDialog.innerHTML/form/input/@aria-label/1	无障碍	src/explore.js:14	改写	搜索地标	搜索地标、游线或主题
+src/explore.js#renderExplore/stopToggle.textContent/1	运行期文字	src/explore.js:456	保留	compact?'查看全部 '+hits.length+' 处':'只看主要站点'	compact?'查看全部 '+hits.length+' 处':'只看主要站点'
+src/explore.js#renderExplore/status.textContent/1	运行期文字	src/explore.js:458	改写	hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标'	hits.length?'找到 '+hits.length+' 条结果':'没找到结果'
+src/explore.js#renderExplore/exploreList.textContent/2	运行期文字	src/explore.js:469	改写	explorePhoto?'换一种照片，或清空实拍筛选再试。':'试试地名、别名或拼音首字母。'	explorePhoto?'换一种照片，或清空实拍筛选再试。':'换个地名、别名或拼音首字母再试。'
+src/index.html#html/head/title/text/1	页面文字	src/index.html:5	保留	穿行横断 · 山河探索图集	穿行横断 · 山河探索图集
+src/index.html##hengduan-atlas/header.head/div.mast/span/text/1	页面文字	src/index.html:30	保留	山河探索图集	山河探索图集
+src/index.html#body/#hengduan-atlas/header.head/div.mast/text/1	页面文字	src/index.html:30	保留	穿行横断	穿行横断
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-title/span/text/1	页面文字	src/index.html:69	保留	山河探索图集	山河探索图集
+src/index.html##ha-map-view/div.atlas-startup/div.atlas-title/strong/text/1	页面文字	src/index.html:69	保留	穿行横断	穿行横断
+src/index.html##ha-scene/div.map-heading/p.map-intro/span/text/1	页面文字	src/index.html:121	改写	三条大江在横断山脉并肩南下，	滇西北的三条大江
+src/index.html##ha-scene/div.map-heading/p.map-intro/span/text/2	页面文字	src/index.html:121	改写	为何最终流向三片海？	隔着山岭，并肩南下
+src/index.html##ha-scene/div.camera-actions/details.map-help/summary/@aria-label/1	无障碍	src/index.html:159	保留	地图操作帮助	地图操作帮助
+src/index.html##ha-scene/div.camera-actions/details.map-help/p/text/1	页面文字	src/index.html:160	改写	拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点地标看近景。在总览中继续缩小可看全国地势，放大或点高亮区域返回。选中地图后也可按减号或加号切换。浅虚线表示省界，垂直倍率表示高差放大的倍数。	拖动鼠标旋转地图，滚轮缩放，按住右键拖动平移。触屏上单指旋转，双指缩放或平移。点地标看近景。在总览中继续缩小可看全国地势，放大或点高亮区域返回。选中地图后，也可按减号键或加号键切换。浅色虚线表示省界，垂直倍率表示高差放大的倍数。
+src/index.html##hengduan-atlas/#ha-map-view/div.atlas/#ha-reading-panel/@aria-label/1	无障碍	src/index.html:173	改写	当前讲解	地图讲解与地标资料
+src/index.html#body/#hengduan-atlas/#ha-column-view/nav.column-nav/@aria-label/1	无障碍	src/index.html:239	保留	专题目录	专题目录
+src/journal.js#root/journalIndex.textContent/1	运行期文字	src/journal.js:9	保留	专题目录	专题目录
+src/map/chapter.js#riverVisits/literal/9	代码候选	src/map/chapter.js:14	改写	在石鼓，原本向南流的江水绕过山脚折向东北。	沿最东边的金沙江往下游看，到了石鼓，江水绕过山脚，折向东北。
+columnLibrary.people.articles.lixiao-road.sections.2.1.2	专题·正文	content/column-library.js	新分段	（新分段）	大渡河一路奔流，到了乐山，汇入岷江。邛崃山两边的水，终于流到了一起。
+columnLibrary.ranges.articles.feilai-morning.sections.0.1.2	专题·正文	content/column-library.js	新分段	（新分段）	第二张照片上，白塔看起来反倒比先前暗了。两张照片的焦距都是 29 毫米，光圈都是 f/4，快门都是 1/60 秒，相机的感光度却从 ISO 1600 降到了 ISO 100。要分辨阳光照到了哪里，在同一张照片里看得更清楚。7 时的全景里，雪坡上有一道斜斜的暗边，下面的山脊还连成黑色的一片。
+columnLibrary.rivers.articles.mountain-flood-chain.sections.2.1.2	专题·正文	content/column-library.js	新分段	（新分段）	他们推断，一万多年前，阿娘寨一侧的山体滑进河谷，堵住了小金川河。到了 2020 年，堵河的泥石来自对岸的梅龙沟，河水冲刷的，恰是这片古滑坡的坡脚。
+columnLibrary.wetlands.articles.five-flower-water.sections.2.1.2	专题·正文	content/column-library.js	新分段	（新分段）	这一天，三处水面中，五花海的平均色差最大。
+columnLibrary.ice.articles.hailuogou-monitoring.sections.2.1.2	专题·正文	content/column-library.js	新分段	（新分段）	入夜后，暖湿的空气流过冰面，把热量传给冰凉的石子。空气里的水汽遇冷凝成水滴，又放出热来。隔着薄薄的一层碎石，热量传到了冰上。
+columnLibrary.life.articles.pedicularis-buzz.sections.1.1.2	专题·正文	content/column-library.js	新分段	（新分段）	从咬住花喙到振动停下来，通常只有两到四秒。

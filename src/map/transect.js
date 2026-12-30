@@ -72,7 +72,7 @@ function renderRidgeSection(){
   }).join('');
   const fiveKm=y(5000);
   const heightReference=sectionScale>1&&fiveKm>39?
-    '<path d="M14 '+fiveKm+' H'+(w-padding)+'" stroke="#51706e" stroke-dasharray="2 4"/><text x="16" y="'+(fiveKm-3)+'" fill="#c3d3ca">海拔 5 公里</text>':'';
+    '<path d="M14 '+fiveKm+' H'+(w-padding)+'" stroke="#51706e" stroke-dasharray="2 4"/><text x="16" y="'+(fiveKm-3)+'" fill="#c3d3ca">海拔 5000 米</text>':'';
   sectionPlot.innerHTML='<g font-size="11" font-family="system-ui,sans-serif">'+
     heightReference+
     '<polygon points="'+padding+','+base+' '+values+' '+(w-padding)+','+base+'" fill="#476e67"/>'+
@@ -86,7 +86,7 @@ function renderRidgeSection(){
     '</g>';
   sectionCursor=sectionPlot.querySelector('[data-profile-cursor]');
   sectionDot=sectionPlot.querySelector('[data-profile-point]');
-  sectionPanel.querySelector('.section-scale').textContent=sectionScale===1?'北纬 29.60° · 横纵同尺':'北纬 29.60° · 垂直放大 5 倍';
+  sectionPanel.querySelector('.section-scale').textContent=sectionScale===1?'北纬 29.60° · 横纵等比':'北纬 29.60° · 垂直放大 5 倍';
   updateSectionCursor();
 }
 

@@ -1,7 +1,7 @@
 const GonggaGroup={
   "title": "贡嘎群峰",
   "area": "close-gongga-group",
-  "lead": "贡嘎主峰南偏东是龙山，东北是中山峰，再往北还有嘉子峰和日乌且峰。从西南的子梅垭口和西北的雅哈垭口，都能望见主峰。",
+  "lead": "从子梅垭口向东北望，深谷对面就是贡嘎主峰。往北换到雅哈垭口，同一座雪峰已经在东南方。主峰以北，还有嘉子峰、日乌且峰和小贡嘎。",
   "members": [
     {
       "id": "lengga",
@@ -15,7 +15,7 @@ const GonggaGroup={
       "kind": "viewpoint",
       "source": "https://www.openstreetmap.org/way/531486942",
       "target": "gongga",
-      "note": "贡嘎山西侧的高山湖。晴朗无风时，湖面可映出贡嘎雪峰。"
+      "note": "冷嘎措在贡嘎山西侧。天气晴朗、湖面平静的时候，水里能看见贡嘎雪峰的倒影。"
     },
     {
       "id": "gongga",
@@ -46,7 +46,7 @@ const GonggaGroup={
         "Sun-Yat-Sen"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "位于贡嘎主峰东北约 6 公里，隔着冰川谷地与主峰相望。",
+      "note": "中山峰和贡嘎主峰之间隔着一道冰川谷。两座峰顶直线相距约 6 公里。",
       "elevation": 6886,
       "elevationSource": "https://www.zsbtv.com.cn/a/e/xw_content_232151.shtml",
       "elevationLabel": "中山广播电视台"
@@ -65,7 +65,7 @@ const GonggaGroup={
         "Mount Edgar"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "爱德嘉峰在嘉子峰东南、中山峰以北。三座雪峰都在贡嘎主峰北面。",
+      "note": "从爱德嘉峰往西北是嘉子峰，往南是中山峰。三座雪峰都在贡嘎主峰以北。",
       "elevation": 6618,
       "elevationSource": "https://cbgc.scol.com.cn/news/7126088",
       "elevationLabel": "川观新闻"
@@ -86,7 +86,7 @@ const GonggaGroup={
         "Mount Grosvenor"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "紧邻嘉子峰西南，两峰之间有一道鞍部。再往西南是勒多曼因。",
+      "note": "日乌且峰紧挨着东北面的嘉子峰，两座峰之间的山脊凹下去，形成一道鞍部。",
       "elevation": 6376,
       "elevationSource": "https://mountainity.org/mountains/mount-grosvenor/",
       "elevationLabel": "Mountainity · 日乌且峰"
@@ -107,7 +107,7 @@ const GonggaGroup={
         "Reddomain"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "勒多曼因在日乌且峰西南、达多曼因以北，和贡嘎主峰之间还隔着几段山脊。",
+      "note": "勒多曼因在日乌且峰西南面，南面相邻的雪峰是达多曼因。",
       "elevation": 6112,
       "elevationSource": "https://cbgc.scol.com.cn/news/8105323",
       "elevationLabel": "封面新闻 · 勒多曼因峰"
@@ -128,7 +128,7 @@ const GonggaGroup={
         "Daddomain"
       ],
       "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
-      "note": "达多曼因在贡嘎主峰北偏西，是主峰与勒多曼因之间较高的一座雪峰。",
+      "note": "达多曼因在贡嘎主峰的北偏西，北面是勒多曼因。两座名字相近的雪峰中，达多曼因更高。",
       "elevation": 6380,
       "elevationSource": "https://news.inewsweek.cn/cover/2026-09-17/32172.shtml",
       "elevationLabel": "《中国新闻周刊》· 贡嘎群峰"
@@ -143,7 +143,7 @@ const GonggaGroup={
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095631",
-      "note": "贡嘎主峰北面的雪峰，再往南不远就是嘉子峰。"
+      "note": "在这几座雪峰中，小贡嘎最靠北。往南不远就是嘉子峰，贡嘎主峰还在更远的南面。"
     },
     {
       "id": "jiazi",
@@ -155,7 +155,7 @@ const GonggaGroup={
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095632",
-      "note": "嘉子峰在贡嘎主峰以北、小贡嘎的东南侧。"
+      "note": "嘉子峰在小贡嘎的南面。往西南是隔着一道鞍部的日乌且峰，往东南是爱德嘉峰。"
     },
     {
       "id": "longshan",
@@ -167,7 +167,7 @@ const GonggaGroup={
       ],
       "kind": "peak",
       "source": "https://www.openstreetmap.org/node/5083095630",
-      "note": "龙山在贡嘎主峰南偏东。小贡嘎和嘉子峰都在主峰以北。"
+      "note": "龙山紧邻贡嘎主峰，两个图钉直线相距约 3.3 公里。从主峰往南偏东，沿山脊就能找到龙山。"
     },
     {
       "id": "zimei",
@@ -180,7 +180,7 @@ const GonggaGroup={
       "source": "https://www.openstreetmap.org/node/710090121",
       "place": "zimei-pass",
       "target": "gongga",
-      "note": "位于贡嘎山西南侧，向东北望主峰。"
+      "note": "从子梅垭口向东北望，深谷对面就是贡嘎主峰。"
     },
     {
       "id": "yaha",
@@ -193,7 +193,7 @@ const GonggaGroup={
       "source": "https://www.openstreetmap.org/node/5099543048",
       "place": "yaha-pass",
       "target": "gongga",
-      "note": "位于贡嘎山西北侧，向东南望主峰和附近雪峰。"
+      "note": "从雅哈垭口向东南望，贡嘎主峰和相邻的雪峰排在同一道山脊上。"
     },
     {
       "id": "zesangla",
@@ -213,7 +213,7 @@ const GonggaGroup={
       "source": "https://www.kangding.gov.cn/xzdt/article/648427",
       "positionSource": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_47RQN_20260123_0_L2A",
       "positionLabel": "观景区参考点",
-      "note": "位于甲根坝镇日泽村一带的山脊草甸。从这里向东南望，贡嘎主峰在层层山脊之外。地图标出观景区的大致位置。"
+      "note": "甲根坝镇日泽村一带，草甸一直铺到山脊上。从山脊向东南望，层层山岭之外就是贡嘎主峰。图钉标的是观景区的大致位置。"
     }
   ],
   "sources": [

@@ -603,7 +603,7 @@ async function checkPeakReading(page) {
   assert.equal(await elevation.locator('strong').textContent(),'5355 米');
   assert.match(await elevation.locator('a').getAttribute('href'),/sgnsgeopark/);
   const description=page.locator('#ha-description');
-  assert.match(await description.textContent(),/幺妹峰南面.*鞍部.*峰顶相距约\s*2\.9\s*公里/);
+  assert.match(await description.textContent(),/三峰和北面的幺妹峰.*鞍部.*峰顶直线相距约\s*2\.9\s*公里/);
   assert.ok(await elevation.evaluate(node=>Boolean(node.compareDocumentPosition(document.querySelector('#ha-description'))&Node.DOCUMENT_POSITION_FOLLOWING)),
     'A landmark’s elevation must come before the explanation');
   assert.doesNotMatch(await page.locator('#ha-reading-panel').innerText(),/暂不在地图|未核对|本站不提供/);
@@ -617,7 +617,7 @@ async function checkPeakReading(page) {
   await memberControl(page,'siguniang-er').click({timeout});
   await expectRoute(page,'siguniang','siguniang-er');
   await tapReadingIfNeeded(page,description);
-  assert.match(await description.textContent(),/二峰.*石英岩和石英砂岩.*三峰的花岗岩/);
+  assert.match(await description.textContent(),/二峰.*石英岩和石英砂岩.*北边紧邻的三峰.*以花岗岩为主/);
   await openRoute(page, '#group=siguniang');
   await ensureReady(page);
   const summary=page.locator('.group-elevations[aria-label="四座山峰地标与海拔"]');

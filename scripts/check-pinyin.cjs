@@ -281,6 +281,15 @@ assert.deepEqual(results('贡山到独龙江 聚落'),['ugong','dugong','dizheng
 assert.deepEqual(results('独龙江支线 村庄'),['dizhengdang','bapo']);
 assert.deepEqual(results('滇西北 贡山至独龙江 从孔当向南'),['bapo']);
 assert.deepEqual(results('然乌至波密 聚落'),['ranwu','midui-houses','yupu','songzong','bomi']);
+for(const [route,oldTitle,title,ids] of [
+  ['泸沽湖环湖','回桥头向北进镇','回到桥头，往西北进镇',['lugu-town']],
+  ['然乌至波密','从镇子往湖的下游','从然乌镇向西找出水口',['ranwu','rawok-outlet']],
+  ['囊谦至昌都','从香达到甲桑卡','从香达经甲桑卡到吉多',['nangqen','group:jiaduo','jiasangka','jiduo']],
+  ['丽江至德钦','澜沧江下游支线','顺澜沧江南下到茨中',['group:cizhong-valley','cizhong-bridge','cizhong','cizhong-church']]
+]){
+  for(const text of [oldTitle,title])assert.deepEqual(results(route+' '+text),ids,text);
+}
+
 assert.deepEqual(results('江达至德格 聚落'),['jiangda','gangtuo','gangtuo-village','gongya-town','dege-town']);
 assert.deepEqual(results('江达到德格 群景'),['group:gangtuo-valley','group:gangtuo-crossing','group:dege-valley']);
 assert.deepEqual(results('香达至尕尔寺 聚落'),['nangqen','baizha-village','bamai']);

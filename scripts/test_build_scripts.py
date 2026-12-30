@@ -8,6 +8,13 @@ import build
 
 
 class ScriptPackaging(unittest.TestCase):
+    def test_column_indentation(self):
+        library = build.PROJECT / 'content/column-library.js'
+        original = library.read_text(encoding='utf-8')
+        packed = build.expand(library)
+        self.assertLess(len(packed.encode()), len(original.encode()))
+        self.assertEqual(packed, ''.join(line.lstrip(' \t') for line in original.splitlines(True)))
+
     def test_only_plain_atlas_indentation_is_trimmed(self):
         with TemporaryDirectory() as tmp, patch.object(build, 'PROJECT', Path(tmp).resolve()):
             home = build.PROJECT

@@ -90,7 +90,7 @@
 </nav>
 <figure class="map-figure" aria-label="横断山脉互动地图">
   <div class="scene" id="ha-scene" data-model="true" data-satellite="false">
-    <canvas role="img" tabindex="0" aria-label="横断山脉三维地形。拖动环绕，滚轮或双指缩放，右键或方向键平移。"></canvas>
+    <canvas role="img" tabindex="0" aria-label="横断山脉三维地形。拖动旋转，滚轮或双指缩放。按住右键拖动、双指拖动或按方向键平移。"></canvas>
     <div class="national-labels" hidden>
       <button type="button" class="national-target" aria-label="回到横断山区"></button>
     </div>
@@ -108,17 +108,17 @@
         <h2 id="ridge-section-title">金沙江至大渡河</h2>
         <div class="section-tools" aria-label="剖面显示">
           <button type="button" data-section-scale="1" aria-label="水平和垂直等比例" aria-pressed="true">等比</button>
-          <button type="button" data-section-scale="5" aria-label="剖面垂直夸张五倍" aria-pressed="false">5×</button>
+          <button type="button" data-section-scale="5" aria-label="剖面垂直放大五倍" aria-pressed="false">5×</button>
           <button type="button" data-close-section aria-label="关闭剖面">关闭</button>
         </div>
       </header>
       <svg class="section-plot" role="img" aria-label="北纬 29.60 度的东西向地形剖面，依次跨过金沙江、沙鲁里山、雅砻江、大雪山和大渡河"></svg>
-      <input type="range" id="ridge-offset" class="section-offset" min="0" max="1000" value="640" aria-label="剖面上的东西位置">
+      <input type="range" id="ridge-offset" class="section-offset" min="0" max="1000" value="640" aria-label="从西向东移动剖面上的读数点">
       <div class="section-footer"><span class="section-scale"></span><output for="ridge-offset"></output></div>
     </section>
     <div class="scan-pass" aria-hidden="true"></div><div class="atlas-labels" aria-hidden="true"></div>
     <div class="map-heading">
-      <p class="map-intro"><span>三条大江在横断山脉并肩南下，<br>为何最终流向三片海？</span><span class="range-caption"></span></p>
+      <p class="map-intro"><span>滇西北的三条大江<br>隔着山岭，并肩南下</span><span class="range-caption"></span></p>
       <div class="map-brand">
         <div class="map-key-strip">
           <small id="ha-layer-load" hidden>
@@ -157,7 +157,7 @@
       </div>
       <details class="map-help">
         <summary aria-label="地图操作帮助"><span class="help-symbol" aria-hidden="true">?</span><span class="dock-caption">帮助</span></summary>
-        <p>拖动旋转，滚轮缩放，右键拖动平移。触屏上单指旋转，双指缩放或平移。点地标看近景。在总览中继续缩小可看全国地势，放大或点高亮区域返回。选中地图后也可按减号或加号切换。浅虚线表示省界，垂直倍率表示高差放大的倍数。</p>
+        <p>拖动鼠标旋转地图，滚轮缩放，按住右键拖动平移。触屏上单指旋转，双指缩放或平移。点地标看近景。在总览中继续缩小可看全国地势，放大或点高亮区域返回。选中地图后，也可按减号键或加号键切换。浅色虚线表示省界，垂直倍率表示高差放大的倍数。</p>
       </details>
     </div>
     <div class="map-facts" hidden>
@@ -170,7 +170,7 @@
   </div>
   <figcaption class="map-credit"><button type="button" data-open-attribution id="ha-map-credit">高程 · Mapzen Terrain Tiles　 河流 · Natural Earth / OpenStreetMap</button></figcaption>
 </figure>
-  <section class="panel" id="ha-reading-panel" aria-label="当前讲解">
+  <section class="panel" id="ha-reading-panel" aria-label="地图讲解与地标资料">
     <div class="context-navigation"><button type="button" class="range-back atlas-back" data-place-return hidden>返回</button><button type="button" data-nav-overview hidden>山系总览</button></div>
     <header class="reading-header">
       <div class="reading-cover" hidden></div>

@@ -1,7 +1,7 @@
 const otherPeakGroups ={
   "siguniang": {
     "title": "四姑娘山 · 四峰三沟",
-    "lead": "四座山峰沿山脊由南向北依次升高。三条沟里，双桥沟最靠西，长坪沟夹在四峰西坡和对面的山脊之间。东南侧的海子沟一直延伸到高山湖群。",
+    "lead": "从大峰沿山脊往北，二峰、三峰、幺妹峰一座比一座高。四峰西麓是长坪沟，再往西，山脊那边是双桥沟。四峰东南的海子沟里，散布着大大小小的高山湖泊。",
     "area": "close-siguniang",
     "members": [
       {
@@ -14,9 +14,10 @@ const otherPeakGroups ={
         ],
         "kind": "peak",
         "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
-        "note": "大峰在四峰最南端。向北，山脊先降到鞍部，再升到二峰。",
+        "note": "大峰在四峰的最南端，也是最低的一座。往北看，山脊先低下去，随后又升向二峰。",
         "elevation": 5025,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+        "elevationLabel": "四姑娘山地质公园 · 登山大会公告",
         "section": "四座山峰"
       },
       {
@@ -29,9 +30,10 @@ const otherPeakGroups ={
         ],
         "kind": "peak",
         "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
-        "note": "二峰的山体主要由石英岩和石英砂岩组成，与北邻三峰的花岗岩不同。",
+        "note": "二峰的山体主要由石英岩和石英砂岩组成，北边紧邻的三峰则以花岗岩为主。",
         "elevation": 5276,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+        "elevationLabel": "四姑娘山地质公园 · 登山大会公告",
         "section": "四座山峰"
       },
       {
@@ -44,9 +46,10 @@ const otherPeakGroups ={
         ],
         "kind": "peak",
         "source": "https://zrzykpywh.magtechjournal.com/article/2026/2096-9791/2096-9791-47-2-32.shtml",
-        "note": "三峰是幺妹峰南面最近的一座。两峰之间的山脊上有一道鞍部，峰顶相距约 2.9 公里。",
+        "note": "三峰和北面的幺妹峰之间，山脊凹下去，形成一道鞍部。两座峰顶直线相距约 2.9 公里。",
         "elevation": 5355,
         "elevationSource": "https://www.sgnsgeopark.cn/trends/news/655-2024-09-13-08-44-38",
+        "elevationLabel": "四姑娘山地质公园 · 登山大会公告",
         "section": "四座山峰"
       },
       {
@@ -71,7 +74,7 @@ const otherPeakGroups ={
         "place": "shuangqiao",
         "section": "三条沟谷",
         "overviewPriority": true,
-        "note": "双桥沟在三条沟的最西边。往上游看，冰川侵蚀过的谷段底部宽平，两壁陡峭，横断面呈 U 形。"
+        "note": "双桥沟在三条沟的最西边。上游有些地方，谷底宽平，两边的山壁却很陡。这样的山谷曾受冰川侵蚀，横断面像个字母 U。"
       },
       {
         "id": "siguniang-changping",
@@ -91,7 +94,7 @@ const otherPeakGroups ={
           "木骡子草甸"
         ],
         "positionLabel": "木骡子草甸",
-        "note": "长坪沟在四峰西侧。到了图钉所在的木骡子草甸，森林退到两旁，谷底变宽，四姑娘山西坡的陡壁就露了出来。"
+        "note": "沿长坪沟往北，到了木骡子，谷底渐渐宽起来。两侧的树林之间是一片草甸，东面耸立着幺妹峰的西壁。"
       },
       {
         "id": "siguniang-haizi",
@@ -147,7 +150,7 @@ const otherPeakGroups ={
   },
   "yading": {
     "title": "亚丁三神山",
-    "lead": "仙乃日在北，央迈勇在南，夏诺多吉在东。珍珠海和冲古草甸在仙乃日北侧，牛奶海与五色海在仙乃日、央迈勇之间。三峰围成的谷地里是洛绒牛场。",
+    "lead": "洛绒牛场四周，三座雪峰围着谷底的草甸。西偏北是仙乃日，西南是峰顶尖削的央迈勇，东偏南是夏诺多吉。仙乃日和央迈勇之间有两座湖，牛奶海和五色海。",
     "area": "close-yading",
     "members": [
       {
@@ -160,7 +163,7 @@ const otherPeakGroups ={
         "kind": "peak",
         "place": "xian",
         "source": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html",
-        "note": "北峰，山顶轮廓较平缓。北侧山脚有珍珠海。",
+        "note": "仙乃日是三神山的北峰，峰顶宽缓。北坡脚下有一座小湖，叫珍珠海。",
         "elevation": 5998.5,
         "elevationSource": "https://dkj.xizang.gov.cn/zwgk/tzgg/202311/t20231116_389128.html"
       },
@@ -207,35 +210,35 @@ const otherPeakGroups ={
           "Luorong Pasture"
         ],
         "source": "https://www.openstreetmap.org/way/533086209",
-        "note": "洛绒牛场的草地一直铺到两侧山脚，溪水只占谷底窄窄的一线。从草甸往西南看是央迈勇，东偏南是夏诺多吉。"
+        "note": "洛绒牛场的草地一直铺到两侧山脚，溪水只占谷底窄窄的一线。从草甸往东偏南望，正对着夏诺多吉。"
       },
       {
         "id": "milk",
         "label": "牛奶海",
         "kind": "lake",
         "place": "milk",
-        "note": "牛奶海是央迈勇西北侧的冰川湖。越过东北面的山坡，就是五色海。"
+        "note": "牛奶海是央迈勇西北侧的冰川湖。湖岸往东北隆起一道山坡，坡那边就是五色海。"
       },
       {
         "id": "yading-five-color",
         "label": "五色海",
         "kind": "lake",
         "place": "yading-five-color",
-        "note": "位于仙乃日与央迈勇之间。和牛奶海相比，五色海更偏东北，湖面也略高。"
+        "note": "五色海和牛奶海都在仙乃日与央迈勇之间。隔着一道山坡，东北面的五色海比牛奶海略高。"
       },
       {
         "id": "pearl",
         "label": "珍珠海",
         "kind": "lake",
         "place": "pearl",
-        "note": "从珍珠海往南是仙乃日的北坡，往东北是冲古草甸。"
+        "note": "珍珠海又叫卓玛拉措，坐落在仙乃日北坡脚下。"
       },
       {
         "id": "chonggu",
         "label": "冲古草甸",
         "kind": "site",
         "place": "chonggu",
-        "note": "仙乃日北侧谷底的一段开阔草地，西侧山坡上是冲古寺。"
+        "note": "到了仙乃日北侧的谷口，谷底铺开一片草甸。小溪贴着草地，接连拐了几道弯。"
       },
       {
         "id": "chonggu-temple",
@@ -251,7 +254,7 @@ const otherPeakGroups ={
           "Chonggu Monastery"
         ],
         "source": "https://www.openstreetmap.org/way/881166097",
-        "note": "寺院在仙乃日北侧的山坡上，东面是冲古草甸，西南方向是珍珠海。"
+        "note": "冲古寺坐落在仙乃日北侧的山坡上，往东望去，坡下是一片开阔的草地，叫冲古草甸。"
       }
     ],
     "sources": [

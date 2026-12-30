@@ -11,7 +11,7 @@ exploreDialog.innerHTML=`
   </header>
   <form role="search">
     <svg class="search-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-    <input type="search" maxlength="100" aria-label="搜索地标" enterkeyhint="search" placeholder="地名、拼音或首字母" autocomplete="off">
+    <input type="search" maxlength="100" aria-label="搜索地标、游线或主题" enterkeyhint="search" placeholder="地名、拼音或首字母" autocomplete="off">
     <button type="button" data-clear hidden>清除</button>
   </form>
   <div class="explore-scroll">
@@ -131,11 +131,25 @@ function exploreStopId(entry){
 }
 // Precompute the spellings of the small, fixed route vocabulary. Keep
 // "海子" as a category when another route is supplied in the same search.
+// Older searches and shared links use the former headings, including the
+// route prefix in a regional list. Keep the current heading as the key.
+const previousTrailParts=new Map([
+  ['从镇子往湖的下游','从然乌镇向西找出水口'],
+  ['从香达到甲桑卡','从香达经甲桑卡到吉多'],
+  ['澜沧江下游支线','顺澜沧江南下到茨中'],
+  ['回桥头向北进镇','回到桥头，往西北进镇']
+]);
 const exploreRoutes=[...regionalTrails,...travelTrails].flatMap(trail=>{
   const parts=new Map();
   const captions=trail.sections?.keys()||new Set(Array.from(trail.stops.values(),s=>s.caption));
   for(const caption of captions){
-    if(caption)for(const text of atlasSpellings(atlasSearchText(caption)))parts.set(text,caption);
+    if(!caption)continue;
+    for(const text of atlasSpellings(atlasSearchText(caption)))parts.set(text,caption);
+    for(const [old,title] of previousTrailParts){
+      if(caption===title||caption.endsWith(' · '+title)){
+        for(const text of atlasSpellings(atlasSearchText(caption.replace(title,old))))parts.set(text,caption);
+      }
+    }
   }
   const names=trail.terms||[trail.title];
   const parent=regionalTrails.find(region=>region.routes.includes(trail.title));
@@ -297,7 +311,8 @@ function sharedExplore(route){
   const trail=[...travelTrails,...regionalTrails].find(item=>item.key===route.get('trail'));
   const photo=photoSelection(route.get('photo'),route.get('media'));
   if(!trail&&(route.has('trail')||!photo))return null;
-  const category=route.get('category'),part=route.get('part'),filter=route.get('filter');
+  const category=route.get('category'),filter=route.get('filter');
+  const part=route.get('part')?.split(' · ').map(name=>previousTrailParts.get(name)||name).join(' · ');
   const road=route.get('road');
   const terms=trail?[roadAliases.has(road)&&findTrail(road)===trail?road:trail.title]:[];
   if(trail&&part&&(trail.sections?.has(part)||Array.from(trail.stops.values()).some(s=>s.caption===part)))terms.push(part);
@@ -455,18 +470,18 @@ function renderExplore(){
     stopToggle.setAttribute('aria-expanded',String(!compact));
     stopToggle.textContent=compact?'查看全部 '+hits.length+' 处':'只看主要站点';
   }
-  status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没有匹配的地标';
+  status.textContent=hits.length?'找到 '+hits.length+' 条结果':'没找到结果';
   if(keep)status.textContent='主要站点 · '+keep.size+' 处';
   if(!hits.length){
     if(explorePhoto&&(exploreKind==='cluster'||search.tests.some(test=>test.kind==='cluster'))){
-      exploreList.textContent='实拍分在各个地标下。清空实拍筛选可看整组。';
+      exploreList.textContent='实拍按地标收录。清空实拍筛选，就能查看群景。';
     }else if((query||explorePhoto)&&otherHits){
       const retry=document.createElement('button');
       retry.type='button';
       retry.textContent=(query?'在全部分类中搜索「'+exploreInput.value+'」':'查看全部分类')+' · '+otherHits+' 条';
       retry.addEventListener('click',()=>exploreTypes.querySelector('[data-kind=all]').click());
       exploreList.append(retry);
-    }else exploreList.textContent=explorePhoto?'换一种照片，或清空实拍筛选再试。':'试试地名、别名或拼音首字母。';
+    }else exploreList.textContent=explorePhoto?'换个筛选条件，或清空实拍筛选再试。':'换个地名、别名或拼音首字母再试。';
   }
   for(const {entry,stop} of hits){
     if(keep&&!keep.has(exploreStopId(entry)))continue;

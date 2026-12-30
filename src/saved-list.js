@@ -35,7 +35,7 @@ const savedList=(()=>{
       <button type="button" data-saved-undo hidden>撤销</button>
     </div>
     <ol></ol>
-    <p class="saved-empty">打开一个地标或一组群景，在介绍下方点「加入清单」。</p>
+    <p class="saved-empty">打开地标或群景，在介绍下方点「加入清单」。</p>
     <p class="saved-storage"></p>
     /* @web */
     <p class="saved-update" hidden aria-live="polite"></p>
@@ -79,8 +79,8 @@ const savedList=(()=>{
       return issue==='read'?'此浏览器无法保存清单。':'浏览器里的旧清单无法读取。';
     }
     if(issue==='conflict')return '另一个标签页也改了清单。请先导出这一页的清单。';
-    if(['invalid','version','size'].includes(issue))return '浏览器里的旧清单无法读取。请在关页前导出新清单。';
-    return '清单只能留在本页。请在关页前导出。';
+    if(['invalid','version','size'].includes(issue))return '读不到浏览器里的旧清单。关闭页面前，请先导出新清单。';
+    return '浏览器未能保存清单。关闭页面前，请先导出清单。';
   };
   const fileError=error=>error==='size'?'文件上限为 128 KiB，清单最多 1024 处。':
     error==='version'?'清单版本不兼容，请选择版本 1 的文件。':'没能读入清单，请选择从图集导出的 JSON 文件。';
@@ -288,7 +288,8 @@ const savedList=(()=>{
       fileIn.hidden=true;
       preview.hidden=false;
       const summary=preview.querySelector('p');
-      summary.textContent=data.ok?'可新增 '+data.added+' 处，跳过 '+data.duplicates+' 处重复。'+
+      summary.textContent=data.ok?'可新增 '+data.added+' 处'+
+        (data.duplicates?'，跳过 '+data.duplicates+' 处重复地点。':'。')+
         (data.missing.length?data.missing.length+' 处未收录，将保留编号。':''):fileError(data.error);
       const names=preview.querySelector('ul');
       names.replaceChildren();
@@ -341,7 +342,7 @@ const savedList=(()=>{
       if(changed){
         closePreview();
         update.hidden=false;
-        update.textContent='清单在另一页改过，请重新选择文件。';
+        update.textContent='另一个标签页已修改清单，请重新选择文件。';
       }
       render();
       if(changed)fileIn.focus();

@@ -18,7 +18,14 @@ function geographicFocus(){
   return ridgeMapScene()&&Boolean(state.ridge||state.indexRiver);
 }
 function navigationPlaceName(id){
-  return places[id][0].split(' · ').at(-1).replace(/观景台$/,'');
+  const name=places[id][0];
+  if(/隧道 · [东西][南北]?端$/.test(name)) return name.replace(' · ','');
+  if(name.startsWith('竹巴龙金沙江大桥 · ')) return '竹巴龙'+name.split(' · ')[1];
+  return name.split(' · ').at(-1).replace(/观景台$/,'');
+}
+function articleMember(){
+  return state.groupMember&&state.groupMember===articlesById.get(columnArticle)?.article.place?
+    selectedGroupMember():null;
 }
 function currentDestination(){
   if(exploreDialog.open&&savedList.active())return {explore:true,name:'我的清单'};
@@ -36,11 +43,15 @@ function currentDestination(){
 function primaryLabel(){
   if(navigationDepth){
     if(!columnView.hidden&&backTarget?.article&&backTarget.article===columnArticle){
-      return backTarget.section?'回第'+backTarget.section+'节':'回文章';
+      return backTarget.section?'回第'+backTarget.section+'节':'回正文';
     }
     return '回'+(backTarget?.name||'上一页');
   }
-  if(!columnView.hidden) return state.place?'看'+navigationPlaceName(state.place):'地图导览';
+  if(!columnView.hidden){
+    const member=articleMember();
+    if(member) return '看'+(member.mapLabel||member.label);
+    return state.place?'看'+navigationPlaceName(state.place):'地图导览';
+  }
   if(geographicFocus()) return rangeSegment()?.parent||'总览';
   return state.place||state.preview||state.group?'地标目录':'地图导览';
 }
@@ -242,6 +253,7 @@ function atlasBack(){
     history.back();
   }else if(!columnView.hidden){
     if(state.place) showPlace(state.place);
+    else if(articleMember()) openLandmarkGroup(state.group,state.groupMember,state.groupDetail);
     else showStory('overview');
   }else if(geographicFocus()){
     if(rangeSegment()) navigateAtlas(()=>showMountainRange(state.ridge),true);
@@ -361,7 +373,9 @@ function restoreAtlasLocation(snapshot,initial=false){
         Object.assign(state,snapshot.map);
         renderDetails();
       }else{
+        const local=article?.place&&groupDirectoryMembers.find(entry=>entry.member.id===article.place);
         if(article?.place&&places[article.place]) showPlace(article.place);
+        else if(local) openLandmarkGroup(local.id,local.member.id,!local.member.target);
         else renderDetails();
       }
       openColumn(topic,route.get('article'),route.get('section'));

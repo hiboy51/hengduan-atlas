@@ -117,6 +117,18 @@ async function check(browser,width){
       assert.equal(await input.inputValue(),title);
       assert.deepEqual(await order(),Array.from(stops.keys(),id=>id.replace(/^group:/,'')),title);
     }
+    for(const [key,oldPart,part,ids] of [
+      ['lugu-ring','回桥头向北进镇','回到桥头，往西北进镇',['lugu-town']],
+      ['palung','从镇子往湖的下游','从然乌镇向西找出水口',['ranwu','rawok-outlet']],
+      ['nangqen-qamdo','从香达到甲桑卡','从香达经甲桑卡到吉多',['nangqen','jiaduo','jiasangka','jiduo']],
+      ['diqing','澜沧江下游支线','顺澜沧江南下到茨中',['cizhong-valley','cizhong-bridge','cizhong','cizhong-church']]
+    ]){
+      const prefix='#trail='+key+'&part=';
+      await navigate(prefix+encodeURIComponent(oldPart));
+      await at(prefix+encodeURIComponent(part),0);
+      assert.deepEqual(await order(),ids);
+      assert.ok((await input.inputValue()).endsWith(part));
+    }
     await navigate('#trail=unknown');
     await at('#story=overview',0);assert.equal(await dialog.isVisible(),false);
     await navigate('#place=sinanda');const before=await place('sinanda',0);

@@ -4,7 +4,7 @@
 const landmarkGroups={
   yala:{
     title:'雅拉雪山与周边',
-    lead:'雅拉雪山西侧有两处观景台。云绕雅拉离主峰近，八郎生都与主峰之间隔着大片草甸和河谷。',
+    lead:'从塔公一带向东偏北望，草甸和河谷那头就是雅拉雪山。八郎生都观景台在草原的山梁上，云绕雅拉观景台离主峰更近。',
     area:'close-yala',aliases:['雅拉','亚拉','雅拉雪山','云绕雅拉','八郎生都'],
     members:[
       {id:'yala',label:'雅拉主峰',kind:'peak',place:'yala'},
@@ -482,7 +482,7 @@ function renderGroupReading(){
       const key=document.createElement('p');
       key.className='group-map-tip';
       const tunnels=scenicRoads[state.group].some(segment=>segment.tunnels.length);
-      key.textContent='黄线为 '+group.road+' 走向'+(tunnels?'，虚线为隧道':'')+'。图钉标在景物上。';
+      key.textContent='黄线 · '+group.road+(tunnels?'　虚线 · 隧道':'')+'　图钉 · 地标';
       placeFacts.append(key);
     }
     let list,sectionName;

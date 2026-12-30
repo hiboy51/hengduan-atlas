@@ -79,7 +79,8 @@ def expand(path, stack=(), overrides=None, *, mobile=None):
     # Preserve line numbers and all literals. Only trim leading indentation
     # in our own scripts without templates or continued strings. Do it before
     # resolving includes so vendor code and embedded assets are not rewritten.
-    if path.suffix == ".js" and path.is_relative_to(PROJECT / "src") and "`" not in text and "\\\n" not in text:
+    trim_script = path.is_relative_to(PROJECT / "src") or path == PROJECT / "content/column-library.js"
+    if path.suffix == ".js" and trim_script and "`" not in text and "\\\n" not in text:
         text = re.sub(r"^[ \t]+", "", text, flags=re.M)
     text = INCLUDE.sub(insert, text)
     if path.suffix == ".css":
