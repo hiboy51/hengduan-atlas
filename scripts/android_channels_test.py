@@ -118,6 +118,29 @@ def response(root, path, *, offset=None, drop=0):
     return stream.getvalue().split(b"\r\n\r\n", 1)
 
 
+class PrivatePaths(unittest.TestCase):
+    def test_repository_markers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            marker = root / ".git"
+            private = root / ".config" / "android-channels"
+            (marker / "gk").mkdir(parents=True)
+            channels.outside_repository(private)
+            self.assertRaises(ValueError, channels.outside_repository, marker / "keys")
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            self.assertRaises(ValueError, channels.outside_repository, private)
+            link = root.parent / (root.name + "-link")
+            link.symlink_to(root, target_is_directory=True)
+            try:
+                self.assertRaises(ValueError, channels.outside_repository, link / "private")
+            finally:
+                link.unlink()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").write_text("gitdir: ../worktree\n")
+            self.assertRaises(ValueError, channels.outside_repository, root / "private")
+
+
 class Channels(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

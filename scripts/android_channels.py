@@ -266,10 +266,26 @@ def next_record(history, body):
     return dict(record, versionCode=code, versionName=body["versionName"], sha256=body["sha256"])
 
 
+def repository_marker(parent):
+    marker = parent / ".git"
+    try:
+        marker.lstat()
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    # A worktree uses a gitfile. A GUI may also create ~/.git/gk without
+    # initializing a repository. Reject even partial Git metadata, and fail
+    # closed on symlinks or unreadable directories.
+    if marker.is_symlink() or not marker.is_dir():
+        return True
+    metadata = {"HEAD", "objects", "refs", "config", "config.worktree",
+                "commondir", "index", "packed-refs", "worktrees", "reftable"}
+    return any(entry.name in metadata for entry in marker.iterdir())
+
+
 def outside_repository(path):
     resolved = path.resolve()
-    require(not resolved.is_relative_to(PROJECT) and
-            not any((parent / ".git").exists() for parent in (resolved, *resolved.parents)),
+    require(not resolved.is_relative_to(PROJECT) and ".git" not in resolved.parts and
+            not any(repository_marker(parent) for parent in (resolved, *resolved.parents)),
             "请将名单、签发记录、私钥和口令文件保存在仓库外")
 
 
