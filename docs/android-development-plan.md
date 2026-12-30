@@ -2,7 +2,7 @@
 
 **2026-12-30 · Android 0.1.2（6）已在 OPPO Find X8 Ultra 上覆盖安装。** `codex/feature/android-app` 基于网页 `v0.34.0`（`8af2b4e`）。构建 4 对应 `3b4da86`，构建 6 对应 `45d33e8`。横屏改为沉浸式，竖屏保留系统栏。移动端在地图可操作前准备声音，振动模式按媒体音量播放。已提供免登录下载测试，未推送、未正式发版。iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
 
-**当前开发版 0.1.3（7）**　在 `codex/feature/android-rc-allowlist` 接入[双更新源](android-dual-source.md)和[设备邀请](android-rc-allowlist.md)。本机验证不更新 OPPO、花生壳或 GitHub。首次迁移到双源需手动同签名覆盖。
+**当前开发版 0.1.3（7）**　在 `codex/feature/android-rc-allowlist` 接入[双更新源](android-dual-source.md)和[设备邀请](android-rc-allowlist.md)。本机验证不更新 OPPO、花生壳或 GitHub。首次迁移到双源需手动同签名覆盖。 构建 7 签名原件对应 `1fdf7a0`，已在断网模拟器验证构建 6 覆盖升级。
 
 **首版要验证的体验**　第一次打开就能断网读图。从庄房村沿路看到凉台沟，横过手机看山谷，打开专题再回到地图。系统返回能一步步走回来。切出去接电话、升级应用后重新打开，仍能找到刚才的位置。
 
