@@ -156,6 +156,20 @@ async function blocked(browser){
       assert((await q(toggle).getAttribute('aria-label')).includes(word));
       assert(await line.isVisible());
     }
+    for(const colorScheme of ['dark','light']){
+      await page.emulateMedia({colorScheme});
+      await page.waitForSelector('#hengduan-atlas[data-theme='+colorScheme+']');
+      const ratio=await line.evaluate(el=>{
+        const luminance=rgb=>{
+          const [r,g,b]=rgb.match(/\d+/g).map(v=>v/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+          return .2126*r+.7152*g+.0722*b;
+        };
+        const a=luminance(getComputedStyle(el).color),b=luminance(getComputedStyle(el.closest('dialog')).backgroundColor);
+        return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+      });
+      assert(ratio>=4.5,colorScheme+' pause message contrast '+ratio);
+      console.log('PASS pause message contrast',colorScheme,ratio.toFixed(2));
+    }
     await focus(true);await wait('running');
     assert.equal(await line.innerText(),'');
     assert.equal(await q(toggle).getAttribute('aria-label'),'声音设置');

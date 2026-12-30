@@ -8,6 +8,9 @@
   font:400 min(.86rem,18px)/1.55 system-ui;color:var(--muted);padding-block:.3em;
 }
 #hengduan-atlas.folio .article-references:not(:has(a,cite)){display:none}
+#hengduan-atlas.folio #ha-sound p{
+  color:var(--rust);padding:0;margin:0 0 12px;line-height:1.55;
+}
 
 /* The native WebView sets its root type size from the user's font preference.
    Let prose and captions reflow, retaining bounded map and toolbar labels. */
