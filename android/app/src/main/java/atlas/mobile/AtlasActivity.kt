@@ -3,6 +3,8 @@ package atlas.mobile
 import android.annotation.SuppressLint
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -10,6 +12,7 @@ import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.WindowManager
 import android.webkit.ConsoleMessage
 import android.webkit.PermissionRequest
 import android.webkit.RenderProcessGoneDetail
@@ -26,15 +29,18 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.core.content.edit
 import androidx.core.graphics.toColorInt
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import kotlin.math.roundToInt
@@ -44,11 +50,14 @@ class AtlasActivity : ComponentActivity() {
     private lateinit var updates: UpdateController
     private val assetsLoader by lazy { AtlasAssets(applicationContext) }
     private val audio by lazy { AtlasAudio(this) { send("audio", "muted", it) } }
+    private val preferences by lazy { getSharedPreferences("atlas-audio", MODE_PRIVATE) }
     private val ui = Handler(Looper.getMainLooper())
     private var page: WebView? = null
     private var port: JavaScriptReplyProxy? = null
     private var active = false
     private var darkAtlas = false
+    private var immersive = false
+    private var cutouts = emptyList<Rect>()
     private var wantsAudio = false
     private var rendered = false
     private var flat = false
@@ -65,12 +74,26 @@ class AtlasActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.isNavigationBarContrastEnforced = false
+        window.attributes = window.attributes.apply {
+            layoutInDisplayCutoutMode = if (Build.VERSION.SDK_INT >= 30)
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
         frame = FrameLayout(this)
         setContentView(frame)
         ViewCompat.setOnApplyWindowInsetsListener(frame) { view, insets ->
-            val area = insets.getInsets(WindowInsetsCompat.Type.systemBars() or
-                WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
+            // In landscape temporary bars overlay the map. Only the keyboard
+            // and a window caption can reduce its viewport. Keep the physical
+            // camera rectangles for label placement, not as a strip of padding.
+            val reserved = if (immersive) WindowInsetsCompat.Type.captionBar()
+                else WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            val area = insets.getInsets(reserved or WindowInsetsCompat.Type.ime())
             view.setPadding(area.left, area.top, area.right, area.bottom)
+            val holes = if (immersive) insets.displayCutout?.boundingRects.orEmpty() else emptyList()
+            if (cutouts != holes) {
+                cutouts = holes
+                sendCutouts()
+            }
             WindowInsetsCompat.CONSUMED
         }
         themeBars(resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
@@ -78,6 +101,44 @@ class AtlasActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this, back)
         updates = UpdateController(this, { darkAtlas }) { send("save") }
         openAtlas(forceFlat = BuildConfig.DEBUG && intent.getBooleanExtra("flat", false))
+    }
+
+    private fun layoutWindow() {
+        val config = resources.configuration
+        val wide = page != null && !isInMultiWindowMode &&
+            config.orientation == Configuration.ORIENTATION_LANDSCAPE &&
+            config.screenWidthDp >= 480 && config.screenHeightDp <= 530
+        if (!wide && !immersive) return
+        immersive = wide
+        val bars = WindowInsetsCompat.Type.systemBars()
+        WindowCompat.getInsetsController(window, frame).apply {
+            if (wide) {
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                hide(bars)
+            } else {
+                systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+                show(bars)
+            }
+        }
+        ViewCompat.requestApplyInsets(frame)
+    }
+
+    private fun sendCutouts() {
+        val bounds = JSONArray()
+        for (rect in cutouts) {
+            bounds.put(JSONArray().put(rect.left).put(rect.top).put(rect.right).put(rect.bottom))
+        }
+        send("viewport", "cutout", bounds)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        layoutWindow()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && immersive) layoutWindow()
     }
 
     private fun themeBars(dark: Boolean) {
@@ -98,6 +159,7 @@ class AtlasActivity : ComponentActivity() {
             WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
             val view = WebView(this)
             page = view
+            layoutWindow()
             view.isSaveEnabled = false
             view.setBackgroundColor(getColor(R.color.paper))
             view.settings.apply {
@@ -107,6 +169,8 @@ class AtlasActivity : ComponentActivity() {
                 textZoom = 100
                 defaultFontSize = (16f * resources.configuration.fontScale).roundToInt().coerceIn(1, 72)
                 javaScriptEnabled = true
+                // Playback still waits for foreground, sound policy and audio focus.
+                mediaPlaybackRequiresUserGesture = false
                 domStorageEnabled = true
                 useWideViewPort = true
                 allowFileAccess = false
@@ -168,6 +232,10 @@ class AtlasActivity : ComponentActivity() {
             }
             frame.addView(view, MATCH_PARENT, MATCH_PARENT)
             val uri = AtlasAssets.HOME.toUri().buildUpon()
+            // The WebView can lose its last localStorage write when killed
+            // right after a tap. Pass the last explicit choice before the
+            // page requests any audio focus, including on renderer recovery.
+            preferences.getString("choice", null)?.let { uri.appendQueryParameter("sound", it) }
             if (flat) uri.appendQueryParameter("flat", "1")
             if (fresh) uri.appendQueryParameter("fresh", "1")
             view.loadUrl(uri.toString())
@@ -198,11 +266,20 @@ class AtlasActivity : ComponentActivity() {
         if (message.optString("type") == "ready") {
             port = reply
             send("capabilities", "about", true)
+            sendCutouts()
             send("visible", "value", active)
             return
         }
         if (port !== reply) return
         when (message.optString("type")) {
+            "soundChoice" -> {
+                val music = message.opt("music") as? Boolean ?: return
+                val cues = message.opt("cue") as? Boolean ?: return
+                val volume = message.opt("volume") as? Int ?: return
+                if (volume !in 0..100) return
+                val choice = JSONObject().put("music", music).put("cue", cues).put("volume", volume)
+                preferences.edit { putString("choice", choice.toString()) }
+            }
             "state" -> {
                 back.isEnabled = message.optBoolean("back")
                 themeBars(message.optBoolean("dark"))
@@ -256,6 +333,7 @@ class AtlasActivity : ComponentActivity() {
 
     private fun showError() {
         closePage()
+        layoutWindow()
         frame.removeAllViews()
         themeBars(resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
             Configuration.UI_MODE_NIGHT_YES)
@@ -296,6 +374,7 @@ class AtlasActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         active = true
+        layoutWindow()
         page?.onResume()
         send("visible", "value", true)
         audio.setActive(wantsAudio)

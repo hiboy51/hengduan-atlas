@@ -3,6 +3,11 @@ function startAtlas(opening){
   const root = document.getElementById('hengduan-atlas');
   /* @mobile include offline-expiry.js */
   /* @mobile include offline.js */
+  /* @mobile const mobileAudioKey='hengduan.audio.v1';
+  const mobileAudioSettings=mobileSoundChoice(mobileAudioKey);
+  // Read the local track alongside the map, without opening an output device.
+  let mobileTrack=window.AtlasBridge&&mobileAudioSettings?.music!==false?renderRiver():null;
+  let mobileAudioPending=Boolean(mobileTrack); */
   const canvas = root.querySelector('canvas');
   const scene = root.querySelector('.scene');
   /* @include src/typography.js */
@@ -1906,6 +1911,9 @@ function renderReferencePreview(){
       (showingPlace&&places[state.place][0])||landmarkGroups[state.group]?.title||'全部地标';
     railTitle.textContent=selectedGroup()&&!state.groupMember
       ?groupDestination(state.group):mapPlaceName(state.place||groupCloseup()?.id,locationName);
+    /* @mobile if(selectedGroup()&&state.groupMember&&!groupCloseup()&&!showingPlace&&!state.preview){
+      railTitle.textContent=groupDestination(state.group);
+    } */
     railTitle.title=locationName;
     filter.hidden=stopList.hidden=root.querySelector('#ha-place-count').hidden=!browsing;
     positionReadingPanel(0);
@@ -2722,6 +2730,7 @@ function renderReferencePreview(){
     if(!root.hasAttribute('data-atlas-loading')||nationalView.waiting()) return;
     // Keep the cover until the first national frame actually reaches the canvas.
     if(nationalView.opening())return;
+    /* @mobile if(mobileAudioPending)return; */
     for(const node of root.querySelectorAll('.modes,.header-attribution,.atlas,#ha-appearance-toggle')) node.inert=false;
     root.removeAttribute('data-atlas-loading');
     delete window.atlasOpeningState;

@@ -1,11 +1,31 @@
-/* WebView already occupies the safe area provided by the native window. */
+/* Keep the entire 44px hit area, with the active disc inside the paper rule.
+   The website's place view changes Explore to an inline block, which puts
+   its magnifier on the text baseline instead of the centre of the row. */
+@media (max-width:760px) and (orientation:portrait), (max-width:479px){
+  #hengduan-atlas.folio[data-view] .head{
+    padding-block:1px 5px;
+  }
+  #hengduan-atlas.folio[data-view] .head .mast #ha-sound-toggle + #ha-appearance-toggle{
+    margin-left:0;
+  }
+  #hengduan-atlas.folio .head .mast #ha-sound-toggle:is([data-playing],:hover),
+  #hengduan-atlas.folio .head .mast #ha-appearance-toggle:hover{
+    background:radial-gradient(circle,var(--wash) 16px,transparent 17px);
+  }
+  #hengduan-atlas.folio[data-view] .head .modes button[data-mode=places]{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  }
+  #hengduan-atlas.folio .head .modes .search-mark{
+    display:block;width:16px;height:16px;
+  }
+}
 #hengduan-atlas.folio .head [data-app-about]{
   display:inline-flex;align-items:center;justify-content:center;gap:inherit;flex:none;
   min-height:44px;min-width:44px;background:none;border:0;padding:0;margin:0;
   color:inherit;font:inherit;letter-spacing:inherit;white-space:nowrap;
 }
 #hengduan-atlas .mast .app-name{
-  display:inline;width:auto;height:auto;border:0;font:inherit;letter-spacing:inherit;color:inherit;
+  display:inline;width:auto;height:auto;border:0;box-shadow:none;font:inherit;letter-spacing:inherit;color:inherit;
 }
 #hengduan-atlas .app-info{color:var(--muted)}
 #hengduan-atlas .map-fullscreen{display:none}
@@ -42,10 +62,12 @@
   #hengduan-atlas.folio{
     --bar:60px;--edge:14px;--gutter:8px;--reader:0px;--read-action:88px;
     --pad:16px;--glass:#102c2be6;--glass-rule:#fff6;
+    --left:max(var(--edge),var(--tool-left,0px));--right:max(var(--edge),var(--tool-right,0px));
+    --cut-left:0px;--cut-right:0px;
   }
   #hengduan-atlas.folio[data-theme=dark]{--glass:#071b30ec}
   #hengduan-atlas.folio:is([data-journal]:not([data-long-read]),:not([data-sheet=full]):has(#ha-map-view[data-mobile-view=reading])){
-    --reader:clamp(min(46vw,260px),36.5vw,420px);
+    --reader:min(50vw,clamp(min(46vw,260px),36.5vw,420px) + var(--cut-right));
   }
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]){
     --bar:50px;
@@ -55,7 +77,7 @@
      tabs and the place title move up to the masthead in landscape. */
   #hengduan-atlas.folio[data-view] .head{
     display:flex;align-items:center;gap:var(--gutter);position:absolute;z-index:10;
-    inset:0 var(--reader) auto 0;height:var(--bar);padding:0 var(--edge);
+    inset:0 var(--reader) auto 0;height:var(--bar);padding:0 var(--right) 0 var(--left);
     background:linear-gradient(180deg,#071b1bed 0%,#071b1bc4 54%,#081f1f00 100%);
     box-shadow:none;color:#fffdf1;pointer-events:none;
   }
@@ -125,10 +147,11 @@
     padding:0;gap:0;
   }
   #hengduan-atlas.folio[data-view] #ha-map-view[data-mobile-view] .atlas .scene{
-    grid-area:1/1;visibility:visible;
+    grid-area:1/1;visibility:visible;border-radius:0;
   }
   #hengduan-atlas.folio[data-view] #ha-map-view[data-mobile-view] .atlas :is(#ha-reading-panel,#ha-column-view){
     grid-area:1/2;border:0;box-shadow:-4px 0 20px #05191c42;
+    margin-right:var(--cut-right);
     overflow-x:hidden;overflow-wrap:anywhere;scrollbar-width:thin;
   }
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]) .head{
@@ -137,7 +160,7 @@
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]) .head :is(#ha-appearance-toggle,#ha-sound-toggle){color:var(--on-night)}
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]) .head *{text-shadow:none}
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]) #ha-map-view[data-mobile-view] .atlas :is(#ha-reading-panel,#ha-column-view){
-    grid-area:1/1/2/-1;margin-top:var(--bar);
+    grid-area:1/1/2/-1;margin-top:var(--bar);margin-left:var(--cut-left);
   }
   #hengduan-atlas.folio:is([data-sheet=full]:not([data-journal]),[data-long-read]) #ha-map-view .atlas :is(.scene,.mobile-map-tools,.mobile-context-tools){
     visibility:hidden;pointer-events:none;
@@ -181,7 +204,7 @@
   /* Keep the map/reading switch as a single reversible action. */
   #hengduan-atlas.folio[data-view] .atlas .mobile-map-switch{
     container:none;grid-area:auto;position:absolute;z-index:7;display:flex;padding:0;
-    inset:auto var(--edge) var(--edge) auto;box-shadow:none;border:none;background:none;
+    inset:auto var(--right) var(--edge) auto;box-shadow:none;border:none;background:none;
   }
   #hengduan-atlas.folio .atlas .mobile-map-switch button[aria-pressed=true]{display:none}
   #hengduan-atlas.folio .atlas .mobile-map-switch button[data-mobile-view=reading]{
@@ -190,7 +213,7 @@
     border-radius:24px;box-shadow:0 2px 8px #0815144d;
   }
   #hengduan-atlas.folio[data-view] #ha-map-view[data-mobile-view=reading] .atlas .mobile-map-switch{
-    inset:0 0 auto auto;background:var(--paper);border-radius:0 0 0 8px;
+    inset:0 var(--cut-right) auto auto;background:var(--paper);border-radius:0 0 0 8px;
   }
   #hengduan-atlas.folio[data-sheet=full] #ha-map-view[data-mobile-view=reading] .atlas .mobile-map-switch{top:var(--bar)}
   #hengduan-atlas.folio .atlas .mobile-map-switch button[data-mobile-view=map]{
@@ -212,7 +235,7 @@
   #hengduan-atlas.folio #ha-map-view .scene .map-intro :is(button,.range-caption,.range-caption *){color:#fffdf1}
   #hengduan-atlas.folio #ha-map-view .scene .map-intro button:after{background:var(--glass)}
   #hengduan-atlas.folio #ha-map-view #ha-scene .map-brand{
-    position:absolute;inset:auto auto var(--edge) var(--edge);min-height:44px;
+    position:absolute;inset:auto auto var(--edge) var(--left);min-height:44px;
     max-width:calc(100% - 88px - 2 * var(--edge) - 2 * var(--gutter));display:flex;align-items:center;flex-wrap:wrap;
     background:none;
   }
@@ -239,23 +262,23 @@
   }
   #hengduan-atlas.folio[data-view=places]:not([data-journal]) #ha-map-view[data-mobile-view=map] #ha-scene .map-brand,
   #hengduan-atlas.folio:is([data-chapter=relief],[data-chapter=rivers]) #ha-map-view #ha-scene .map-brand{
-    inset:var(--bar) auto auto var(--edge);align-items:center;
+    inset:var(--bar) auto auto var(--left);align-items:center;
   }
   #hengduan-atlas.folio[data-view] .atlas .mobile-map-tools{
     grid-area:auto;position:absolute;z-index:3;
-    inset:auto calc(var(--edge) + var(--read-action) + var(--gutter)) var(--edge) auto;
+    inset:auto calc(var(--right) + var(--read-action) + var(--gutter)) var(--edge) auto;
     width:calc(88px + var(--gutter));box-shadow:none;background:none;
   }
   #hengduan-atlas.folio[data-view] .atlas .mobile-map-tools:has(.locator-controls:not([hidden])){
-    left:var(--edge);right:auto;width:auto;max-width:calc(100% - 222px);
+    left:var(--left);right:auto;width:auto;max-width:calc(100% - 222px);
     container:none;
   }
   @media (min-width:760px){
     #hengduan-atlas.folio[data-view=places]:not([data-journal]) #ha-map-view[data-mobile-view=map] #ha-scene .map-brand{
-      inset:auto auto var(--edge) var(--edge);align-items:center;max-width:270px;
+      inset:auto auto var(--edge) var(--left);align-items:center;max-width:270px;
     }
     #hengduan-atlas.folio[data-view] .atlas .mobile-map-tools:has(.locator-controls:not([hidden])){
-      left:auto;right:calc(var(--edge) + var(--read-action) + 88px + 3 * var(--gutter));
+      left:auto;right:calc(var(--right) + var(--read-action) + 88px + 3 * var(--gutter));
       max-width:calc(100% - 498px);
     }
   }
@@ -278,11 +301,11 @@
   #hengduan-atlas.folio #ha-map-view .atlas .scene > .camera-actions,
   #hengduan-atlas.folio .atlas .mobile-camera-tools .camera-actions{
     display:flex;gap:var(--gutter);padding:0;border:0;box-shadow:none;background:none;
-    inset:auto calc(var(--edge) + var(--read-action) + var(--gutter)) var(--edge) auto;
+    inset:auto calc(var(--right) + var(--read-action) + var(--gutter)) var(--edge) auto;
   }
   #hengduan-atlas.folio[data-journal] .atlas .mobile-map-tools,
   #hengduan-atlas.folio[data-journal] #ha-map-view .atlas .scene > .camera-actions,
-  #hengduan-atlas.folio #ha-map-view[data-mobile-view=reading] .atlas .scene > .camera-actions{right:var(--edge)}
+  #hengduan-atlas.folio #ha-map-view[data-mobile-view=reading] .atlas .scene > .camera-actions{right:var(--right)}
   #hengduan-atlas.folio[data-journal] .atlas .mobile-map-tools{display:none}
   #hengduan-atlas.folio #ha-map-view .atlas .camera-actions :is(button.compass,.map-help summary){
     width:44px;height:44px;padding:0;display:grid;place-items:center;
@@ -300,10 +323,10 @@
     inset:auto 0 50px auto;margin:0;max-height:calc(100dvh - 130px);overflow:auto;
     width:min(248px,100vw - var(--reader) - 25px);
   }
-  #hengduan-atlas.folio .atlas .scene :is(.saddle-controls,.viewpoint-controls){bottom:calc(var(--edge) + 50px);left:var(--edge)}
+  #hengduan-atlas.folio .atlas .scene :is(.saddle-controls,.viewpoint-controls){bottom:calc(var(--edge) + 50px);left:var(--left)}
   #hengduan-atlas.folio .atlas .mobile-context-tools:has(>:not([hidden])){
     grid-area:1/1;align-self:end;position:relative;z-index:3;
-    margin:0 calc(var(--edge) + 202px) var(--edge) var(--edge);padding:0;
+    margin:0 calc(var(--right) + 202px) var(--edge) var(--left);padding:0;
     border:0;border-radius:6px;box-shadow:0 2px 8px #0d292050;
   }
   #hengduan-atlas.folio .atlas .mobile-context-tools .map-facts:not([hidden]){padding:2px 10px;gap:0 8px}
@@ -317,13 +340,19 @@
     min-width:0;overflow-wrap:anywhere;
   }
   #hengduan-atlas.folio .atlas .mobile-context-tools .map-facts .chapter-foot .chapter-jump{
-    padding-inline:3px;font-size:clamp(13px,.82rem,16px);
+    flex:none;padding-inline:3px;font-size:clamp(13px,.82rem,16px);
   }
   #hengduan-atlas.folio .atlas #ha-reading-panel .context-navigation .group-reading-return{
     font-size:clamp(14px,.94rem,19px);
   }
   /* A resized WebView can be very short while the keyboard is visible. */
-  #hengduan-atlas.folio #atlas-explore[open]{inset:0}
+  #hengduan-atlas.folio #atlas-explore[open]{
+    inset:0;padding-inline:max(16px,var(--cut-left) + 6px) max(16px,var(--cut-right) + 6px);
+  }
+  #hengduan-atlas.folio :is(#ha-media,#ha-attribution,#ha-appearance,#ha-sound)[open]{
+    left:var(--cut-left);right:var(--cut-right);
+    max-width:calc(100vw - var(--cut-left) - var(--cut-right));
+  }
   #hengduan-atlas.folio #atlas-explore[open] header{min-height:48px;padding-block:2px}
   #hengduan-atlas.folio #atlas-explore[open] h2{font-size:23px}
   #hengduan-atlas.folio #atlas-explore[open] form{font-size:clamp(16px,1rem,21px)}
@@ -380,6 +409,11 @@
     #hengduan-atlas.folio[data-view=story] .head .rail{display:none}
     #hengduan-atlas.folio .head #ha-appearance-toggle{margin-left:auto}
     #hengduan-atlas.folio .head #ha-mobile-place-type{font-size:15px}
+  }
+  /* In a narrow split the book mark would leave only two characters per
+     line. Closing the sheet restores the full set of header shortcuts. */
+  @container map-bar (width < 268px){
+    #hengduan-atlas.folio[data-view=places]:not([data-journal]) .head [data-app-about]{display:none}
   }
   @media (max-height:348px){
     /* Retain the leader endpoints while shortening the lines below the top bar. */

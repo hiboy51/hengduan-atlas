@@ -53,6 +53,15 @@ async function check(browser,width,height,font,theme,journey){
     await page.evaluate(hash=>location.hash=hash,hash);
     await at(hash);
   };
+  const cameraHole=async side=>{
+    await page.evaluate(side=>{
+      const w=innerWidth,h=innerHeight/2;
+      const x=side==='right'?w-40:0;
+      const cutout=side?[[x,h-9.5,x+40,h+9.5].map(p=>p*devicePixelRatio)]:[];
+      window.AtlasBridge.onmessage({data:JSON.stringify({v:1,type:'viewport',cutout})});
+    },side);
+    await settle();
+  };
   const pose=()=>page.evaluate(()=>({
     route:location.hash,depth:history.state.atlas.depth,length:history.length,
     camera:history.state.atlas.camera,canvas:document.querySelector('#ha-scene>canvas')===window.firstMap
@@ -107,15 +116,21 @@ async function check(browser,width,height,font,theme,journey){
     await turn(viewport);
     assert.deepEqual(await drawn(),initial,'changed landscape bearing, pitch or zoom');
   };
-  const geometry=async (split=false)=>{
+  const geometry=async (split=false,side=null)=>{
     const report=await page.evaluate(()=>{
       const $=s=>document.querySelector(s),scene=$('#ha-scene'),c=scene.querySelector('canvas');
       const panel=$('#ha-column-view').hidden?$('#ha-reading-panel'):$('#ha-column-view');
       const rect=n=>n.getBoundingClientRect();
       const visible=n=>n&&rect(n).width&&getComputedStyle(n).visibility==='visible';
       const bad=[];
+      const title=$('#ha-mobile-place-type');
+      if(visible(title)){
+        const r=rect(title),bar=rect($('.head'));
+        if(r.y<bar.y-.5||r.bottom>bar.bottom+.5||title.scrollWidth>title.clientWidth+1)
+          bad.push(['clipped title',title.textContent,r.x,r.y,r.width,r.height]);
+      }
       for(const el of document.querySelectorAll('.head button,.mobile-map-switch button,.mobile-camera-tools button,.camera-actions :is(button,summary),'+
-        '.journal-tools button,.sheet-handle,.scene .header-attribution,.viewpoint-controls button,.saddle-controls button')){
+        '.journal-tools button,.sheet-handle,.scene .header-attribution,.viewpoint-controls button,.saddle-controls button,.chapter-jump')){
         if(!visible(el))continue;
         const r=rect(el),center=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
         if(r.width<43.5||r.height<43.5||r.left<-.5||r.top<-.5||r.right>innerWidth+.5||
@@ -146,12 +161,16 @@ async function check(browser,width,height,font,theme,journey){
         const text=document.createRange();text.selectNodeContents(label.lastChild);
         if(text.getClientRects().length!==1)bad.push(['wrapped reading label']);
       }
-      return {bad,map:[c.clientWidth,c.clientHeight],panel:panel.clientWidth,blocked:scene.inert};
+      const style=getComputedStyle($('#hengduan-atlas'));
+      const hole=['left','right'].map(edge=>parseFloat(style.getPropertyValue('--cut-'+edge))||0);
+      if(visible(panel)&&rect(panel).right>innerWidth-hole[1]+.5)bad.push(['reader in cutout']);
+      return {bad,hole,map:[c.clientWidth,c.clientHeight],panel:panel.clientWidth,blocked:scene.inert};
     });
     assert.deepEqual(report.bad,[],id+' '+page.url()+' '+JSON.stringify(report.bad));
     assert.equal(report.blocked,false);
     assert.equal(report.map[1],height);
-    assert.equal(report.map[0]+report.panel,width);
+    assert.deepEqual(report.hole,[side==='left'?40:0,side==='right'?40:0]);
+    assert.equal(report.map[0]+report.panel+(split?report.hole[1]:0),width);
     assert.equal(report.panel>0,split);
     assert.ok(report.map[0]>=width*.5);
   };
@@ -177,6 +196,21 @@ async function check(browser,width,height,font,theme,journey){
     await geometry();
     await tap('.mobile-place-rail [data-primary-back]',ridge);
     await tap('.map-intro [data-primary-back]',home);
+    if(font>=150){
+      for(const side of ['left','right']){
+        await cameraHole(side);
+        await geometry(false,side);
+        for(const route of ['#group=gangtuo-valley&member=gangtuo','#place=nuorilang-lookout','#place=kawagebo']){
+          await direct(route);
+          await tap(read);
+          await geometry(true,side);
+          if(route.includes('gangtuo'))await shot(side+'-cutout');
+          await tap(close);
+        }
+        await direct(home);
+      }
+      await cameraHole(null);
+    }
     for(const chapter of ['relief','rivers','overview']){
       await tap('.rail [data-story='+chapter+']','#story='+chapter);
       await geometry();
@@ -340,7 +374,8 @@ async function check(browser,width,height,font,theme,journey){
   const browser=await launchAtlasBrowser();
   try{
     for(const test of [[568,320,200,'dark',true],[844,390,100,'light',true],
-      [568,320,150,'light'],[844,390,150,'dark'],[844,390,200,'light']]){
+      [568,320,150,'light'],[844,390,150,'dark'],[844,390,200,'light'],
+      [792,360,200,'dark'],[480,320,200,'light']]){
       await check(browser,...test);
     }
   }finally{await browser.close()}

@@ -1,6 +1,25 @@
 // A source address remains readable in place, even without the native host.
 // Reuse the existing caption and attribution elements, including reused links.
 const offlineDownload=window.atlasOpeningState.download;
+// Consume the host's copy once so a later in-page reload cannot undo a
+// newer choice. Existing installs with no host copy keep their local choice.
+function mobileSoundChoice(key){
+  const url=new URL(location.href);
+  if(window.AtlasBridge&&url.searchParams.has('sound')){
+    const text=url.searchParams.get('sound');
+    url.searchParams.delete('sound');
+    history.replaceState(history.state,'',url);
+    try{
+      const choice=JSON.parse(text);
+      if(typeof choice.music==='boolean'&&typeof choice.cue==='boolean'&&
+        Number.isInteger(choice.volume)&&choice.volume>=0&&choice.volume<=100){
+        try{localStorage.setItem(key,text)}catch{}
+        return choice;
+      }
+    }catch{}
+  }
+  try{return JSON.parse(localStorage.getItem(key))}catch{}
+}
 function offlineCredit(node,url,label){
   if(label!==undefined)node.textContent=label;
   if(node.nextElementSibling?.classList.contains('offline-address'))node.nextElementSibling.remove();

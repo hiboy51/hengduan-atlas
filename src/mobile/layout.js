@@ -1,5 +1,5 @@
 // The offline WebView keeps the atlas, canvas and navigation stack alive on rotation.
-(() => {
+const applyAtlasCutout=(() => {
   const wide=matchMedia('(orientation:landscape) and (min-width:480px) and (max-height:530px)');
   const header=root.querySelector('.head');
   const controls=root.querySelector('.mobile-map-tools');
@@ -65,6 +65,28 @@
   wide.addEventListener('change',arrange);
   arrange();
 
+  // Rectangles are in window pixels. Only inset the tools that can cross a
+  // camera. A centred punch hole does not move the top or bottom rows.
+  let cutouts=[];
+  function fitCutouts(){
+    const sides={left:0,right:0};
+    const tools={left:0,right:0};
+    if(wide.matches)for(const box of cutouts){
+      const side=box.left+box.right<innerWidth?'left':'right';
+      const depth=side==='left'?box.right:innerWidth-box.left;
+      if(depth<=0||depth>innerWidth/3||box.top>=innerHeight)continue;
+      sides[side]=Math.max(sides[side],depth);
+      // Header and caption, or camera controls and the secondary row.
+      if(box.top<110||box.bottom>innerHeight-110)tools[side]=sides[side]+6;
+    }
+    for(const side of ['left','right']){
+      root.style.setProperty('--cut-'+side,sides[side]+'px');
+      root.style.setProperty('--tool-'+side,tools[side]+'px');
+    }
+    labelLayoutReady=false;
+    queueRender();
+  }
+
   // The atlas reserves space around controls inside the scene. In landscape
   // these three siblings also float above the terrain and must enter that test.
   const obstacles=mapLabelObstacles;
@@ -72,6 +94,10 @@
     const boxes=obstacles();
     if(wide.matches){
       const bounds=canvas.getBoundingClientRect();
+      for(const box of cutouts){
+        boxes.push({left:box.left-bounds.left,right:box.right-bounds.left,
+          top:box.top-bounds.top,bottom:box.bottom-bounds.top});
+      }
       for(const el of [header,controls,readerSwitch]){
         const r=el.getBoundingClientRect();
         if(!r.width||!r.height||getComputedStyle(el).visibility==='hidden') continue;
@@ -137,6 +163,7 @@
   }
   for(const pane of Object.values(panes)) pane.addEventListener('scroll',track,{passive:true});
   window.addEventListener('resize',()=>{
+    fitCutouts();
     restore(current);
     track();
     scheduleNavigationSnapshot();
@@ -161,4 +188,15 @@
     afterNavigation(data?.readingAnchor);
   };
   afterNavigation(history.state?.atlas?.readingAnchor);
+  return rects=>{
+    if(!Array.isArray(rects))return;
+    const anchor=capture();
+    cutouts=rects.filter(r=>Array.isArray(r)&&r.length===4&&r.every(Number.isFinite)&&r[0]<r[2]&&r[1]<r[3])
+      .map(rect=>{
+        const [left,top,right,bottom]=rect.map(value=>value/devicePixelRatio);
+        return {left,top,right,bottom};
+      });
+    fitCutouts();
+    restore(anchor);
+  };
 })();

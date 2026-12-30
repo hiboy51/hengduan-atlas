@@ -72,6 +72,7 @@ const atlasSound=(()=>{
     for(const control of switches)control.setAttribute('aria-checked',String(enabled[control.dataset.sound]));
     toggle.toggleAttribute('data-playing',enabled.music||enabled.cue);
     muteAll.disabled=!enabled.music&&!enabled.cue;
+    /* @mobile syncMobileAudio(); */
   }
   function stop(){
     if(!player)return;
@@ -82,6 +83,7 @@ const atlasSound=(()=>{
     gain.setValueAtTime(current,now);
     gain.linearRampToValueAtTime(0,now+.025);
     player.stop(now+.03);
+    /* @mobile if(window.atlasAudioPaused||!enabled.cue)player.disconnect(); */
     player=null;
   }
   function silence(){
@@ -98,9 +100,9 @@ const atlasSound=(()=>{
     context?.suspend().catch(()=>{});
   }
   function activity(){
+    /* @mobile if(!mobileOutput())return; */
     if(!context)return;
     clearTimeout(idleTimer);
-    /* @mobile if(window.atlasAudioPaused){context.suspend().catch(()=>{});return} */
     if(document.hidden)context.suspend().catch(()=>{});
     // Let a muted loop finish its release before freezing the audio clock.
     else if(!enabled.music&&!enabled.cue)idleTimer=setTimeout(()=>context.suspend().catch(()=>{}),180);
@@ -113,10 +115,12 @@ const atlasSound=(()=>{
     if(preparing||player)return;
     preparing=true;
     try{
+      /* @mobile if(mobileTrack){const track=mobileTrack;mobileTrack=null;buffer=await track} */
       buffer??=await renderRiver();
       // The first render can finish after the reader has muted the map.
       if(!enabled.music)return;
       status.textContent='';
+      /* @mobile if(!context||window.atlasAudioPaused||document.hidden)return; */
       player=context.createBufferSource();
       level=context.createGain();
       level.gain.setValueAtTime(0,context.currentTime);
@@ -134,8 +138,8 @@ const atlasSound=(()=>{
     enabled[key]=!enabled[key];
     sync();
     try{
+      /* @mobile if(!mix||window.atlasAudioPaused||document.hidden){activity();prepare();return} */
       context??=new AudioContext();
-      /* @mobile toggle.setAttribute('data-audio-started',''); */
       if(!mix){
         mix=createAtlasMix(context);
         updateVolume();
@@ -155,11 +159,13 @@ const atlasSound=(()=>{
   window.addEventListener('pageshow',activity);
   function play(kind){
     if(!enabled.cue||document.hidden||!context)return;
+    /* @mobile if(window.atlasAudioPaused||root.hasAttribute('data-atlas-loading')||context.state!=='running')return; */
     try{mix.play(kind)}catch{fail()}
   }
   // A nested .click() (keyboard search or a forwarded button) belongs to
   // the same gesture. A navigation cue replaces its ordinary button sound.
   function queue(kind){
+    /* @mobile if(window.atlasAudioPaused||root.hasAttribute('data-atlas-loading'))return; */
     if(action){
       if(action.kind==='tap')action.kind=kind;
       return;

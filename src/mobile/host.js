@@ -11,9 +11,10 @@ const mobileHost=(()=>{
   const rootExtent=()=>rootOverview()&&state.extent;
   const hasBack=()=>Boolean(dialog()||help?.open||!sectionPanel.hidden||
     atNational()||rootReading()||rootExtent()||navigationDepth>0||!columnView.hidden||atlasRoute()!=='#story=overview');
-  let previous='',active=true,muted=false,lastRequest=0,busy=false,pending=0;
+  let previous='',active=true,muted=true,lastRequest=0,busy=false,pending=0;
   function report(){
-    const info={back:hasBack(),dark:root.dataset.theme==='dark',audio:sound.hasAttribute('data-playing')&&sound.hasAttribute('data-audio-started')};
+    const info={back:hasBack(),dark:root.dataset.theme==='dark',audio:sound.hasAttribute('data-audio-wanted')};
+    if(!info.audio){muted=true;syncActivity()}
     const summary=JSON.stringify(info);
     if(summary!==previous){previous=summary;send('state',info)}
   }
@@ -83,6 +84,7 @@ const mobileHost=(()=>{
     try{msg=JSON.parse(event.data)}catch{return}
     if(msg?.v!==1)return;
     switch(msg.type){
+      case 'viewport': applyAtlasCutout(msg.cutout);break;
       case 'capabilities':
         if(about&&msg.about===true){
           about.disabled=false;
@@ -100,6 +102,7 @@ const mobileHost=(()=>{
         active=msg.value;
         window.atlasPaused=!active;
         if(!active){
+          muted=true;
           mobileSession.save();
           if(frame!==undefined){cancelAnimationFrame(frame);frame=undefined}
         }
@@ -108,7 +111,10 @@ const mobileHost=(()=>{
         if(active){queueRender();report()}
         break;
       case 'save': mobileSession.save();break;
-      case 'audio': muted=msg.muted===true;syncActivity();break;
+      case 'audio':
+        muted=msg.muted!==false||!active||!sound.hasAttribute('data-audio-wanted');
+        syncActivity();
+        break;
     }
   };
   if(port){
@@ -131,7 +137,7 @@ const mobileHost=(()=>{
   }
   const observer=new MutationObserver(report);
   for(const el of [...root.querySelectorAll('dialog'),help,root,nationalButton,sectionPanel,sound,mapView,extentButton]){
-    if(el)observer.observe(el,{attributes:true,attributeFilter:['open','hidden','disabled','data-theme','data-playing','data-audio-started','data-scale-flight','data-mobile-view','aria-pressed']});
+    if(el)observer.observe(el,{attributes:true,attributeFilter:['open','hidden','disabled','data-theme','data-audio-wanted','data-scale-flight','data-mobile-view','aria-pressed']});
   }
   addEventListener('atlas:navigation',report);
   addEventListener('popstate',()=>queueMicrotask(report));
@@ -158,5 +164,5 @@ const mobileHost=(()=>{
     requestAnimationFrame(()=>{if(!lost)send('rendered',{mode:mapView.hidden?'reading':canvas.dataset.mode})});
   }
   if(mapView.hidden)rendered();
-  return {graphicsLost,rendered};
+  return {graphicsLost,rendered,saveSound:choice=>send('soundChoice',choice)};
 })();

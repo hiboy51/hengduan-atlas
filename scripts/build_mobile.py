@@ -87,6 +87,20 @@ def expiry_rules(materials):
     return {day: sorted(tokens) for day, tokens in sorted(rules.items())}
 
 
+@cache
+def mobile_music():
+    # Ship one frozen conversion of the atlas's existing score. No browser
+    # or encoder is needed at APK build time, nor on the reader's device.
+    music = PROJECT / "src/music"
+    reference = json.loads((music / "river.flac.json").read_text())
+    track = (music / "river.flac").read_bytes()
+    digest = sha256(track).hexdigest()
+    if (reference["sourceSha256"] != sha256((music / "river.js").read_bytes()).hexdigest()
+            or digest != reference["flacSha256"] or not track.startswith(b"fLaC")):
+        raise ValueError("Re-export and verify the mobile loop with scripts/render-mobile-audio.cjs")
+    return f"tiles/river-{digest[:12]}.bin", track
+
+
 class OfflineAtlas:
     def __init__(self, materials):
         self.materials = materials
@@ -108,7 +122,10 @@ class OfflineAtlas:
 
     @staticmethod
     def overrides():
+        track, _ = mobile_music()
         return {
+            PROJECT / "src/music/river.js":
+                (MOBILE / "track.js").read_text().replace("ATLAS_TRACK", json.dumps(track)),
             PROJECT / "content/external-landmark-photos.js": "const landmarkExternalPhotos={};",
             PROJECT / "content/column-photo-links.js": "const columnPhotoLinks={};",
             PROJECT / "src/source-reader.js":
@@ -184,6 +201,9 @@ def check_offline(output, files, materials):
     runtime, = re.findall(r'<script defer src="([^"]+)">', page)
     script = (output.parent / runtime).read_text()
     actual = {row["path"] for row in files} - {"index.html"}
+    track, data = mobile_music()
+    if (output.parent / track).read_bytes() != data:
+        raise ValueError("Wrong offline music asset")
     references = {m[0] for m in ASSET.finditer(page + script)}
     if actual != references:
         raise ValueError(f"Unresolved or unreferenced offline assets: {actual ^ references}")
@@ -245,6 +265,8 @@ def build(output, manifest):
         stage = Path(work) / "new"
         stage.mkdir()
         page = streaming_page(stage, mobile=OfflineAtlas(materials))
+        track, data = mobile_music()
+        (stage / track).write_bytes(data)
         (stage / output.name).write_text(page, encoding="utf-8")
         files = inventory(stage)
         check_offline(stage / output.name, files, materials)
