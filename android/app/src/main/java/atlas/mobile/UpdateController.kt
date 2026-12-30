@@ -4,6 +4,8 @@ package atlas.mobile
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.net.Uri
@@ -11,6 +13,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.widget.Toast
 import java.io.IOException
 import java.lang.ref.WeakReference
 import java.net.ConnectException
@@ -21,9 +24,6 @@ import java.util.concurrent.Executors
 import javax.net.ssl.SSLException
 import kotlin.concurrent.thread
 
-private const val DOWNLOAD = "download"
-private const val SETTINGS = "settings"
-private const val INSTALL = "install"
 private const val INSTALL_ERROR = "无法打开系统安装器。请检查安装权限后重试。"
 
 internal class UpdateController(
@@ -39,26 +39,18 @@ internal class UpdateController(
     private val app = activity.applicationContext
     private val version = app.packageManager.getPackageInfo(app.packageName, 0)
     private val journal = UpdateJournal(app.updateDirectory())
-    private val feed by lazy {
-        UpdateFeed(UpdateOrigin(UpdateConfig.INDEX_URL), UpdateConfig.PUBLIC_KEY,
-            app.packageName, version.longVersionCode, Build.VERSION.SDK_INT)
-    }
+    private val policy = UpdatePolicy(version.longVersionCode, Build.VERSION.SDK_INT)
     private val ui = Handler(Looper.getMainLooper())
     private var foreground = false
     private var destroyed = false
     private var task: UpdateTransfer? = null
-    private var checking = false
+    private var probe: UpdateCheck? = null
     private var manual = false
     private var install: UpdateInstall? = null
     private var dialog: AlertDialog? = null
     private var panel = ""
     private var status = "还未检查更新。"
-    private val timeout = Runnable {
-        if (checking) {
-            stopTask()
-            failure(UpdateProblem(CHECK_TIMEOUT), manual)
-        }
-    }
+    private var installedLabel = version.versionName.orEmpty()
 
     fun onForeground() {
         if (foreground || destroyed) return
@@ -70,20 +62,36 @@ internal class UpdateController(
                 worker.execute { journal.discardExcept() }
             }
             when (journal.stage) {
-                SETTINGS -> {
-                    if (canInstall()) prepare(null) else denied()
-                }
+                SETTINGS -> Unit // Check once on resume, also for a translucent Settings screen.
                 INSTALL -> {
                     // The previous process only survives cancellation or an incomplete installation.
-                    journal.save()
-                    install = null
-                    status = "仍在使用 " + version.versionName + "。"
+                    finishHandoff()
+                    check(false)
                 }
-                DOWNLOAD -> check(true)
+                DOWNLOAD, VERIFY -> check(true)
                 else -> check(false)
             }
         } catch (error: Exception) {
             failure(error, journal.stage.isNotEmpty())
+        }
+    }
+
+    private fun finishHandoff() {
+        install = null
+        journal.save()
+        status = "仍在使用 " + version.versionName + "。"
+    }
+
+    fun onResume() {
+        // A system panel may pause the Activity without triggering onStop/onStart.
+        if (!foreground || task != null || probe != null) return
+        try {
+            when (journal.stage) {
+                SETTINGS -> if (canInstall()) check(true) else denied()
+                INSTALL -> finishHandoff()
+            }
+        } catch (error: Exception) {
+            failure(error, true)
         }
     }
 
@@ -92,7 +100,7 @@ internal class UpdateController(
         foreground = false
         if (UpdateReceiver.active.get() === this) UpdateReceiver.active.clear()
         stopTask()
-        if (panel == "progress" || panel == "offer") dismiss()
+        if (panel == "progress" || panel == "offer" || panel == "restart") dismiss()
     }
 
     fun onDestroy() {
@@ -102,56 +110,83 @@ internal class UpdateController(
         ui.removeCallbacksAndMessages(null)
     }
 
-    private fun aboutText(): String {
-        val source = if (UpdateConfig.INDEX_URL.startsWith("https://localhost:")) "本机测试源" else " GitHub "
-        return "当前版本 " + version.versionName + "（" + version.longVersionCode + "）\n\n" +
-            "图集离线可用。每次进入时从" + source +
-            "检查更新。\n\n" + (if (checking) "正在检查更新…" else status)
-    }
+    private fun aboutText(): String =
+        "当前版本 " + installedLabel + "（" + version.longVersionCode + "）\n" +
+            (if (probe != null) "正在检查更新…" else status) +
+            "\n\n图集离线可用。每次进入时自动检查更新。"
 
     fun showAbout() {
-        if (!foreground || dialog != null || (task != null && !checking)) return
-        show("about", "关于穿行横断", aboutText(), "检查更新", { check(true) })
+        if (!foreground || dialog != null || task != null) return
+        show("about", "关于穿行横断", aboutText(), "检查更新", { check(true) },
+            extra = "测试设备码", onExtra = { invitation() })
     }
 
-    private fun check(interactive: Boolean) {
-        if (!foreground || (task != null && !checking)) return
-        manual = interactive || (checking && manual)
-        if (manual) progress("检查更新", "正在获取更新清单…")
-        if (checking) return
-        checking = true
-        if (panel == "about") dialog?.setMessage(aboutText())
-        val work = UpdateTransfer()
-        task = work
-        val revision = journal.revision
-        val fingerprint = journal.fingerprint
-        val previous = if (journal.stage == DOWNLOAD) journal.pending else ""
-        ui.postDelayed(timeout, 7600)
-        thread(name = "update-check", isDaemon = true) {
-            val result = runCatching {
-                val release = feed.verify(work.check(feed.origin), revision, fingerprint)
-                val resume = previous.isNotEmpty() &&
-                    runCatching { feed.verify(previous, revision, fingerprint).sameFile(release) }.getOrDefault(false)
-                release to resume
+    private fun invitation() {
+        stopTask()
+        try {
+            val code = journal.invitation()
+            val message = code.chunked(16).joinToString("\n") + "\n\n" +
+                "把设备码发给发布者。加入测试后，有更新的 RC 候选版时会自动提示。卸载或清除数据后需重新加入。"
+            show("invitation", "测试设备码", message, "复制", {
+                app.getSystemService(ClipboardManager::class.java)
+                    .setPrimaryClip(ClipData.newPlainText("穿行横断测试设备码", code))
+                if (Build.VERSION.SDK_INT < 33) {
+                    Toast.makeText(app, "已复制设备码", Toast.LENGTH_SHORT).show()
+                }
+            }, "返回", {
+                dismiss()
+                showAbout()
+            }, "停用此码", {
+                show("forget", "停用测试设备码？", "此设备将只接收正式版。重新加入测试需要新的设备码。",
+                    "停用", {
+                        stopTask()
+                        runCatching { journal.forgetInvitation() }
+                            .onSuccess {
+                                status = "已停用测试设备码。"
+                                installedLabel = version.versionName.orEmpty()
+                                dismiss()
+                                showAbout()
+                            }.onFailure { failure(it, true) }
+                    }, "取消", { invitation() })
+            })
+        } catch (error: Exception) {
+            failure(error, true)
+        }
+    }
+
+    private fun check(interactive: Boolean, fresh: Boolean = false, restart: Boolean = false) {
+        if (!foreground || task != null) return
+        val running = probe
+        if (interactive) progress("检查更新", "正在核对更新清单…")
+        if (running != null) {
+            if (interactive) {
+                manual = true
+                running.compare()
             }
+            return
+        }
+        manual = interactive
+        val round = try {
+            UpdateCheck(UpdateConfig.INDEX_URL, UpdateConfig.MIRROR_URL, UpdateConfig.PUBLIC_KEY,
+                app.packageName, policy, journal.history("stable"), journal.history("rc"),
+                journal.device, interactive || journal.compareDue())
+        } catch (error: Exception) {
+            failure(error, interactive)
+            return
+        }
+        probe = round
+        if (panel == "about") dialog?.setMessage(aboutText())
+        thread(name = "update-check", isDaemon = true) {
+            val result = runCatching { round.run() }
             ui.post {
-                if (!foreground || task !== work) return@post
-                task = null
-                checking = false
-                ui.removeCallbacks(timeout)
+                if (!foreground || probe !== round) return@post
+                probe = null
                 try {
-                    val (release, resume) = result.getOrThrow()
-                    val newer = release.version > version.longVersionCode
-                    val prompt = newer && !resume && (manual || journal.canRemind(release))
-                    journal.save(release, if (resume) DOWNLOAD else "", prompt)
-                    if (!newer) worker.execute { journal.discardExcept() }
-                    status = if (newer) "可更新至 " + release.name + "。" else "已是最新版本。"
-                    when {
-                        resume -> prepare(release)
-                        prompt -> offer(release)
-                        manual -> show("result", "检查更新", status)
-                        panel == "about" -> dialog?.setMessage(aboutText())
-                    }
+                    val checked = result.getOrThrow()
+                    journal.remember(checked)
+                    // A manual request can arrive after the silent round returned on its worker.
+                    if (manual && !checked.compared) check(true, fresh, restart)
+                    else handle(checked, fresh, restart)
                 } catch (error: Exception) {
                     failure(error, manual)
                 }
@@ -159,60 +194,111 @@ internal class UpdateController(
         }
     }
 
-    private fun stopTask() {
-        ui.removeCallbacks(timeout)
-        task?.cancel()
-        task = null
-        checking = false
+    private fun handle(result: UpdateResult, fresh: Boolean, restart: Boolean) {
+        result.error?.let { throw it }
+        val release = result.choice.target
+        val pending = journal.stage.isNotEmpty()
+        if (pending && release != null && journal.approved(release)) {
+            val verify = journal.stage != DOWNLOAD
+            journal.save(release, if (verify) VERIFY else DOWNLOAD)
+            prepare(release, result.downloads, verify, fresh, restart)
+            return
+        }
+        if (pending) journal.save()
+        val stable = result.choice.stable.release
+        val test = result.choice.rc.release
+        installedLabel = if (stable != null && test != null && test.version == version.longVersionCode &&
+            test.name == version.versionName && stable.version < test.version && journal.device in test.allowlist)
+            label(test) else version.versionName.orEmpty()
+        val incomplete = journal.device.isNotEmpty() && result.invitationUnknown
+        val note = when {
+            incomplete -> "未能核对测试资格，请稍后重试。"
+            !manual -> ""
+            result.stableCount == 1 -> "仅从一个更新源核实了正式版。"
+            result.rcCount == 1 -> "仅从一个更新源核实了测试资格。"
+            else -> ""
+        }
+        val keep = release?.let(journal::apk)
+        worker.execute { journal.discardExcept(keep) }
+        status = when {
+            release != null -> "可更新至 " + label(release) + "。"
+            pending -> "上次选择的更新已不可用，已停止安装。"
+            else -> when (result.choice.stable.status) {
+                UpdateStatus.BLOCKED, UpdateStatus.STALE -> throw UpdateProblem(INVALID_FEED)
+                UpdateStatus.UNAVAILABLE -> throw UpdateProblem("暂时无法获取正式版信息。")
+                UpdateStatus.INCOMPATIBLE -> "新版需要更高的 Android 版本。"
+                UpdateStatus.WITHDRAWN -> "本次更新已撤回。"
+                else -> if (incomplete) "暂无可用的正式版更新。" else "暂无可用更新。"
+            }
+        } + if (note.isEmpty()) "" else "\n" + note
+        when {
+            release != null && panel !in setOf("invitation", "forget") &&
+                (manual || journal.canRemind(release)) -> {
+                journal.save(release, reminded = true)
+                offer(release, if (manual) note else "")
+            }
+            manual && incomplete -> show("result", "检查更新", status, "重试", { check(true) }, "关闭")
+            manual -> show("result", "检查更新", status)
+            panel == "about" -> dialog?.setMessage(aboutText())
+        }
     }
 
-    private fun offer(release: UpdateRelease) {
+    private fun stopTask() {
+        probe?.cancel()
+        probe = null
+        task?.cancel()
+        task = null
+    }
+
+    private fun label(release: UpdateRelease) = release.name +
+        (if (release.channel == "rc") " RC" + release.rcNumber else "")
+
+    private fun offer(release: UpdateRelease, scope: String) {
+        val title = if (release.channel == "rc") "发现 RC 候选版" else "发现新版本"
         val note = if (canInstall()) "" else "\n\n下载后，请在系统设置中允许安装应用，再返回图集。"
-        show("offer", "发现新版本", release.name + "  ·  " + size(release.size) + "\n\n" + release.notes + note,
-            "立即更新", { prepare(release) }, "稍后")
+        val details = listOf(release.notes, scope).filter { it.isNotBlank() }.joinToString("\n\n")
+        show("offer", title, label(release) + "  ·  " + size(release.size) + "\n\n" + details + note,
+            "立即更新", { approve(release) }, "稍后")
+    }
+
+    private fun approve(release: UpdateRelease, restart: Boolean = false) {
+        try {
+            // The invitation or the package may have changed while this dialog was open.
+            journal.save(release, DOWNLOAD)
+            check(true, fresh = !restart, restart = restart)
+        } catch (error: Exception) {
+            failure(error, true)
+        }
     }
 
     private fun size(bytes: Long) = String.format(Locale.ROOT, "%.1f MiB", bytes / 1048576.0)
     private fun canInstall() = runCatching { app.packageManager.canRequestPackageInstalls() }.getOrDefault(false)
 
-    /** A null release means we just returned from Settings. Use the approved signed feed and
-     * re-check the installed app, file and permission locally, without another network request. */
-    private fun prepare(download: UpdateRelease?) {
-        if (!foreground || task != null) return
-        try {
-            if (download != null) {
-                download.revalidate()
-                journal.save(download, DOWNLOAD)
-                progress("下载更新", "准备下载 " + size(download.size) + "…")
-            } else {
-                progress("安装更新", "正在核对安装包…")
-            }
-        } catch (error: Exception) {
-            failure(error, true)
-            return
-        }
+    private fun prepare(
+        release: UpdateRelease, origins: List<UpdateOrigin>, verify: Boolean, fresh: Boolean, restart: Boolean
+    ) {
+        release.revalidate()
+        if (verify) progress("安装更新", "正在核对安装包…")
+        else progress("下载更新", "准备下载 " + size(release.size) + "…")
         val work = UpdateTransfer()
         task = work
-        val revision = journal.revision
-        val fingerprint = journal.fingerprint
-        val envelope = journal.pending
         worker.execute {
             val staged = UpdateInstall(app)
             val result = runCatching {
-                val release = download ?: feed.verify(envelope, revision, fingerprint)
                 val apk = journal.apk(release)
                 work.ensureActive()
-                if (download != null) {
+                if (verify) {
+                    work.verify(release, apk)
+                } else {
                     journal.discardExcept(apk)
-                    work.download(feed.origin, release, apk) { done ->
+                    if (fresh) UpdateTransfer.discardState(apk, release)
+                    work.downloadMirrored(origins, release, apk, restart) { done ->
                         ui.post {
                             if (task === work) dialog?.setMessage(
                                 if (done == release.size) "正在核对安装包…"
                                 else (100 * done / release.size).toString() + "%  ·  " + size(done) + " / " + size(release.size))
                         }
                     }
-                } else {
-                    work.verify(release, apk)
                 }
                 work.ensureActive()
                 try {
@@ -223,8 +309,8 @@ internal class UpdateController(
                 }
                 work.ensureActive()
                 val allowed = canInstall()
-                if (allowed) staged.prepare(apk, work)
-                release to allowed
+                if (verify && allowed) staged.prepare(apk, work)
+                allowed
             }
             ui.post {
                 if (!foreground || task !== work) {
@@ -233,23 +319,38 @@ internal class UpdateController(
                 }
                 task = null
                 try {
-                    val (release, allowed) = result.getOrThrow()
+                    val allowed = result.getOrThrow()
                     release.revalidate()
                     dismiss()
-                    if (allowed && canInstall()) {
-                        journal.save(release, INSTALL)
-                        savePlace()
-                        install = staged
-                        staged.launch(activity)
-                    } else if (download != null && !allowed) {
-                        journal.save(release, SETTINGS)
-                        savePlace()
-                        activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                            Uri.fromParts("package", app.packageName, null)))
-                    } else {
-                        staged.abandon()
-                        denied()
+                    when {
+                        verify && allowed && canInstall() -> {
+                            journal.save(release, INSTALL)
+                            savePlace()
+                            install = staged
+                            staged.launch(activity)
+                        }
+                        verify -> {
+                            staged.abandon()
+                            denied()
+                        }
+                        !allowed -> {
+                            journal.save(release, SETTINGS)
+                            savePlace()
+                            activity.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.fromParts("package", app.packageName, null)))
+                        }
+                        else -> {
+                            // Always re-fetch signed state before handing control to the installer.
+                            journal.save(release, VERIFY)
+                            check(true)
+                        }
                     }
+                } catch (_: UpdateRestartRequired) {
+                    staged.abandon()
+                    runCatching { journal.save() }.onSuccess {
+                        show("restart", "需要重新下载", "无法继续上次的下载。重新下载将使用 " + size(release.size) + " 流量。",
+                            "重新下载", { approve(release, restart = true) }, "取消")
+                    }.onFailure { failure(it, true) }
                 } catch (error: Exception) {
                     staged.abandon()
                     install = null
@@ -313,8 +414,8 @@ internal class UpdateController(
         show("progress", title, message, cancel = "取消", onCancel = {
             stopTask()
             if (journal.stage.isNotEmpty()) {
+                // Keep the partial file and any outstanding requirement to confirm a full retry.
                 runCatching { journal.save() }
-                worker.execute { journal.discardExcept() }
             }
             status = "已取消。"
         })
@@ -328,7 +429,7 @@ internal class UpdateController(
 
     private fun show(
         kind: String, title: String, message: String, ok: String? = null, confirm: () -> Unit = {},
-        cancel: String = "关闭", onCancel: () -> Unit = {}
+        cancel: String = "关闭", onCancel: () -> Unit = {}, extra: String? = null, onExtra: () -> Unit = {}
     ) {
         if (!foreground || activity.isFinishing || activity.isDestroyed) return
         dismiss()
@@ -338,6 +439,7 @@ internal class UpdateController(
             .setNegativeButton(cancel) { _, _ -> onCancel() }
             .setOnCancelListener { onCancel() }
         if (ok != null) builder.setPositiveButton(ok) { _, _ -> confirm() }
+        if (extra != null) builder.setNeutralButton(extra) { _, _ -> onExtra() }
         panel = kind
         dialog = builder.show().apply {
             setCanceledOnTouchOutside(kind != "progress")

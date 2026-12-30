@@ -29,6 +29,7 @@
         android:usesCleartextTraffic="false">
         <activity
             android:name=".AtlasActivity"
+            android:launchMode="singleTask"
             android:configChanges="orientation|keyboardHidden|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">

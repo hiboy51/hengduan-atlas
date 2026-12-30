@@ -377,6 +377,7 @@ class AtlasActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        updates.onResume()
         active = true
         layoutWindow()
         page?.onResume()

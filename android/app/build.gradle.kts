@@ -1,4 +1,5 @@
 import java.util.Base64
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -8,12 +9,22 @@ plugins {
 val projectDirAtlas = rootProject.projectDir.parentFile
 val resourcesRoot = layout.buildDirectory.dir("generated/atlasAssets")
 val mobileStage = layout.buildDirectory.dir("generated/mobile/atlas")
-val indexUrl = "https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json"
+// Private site identifiers are provided by the local builder, never by a downloaded feed.
+val localSettings = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) }
+}
+val dropHost = providers.environmentVariable("ATLAS_DROP_HOST").orNull
+    ?: localSettings.getProperty("atlasDropHost", "")
+require(dropHost.isEmpty() || Regex("""[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.gicp\.fun""").matches(dropHost))
+val indexUrl = if (dropHost.isEmpty()) "" else "https://$dropHost/android/stable.json"
+val mirrorUrl = "https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates-v2/stable.json"
 val verificationKey = rootProject.file("update-public.der.b64").readText().trim()
 val testEndpoint = providers.gradleProperty("testIndexUrl").orNull
 val testKey = providers.gradleProperty("testUpdateKey").orNull
-val buildNumber = providers.gradleProperty("atlasCode").orElse("6").get().toInt()
-val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.2").get()
+val testRoot = providers.gradleProperty("testFixtureRoot").orNull
+    ?.let { projectDirAtlas.resolve(it) } ?: projectDirAtlas.resolve("dist/update-fixture")
+val buildNumber = providers.gradleProperty("atlasCode").orElse("7").get().toInt()
+val displayVersion = providers.gradleProperty("atlasName").orElse("0.1.3").get()
 require(displayVersion.matches(Regex("""[0-9]+\.[0-9]+\.[0-9]+""")) && buildNumber > 0)
 require(testEndpoint == null || testEndpoint.matches(Regex("""https://localhost:[0-9]+/stable\.json""")))
 require((testEndpoint == null) == (testKey == null))
@@ -41,13 +52,18 @@ android {
         versionCode = buildNumber
         versionName = displayVersion
         buildConfigField("String", "INDEX_URL", "\"$indexUrl\"")
+        buildConfigField("String", "MIRROR_URL", "\"$mirrorUrl\"")
         buildConfigField("String", "PUBLIC_KEY", "\"$verificationKey\"")
     }
     buildFeatures { buildConfig = true }
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            if (testEndpoint != null) buildConfigField("String", "INDEX_URL", "\"$testEndpoint\"")
+            if (testEndpoint != null) {
+                val mirror = testEndpoint.removeSuffix("/stable.json") + "/mirror/stable.json"
+                buildConfigField("String", "INDEX_URL", "\"$testEndpoint\"")
+                buildConfigField("String", "MIRROR_URL", "\"$mirror\"")
+            }
             if (testKey != null) buildConfigField("String", "PUBLIC_KEY", "\"$testKey\"")
         }
         release {
@@ -60,7 +76,7 @@ android {
         sourceSets["debug"].apply {
             manifest.srcFile("src/updateTest/AndroidManifest.xml")
             res.srcDir("src/updateTest/res")
-            res.srcDir(projectDirAtlas.resolve("dist/update-fixture/res"))
+            res.srcDir(testRoot.resolve("res"))
         }
     }
     compileOptions {
@@ -70,6 +86,13 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 tasks.named("preBuild").configure { dependsOn(stageAtlas) }
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst {
+        require(indexUrl.isNotEmpty()) {
+            "Set atlasDropHost in android/local.properties or ATLAS_DROP_HOST before building a release."
+        }
+    }
+}
 
 // No baseline profiles or externally callable benchmark receiver in this APK.
 configurations.configureEach { exclude(group = "androidx.profileinstaller", module = "profileinstaller") }

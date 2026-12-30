@@ -1,15 +1,45 @@
 # 穿行横断 · Android 安装与验收
 
-当前交付版本为 **0.1.2（6）**，已在 OPPO Find X8 Ultra 上从构建 4 覆盖安装。开发分支 `codex/feature/android-app` 基于网页 `v0.34.0`。已在花生壳独立站验证免登录下载并取消七天期限，未正式发布、推送、打标签或启用线上更新。见 [A 方案](android-development-plan.md)和[多端版本流程](multi-platform-workflow.md)。
+当前本机候选为 **0.1.3（7）**。手机和下载站仍为 **0.1.2（6）**，已在 OPPO Find X8 Ultra 上从构建 4 覆盖安装。开发分支 `codex/feature/android-app` 基于网页 `v0.34.0`。已在花生壳独立站验证免登录下载并取消七天期限，未正式发布、推送、打标签或启用线上更新。见 [A 方案](android-development-plan.md)和[多端版本流程](multi-platform-workflow.md)。
 
 ## 安装与使用
 
-1. 将 `Hengduan-Atlas-0.1.2-6.apk` 传到手机，用文件管理器打开。首次安装若系统要求，只对打开文件的来源按需授权。装过本次较早版本时选择更新，保留原有应用数据。
+1. 将 `Hengduan-Atlas-0.1.3-7.apk` 传到手机，用文件管理器打开。首次安装若系统要求，只对打开文件的来源按需授权。装过本次较早版本时选择更新，保留原有应用数据。
 2. 打开「穿行横断」。飞行模式下即可读图。点「探索」搜索地点，点「了解更多」读资料。手机横放后自动全屏，点「资料」在地图旁阅读。边缘滑动可临时调出系统栏。竖放后恢复系统栏。
-3. 点总览左上角的「穿行横断」查看版本 `0.1.2（6）` 和「检查更新」。未启用更新源时，自动失败不打断读图，手动检查可能提示未找到清单或连接失败。
+3. 点总览左上角的「穿行横断」查看版本 `0.1.3（7）` 和「检查更新」。受邀者在同一弹窗点「测试设备码 → 复制」，私下交给发布者。未启用更新源时，自动失败不打断读图，手动检查可能提示未找到清单或连接失败。
 4. 将来有新版时，在图集里点「立即更新」。首次由图集安装更新时，系统可能要求允许此来源安装应用。授权后仍须确认安装。模拟器完成页点「打开」一次回到原处。若厂商安装器没有该按钮，从桌面图标重新打开。
 5. 清单和最近阅读记录只保存在应用内。卸载或清除应用数据会失去本地记录。首版没有导入导出、文件选择、登录或云同步。
 6. 点顶栏扬声器，查看音乐和探索音效选择，以及当前系统暂停原因。手机处于振动模式时仍可播放。连接蓝牙后，声音跟随手机选定的媒体输出设备。
+
+## 0.1.3（7）· 邀请测试与双源更新 · 2026-12-30
+
+[设备码和发布者操作](android-rc-allowlist.md)　[双源协议和发布计划](android-dual-source.md)
+
+本次使用独立 Android 16（API 36、arm64-v8a、1080×2340、420 dpi）模拟器。下表中的版本号用于本机调试，不占正式构建号。两个站点由同一个回环 HTTPS 服务分别提供，使用独立于正式包的证书、清单密钥、应用 ID 和设备码。手动安装每组起始包，应用内更新均经 Android 系统安装器。
+
+| 场景 | 实测 |
+| --- | --- |
+| 首装和名单 | 调试 7 同时遇到正式 8、RC 9。未生成码时日志只有两站正式清单，生成但未入选仍只提示正式 8。仅备用站发出名单新修订后，整应用退到桌面再进入，自动提示 RC 9。停用旧码后只查正式版，新生成的码不继承邀请 |
+| 名单撤销 | RC 弹窗已打开时从主站发布更高修订移出，点击旧弹窗后没有 APK 请求，改为显示正式版供另行选择。在系统授权期间改由备用站移出，获准后返回仍未启动安装器，原版本保持 7 |
+| 断流和切后台 | 首个站点在 3,145,728 字节断开，另一站以 HTTP 206 从该偏移续传。切到桌面后重开，从实际落盘的 46,006,272 字节恢复。名单移除后旧包失效，重新加入并确认后由系统安装 7 → 9，首次安装时间及设备码摘要保持一致 |
+| 优先最新 RC | 主站 RC1、备用站 RC2，调试 10 自动收到 RC2。点「稍后」当天再进无重复弹窗，手动仍可查。另测 0.1.9（13）→ 0.1.10 RC2（15），退出并结束进程后复查两站，从 51,249,152 字节继续收到 117,579,354 字节 |
+| 来源设置返回 | 调试 16 → 17 在拒绝安装来源后停留于 16，可继续读图。再次点击确认、允许安装来源后，回图集复查两站，再点系统确认完成升级。只有首次的主站 3 MiB 和备用站续传请求，未重复下载整包。授权处理统一放在 `onResume`，实际设置页为全屏 |
+| 安装取消及重试 | 半透明系统确认框取消曾保留待安装授权，复现并修复。交给安装器就消耗授权，返回时清理阶段。原场景再测，无待安装授权。手动查再次显示「立即更新」，确认后复用已校验原文件，无额外 APK GET。系统确认升级后点一次「打开」，恢复沙鲁里山，设备码及首次安装时间未变 |
+| 原包转正 | 9 和 15 均以同一文件转正，无重复下载或安装。15 在「关于」由 0.1.10 RC2 变为 0.1.10，构建号、首次安装时间及最近更新时间不变 |
+| 失败与布局 | 两站 RC 同为 404 时可重试，单站正式清单可用时说明范围。重复启动经修复只保留一个图集任务。默认字号及 320 dp 窄屏的 150%、200% 字号下，横竖屏均能操作设备码、检查和返回，横屏优先显示版本与结果，后续说明可滚动 |
+| 离线内容 | 664 份资源，224,983,966 字节。图集宿主回归覆盖应用来源和嵌套路径，检查 472 个不同入口、53 篇文章、159 张 WebP。地图资料未作更改 |
+
+用以下命令分别核对本机签发、解析裁决、整轮调度与恢复、跨源传输、升级协议。测试独立生成临时密钥，网络只用回环地址。JVM 整轮测试用最小文件接口模拟 Android 的 `AtomicFile`，真实持久化另用模拟器复验。
+
+```sh
+python3 -B scripts/android_channels_test.py
+python3 -B scripts/android_policy_test.py
+python3 -B scripts/android_round_test.py
+python3 -B scripts/android_transfer_test.py
+python3 -B scripts/android_update_test.py
+```
+
+五项均通过。包括 5 组签发和双站文件测试、104 项异常输入拒绝、双站超时与取消、旧名单回放、撤回上限、同包转正和 35 组 APK 场景。静默传输约 15 秒后切站，连续传输 16 秒无误切。证据目录为本机 `dist/qa-rc-allowlist-7/log/` 和 `shots/`。没有在真实更新站上传或以真实手机测试，模拟器安装完成页的「打开」不代表 ColorOS 自动重启。
 
 ## 花生壳 Drop 独立站 · 2026-12-30
 
@@ -165,7 +195,7 @@ Android 16 从构建 3 原地更新后保留深色主题和首次安装时间。
 
 ## 本机重建
 
-从仓库根目录执行。需 JDK 17、Android SDK 36、Build Tools 36.0.0、Python 3、Node.js、OpenSSL 及相应依赖。第一次 Gradle 构建可能下载依赖。日常只需调试版，使用独立测试源时按下一节配置。
+从仓库根目录执行。需 JDK 17、Android SDK 36、Build Tools 36.0.0、Python 3、Node.js、OpenSSL 及相应依赖。第一次 Gradle 构建可能下载依赖。日常只需调试版，使用独立测试源时按下一节配置。 生成正式版或本机签名候选前，在已忽略的 `android/local.properties` 写入 `atlasDropHost` 的完整独立子域名，或设置 `ATLAS_DROP_HOST`。仅主机名，无路径和端口。未配置时禁止 Release 构建。地址是客户端公开配置，站点管理凭证不打包。
 
 ```sh
 python3 scripts/material_dates.py
@@ -196,7 +226,7 @@ python3 -B scripts/android_apk.py --verify dist/local-release/*.apk
 
 ### 建立调试更新源
 
-仅使用独立测试模拟器。下面的 `emulator-5572` 为示例，替换为本次创建的模拟器序列号。先准备本机源和两个有独立编号的调试 APK，两个包共用调试签名和这一次生成的测试证书。脚本中的 `publish` 只把测试包和清单放入本机 `dist/update-fixture/`。本地 HTTPS 仅监听回环地址，无需在系统安装 CA。
+仅使用独立测试模拟器。下面的 `emulator-5572` 为示例，替换为本次创建的模拟器序列号。先准备本机源和三个有独立编号的调试 APK，所有包共用调试签名和这一次生成的测试证书。脚本中的 `publish` 只把测试包和清单放入本机 `dist/update-fixture/`。本地 HTTPS 仅监听回环地址，无需在系统安装 CA。 如以 `--root` 更换测试根目录，Gradle 使用 `-PtestFixtureRoot=同一目录`，并从该处读取 `key.b64`。调试证书有效期七天，过期后用 `init --renew` 并重编测试包。
 
 ```sh
 export ANDROID_SERIAL=emulator-5572
@@ -210,13 +240,24 @@ fixture_build() {
 }
 fixture_build 1 0.1.0
 fixture_build 2 0.1.1
-adb reverse tcp:18443 tcp:18443
-adb install dist/fixture-1.apk
+fixture_build 3 0.1.2
+adb -s "$ANDROID_SERIAL" reverse tcp:18443 tcp:18443
+adb -s "$ANDROID_SERIAL" install dist/fixture-1.apk
 python3 -B scripts/android_update_fixture.py publish --apk dist/fixture-2.apk
+python3 -B scripts/android_update_fixture.py publish --channel rc --rc-number 1 --apk dist/fixture-3.apk
 python3 -B scripts/android_update_fixture.py serve --rate-kib 16000
 ```
 
-用旧调试包点「立即更新」，下载期间回桌面再打开，核对请求偏移和系统来源设置。分别测试取消与确认。确认后用安装器的「打开」，检查实际版本、清单、地点和阅读现场。只把旧版用 ADB 装入，不能用 ADB 代替这次应用内升级。另可用 `--drop-after-kib`、`--ignore-range`、`--not-found` 重启测试服务模拟中断、无续传和 404。结束时停止本机服务并移除对应端口转发。更换测试源密钥后重新编译测试客户端。
+首次检查只应看到正式版构建 2。在模拟器中打开测试设备码，尚未入选时仍只提示正式版。另开同目录终端执行下列命令，按提示粘贴该模拟器的设备码。名单摘要不会发往线上。
+
+```sh
+python3 -B scripts/android_update_fixture.py add
+python3 -B scripts/android_update_fixture.py publish --channel rc --rc-number 1 --apk dist/fixture-3.apk
+```
+
+退回桌面再进，应只提示 RC1（构建 3）。用 `remove` 后重新签发同一候选可测试移除。用 `--site primary` 或 `--site mirror` 模拟不同步。测试原包转正时，把已安装的同一 APK 作为正式版签发，核对不重复安装。
+
+在仍有升级资格的旧调试包中点「立即更新」，下载期间回桌面再打开，核对请求偏移和系统来源设置。分别测试取消与确认。确认后用安装器的「打开」，检查实际版本、清单、地点和阅读现场。只把旧版用 ADB 装入，不能用 ADB 代替这次应用内升级。另可用 `--drop-after-kib`、`--ignore-range`、`--not-found` 重启测试服务模拟中断、无续传和 404。结束时停止本机服务并移除对应端口转发。更换测试源密钥后重新编译测试客户端。
 
 ### 操作与指标
 
@@ -231,6 +272,7 @@ node scripts/android-fonts.cjs
 node scripts/android-endurance.cjs 30
 node scripts/android-gestures.cjs
 python3 -B scripts/android_cold_start.py "$ANDROID_SERIAL" --count 30
+# 签发、策略和下载测试的完整命令见上方构建 7 验收记录
 python3 -B scripts/android_update_test.py
 ```
 

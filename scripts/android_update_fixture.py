@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Local Android debug update source. Only serves stable.json and new.apk on loopback.
+"""Debug-only HTTPS update source. Primary and mirror share one loopback listener.
 
     python3 scripts/android_update_fixture.py init
     python3 scripts/android_update_fixture.py publish --apk path/to/app-debug.apk
+    python3 scripts/android_update_fixture.py add
+    python3 scripts/android_update_fixture.py publish --channel rc --rc-number 1 --apk path/to/rc-debug.apk
     python3 scripts/android_update_fixture.py serve --rate-kib 2048
+
+Publish again while serving to change either channel. Use --site primary or
+--site mirror to stage different revisions. Only the expected APK and feed
+paths are served. The fixture stores its own list, independent of production.
 
 Compile the debug client with https://localhost:18443/stable.json, key.b64 and
 res/raw/fixture_ca.pem. After rotating the fixture, rebuild the debug client.
@@ -23,11 +29,13 @@ import tempfile
 import threading
 import time
 
-from android_update import build_feed, describe, tool
+from android_channels import (
+    CHANNELS, LOCAL as BASE, VERSION, add_list_commands, make_body, manage_list, private_lock, sign_feed,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1] / "dist/update-fixture"
-BASE = "https://localhost:18443"
+APK = re.compile(rf"Hengduan-Atlas-{VERSION}-[1-9][0-9]{{0,9}}\.apk")
 CA = Path("res/raw/fixture_ca.pem")
 FILES = (CA, "localhost.pem", "localhost.key", "signer.pem", "key.b64")
 
@@ -38,6 +46,7 @@ def openssl(*args):
 
 def init(renew):
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
+    (ROOT / "mirror").mkdir(mode=0o700, exist_ok=True)
     if not renew and all((ROOT / name).is_file() for name in FILES):
         print("保留现有测试源", ROOT)
         return
@@ -65,28 +74,47 @@ def init(renew):
         (ROOT / CA.parent).mkdir(parents=True, exist_ok=True)
         for name in FILES:
             (root / name).replace(ROOT / name)
-        (ROOT / "stable.json").unlink(missing_ok=True)
+        for site in (ROOT, ROOT / "mirror"):
+            for channel in CHANNELS:
+                (site / f"{channel}.json").unlink(missing_ok=True)
     print(f"已生成 7 天本机测试证书和独立清单密钥。目录 {ROOT}")
 
 
-def publish(apk, notes):
-    with tempfile.TemporaryDirectory(dir=ROOT) as temp:
-        staged = Path(temp) / "new.apk"
-        shutil.copyfile(apk, staged)
-        signer = tool("apksigner", None)
-        info = describe(staged, tool("aapt2", None), signer)
-        if info["applicationId"] != "com.hengduan.atlas.debug":
-            raise ValueError("只接受 com.hengduan.atlas.debug")
-        certs = subprocess.check_output([signer, "verify", "--print-certs", staged], text=True)
-        if not re.search(r"^Signer #1 certificate DN: .*CN=Android Debug(?:,|$)", certs, re.M):
-            raise ValueError("只接受 Android Debug 证书签名的调试包")
+def publish(args):
+    sites = {"primary": ROOT, "mirror": ROOT / "mirror"}
+    chosen = list(sites.values()) if args.site == "both" else [sites[args.site]]
+    private = ROOT / "private"
+    with private_lock(private), tempfile.TemporaryDirectory(dir=ROOT) as temp:
+        stage = Path(temp)
         now = time.time_ns() // 1_000_000
-        feed = build_feed(staged, info, BASE + "/new.apk", notes, now, now // 1000, 7, ROOT / "signer.pem", None)
-        index = Path(temp) / "stable.json"
+        revision = now if args.revision is None else args.revision
+        body = make_body(args, stage, private, revision, now // 1000, debug=True)
+        feed = sign_feed(body, ROOT / "signer.pem", ROOT / "key.b64")
+        index = stage / f"{args.channel}.json"
         index.write_bytes(feed)
-        staged.replace(ROOT / staged.name)
-        index.replace(ROOT / index.name)
-    print(f"本机测试源 {BASE}/stable.json  {info['versionName']} ({info['versionCode']})  {len(feed)} B")
+        # Duplicate before replacing either feed. Tests can corrupt one copy in isolation.
+        files = []
+        if body["state"] == "release":
+            files.append(stage / body["url"].rsplit("/", 1)[1])
+        files.append(index)
+        for path in files:
+            if len(chosen) == 2:
+                duplicate = stage / (path.name + ".copy")
+                shutil.copyfile(path, duplicate)
+                duplicate.replace(chosen[1] / path.name)
+            path.replace(chosen[0] / path.name)
+    print(f"本机测试源 {args.site} {index.name} {body['state']} revision={revision} {len(feed)} B")
+
+
+def route(path):
+    match = re.fullmatch(r"/(mirror/)?([^/]+)", path)
+    if not match:
+        return None
+    site = ROOT / (match[1] or "")
+    name = match[2]
+    if site.is_symlink() or (name not in ("stable.json", "rc.json") and not APK.fullmatch(name)):
+        return None
+    return site / name
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -104,11 +132,11 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET(head=True)
 
     def do_GET(self, head=False):
-        apk = self.path == "/new.apk"
-        if not apk and (self.path != "/stable.json" or self.server.options.not_found):
+        path = route(self.path)
+        if not path or not path.is_file() or path.is_symlink():
             return self.reject(404)
-        path = ROOT / ("new.apk" if apk else "stable.json")
-        if not path.is_file() or path.is_symlink():
+        apk = path.suffix == ".apk"
+        if not apk and self.server.options.not_found:
             return self.reject(404)
         with path.open("rb") as stream:
             size = os.fstat(stream.fileno()).st_size
@@ -165,41 +193,55 @@ def serve(args):
         server.socket = tls.wrap_socket(server.socket, server_side=True)
         server.lock = threading.Lock()
         server.options = args
-        print(f"测试源 {BASE}/stable.json  监听 127.0.0.1:18443", flush=True)
+        print(f"测试源 {BASE}/ 和 {BASE}/mirror/  目录 {ROOT}  监听 127.0.0.1:18443", flush=True)
         server.serve_forever()
 
 
 def main():
+    global ROOT
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--root", type=Path, default=ROOT, help="隔离测试源目录，默认 dist/update-fixture")
     commands = parser.add_subparsers(dest="cmd", required=True)
+    add_list_commands(commands)
     setup = commands.add_parser("init")
     setup.add_argument("--renew", action="store_true", help="更换证书和清单密钥，需重新打调试包")
     publish_cmd = commands.add_parser("publish")
     publish_cmd.add_argument("--apk", required=True, type=Path)
     publish_cmd.add_argument("--notes", default="验证覆盖安装和阅读位置恢复。")
+    publish_cmd.add_argument("--rc-number", type=int)
+    withdraw = commands.add_parser("withdraw")
+    withdraw.add_argument("--through-version-code", type=int, required=True)
+    for cmd in (publish_cmd, withdraw):
+        cmd.add_argument("--channel", choices=CHANNELS, default="stable", required=cmd is withdraw)
+        cmd.add_argument("--site", choices=("both", "primary", "mirror"), default="both")
+        cmd.add_argument("--revision", type=int, help="模拟指定修订号，默认当前 Unix 毫秒")
     server = commands.add_parser("serve")
     server.add_argument("--not-found", action="store_true", help="清单始终返回 404")
     server.add_argument("--rate-kib", type=int, default=0, help="限制每秒 APK 下载 KiB，0 为不限速")
     server.add_argument("--drop-after-kib", type=int, default=0, help="首次下载传输指定 KiB 后断开")
     server.add_argument("--ignore-range", action="store_true", help="始终返回完整 APK")
     args = parser.parse_args()
+    ROOT = args.root.expanduser().absolute()
     try:
-        if ROOT.is_symlink():
-            raise ValueError("测试目录不能是符号链接")
+        if ROOT.is_symlink() or any((ROOT / name).is_symlink() for name in ("mirror", "res", "res/raw", *FILES)):
+            raise ValueError("测试目录、证书和密钥不能是符号链接")
         if args.cmd == "init":
             init(args.renew)
         elif not all((ROOT / name).is_file() for name in FILES):
             raise ValueError("请先运行 init")
-        elif args.cmd == "publish":
-            publish(args.apk, args.notes)
+        elif args.cmd in ("add", "remove", "list"):
+            manage_list(args, ROOT / "private")
+        elif args.cmd in ("publish", "withdraw"):
+            (ROOT / "mirror").mkdir(mode=0o700, exist_ok=True)
+            publish(args)
         elif args.drop_after_kib < 0 or args.rate_kib < 0:
             raise ValueError("速率和中断位置须为非负整数")
         else:
             serve(args)
     except KeyboardInterrupt:
         pass
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (EOFError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
 
 

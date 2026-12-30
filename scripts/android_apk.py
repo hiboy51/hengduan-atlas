@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -15,7 +16,8 @@ BUILD = PROJECT / "android/app/build"
 STAGE = BUILD / "generated/mobile"
 UNSIGNED = BUILD / "outputs/apk/release/app-release-unsigned.apk"
 KEYS = Path.home() / ".android/hengduan-atlas"
-FEED = b"https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json"
+LEGACY_FEED = b"https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json"
+MIRROR = b"https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates-v2/stable.json"
 PERMISSIONS = sorted(["android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"])
 
 
@@ -26,6 +28,20 @@ def read(*command):
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def release_feeds(version_code):
+    if version_code <= 6:
+        return [LEGACY_FEED]
+    host = os.environ.get("ATLAS_DROP_HOST")
+    settings = PROJECT / "android/local.properties"
+    if host is None and settings.exists():
+        entries = (line.split("=", 1) for line in settings.read_text().splitlines()
+                   if line.strip() and not line.lstrip().startswith(("#", "!")) and "=" in line)
+        host = {k.strip(): v.strip() for k, v in entries}.get("atlasDropHost")
+    require(host and re.fullmatch(r"[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.gicp\.fun", host),
+            "未配置 Android 下载专站，请设置 atlasDropHost 或 ATLAS_DROP_HOST")
+    return [f"https://{host}/android/stable.json".encode(), MIRROR]
 
 
 def inspect(apk):
@@ -47,8 +63,9 @@ def inspect(apk):
                 "检测到意外的原生依赖、密钥或测试资源")
         code = b"".join(z.read(name) for name in names if re.fullmatch(r"classes\d*\.dex", name))
         public = PUBLIC.read_bytes().strip()
-        require(public and public in code and FEED in code, "更新清单校验密钥或正式渠道不符")
-        require(b"https://localhost:18443/" not in code and (APP+".debug").encode() not in code,
+        require(public and public in code and all(address in code for address in release_feeds(int(version[2]))),
+                "更新清单校验密钥或正式渠道不符")
+        require(not re.search(rb"https://localhost:[0-9]+/", code) and (APP+".debug").encode() not in code,
                 "检测到调试配置")
     return {"applicationId": APP, "versionCode": int(version[2]), "versionName": version[3],
             "permissions": permissions, "minSdk": 29, "targetSdk": 36}

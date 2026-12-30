@@ -6,8 +6,13 @@ import java.io.FileNotFoundException
 import java.time.LocalDate
 import java.util.Properties
 
-/** Persist the high-water mark and the user's approval across process death, outside backups.
- * Main-thread only. Write when the feed changes, a prompt is shown or a handoff must be durable. */
+internal const val DOWNLOAD = "download"
+internal const val VERIFY = "verify"
+internal const val SETTINGS = "settings"
+internal const val INSTALL = "install"
+
+/** Keep the local invitation, both revision histories and the approved file outside backups.
+ * Only the main thread changes the journal. The worker only touches APKs and transfer sidecars. */
 internal class UpdateJournal(private val root: File) {
     private val file = AtomicFile(File(root, "state"))
     private val record = Properties()
@@ -20,42 +25,9 @@ internal class UpdateJournal(private val root: File) {
         false
     }
 
-    val revision get() = record.getProperty("revision")?.toLongOrNull() ?: 0L
-    val fingerprint: String get() = record.getProperty("fingerprint", "")
-    val stage: String get() = record.getProperty("stage", "")
-    val pending: String get() = record.getProperty("envelope", "")
-    val target get() = record.getProperty("target")?.toLongOrNull() ?: 0L
-
-    fun canRemind(release: UpdateRelease): Boolean =
-        record.getProperty("reminder." + release.version) != LocalDate.now().toString()
-
-    fun save(release: UpdateRelease? = null, stage: String = "", reminded: Boolean = false) {
+    private fun commit(change: Properties.() -> Unit) {
         if (!ready) throw UpdateProblem("无法读取本机更新记录。")
-        val next = Properties().apply { putAll(record) }
-        if (release != null) {
-            // A previously displayed dialog must never overwrite a more recent verified feed.
-            if (release.revision < revision ||
-                (release.revision == revision && release.fingerprint != fingerprint))
-                throw UpdateProblem(INVALID_FEED)
-            next.setProperty("revision", release.revision.toString())
-            next.setProperty("fingerprint", release.fingerprint)
-            if (reminded) {
-                val day = LocalDate.now().toString()
-                next.stringPropertyNames().filter {
-                    it.startsWith("reminder.") && next.getProperty(it) != day
-                }.forEach { next.remove(it) }
-                next.setProperty("reminder." + release.version, day)
-            }
-        }
-        if (stage.isEmpty()) {
-            next.remove("stage")
-            next.remove("envelope")
-            next.remove("target")
-        } else {
-            next.setProperty("stage", stage)
-            next.setProperty("envelope", requireNotNull(release).envelope)
-            next.setProperty("target", release.version.toString())
-        }
+        val next = Properties().apply { putAll(record) }.apply(change)
         if (next == record) return
         try {
             val out = file.startWrite()
@@ -73,9 +45,81 @@ internal class UpdateJournal(private val root: File) {
         record.putAll(next)
     }
 
+    val stage get() = record.getProperty("stage", "")
+    val target get() = record.getProperty("target")?.toLongOrNull() ?: 0L
+    private val code get() = record.getProperty("invitation", "")
+    val device get() = code.takeIf { it.matches(Regex("[0-9a-f]{32}")) }?.let(::deviceHash).orEmpty()
+
+    fun invitation(): String {
+        if (device.isEmpty()) commit { setProperty("invitation", newDeviceCode()) }
+        return code
+    }
+
+    fun forgetInvitation() = commit { remove("invitation") }
+    fun history(channel: String) = UpdateHistory.read(record, channel)
+
+    fun compareDue(now: Long = System.currentTimeMillis()): Boolean {
+        val previous = record.getProperty("compared")?.toLongOrNull() ?: return true
+        return now < previous || now - previous >= 7L * 24 * 60 * 60 * 1000
+    }
+
+    fun canRemind(release: UpdateRelease): Boolean =
+        record.getProperty("reminder." + release.version) != LocalDate.now().toString()
+
+    fun remember(result: UpdateResult) = commit {
+        result.choice.stable.history.write(this)
+        result.choice.rc.history.write(this)
+        // Legacy records have now been migrated. Old v1 approvals cannot start a v2 transfer.
+        remove("revision")
+        remove("fingerprint")
+        remove("envelope")
+        if (result.compared) {
+            if (result.choice.stable.synced) setProperty("compared", System.currentTimeMillis().toString())
+            else remove("compared")
+        }
+    }
+
+    fun approved(release: UpdateRelease): Boolean =
+        (stage == DOWNLOAD || stage == VERIFY || stage == SETTINGS) &&
+            record.getProperty("approval") == release.fileId &&
+            (record.getProperty("channel") == release.channel ||
+                (record.getProperty("channel") == "rc" && release.channel == "stable"))
+
+    fun save(release: UpdateRelease? = null, stage: String = "", reminded: Boolean = false) = commit {
+        if (release != null) {
+            val known = history(release.channel)
+            // No late dialog, recalled package, or removed device can grant approval.
+            if (known.blocked || known.revision != release.revision || known.fingerprint != release.fingerprint ||
+                release.version <= known.throughVersionCode || known.fileId != release.fileId ||
+                (release.channel == "rc" && device !in release.allowlist)) throw UpdateProblem(INVALID_FEED)
+            if (reminded) {
+                val day = LocalDate.now().toString()
+                stringPropertyNames().filter {
+                    it.startsWith("reminder.") && getProperty(it) != day
+                }.forEach { remove(it) }
+                setProperty("reminder." + release.version, day)
+            }
+        }
+        remove("envelope")
+        if (stage.isEmpty()) {
+            listOf("stage", "approval", "channel", "target").forEach { remove(it) }
+        } else {
+            val target = requireNotNull(release)
+            setProperty("stage", stage)
+            if (stage == INSTALL) remove("approval") else setProperty("approval", target.fileId)
+            setProperty("channel", target.channel)
+            setProperty("target", target.version.toString())
+        }
+    }
+
     fun apk(release: UpdateRelease) = File(root, release.sha256 + ".apk")
 
     fun discardExcept(keep: File? = null) {
-        root.listFiles()?.filter { it != keep && it.extension == "apk" }?.forEach { it.delete() }
+        root.listFiles()?.forEach { file ->
+            val name = file.name.substringBefore(".apk") + ".apk"
+            if (name != keep?.name && file.name in listOf(name, "$name.transfer", "$name.transfer.tmp")) {
+                file.delete()
+            }
+        }
     }
 }
