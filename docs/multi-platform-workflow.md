@@ -1,6 +1,6 @@
 # 穿行横断 · 多端开发与版本管理建议
 
-**2026-12-30 · 网页和 Android 分开构建，Android 已供持链接者下载测试，尚未正式发版。** 网页继续执行[现行流程](release-workflow.md)。[A 方案](android-development-plan.md)已交付 [Android 0.1.2（6）](android-acceptance.md)，沿用 `com.hengduan.atlas` 与原签名。源提交 `45d33e8`，已在 OPPO Find X8 Ultra 上从构建 4 覆盖安装。构建 5 仅作本机候选。下次分发使用尚未占用且不低于 7 的 `versionCode`。本文中的发版标签和第 4 节的版本为示例。iOS 另行立项。
+**2026-12-30 · 网页与 Android 分开发版。** 网页沿用 [v0.34.0](https://github.com/hiboy51/hengduan-atlas/tree/v0.34.0)，Android 当前正式版为 [Android 0.1.3（7）](https://github.com/hiboy51/hengduan-atlas/releases/tag/android-v0.1.3)，源提交 `1fdf7a0`。包名 `com.hengduan.atlas`，沿用原签名。新二进制的构建号应高于 7 及此后已占用的号。参见[验收记录](android-acceptance.md)和[网页发布流程](release-workflow.md)。iOS 另行立项。
 
 ## 1　一个主仓库，一条主线，各端独立发版
 
@@ -50,7 +50,7 @@
 
 **Android 双更新源与 RC 邀请**　构建 6 沿用原 GitHub v1 入口。首次手动覆盖到同签名构建 7 后，使用[双站 v2 清单](android-dual-source.md)。无设备码时优先花生壳，首次、手动和距上次成功核对满 7 天时并查 GitHub。有设备码时每次前台检查都比较两站的正式版和候选版，只有入选且 RC 领先才提示。用户确认后和交给系统安装器前复核。不设后台定时任务。详见[名单管理和签发命令](android-rc-allowlist.md)。
 
-**授权发布顺序**　现阶段本机签发工具只生成文件。以下上传、两站核对和失败恢复仍处于计划阶段。
+**授权发布顺序**　签发、托管、匿名回读各有独立结果。构建 7 首发已走通两站。[本机签发工具](../scripts/android_channels.py)只写入本机，发布时另调用 GitHub CLI 和花生壳 CLI。后续 RC 与正式版由使用者在 App 内验收。每次分发仍须明确发布渠道和版本。
 
 1. 发布者授权并启动一次发布。工具从已冻结的 APK 自动提取包信息、生成独立的长期 `stable.json` 或 `rc.json`，用清单密钥签一次。发布记录绑定源码提交、构建号、清单修订号、两份文件的摘要和各站状态。无需定期续签。调整名单、更正签名内容或紧急撤回使用更高修订。
 2. 先在 GitHub Releases 上传并匿名核验版本附件，再发布固定 `android-updates-v2` Release 中对应渠道的清单并回读。按[GitHub 的发行附件配额](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas)，每个附件小于 2 GiB，每个 Release 最多 1,000 个附件。每个正式版本独立留档，无需按 Drop 的容量清理历史 APK。

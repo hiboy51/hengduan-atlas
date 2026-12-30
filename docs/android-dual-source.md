@@ -1,16 +1,16 @@
 # Android 双更新源方案
 
-**2026-12-30 · 构建 7 已接入双源和 [RC 邀请](android-rc-allowlist.md)，仅在本机验证。** 花生壳 Drop 是默认源，GitHub Releases 是备用源。原生客户端和[离线签发工具](../scripts/android_channels.py)已支持独立的长期签名清单。正式版和候选版分开签，各自原样供两站使用。用户沿用「关于穿行横断 → 检查更新」，无需选择线路。下文中的自动上传、整站替换和线上回读仍属发布计划。
+**2026-12-30 · 构建 7 已接入双源和 [RC 邀请](android-rc-allowlist.md)，两站已上线。** 花生壳 Drop 是默认源，GitHub Releases 是备用源。原生客户端和[离线签发工具](../scripts/android_channels.py)已支持独立的长期签名清单。正式版和候选版分开签，各自原样供两站使用。用户沿用「关于穿行横断 → 检查更新」，无需选择线路。首发的站点和清单验收见[正式发布记录](android-acceptance.md)。
 
 ## 当前状态和首次迁移
 
 | 位置 | 当前已核实 | 首次线上迁移 |
 | --- | --- | --- |
-| 花生壳 | 独立站跟随账号服务期。持链接可下载构建 6，根目录 `/stable.json` 只用于临时密钥的测试 | 保持站点首页地址，在原资源上整站替换。新站点包移除测试清单和旧 APK，首页只推荐当前正式版 |
-| GitHub | 仓库公开，核对时未启用不可变发行版。原预留清单和对应 Release API 匿名读取均为 404 | 为长期清单使用独立的固定 Release。按版本存放获准公开的 APK。首次迁移不补传过去的测试包 |
-| OPPO 上的 0.1.2（6） | 只读 GitHub 的 `android-updates/stable.json`。旧版更新器要求 `schema=1` 和 `expiresAt`，有效期上限 90 天。[签署脚本](../scripts/android_update.py)默认 30 天 | 首次手动覆盖安装支持双源的版本。沿用应用 ID 和[签名证书](https://developer.android.com/studio/publish/app-signing?hl=zh-cn)，使用未占用且[高于 6 的构建号](https://developer.android.com/studio/publish/versioning?hl=zh-cn)，保留应用数据 |
+| 花生壳 | 已在原网址上线构建 7，仍可匿名访问。当前一份 APK、首页及两份渠道清单 | 已移除构建 6 和根目录的临时测试清单。后续分享原下载首页 |
+| GitHub | [Android 0.1.3（7）](https://github.com/hiboy51/hengduan-atlas/releases/tag/android-v0.1.3) 存放正式 APK，[固定清单](https://github.com/hiboy51/hengduan-atlas/releases/tag/android-updates-v2) 存放两份签名清单。未启用不可变发行版 | 不补传旧测试包，不向旧协议地址写入 v2 |
+| 仍使用 0.1.2（6）的设备 | 只读 GitHub 的 `android-updates/stable.json`。旧版更新器要求 `schema=1` 和 `expiresAt`，有效期上限 90 天。[签署脚本](../scripts/android_update.py)默认 30 天 | 首次手动覆盖安装支持双源的版本。沿用应用 ID 和[签名证书](https://developer.android.com/studio/publish/app-signing?hl=zh-cn)，使用未占用且[高于 6 的构建号](https://developer.android.com/studio/publish/versioning?hl=zh-cn)，保留应用数据 |
 
-原 GitHub 入口留给旧协议，不向其写入 v2 清单。当前小范围分发不另设需要续签的兼容渠道。沿用原正式公钥，迁移已有的修订和指纹记录。正式 v1 与 v2 共用递增修订序列。v1 默认使用 Unix 毫秒，首个 v2 必须高于所有已知正式 v1 已签修订和已预留号，不能从 1 重新编号。隔离测试签名不参与。旧下载任务不得直接授权新版安装。见[现版安装与验收](android-acceptance.md)。真实站点标识和测试链接仅留本机。
+原 GitHub 入口留给旧协议，不向其写入 v2 清单。当前小范围分发不另设需要续签的兼容渠道。沿用原正式公钥，迁移已有的修订和指纹记录。正式 v1 与 v2 共用递增修订序列。v1 默认使用 Unix 毫秒，首个 v2 必须高于所有已知正式 v1 已签修订和已预留号，不能从 1 重新编号。隔离测试签名不参与。旧下载任务不得直接授权新版安装。见[现版安装与验收](android-acceptance.md)。资源 ID 和测试链接仅留本机。
 
 ## 两站共用同一份签名清单
 
@@ -94,7 +94,7 @@
 
 单包限制不会因删除旧版本而放宽。上述 GitHub 文档未列出类似 Drop 的整站累计上限，正常历史版本不做滚动删除。不能凭历史附件存在就推荐安装。因缺陷、授权或平台要求需下架的版本，按实际授权单独处理。若配额变化，先复核活跃下载和留档需求，再决定清理范围。
 
-### 一次授权发布的顺序（上传与同步待实施）
+### 一次授权发布的顺序
 
 发布者明确启动工具，只处理选定的 Android 渠道。本地构建、测试、提交和网页发版都不能触发正式同步。正常发布前两站都须通过检查。首次建站或固定清单尚不存在时，先确认目标归属和未发布状态，不能将未知故障当作首次发布。
 
@@ -123,4 +123,4 @@
 | 3. 自动发布演练 | [签署脚本](../scripts/android_channels.py)、[测试入口](../scripts/android_update_test.py)、[多端发版](multi-platform-workflow.md) | 用隔离密钥和独立测试站连续演练两版，核对自动签发、同一原件、Drop 每渠道只剩当前包、旧路径失效、GitHub 历史包仍在。另测超限、同名冲突、附件替换空窗、部分发布后恢复、单站撤回与过时补传任务被拒。区分隔离演练和正式回读 |
 | 4. 手机升级 | 模拟器和 OPPO Find X8 Ultra | 分开验证构建 6 手动覆盖到首个双源版，以及双源版再升级一次。复查横竖屏、返回、断网启动、系统确认、重开、设置和阅读位置。安装成功与自动重开分别记录 |
 
-[本机验收记录](android-acceptance.md)包含调试包双源检查、名单变更、下载中断、系统覆盖安装和转正。生产站未上传，线上自动切换、清理旧文件和 OPPO 跨版升级仍待验证。
+[安装与验收记录](android-acceptance.md)包含首次正式双站回读、旧文件移除和 OPPO 从构建 6 到 7 的同签名迁移。今后在 OPPO 上从图集内验收真实 RC 和正式版。多次在线发布的故障恢复、候选原包转正与 ColorOS 安装确认仍需随下一次实际更新验证。

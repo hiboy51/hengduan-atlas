@@ -18,7 +18,7 @@ python3 scripts/debug.py
 
 ## Android 离线版
 
-「穿行横断」0.1.2（6）支持 Android 10 及以上，地图和文章随 APK 安装。手机横放后全屏显示，点「资料」可边读边看图。音乐和操作音效首次默认开启，记住手动选择。手机处于振动模式时按媒体音量播放。若系统暂停了播放，点顶栏的扬声器可查看原因。点总览左上角的「穿行横断」可查看版本和检查更新。已完成临时站下载测试，尚未开通线上更新。见[安装与验收](docs/android-acceptance.md)、[开发计划](docs/android-development-plan.md)和[多端版本管理](docs/multi-platform-workflow.md)。
+「穿行横断」[Android 0.1.3（7）](https://github.com/hiboy51/hengduan-atlas/releases/tag/android-v0.1.3)支持 Android 10 及以上，地图和文章随 APK 安装。手机横放后全屏显示，点「资料」可边读边看图。音乐和操作音效首次默认开启，记住手动选择。手机处于振动模式时按媒体音量播放。若系统暂停了播放，点顶栏的扬声器可查看原因。点总览左上角的「穿行横断」可查看版本和检查更新。构建 6 及以前的用户请先下载一次正式 APK，覆盖安装后即可在图集内更新。花生壳为首选下载地址，GitHub 为备用。见[安装与验收](docs/android-acceptance.md)、[开发计划](docs/android-development-plan.md)和[多端版本管理](docs/multi-platform-workflow.md)。
 
 ## 本机 Debug 预览
 

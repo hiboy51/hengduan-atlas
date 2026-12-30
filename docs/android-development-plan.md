@@ -1,8 +1,8 @@
 # 穿行横断 · A 方案与 Android 首版开发计划
 
-**2026-12-30 · Android 0.1.2（6）已在 OPPO Find X8 Ultra 上覆盖安装。** `codex/feature/android-app` 基于网页 `v0.34.0`（`8af2b4e`）。构建 4 对应 `3b4da86`，构建 6 对应 `45d33e8`。横屏改为沉浸式，竖屏保留系统栏。移动端在地图可操作前准备声音，振动模式按媒体音量播放。已提供免登录下载测试，未推送、未正式发版。iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
+**2026-12-30 · [Android 0.1.3（7）](https://github.com/hiboy51/hengduan-atlas/releases/tag/android-v0.1.3) 已在花生壳与 GitHub 上线。** `codex/feature/android-app` 基于网页 `v0.34.0`（`8af2b4e`）。iOS 只保留接入边界。见[安装、构建和验收记录](android-acceptance.md)及[多端版本管理](multi-platform-workflow.md)。
 
-**当前开发版 0.1.3（7）**　在 `codex/feature/android-rc-allowlist` 接入[双更新源](android-dual-source.md)和[设备邀请](android-rc-allowlist.md)。本机验证不更新 OPPO、花生壳或 GitHub。首次迁移到双源需手动同签名覆盖。 构建 7 签名原件对应 `1fdf7a0`，已在断网模拟器验证构建 6 覆盖升级。
+**双源迁移**　正式签名包对应 `1fdf7a0`，已在断网模拟器验证构建 6 覆盖升级。OPPO Find X8 Ultra 已从构建 6 同签名覆盖至构建 7，首次安装时间与应用 UID 保持不变。后续通过[双更新源](android-dual-source.md)和[设备邀请](android-rc-allowlist.md)在应用内验收。
 
 **首版要验证的体验**　第一次打开就能断网读图。从庄房村沿路看到凉台沟，横过手机看山谷，打开专题再回到地图。系统返回能一步步走回来。切出去接电话、升级应用后重新打开，仍能找到刚才的位置。
 
@@ -66,7 +66,7 @@
 
 **阶段 0 的两组样本**　用 [G318 横向图幅和 G219 纵向图幅](../data/imagery/road-imagery.js)测试纹理载入、边缘接缝与连续切图，再用五花海检查近景与全局往返。二维按北向坡影单独验收，不要求显示卫星纹理。更新样本从设备上的旧版内发起，全程记录每次点击，不能用开发工具代装新版来替代。
 
-**交付边界**　图集生成和平台接入分开检查，导航、进程回收和升级使用同一份恢复记录。客户端双源检查和离线签发使用隔离的本机 HTTPS 服务演练。两站自动上传、整站替换和公开回读仍待实施。网页与未来 iOS 不读取 Android 名单。
+**交付边界**　图集生成和平台接入分开检查，导航、进程回收和升级使用同一份恢复记录。客户端双源检查和离线签发使用隔离的本机 HTTPS 服务演练。已完成首次双站上传、原址整站替换和公开回读。后续验证在发候选与正式包并存、撤下及冲突恢复。网页与未来 iOS 不读取 Android 名单。
 
 ## 4　打包、加载和联网隔离
 
@@ -107,7 +107,7 @@
 4. **授权与安装。** 校验通过后，在前台检查 [安装来源许可](https://developer.android.com/reference/android/content/pm/PackageManager#canRequestPackageInstalls())。未获准时保存现场和目标文件，再打开本应用的安装来源设置。返回后复查许可和文件，获准后继续安装，拒绝后不循环请求。优先用不对外导出的 [UpdateProvider](../android/app/src/main/java/atlas/mobile/UpdateInstaller.kt) 将单个已校验 APK 临时只读授权给已核实的[系统安装器](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/PackageInstaller/AndroidManifest.xml#60)。使用 `ACTION_VIEW`，保留系统成功页显示[打开入口](https://github.com/aosp-mirror/platform_frameworks_base/blob/main/packages/PackageInstaller/src/com/android/packageinstaller/v2/model/InstallRepository.kt#L859-L867)的机会。无可确认的系统组件时选用 [PackageInstaller.Session](https://developer.android.com/reference/android/content/pm/PackageInstaller.Session)，在前台处理系统确认。一次只选一条路径，不绕过用户拒绝或系统拦截。
 5. **重开与清理。** 安装前再次保存现场和目标版本。[覆盖安装通常会结束旧进程](https://developer.android.com/reference/android/content/pm/PackageInstaller.SessionParams#setDontKillApp(boolean))，且 [Android 限制后台启动](https://developer.android.com/guide/components/activities/secure-bal)。优先验证自动回到新版。未自动打开时，点安装完成页的「打开」，没有该按钮就点图集图标。新版核对实际版本，再恢复地点、镜头、清单、设置和阅读进度，清理旧安装包与待安装记录。旧版重开不误报安装成功。临时包、凭证和安装状态排除在[备份和设备迁移](https://developer.android.com/identity/data/autobackup)之外。
 
-**构建 6 的更新来源**　只认 `https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json`、该仓库的 APK 和受限的资源跳转主机。当前未发布正式清单，不内置仓库凭据。
+**构建 6 的更新来源**　只认 `https://github.com/hiboy51/hengduan-atlas/releases/download/android-updates/stable.json`、该仓库的 APK 和受限的资源跳转主机。该旧地址未发布 v1 正式清单，不内置仓库凭据。
 
 ### 构建 7 · 双源检查、RC 名单与后续分发
 
@@ -118,7 +118,7 @@
 | 1. 协议已接入 | 同步调整 [Gradle](../android/app/build.gradle.kts)、[UpdateConfig](../android/app/src/main/java/atlas/mobile/UpdateConfig.kt) 和[验包工具](../scripts/android_apk.py)的正式入口检查。[签署工具](../scripts/android_channels.py)与 Android 验证器加入 `schema=2`，保留签发时间，移除 v2 固定到期日。新入口与构建 6 的 v1 分离 | 核对两条 v2 地址、正式公钥和测试隔离，保留旧修订历史。超过一年仍接受合法清单。坏签名、格式混用、回退、同号冲突与已撤回包被拒。构建 6 先用同签名高构建号新版手动覆盖一次，数据保持不变 |
 | 2. 已实现前台检查 | 无设备码时进入优先查花生壳，异常转 GitHub。首次、手动及距上次成功核对满 7 天后的首次进入同时查两站。有设备码时每次同时查两渠道的主备站。无后台任务或新增权限 | 普通主源预算 3 秒，整轮 7 秒。单站可用时仍可检查，最高可信修订跨启动保留。双源失败不打断读图 |
 | 3. 已通过模拟器验证 | 用户确认后下载。交给系统前再查两站，覆盖授权返回、进程恢复和下载期间撤回。保留系统安装确认 | 仅同包可换源续传，换包重新确认。所需各渠道至少一站有可信结果且仍准许该包，才可交接。已知撤回或无法核对时暂缓。用模拟器和 OPPO 分别验证首次迁移及双源版再升级 |
-| 4. 待做线上同步 | 自动签发后先上传并核验 GitHub 版本附件与固定清单，再把首页、两份渠道清单和各自当前的 APK 一次更新到花生壳原站。无领先候选时只留正式版。GitHub 按版本归档 | 隔离环境连续演练两版。两端匿名回读的清单和 APK 逐字节相同，Drop 旧文件移除，GitHub 历史附件可用。仅当前任务可补传，不重复签发 |
+| 4. 首次正式同步已完成 | 签发后先上传并核验 GitHub 版本附件与固定清单，再将首页、渠道清单和对应原包一起更新到花生壳。无领先候选时只留正式包。GitHub 按版本归档 | [首发验收](android-acceptance.md)已确认两站清单和 APK 逐字节相同，Drop 旧路径失效。后续继续验证连续两版、保留 GitHub 历史附件及使用同一签名原件恢复部分发布 |
 | 5. 放行 | 复核地图、图片和分发授权，核对存储额度、匿名直链、清单及版本记录，按[多端发版流程](multi-platform-workflow.md)单独授权 | 单包达到 180 MB 预警，按 Drop 单文件小于 200 MB、整站小于 500 MB 和文件数小于 2,000 校验。超限先停止发布。记录实际双站回读与手机验收结果 |
 
 **分发提醒**　花生壳保留下载首页，直接指向某个版本的 APK 链接会随换版失效。GitHub 归档仅包含获准分发的版本。长期清单能验证签名与历史修订，未见过更新修订的设备仍可能同时读到两站的旧缓存。
